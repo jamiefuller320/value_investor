@@ -257,6 +257,21 @@ jobs:
             ARGS+=(--pin-ticker "$PIN")
           fi
           ftse-library "${ARGS[@]}"
+          # A short head list used to exit with runtime_cutoff false and most of
+          # the 2700s window unused. Walk the other seated books in what remains.
+          # Pinned gap-closure reruns stay on the one name.
+          if [ -z "${PIN:-}" ] && [ "${RECORD_GAP_CLOSURE:-}" != "true" ]; then
+            ROTATE=(
+              ingest-slot-rotate
+              --budget-seconds "$RUNTIME"
+              --head-json /tmp/euro_ingest_loop.json
+              --json-path /tmp/ingest_slot_rotation.json
+            )
+            if [ -n "${MAX_BODIES:-}" ]; then
+              ROTATE+=(--max-bodies "$MAX_BODIES")
+            fi
+            ftse-library "${ROTATE[@]}"
+          fi
           python3 - <<'PY'
           import json
           import os

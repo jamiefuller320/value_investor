@@ -885,6 +885,18 @@ def build_parser() -> argparse.ArgumentParser:
     ingest_sched_p.add_argument("--json-path", type=Path, default=None)
     ingest_sched_p.set_defaults(func=cmd_library_ingest_schedule)
 
+    slot_rotate_p = sub.add_parser(
+        "ingest-slot-rotate",
+        parents=[common],
+        help="After the head pass, walk the other seated books inside the same window",
+    )
+    slot_rotate_p.add_argument("--budget-seconds", type=float, required=True)
+    slot_rotate_p.add_argument("--head-json", type=Path, required=True)
+    slot_rotate_p.add_argument("--max-bodies", type=int, default=20)
+    slot_rotate_p.add_argument("--json", action="store_true")
+    slot_rotate_p.add_argument("--json-path", type=Path, default=None)
+    slot_rotate_p.set_defaults(func=cmd_ingest_slot_rotate)
+
     learning_depth_p = sub.add_parser(
         "learning-depth",
         parents=[common],
@@ -2525,6 +2537,38 @@ def _hunt_state(args: argparse.Namespace) -> tuple[Path, dict[str, Any]]:
 def _save_hunt_state(path: Path, state: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2, default=str) + "\n", encoding="utf-8")
+
+
+def cmd_ingest_slot_rotate(args: argparse.Namespace) -> int:
+    from value_investor.ingest_hunt import continue_after_head_slot
+
+    head_path = Path(args.head_json)
+    if not head_path.exists():
+        print(f"ingest-slot-rotate: missing {head_path}", file=sys.stderr)
+        return 1
+    try:
+        summary = json.loads(head_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"ingest-slot-rotate: cannot read {head_path}: {exc}", file=sys.stderr)
+        return 1
+    if not isinstance(summary, dict):
+        print(f"ingest-slot-rotate: {head_path} is not an object", file=sys.stderr)
+        return 1
+    payload = continue_after_head_slot(
+        library_root=args.root,
+        policy_path=args.policy,
+        budget_seconds=float(args.budget_seconds),
+        head_summary=summary,
+        max_bodies=int(args.max_bodies),
+    )
+    if args.json or args.json_path is not None:
+        _emit_cli_json(payload, args)
+    else:
+        print(
+            f"slot-rotate {payload.get('action')} {payload.get('reason')} "
+            f"visits={len(payload.get('visits') or [])}"
+        )
+    return 0
 
 
 def cmd_ingest_hunt_slice(args: argparse.Namespace) -> int:

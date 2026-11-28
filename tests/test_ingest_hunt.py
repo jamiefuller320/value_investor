@@ -329,3 +329,130 @@ def test_finish_does_not_move_the_cursor_when_only_priority_ran(tmp_path: Path):
     assert outcome["cursor_written"] is False
     assert not (tmp_path / "maintenance_slot_cursor.json").exists()
     assert load_maintenance_capacity(tmp_path)["matrix_parallel"]["enabled"] is False
+
+
+def test_sprint_moves_on_when_nothing_improves_then_takes_the_next_book():
+    state: dict = {
+        "planned": True,
+        "plan": {
+            "action": "run",
+            "max_targets": 24,
+            "max_runtime_seconds": 2100,
+            "markets": ["euro_depth", "sp500"],
+        },
+        "yielded_markets": [],
+    }
+
+    def runner(exclude: set[str]) -> dict:
+        del exclude
+        yielded = set(state.get("yielded_markets") or [])
+        if "euro_depth" not in yielded:
+            return {
+                "targets": 1,
+                "ticker": "EVN.VI",
+                "market": "euro_depth",
+                "improved": 0,
+                "seconds": 2,
+                "runtime_cutoff": False,
+            }
+        return {
+            "targets": 1,
+            "ticker": "RL",
+            "market": "sp500",
+            "improved": 1,
+            "seconds": 2,
+            "runtime_cutoff": False,
+        }
+
+    first = advance_sprint(
+        state,
+        stream=1,
+        ceiling=24,
+        runtime_ceiling=2100,
+        runner=runner,
+        explore_when_empty=True,
+    )
+    second = advance_sprint(
+        state,
+        stream=1,
+        ceiling=24,
+        runtime_ceiling=2100,
+        runner=runner,
+        explore_when_empty=True,
+    )
+    assert first["action"] == "ran"
+    assert first["ticker"] == "EVN.VI"
+    assert first["move_on"] == "nothing_improves"
+    assert state["yielded_markets"] == ["euro_depth"]
+    assert second["ticker"] == "RL"
+    assert second["move_on"] is None
+    assert second["explore"] is False
+
+
+def test_sprint_cutoff_does_not_yield_the_book():
+    state: dict = {"yielded_markets": []}
+
+    def runner(exclude: set[str]) -> dict:
+        del exclude
+        return {
+            "targets": 1,
+            "ticker": "EVN.VI",
+            "market": "euro_depth",
+            "improved": 1,
+            "runtime_cutoff": True,
+            "seconds": 40,
+        }
+
+    payload = advance_sprint(
+        state,
+        stream=1,
+        ceiling=24,
+        runtime_ceiling=2100,
+        runner=runner,
+    )
+    assert payload["action"] == "ran"
+    assert payload["move_on"] is None
+    assert state["yielded_markets"] == []
+
+
+def test_sample_moves_on_when_nothing_improves():
+    calls: list[str] = []
+
+    def runner(item: dict, exclude: set[str]) -> dict:
+        del exclude
+        calls.append(str(item["market"]))
+        if item["market"] == "euro_depth":
+            return {
+                "targets": 1,
+                "ticker": "EVN.VI",
+                "market": "euro_depth",
+                "improved": 0,
+                "seconds": 2,
+            }
+        return {
+            "targets": 1,
+            "ticker": "RL",
+            "market": "sp500",
+            "improved": 1,
+            "seconds": 2,
+        }
+
+    state: dict = {}
+    first = advance_maintenance(
+        state,
+        priority=[],
+        needs_fetch=lambda name: False,
+        sample_markets=["euro_depth", "sp500"],
+        runner=runner,
+    )
+    second = advance_maintenance(
+        state,
+        priority=[],
+        needs_fetch=lambda name: False,
+        sample_markets=[],
+        runner=runner,
+    )
+    assert first["ticker"] == "EVN.VI"
+    assert first["move_on"] == "nothing_improves"
+    assert second["ticker"] == "RL"
+    assert calls == ["euro_depth", "sp500"]
