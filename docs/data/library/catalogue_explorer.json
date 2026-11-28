@@ -8032,28 +8032,10 @@
     "BILNL_EQ",
     "BIOGL_EQ",
     "BIOML_EQ",
-    "BIONL_EQ"
+    "BIONL_EQ",
+    "BKSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ATTl_EQ",
-      "venue": "LSE",
-      "yahoo": "ATT.L",
-      "isin": "GB00BNG2M159",
-      "name": "ATT",
-      "seconds": 0.901,
-      "outcome": "miss",
-      "at": "2026-11-28T19:10:46.885999+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 0.901
-      },
-      "screen_seconds": 0.901,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ATYl_EQ",
       "venue": "LSE",
@@ -8794,6 +8776,25 @@
       },
       "screen_seconds": 85.549,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BKSl_EQ",
+      "venue": "LSE",
+      "yahoo": "BKS.L",
+      "isin": "GB00BZ0X8W18",
+      "name": "BKS",
+      "seconds": 1.176,
+      "outcome": "miss",
+      "at": "2026-11-28T19:38:30.502260+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.176
+      },
+      "screen_seconds": 1.176,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95688,43 +95689,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:35:09.641332+00:00"
+    },
+    {
+      "t212_ticker": "BKSl_EQ",
+      "yahoo": "BKS.L",
+      "name": "BKS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:38:30.502260+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BIONl_EQ",
+    "t212_ticker": "BKSl_EQ",
     "venue": "LSE",
-    "yahoo": "BION.L",
-    "isin": "JE00BYTQ7945",
-    "name": "BION",
-    "seconds": 85.549,
+    "yahoo": "BKS.L",
+    "isin": "GB00BZ0X8W18",
+    "name": "BKS",
+    "seconds": 1.176,
     "outcome": "miss",
-    "at": "2026-11-28T19:38:19.625182+00:00",
+    "at": "2026-11-28T19:38:30.502260+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.549
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.176
     },
-    "screen_seconds": 85.549,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.176,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BKSl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:38:19.625182+00:00",
+  "updated_at": "2026-11-28T19:38:30.502260+00:00",
   "totals": {
-    "screened": 8031,
+    "screened": 8032,
     "signals": {
-      "buy": 2082,
+      "buy": 2083,
       "avoid": 1621,
       "hold": 1534,
       "insufficient_data": 2753,
       "strong_buy": 41
     },
-    "signals_n": 8031,
-    "screen_seconds_sum": 124018.77500000049,
-    "screen_seconds_n": 8031,
+    "signals_n": 8032,
+    "screen_seconds_sum": 124019.9510000005,
+    "screen_seconds_n": 8032,
     "outcomes": {
-      "miss": 4214,
+      "miss": 4215,
       "saved": 3817
     }
   },
