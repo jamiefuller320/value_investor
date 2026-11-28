@@ -7910,28 +7910,10 @@
     "AAAPL_EQ",
     "AAAL_EQ",
     "AAEVL_EQ",
-    "AAIFL_EQ"
+    "AAIFL_EQ",
+    "AASL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "YECd_EQ",
-      "venue": "DE",
-      "yahoo": "YEC.DE",
-      "isin": "JP3932000007",
-      "name": "YEC",
-      "seconds": 6.003,
-      "outcome": "miss",
-      "at": "2026-11-28T18:28:43.016578+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.758
-      },
-      "screen_seconds": 4.758,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "YHAd_EQ",
       "venue": "DE",
@@ -8672,6 +8654,25 @@
       },
       "screen_seconds": 0.981,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "AASl_EQ",
+      "venue": "LSE",
+      "yahoo": "AAS.L",
+      "isin": "GB00BMF19B58",
+      "name": "AAS",
+      "seconds": 1.01,
+      "outcome": "miss",
+      "at": "2026-11-28T18:37:45.290432+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.01
+      },
+      "screen_seconds": 1.01,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94316,43 +94317,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:34:27.669880+00:00"
+    },
+    {
+      "t212_ticker": "AASl_EQ",
+      "yahoo": "AAS.L",
+      "name": "AAS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:37:45.290432+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AAIFl_EQ",
+    "t212_ticker": "AASl_EQ",
     "venue": "LSE",
-    "yahoo": "AAIF.L",
-    "isin": "GB00B0P6J834",
-    "name": "AAIF",
-    "seconds": 0.981,
+    "yahoo": "AAS.L",
+    "isin": "GB00BMF19B58",
+    "name": "AAS",
+    "seconds": 1.01,
     "outcome": "miss",
-    "at": "2026-11-28T18:37:35.141495+00:00",
+    "at": "2026-11-28T18:37:45.290432+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.981
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.01
     },
-    "screen_seconds": 0.981,
-    "signal": "hold"
+    "screen_seconds": 1.01,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AASl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:37:35.141495+00:00",
+  "updated_at": "2026-11-28T18:37:45.290432+00:00",
   "totals": {
-    "screened": 7909,
+    "screened": 7910,
     "signals": {
-      "buy": 2049,
+      "buy": 2050,
       "avoid": 1595,
       "hold": 1520,
       "insufficient_data": 2704,
       "strong_buy": 41
     },
-    "signals_n": 7909,
-    "screen_seconds_sum": 121583.3240000005,
-    "screen_seconds_n": 7909,
+    "signals_n": 7910,
+    "screen_seconds_sum": 121584.3340000005,
+    "screen_seconds_n": 7910,
     "outcomes": {
-      "miss": 4092,
+      "miss": 4093,
       "saved": 3817
     }
   },
