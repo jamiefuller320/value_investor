@@ -158,6 +158,138 @@ def test_status_suspend_waits_gate() -> None:
     assert payload["clash_flags"]["focus_pressure"] is True
 
 
+def test_status_page_fields_and_off_ladder_hold() -> None:
+    payload = build_universe_filing_archive_status(
+        prior_status={
+            "stage_ladder": {
+                "current_stage": 4,
+                "quiet_isolation_ok_streak": 4,
+                "current_caps": {
+                    "max_units": 32,
+                    "max_http_fetches": 128,
+                    "max_tickers_per_unit": 2,
+                    "max_bodies_per_ticker": 1,
+                },
+            }
+        },
+        pack_run={
+            "generated_at": "2026-11-28T22:05:00+00:00",
+            "run_id": "uap-off-ladder",
+            "outcome": "apply_complete",
+            "dry_run": False,
+            "gate": {"decision": "allow", "allowed": True},
+            "max_units": 40,
+            "capacity_isolation": {
+                "isolation_ok": True,
+                "shared_critical_path": False,
+                "fourth_equal_sprint_stream": False,
+            },
+            "assemble_caps": {"max_http_fetches": 128},
+        },
+        bottleneck={"errors": [], "bottlenecks": []},
+        now=datetime(2026, 11, 28, 22, 10, tzinfo=UTC),
+    )
+    assert payload["ceiling"]["stage"] == 4
+    assert payload["ceiling"]["max_units"] == 32
+    assert payload["ceiling"]["max_http_fetches"] == 128
+    assert payload["ceiling"]["raise_blocked"] is True
+    assert payload["ceiling"]["page"] == "#automation/archive"
+    assert payload["current_caps"]["max_units"] == 32
+    assert payload["next_widen_step"]["id"] == "ceiling_issue"
+    assert payload["issues"][0]["id"] == "off_ladder_run_caps"
+    assert payload["issues"][0]["lane"] == "heal"
+    assert payload["fixes_applied"][-1]["id"] == "off_ladder_run_caps"
+    assert payload["stage_ladder"]["quiet_isolation_ok_streak"] == 4
+
+
+def test_status_observe_issue_blocks_raise() -> None:
+    payload = build_universe_filing_archive_status(
+        prior_status={
+            "stage_ladder": {
+                "current_stage": 5,
+                "quiet_isolation_ok_streak": 4,
+                "current_caps": {
+                    "max_units": 64,
+                    "max_http_fetches": 256,
+                    "max_tickers_per_unit": 2,
+                    "max_bodies_per_ticker": 1,
+                },
+            }
+        },
+        pack_run={
+            "generated_at": "2026-11-28T22:05:00+00:00",
+            "run_id": "uap-observe",
+            "outcome": "apply_complete",
+            "dry_run": False,
+            "gate": {"decision": "allow", "allowed": True},
+            "max_units": 64,
+            "capacity_isolation": {
+                "isolation_ok": True,
+                "shared_critical_path": False,
+                "fourth_equal_sprint_stream": False,
+            },
+            "assemble_caps": {"max_http_fetches": 256},
+        },
+        bottleneck={
+            "errors": [],
+            "bottlenecks": [
+                {
+                    "kind": "dominant_stage",
+                    "summary": "Stage assemble used 80% of pass wall time",
+                }
+            ],
+        },
+        now=datetime(2026, 11, 28, 22, 10, tzinfo=UTC),
+    )
+    assert payload["ceiling"]["stage"] == 5
+    assert payload["ceiling"]["raise_blocked"] is True
+    assert payload["stage_ladder"]["promoted"] is False
+    assert payload["issues"][0]["lane"] == "observe"
+    assert payload["issues"][0]["auto_fixable"] is False
+    assert payload["fixes_applied"] == []
+    assert payload["next_widen_step"]["id"] == "ceiling_issue"
+
+
+def test_status_extends_ceiling_after_clean_streak() -> None:
+    payload = build_universe_filing_archive_status(
+        prior_status={
+            "stage_ladder": {
+                "current_stage": 5,
+                "quiet_isolation_ok_streak": 4,
+                "current_caps": {
+                    "max_units": 64,
+                    "max_http_fetches": 256,
+                    "max_tickers_per_unit": 2,
+                    "max_bodies_per_ticker": 1,
+                },
+            }
+        },
+        pack_run={
+            "generated_at": "2026-11-28T22:05:00+00:00",
+            "run_id": "uap-extend",
+            "outcome": "apply_complete",
+            "dry_run": False,
+            "gate": {"decision": "allow", "allowed": True},
+            "max_units": 64,
+            "capacity_isolation": {
+                "isolation_ok": True,
+                "shared_critical_path": False,
+                "fourth_equal_sprint_stream": False,
+            },
+            "assemble_caps": {"max_http_fetches": 256},
+        },
+        bottleneck={"errors": [], "bottlenecks": []},
+        now=datetime(2026, 11, 28, 22, 10, tzinfo=UTC),
+    )
+    assert payload["stage_ladder"]["promoted"] is True
+    assert payload["ceiling"]["stage"] == 6
+    assert payload["ceiling"]["max_units"] == 128
+    assert payload["ceiling"]["max_http_fetches"] == 512
+    assert payload["ceiling"]["quiet_streak"] == 0
+    assert payload["ceiling"]["raise_blocked"] is False
+    assert payload["issues"] == []
+
+
 def test_write_status_persists(tmp_path: Path) -> None:
     pack_path = tmp_path / "pack_run.json"
     bn_path = tmp_path / "bn.json"

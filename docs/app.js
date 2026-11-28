@@ -8628,7 +8628,7 @@ function renderLearningTracksPanel(data) {
   </section>`;
 }
 
-const AUTOMATION_SECTION_IDS = ["daily", "tracks", "human", "queue", "ops", "settings"];
+const AUTOMATION_SECTION_IDS = ["daily", "tracks", "human", "queue", "ops", "archive", "settings"];
 let automationSectionId = "daily";
 
 function normalizeAutomationSection(value) {
@@ -8639,6 +8639,7 @@ function normalizeAutomationSection(value) {
   if (key === "reconcile" || key === "health") return "ops";
   if (key === "config" || key === "achievements") return "settings";
   if (key === "hub" || key === "today") return "daily";
+  if (key === "cold-store" || key === "coldstore" || key === "filings") return "archive";
   if (AUTOMATION_SECTION_IDS.includes(key)) return key;
   return "daily";
 }
@@ -8666,6 +8667,15 @@ function automationIlluminationFor(sectionId, data) {
     const fresh = String(obs.surface_freshness || "");
     const attn =
       ["stale", "degraded", "missing", "lagging"].includes(fresh) || !!hint.attention;
+    return { new_info: false, attention: attn };
+  }
+  if (sectionId === "archive") {
+    const archive = (data && data.universe_filing_archive_status) || {};
+    const lastBadge = String(((archive.last_run || {}).badge) || "");
+    const issues = Array.isArray(archive.issues) ? archive.issues : [];
+    const blocked = !!((archive.ceiling || {}).raise_blocked);
+    const attn =
+      ["fail", "warn"].includes(lastBadge) || issues.length > 0 || blocked || !!hint.attention;
     return { new_info: false, attention: attn };
   }
   if (sectionId === "ops") {
@@ -8707,6 +8717,7 @@ function renderAutomationSubnav(activeId, data) {
     human: "Human",
     queue: "Queue",
     ops: "Ops",
+    archive: "Archive",
     settings: "Settings",
   };
   return `<nav class="paper-subnav analysis-subnav automation-subnav" aria-label="Automation sections">
@@ -8993,6 +9004,7 @@ function renderColdStoreArchiveStatusPanel(data) {
     <p class="small muted" style="margin-top:0">
       Quiet lane status (observe-only; no eng spray). ${runbook}
       · panel ${esc(fmtDate(status.generated_at))}
+      · <button type="button" class="btn" data-automation-section="archive">Archive page</button>
     </p>
     <div class="cold-store-archive-grid">
       <div class="setting-row">
@@ -9020,6 +9032,76 @@ function renderColdStoreArchiveStatusPanel(data) {
       </div>
     </div>
     ${errLine}
+  </section>`;
+}
+
+function renderArchiveIssueList(rows, emptyText) {
+  const items = Array.isArray(rows) ? rows : [];
+  if (!items.length) {
+    return `<p class="small muted">${esc(emptyText)}</p>`;
+  }
+  return `<ul class="cold-store-archive-list">${items
+    .map((item) => {
+      const lane = item && item.lane ? String(item.lane) : "";
+      const badge =
+        lane === "heal"
+          ? "badge-buy"
+          : lane === "observe"
+            ? "badge-watch"
+            : "badge-neutral";
+      const title = (item && (item.summary || item.id)) || "issue";
+      const when = item && item.at ? ` · ${esc(fmtDate(item.at))}` : "";
+      return `<li><span class="badge ${badge}">${esc(lane || "note")}</span> ${esc(String(title))}${when}</li>`;
+    })
+    .join("")}</ul>`;
+}
+
+function renderColdStoreArchivePage(data) {
+  const status = (data && data.universe_filing_archive_status) || null;
+  if (!status) {
+    return `<section class="automation-section automation-section-full cold-store-archive-page" id="cold-store-archive-page">
+      <h2>Cold-store archive</h2>
+      <p class="muted">Status not published yet — waits for the next nightly archive pack.</p>
+    </section>`;
+  }
+  const ceiling = status.ceiling || {};
+  const last = status.last_run || {};
+  const streak = ceiling.quiet_streak != null ? ceiling.quiet_streak : "—";
+  const required = ceiling.required_streak != null ? ceiling.required_streak : 5;
+  const units = ceiling.max_units != null ? ceiling.max_units : "—";
+  const fetches = ceiling.max_http_fetches != null ? ceiling.max_http_fetches : "—";
+  const nextUnits = ceiling.next_max_units != null ? ceiling.next_max_units : "—";
+  const nextFetches = ceiling.next_max_http_fetches != null ? ceiling.next_max_http_fetches : "—";
+  const blocked = ceiling.raise_blocked ? "held" : "clear";
+  const runbook = status.runbook
+    ? `<a href="${esc(status.runbook)}" target="_blank" rel="noopener">runbook</a>`
+    : "";
+  return `<section class="automation-section automation-section-full cold-store-archive-page" id="cold-store-archive-page">
+    <h2>Cold-store archive <span class="badge ${archiveStatusBadgeClass(last.badge)}">${esc(last.outcome || "missing")}</span></h2>
+    <p class="small muted" style="margin-top:0">
+      Nightly 22:00 Europe/London quiet pack. One documented ladder step after ${esc(String(required))} clean nights.
+      ${runbook}
+    </p>
+    <div class="cold-store-archive-grid">
+      <div class="setting-row">
+        <span class="setting-label">Last run</span>
+        <span class="setting-value small">${esc(fmtDate(last.at))} · ${esc(last.mode || "—")} · attempted ${esc(String(last.units_attempted ?? "—"))} / completed ${esc(String(last.units_completed ?? "—"))}</span>
+      </div>
+    </div>
+    <div class="cold-store-archive-grid">
+      <div class="setting-row">
+        <span class="setting-label">Current ceiling</span>
+        <span class="setting-value small">stage ${esc(String(ceiling.stage ?? "—"))} ${esc(ceiling.name || "")} · units≤${esc(String(units))} · http≤${esc(String(fetches))}</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Quiet streak</span>
+        <span class="setting-value small">${esc(String(streak))}/${esc(String(required))} clean nights · next stage ${esc(String(ceiling.next_stage ?? "—"))} (${esc(String(nextUnits))}/${esc(String(nextFetches))}) · ${esc(blocked)}</span>
+      </div>
+    </div>
+    <h3>Issues</h3>
+    ${renderArchiveIssueList(status.issues, "No open ceiling issues.")}
+    <h3>Fixes applied</h3>
+    ${renderArchiveIssueList(status.fixes_applied, "No cap heals on this ceiling.")}
   </section>`;
 }
 
@@ -10328,6 +10410,11 @@ function renderAutomation(data) {
       ${renderPrFixCommonIssuesPanel(data)}
       ${renderColdStoreArchiveStatusPanel(data)}
       ${renderUiReconcileTable(data)}
+    </div>
+    <div class="automation-section-pane" data-automation-pane="archive" ${
+      section === "archive" ? "" : "hidden"
+    }>
+      ${renderColdStoreArchivePage(data)}
     </div>
     <div class="automation-section-pane" data-automation-pane="settings" ${
       section === "settings" ? "" : "hidden"
