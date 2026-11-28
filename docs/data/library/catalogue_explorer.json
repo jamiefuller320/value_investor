@@ -7803,28 +7803,10 @@
     "VFPD_EQ",
     "VG80D_EQ",
     "VH2D_EQ",
-    "VIB3D_EQ"
+    "VIB3D_EQ",
+    "VIH1D_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UG6d_EQ",
-      "venue": "DE",
-      "yahoo": "UG6.DE",
-      "isin": "BMG7738W1064",
-      "name": "UG6",
-      "seconds": 5.291,
-      "outcome": "miss",
-      "at": "2026-11-28T16:41:43.937936+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.651
-      },
-      "screen_seconds": 3.651,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "UH9d_EQ",
       "venue": "DE",
@@ -8565,6 +8547,25 @@
       },
       "screen_seconds": 0.535,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VIH1d_EQ",
+      "venue": "DE",
+      "yahoo": "VIH1.DE",
+      "isin": "DE000A2YPDD0",
+      "name": "VIH1",
+      "seconds": 2.077,
+      "outcome": "miss",
+      "at": "2026-11-28T17:15:52.295684+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.614
+      },
+      "screen_seconds": 0.614,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93830,43 +93831,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T17:15:34.879910+00:00"
+    },
+    {
+      "t212_ticker": "VIH1d_EQ",
+      "yahoo": "VIH1.DE",
+      "name": "VIH1",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:15:52.295684+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VIB3d_EQ",
+    "t212_ticker": "VIH1d_EQ",
     "venue": "DE",
-    "yahoo": "VIB3.DE",
-    "isin": "DE0007657231",
-    "name": "VIB3",
-    "seconds": 2.517,
+    "yahoo": "VIH1.DE",
+    "isin": "DE000A2YPDD0",
+    "name": "VIH1",
+    "seconds": 2.077,
     "outcome": "miss",
-    "at": "2026-11-28T17:15:43.867320+00:00",
+    "at": "2026-11-28T17:15:52.295684+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.535
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.614
     },
-    "screen_seconds": 0.535,
-    "signal": "hold"
+    "screen_seconds": 0.614,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VIH1d_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:15:43.867320+00:00",
+  "updated_at": "2026-11-28T17:15:52.295684+00:00",
   "totals": {
-    "screened": 7802,
+    "screened": 7803,
     "signals": {
-      "buy": 2042,
+      "buy": 2043,
       "avoid": 1589,
       "hold": 1506,
       "insufficient_data": 2625,
       "strong_buy": 40
     },
-    "signals_n": 7802,
-    "screen_seconds_sum": 118404.08900000056,
-    "screen_seconds_n": 7802,
+    "signals_n": 7803,
+    "screen_seconds_sum": 118404.70300000056,
+    "screen_seconds_n": 7803,
     "outcomes": {
-      "miss": 3985,
+      "miss": 3986,
       "saved": 3817
     }
   },
