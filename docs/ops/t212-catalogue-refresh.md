@@ -104,11 +104,13 @@ Daily `collect_ops_findings` calls `check_t212_catalogue_freshness`:
 
 | Condition | Severity | Title |
 |-----------|----------|-------|
-| `fetched_at.json` age ≤ **14 days** | `info` | Trading 212 catalogue fresh |
-| Missing / unreadable meta or age **> 14 days** | `warn` | Trading 212 catalogue stale |
+| `fetched_at.json` age ≤ **14 days** | `info` | Trading 212 catalogue fresh | `auto_fixable=false` |
+| Missing / unreadable meta | `warn` | Trading 212 catalogue stale | `auto_fixable=false` — add the API secrets |
+| Age **> 14 days** and meta is present | `warn` | Trading 212 catalogue stale | `auto_fixable=true` — ops-monitor dispatches this workflow when no run is active |
 
-`auto_fixable=False` — human adds secrets or dispatches the workflow; no ingest/rememo
-spray from the finding alone. Listed in [ops-monitor.md](ops-monitor.md).
+The dispatch is read-only metadata. It does not place orders, rememo, or start a
+sprint. A soft-skip (secrets missing) leaves the warn for a human. Listed in
+[ops-monitor.md](ops-monitor.md).
 
 Human step when refresh never ran: add **`TRADING212_API_KEY`** and
 **`TRADING212_API_SECRET`** to repo secrets, then dispatch the workflow or wait for

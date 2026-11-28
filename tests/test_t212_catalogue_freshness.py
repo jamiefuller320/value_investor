@@ -65,6 +65,7 @@ def test_ops_findings_fresh_info() -> None:
     assert len(findings) == 1
     assert findings[0]["severity"] == "info"
     assert findings[0]["title"] == T212_CATALOGUE_FRESH_TITLE
+    assert findings[0]["auto_fixable"] is False
 
 
 def test_ops_findings_stale_warn() -> None:
@@ -79,12 +80,14 @@ def test_ops_findings_stale_warn() -> None:
     assert len(findings) == 1
     assert findings[0]["severity"] == "warn"
     assert findings[0]["title"] == T212_CATALOGUE_STALE_TITLE
+    assert findings[0]["auto_fixable"] is True
     assert "t212-catalogue-refresh.yml" in findings[0]["summary"]
 
 
 def test_ops_findings_missing_secrets_hint() -> None:
     findings = ops_findings_from_t212_catalogue_freshness({"status": "missing"})
     assert findings[0]["title"] == T212_CATALOGUE_STALE_TITLE
+    assert findings[0]["auto_fixable"] is False
     assert "TRADING212_API_KEY" in findings[0]["summary"]
     assert "TRADING212_API_SECRET" in findings[0]["summary"]
 

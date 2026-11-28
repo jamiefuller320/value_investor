@@ -635,6 +635,8 @@ def test_falling_behind_hook_is_inert_while_spend_is_off() -> None:
     assert behind is not None
     assert behind["title"] == TITLE_BEHIND
     assert behind["auto_fixable"] is False
+    assert "Signed exception" in behind["summary"]
+    assert "N138" in behind["summary"]
     exact = {
         "spend_enabled": True,
         "weeks": {"2026-W44": {"all_but_memo": 5, "skipped_budget": 1}},
@@ -659,7 +661,10 @@ def test_weekday_miss_and_refresh_findings(tmp_path: Path) -> None:
     assert all(row["auto_fixable"] is False for row in findings)
     refreshed = next(row for row in findings if row["title"] == TITLE_REFRESHED)
     assert "AAA.L" in refreshed["summary"]
-    assert "no rememo" in refreshed["summary"].lower() or "No rememo" in refreshed["summary"]
+    assert "Signed exception" in refreshed["summary"]
+    assert "memo_recent" in refreshed["summary"]
+    assert "N138" in refreshed["summary"]
+    assert refreshed["auto_fixable"] is False
 
     stale = dict(summary)
     stale["last_run_at"] = "2026-11-04T08:00:00+00:00"

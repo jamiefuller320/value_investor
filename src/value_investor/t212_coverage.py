@@ -532,12 +532,12 @@ def ops_findings_from_t212_catalogue_freshness(assessment: dict[str, Any]) -> li
             "title": T212_CATALOGUE_STALE_TITLE,
             "summary": (
                 f"Catalogue age {age} days (fetched {fetched}; limit {stale_after:g}d). "
-                f"Run {workflow} (Monday 05:00 UTC when secrets are present) or "
-                "ftse-library t212-catalogue && t212-overlay locally. "
+                f"Ops-monitor dispatches {workflow} when no run is active "
+                "(Monday 05:00 UTC otherwise). Read-only metadata; no orders. "
                 f"If the workflow soft-skips, add TRADING212_API_KEY / TRADING212_API_SECRET. "
                 f"See {runbook}."
             ),
-            "auto_fixable": False,
+            "auto_fixable": True,
         }
     ]
 

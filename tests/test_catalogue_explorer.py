@@ -6,9 +6,12 @@ import json
 import time
 from pathlib import Path
 
+import pytest
+
 from value_investor.catalogue_explorer import (
     CURSOR_EPOCH,
     VENUE_ORDER,
+    CatalogueStateUnreadable,
     complete_one,
     count_skipped_held,
     default_walk,
@@ -221,6 +224,19 @@ def test_ops_finding_is_info_and_not_auto_fixable(tmp_path: Path):
     assert "Screened 1" in found[0].summary
     assert "Buys handed off 0" in found[0].summary
     assert "Skips not recorded yet" in found[0].summary
+
+
+def test_unreadable_state_is_left_in_place(tmp_path: Path):
+    path = tmp_path / "catalogue_explorer.json"
+    path.write_text("{not json", encoding="utf-8")
+    found = check_catalogue_explorer(state_path=path)
+    assert found[0].title == "Catalogue explorer state unreadable"
+    assert found[0].severity == "warn"
+    assert found[0].auto_fixable is False
+    assert path.read_text(encoding="utf-8") == "{not json"
+    with pytest.raises(CatalogueStateUnreadable):
+        explore_one(tmp_path, instruments=_rows(), held=set(), fetch=lambda _row: {})
+    assert path.read_text(encoding="utf-8") == "{not json"
 
 
 def test_new_row_keeps_screen_seconds_and_signal(tmp_path: Path):

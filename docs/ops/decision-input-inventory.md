@@ -16,7 +16,7 @@
 | `overlay_bound` | A research verdict is present and `adjusted_signal` is set |
 | `memo_recent` | The memo's last activity (`updated_at`, else `created_at`) is within 21 days |
 
-The finding **FTSE decision-input utilization gap** warns only when the largest gap covers at least three names. A quiet result is `P1 green-enough`. It does not rememo.
+The finding **FTSE decision-input utilization gap** warns only when the largest gap covers at least three names. A quiet result is `P1 green-enough`. It does not rememo this holdings ∪ buy-tier gap (`auto_fixable=false`). The strategy-book job's signed exception (parts 1–3, the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189) is a separate job and is not this alert.
 
 ## Library buy-tier names
 
