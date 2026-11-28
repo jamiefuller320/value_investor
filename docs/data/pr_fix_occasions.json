@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-27T13:21:49.148230+00:00",
-  "occasion_count": 423,
+  "updated_at": "2026-11-28T16:33:55.935534+00:00",
+  "occasion_count": 424,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -7691,6 +7691,23 @@
       "failed_check_names": [],
       "notes": null,
       "details": {}
+    },
+    {
+      "id": "prf-20261128-001",
+      "recorded_at": "2026-11-28T16:33:55.935534+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "ops-monitor archive rows conflict with main",
+      "pr_number": 1492,
+      "branch": "cursor/cold-store-archive-ceiling-231e",
+      "title": "Raise the cold-store archive ceiling by the next ladder double",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1492",
+      "task_id": null,
+      "head_sha": "16c4b3edc04c25e1f16903c0fd553a54b3df6d0e",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "origin/main moved past c138349d1d. Changed in both: docs/ops/ops-monitor.md (conflict markers on the archive auto-widen and bottleneck rows), docs/ops/universe-filing-archive-pack.md, src/value_investor/ops_monitor.py. Main added quiet-window dispatch of the archive pack when the bottleneck review is stale.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -7943,7 +7960,7 @@
       },
       {
         "kind": "merge_conflict",
-        "count": 199
+        "count": 200
       },
       {
         "kind": "ci_and_merge",
@@ -7953,7 +7970,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 417
+        "count": 418
       },
       {
         "source": "traffic_controller",
