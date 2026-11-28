@@ -7818,28 +7818,10 @@
     "VTMD_EQ",
     "VTWRD_EQ",
     "VU1D_EQ",
-    "VULD_EQ"
+    "VULD_EQ",
+    "VVV3D_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UV3d_EQ",
-      "venue": "DE",
-      "yahoo": "UV3.DE",
-      "isin": "NO0012851874",
-      "name": "UV3",
-      "seconds": 86.015,
-      "outcome": "miss",
-      "at": "2026-11-28T16:52:34.240554+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.541
-      },
-      "screen_seconds": 84.541,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "UXXd_EQ",
       "venue": "DE",
@@ -8580,6 +8562,25 @@
       },
       "screen_seconds": 83.269,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VVV3d_EQ",
+      "venue": "DE",
+      "yahoo": "VVV3.DE",
+      "isin": "DE0005408686",
+      "name": "VVV3",
+      "seconds": 2.228,
+      "outcome": "miss",
+      "at": "2026-11-28T17:33:34.345233+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "strong_buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.626
+      },
+      "screen_seconds": 0.626,
+      "signal": "strong_buy"
     }
   ],
   "handoffs": [
@@ -93985,43 +93986,56 @@
         "error": null
       },
       "finished_at": "2026-11-28T17:23:52.223426+00:00"
+    },
+    {
+      "t212_ticker": "VVV3d_EQ",
+      "yahoo": "VVV3.DE",
+      "name": "VVV3",
+      "signal": "strong_buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:33:34.345233+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VULd_EQ",
+    "t212_ticker": "VVV3d_EQ",
     "venue": "DE",
-    "yahoo": "VUL.DE",
-    "isin": "AU0000066086",
-    "name": "VUL",
-    "seconds": 85.456,
+    "yahoo": "VVV3.DE",
+    "isin": "DE0005408686",
+    "name": "VVV3",
+    "seconds": 2.228,
     "outcome": "miss",
-    "at": "2026-11-28T17:33:23.165469+00:00",
+    "at": "2026-11-28T17:33:34.345233+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 83.269
+      "signal": "strong_buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.626
     },
-    "screen_seconds": 83.269,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.626,
+    "signal": "strong_buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "strong_buy",
+      "t212_ticker": "VVV3d_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:33:23.165469+00:00",
+  "updated_at": "2026-11-28T17:33:34.345233+00:00",
   "totals": {
-    "screened": 7817,
+    "screened": 7818,
     "signals": {
       "buy": 2043,
       "avoid": 1589,
       "hold": 1510,
       "insufficient_data": 2635,
-      "strong_buy": 40
+      "strong_buy": 41
     },
-    "signals_n": 7817,
-    "screen_seconds_sum": 119331.21700000059,
-    "screen_seconds_n": 7817,
+    "signals_n": 7818,
+    "screen_seconds_sum": 119331.84300000059,
+    "screen_seconds_n": 7818,
     "outcomes": {
-      "miss": 4000,
+      "miss": 4001,
       "saved": 3817
     }
   },
