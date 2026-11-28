@@ -126,4 +126,4 @@ Terms referenced in the owner brief list or sibling docs but **not** defined in-
 
 | Term | Notes |
 |------|-------|
-| L666 | Deferred idea “Plain-English owner brief and codename glossary” exists on branch `cursor/autonomy-readiness-review-567c` but not yet in `docs/deferred-ideas.json` on `main`; this page implements that idea. |
+| — | None open. |

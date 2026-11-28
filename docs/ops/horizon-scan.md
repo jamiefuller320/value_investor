@@ -23,7 +23,7 @@ ftse-defer list --fragments
 ftse-defer fragment-status frag-20260811-01 done   # promoted/resolved
 ```
 
-Fragments appear in [`deferred-review.md`](deferred-review.md) under **Open fragments**.
+Fragments appear in [`deferred-review.md`](../deferred-review.md) under **Open fragments**.
 A deterministic weeder drops near-duplicates and fragments already captured as
 open/done deferred ideas **before** the agent clusters what remains. Horizon
 scan may still suggest extra `DROP` / `PROMOTE` actions (`apply_fragments`
@@ -142,7 +142,7 @@ tasks `promoted`.
 
 ## Related
 
-- [`deferred-review.md`](deferred-review.md) — quarterly review of L/N items + fragments
+- [`deferred-review.md`](../deferred-review.md) — quarterly review of L/N items + fragments
 - [`primary-learning-track.md`](primary-learning-track.md) — stage 2b focus
-- [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) — north-star stages
+- [`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md) — north-star stages
 - Deferred **L119** (this module)
