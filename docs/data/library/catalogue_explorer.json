@@ -7801,28 +7801,10 @@
     "VBXD_EQ",
     "VEZD_EQ",
     "VFPD_EQ",
-    "VG80D_EQ"
+    "VG80D_EQ",
+    "VH2D_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UBKd_EQ",
-      "venue": "DE",
-      "yahoo": "UBK.DE",
-      "isin": "DE0005570808",
-      "name": "UBK",
-      "seconds": 2.512,
-      "outcome": "miss",
-      "at": "2026-11-28T16:41:19.932564+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.65,
-        "seconds": 0.586
-      },
-      "screen_seconds": 0.586,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "UCA1d_EQ",
       "venue": "DE",
@@ -8563,6 +8545,25 @@
       },
       "screen_seconds": 0.519,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VH2d_EQ",
+      "venue": "DE",
+      "yahoo": "VH2.DE",
+      "isin": "DE000A255F11",
+      "name": "VH2",
+      "seconds": 2.077,
+      "outcome": "miss",
+      "at": "2026-11-28T17:15:34.879910+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.655
+      },
+      "screen_seconds": 0.655,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93820,43 +93821,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T17:13:45.218106+00:00"
+    },
+    {
+      "t212_ticker": "VH2d_EQ",
+      "yahoo": "VH2.DE",
+      "name": "VH2",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:15:34.879910+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VG80d_EQ",
+    "t212_ticker": "VH2d_EQ",
     "venue": "DE",
-    "yahoo": "VG80.DE",
-    "isin": "DE000A40ZUV2",
-    "name": "VG80",
-    "seconds": 2.11,
+    "yahoo": "VH2.DE",
+    "isin": "DE000A255F11",
+    "name": "VH2",
+    "seconds": 2.077,
     "outcome": "miss",
-    "at": "2026-11-28T17:15:26.281701+00:00",
+    "at": "2026-11-28T17:15:34.879910+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.75,
-      "seconds": 0.519
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.655
     },
-    "screen_seconds": 0.519,
-    "signal": "hold"
+    "screen_seconds": 0.655,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VH2d_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:15:26.281701+00:00",
+  "updated_at": "2026-11-28T17:15:34.879910+00:00",
   "totals": {
-    "screened": 7800,
+    "screened": 7801,
     "signals": {
-      "buy": 2041,
+      "buy": 2042,
       "avoid": 1589,
       "hold": 1505,
       "insufficient_data": 2625,
       "strong_buy": 40
     },
-    "signals_n": 7800,
-    "screen_seconds_sum": 118402.89900000056,
-    "screen_seconds_n": 7800,
+    "signals_n": 7801,
+    "screen_seconds_sum": 118403.55400000056,
+    "screen_seconds_n": 7801,
     "outcomes": {
-      "miss": 3983,
+      "miss": 3984,
       "saved": 3817
     }
   },
