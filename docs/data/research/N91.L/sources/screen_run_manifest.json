@@ -1,48 +1,89 @@
 {
   "ticker": "N91.L",
-  "run_at": "2026-09-02T10:22:48.084715+00:00",
-  "attached_at": "2026-09-02T10:39:36.865366+00:00",
-  "history_run_path": "docs/data/history/run_20260902_102248.json.gz",
-  "history_models_path": "docs/data/history/models_20260902_102248.json.gz",
+  "run_at": "2026-11-25T10:27:37.796545+00:00",
+  "attached_at": "2026-11-28T20:55:40.871668+00:00",
+  "history_run_path": "docs/data/history/run_20261125_102737.json.gz",
+  "history_models_path": "docs/data/history/models_20261125_102737.json.gz",
   "universe_meta": {
     "company_count": 248,
     "signal_counts": {
-      "buy": 32,
-      "strong_buy": 14,
-      "hold": 159,
-      "avoid": 43
+      "strong_buy": 18,
+      "buy": 51,
+      "hold": 117,
+      "avoid": 62
     },
-    "universe": "ftse350"
+    "strong_buy_count": 18,
+    "universe": "ftse350",
+    "universe_label": "FTSE 350",
+    "excluded_investment_vehicles": 102,
+    "include_investment_trusts": false,
+    "screen_trusts": true,
+    "trust_count": 102,
+    "trust_signal_counts": {
+      "strong_buy": 20,
+      "buy": 33,
+      "hold": 45,
+      "avoid": 4
+    },
+    "broker_overlay": "trading212",
+    "t212_overlay": true,
+    "ii_overlay": true,
+    "unavailable_watch_count": 0
   },
   "ticker_signal": {
     "ticker": "N91.L",
     "signal": "buy",
-    "conviction_score": 0.3482,
+    "conviction_score": 0.308,
     "data_quality_score": 1.0,
     "name": "Ninety One Group",
     "sector": "Financial Services",
-    "timing_signal": "neutral",
-    "timing_score": 0.5,
-    "action_note": "Buy — neutral timing",
+    "timing_signal": "accumulate",
+    "timing_score": 0.75,
+    "action_note": "Buy — favourable entry timing",
     "models_passed": 13.0,
-    "weighted_model_score": 0.6553727272727272,
-    "research_verdict": null,
+    "weighted_model_score": 0.6792636363636363,
+    "research_verdict": "accumulate",
     "adjusted_signal": "buy",
-    "research_as_of": null,
-    "signal_trend": "new",
+    "research_as_of": "2026-11-07T19:46:54.313252+00:00",
+    "research_confidence": 0.64,
+    "fcf_basis_overlay": false,
+    "media_cyclical_thin_fcf_overlay": false,
+    "advertising_revenue_share": NaN,
+    "dividend_sustainability_overlay": false,
+    "statutory_fcf_moat_leverage_overlay": false,
+    "interim_dividend_cut_flagged": false,
+    "interim_dividend_cut_pct": NaN,
+    "interim_quality_overlay": false,
+    "earnings_basis_overlay": false,
+    "interim_eps_decline_pct": NaN,
+    "adjusted_eps_growth_pct": NaN,
+    "yahoo_normalized_income_growth_pct": 0.0038415784903182803,
+    "signal_trend": "improving",
     "weeks_at_signal": 1,
-    "passed_families": "cheapness,quality,dividend,garp,risk",
-    "price_vs_sma200_pct": -0.06603884469908283,
-    "core_order": "limit",
-    "core_limit": 205.72,
-    "core_allocation_pct": 0.6,
-    "tactical_limit": 197.41,
-    "tactical_allocation_pct": 0.4,
-    "tactical_stop_loss": 185.44,
-    "tactical_take_profit": 215.46,
-    "trade_plan_summary": "Trade plan: core 60% limit £205.72; tactical 40% limit £197.41; tactical stop £185.44, target £215.46.",
-    "atr_14": 7.9677,
-    "volume_ratio_20": 0.4466
+    "passed_families": "cheapness,quality,dividend,risk",
+    "price_vs_sma200_pct": -0.24520294825742048,
+    "core_order": "market",
+    "core_limit": NaN,
+    "core_allocation_pct": 0.75,
+    "tactical_limit": 154.56,
+    "tactical_allocation_pct": 0.25,
+    "tactical_stop_loss": 145.19,
+    "tactical_take_profit": 199.15,
+    "trade_plan_summary": "Trade plan: core 75% at market (~£162.70); tactical 25% limit £154.56; tactical stop £145.19, target £199.15.",
+    "atr_14": 7.9545,
+    "volume_ratio_20": 0.2688,
+    "operating_cashflow": 172400000.0,
+    "operating_cashflow_gross": NaN,
+    "fcf_dividend_coverage_gross": NaN,
+    "fcf_dividend_coverage_net": 1.4398954703832754,
+    "fcf_definition_divergence": false,
+    "fcf_divergence_flagged": false,
+    "fcf_dividend_coverage": null,
+    "research_prompts": [],
+    "fcf_three_way_conviction_overlay": false,
+    "profit_to_cash_current_pct": NaN,
+    "profit_to_cash_prior_pct": NaN,
+    "profit_to_cash_yoy_decline_pp": NaN
   },
   "ticker_models": [
     {
@@ -73,25 +114,25 @@
       "ticker": "N91.L",
       "model_id": "deep_value",
       "passed": false,
-      "score": 0.0
+      "score": 0.5
     },
     {
       "ticker": "N91.L",
       "model_id": "earnings_yield",
       "passed": true,
-      "score": 0.6817
+      "score": 0.8195
     },
     {
       "ticker": "N91.L",
       "model_id": "fcf_yield",
       "passed": true,
-      "score": 0.7899
+      "score": 1.0
     },
     {
       "ticker": "N91.L",
       "model_id": "low_pe_high_yield",
-      "passed": false,
-      "score": 0.5
+      "passed": true,
+      "score": 1.0
     },
     {
       "ticker": "N91.L",
@@ -102,8 +143,8 @@
     {
       "ticker": "N91.L",
       "model_id": "neff_pegy",
-      "passed": true,
-      "score": 0.9808
+      "passed": false,
+      "score": 0.0
     },
     {
       "ticker": "N91.L",
@@ -127,7 +168,7 @@
       "ticker": "N91.L",
       "model_id": "high_dividend",
       "passed": true,
-      "score": 0.9491
+      "score": 0.915
     },
     {
       "ticker": "N91.L",
@@ -139,19 +180,19 @@
       "ticker": "N91.L",
       "model_id": "magic_formula",
       "passed": true,
-      "score": 0.7686
+      "score": 0.7953
     },
     {
       "ticker": "N91.L",
       "model_id": "acquirers_multiple",
       "passed": true,
-      "score": 0.729
+      "score": 0.7844
     },
     {
       "ticker": "N91.L",
       "model_id": "dreman_contrarian",
       "passed": true,
-      "score": 0.7038
+      "score": 0.7503
     },
     {
       "ticker": "N91.L",
@@ -163,7 +204,7 @@
       "ticker": "N91.L",
       "model_id": "composite_value",
       "passed": false,
-      "score": 0.543
+      "score": 0.607
     },
     {
       "ticker": "N91.L",
