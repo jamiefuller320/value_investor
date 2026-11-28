@@ -7795,28 +7795,10 @@
     "V71D_EQ",
     "VALXD_EQ",
     "VAR1D_EQ",
-    "VATD_EQ"
+    "VATD_EQ",
+    "VBKD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "U6Nd_EQ",
-      "venue": "DE",
-      "yahoo": "U6N.DE",
-      "isin": "BMG6904D1083",
-      "name": "U6N",
-      "seconds": 5.013,
-      "outcome": "miss",
-      "at": "2026-11-28T16:40:16.681265+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.508
-      },
-      "screen_seconds": 3.508,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "U6Zd_EQ",
       "venue": "DE",
@@ -8557,6 +8539,25 @@
       },
       "screen_seconds": 84.514,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VBKd_EQ",
+      "venue": "DE",
+      "yahoo": "VBK.DE",
+      "isin": "DE000A0JL9W6",
+      "name": "VBK",
+      "seconds": 2.111,
+      "outcome": "miss",
+      "at": "2026-11-28T17:10:31.012596+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.573
+      },
+      "screen_seconds": 0.573,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93798,43 +93799,56 @@
         "error": null
       },
       "finished_at": "2026-11-28T17:01:11.788657+00:00"
+    },
+    {
+      "t212_ticker": "VBKd_EQ",
+      "yahoo": "VBK.DE",
+      "name": "VBK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:10:31.012596+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VATd_EQ",
+    "t212_ticker": "VBKd_EQ",
     "venue": "DE",
-    "yahoo": "VAT.DE",
-    "isin": "CH0014786500",
-    "name": "VAT",
-    "seconds": 86.074,
+    "yahoo": "VBK.DE",
+    "isin": "DE000A0JL9W6",
+    "name": "VBK",
+    "seconds": 2.111,
     "outcome": "miss",
-    "at": "2026-11-28T17:10:22.151335+00:00",
+    "at": "2026-11-28T17:10:31.012596+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.514
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.573
     },
-    "screen_seconds": 84.514,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.573,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VBKd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:10:22.151335+00:00",
+  "updated_at": "2026-11-28T17:10:31.012596+00:00",
   "totals": {
-    "screened": 7794,
+    "screened": 7795,
     "signals": {
-      "buy": 2039,
+      "buy": 2040,
       "avoid": 1589,
       "hold": 1504,
       "insufficient_data": 2622,
       "strong_buy": 40
     },
-    "signals_n": 7794,
-    "screen_seconds_sum": 118147.74700000056,
-    "screen_seconds_n": 7794,
+    "signals_n": 7795,
+    "screen_seconds_sum": 118148.32000000056,
+    "screen_seconds_n": 7795,
     "outcomes": {
-      "miss": 3977,
+      "miss": 3978,
       "saved": 3817
     }
   },
