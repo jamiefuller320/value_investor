@@ -8055,28 +8055,10 @@
     "BP.AL_EQ",
     "BP.BL_EQ",
     "BPCRL_EQ",
-    "BPML1_EQ"
+    "BPML1_EQ",
+    "BRCKL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BCIl_EQ",
-      "venue": "LSE",
-      "yahoo": "BCI.L",
-      "isin": "GB0003463287",
-      "name": "CTUK",
-      "seconds": 85.413,
-      "outcome": "miss",
-      "at": "2026-11-28T19:26:19.030677+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.413
-      },
-      "screen_seconds": 85.413,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BEEl_EQ",
       "venue": "LSE",
@@ -8817,6 +8799,25 @@
       },
       "screen_seconds": 1.168,
       "signal": "buy"
+    },
+    {
+      "t212_ticker": "BRCKl_EQ",
+      "venue": "LSE",
+      "yahoo": "BRCK.L",
+      "isin": "GB00BK63S759",
+      "name": "BRCK",
+      "seconds": 0.983,
+      "outcome": "miss",
+      "at": "2026-11-28T19:50:56.324202+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.95,
+        "seconds": 0.983
+      },
+      "screen_seconds": 0.983,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -95786,45 +95787,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "BPMl1_EQ",
+    "t212_ticker": "BRCKl_EQ",
     "venue": "LSE",
-    "yahoo": "BPM.L",
-    "isin": "GB00B0XLRJ79",
-    "name": "BPM",
-    "seconds": 1.168,
+    "yahoo": "BRCK.L",
+    "isin": "GB00BK63S759",
+    "name": "BRCK",
+    "seconds": 0.983,
     "outcome": "miss",
-    "at": "2026-11-28T19:50:46.082219+00:00",
+    "at": "2026-11-28T19:50:56.324202+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "buy",
-      "fits": true,
-      "data_quality_score": 0.9,
-      "seconds": 1.168
+      "signal": "avoid",
+      "fits": false,
+      "data_quality_score": 0.95,
+      "seconds": 0.983
     },
-    "screen_seconds": 1.168,
-    "signal": "buy",
-    "handoff": {
-      "status": "pending",
-      "signal": "buy",
-      "t212_ticker": "BPMl1_EQ"
-    }
+    "screen_seconds": 0.983,
+    "signal": "avoid"
   },
-  "updated_at": "2026-11-28T19:50:46.082219+00:00",
+  "updated_at": "2026-11-28T19:50:56.324202+00:00",
   "totals": {
-    "screened": 8054,
+    "screened": 8055,
     "signals": {
       "buy": 2091,
-      "avoid": 1625,
+      "avoid": 1626,
       "hold": 1538,
       "insufficient_data": 2759,
       "strong_buy": 41
     },
-    "signals_n": 8054,
-    "screen_seconds_sum": 124547.45800000048,
-    "screen_seconds_n": 8054,
+    "signals_n": 8055,
+    "screen_seconds_sum": 124548.44100000047,
+    "screen_seconds_n": 8055,
     "outcomes": {
-      "miss": 4237,
+      "miss": 4238,
       "saved": 3817
     }
   },
