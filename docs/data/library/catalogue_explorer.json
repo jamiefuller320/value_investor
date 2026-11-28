@@ -7942,28 +7942,10 @@
     "AHTL_EQ",
     "AICL_EQ",
     "AIEAL_EQ",
-    "AIEL_EQ"
+    "AIEL_EQ",
+    "AIREL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "1SNl_EQ",
-      "venue": "LSE",
-      "yahoo": "1SN.L",
-      "isin": "GB00BNR45554",
-      "name": "1SN",
-      "seconds": 0.998,
-      "outcome": "miss",
-      "at": "2026-11-28T18:36:14.270832+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.998
-      },
-      "screen_seconds": 0.998,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "4BBl_EQ",
       "venue": "LSE",
@@ -8704,6 +8686,25 @@
       },
       "screen_seconds": 1.055,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "AIREl_EQ",
+      "venue": "LSE",
+      "yahoo": "AIRE.L",
+      "isin": "GB00BDVK7088",
+      "name": "AIRE",
+      "seconds": 0.982,
+      "outcome": "miss",
+      "at": "2026-11-28T18:43:40.249739+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.982
+      },
+      "screen_seconds": 0.982,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94404,43 +94405,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:43:19.989069+00:00"
+    },
+    {
+      "t212_ticker": "AIREl_EQ",
+      "yahoo": "AIRE.L",
+      "name": "AIRE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:43:40.249739+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AIEl_EQ",
+    "t212_ticker": "AIREl_EQ",
     "venue": "LSE",
-    "yahoo": "AIE.L",
-    "isin": "GB00BF50VS41",
-    "name": "AIE",
-    "seconds": 1.055,
+    "yahoo": "AIRE.L",
+    "isin": "GB00BDVK7088",
+    "name": "AIRE",
+    "seconds": 0.982,
     "outcome": "miss",
-    "at": "2026-11-28T18:43:30.147897+00:00",
+    "at": "2026-11-28T18:43:40.249739+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.5,
-      "seconds": 1.055
+      "seconds": 0.982
     },
-    "screen_seconds": 1.055,
-    "signal": "hold"
+    "screen_seconds": 0.982,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AIREl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:43:30.147897+00:00",
+  "updated_at": "2026-11-28T18:43:40.249739+00:00",
   "totals": {
-    "screened": 7941,
+    "screened": 7942,
     "signals": {
-      "buy": 2056,
+      "buy": 2057,
       "avoid": 1602,
       "hold": 1524,
       "insufficient_data": 2718,
       "strong_buy": 41
     },
-    "signals_n": 7941,
-    "screen_seconds_sum": 121643.78900000046,
-    "screen_seconds_n": 7941,
+    "signals_n": 7942,
+    "screen_seconds_sum": 121644.77100000046,
+    "screen_seconds_n": 7942,
     "outcomes": {
-      "miss": 4124,
+      "miss": 4125,
       "saved": 3817
     }
   },
