@@ -7984,28 +7984,10 @@
     "ARTL_EQ",
     "ASAIL_EQ",
     "ASEIL_EQ",
-    "ASLIL_EQ"
+    "ASLIL_EQ",
+    "ASLL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AJOTl_EQ",
-      "venue": "LSE",
-      "yahoo": "AJOT.L",
-      "isin": "GB00BD6H5D36",
-      "name": "AJOT",
-      "seconds": 1.05,
-      "outcome": "miss",
-      "at": "2026-11-28T18:45:25.407379+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.4,
-        "seconds": 1.05
-      },
-      "screen_seconds": 1.05,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ALBAl_EQ",
       "venue": "LSE",
@@ -8746,6 +8728,25 @@
       },
       "screen_seconds": 1.199,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ASLl_EQ",
+      "venue": "LSE",
+      "yahoo": "ASL.L",
+      "isin": "GB0000066554",
+      "name": "ASL",
+      "seconds": 1.105,
+      "outcome": "miss",
+      "at": "2026-11-28T19:05:11.707373+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.105
+      },
+      "screen_seconds": 1.105,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94686,43 +94687,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:02:37.133943+00:00"
+    },
+    {
+      "t212_ticker": "ASLl_EQ",
+      "yahoo": "ASL.L",
+      "name": "ASL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:05:11.707373+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ASLIl_EQ",
+    "t212_ticker": "ASLl_EQ",
     "venue": "LSE",
-    "yahoo": "ASLI.L",
-    "isin": "GB00BD9PXH49",
-    "name": "ASLI",
-    "seconds": 1.199,
+    "yahoo": "ASL.L",
+    "isin": "GB0000066554",
+    "name": "ASL",
+    "seconds": 1.105,
     "outcome": "miss",
-    "at": "2026-11-28T19:04:54.119047+00:00",
+    "at": "2026-11-28T19:05:11.707373+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 1.199
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.105
     },
-    "screen_seconds": 1.199,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.105,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ASLl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:04:54.119047+00:00",
+  "updated_at": "2026-11-28T19:05:11.707373+00:00",
   "totals": {
-    "screened": 7983,
+    "screened": 7984,
     "signals": {
-      "buy": 2069,
+      "buy": 2070,
       "avoid": 1612,
       "hold": 1528,
       "insufficient_data": 2733,
       "strong_buy": 41
     },
-    "signals_n": 7983,
-    "screen_seconds_sum": 122531.78300000046,
-    "screen_seconds_n": 7983,
+    "signals_n": 7984,
+    "screen_seconds_sum": 122532.88800000046,
+    "screen_seconds_n": 7984,
     "outcomes": {
-      "miss": 4166,
+      "miss": 4167,
       "saved": 3817
     }
   },
