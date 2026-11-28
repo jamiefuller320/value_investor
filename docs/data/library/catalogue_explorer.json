@@ -7707,28 +7707,10 @@
     "TEGD_EQ",
     "TEQD_EQ",
     "TGCD_EQ",
-    "TGE1D_EQ"
+    "TGE1D_EQ",
+    "TGHND_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SSM1d_EQ",
-      "venue": "DE",
-      "yahoo": "SSM1.DE",
-      "isin": "JP3405400007",
-      "name": "SSM1",
-      "seconds": 85.527,
-      "outcome": "miss",
-      "at": "2026-11-28T14:55:23.009546+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.474
-      },
-      "screen_seconds": 84.474,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ST5d_EQ",
       "venue": "DE",
@@ -8469,6 +8451,25 @@
       },
       "screen_seconds": 3.664,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "TGHNd_EQ",
+      "venue": "DE",
+      "yahoo": "TGHN.DE",
+      "isin": "LU1618151879",
+      "name": "TGHN",
+      "seconds": 2.11,
+      "outcome": "miss",
+      "at": "2026-11-28T16:31:07.033667+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.631
+      },
+      "screen_seconds": 0.631,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93250,43 +93251,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T14:55:45.307243+00:00"
+    },
+    {
+      "t212_ticker": "TGHNd_EQ",
+      "yahoo": "TGHN.DE",
+      "name": "TGHN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T16:31:07.033667+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TGE1d_EQ",
+    "t212_ticker": "TGHNd_EQ",
     "venue": "DE",
-    "yahoo": "TGE1.DE",
-    "isin": "CH0276837694",
-    "name": "TGE1",
-    "seconds": 5.117,
+    "yahoo": "TGHN.DE",
+    "isin": "LU1618151879",
+    "name": "TGHN",
+    "seconds": 2.11,
     "outcome": "miss",
-    "at": "2026-11-28T16:30:58.222997+00:00",
+    "at": "2026-11-28T16:31:07.033667+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.664
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.631
     },
-    "screen_seconds": 3.664,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.631,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TGHNd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T16:30:58.222997+00:00",
+  "updated_at": "2026-11-28T16:31:07.033667+00:00",
   "totals": {
-    "screened": 7706,
+    "screened": 7707,
     "signals": {
-      "buy": 2031,
+      "buy": 2032,
       "avoid": 1579,
       "hold": 1500,
       "insufficient_data": 2556,
       "strong_buy": 40
     },
-    "signals_n": 7706,
-    "screen_seconds_sum": 116520.3250000005,
-    "screen_seconds_n": 7706,
+    "signals_n": 7707,
+    "screen_seconds_sum": 116520.9560000005,
+    "screen_seconds_n": 7707,
     "outcomes": {
-      "miss": 3889,
+      "miss": 3890,
       "saved": 3817
     }
   },
