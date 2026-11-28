@@ -277,11 +277,11 @@ def _memo_at_by_ticker_from_docs(docs: list) -> dict[str, str]:
 
 
 def _default_paper_holdings() -> set[str]:
-    """Primary-track paper holdings for Sunday rememo ranking (empty if unavailable)."""
+    """P1 holdings (strategy-book opens ∪ primary paper fund) for rememo ranking."""
     try:
-        from value_investor.decision_input_inventory import load_paper_holdings
+        from value_investor.decision_input_inventory import load_p1_holdings
 
-        return load_paper_holdings()
+        return load_p1_holdings()
     except Exception:  # noqa: BLE001
         return set()
 

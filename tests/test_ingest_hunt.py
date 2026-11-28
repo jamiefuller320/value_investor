@@ -86,7 +86,7 @@ def test_workflow_ceilings_and_timeouts_are_unchanged():
     assert "should_run', 'false'" not in sprint_2
 
 
-def test_priority_is_holdings_then_open_strategy_names():
+def test_priority_is_open_strategy_names_then_holdings():
     names = build_priority_names(
         holdings=["GSK.L", "BARC.L"],
         episodes=[
@@ -118,10 +118,11 @@ def test_priority_is_holdings_then_open_strategy_names():
             },
         ],
     )
-    assert [item["ticker"] for item in names] == ["BARC.L", "GSK.L", "AAPL"]
-    assert [item["source"] for item in names] == ["holding", "holding", "strategy_open"]
-    assert names[0]["market"] == "ftse350"
-    assert names[2]["market"] == "sp500"
+    assert [item["ticker"] for item in names] == ["AAPL", "BARC.L", "GSK.L"]
+    assert [item["source"] for item in names] == ["strategy_open", "strategy_open", "holding"]
+    assert names[0]["market"] == "sp500"
+    assert names[1]["market"] == "ftse350"
+    assert names[2]["market"] == "ftse350"
 
 
 def test_fresh_coverage_is_not_fetched():

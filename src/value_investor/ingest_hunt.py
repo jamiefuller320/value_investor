@@ -124,7 +124,7 @@ def build_priority_names(
     holdings: list[str] | set[str],
     episodes: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Holdings first, then filled strategy-book opens that are not holdings."""
+    """Filled strategy-book opens first (P1 rank 1), then feeder paper holdings."""
     strategy_market: dict[str, str] = {}
     for episode in episodes:
         if not isinstance(episode, dict) or not _open_episode(episode):
@@ -133,21 +133,20 @@ def build_priority_names(
         market = str(episode.get("market") or "").strip()
         if ticker and market:
             strategy_market.setdefault(ticker, market)
-    names: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    names: list[dict[str, Any]] = [
+        {"ticker": ticker, "market": market, "source": "strategy_open"}
+        for ticker, market in sorted(strategy_market.items())
+    ]
+    seen = set(strategy_market)
     for ticker in sorted({str(item).strip().upper() for item in holdings if str(item).strip()}):
-        market = market_for_holding(ticker, strategy_market.get(ticker))
+        if ticker in seen:
+            continue
+        market = market_for_holding(ticker)
         if not market:
             continue
         names.append({"ticker": ticker, "market": market, "source": "holding"})
         seen.add(ticker)
-    opens = [
-        {"ticker": ticker, "market": market, "source": "strategy_open"}
-        for ticker, market in strategy_market.items()
-        if ticker not in seen
-    ]
-    opens.sort(key=lambda item: item["ticker"])
-    return names + opens
+    return names
 
 
 def _loop_batch(state: dict[str, Any]) -> dict[str, Any]:

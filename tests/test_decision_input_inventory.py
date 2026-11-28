@@ -434,3 +434,67 @@ def test_default_holdings_follow_assessment_model_primary(tmp_path: Path):
     )
     assert primary_paper_track_dir(root) == root / "ai_judgment_fair"
     assert load_paper_holdings(primary_paper_fund_path(root)) == {"NEW.L"}
+
+
+def test_strategy_book_open_positions_join_p1_holdings(tmp_path: Path):
+    from value_investor.decision_input_inventory import (
+        load_p1_holdings,
+        load_strategy_book_open_tickers,
+    )
+
+    data = tmp_path / "data"
+    data.mkdir()
+    latest = data / "latest.json"
+    latest.write_text(json.dumps({"reports": []}), encoding="utf-8")
+    fund = tmp_path / "automated_fund.json"
+    _write_fund(fund, ["FEED.L"])
+
+    def episode(ticker: str, **extra: object) -> dict[str, object]:
+        row: dict[str, object] = {
+            "ticker": ticker,
+            "market": "ftse350",
+            "column": "primary",
+            "status": "open",
+            "fill_session": "2026-11-12",
+            "exit_session": None,
+        }
+        row.update(extra)
+        return row
+
+    book = data / "strategy_book_observe.json"
+    book.write_text(
+        json.dumps(
+            {
+                "episodes": [
+                    episode("BOOK.L"),
+                    episode("FEED.L"),
+                    episode("CTRL.L", column="buy_on_signal"),
+                    episode("SHUT.L", status="closed", exit_session="2026-11-20"),
+                    episode("WAIT.L", fill_session=None),
+                    episode("AAPL", market="sp500"),
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert load_strategy_book_open_tickers(book) == {"BOOK.L", "FEED.L"}
+    assert load_p1_holdings(fund, strategy_book_path=book) == {"BOOK.L", "FEED.L"}
+
+    payload = run_decision_input_inventory(
+        latest_path=latest,
+        research_root=tmp_path / "research",
+        memo_dir=tmp_path / "memos",
+        paper_fund_path=fund,
+        store_path=tmp_path / "store.json",
+        persist=False,
+    )
+
+    assert payload["strategy_book_holdings"] == ["BOOK.L", "FEED.L"]
+    assert payload["holdings"] == ["BOOK.L", "FEED.L"]
+    assert payload["summary"]["strategy_book_count"] == 2
+    by = {row["ticker"]: row for row in payload["rows"]}
+    assert by["BOOK.L"]["in_strategy_book"] is True
+    assert by["BOOK.L"]["in_holdings"] is True
+    assert by["FEED.L"]["in_strategy_book"] is True
+    assert "strategy-book=2" in format_decision_input_summary(payload)

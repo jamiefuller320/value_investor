@@ -5,6 +5,11 @@ which FTSE held and buy-tier names still lack bound FCF basis, overlay bind,
 or a sufficiently recent memo — is P1 still the bottleneck vs judgment on
 rich inputs?
 
+"Holdings" is P1 rank 1: the strategy book's open FTSE primary positions
+(``strategy_book_observe.json``) plus the assessment-model primary paper fund,
+a feeder book. Non-UK strategy-book names are scored in
+``library_decision_input_inventory.json``.
+
 ``memo_recent`` / ``memo_at`` use last memo activity (``updated_at``), so a
 Sunday holdings-first rememo can clear the utilization clock without rewriting
 first-memo ``created_at``.
@@ -33,6 +38,10 @@ DEFAULT_RESEARCH_ROOT = Path("docs/data/research")
 DEFAULT_MEMO_DIR = Path("docs/research")
 DEFAULT_PAPER_ROOT = Path("docs/data/paper_automation")
 DEFAULT_STORE_PATH = Path("docs/data/decision_input_inventory.json")
+STRATEGY_BOOK_STORE_FILENAME = "strategy_book_observe.json"
+DEFAULT_STRATEGY_BOOK_PATH = Path("docs/data") / STRATEGY_BOOK_STORE_FILENAME
+STRATEGY_BOOK_PRIMARY_COLUMN = "primary"
+STRATEGY_BOOK_FTSE_MARKET = "ftse350"
 
 SCHEMA_VERSION = 1
 DEFAULT_MEMO_MAX_AGE_DAYS = 21
@@ -102,6 +111,50 @@ def load_paper_holdings(path: Path | None = None) -> set[str]:
     return out
 
 
+def load_strategy_book_open_tickers(
+    path: Path | None = None,
+    *,
+    market: str = STRATEGY_BOOK_FTSE_MARKET,
+) -> set[str]:
+    """Tickers the strategy book holds: filled, unexited primary episodes in ``market``."""
+    path = Path(path) if path is not None else DEFAULT_STRATEGY_BOOK_PATH
+    if not path.exists():
+        return set()
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return set()
+    if not isinstance(payload, dict):
+        return set()
+    out: set[str] = set()
+    for episode in payload.get("episodes") or []:
+        if not isinstance(episode, dict):
+            continue
+        if episode.get("column") != STRATEGY_BOOK_PRIMARY_COLUMN:
+            continue
+        if str(episode.get("status") or "") != "open" or episode.get("exit_session"):
+            continue
+        if not episode.get("fill_session"):
+            continue
+        if str(episode.get("market") or "") != market:
+            continue
+        token = str(episode.get("ticker") or "").strip().upper()
+        if token:
+            out.add(token)
+    return out
+
+
+def load_p1_holdings(
+    paper_fund_path: Path | None = None,
+    *,
+    strategy_book_path: Path | None = None,
+) -> set[str]:
+    """P1 rank-1 FTSE names: strategy-book open positions ∪ feeder paper-fund holdings."""
+    return load_strategy_book_open_tickers(strategy_book_path) | load_paper_holdings(
+        paper_fund_path
+    )
+
+
 def _load_latest_reports(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
@@ -142,6 +195,7 @@ class DecisionInputRow:
     filings_total: int = 0
     filings_with_body: int = 0
     has_index: bool = False
+    in_strategy_book: bool = False
     gaps: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -150,6 +204,7 @@ class DecisionInputRow:
             "name": self.name,
             "in_buy_tier": self.in_buy_tier,
             "in_holdings": self.in_holdings,
+            "in_strategy_book": self.in_strategy_book,
             "signal": self.signal,
             "adjusted_signal": self.adjusted_signal,
             "key_filing_bodies": self.key_filing_bodies,
@@ -175,6 +230,7 @@ def snapshot_decision_input(
     memo_dir: Path = DEFAULT_MEMO_DIR,
     memo_max_age_days: float = DEFAULT_MEMO_MAX_AGE_DAYS,
     now: datetime | None = None,
+    strategy_book: set[str] | None = None,
 ) -> DecisionInputRow | None:
     """Build one inventory row for a report in the holdings ∪ buy-tier universe."""
     now = now or datetime.now(UTC)
@@ -243,6 +299,7 @@ def snapshot_decision_input(
         filings_total=int(index_meta.get("filings_total") or 0),
         filings_with_body=int(index_meta.get("filings_with_body") or 0),
         has_index=bool(index_meta.get("has_index")),
+        in_strategy_book=ticker in (strategy_book or set()),
         gaps=gaps,
     )
 
@@ -292,6 +349,7 @@ def _rollup(
         )
 
     held = sum(1 for r in rows if r.in_holdings)
+    strategy_book_held = sum(1 for r in rows if r.in_strategy_book)
     buy_tier = sum(1 for r in rows if r.in_buy_tier)
     gapped = sum(1 for r in rows if r.gaps)
     fully_ready = sum(1 for r in rows if not r.gaps)
@@ -304,6 +362,7 @@ def _rollup(
         "gap_rates": gap_rates,
         "inventory_count": n,
         "held_count": held,
+        "strategy_book_count": strategy_book_held,
         "buy_tier_count": buy_tier,
         "names_with_any_gap": gapped,
         "fully_ready_count": fully_ready,
@@ -319,6 +378,7 @@ def run_decision_input_inventory(
     research_root: Path = DEFAULT_RESEARCH_ROOT,
     memo_dir: Path = DEFAULT_MEMO_DIR,
     paper_fund_path: Path | None = None,
+    strategy_book_path: Path | None = None,
     store_path: Path = DEFAULT_STORE_PATH,
     memo_max_age_days: float = DEFAULT_MEMO_MAX_AGE_DAYS,
     green_enough_max_gaps: int = DEFAULT_GREEN_ENOUGH_MAX_GAPS,
@@ -331,7 +391,13 @@ def run_decision_input_inventory(
     paper_fund_path = (
         Path(paper_fund_path) if paper_fund_path is not None else primary_paper_fund_path()
     )
-    holdings = load_paper_holdings(paper_fund_path)
+    strategy_book_path = (
+        Path(strategy_book_path)
+        if strategy_book_path is not None
+        else Path(latest_path).parent / STRATEGY_BOOK_STORE_FILENAME
+    )
+    strategy_book = load_strategy_book_open_tickers(strategy_book_path)
+    holdings = load_paper_holdings(paper_fund_path) | strategy_book
 
     by_ticker: dict[str, dict[str, Any]] = {}
     for row in reports:
@@ -353,6 +419,7 @@ def run_decision_input_inventory(
             memo_dir=memo_dir,
             memo_max_age_days=memo_max_age_days,
             now=now,
+            strategy_book=strategy_book,
         )
         if snap is not None:
             rows.append(snap)
@@ -361,6 +428,7 @@ def run_decision_input_inventory(
         key=lambda r: (
             0 if r.gaps else 1,
             -len(r.gaps),
+            0 if r.in_strategy_book else 1,
             0 if r.in_holdings else 1,
             r.ticker,
         )
@@ -387,13 +455,16 @@ def run_decision_input_inventory(
         "latest_path": str(latest_path),
         "research_root": str(research_root),
         "paper_fund_path": str(paper_fund_path),
+        "strategy_book_path": str(strategy_book_path),
         "memo_max_age_days": float(memo_max_age_days),
         "screen_run_at": screen_run_at,
         "screen_generated_at": screen_generated_at,
         "holdings": sorted(holdings),
+        "strategy_book_holdings": sorted(strategy_book),
         "summary": {
             "inventory_count": rollup["inventory_count"],
             "held_count": rollup["held_count"],
+            "strategy_book_count": rollup["strategy_book_count"],
             "buy_tier_count": rollup["buy_tier_count"],
             "fully_ready_count": rollup["fully_ready_count"],
             "names_with_any_gap": rollup["names_with_any_gap"],
@@ -420,7 +491,9 @@ def format_decision_input_summary(payload: dict[str, Any]) -> str:
         "FTSE holdings ∪ buy-tier decision-input inventory (observe-only)",
         f"  Generated: {payload.get('generated_at')}",
         f"  Inventory: {summary.get('inventory_count')} "
-        f"(held={summary.get('held_count')}, buy-tier={summary.get('buy_tier_count')})",
+        f"(held={summary.get('held_count')}, "
+        f"strategy-book={summary.get('strategy_book_count')}, "
+        f"buy-tier={summary.get('buy_tier_count')})",
         f"  Fully ready: {summary.get('fully_ready_count')} "
         f"(any gap: {summary.get('names_with_any_gap')})",
         f"  Verdict / Sunday bind field: {summary.get('sunday_bind_field')}",
@@ -497,7 +570,9 @@ __all__ = [
     "LEARNING_QUESTION",
     "VERDICT_GREEN",
     "format_decision_input_summary",
+    "load_p1_holdings",
     "load_paper_holdings",
+    "load_strategy_book_open_tickers",
     "primary_paper_fund_path",
     "primary_paper_track_dir",
     "ops_finding_from_decision_input_inventory",
