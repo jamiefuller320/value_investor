@@ -53,8 +53,7 @@ or fills.
 
 ## P2 — Offline ingest cascade
 
-Unchanged: one ingest head while `head_needs_fat_slot` is true, through `sprint_ingest_complete`. The priority slot is sized to unfilled names (host budget left and time left, then the job ceiling); that bit is not a boss over replay, sealed observe, or the shadow judge. Spare auto-advance;
-equal-support after admission; no fourth equal sprint; no shard AI /
+Ingest order (owner, 2026-11-28): euro depth first while it needs the fat slot (`head_needs_fat_slot`), then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when that list is done or a pass improves nothing. The priority slot is sized to unfilled names (host budget left and time left, then the job ceiling); that bit is not a boss over replay, sealed observe, or the shadow judge. Equal-support after a market reaches the maintenance threshold; no fourth equal sprint; no shard AI /
 `decision-review --apply` without marks.
 
 ## Do not deepen preemptively
