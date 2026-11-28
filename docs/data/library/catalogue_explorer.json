@@ -7991,28 +7991,10 @@
     "ATMAL_EQ",
     "ATML_EQ",
     "ATN1L_EQ",
-    "ATOML_EQ"
+    "ATOML_EQ",
+    "ATRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALTNl_EQ",
-      "venue": "LSE",
-      "yahoo": "ALTN.L",
-      "isin": "GB00BMH19X50",
-      "name": "ALTN",
-      "seconds": 0.894,
-      "outcome": "miss",
-      "at": "2026-11-28T18:50:51.438700+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.894
-      },
-      "screen_seconds": 0.894,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ALTl_EQ",
       "venue": "LSE",
@@ -8753,6 +8735,25 @@
       },
       "screen_seconds": 1.005,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ATRl_EQ",
+      "venue": "LSE",
+      "yahoo": "ATR.L",
+      "isin": "GB0008710799",
+      "name": "ATR",
+      "seconds": 1.123,
+      "outcome": "miss",
+      "at": "2026-11-28T19:10:37.091924+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.123
+      },
+      "screen_seconds": 1.123,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94803,43 +94804,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:05:11.707373+00:00"
+    },
+    {
+      "t212_ticker": "ATRl_EQ",
+      "yahoo": "ATR.L",
+      "name": "ATR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:10:37.091924+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ATOMl_EQ",
+    "t212_ticker": "ATRl_EQ",
     "venue": "LSE",
-    "yahoo": "ATOM.L",
-    "isin": "GB00BP4BSM10",
-    "name": "ATOM",
-    "seconds": 1.005,
+    "yahoo": "ATR.L",
+    "isin": "GB0008710799",
+    "name": "ATR",
+    "seconds": 1.123,
     "outcome": "miss",
-    "at": "2026-11-28T19:10:27.137943+00:00",
+    "at": "2026-11-28T19:10:37.091924+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.005
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.123
     },
-    "screen_seconds": 1.005,
-    "signal": "avoid"
+    "screen_seconds": 1.123,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ATRl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:10:27.137943+00:00",
+  "updated_at": "2026-11-28T19:10:37.091924+00:00",
   "totals": {
-    "screened": 7990,
+    "screened": 7991,
     "signals": {
-      "buy": 2070,
+      "buy": 2071,
       "avoid": 1614,
       "hold": 1529,
       "insufficient_data": 2736,
       "strong_buy": 41
     },
-    "signals_n": 7990,
-    "screen_seconds_sum": 122792.73300000047,
-    "screen_seconds_n": 7990,
+    "signals_n": 7991,
+    "screen_seconds_sum": 122793.85600000048,
+    "screen_seconds_n": 7991,
     "outcomes": {
-      "miss": 4173,
+      "miss": 4174,
       "saved": 3817
     }
   },
