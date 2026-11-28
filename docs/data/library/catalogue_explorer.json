@@ -7781,28 +7781,10 @@
     "UUUD_EQ",
     "UV3D_EQ",
     "UXXD_EQ",
-    "UZQD_EQ"
+    "UZQD_EQ",
+    "UZUD1_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TTR11d_EQ",
-      "venue": "DE",
-      "yahoo": "TTR11.DE",
-      "isin": "DE000A0XYGA7",
-      "name": "TTR1",
-      "seconds": 5.199,
-      "outcome": "miss",
-      "at": "2026-11-28T16:37:33.851809+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.724
-      },
-      "screen_seconds": 3.724,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "TU0d_EQ",
       "venue": "DE",
@@ -8543,6 +8525,25 @@
       },
       "screen_seconds": 84.488,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "UZUd1_EQ",
+      "venue": "DE",
+      "yahoo": "UZU.DE",
+      "isin": "DE0007551509",
+      "name": "UZU",
+      "seconds": 2.166,
+      "outcome": "miss",
+      "at": "2026-11-28T16:55:48.104580+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.627
+      },
+      "screen_seconds": 0.627,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93380,43 +93381,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T16:49:20.743783+00:00"
+    },
+    {
+      "t212_ticker": "UZUd1_EQ",
+      "yahoo": "UZU.DE",
+      "name": "UZU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T16:55:48.104580+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "UZQd_EQ",
+    "t212_ticker": "UZUd1_EQ",
     "venue": "DE",
-    "yahoo": "UZQ.DE",
-    "isin": "AU000000KGN2",
-    "name": "UZQ",
-    "seconds": 86.196,
+    "yahoo": "UZU.DE",
+    "isin": "DE0007551509",
+    "name": "UZU",
+    "seconds": 2.166,
     "outcome": "miss",
-    "at": "2026-11-28T16:55:39.522443+00:00",
+    "at": "2026-11-28T16:55:48.104580+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.488
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.627
     },
-    "screen_seconds": 84.488,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.627,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "UZUd1_EQ"
+    }
   },
-  "updated_at": "2026-11-28T16:55:39.522443+00:00",
+  "updated_at": "2026-11-28T16:55:48.104580+00:00",
   "totals": {
-    "screened": 7780,
+    "screened": 7781,
     "signals": {
-      "buy": 2038,
+      "buy": 2039,
       "avoid": 1586,
       "hold": 1503,
       "insufficient_data": 2613,
       "strong_buy": 40
     },
-    "signals_n": 7780,
-    "screen_seconds_sum": 117383.61700000058,
-    "screen_seconds_n": 7780,
+    "signals_n": 7781,
+    "screen_seconds_sum": 117384.24400000057,
+    "screen_seconds_n": 7781,
     "outcomes": {
-      "miss": 3963,
+      "miss": 3964,
       "saved": 3817
     }
   },
