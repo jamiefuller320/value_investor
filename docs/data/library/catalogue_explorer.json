@@ -8071,28 +8071,10 @@
     "BSVL_EQ",
     "BTCL_EQ",
     "BTEML_EQ",
-    "BUCL_EQ"
+    "BUCL_EQ",
+    "BUTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BIONl_EQ",
-      "venue": "LSE",
-      "yahoo": "BION.L",
-      "isin": "JE00BYTQ7945",
-      "name": "BION",
-      "seconds": 85.549,
-      "outcome": "miss",
-      "at": "2026-11-28T19:38:19.625182+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.549
-      },
-      "screen_seconds": 85.549,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BKSl_EQ",
       "venue": "LSE",
@@ -8833,6 +8815,25 @@
       },
       "screen_seconds": 0.996,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "BUTl_EQ",
+      "venue": "LSE",
+      "yahoo": "BUT.L",
+      "isin": "GB0001490001",
+      "name": "BUT",
+      "seconds": 1.005,
+      "outcome": "miss",
+      "at": "2026-11-28T19:57:52.915374+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.005
+      },
+      "screen_seconds": 1.005,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95855,43 +95856,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:55:37.054265+00:00"
+    },
+    {
+      "t212_ticker": "BUTl_EQ",
+      "yahoo": "BUT.L",
+      "name": "BUT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:57:52.915374+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BUCl_EQ",
+    "t212_ticker": "BUTl_EQ",
     "venue": "LSE",
-    "yahoo": "BUC.L",
-    "isin": "GB0000617950",
-    "name": "BUC",
-    "seconds": 0.996,
+    "yahoo": "BUT.L",
+    "isin": "GB0001490001",
+    "name": "BUT",
+    "seconds": 1.005,
     "outcome": "miss",
-    "at": "2026-11-28T19:57:42.787653+00:00",
+    "at": "2026-11-28T19:57:52.915374+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.996
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.005
     },
-    "screen_seconds": 0.996,
-    "signal": "avoid"
+    "screen_seconds": 1.005,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BUTl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:57:42.787653+00:00",
+  "updated_at": "2026-11-28T19:57:52.915374+00:00",
   "totals": {
-    "screened": 8070,
+    "screened": 8071,
     "signals": {
-      "buy": 2098,
+      "buy": 2099,
       "avoid": 1629,
       "hold": 1538,
       "insufficient_data": 2764,
       "strong_buy": 41
     },
-    "signals_n": 8070,
-    "screen_seconds_sum": 124816.73300000047,
-    "screen_seconds_n": 8070,
+    "signals_n": 8071,
+    "screen_seconds_sum": 124817.73800000048,
+    "screen_seconds_n": 8071,
     "outcomes": {
-      "miss": 4253,
+      "miss": 4254,
       "saved": 3817
     }
   },
