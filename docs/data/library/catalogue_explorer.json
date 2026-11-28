@@ -7919,28 +7919,10 @@
     "ABTL_EQ",
     "AC8L_EQ",
     "ACGL1_EQ",
-    "ACRML_EQ"
+    "ACRML_EQ",
+    "ACSOL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "YSNd_EQ",
-      "venue": "DE",
-      "yahoo": "YSN.DE",
-      "isin": "DE0007276503",
-      "name": "YSN",
-      "seconds": 2.231,
-      "outcome": "miss",
-      "at": "2026-11-28T18:30:52.468573+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.991
-      },
-      "screen_seconds": 0.991,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "YTRd_EQ",
       "venue": "DE",
@@ -8681,6 +8663,25 @@
       },
       "screen_seconds": 0.938,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ACSOl_EQ",
+      "venue": "LSE",
+      "yahoo": "ACSO.L",
+      "isin": "GB0001771426",
+      "name": "ACSO",
+      "seconds": 0.993,
+      "outcome": "miss",
+      "at": "2026-11-28T18:39:16.724765+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.993
+      },
+      "screen_seconds": 0.993,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94341,43 +94342,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:38:16.010972+00:00"
+    },
+    {
+      "t212_ticker": "ACSOl_EQ",
+      "yahoo": "ACSO.L",
+      "name": "ACSO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:39:16.724765+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ACRMl_EQ",
+    "t212_ticker": "ACSOl_EQ",
     "venue": "LSE",
-    "yahoo": "ACRM.L",
-    "isin": "GB00BR0WHY71",
-    "name": "ACRM",
-    "seconds": 0.938,
+    "yahoo": "ACSO.L",
+    "isin": "GB0001771426",
+    "name": "ACSO",
+    "seconds": 0.993,
     "outcome": "miss",
-    "at": "2026-11-28T18:39:06.655783+00:00",
+    "at": "2026-11-28T18:39:16.724765+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 0.938
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.993
     },
-    "screen_seconds": 0.938,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.993,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ACSOl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:39:06.655783+00:00",
+  "updated_at": "2026-11-28T18:39:16.724765+00:00",
   "totals": {
-    "screened": 7918,
+    "screened": 7919,
     "signals": {
-      "buy": 2051,
+      "buy": 2052,
       "avoid": 1598,
       "hold": 1522,
       "insufficient_data": 2706,
       "strong_buy": 41
     },
-    "signals_n": 7918,
-    "screen_seconds_sum": 121592.20800000048,
-    "screen_seconds_n": 7918,
+    "signals_n": 7919,
+    "screen_seconds_sum": 121593.20100000048,
+    "screen_seconds_n": 7919,
     "outcomes": {
-      "miss": 4101,
+      "miss": 4102,
       "saved": 3817
     }
   },
