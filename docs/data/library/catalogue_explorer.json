@@ -8062,28 +8062,10 @@
     "BRGEL_EQ",
     "BRIGL_EQ",
     "BRLAL_EQ",
-    "BRNAL_EQ"
+    "BRNAL_EQ",
+    "BRSCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BGFDl_EQ",
-      "venue": "LSE",
-      "yahoo": "BGFD.L",
-      "isin": "GB0000485838",
-      "name": "BGFD",
-      "seconds": 1.055,
-      "outcome": "miss",
-      "at": "2026-11-28T19:32:32.932212+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 1.055
-      },
-      "screen_seconds": 1.055,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BGOl_EQ",
       "venue": "LSE",
@@ -8824,6 +8806,25 @@
       },
       "screen_seconds": 85.278,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BRSCl_EQ",
+      "venue": "LSE",
+      "yahoo": "BRSC.L",
+      "isin": "GB00BWQGKH23",
+      "name": "BRSC",
+      "seconds": 1.09,
+      "outcome": "miss",
+      "at": "2026-11-28T19:53:31.503005+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.09
+      },
+      "screen_seconds": 1.09,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95822,43 +95823,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:51:46.842959+00:00"
+    },
+    {
+      "t212_ticker": "BRSCl_EQ",
+      "yahoo": "BRSC.L",
+      "name": "BRSC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:53:31.503005+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BRNAl_EQ",
+    "t212_ticker": "BRSCl_EQ",
     "venue": "LSE",
-    "yahoo": "BRNA.L",
-    "isin": "GB00B7W0XJ61",
-    "name": "BRAI",
-    "seconds": 85.278,
+    "yahoo": "BRSC.L",
+    "isin": "GB00BWQGKH23",
+    "name": "BRSC",
+    "seconds": 1.09,
     "outcome": "miss",
-    "at": "2026-11-28T19:53:21.158188+00:00",
+    "at": "2026-11-28T19:53:31.503005+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.278
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.09
     },
-    "screen_seconds": 85.278,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.09,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BRSCl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:53:21.158188+00:00",
+  "updated_at": "2026-11-28T19:53:31.503005+00:00",
   "totals": {
-    "screened": 8061,
+    "screened": 8062,
     "signals": {
-      "buy": 2095,
+      "buy": 2096,
       "avoid": 1627,
       "hold": 1538,
       "insufficient_data": 2760,
       "strong_buy": 41
     },
-    "signals_n": 8061,
-    "screen_seconds_sum": 124638.55700000047,
-    "screen_seconds_n": 8061,
+    "signals_n": 8062,
+    "screen_seconds_sum": 124639.64700000046,
+    "screen_seconds_n": 8062,
     "outcomes": {
-      "miss": 4244,
+      "miss": 4245,
       "saved": 3817
     }
   },
