@@ -5,10 +5,18 @@ left, time left). While ``head_needs_fat_slot`` is true the head's unfilled
 names are reserved from the host budget first — one name each, not the unused
 job ceiling. Leftover minutes still boost a spare clock that is shorter than
 the head's unused time. Spare streams pass live workflow busyness in from GHA.
+
+A slot that finishes early keeps its own window and walks the other seated
+books. After those books have been looked at, the same window continues into
+Trading 212 catalogue names already screened buy or strong_buy and works them
+toward filing parity. That continuation does not open a market or a strategy
+book, and it does not add a sprint workflow. The spare does not hand its
+clock to the head workflow.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -31,8 +39,13 @@ from value_investor.library_ingest_dispatch import (
 from value_investor.storage import read_json, write_json
 
 DEFAULT_RUNTIME_STATE_PATH = Path("docs/data/library/ingest_cascade_runtime.json")
+ROTATION_CURSOR_FILENAME = "ingest_slot_rotation.json"
 FULL_STREAM_TARGETS = 24
 FULL_STREAM_RUNTIME = 2100.0
+MOVE_ON_LIST_DONE = "list_done"
+MOVE_ON_NOTHING_IMPROVES = "nothing_improves"
+# Same floor the per-name hunt uses before it will start another name.
+SLOT_MIN_SLICE_SECONDS = 45.0
 
 
 def _parse_dt(raw: Any) -> datetime | None:
@@ -431,6 +444,330 @@ def evaluate_scheduler(
     )
 
 
+def _clean_market(raw: Any) -> str:
+    return str(raw or "").strip()
+
+
+def seated_book_ids(policy: dict[str, Any] | None) -> list[str]:
+    """Books that already have a seat on the head, a spare stream, or maintenance.
+
+    Order is focus, stream 1, stream 2, then the admitted roster. A
+    ``market_queue`` name that is not on one of those seats stays out, and so
+    does every Trading 212 catalogue symbol.
+    """
+    from value_investor.library_ingest_dispatch import list_library_ingest_parallel_sprint_markets
+    from value_investor.market_shard_admission import admitted_learning_markets_for_policy
+
+    row = policy or {}
+    ordered: list[str] = []
+
+    def add(raw: Any) -> None:
+        name = _clean_market(raw)
+        if name and name not in ordered:
+            ordered.append(name)
+
+    add(head_market_id(row))
+    for stream in (1, 2):
+        for market_id in list_library_ingest_parallel_sprint_markets(
+            policy=row,
+            parallel_stream=stream,
+        ):
+            add(market_id)
+    for market_id in admitted_learning_markets_for_policy(row):
+        add(market_id)
+    return ordered
+
+
+def rotate_stable(markets: list[str], last_completed: str | None) -> list[str]:
+    """Start just after ``last_completed``, keeping the given order."""
+    ordered = [_clean_market(market) for market in markets if _clean_market(market)]
+    if not ordered:
+        return []
+    last = _clean_market(last_completed)
+    if not last or last not in ordered:
+        return ordered
+    index = ordered.index(last)
+    return ordered[index + 1 :] + ordered[: index + 1]
+
+
+def plan_slot_rotation(
+    books: list[str],
+    *,
+    head: str,
+    head_needs_fat_slot: bool,
+    last_completed: str | None = None,
+) -> list[str]:
+    """Head first while it needs the fat slot, then the other seated books.
+
+    The tail rotates after the last book this slot moved on from, so a window
+    that ends mid-walk does not restart the same second book next run. A
+    released head stays in that rotation and does not take the first claim.
+    """
+    ordered: list[str] = []
+    for raw in books:
+        name = _clean_market(raw)
+        if name and name not in ordered:
+            ordered.append(name)
+    head_id = _clean_market(head)
+    if head_needs_fat_slot and head_id:
+        others = [name for name in ordered if name != head_id]
+        return [head_id, *rotate_stable(others, last_completed)]
+    return rotate_stable(ordered, last_completed)
+
+
+def improved_count(value: Any) -> int | None:
+    """Normalize a loop ``improved`` field. Missing stays unknown."""
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, list):
+        return len(value)
+    return None
+
+
+def book_move_on(
+    *,
+    targets: int,
+    improved: int | None,
+    runtime_cutoff: bool,
+    requested_targets: int | None = None,
+) -> str | None:
+    """Why this book yields the rest of the slot, or None to keep working it.
+
+    A clock cutoff ends the slot. It is not this book completing, so the book
+    is not recorded as moved-on. An empty target list is done. A finished
+    fetch that improved nothing yields the book even when names remain. A
+    batch shorter than the one we asked for is the list running out.
+    """
+    if runtime_cutoff:
+        return None
+    if int(targets) <= 0:
+        return MOVE_ON_LIST_DONE
+    if improved is not None and int(improved) <= 0:
+        return MOVE_ON_NOTHING_IMPROVES
+    if (
+        requested_targets is not None
+        and int(requested_targets) > 0
+        and int(targets) < int(requested_targets)
+        and improved is not None
+        and int(improved) > 0
+    ):
+        return MOVE_ON_LIST_DONE
+    return None
+
+
+def markets_still_open(order: list[str], yielded: list[str] | set[str]) -> list[str]:
+    """Seated books this slot has not yet moved on from."""
+    skipped = {_clean_market(market) for market in yielded if _clean_market(market)}
+    open_books: list[str] = []
+    for market in order:
+        name = _clean_market(market)
+        if name and name not in skipped:
+            open_books.append(name)
+    return open_books
+
+
+def load_rotation_cursor(library_root: Path) -> dict[str, Any]:
+    path = Path(library_root) / ROTATION_CURSOR_FILENAME
+    if not path.exists():
+        return {}
+    try:
+        data = read_json(path)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def record_rotation_completed(
+    library_root: Path,
+    market_id: str,
+    *,
+    reason: str,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Remember the last seated book this slot moved on from."""
+    market = _clean_market(market_id)
+    when = now or datetime.now(UTC)
+    payload = {
+        "schema_version": 1,
+        "updated_at": when.isoformat(),
+        "last_completed": market,
+        "reason": str(reason or ""),
+    }
+    dest = Path(library_root) / ROTATION_CURSOR_FILENAME
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    write_json(dest, payload, compact=False)
+    return payload
+
+
+def walk_slot_books(
+    order: list[str],
+    *,
+    run_book: Callable[[str, float], dict[str, Any]],
+    budget_seconds: float,
+    requested_targets: int | None = None,
+    min_slice_seconds: float = SLOT_MIN_SLICE_SECONDS,
+) -> dict[str, Any]:
+    """Work seated books in order until the window, a cutoff, or the roster ends.
+
+    ``run_book(market, seconds_left)`` returns ``targets``, ``improved``,
+    ``runtime_cutoff``, and ``seconds``. A book that improves and fills the
+    requested batch is called again. A short list or a pass that improves
+    nothing advances to the next book. The spare's unused minutes are not
+    returned to the head workflow.
+    """
+    books = [_clean_market(market) for market in order if _clean_market(market)]
+    budget = max(0.0, float(budget_seconds))
+    spent = 0.0
+    visits: list[dict[str, Any]] = []
+    moved_on: list[dict[str, str]] = []
+    index = 0
+    reason = "rotation_done"
+    while index < len(books):
+        remaining = budget - spent
+        if remaining < float(min_slice_seconds):
+            reason = "budget_spent"
+            break
+        market = books[index]
+        outcome = dict(run_book(market, remaining) or {})
+        used = max(0.0, float(outcome.get("seconds") or 0.0))
+        spent += used
+        cutoff = bool(outcome.get("runtime_cutoff"))
+        targets = int(outcome.get("targets") or 0)
+        improved = improved_count(outcome.get("improved")) if "improved" in outcome else None
+        move = book_move_on(
+            targets=targets,
+            improved=improved,
+            runtime_cutoff=cutoff,
+            requested_targets=requested_targets,
+        )
+        if not cutoff and move is None and used <= 0:
+            move = MOVE_ON_NOTHING_IMPROVES
+        visit = {
+            "market": market,
+            "targets": targets,
+            "improved": improved,
+            "runtime_cutoff": cutoff,
+            "seconds": used,
+            "move_on": move,
+        }
+        visits.append(visit)
+        if cutoff:
+            reason = "runtime_cutoff"
+            break
+        if move:
+            moved_on.append({"market": market, "reason": move})
+            index += 1
+            continue
+        # Improving batch that filled the request: stay on this book.
+    ran = any(int(visit.get("targets") or 0) > 0 for visit in visits)
+    return {
+        "action": "ran" if ran else "idle",
+        "reason": reason if visits or reason == "budget_spent" else "rotation_done",
+        "visits": visits,
+        "moved_on": moved_on,
+        "spent_seconds": spent,
+        "remaining_seconds": max(0.0, budget - spent),
+    }
+
+
+def seated_walk_continues_to_buy_tier(reason: str) -> bool:
+    """Buy tier starts once the seated roster has been walked.
+
+    A cutoff or a spent window stays with the seated books. Euro depth's
+    first claim is decided before this, in ``plan_slot_rotation``.
+    """
+    return str(reason or "") == "rotation_done"
+
+
+def walk_catalogue_buy_tier(
+    names: list[str],
+    *,
+    run_name: Callable[[str, float], dict[str, Any]],
+    budget_seconds: float,
+    min_slice_seconds: float = SLOT_MIN_SLICE_SECONDS,
+) -> dict[str, Any]:
+    """Work buy and strong_buy catalogue names toward filing parity.
+
+    Called after the seated books have been looked at. ``run_name`` returns
+    ``targets``, ``improved``, ``filing_parity``, ``runtime_cutoff``, and
+    ``seconds``. A name that reaches parity, or a pass that adds no bodies,
+    is moved on from. An improving name that is still short of parity is
+    called again. This walk does not open a market or a strategy book.
+    """
+    tickers: list[str] = []
+    seen: set[str] = set()
+    for raw in names:
+        ticker = str(raw or "").strip()
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            tickers.append(ticker)
+    budget = max(0.0, float(budget_seconds))
+    spent = 0.0
+    visits: list[dict[str, Any]] = []
+    moved_on: list[dict[str, str]] = []
+    index = 0
+    reason = "buy_tier_done"
+    while index < len(tickers):
+        remaining = budget - spent
+        if remaining < float(min_slice_seconds):
+            reason = "budget_spent"
+            break
+        ticker = tickers[index]
+        outcome = dict(run_name(ticker, remaining) or {})
+        used = max(0.0, float(outcome.get("seconds") or 0.0))
+        spent += used
+        cutoff = bool(outcome.get("runtime_cutoff"))
+        targets = int(outcome.get("targets") or 0)
+        improved = improved_count(outcome.get("improved")) if "improved" in outcome else 0
+        parity = bool(outcome.get("filing_parity"))
+        move: str | None
+        if cutoff:
+            move = None
+        elif parity:
+            move = MOVE_ON_LIST_DONE
+        elif targets <= 0 or improved <= 0:
+            move = MOVE_ON_NOTHING_IMPROVES
+        else:
+            move = None
+        if not cutoff and move is None and used <= 0:
+            move = MOVE_ON_NOTHING_IMPROVES
+        visits.append(
+            {
+                "name": ticker,
+                "book": "catalogue_buy_tier",
+                "targets": targets,
+                "improved": improved,
+                "filing_parity": parity,
+                "runtime_cutoff": cutoff,
+                "seconds": used,
+                "move_on": move,
+            }
+        )
+        if cutoff:
+            reason = "runtime_cutoff"
+            break
+        if move:
+            moved_on.append({"name": ticker, "reason": move})
+            index += 1
+            continue
+    ran = any(int(visit.get("targets") or 0) > 0 for visit in visits)
+    if not visits and reason != "budget_spent":
+        reason = "buy_tier_idle"
+    return {
+        "action": "ran" if ran else "idle",
+        "reason": reason,
+        "book": "catalogue_buy_tier",
+        "visits": visits,
+        "moved_on": moved_on,
+        "spent_seconds": spent,
+        "remaining_seconds": max(0.0, budget - spent),
+    }
+
+
 def persist_head_runtime_from_loop(
     *,
     market_id: str,
@@ -459,12 +796,26 @@ def persist_head_runtime_from_loop(
 
 __all__ = [
     "DEFAULT_RUNTIME_STATE_PATH",
+    "MOVE_ON_LIST_DONE",
+    "MOVE_ON_NOTHING_IMPROVES",
+    "ROTATION_CURSOR_FILENAME",
     "IngestSchedulerDecision",
+    "book_move_on",
     "claim_leftover",
     "evaluate_scheduler",
     "fill_down_markets",
+    "improved_count",
     "leftover_seconds",
+    "load_rotation_cursor",
     "load_runtime_state",
+    "markets_still_open",
     "persist_head_runtime_from_loop",
+    "plan_slot_rotation",
     "record_head_run",
+    "record_rotation_completed",
+    "rotate_stable",
+    "seated_book_ids",
+    "seated_walk_continues_to_buy_tier",
+    "walk_catalogue_buy_tier",
+    "walk_slot_books",
 ]

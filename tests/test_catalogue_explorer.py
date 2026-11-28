@@ -12,6 +12,8 @@ from value_investor.catalogue_explorer import (
     CURSOR_EPOCH,
     VENUE_ORDER,
     CatalogueStateUnreadable,
+    catalogue_buy_tier_rows,
+    catalogue_filing_parity,
     complete_one,
     count_skipped_held,
     default_walk,
@@ -20,6 +22,7 @@ from value_investor.catalogue_explorer import (
     merge_states,
     next_unheld,
     run_one_handoff,
+    work_catalogue_buy_toward_parity,
     yahoo_ticker,
 )
 from value_investor.ops_monitor import check_catalogue_explorer
@@ -627,3 +630,84 @@ def test_monitor_quotes_screened_names_signals_and_skips():
     assert "Signals: buy 1, hold 1" in summary
     assert "Buys handed off 1, ingested 1" in summary
     assert "Skips 12" in summary
+
+
+def test_buy_tier_rows_are_buy_and_strong_buy_short_of_parity():
+    state = {
+        "handoffs": [
+            {"t212_ticker": "HOLD_US_EQ", "signal": "hold", "status": "pending"},
+            {"t212_ticker": "SELL_US_EQ", "signal": "sell", "status": "pending"},
+            {
+                "t212_ticker": "DONE_US_EQ",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": {"total": 4, "with_body": 4}},
+            },
+            {"t212_ticker": "BBB_US_EQ", "signal": "strong_buy", "status": "done"},
+            {"t212_ticker": "AAA_US_EQ", "signal": "buy", "status": "pending"},
+        ]
+    }
+    assert catalogue_filing_parity({"total": 4, "with_body": 4}) is True
+    assert catalogue_filing_parity({"total": 2, "with_body": 2}) is False
+    assert catalogue_filing_parity({"total": 4, "with_body": 1}) is False
+    assert catalogue_filing_parity({"total": 0, "with_body": 0}) is False
+    assert [row["t212_ticker"] for row in catalogue_buy_tier_rows(state)] == [
+        "AAA_US_EQ",
+        "BBB_US_EQ",
+    ]
+
+
+def test_buy_tier_work_stays_on_the_handoff_and_does_not_open_a_book(tmp_path: Path):
+    from value_investor.catalogue_explorer import save_state
+
+    save_state(
+        {
+            "schema_version": 1,
+            "cursor_epoch": CURSOR_EPOCH,
+            "handoffs": [
+                {
+                    "t212_ticker": "AAA_US_EQ",
+                    "signal": "strong_buy",
+                    "status": "pending",
+                    "name": "Aaa",
+                },
+                {
+                    "t212_ticker": "HOLD_US_EQ",
+                    "signal": "hold",
+                    "status": "pending",
+                    "name": "Hold",
+                },
+            ],
+        },
+        tmp_path,
+    )
+
+    def ingest(instrument: dict, screen: dict, root: Path) -> dict:
+        del instrument, root
+        assert screen["signal"] == "strong_buy"
+        return {"filings_summary": {"total": 4, "with_body": 2, "annual": 2, "interim": 2}}
+
+    first = work_catalogue_buy_toward_parity(tmp_path, "AAA_US_EQ", ingest=ingest)
+    assert first["action"] == "ran"
+    assert first["improved"] == 1
+    assert first["filing_parity"] is False
+    assert not (tmp_path / "policy.json").exists()
+    assert not (tmp_path / "markets").exists()
+    saved = json.loads((tmp_path / "catalogue_explorer.json").read_text(encoding="utf-8"))
+    row = next(item for item in saved["handoffs"] if item["t212_ticker"] == "AAA_US_EQ")
+    assert row["status"] == "done"
+    assert row["ingest"]["filings_summary"]["with_body"] == 2
+
+    def deepen(instrument: dict, screen: dict, root: Path) -> dict:
+        del instrument, screen, root
+        return {"filings_summary": {"total": 4, "with_body": 4, "annual": 2, "interim": 2}}
+
+    second = work_catalogue_buy_toward_parity(tmp_path, "AAA_US_EQ", ingest=deepen)
+    assert second["filing_parity"] is True
+    assert second["improved"] == 1
+    held = work_catalogue_buy_toward_parity(
+        tmp_path,
+        "HOLD_US_EQ",
+        ingest=lambda *_args: (_ for _ in ()).throw(AssertionError("opened a hold")),
+    )
+    assert held["reason"] == "not_buy_tier"

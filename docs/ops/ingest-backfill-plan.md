@@ -25,8 +25,19 @@ Spare streams and maintenance now fetch one name, commit the library
 artifacts, and fetch the next name until the same ceiling or an idle queue.
 Ceilings are unchanged: spare streams 24 names and 2100 seconds, maintenance
 one shared 3600-second slot (not 3600 seconds per market), predecessor wait
-2400 seconds. `timeout-minutes` stays 110 on the sprint workflows and 120 on
-maintenance. A timeout can drop only the name still in progress.
+2400 seconds. The euro head window stays 2700 seconds. `timeout-minutes` stays
+110 on the sprint workflows and 120 on maintenance. A timeout can drop only
+the name still in progress.
+
+A slot that finishes in seconds because the list is short, or because a pass
+improves nothing, is not a timeout (`runtime_cutoff` false) and is not the
+spare handing its window to the head. The same run gives `euro_depth` first
+claim while `head_needs_fat_slot` is true, then walks the other seated books
+and moves on when that book's list is done or nothing improves. After those
+books have been looked at, the same window continues into Trading 212
+catalogue names already screened `buy` or `strong_buy` and works them toward
+filing parity. That continuation does not open a market or a strategy book
+and does not add a sprint workflow.
 
 Stream 2 waits on euro and stream 1 only while one of those runs is actually
 fetching. A later wave that is queued is not, by itself, a reason to skip.

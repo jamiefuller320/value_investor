@@ -10,12 +10,18 @@ from value_investor.library_ingest_cascade import (
     load_cascade_config,
 )
 from value_investor.library_ingest_scheduler import (
+    book_move_on,
     claim_leftover,
     evaluate_scheduler,
     fill_down_markets,
     leftover_seconds,
     persist_head_runtime_from_loop,
+    plan_slot_rotation,
     record_head_run,
+    seated_book_ids,
+    seated_walk_continues_to_buy_tier,
+    walk_catalogue_buy_tier,
+    walk_slot_books,
 )
 
 POLICY = {
@@ -311,3 +317,159 @@ def test_dispatch_attaches_fill_down_scheduler_markets():
         attached = _scheduler_stream_markets(evaluation, policy=POLICY, library_root=Path("."))
     assert attached["scheduler_stream_1_markets"] == ["ftse_smallcap"]
     assert attached["scheduler_stream_2_markets"] == ["ftse_smallcap"]
+
+
+def test_rotation_gives_the_head_first_claim_then_walks_the_others():
+    order = plan_slot_rotation(
+        ["asx200", "euro_depth", "sp500", "sti"],
+        head="euro_depth",
+        head_needs_fat_slot=True,
+        last_completed="sp500",
+    )
+    assert order == ["euro_depth", "sti", "asx200", "sp500"]
+
+
+def test_released_head_does_not_take_the_first_claim():
+    order = plan_slot_rotation(
+        ["euro_depth", "sp500", "sti"],
+        head="euro_depth",
+        head_needs_fat_slot=False,
+        last_completed="euro_depth",
+    )
+    assert order == ["sp500", "sti", "euro_depth"]
+
+
+def test_seated_books_skip_unseated_queue_names():
+    policy = {
+        "focus_market": "euro_depth",
+        "ingest_parallel_sprint": [],
+        "ingest_parallel_sprint_2": ["sti"],
+        "market_queue": ["sp400", "sp500"],
+        "ingest_exhausted_markets": ["sp500", "asx200"],
+        "ingest_parity_markets": ["euro_depth"],
+        "ladder": {"admitted_learning_markets": ["sp500"]},
+    }
+    seated = seated_book_ids(policy)
+    assert seated == ["euro_depth", "sti", "sp500", "asx200"]
+    assert "sp400" not in seated
+
+
+def test_book_move_on_list_done_nothing_improves_and_cutoff():
+    assert book_move_on(targets=0, improved=0, runtime_cutoff=False) == "list_done"
+    assert book_move_on(targets=1, improved=0, runtime_cutoff=False) == "nothing_improves"
+    assert book_move_on(targets=1, improved=0, runtime_cutoff=True) is None
+    assert (
+        book_move_on(targets=3, improved=2, runtime_cutoff=False, requested_targets=24)
+        == "list_done"
+    )
+    assert book_move_on(targets=24, improved=4, runtime_cutoff=False, requested_targets=24) is None
+
+
+def test_walk_moves_on_when_the_list_is_short_or_nothing_improves():
+    def run_book(market: str, seconds_left: float) -> dict:
+        del seconds_left
+        if market == "euro_depth":
+            return {"targets": 3, "improved": 2, "runtime_cutoff": False, "seconds": 145}
+        if market == "sp500":
+            return {"targets": 1, "improved": 0, "runtime_cutoff": True, "seconds": 7}
+        raise AssertionError(market)
+
+    payload = walk_slot_books(
+        ["euro_depth", "sp500", "sti"],
+        run_book=run_book,
+        budget_seconds=2700,
+        requested_targets=24,
+    )
+    assert [row["market"] for row in payload["visits"]] == ["euro_depth", "sp500"]
+    assert payload["reason"] == "runtime_cutoff"
+    assert payload["moved_on"] == [{"market": "euro_depth", "reason": "list_done"}]
+
+
+def test_walk_stays_on_a_book_that_fills_the_batch():
+    calls = {"euro": 0}
+
+    def run_book(market: str, seconds_left: float) -> dict:
+        del seconds_left
+        if market == "euro_depth":
+            calls["euro"] += 1
+            if calls["euro"] == 1:
+                return {"targets": 24, "improved": 4, "runtime_cutoff": False, "seconds": 100}
+            return {"targets": 2, "improved": 1, "runtime_cutoff": False, "seconds": 20}
+        return {"targets": 1, "improved": 0, "runtime_cutoff": False, "seconds": 5}
+
+    payload = walk_slot_books(
+        ["euro_depth", "sp500"],
+        run_book=run_book,
+        budget_seconds=2700,
+        requested_targets=24,
+    )
+    assert [row["market"] for row in payload["visits"]] == ["euro_depth", "euro_depth", "sp500"]
+    assert payload["moved_on"] == [
+        {"market": "euro_depth", "reason": "list_done"},
+        {"market": "sp500", "reason": "nothing_improves"},
+    ]
+    assert payload["reason"] == "rotation_done"
+
+
+def test_buy_tier_starts_only_after_the_seated_walk_finishes():
+    assert seated_walk_continues_to_buy_tier("rotation_done") is True
+    assert seated_walk_continues_to_buy_tier("runtime_cutoff") is False
+    assert seated_walk_continues_to_buy_tier("budget_spent") is False
+
+
+def test_buy_tier_moves_on_at_parity_or_when_nothing_improves():
+    calls = {"AAA": 0}
+
+    def run_name(ticker: str, seconds_left: float) -> dict:
+        del seconds_left
+        if ticker == "AAA_US_EQ":
+            calls["AAA"] += 1
+            if calls["AAA"] == 1:
+                return {
+                    "targets": 1,
+                    "improved": 1,
+                    "filing_parity": False,
+                    "runtime_cutoff": False,
+                    "seconds": 30,
+                }
+            return {
+                "targets": 1,
+                "improved": 1,
+                "filing_parity": True,
+                "runtime_cutoff": False,
+                "seconds": 20,
+            }
+        if ticker == "BBB_US_EQ":
+            return {
+                "targets": 1,
+                "improved": 0,
+                "filing_parity": False,
+                "runtime_cutoff": False,
+                "seconds": 15,
+            }
+        return {
+            "targets": 1,
+            "improved": 1,
+            "filing_parity": False,
+            "runtime_cutoff": True,
+            "seconds": 40,
+        }
+
+    payload = walk_catalogue_buy_tier(
+        ["AAA_US_EQ", "BBB_US_EQ", "CCC_US_EQ"],
+        run_name=run_name,
+        budget_seconds=2700,
+    )
+    assert [row["name"] for row in payload["visits"]] == [
+        "AAA_US_EQ",
+        "AAA_US_EQ",
+        "BBB_US_EQ",
+        "CCC_US_EQ",
+    ]
+    assert payload["reason"] == "runtime_cutoff"
+    assert payload["book"] == "catalogue_buy_tier"
+    assert payload["moved_on"] == [
+        {"name": "AAA_US_EQ", "reason": "list_done"},
+        {"name": "BBB_US_EQ", "reason": "nothing_improves"},
+    ]
+    assert all("market" not in row for row in payload["visits"])
