@@ -65,10 +65,14 @@ and keep their history. The strategy runs on a **new cold-start book**; live
 books are never rewritten mid-flight.
 
 **Single track to live (owner, 2026-11-04):** that strategy book is the only
-route to live capital. It reads the FTSE 350 and every graduated library market
-(names still need F9-B), so it gathers evidence faster than a FTSE-only book.
-Other instruments are feeders or controls. Improvements arrive as sealed
-versions of the book at a version review, not as new instruments. Detail:
+route to live capital. There is no second book. Other instruments are feeders
+or controls. Improvements arrive as sealed versions of the book at a version
+review, not as new instruments. The 2026-11-04 line that the book reads the
+FTSE 350 and every graduated library market predates recognising that Trading
+212 differs from Wikipedia constituent lists. Owner, 2026-11-28: a catalogue
+buy-tier name (`buy` or `strong_buy`) can join this book once it has filing
+bodies, an FCF basis, overlay bind, and a fresh memo. It does not need to be
+on a Wikipedia list. Detail:
 [`ops/strategy-reorientation-plan.md`](ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04).
 
 ---
@@ -98,7 +102,7 @@ Work proceeds stage-by-stage. Do **not** skip ahead into global breadth or full 
 1. **Primary learning track: the strategy book** (single track to live, owner 2026-11-04). It learns by sealed versions: the challenger bench, the selection board and the gate-rejected shadows feed each version review, and the US point-in-time rehearsal screens candidates on long history first ([plan](ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04)).
 2. **Feeders and controls keep running:** the AI judgment paper book ([`docs/ops/primary-learning-track.md`](ops/primary-learning-track.md)) and weekday paper-auto + `ftse-decision-review`. They inform version reviews; they do not reach live capital by themselves.
 3. **Optional human packs** — still useful for live capital verification; not the primary improvement loop.
-4. **Grow data libraries in the background (P2, cascaded)** — priority slot on one market until maintenance-threshold exhaustion; then **L322 admit** each market to the same epoch-0 standard (maintenance + frozen `buy_tier_level` + near-miss watch + weekday equal-support). That admission is **progressive** (one `market_queue` name at a time through spare sprint streams), not a single flip for every graduated slice. Do not fork shard AI or apply knobs until admitted books have marks. Do **not** add a fourth equal sprint stream. Do not change the live screen. See [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md#progressive-epoch-0-admission).
+4. **Grow data libraries in the background (P2, cascaded)** — euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when its list is done or a pass improves nothing. **L322 admit** still gives a market that reaches the maintenance threshold the same epoch-0 standard (maintenance + frozen `buy_tier_level` + near-miss watch + weekday equal-support). Do not fork shard AI or apply knobs until admitted books have marks. Do **not** add a fourth equal sprint stream. Do not change the live screen. See [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md#progressive-epoch-0-admission).
 5. **Only then** expand live coverage and tighten automation.
 
 ### Machinery spend (P1 / P2)
@@ -106,7 +110,7 @@ Work proceeds stage-by-stage. Do **not** skip ahead into global breadth or full 
 Agent and engineering time, in order (also in [`AGENTS.md`](../AGENTS.md)):
 
 1. **P1 — Investment-demanded input quality (absolute availability).** Raise filings bodies, FCF basis, overlay bind, and memo recency for names Investment actually uses, in serve order: live holdings → already-running sealed units (today: FTSE buy-tier for strand A + N200 `raw_buy_tier`) → accepted F3 repairs on those sets → launch-queue head → waiters. Green inventory on the active set is success — do not invent rememo/ingest spray. Extra FTSE ingest on a green set, new paper tracks, and live breadth are factory, not foundation. See [`ops/data-pillar-priorities.md`](ops/data-pillar-priorities.md).
-2. **P2 — Offline ingest cascade.** After P1, maximum effort on the highest-priority market not yet in the learning phase; spare capacity on the next queue names; shift the priority slot when that phase transition completes. Equal extra sprint streams can starve the head target — do not add them.
+2. **P2 — Offline ingest cascade.** After P1: euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when its list is done or a pass improves nothing. Do not add a fourth equal sprint stream.
 
 ---
 
@@ -114,7 +118,7 @@ Agent and engineering time, in order (also in [`AGENTS.md`](../AGENTS.md)):
 
 > **Richness before breadth on the live path; breadth may grow offline.**
 
-The live *screener* stays on FTSE 350 until stage 4. A separate **data library** progressively fetches and retains constituents + fundamentals for other markets so future incorporation does not start from zero history. **Investment capital/decision eligibility** is quality-threshold-driven (**F9-B**): filings body, FCF basis, overlay bind, and memo freshness (plus market `sprint_ingest_complete` / `filing_ready` when opening or extending a book) — not geography-first / FTSE membership. Expanding the live screener product beyond FTSE remains a separate stage-4 decision; Data still serializes offline ingest.
+The live *screener* stays on FTSE 350 until stage 4. A separate **data library** progressively fetches and retains constituents + fundamentals for other markets so future incorporation does not start from zero history. **Investment capital/decision eligibility** is the research standard (**F9-B**): filing bodies, FCF basis, overlay bind, and a fresh memo. A catalogue buy-tier name (`buy` or `strong_buy`) can join the one strategy book once it reaches that standard. It does not need to be on a Wikipedia constituent list. FTSE membership is not the gate. Offline library growth and the ingest cascade stay separate from that eligibility gate. Expanding the live screener product beyond FTSE remains a separate stage-4 decision.
 
 See: `ftse-library` CLI, `src/value_investor/data_library.py`, and `.github/workflows/library-grow.yml` (persists under `docs/data/library/`).
 
@@ -130,11 +134,11 @@ Fundamentals alone are **necessary but not sufficient** for a rich stage-4 expan
 
 Prefer B for breadth of history; use C on buy-tier shortlists (hard cap raised while Cursor research remains cheap). Do **not** memo every name in an index.
 
-**Tradable north star (offline):** expand index slices toward stocks available on **Trading 212** (Invest / Stocks ISA catalogue). Index-slice queue historically:
+**Tradable north star (offline):** the Trading 212 catalogue. A catalogue buy-tier name (`buy` or `strong_buy`) can join the one strategy book once it has filing bodies, an FCF basis, overlay bind, and a fresh memo. It does not need to be on a Wikipedia constituent list. Index-slice queue historically:
 
 `sp500` → `euro_stoxx50` → `asx200` → `ftse_smallcap` → `nasdaq100` → `dax` → `cac40` → `tsx60`
 
-(FTSE 350 live screen unchanged; FTSE SmallCap ≈ All-Share gap vs 350.) That **Layer A breadth queue is complete** — fundamentals grow and manifests exist for those slices. It is **not** the same as **epoch-0 admission for every market**: only names that hit `sprint_ingest_complete` on the **committed** `policy.market_queue` (plus focus) receive L322 equal-support. Tail expansion continues by appending the next index from the code default queue / T212 ladder until the roster is admitted — see [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md#progressive-epoch-0-admission). Current offline focus is depth-first **`euro_depth`** (STOXX50 ∪ periphery ≈ 150–250 names). Graduated markets get **full-universe** maintenance (`maintenance_max_tickers: "full"`). Selective research targets the focus market only (`research_all_graduated: false`). Rating-priority maintenance is **L33**.
+(FTSE 350 live screen unchanged; FTSE SmallCap ≈ All-Share gap vs 350.) That **Layer A breadth queue is complete** — fundamentals grow and manifests exist for those slices. It is **not** the same as **epoch-0 admission for every market**: only names that hit `sprint_ingest_complete` on the **committed** `policy.market_queue` (plus focus) receive L322 equal-support. After seated books, filing parity moves to the Trading 212 catalogue buy tier. A slot moves on when its list is done or a pass improves nothing. This is not a fourth equal sprint. See [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md#progressive-epoch-0-admission). Current offline focus is depth-first **`euro_depth`** (STOXX50 ∪ periphery ≈ 150–250 names). Graduated markets get **full-universe** maintenance (`maintenance_max_tickers: "full"`). Selective research targets the focus market only (`research_all_graduated: false`). Rating-priority maintenance is **L33**.
 
 **Broker coverage:** `docs/data/library/t212_coverage/` is the tradable overlay. Fetch the official instrument book with `ftse-library t212-catalogue` (env: `TRADING212_API_KEY`, `TRADING212_API_SECRET`, optional `TRADING212_ENV=demo|live`; **default `demo`**). Pair each API key with the env it was issued for — production / Actions-injected catalogue keys usually authenticate only on **live** (`TRADING212_ENV=live` or `ftse-library t212-catalogue --env live`); a bare demo default often returns 401 with those keys. Then join library tickers via `ftse-library t212-overlay` (ISIN / shortName catalogue hits; venue allowlist fallback). Advisory only — does not filter screens. Dashboard **Unavailable** bypass keeps unactionable names on a watched list and excludes them from suggested trades / paper auto-entries. Optional FIRDS MIC filter remains enrichment only (`ftse-library firds-filter`).
 

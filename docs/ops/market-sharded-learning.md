@@ -82,11 +82,10 @@ Independence answers *how books are kept apart*. **Gates + capacity** answer *wh
 | **Promote / apply knobs** | Forward marks, N26 floors, cost-aware review | — |
 | **Replay below-threshold names** | Layer B snapshots (can start the same week as the book) | A 12-week wait *before* the first fill |
 
-**Cascade intent (serialize, then equalize).** The spare slot is not a permanent second class. One market at a time holds the priority slot until it reaches the **maintenance ingest threshold**: unmeasured and zero-body are gone, leftover thin/IWB names are parked (`ingest_exhaustion.json` / hunter / next periodic report), and a solid usable set remains. That is `sprint_ingest_complete` — raw `ingest_parity_met` (all four counts zero) or exhaustion. Then:
+**Cascade intent (serialize, then equalize).** The spare slot is not a permanent second class. Ingest order (owner, 2026-11-28): euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when that list is done or a pass improves nothing. This is not a fourth equal sprint. The **maintenance ingest threshold** remains the admission line: unmeasured and zero-body are gone, leftover thin/IWB names are parked (`ingest_exhaustion.json` / hunter / next periodic report), and a solid usable set remains. That is `sprint_ingest_complete` — raw `ingest_parity_met` (all four counts zero) or exhaustion. Then:
 
-1. Sprint vacates; the next queue market gets the priority slot.
-2. The graduated market joins **steady-state maintenance** at FTSE volume on unparked names (`library-ingest-maintenance.yml`).
-3. It is **admitted** to the learning set and should receive **equivalent resource** — same maintenance ingest, screen cadence, paper instrument, and buy-tier rememo as every other admitted market (L321 / L322).
+1. The market joins **steady-state maintenance** at FTSE volume on unparked names (`library-ingest-maintenance.yml`).
+2. It is **admitted** to the learning set and should receive **equivalent resource** — same maintenance ingest, screen cadence, paper instrument, and buy-tier rememo as every other admitted market (L321 / L322).
 
 While `head_needs_fat_slot` is true the head keeps host priority. Head and spare width are min(unfilled names, host budget left, time left) for that kind (filing body, daily price, or memo). The head job's dispatched `max_targets` is that width, capped by the job ceiling. One unfilled name reserves one name; the unused part of the old fixed cap is not reserved. A strand with nothing to fetch has width 0, and `head_needs_fat_slot` stays the release bit (false at parity). Spares subtract `head_unfilled` only. Fixed 50%/25% cuts are not applied, and they are not reapplied once the bit is false. The priority slot is an ingest-head rule for that bit, not a boss over non-ingest strands.
 
@@ -108,7 +107,7 @@ Wired in `library_ingest_exhaustion.refresh_library_ingest_exhaustion` (`park_vi
 
 **Equal treatment after admission.** Compare only admitted markets that have the same package (N103). Do **not** spray leftover plan credit across 21 thin markets (N96). Residual skew you cannot policy away: filing *yield* (ESEF vs EDGAR vs ASX IR), session timezone, and buy-tier width. Spare-slot fractions on a *pre-threshold* market are expected; leaving a *post-threshold* market on observe-sim only is a treatment bug.
 
-**Equal-support is the on-ramp to future per-market AI / autopsy (data only).** L321 / L322 already guarantee every *admitted* market the same opportunity to accumulate the ingredients later shard AI eligibility and **L370** freeze snapshots will need: weekday epoch-0 marks, near-miss watch (buy-not-now / hold-near-buy), buy-tier rememo eligibility, Layer B archives, and FTSE-volume filing maintenance. Keep that *accumulation* balanced across the admitted set. Deliberate *opening* / cascade skews are not permission to starve another admitted book’s data path: euro priority-slot volume (serialize to threshold), P1 Investment-demanded live depth, capacity-1 weekly paper (**N94**), and shared rememo daily caps. Parallel Phase C attribution and shard AI-judgment stay serial (**N122**); parallel equal-support *data* stays on. Outcome counts will still differ by jurisdiction yield and buy-tier width — that is residual, not unequal wiring.
+**Equal-support is the on-ramp to future per-market AI / autopsy (data only).** L321 / L322 already guarantee every *admitted* market the same opportunity to accumulate the ingredients later shard AI eligibility and **L370** freeze snapshots will need: weekday epoch-0 marks, near-miss watch (buy-not-now / hold-near-buy), buy-tier rememo eligibility, Layer B archives, and FTSE-volume filing maintenance. Keep that *accumulation* balanced across the admitted set. Deliberate *opening* / cascade skews are not permission to starve another admitted book’s data path: euro priority-slot volume (first while it needs the fat slot), P1 Investment-demanded live depth, capacity-1 weekly paper (**N94**), and shared rememo daily caps. Parallel Phase C attribution and shard AI-judgment stay serial (**N122**); parallel equal-support *data* stays on. Outcome counts will still differ by jurisdiction yield and buy-tier width — that is residual, not unequal wiring.
 
 **What still waits.** Shard AI-judgment and knob apply wait on the epoch-0 + near-miss watch. Phase 2 weekly AI paper stays on `euro_depth` only. P1 Data spend stays on Investment-demanded sets (holdings ∪ running sealed units ∪ F3; see [data-pillar-priorities.md](data-pillar-priorities.md)) — FTSE strand A is today's running unit, not a buy-tier-only spray target. Equal decision-freeze fields on admitted epoch-0 rows (**L370**) wait on a proven FTSE freeze schema — that thickens data for later AI timing; it is not opening AI.
 
@@ -121,7 +120,7 @@ Wired in `library_ingest_exhaustion.refresh_library_ingest_exhaustion` (`park_vi
 - **Equal-support package** (`ftse-library equal-support`): market-aware timing stamp, buy-tier rememo eligibility at the same body-lag rule, and per-market exclusion-universe + exit-timing archives under `markets/<id>/screen/`
 - **Weekday rememo** (`ftse-library rememo`, after library ingest maintenance): same 3/day body-lag cap (catch-up 5 when that market’s backlog exceeds 15) as FTSE. Once per weekday. Not a Sunday dump and not `research_all_graduated` / 21-market spray.
 
-It does **not** start a shard AI-judgment track or `decision-review --apply`. Watch epoch-0 and the near-miss groups first. P1 live ingest / paper-auto still serve Investment-demanded FTSE holdings and sealed units first. Euro keeps the priority slot until its own maintenance threshold.
+It does **not** start a shard AI-judgment track or `decision-review --apply`. Watch epoch-0 and the near-miss groups first. P1 live ingest / paper-auto still serve Investment-demanded FTSE holdings and sealed units first. Euro depth is first while it needs the fat slot. A slot moves on when its list is done or a pass improves nothing.
 
 ### Progressive epoch-0 admission
 
@@ -132,7 +131,7 @@ It does **not** start a shard AI-judgment track or `decision-review --apply`. Wa
 1. A market runs **sprint deepen** (focus priority slot and/or `ingest_parallel_sprint` / `_2` while on `market_queue`).
 2. It reaches **`sprint_ingest_complete`** (raw filing parity **or** leftover thin/IWB parked as exhausted).
 3. **`admit_market_to_learning`** (L322) flips equal-support; epoch-0 weekday crons register on first admit.
-4. Auto-advance + **`reseed_empty_parallel_sprint_slots`** promote the next **`market_queue`** name that still has gaps into the freed spare stream.
+4. A freed slot follows the same order: seated books, then the Trading 212 catalogue buy tier toward filing parity. It moves on when that list is done or a pass improves nothing. Not a fourth equal sprint.
 
 **Three labels the dashboard conflates:**
 
@@ -146,11 +145,11 @@ Each Overview market tile also shows an observe-only **Start → Bodies → Spri
 
 **Breadth queue complete** ([`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md)) means the historical tradable index list has Layer A data (`sp500` … `tsx60`). It does **not** mean every graduated slice is admitted. Remaining slices (e.g. `nasdaq100`, `dax`, `aim`, …) stay **graduated, not admitted** until appended to the **committed** `docs/data/library/policy.json` → `market_queue`, sprint threshold met, and L322 runs.
 
-**Live policy shape (depth-first):** focus `euro_depth`; committed `market_queue` is often the first four tradable slices. When those are sprint-complete, **`next_parallel_sprint_queue_market`** walks the default expansion roster (`DEFAULT_MARKET_QUEUE` after the committed list) so empty spare streams front-start the next **graduated-but-not-admitted** book with filing gaps; reseed appends that id to `market_queue`. When all four have completed sprint, they remain **admitted + maintenance**; the next epoch-0 admit comes from that expansion path or **regap**, not from re-sprinting exhausted books unless a new screen reopens buy-tier gaps.
+**Live policy shape (depth-first):** euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when its list is done or a pass improves nothing. Not a fourth equal sprint. A market that has reached the maintenance threshold stays **admitted + maintenance**. Do not re-sprint an exhausted book unless a new screen reopens buy-tier gaps.
 
 #### Expanding `market_queue` (one market at a time)
 
-Use when the next T212 / `DEFAULT_MARKET_QUEUE` index should enter the sprint rotation (not for bulk “admit all”).
+Use when seating one book. Ingest order stays euro depth while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity (not a bulk “admit all”, and not a fourth equal sprint).
 
 | Step | Action |
 |------|--------|
@@ -162,7 +161,7 @@ Use when the next T212 / `DEFAULT_MARKET_QUEUE` index should enter the sprint ro
 
 Do **not** hand-fill parallel stream lists except incident recovery; do **not** add a fourth equal sprint workflow. Do **not** set `ftse_equivalent_markets` unless canonical-only measurement like `sp500` is intended.
 
-`sp400` (S&P MidCap 400) is on `MARKET_REGISTRY` and at the tail of `DEFAULT_MARKET_QUEUE` and the committed `market_queue`. It is an offline library market. It is not `focus_market`, not assigned to `ingest_parallel_sprint` / `ingest_parallel_sprint_2`, and not in `admitted_learning_markets`. The existing cascade may promote it when earlier queue names are sprint-complete. Do not dispatch it ahead of that, and do not open it on the live FTSE 350 screener. Russell Midcap is not a peer of `sp500` on this list, so it is not registered.
+`sp400` (S&P MidCap 400) is on `MARKET_REGISTRY` and at the tail of `DEFAULT_MARKET_QUEUE` and the committed `market_queue`. It is an offline library market. It is not `focus_market`, not assigned to `ingest_parallel_sprint` / `ingest_parallel_sprint_2`, and not in `admitted_learning_markets`. Do not dispatch it ahead of euro depth, seated books, or the Trading 212 catalogue buy tier, and do not open it on the live FTSE 350 screener. Russell Midcap is not a peer of `sp500` on this list, so it is not registered.
 
 **Equal-support package (market-agnostic).** Once a market is admitted, the same elements apply regardless of exchange suffix. **Structural** observe monitors, ingest hooks, and rememo/memo gates that serve this package (or shared factory-path utilization) must be designed for the admitted set — not FTSE-`latest.json`-only special cases. Capacity-scoped exemptions stay: FTSE live AI paper-auto, shard AI / `decision-review --apply` before marks, N94 weekly paper, eng-idle FTSE-first pins (N152). Buy-tier flip→usable lag observe (`buy_tier_flip_lag`) covers FTSE live plus `ladder.admitted_learning_markets` (schema v2, `market_id` on each row; shards use factory-path usable, not `ai_track_buy_eligible`). Library `has_memo` is the local home **or** a sibling `research_home_market` (exact Yahoo ticker; `memo_home_market` on the row). FTSE path-incomplete stays on `docs/data/research`. Observe-only — no memo copy, no auto-fix.
 
@@ -198,11 +197,11 @@ ftse-library epoch0-weekday --force    # tests only; production uses session gat
 
 | Approach | Use when | Do not use when |
 |----------|----------|-----------------|
-| **Stagger** | One market still holds the priority slot. Existing +30/+60 min stream offsets, maintenance at `:30`, spare wait-on-head, and session timezones (AU / EU / US weekday paper) | As a substitute for admitting a post-threshold market |
+| **Stagger** | Euro depth still needs the fat slot. Existing +30/+60 min stream offsets, maintenance at `:30`, spare wait-on-head, and session timezones (AU / EU / US weekday paper) | As a substitute for admitting a post-threshold market |
 | **Parallel pipelines** | Graduated markets on **maintenance** (FTSE-volume, unparked names) plus one priority-slot **sprint** head. Shared `library-ingest-maintenance` crons stay on whenever `maintenance_markets` is nonempty — euro sprint mode does not disable them. | A fourth equal sprint stream while a head is unfinished |
 | **One maintenance job, many markets** | Two markets fit; width defaults to **2** when crowded (L454) | Width 3+ without capacity-review green samples — job now rotates a bounded set per slot (L323) instead of clipping the tail |
 
-**Spare auto-advance is correct.** When a spare stream hits `sprint_ingest_complete`, promote the next `market_queue` name into that slot (`tsx60` / `ftse_smallcap` today). Do not pause that rotation to “save capacity.” Shared `library-ingest-maintenance` with three-plus books serves **up to two markets per cron** at full FTSE volume by default (`maintenance_capacity.json` + `maintenance_slot_cursor.json`; L323/L454). `ftse-library maintenance-capacity-review --apply` steps width 1–3 from slot samples or proposes matrix (flag only). Still watch job finish: `timeout-minutes: 120`, spare_wait, ESEF/EDGAR/IR/Yahoo rate limits. Do not add a fourth equal sprint stream. The per-market **62-name** deepen cap is usually not binding on maintenance books.
+**Ingest order (owner, 2026-11-28).** Euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when that list is done or a pass improves nothing. Shared `library-ingest-maintenance` with three-plus books serves **up to two markets per cron** at full FTSE volume by default (`maintenance_capacity.json` + `maintenance_slot_cursor.json`; L323/L454). `ftse-library maintenance-capacity-review --apply` steps width 1–3 from slot samples or proposes matrix (flag only). Still watch job finish: `timeout-minutes: 120`, spare_wait, ESEF/EDGAR/IR/Yahoo rate limits. Do not add a fourth equal sprint stream. The per-market **62-name** deepen cap is usually not binding on maintenance books.
 
 Hosted Actions minutes are not the bind (N66). What still collides if you naive-parallel: per-job timeouts, `push_library_ingest_artifacts` checkout races, and **source** rate limits (ESEF / EDGAR / IR / Yahoo) — staggering helps those more than a fourth workflow does.
 
@@ -260,7 +259,7 @@ Use **Sunday ladder cycles** and **archive counts**, not calendar deadlines. The
 
 **What runs:** Full track set (rules, AI judgment, grace, technical), exit-shadow and exit-timing cohorts, churn health — **Sunday batch only** after ladder, using library screen → reports adapter. No weekday settle stepping yet; no `--apply` on knobs.
 
-**Policy:** `ladder.weekly_paper_shard_after_screen`, `ladder.weekly_paper_shard_markets`, `ladder.weekly_paper_shard_capacity` (depth-first: capacity **1**, markets `["euro_depth"]`). Ingest effort follows the same cascade (P2 in [`AGENTS.md`](../AGENTS.md)): priority slot on the current learning-phase candidate, spare on the next queue markets, no fourth equal sprint stream.
+**Policy:** `ladder.weekly_paper_shard_after_screen`, `ladder.weekly_paper_shard_markets`, `ladder.weekly_paper_shard_capacity` (depth-first: capacity **1**, markets `["euro_depth"]`). Ingest effort follows P2 in [`AGENTS.md`](../AGENTS.md): euro depth while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when its list is done or a pass improves nothing. No fourth equal sprint stream.
 
 **Orchestration:** After observe sim in `ftse-library ladder`, `run_weekly_paper_shards_for_screened_markets` runs for markets that passed Phase 1 and were screened this run. Phase rollup refreshes to `docs/data/library/shard_phases.json`.
 

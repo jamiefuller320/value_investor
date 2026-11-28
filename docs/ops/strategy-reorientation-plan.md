@@ -38,10 +38,14 @@ as versions of one book rather than as a new instrument each month.
    its successor versions. Every other instrument is either a feeder (it
    produces inputs or proposals for the strategy book) or a control (it gives
    the strategy book something to beat). Nothing else is promoted toward live.
-2. **Multi-market from v0.** The book reads the FTSE 350 screen and the library
-   screens of every graduated market, with the existing per-name input-quality
-   gate (F9-B). More markets give more closed episodes for the same rules. The
-   live screener stays on the FTSE 350. Library entries need steps 1.8 and 1.9.
+2. **Multi-market from v0.** The 2026-11-04 rule that the book reads the FTSE
+   350 screen and the library screens of every graduated market predates
+   recognising that Trading 212 differs from Wikipedia constituent lists.
+   Owner, 2026-11-28: a catalogue buy-tier name (`buy` or `strong_buy`) can
+   join this same book once it has filing bodies, an FCF basis, overlay bind,
+   and a fresh memo. It does not need to be on a Wikipedia constituent list.
+   There is no second book. More markets still give more closed episodes for
+   the same rules. The live screener stays on the FTSE 350.
 3. **The cue-consumer lab (super book) becomes a feeder and a reference.** Its
    aim, training toward better timing, is the right one; its design cannot
    reach live because it tunes itself mid-run and declares its scores
