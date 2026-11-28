@@ -6,16 +6,17 @@ Short ops pointer for spend under the two-pillar plan. Cascade mechanics stay in
 
 ## P1 — Investment-demanded absolute availability
 
-Close real bind gaps on names Investment uses, in **serve order**:
+Close real bind gaps on names Investment uses, in **serve order** (owner, 2026-11-28: strategy book first). The ingest hunter (`ingest_hunt.build_priority_names`) and holdings-first rememo follow ranks 1 and 3:
 
 | Rank | Cohort | Today |
 |------|--------|--------|
-| 1 | Live holdings | Always in scope |
-| 2 | Already-running sealed units | Strand A FTSE buy-tier + N200 `raw_buy_tier` — keep Data SLA |
-| 3 | Accepted F3 repair priorities on ranks 1–2 | Negotiation; Data accepts/defers within capacity |
-| 4 | **Launch-queue head** | Next newly sealed strategy needing incremental deepen / threshold readiness / distinct shortlist coverage |
-| 5 | Other launch-queue waiters | **N201** (`strand-c-short-horizon-value-mom-v0`) waits here after seal — do not parallel-divert P1 |
-| Spare | Quiet cold-store | **L499** / **L594** only after ranks 1–4 are green or deferred |
+| 1 | Strategy-book open positions | The only route to live; the demo account mirrors them. FTSE names in `decision_input_inventory.json` (`in_strategy_book`), library names in `library_decision_input_inventory.json` |
+| 2 | Strategy-book signal-day names | Names that signalled and pass the other checks; the signal-day memo job ([memo job](strategy-book-memo-job.md)) |
+| 3 | Feeder and control books | Strand A FTSE buy-tier, the assessment-model paper fund, N200 `raw_buy_tier` — keep Data SLA |
+| 4 | Accepted F3 repair priorities on ranks 1–3 | Negotiation; Data accepts/defers within capacity |
+| 5 | **Launch-queue head** | Next newly sealed strategy needing incremental deepen / threshold readiness / distinct shortlist coverage |
+| 6 | Other launch-queue waiters | **N201** (`strand-c-short-horizon-value-mom-v0`) waits here after seal — do not parallel-divert P1 |
+| Spare | Quiet cold-store | **L499** / **L594** only after ranks 1–5 are green or deferred |
 
 Bind fields (F9 per-name): `key_filing_bodies`, `fcf_basis_bound`, `overlay_bound`,
 `memo_recent` (≤21d default). Platform inventory
@@ -33,7 +34,7 @@ demands do **not starve running units**.
 
 - Sealing enqueues incremental Data work; it does **not** instantly divert P1 from
   holdings or already-running sealed units (e.g. N200 keeps its SLA when N201 seals).
-- **N201 sealed 2026-10-12** as observe-only — enqueued as a **waiter** (rank 5
+- **N201 sealed 2026-10-12** as observe-only — enqueued as a **waiter** (rank 6
   until it becomes launch-queue head). Do not deepen its shortlist ahead of
   holdings / N200 / accepted F3 repairs.
 - **N206 sealed 2026-10-16** (`strand-d-plain-ey-identity-v0`) scores existing
@@ -44,7 +45,7 @@ demands do **not starve running units**.
 - Aligns with: deepen only sealed shortlists, F3 as priority feed, no preemptive
   deepen, clash-aware capacity, no fourth equal sprint.
 
-**When ranks 1–4 are green:** maintain freshness (holdings-first / oldest memo);
+**When ranks 1–5 are green:** maintain freshness (holdings-first / oldest memo);
 do **not** widen rememo caps or invent buy-tier spray. Put quiet spare into
 cold-store option value, not a fourth equal sprint.
 
