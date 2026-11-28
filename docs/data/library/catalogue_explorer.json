@@ -7879,28 +7879,10 @@
     "YO0D_EQ",
     "YOCD_EQ",
     "YOJD_EQ",
-    "YP1BD_EQ"
+    "YP1BD_EQ",
+    "YSND_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WISAd_EQ",
-      "venue": "DE",
-      "yahoo": "WISA.DE",
-      "isin": "FI4000603345",
-      "name": "WISA",
-      "seconds": 86.812,
-      "outcome": "miss",
-      "at": "2026-11-28T17:56:14.170474+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.429
-      },
-      "screen_seconds": 84.429,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "WML1d_EQ",
       "venue": "DE",
@@ -8641,6 +8623,25 @@
       },
       "screen_seconds": 4.949,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "YSNd_EQ",
+      "venue": "DE",
+      "yahoo": "YSN.DE",
+      "isin": "DE0007276503",
+      "name": "YSN",
+      "seconds": 2.231,
+      "outcome": "miss",
+      "at": "2026-11-28T18:30:52.468573+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.991
+      },
+      "screen_seconds": 0.991,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94269,43 +94270,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:27:28.444678+00:00"
+    },
+    {
+      "t212_ticker": "YSNd_EQ",
+      "yahoo": "YSN.DE",
+      "name": "YSN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:30:52.468573+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "YP1Bd_EQ",
+    "t212_ticker": "YSNd_EQ",
     "venue": "DE",
-    "yahoo": "YP1B.DE",
-    "isin": "AU000000IMM6",
-    "name": "YP1B",
-    "seconds": 6.378,
+    "yahoo": "YSN.DE",
+    "isin": "DE0007276503",
+    "name": "YSN",
+    "seconds": 2.231,
     "outcome": "miss",
-    "at": "2026-11-28T18:30:40.981227+00:00",
+    "at": "2026-11-28T18:30:52.468573+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.949
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.991
     },
-    "screen_seconds": 4.949,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.991,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "YSNd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:30:40.981227+00:00",
+  "updated_at": "2026-11-28T18:30:52.468573+00:00",
   "totals": {
-    "screened": 7878,
+    "screened": 7879,
     "signals": {
-      "buy": 2047,
+      "buy": 2048,
       "avoid": 1592,
       "hold": 1515,
       "insufficient_data": 2683,
       "strong_buy": 41
     },
-    "signals_n": 7878,
-    "screen_seconds_sum": 121478.80100000052,
-    "screen_seconds_n": 7878,
+    "signals_n": 7879,
+    "screen_seconds_sum": 121479.79200000051,
+    "screen_seconds_n": 7879,
     "outcomes": {
-      "miss": 4061,
+      "miss": 4062,
       "saved": 3817
     }
   },
