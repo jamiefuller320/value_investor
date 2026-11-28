@@ -7828,28 +7828,10 @@
     "W3UD_EQ",
     "W7VD_EQ",
     "W97D_EQ",
-    "WA3D_EQ"
+    "WA3D_EQ",
+    "WACD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "V4JAd_EQ",
-      "venue": "DE",
-      "yahoo": "V4JA.DE",
-      "isin": "CA85525T2020",
-      "name": "V4JA",
-      "seconds": 85.979,
-      "outcome": "miss",
-      "at": "2026-11-28T17:03:53.031546+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.522
-      },
-      "screen_seconds": 84.522,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "V4OCd_EQ",
       "venue": "DE",
@@ -8590,6 +8572,25 @@
       },
       "screen_seconds": 83.252,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "WACd_EQ",
+      "venue": "DE",
+      "yahoo": "WAC.DE",
+      "isin": "DE000WACK012",
+      "name": "WAC",
+      "seconds": 2.745,
+      "outcome": "miss",
+      "at": "2026-11-28T17:44:48.175328+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.507
+      },
+      "screen_seconds": 0.507,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94011,43 +94012,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T17:40:02.544527+00:00"
+    },
+    {
+      "t212_ticker": "WACd_EQ",
+      "yahoo": "WAC.DE",
+      "name": "WAC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:44:48.175328+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "WA3d_EQ",
+    "t212_ticker": "WACd_EQ",
     "venue": "DE",
-    "yahoo": "WA3.DE",
-    "isin": "US1474481041",
-    "name": "WA3",
-    "seconds": 85.184,
+    "yahoo": "WAC.DE",
+    "isin": "DE000WACK012",
+    "name": "WAC",
+    "seconds": 2.745,
     "outcome": "miss",
-    "at": "2026-11-28T17:44:39.021627+00:00",
+    "at": "2026-11-28T17:44:48.175328+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.4125,
-      "seconds": 83.252
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.507
     },
-    "screen_seconds": 83.252,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.507,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WACd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:44:39.021627+00:00",
+  "updated_at": "2026-11-28T17:44:48.175328+00:00",
   "totals": {
-    "screened": 7827,
+    "screened": 7828,
     "signals": {
-      "buy": 2044,
+      "buy": 2045,
       "avoid": 1589,
       "hold": 1511,
       "insufficient_data": 2642,
       "strong_buy": 41
     },
-    "signals_n": 7827,
-    "screen_seconds_sum": 119923.18000000058,
-    "screen_seconds_n": 7827,
+    "signals_n": 7828,
+    "screen_seconds_sum": 119923.68700000057,
+    "screen_seconds_n": 7828,
     "outcomes": {
-      "miss": 4010,
+      "miss": 4011,
       "saved": 3817
     }
   },
