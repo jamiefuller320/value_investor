@@ -8043,28 +8043,10 @@
     "BMSL_EQ",
     "BMTOL_EQ",
     "BMTL_EQ",
-    "BMVL_EQ"
+    "BMVL_EQ",
+    "BNKRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AXSl_EQ",
-      "venue": "LSE",
-      "yahoo": "AXS.L",
-      "isin": "GB00BQQFX454",
-      "name": "AXS",
-      "seconds": 0.992,
-      "outcome": "miss",
-      "at": "2026-11-28T19:16:52.975857+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.992
-      },
-      "screen_seconds": 0.992,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "AYMl_EQ",
       "venue": "LSE",
@@ -8805,6 +8787,25 @@
       },
       "screen_seconds": 1.059,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "BNKRl_EQ",
+      "venue": "LSE",
+      "yahoo": "BNKR.L",
+      "isin": "GB00BN4NDR39",
+      "name": "BNKR",
+      "seconds": 1.19,
+      "outcome": "miss",
+      "at": "2026-11-28T19:43:16.902441+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.19
+      },
+      "screen_seconds": 1.19,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95731,43 +95732,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:42:55.629373+00:00"
+    },
+    {
+      "t212_ticker": "BNKRl_EQ",
+      "yahoo": "BNKR.L",
+      "name": "BNKR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:43:16.902441+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BMVl_EQ",
+    "t212_ticker": "BNKRl_EQ",
     "venue": "LSE",
-    "yahoo": "BMV.L",
-    "isin": "VGG118701058",
-    "name": "BMV",
-    "seconds": 1.059,
+    "yahoo": "BNKR.L",
+    "isin": "GB00BN4NDR39",
+    "name": "BNKR",
+    "seconds": 1.19,
     "outcome": "miss",
-    "at": "2026-11-28T19:43:06.283771+00:00",
+    "at": "2026-11-28T19:43:16.902441+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.059
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.19
     },
-    "screen_seconds": 1.059,
-    "signal": "avoid"
+    "screen_seconds": 1.19,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BNKRl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:43:06.283771+00:00",
+  "updated_at": "2026-11-28T19:43:16.902441+00:00",
   "totals": {
-    "screened": 8042,
+    "screened": 8043,
     "signals": {
-      "buy": 2086,
+      "buy": 2087,
       "avoid": 1624,
       "hold": 1535,
       "insufficient_data": 2756,
       "strong_buy": 41
     },
-    "signals_n": 8042,
-    "screen_seconds_sum": 124199.49600000051,
-    "screen_seconds_n": 8042,
+    "signals_n": 8043,
+    "screen_seconds_sum": 124200.68600000051,
+    "screen_seconds_n": 8043,
     "outcomes": {
-      "miss": 4225,
+      "miss": 4226,
       "saved": 3817
     }
   },
