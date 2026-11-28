@@ -7962,28 +7962,10 @@
     "AMLL_EQ",
     "AMOIL_EQ",
     "AMOL_EQ",
-    "ANGSL_EQ"
+    "ANGSL_EQ",
+    "ANGL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ADVTl_EQ",
-      "venue": "LSE",
-      "yahoo": "ADVT.L",
-      "isin": "VGG0103J1075",
-      "name": "ADVT",
-      "seconds": 1.037,
-      "outcome": "miss",
-      "at": "2026-11-28T18:39:50.981729+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.037
-      },
-      "screen_seconds": 1.037,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ADVl_EQ",
       "venue": "LSE",
@@ -8724,6 +8706,25 @@
       },
       "screen_seconds": 0.985,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ANGl_EQ",
+      "venue": "LSE",
+      "yahoo": "ANG.L",
+      "isin": "GB00BF1XGQ00",
+      "name": "ANG",
+      "seconds": 0.959,
+      "outcome": "miss",
+      "at": "2026-11-28T18:54:09.350351+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.959
+      },
+      "screen_seconds": 0.959,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94480,43 +94481,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:51:43.332239+00:00"
+    },
+    {
+      "t212_ticker": "ANGl_EQ",
+      "yahoo": "ANG.L",
+      "name": "ANG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:54:09.350351+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ANGSl_EQ",
+    "t212_ticker": "ANGl_EQ",
     "venue": "LSE",
-    "yahoo": "ANGS.L",
-    "isin": "GB00BYWKC989",
-    "name": "ANGS",
-    "seconds": 0.985,
+    "yahoo": "ANG.L",
+    "isin": "GB00BF1XGQ00",
+    "name": "ANG",
+    "seconds": 0.959,
     "outcome": "miss",
-    "at": "2026-11-28T18:53:58.998832+00:00",
+    "at": "2026-11-28T18:54:09.350351+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.985
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.959
     },
-    "screen_seconds": 0.985,
-    "signal": "avoid"
+    "screen_seconds": 0.959,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ANGl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:53:58.998832+00:00",
+  "updated_at": "2026-11-28T18:54:09.350351+00:00",
   "totals": {
-    "screened": 7961,
+    "screened": 7962,
     "signals": {
-      "buy": 2063,
+      "buy": 2064,
       "avoid": 1605,
       "hold": 1526,
       "insufficient_data": 2726,
       "strong_buy": 41
     },
-    "signals_n": 7961,
-    "screen_seconds_sum": 122086.08200000046,
-    "screen_seconds_n": 7961,
+    "signals_n": 7962,
+    "screen_seconds_sum": 122087.04100000046,
+    "screen_seconds_n": 7962,
     "outcomes": {
-      "miss": 4144,
+      "miss": 4145,
       "saved": 3817
     }
   },
