@@ -7976,28 +7976,10 @@
     "ARAL_EQ",
     "ARBBL_EQ",
     "ARBL_EQ",
-    "ARCML_EQ"
+    "ARCML_EQ",
+    "ARCL1_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AGVIl_EQ",
-      "venue": "LSE",
-      "yahoo": "AGVI.L",
-      "isin": "GB00BPJMQ253",
-      "name": "AGVI",
-      "seconds": 1.094,
-      "outcome": "miss",
-      "at": "2026-11-28T18:42:35.641622+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 1.094
-      },
-      "screen_seconds": 1.094,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "AGYl_EQ",
       "venue": "LSE",
@@ -8738,6 +8720,25 @@
       },
       "screen_seconds": 1.079,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ARCl1_EQ",
+      "venue": "LSE",
+      "yahoo": "ARC.L",
+      "isin": "GB00BDBBJZ03",
+      "name": "ARC",
+      "seconds": 1.092,
+      "outcome": "miss",
+      "at": "2026-11-28T19:02:11.607744+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.092
+      },
+      "screen_seconds": 1.092,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94518,43 +94519,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:00:15.829946+00:00"
+    },
+    {
+      "t212_ticker": "ARCl1_EQ",
+      "yahoo": "ARC.L",
+      "name": "ARC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:02:11.607744+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ARCMl_EQ",
+    "t212_ticker": "ARCl1_EQ",
     "venue": "LSE",
-    "yahoo": "ARCM.L",
-    "isin": "VGG045791016",
-    "name": "ARCM",
-    "seconds": 1.079,
+    "yahoo": "ARC.L",
+    "isin": "GB00BDBBJZ03",
+    "name": "ARC",
+    "seconds": 1.092,
     "outcome": "miss",
-    "at": "2026-11-28T19:02:01.431490+00:00",
+    "at": "2026-11-28T19:02:11.607744+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 1.079
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.092
     },
-    "screen_seconds": 1.079,
-    "signal": "avoid"
+    "screen_seconds": 1.092,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ARCl1_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:02:01.431490+00:00",
+  "updated_at": "2026-11-28T19:02:11.607744+00:00",
   "totals": {
-    "screened": 7975,
+    "screened": 7976,
     "signals": {
-      "buy": 2066,
+      "buy": 2067,
       "avoid": 1610,
       "hold": 1527,
       "insufficient_data": 2731,
       "strong_buy": 41
     },
-    "signals_n": 7975,
-    "screen_seconds_sum": 122438.63300000047,
-    "screen_seconds_n": 7975,
+    "signals_n": 7976,
+    "screen_seconds_sum": 122439.72500000047,
+    "screen_seconds_n": 7976,
     "outcomes": {
-      "miss": 4158,
+      "miss": 4159,
       "saved": 3817
     }
   },
