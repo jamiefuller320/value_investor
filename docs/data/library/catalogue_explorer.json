@@ -7927,28 +7927,10 @@
     "ADVL_EQ",
     "AEEEL_EQ",
     "AEETL_EQ",
-    "AEGL_EQ"
+    "AEGL_EQ",
+    "AEOL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "Z45d_EQ",
-      "venue": "DE",
-      "yahoo": "Z45.DE",
-      "isin": "LU2458332611",
-      "name": "Z45",
-      "seconds": 5.952,
-      "outcome": "miss",
-      "at": "2026-11-28T18:32:48.971821+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.724
-      },
-      "screen_seconds": 4.724,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "Z68d_EQ",
       "venue": "DE",
@@ -8689,6 +8671,25 @@
       },
       "screen_seconds": 0.982,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "AEOl_EQ",
+      "venue": "LSE",
+      "yahoo": "AEO.L",
+      "isin": "GB00B4QHH456",
+      "name": "AEO",
+      "seconds": 1.176,
+      "outcome": "miss",
+      "at": "2026-11-28T18:40:49.314422+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.75,
+        "seconds": 1.176
+      },
+      "screen_seconds": 1.176,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94365,43 +94366,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:39:50.981729+00:00"
+    },
+    {
+      "t212_ticker": "AEOl_EQ",
+      "yahoo": "AEO.L",
+      "name": "AEO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:40:49.314422+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AEGl_EQ",
+    "t212_ticker": "AEOl_EQ",
     "venue": "LSE",
-    "yahoo": "AEG.L",
-    "isin": "GB00BPG7NS80",
-    "name": "AEG",
-    "seconds": 0.982,
+    "yahoo": "AEO.L",
+    "isin": "GB00B4QHH456",
+    "name": "AEO",
+    "seconds": 1.176,
     "outcome": "miss",
-    "at": "2026-11-28T18:40:38.984192+00:00",
+    "at": "2026-11-28T18:40:49.314422+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.982
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.75,
+      "seconds": 1.176
     },
-    "screen_seconds": 0.982,
-    "signal": "avoid"
+    "screen_seconds": 1.176,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AEOl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:40:38.984192+00:00",
+  "updated_at": "2026-11-28T18:40:49.314422+00:00",
   "totals": {
-    "screened": 7926,
+    "screened": 7927,
     "signals": {
-      "buy": 2053,
+      "buy": 2054,
       "avoid": 1600,
       "hold": 1522,
       "insufficient_data": 2710,
       "strong_buy": 41
     },
-    "signals_n": 7926,
-    "screen_seconds_sum": 121611.20500000048,
-    "screen_seconds_n": 7926,
+    "signals_n": 7927,
+    "screen_seconds_sum": 121612.38100000049,
+    "screen_seconds_n": 7927,
     "outcomes": {
-      "miss": 4109,
+      "miss": 4110,
       "saved": 3817
     }
   },
