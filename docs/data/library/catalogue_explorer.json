@@ -8074,28 +8074,10 @@
     "BUCL_EQ",
     "BUTL_EQ",
     "BVCL_EQ",
-    "BVTL_EQ"
+    "BVTL_EQ",
+    "BVXPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BLNDl_EQ",
-      "venue": "LSE",
-      "yahoo": "BLND.L",
-      "isin": "GB0001367019",
-      "name": "BLND",
-      "seconds": 1.068,
-      "outcome": "miss",
-      "at": "2026-11-28T19:38:51.960011+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.068
-      },
-      "screen_seconds": 1.068,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BLUl_EQ",
       "venue": "LSE",
@@ -8836,6 +8818,25 @@
       },
       "screen_seconds": 0.943,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BVXPl_EQ",
+      "venue": "LSE",
+      "yahoo": "BVXP.L",
+      "isin": "GB00B4QVDF07",
+      "name": "BVXP",
+      "seconds": 0.982,
+      "outcome": "miss",
+      "at": "2026-11-28T19:58:23.081087+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.982
+      },
+      "screen_seconds": 0.982,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95866,43 +95867,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:57:52.915374+00:00"
+    },
+    {
+      "t212_ticker": "BVXPl_EQ",
+      "yahoo": "BVXP.L",
+      "name": "BVXP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:58:23.081087+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BVTl_EQ",
+    "t212_ticker": "BVXPl_EQ",
     "venue": "LSE",
-    "yahoo": "BVT.L",
-    "isin": "GB0002631934",
-    "name": "BVT",
-    "seconds": 0.943,
+    "yahoo": "BVXP.L",
+    "isin": "GB00B4QVDF07",
+    "name": "BVXP",
+    "seconds": 0.982,
     "outcome": "miss",
-    "at": "2026-11-28T19:58:13.114933+00:00",
+    "at": "2026-11-28T19:58:23.081087+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.5,
-      "seconds": 0.943
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.982
     },
-    "screen_seconds": 0.943,
-    "signal": "hold"
+    "screen_seconds": 0.982,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BVXPl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:58:13.114933+00:00",
+  "updated_at": "2026-11-28T19:58:23.081087+00:00",
   "totals": {
-    "screened": 8073,
+    "screened": 8074,
     "signals": {
-      "buy": 2099,
+      "buy": 2100,
       "avoid": 1630,
       "hold": 1539,
       "insufficient_data": 2764,
       "strong_buy": 41
     },
-    "signals_n": 8073,
-    "screen_seconds_sum": 124819.60700000048,
-    "screen_seconds_n": 8073,
+    "signals_n": 8074,
+    "screen_seconds_sum": 124820.58900000049,
+    "screen_seconds_n": 8074,
     "outcomes": {
-      "miss": 4256,
+      "miss": 4257,
       "saved": 3817
     }
   },
