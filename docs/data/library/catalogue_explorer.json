@@ -8025,28 +8025,10 @@
     "BGCGL_EQ",
     "BGFDL_EQ",
     "BGOL_EQ",
-    "BGSCL_EQ"
+    "BGSCL_EQ",
+    "BGUKL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ASTl_EQ",
-      "venue": "LSE",
-      "yahoo": "AST.L",
-      "isin": "GB00BJVH7905",
-      "name": "AST",
-      "seconds": 1.046,
-      "outcome": "miss",
-      "at": "2026-11-28T19:05:22.078848+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 1.046
-      },
-      "screen_seconds": 1.046,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "AT11l_EQ",
       "venue": "LSE",
@@ -8787,6 +8769,25 @@
       },
       "screen_seconds": 85.608,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BGUKl_EQ",
+      "venue": "LSE",
+      "yahoo": "BGUK.L",
+      "isin": "GB0007913485",
+      "name": "BGUK",
+      "seconds": 1.049,
+      "outcome": "miss",
+      "at": "2026-11-28T19:34:27.609069+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.049
+      },
+      "screen_seconds": 1.049,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95649,43 +95650,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:32:32.932212+00:00"
+    },
+    {
+      "t212_ticker": "BGUKl_EQ",
+      "yahoo": "BGUK.L",
+      "name": "BGUK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:34:27.609069+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BGSCl_EQ",
+    "t212_ticker": "BGUKl_EQ",
     "venue": "LSE",
-    "yahoo": "BGSC.L",
-    "isin": "GB00BKLXD974",
-    "name": "GSCT",
-    "seconds": 85.608,
+    "yahoo": "BGUK.L",
+    "isin": "GB0007913485",
+    "name": "BGUK",
+    "seconds": 1.049,
     "outcome": "miss",
-    "at": "2026-11-28T19:34:17.342849+00:00",
+    "at": "2026-11-28T19:34:27.609069+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.608
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.049
     },
-    "screen_seconds": 85.608,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.049,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BGUKl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:34:17.342849+00:00",
+  "updated_at": "2026-11-28T19:34:27.609069+00:00",
   "totals": {
-    "screened": 8024,
+    "screened": 8025,
     "signals": {
-      "buy": 2078,
+      "buy": 2079,
       "avoid": 1620,
       "hold": 1534,
       "insufficient_data": 2751,
       "strong_buy": 41
     },
-    "signals_n": 8024,
-    "screen_seconds_sum": 123842.4510000005,
-    "screen_seconds_n": 8024,
+    "signals_n": 8025,
+    "screen_seconds_sum": 123843.5000000005,
+    "screen_seconds_n": 8025,
     "outcomes": {
-      "miss": 4207,
+      "miss": 4208,
       "saved": 3817
     }
   },
