@@ -48,6 +48,17 @@ CURSOR_RESET_REASON = (
 )
 STATE_NAME = "catalogue_explorer.json"
 EXPLORER_TITLE = "Catalogue explorer"
+EXPLORER_UNREADABLE_TITLE = "Catalogue explorer state unreadable"
+
+
+class CatalogueStateUnreadable(ValueError):
+    """The state file exists but is not a JSON object.
+
+    Callers that would save a cursor must leave the file in place. Replacing
+    it with an empty cursor would drop the walk.
+    """
+
+
 BODY_CAP = 4
 BUY_SIGNALS = frozenset({"buy", "strong_buy"})
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
@@ -60,19 +71,31 @@ def state_path(library_root: Path | None = None) -> Path:
     return root / STATE_NAME
 
 
-def load_state(library_root: Path | None = None) -> dict[str, Any]:
-    path = state_path(library_root)
-    if not path.exists():
-        return {"schema_version": 1, "completed": [], "runs": [], "last": None}
+def _empty_state() -> dict[str, Any]:
+    return {"schema_version": 1, "completed": [], "runs": [], "last": None}
+
+
+def read_state_file(path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    """Return ``(state, error)``. ``error`` is set when the file exists but is unusable."""
+    file = Path(path)
+    if not file.exists():
+        return _empty_state(), None
     try:
-        payload = read_json(path)
-    except (OSError, ValueError, TypeError):
-        return {"schema_version": 1, "completed": [], "runs": [], "last": None}
+        payload = read_json(file)
+    except (OSError, ValueError, TypeError) as exc:
+        return None, str(exc)
     if not isinstance(payload, dict):
-        return {"schema_version": 1, "completed": [], "runs": [], "last": None}
+        return None, "state is not a JSON object"
     payload.setdefault("completed", [])
     payload.setdefault("runs", [])
-    return payload
+    return payload, None
+
+
+def load_state(library_root: Path | None = None) -> dict[str, Any]:
+    state, error = read_state_file(state_path(library_root))
+    if error or state is None:
+        return _empty_state()
+    return state
 
 
 def _cursor_epoch(state: dict[str, Any]) -> int:
@@ -99,8 +122,17 @@ def restart_cursor(state: dict[str, Any]) -> bool:
 
 
 def _load_ready_state(library_root: Path) -> dict[str, Any]:
-    """Load the cursor, clearing one that was scored on the wrong symbol."""
-    state = load_state(library_root)
+    """Load the cursor, clearing one that was scored on the wrong symbol.
+
+    An unreadable file is left on disk. Saving the empty fallback would drop
+    the walk.
+    """
+    path = state_path(library_root)
+    state, error = read_state_file(path)
+    if error or state is None:
+        raise CatalogueStateUnreadable(
+            f"{path} is unreadable ({error}); left in place so the walk is not replaced"
+        )
     if restart_cursor(state):
         save_state(state, library_root)
     return state

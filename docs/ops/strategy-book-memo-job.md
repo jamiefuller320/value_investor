@@ -51,7 +51,7 @@ The owner turned spend on before forward go-live: "From a spending point of view
 
 **Budget.** The `weekly_ops` safety ceiling is $640 a week (`budget.weekly_ops_cap_usd` in `docs/data/library/policy.json`). On 2026-11-22 the owner lifted the practical cap (it was $124.50, and week 2026-W47 had skipped 32 of 137 otherwise-eligible signals at $116.40 of that cap) because Composer credit is spare. $640 is four times the busier of that cap and the previous $160 L694 observe ceiling. Current volume cannot reach it. The same figure is `previous_weekly_ops_cap_usd`, so a cycle-surplus revert does not restore the practical cap. `budget.strategy_book_memo_raise` stays the original $40 sizing note (100 memos at $0.40), not the live skip gate. Sizing: with every gate passing, 29–44 distinct buy-tier names a week hit the entry rule with a missing or stale memo (ISO weeks 43–45 of 2026), $12–18 a week. The registration's after-gates estimate is 25–35 ($10–14). The pool is shared with the Sunday bundle and ladder research, so the headroom check below still applies, and it only bites above the safety ceiling.
 
-The job asks only for buy-tier names that already pass `key_filing_bodies` and the other F9-B binds, so spend does not reach thin memos without filing bodies. N138 (off-buy-tier zero-filing memos) is untouched.
+The job writes a memo only for the signed exception: a name that already passes parts 1–3 and the other three F9-B binds (key filing bodies, FCF basis, overlay), when the memo is missing or older than 21 days, and a launched episode at review index 63, 126, or 189 whose memo is older than 21 days. A name without filing bodies fails F9-B and gets no memo. Spend does not reach thin memos without filing bodies. The FTSE holdings∪buy-tier `memo_recent` gap stays an observe-only finding. N138 (off-buy-tier zero-filing memos) is untouched.
 
 **Zero requests at switch-on are not low demand.** On the 2026-11-10 run every entry-rule hit (83 in ISO week 45) failed Part 2 and Part 3 as `store_after_session`. `check_operating_decline_gate` and `check_sector_headwind_gate` rewrite their stores with `as_of` set to the run date just before this job, and this job scores closes before the run date, so the in-force rule (a verdict applies strictly after its `as_of`) never passes. `all_but_memo` and `memo_needed` stay 0 and no memo is requested until the job reads the store version that was in force at each close. The forward job's gate shows the same thing.
 
@@ -89,7 +89,7 @@ Used is `fill` plus `memo_blocked`. Unused is `memo_not_ready` plus `nothing`. A
 
 Both paths are in `GHA_COMMIT_OPTIONAL` (`scripts/gha_commit_ops_monitor.sh`). Ops-monitor commits them with the other observe stores. The memo files themselves (`research/<ticker>/` under the FTSE data folder or the name's library screen folder, not `sources/`) are listed in the summary's `written_paths` for that run, and the same script commits them as owned paths. Before 2026-11-10 they were not committed: the first three paid memos (SCT.L, ASY.L, NWS.AX on the forced run of 2026-11-10) were logged as `requested` but their files were lost with the runner.
 
-Findings (`category: research`, `auto_fixable: false`):
+Findings (`category: research`, `auto_fixable: false`). The job itself performs the signed-exception write above. These findings do not rememo the FTSE holdings∪buy-tier `memo_recent` gap, thin memos without filing bodies, or N138, and they do not ingest or change a fill:
 
 | Title | Severity | When |
 |-------|----------|------|
@@ -99,7 +99,7 @@ Findings (`category: research`, `auto_fixable: false`):
 | Strategy book memo routine falling behind | warn | Spend is on and budget skips exceed one fifth of the week's otherwise-eligible signals. Inert while spend is off. |
 | Strategy book memo spend this week | info | Spend is on. Week's requested memos and estimated spend, budget skips, total since switch-on, `weekly_ops` headroom, review date, and used/unused counts ([spend review](#spend-review)). |
 
-None of these findings rememo, ingest, or mint an engineering task.
+None of these findings mint an engineering task or widen rememo past the signed exception.
 
 ## CLI
 

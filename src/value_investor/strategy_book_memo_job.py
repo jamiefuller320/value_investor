@@ -794,11 +794,23 @@ def run_strategy_book_memo_job(
     return summary
 
 
+# Owner rule (registration section 11). The job writes these memos. Findings
+# stay auto_fixable false so they do not widen the refused sets.
+SIGNED_MEMO_RULE = (
+    "Signed exception: a memo is written when a name already passes parts 1–3 "
+    "and the other three F9-B binds and the memo is missing or older than 21 days, "
+    "and for a launched episode at review index 63, 126, or 189 whose memo is "
+    "older than 21 days. Refused: the FTSE holdings∪buy-tier memo_recent gap, "
+    "thin memos without filing bodies, and N138."
+)
+
+
 def memo_routine_falling_behind(summary: dict[str, Any]) -> dict[str, Any] | None:
     """Warn when budget skips exceed a fifth of the week's otherwise-eligible signals.
 
     Inert while spend is off. Dry runs are not ``memo_not_ready``, so the
-    share is not computed and this returns None.
+    share is not computed and this returns None. The warn does not request
+    another memo.
     """
     if not summary.get("spend_enabled"):
         return None
@@ -818,7 +830,7 @@ def memo_routine_falling_behind(summary: dict[str, Any]) -> dict[str, Any] | Non
         "summary": (
             f"{week_key}: memo_not_ready_budget {skipped} of {eligible} "
             f"otherwise-eligible signals (more than one fifth). "
-            "No rememo or ingest from this finding."
+            f"This warn does not request another memo. {SIGNED_MEMO_RULE}"
         ),
         "auto_fixable": False,
     }
@@ -853,7 +865,10 @@ def _preview_tickers(summary: dict[str, Any], limit: int = 5) -> list[str]:
 def findings_from_memo_job(
     summary: dict[str, Any], *, now: datetime | None = None
 ) -> list[dict[str, Any]]:
-    """Stable observe findings. Never auto-fixable. No rememo or ingest."""
+    """Stable findings. The job already performed any signed-exception write.
+
+    ``auto_fixable`` stays false. The finding does not rememo the refused sets.
+    """
     moment = now or datetime.now(UTC)
     markets = summary.get("markets") if isinstance(summary.get("markets"), dict) else {}
     bits: list[str] = []
@@ -887,7 +902,7 @@ def findings_from_memo_job(
             f"memo needed {needed}, dry-run requests {dry}. "
             f"First tickers: {preview_text}. "
             + ("; ".join(bits[:8]) if bits else "No due session.")
-            + " Observe-only; no rememo or ingest from this finding."
+            + f" {SIGNED_MEMO_RULE}"
         ),
         "auto_fixable": False,
     }
@@ -932,6 +947,7 @@ __all__ = [
     "findings_from_memo_job",
     "memo_routine_falling_behind",
     "plan_sessions",
+    "SIGNED_MEMO_RULE",
     "run_strategy_book_memo_job",
     "spend_enabled",
 ]

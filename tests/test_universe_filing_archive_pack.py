@@ -228,7 +228,15 @@ def test_ops_finding_stale_and_bottleneck_check(tmp_path: Path) -> None:
     )
     assert finding is not None
     assert finding["title"] == FINDING_TITLE_STALE
-    assert finding["auto_fixable"] is False
+    # 22:00 UTC is inside the weekday quiet window, so the existing pack may be dispatched.
+    assert finding["auto_fixable"] is True
+    daytime = ops_finding_from_bottleneck_review(
+        stale,
+        now=datetime(2026, 10, 1, 12, 0, tzinfo=UTC),
+        stale_after_hours=36.0,
+    )
+    assert daytime is not None
+    assert daytime["auto_fixable"] is False
 
     path = tmp_path / "bottleneck.json"
     path.write_text(json.dumps(stale), encoding="utf-8")

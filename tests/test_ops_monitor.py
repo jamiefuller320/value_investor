@@ -512,6 +512,70 @@ def test_apply_auto_fixes_dispatches_overdue_ingest_and_paper():
     assert all("dispatched" in (row.action_taken or "") for row in findings)
 
 
+def test_apply_auto_fixes_dispatches_stale_catalogue_and_quiet_archive():
+    from value_investor.engineering_recovery import RecoveryResult
+
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="research",
+            title="Trading 212 catalogue stale",
+            summary="Catalogue age 20 days.",
+            auto_fixable=True,
+        ),
+        OpsFinding(
+            severity="warn",
+            category="research",
+            title="Trading 212 catalogue stale",
+            summary="Meta missing; add secrets.",
+            auto_fixable=False,
+        ),
+        OpsFinding(
+            severity="warn",
+            category="ingest",
+            title="Universe archive pack bottleneck review stale",
+            summary="Review age 40h.",
+            auto_fixable=True,
+        ),
+        OpsFinding(
+            severity="warn",
+            category="ingest",
+            title="Universe archive pack processing bottleneck",
+            summary="Errors recorded.",
+            auto_fixable=False,
+        ),
+        OpsFinding(
+            severity="info",
+            category="research",
+            title="Strategy book memo job refreshed",
+            summary="Signed exception only.",
+            auto_fixable=False,
+        ),
+    ]
+    dispatched: list[str] = []
+
+    def fake_dispatch(workflow_file, **kwargs):
+        dispatched.append(workflow_file)
+
+    with (
+        patch("value_investor.ops_monitor.active_workflow_runs", return_value=[]),
+        patch("value_investor.ops_monitor.dispatch_workflow", side_effect=fake_dispatch),
+        patch(
+            "value_investor.ops_monitor.recover_engineering_queue",
+            return_value=RecoveryResult(),
+        ),
+    ):
+        fixes = apply_auto_fixes(findings, apply=True)
+
+    assert dispatched == ["t212-catalogue-refresh.yml", "universe-filing-archive-pack.yml"]
+    assert {row["workflow"] for row in fixes} == set(dispatched)
+    assert findings[0].fixed is True
+    assert findings[1].fixed is False and findings[1].auto_fixable is False
+    assert findings[2].fixed is True
+    assert findings[3].fixed is False
+    assert findings[4].fixed is False and findings[4].auto_fixable is False
+
+
 def test_apply_auto_fixes_dispatch_failure_leaves_supervised():
     from value_investor.engineering_recovery import RecoveryResult
 

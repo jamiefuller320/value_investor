@@ -467,8 +467,11 @@ def ops_finding_from_decision_input_inventory(
             summary += f" +{extra} more"
         summary += ")"
     summary += (
-        ". Observe-only — do not rememo/ingest burst from this alert; "
-        "see docs/data/decision_input_inventory.json."
+        ". Observe-only — do not rememo this holdings ∪ buy-tier gap or "
+        "ingest from this alert. The strategy-book signed exception (parts 1–3, "
+        "the other three F9-B binds, memo missing or older than 21 days; review "
+        "indexes 63, 126, 189) is a separate job. See "
+        "docs/data/decision_input_inventory.json."
     )
     return {
         "severity": "warn",

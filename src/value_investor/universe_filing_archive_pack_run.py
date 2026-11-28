@@ -451,25 +451,44 @@ def format_bottleneck_review_summary(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _stale_review_auto_fixable(clock: datetime) -> bool:
+    """Dispatch the existing pack only while its own quiet gate would allow work.
+
+    A daytime dispatch suspends and writes a fresh review, which would hide the
+    stale warn without packing. Outside the quiet window the finding stays
+    observe-only.
+    """
+    from value_investor.universe_filing_archive_isolation import in_quiet_window
+
+    return in_quiet_window(clock)
+
+
 def ops_finding_from_bottleneck_review(
     payload: dict[str, Any] | None,
     *,
     now: datetime | None = None,
     stale_after_hours: float = DEFAULT_STALE_AFTER_HOURS,
 ) -> dict[str, Any] | None:
-    """Observe-only finding from bottleneck review (no eng spray / deepen)."""
+    """Bottleneck review finding. Stale is auto-fixable only in the quiet window.
+
+    Errors and a dominant-stage note stay observe-only (no deepen rewrite).
+    """
     clock = now or _now()
+    stale_fixable = _stale_review_auto_fixable(clock)
     if not payload:
         return {
             "severity": "warn",
             "category": "ingest",
             "title": FINDING_TITLE_STALE,
             "summary": (
-                "Universe archive pack bottleneck review missing — weekday "
-                "22:00 UTC lane may not be writing docs/data/"
-                "universe_filing_archive_bottleneck_review.json."
+                "Universe archive pack bottleneck review missing — the 22:00 UTC "
+                "lane may not be writing docs/data/"
+                "universe_filing_archive_bottleneck_review.json. "
+                "Inside the quiet window ops-monitor dispatches "
+                "universe-filing-archive-pack.yml with that workflow's own gate "
+                "(no outside-quiet override, no cap override)."
             ),
-            "auto_fixable": False,
+            "auto_fixable": stale_fixable,
         }
 
     generated = _parse_dt(payload.get("generated_at"))
@@ -478,8 +497,12 @@ def ops_finding_from_bottleneck_review(
             "severity": "warn",
             "category": "ingest",
             "title": FINDING_TITLE_STALE,
-            "summary": "Archive pack bottleneck review lacks generated_at.",
-            "auto_fixable": False,
+            "summary": (
+                "Archive pack bottleneck review lacks generated_at. "
+                "Inside the quiet window ops-monitor dispatches "
+                "universe-filing-archive-pack.yml with that workflow's own gate."
+            ),
+            "auto_fixable": stale_fixable,
         }
     age_h = (clock - generated).total_seconds() / 3600.0
     if age_h > float(stale_after_hours):
@@ -489,9 +512,11 @@ def ops_finding_from_bottleneck_review(
             "title": FINDING_TITLE_STALE,
             "summary": (
                 f"Archive pack bottleneck review age {age_h:.1f}h exceeds "
-                f"{stale_after_hours:.0f}h (expected nightly 22:00 UTC refresh)."
+                f"{stale_after_hours:.0f}h (expected nightly 22:00 UTC refresh). "
+                "Inside the quiet window ops-monitor dispatches "
+                "universe-filing-archive-pack.yml with that workflow's own gate."
             ),
-            "auto_fixable": False,
+            "auto_fixable": stale_fixable,
         }
 
     outcome = str(payload.get("outcome") or "")

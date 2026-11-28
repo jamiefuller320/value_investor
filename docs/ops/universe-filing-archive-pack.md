@@ -140,3 +140,12 @@ State lives on `docs/data/universe_filing_archive_status.json` → `stage_ladder
 Ops-monitor emits info **Cold-store archive pack auto-widened** when a promote
 fires (`auto_fixable=false`). Keep **N180** / **N181** parked. Use bottleneck
 review to tune stages; use miss-rate to measure whether packs helped (observe only).
+
+A **Universe archive pack bottleneck review stale** warn (missing review, no
+`generated_at`, or age over 36 hours) is `auto_fixable` only while
+`in_quiet_window` is true (weekend, or weekday 21:00–05:00 UTC). The daily pass
+then dispatches this workflow with its own gate: no `allow_outside_quiet`, no
+cap override, and no dispatch when a run is already active. Outside that window
+the warn stays observe-only, so a daytime suspend does not stamp a fresh review
+and hide the miss. Processing-bottleneck errors and a dominant-stage note stay
+observe-only. This does not start a market sprint or rewrite live deepen.

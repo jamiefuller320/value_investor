@@ -165,6 +165,12 @@ AUTO_DISPATCH_OVERDUE_WORKFLOWS: frozenset[str] = frozenset(
         "paper-auto.yml",
     }
 )
+# Existing workflows ops-monitor may dispatch. Not a sprint, rememo, or book edit.
+# Archive dispatch is gated again by auto_fixable (quiet window only).
+LANE_WORKFLOW_HEALS: dict[str, str] = {
+    "Trading 212 catalogue stale": "t212-catalogue-refresh.yml",
+    "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
+}
 ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
 
 # Earliest UTC (hour, minute) when a workflow overdue finding is actionable on a
@@ -1842,25 +1848,35 @@ def check_catalogue_explorer(
     """Observe-only progress for the Trading 212 catalogue walk.
 
     Stream 1 and stream 2 write ``docs/data/library/catalogue_explorer.json``.
-    This check reads it. It does not fetch, ingest, add a screener, or open a task.
+    This check reads it. An unreadable file is a warn and is left in place
+    (``auto_fixable=false``). It does not fetch, ingest, add a screener, or open a task.
     """
     from value_investor import catalogue_explorer as explorer
     from value_investor.data_library import DEFAULT_LIBRARY_ROOT
 
     if state_path is not None:
         path = Path(state_path)
-        if path.exists():
-            try:
-                payload = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError, TypeError):
-                payload = None
-            state = payload if isinstance(payload, dict) else None
-        else:
-            state = None
     else:
         root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
         path = explorer.state_path(root)
-        state = explorer.load_state(root) if path.exists() else None
+    if path.exists():
+        state, error = explorer.read_state_file(path)
+        if error or state is None:
+            return [
+                OpsFinding(
+                    severity="warn",
+                    category="ingest",
+                    title=explorer.EXPLORER_UNREADABLE_TITLE,
+                    summary=(
+                        f"{path.as_posix()} is unreadable ({error}). "
+                        "Left in place. Replacing it with an empty cursor would drop "
+                        "the walk. This check does not fetch."
+                    ),
+                    auto_fixable=False,
+                )
+            ]
+    else:
+        state = None
     return [
         OpsFinding(
             severity="info",
@@ -2720,13 +2736,17 @@ def check_strategy_book_memo_job(
     now: datetime | None = None,
     persist: bool = True,
 ) -> list[OpsFinding]:
-    """Signal-day memo job after the decline and sector gates.
+    """Strategy-book memo job after the decline and sector gates.
 
+    The job writes a memo only for the signed exception: a name that already
+    passes parts 1–3 and the other three F9-B binds, when the memo is missing
+    or older than 21 days, and a launched episode at review index 63, 126, or
+    189 whose memo is older than 21 days. Findings stay ``auto_fixable=False``.
+    They do not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos
+    without filing bodies, or N138, and they do not ingest or change a fill.
     Spend follows the registration seal's ``spend_enabled`` (on since
-    2026-11-10; ``forward_live`` is separate). The same pass tags each
-    requested memo with what it fed and adds used/unused counts to the spend
-    finding. Observe-only (``auto_fixable=False``). Does not rememo, ingest,
-    or change a fill. See docs/ops/strategy-book-memo-job.md.
+    2026-11-10; ``forward_live`` is separate). See
+    docs/ops/strategy-book-memo-job.md.
     """
     from value_investor.strategy_book_memo_job import (
         TITLE_FAILED,
@@ -3883,7 +3903,9 @@ def check_t212_catalogue_freshness(
 ) -> list[OpsFinding]:
     """Warn when the committed T212 instrument catalogue is older than 14 days (L665).
 
-    Observe-only — overlay rebuild is owned by t212-catalogue-refresh.yml.
+    Age over 14 days with meta present is auto-fixable: ops-monitor dispatches
+    ``t212-catalogue-refresh.yml`` (read-only metadata). Missing meta stays
+    observe-only — a human adds the API secrets. No orders, rememo, or sprint.
     """
     from value_investor.t212_coverage import (
         DEFAULT_LIBRARY_ROOT,
@@ -3901,7 +3923,7 @@ def check_t212_catalogue_freshness(
             category=str(finding["category"]),
             title=str(finding["title"]),
             summary=str(finding["summary"]),
-            auto_fixable=False,
+            auto_fixable=bool(finding.get("auto_fixable")),
         )
         for finding in ops_findings_from_t212_catalogue_freshness(assessment)
     ]
@@ -5356,6 +5378,46 @@ def apply_auto_fixes(
             finding.fixed = True
             finding.action_taken = action
 
+    if apply:
+        for finding in findings:
+            if finding.fixed or not finding.auto_fixable:
+                continue
+            workflow_file = LANE_WORKFLOW_HEALS.get(finding.title)
+            if not workflow_file:
+                continue
+            active = active_workflow_runs(workflow_file, repo=repo, token=token)
+            if active:
+                active_id = active[0].get("id")
+                finding.fixed = True
+                finding.action_taken = (
+                    f"Recovery run in flight (#{active_id}); suppressed from alert"
+                )
+                results.append(
+                    {
+                        "action": "dispatch_lane_workflow",
+                        "workflow": workflow_file,
+                        "detail": finding.action_taken,
+                    }
+                )
+                continue
+            try:
+                dispatch_workflow(workflow_file, repo=repo, token=token)
+            except Exception as exc:  # noqa: BLE001 — leave supervised on dispatch failure
+                logger.warning("Failed to dispatch %s: %s", workflow_file, exc)
+                finding.auto_fixable = False
+                finding.action_taken = f"auto-dispatch failed: {exc}"
+                continue
+            action = f"dispatched {workflow_file} recovery run"
+            results.append(
+                {
+                    "action": "dispatch_lane_workflow",
+                    "workflow": workflow_file,
+                    "detail": action,
+                }
+            )
+            finding.fixed = True
+            finding.action_taken = action
+
     return results
 
 
@@ -5774,17 +5836,21 @@ def run_ops_monitor(
         dispatched = {
             str(row.get("workflow") or "")
             for row in auto_fixes
-            if row.get("action") == "dispatch_overdue_workflow" and row.get("workflow")
+            if row.get("action") in {"dispatch_overdue_workflow", "dispatch_lane_workflow"}
+            and row.get("workflow")
         }
         if dispatched:
             for finding in findings:
-                if finding.fixed or not finding.title.startswith("Workflow overdue:"):
+                if finding.fixed:
                     continue
                 workflow_file = _workflow_file_for_overdue_title(finding.title)
-                if workflow_file and workflow_file in dispatched:
-                    finding.fixed = True
-                    finding.auto_fixable = True
-                    finding.action_taken = f"dispatched {workflow_file} recovery run"
+                if workflow_file is None:
+                    workflow_file = LANE_WORKFLOW_HEALS.get(finding.title)
+                if not workflow_file or workflow_file not in dispatched:
+                    continue
+                finding.fixed = True
+                finding.auto_fixable = True
+                finding.action_taken = f"dispatched {workflow_file} recovery run"
 
     try:
         from value_investor.project_traffic import (
