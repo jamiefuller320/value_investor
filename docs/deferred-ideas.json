@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-28T16:11:37+00:00",
+  "updated_at": "2026-11-28T18:15:12+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -16399,9 +16399,11 @@
         "readability",
         "brief"
       ],
-      "status": "open",
+      "status": "done",
       "source": "Autonomy readiness review 2026-11-03 (cloud agent)",
-      "added_at": "2026-11-03T16:34:21+00:00"
+      "added_at": "2026-11-03T16:34:21+00:00",
+      "updated_at": "2026-11-28T18:14:54+00:00",
+      "status_note": "Glossary shipped as plan step 0.3 (#1277); docs/glossary.md is on main."
     },
     {
       "id": "N250",
@@ -18182,6 +18184,39 @@
       "status": "open",
       "source": "https://cursor.com/agents/bc-01a1ed9d-a2fc-7630-9c94-3bb15663ea28",
       "added_at": "2026-11-28T16:11:37+00:00"
+    },
+    {
+      "id": "L730",
+      "category": "later",
+      "section": "ops",
+      "title": "Non-gating retry for live_network tests in nightly CI",
+      "summary": "Nightly CI keeps live IR/SEC/ASX fetch tests; a third-party outage (e.g. test_parked_source_hunter_pebb_l_aim_has_fetchable_ir on 2026-11-28 07:30 UTC) turns main red and raises an ops-monitor workflow-failure finding. Retry on network errors or move them to a separate non-gating job.",
+      "revisit_when": "A second live_network-only nightly failure inside 30 days, or the engineering queue is idle",
+      "tags": [
+        "ci",
+        "flaky",
+        "live_network",
+        "project-review"
+      ],
+      "status": "open",
+      "source": "docs/ops/project-review-2026-11-28.md",
+      "added_at": "2026-11-28T18:15:12+00:00"
+    },
+    {
+      "id": "L731",
+      "category": "later",
+      "section": "ops",
+      "title": "Split oversized modules and runbooks for agent edit safety",
+      "summary": "research/filings.py (13.6k lines), tests/test_research_filings.py (19.4k), ops_monitor.py (6.5k) and docs/ops/ops-monitor.md (112 KB) are read piecemeal by agents and raise merge-clash risk under the two-agent cap. Split by concern with no behaviour change; keep ops-monitor.md as a short index.",
+      "revisit_when": "Engineering queue idle with no P1/P2 work, or a merge clash traced to one of these files",
+      "tags": [
+        "refactor",
+        "agents",
+        "project-review"
+      ],
+      "status": "open",
+      "source": "docs/ops/project-review-2026-11-28.md",
+      "added_at": "2026-11-28T18:15:12+00:00"
     }
   ],
   "fragments": [
