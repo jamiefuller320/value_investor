@@ -8048,28 +8048,10 @@
     "BODL_EQ",
     "BOILL_EQ",
     "BOKUL_EQ",
-    "BOOKL_EQ"
+    "BOOKL_EQ",
+    "BOOML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BARKl_EQ",
-      "venue": "LSE",
-      "yahoo": "BARK.L",
-      "isin": "GB00BL6TZZ70",
-      "name": "ROAD",
-      "seconds": 85.687,
-      "outcome": "miss",
-      "at": "2026-11-28T19:19:18.677343+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.687
-      },
-      "screen_seconds": 85.687,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BAYl_EQ",
       "venue": "LSE",
@@ -8810,6 +8792,25 @@
       },
       "screen_seconds": 0.806,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BOOMl_EQ",
+      "venue": "LSE",
+      "yahoo": "BOOM.L",
+      "isin": "JE00BJYJFG60",
+      "name": "BOOM",
+      "seconds": 1.019,
+      "outcome": "miss",
+      "at": "2026-11-28T19:46:59.121190+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.019
+      },
+      "screen_seconds": 1.019,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95752,43 +95753,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:46:38.220535+00:00"
+    },
+    {
+      "t212_ticker": "BOOMl_EQ",
+      "yahoo": "BOOM.L",
+      "name": "BOOM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:46:59.121190+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BOOKl_EQ",
+    "t212_ticker": "BOOMl_EQ",
     "venue": "LSE",
-    "yahoo": "BOOK.L",
-    "isin": "GB00BMF1L080",
-    "name": "BOOK",
-    "seconds": 0.807,
+    "yahoo": "BOOM.L",
+    "isin": "JE00BJYJFG60",
+    "name": "BOOM",
+    "seconds": 1.019,
     "outcome": "miss",
-    "at": "2026-11-28T19:46:48.611683+00:00",
+    "at": "2026-11-28T19:46:59.121190+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.4,
-      "seconds": 0.806
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.019
     },
-    "screen_seconds": 0.806,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.019,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BOOMl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:46:48.611683+00:00",
+  "updated_at": "2026-11-28T19:46:59.121190+00:00",
   "totals": {
-    "screened": 8047,
+    "screened": 8048,
     "signals": {
-      "buy": 2088,
+      "buy": 2089,
       "avoid": 1624,
       "hold": 1535,
       "insufficient_data": 2759,
       "strong_buy": 41
     },
-    "signals_n": 8047,
-    "screen_seconds_sum": 124374.0360000005,
-    "screen_seconds_n": 8047,
+    "signals_n": 8048,
+    "screen_seconds_sum": 124375.0550000005,
+    "screen_seconds_n": 8048,
     "outcomes": {
-      "miss": 4230,
+      "miss": 4231,
       "saved": 3817
     }
   },
