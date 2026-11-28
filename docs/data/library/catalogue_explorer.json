@@ -8020,28 +8020,10 @@
     "BEEL_EQ",
     "BEGL_EQ",
     "BELLL_EQ",
-    "BEML_EQ"
+    "BEML_EQ",
+    "BERIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ARTl_EQ",
-      "venue": "LSE",
-      "yahoo": "ART.L",
-      "isin": "GB00BNXM3P96",
-      "name": "ART",
-      "seconds": 1.078,
-      "outcome": "miss",
-      "at": "2026-11-28T19:02:57.915817+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.078
-      },
-      "screen_seconds": 1.078,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ASAIl_EQ",
       "venue": "LSE",
@@ -8782,6 +8764,25 @@
       },
       "screen_seconds": 1.178,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BERIl_EQ",
+      "venue": "LSE",
+      "yahoo": "BERI.L",
+      "isin": "GB00B0N8MF98",
+      "name": "BERI",
+      "seconds": 0.968,
+      "outcome": "miss",
+      "at": "2026-11-28T19:32:13.488960+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.968
+      },
+      "screen_seconds": 0.968,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95620,43 +95621,56 @@
       },
       "filing_parity": false,
       "finished_at": "2026-11-28T19:25:55.351300+00:00"
+    },
+    {
+      "t212_ticker": "BERIl_EQ",
+      "yahoo": "BERI.L",
+      "name": "BERI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:32:13.488960+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BEMl_EQ",
+    "t212_ticker": "BERIl_EQ",
     "venue": "LSE",
-    "yahoo": "BEM.L",
-    "isin": "GB00BQ1LGQ19",
-    "name": "BEM",
-    "seconds": 1.178,
+    "yahoo": "BERI.L",
+    "isin": "GB00B0N8MF98",
+    "name": "BERI",
+    "seconds": 0.968,
     "outcome": "miss",
-    "at": "2026-11-28T19:31:59.367535+00:00",
+    "at": "2026-11-28T19:32:13.488960+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 1.178
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.968
     },
-    "screen_seconds": 1.178,
-    "signal": "hold"
+    "screen_seconds": 0.968,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BERIl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:31:59.367535+00:00",
+  "updated_at": "2026-11-28T19:32:13.488960+00:00",
   "totals": {
-    "screened": 8019,
+    "screened": 8020,
     "signals": {
-      "buy": 2075,
+      "buy": 2076,
       "avoid": 1619,
       "hold": 1534,
       "insufficient_data": 2750,
       "strong_buy": 41
     },
-    "signals_n": 8019,
-    "screen_seconds_sum": 123752.65600000051,
-    "screen_seconds_n": 8019,
+    "signals_n": 8020,
+    "screen_seconds_sum": 123753.6240000005,
+    "screen_seconds_n": 8020,
     "outcomes": {
-      "miss": 4202,
+      "miss": 4203,
       "saved": 3817
     }
   },
