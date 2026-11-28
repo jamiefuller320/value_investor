@@ -7936,28 +7936,10 @@
     "AFPL_EQ",
     "AGFXL_EQ",
     "AGROL_EQ",
-    "AGTAL_EQ"
+    "AGTAL_EQ",
+    "AGVIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ZOFd_EQ",
-      "venue": "DE",
-      "yahoo": "ZOF.DE",
-      "isin": "JP3436120004",
-      "name": "ZOF",
-      "seconds": 6.046,
-      "outcome": "miss",
-      "at": "2026-11-28T18:34:57.307322+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.803
-      },
-      "screen_seconds": 4.803,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ZP1d_EQ",
       "venue": "DE",
@@ -8698,6 +8680,25 @@
       },
       "screen_seconds": 4.508,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "AGVIl_EQ",
+      "venue": "LSE",
+      "yahoo": "AGVI.L",
+      "isin": "GB00BPJMQ253",
+      "name": "AGVI",
+      "seconds": 1.094,
+      "outcome": "miss",
+      "at": "2026-11-28T18:42:35.641622+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.094
+      },
+      "screen_seconds": 1.094,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94382,43 +94383,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:40:49.314422+00:00"
+    },
+    {
+      "t212_ticker": "AGVIl_EQ",
+      "yahoo": "AGVI.L",
+      "name": "AGVI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:42:35.641622+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AGTAl_EQ",
+    "t212_ticker": "AGVIl_EQ",
     "venue": "LSE",
-    "yahoo": "AGTA.L",
-    "isin": "GG00BDG13C09",
-    "name": "PACS",
-    "seconds": 4.508,
+    "yahoo": "AGVI.L",
+    "isin": "GB00BPJMQ253",
+    "name": "AGVI",
+    "seconds": 1.094,
     "outcome": "miss",
-    "at": "2026-11-28T18:42:25.148881+00:00",
+    "at": "2026-11-28T18:42:35.641622+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.508
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.094
     },
-    "screen_seconds": 4.508,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.094,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AGVIl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:42:25.148881+00:00",
+  "updated_at": "2026-11-28T18:42:35.641622+00:00",
   "totals": {
-    "screened": 7935,
+    "screened": 7936,
     "signals": {
-      "buy": 2054,
+      "buy": 2055,
       "avoid": 1602,
       "hold": 1522,
       "insufficient_data": 2716,
       "strong_buy": 41
     },
-    "signals_n": 7935,
-    "screen_seconds_sum": 121634.05500000047,
-    "screen_seconds_n": 7935,
+    "signals_n": 7936,
+    "screen_seconds_sum": 121635.14900000047,
+    "screen_seconds_n": 7936,
     "outcomes": {
-      "miss": 4118,
+      "miss": 4119,
       "saved": 3817
     }
   },
