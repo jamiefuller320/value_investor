@@ -8064,28 +8064,10 @@
     "BRLAL_EQ",
     "BRNAL_EQ",
     "BRSCL_EQ",
-    "BRSDL_EQ"
+    "BRSDL_EQ",
+    "BRWML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BGSCl_EQ",
-      "venue": "LSE",
-      "yahoo": "BGSC.L",
-      "isin": "GB00BKLXD974",
-      "name": "GSCT",
-      "seconds": 85.608,
-      "outcome": "miss",
-      "at": "2026-11-28T19:34:17.342849+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.608
-      },
-      "screen_seconds": 85.608,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BGUKl_EQ",
       "venue": "LSE",
@@ -8826,6 +8808,25 @@
       },
       "screen_seconds": 85.615,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BRWMl_EQ",
+      "venue": "LSE",
+      "yahoo": "BRWM.L",
+      "isin": "GB0005774855",
+      "name": "BRWM",
+      "seconds": 0.932,
+      "outcome": "miss",
+      "at": "2026-11-28T19:55:16.623203+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.932
+      },
+      "screen_seconds": 0.932,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95832,43 +95833,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:53:31.503005+00:00"
+    },
+    {
+      "t212_ticker": "BRWMl_EQ",
+      "yahoo": "BRWM.L",
+      "name": "BRWM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:55:16.623203+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BRSDl_EQ",
+    "t212_ticker": "BRWMl_EQ",
     "venue": "LSE",
-    "yahoo": "BRSD.L",
-    "isin": "GB00BM97CN29",
-    "name": "BRSD",
-    "seconds": 85.615,
+    "yahoo": "BRWM.L",
+    "isin": "GB0005774855",
+    "name": "BRWM",
+    "seconds": 0.932,
     "outcome": "miss",
-    "at": "2026-11-28T19:55:06.326343+00:00",
+    "at": "2026-11-28T19:55:16.623203+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.615
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.932
     },
-    "screen_seconds": 85.615,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.932,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BRWMl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:55:06.326343+00:00",
+  "updated_at": "2026-11-28T19:55:16.623203+00:00",
   "totals": {
-    "screened": 8063,
+    "screened": 8064,
     "signals": {
-      "buy": 2096,
+      "buy": 2097,
       "avoid": 1627,
       "hold": 1538,
       "insufficient_data": 2761,
       "strong_buy": 41
     },
-    "signals_n": 8063,
-    "screen_seconds_sum": 124725.26200000047,
-    "screen_seconds_n": 8063,
+    "signals_n": 8064,
+    "screen_seconds_sum": 124726.19400000047,
+    "screen_seconds_n": 8064,
     "outcomes": {
-      "miss": 4246,
+      "miss": 4247,
       "saved": 3817
     }
   },
