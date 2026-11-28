@@ -7798,28 +7798,10 @@
     "VATD_EQ",
     "VBKD_EQ",
     "VBOD_EQ",
-    "VBXD_EQ"
+    "VBXD_EQ",
+    "VEZD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "U9Td_EQ",
-      "venue": "DE",
-      "yahoo": "U9T.DE",
-      "isin": "CA91688R1082",
-      "name": "U9T",
-      "seconds": 5.299,
-      "outcome": "miss",
-      "at": "2026-11-28T16:40:48.412787+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.887
-      },
-      "screen_seconds": 3.887,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "U9UAd_EQ",
       "venue": "DE",
@@ -8560,6 +8542,25 @@
       },
       "screen_seconds": 84.512,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VEZd_EQ",
+      "venue": "DE",
+      "yahoo": "VEZ.DE",
+      "isin": "DE000A3E5ED2",
+      "name": "VEZ",
+      "seconds": 2.085,
+      "outcome": "miss",
+      "at": "2026-11-28T17:13:45.218106+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.594
+      },
+      "screen_seconds": 0.594,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93809,43 +93810,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T17:10:31.012596+00:00"
+    },
+    {
+      "t212_ticker": "VEZd_EQ",
+      "yahoo": "VEZ.DE",
+      "name": "VEZ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T17:13:45.218106+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VBXd_EQ",
+    "t212_ticker": "VEZd_EQ",
     "venue": "DE",
-    "yahoo": "VBX.DE",
-    "isin": "DE000A2E4LE9",
-    "name": "VOTR",
-    "seconds": 86.131,
+    "yahoo": "VEZ.DE",
+    "isin": "DE000A3E5ED2",
+    "name": "VEZ",
+    "seconds": 2.085,
     "outcome": "miss",
-    "at": "2026-11-28T17:13:36.667004+00:00",
+    "at": "2026-11-28T17:13:45.218106+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.512
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.594
     },
-    "screen_seconds": 84.512,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.594,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VEZd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T17:13:36.667004+00:00",
+  "updated_at": "2026-11-28T17:13:45.218106+00:00",
   "totals": {
-    "screened": 7797,
+    "screened": 7798,
     "signals": {
-      "buy": 2040,
+      "buy": 2041,
       "avoid": 1589,
       "hold": 1504,
       "insufficient_data": 2624,
       "strong_buy": 40
     },
-    "signals_n": 7797,
-    "screen_seconds_sum": 118317.20800000057,
-    "screen_seconds_n": 7797,
+    "signals_n": 7798,
+    "screen_seconds_sum": 118317.80200000056,
+    "screen_seconds_n": 7798,
     "outcomes": {
-      "miss": 3980,
+      "miss": 3981,
       "saved": 3817
     }
   },
