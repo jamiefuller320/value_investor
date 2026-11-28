@@ -7865,28 +7865,10 @@
     "XGHD_EQ",
     "XK4D_EQ",
     "XSTD_EQ",
-    "XSZD_EQ"
+    "XSZD_EQ",
+    "XTPD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "W7Vd_EQ",
-      "venue": "DE",
-      "yahoo": "W7V.DE",
-      "isin": "CA94947L1022",
-      "name": "W7V",
-      "seconds": 85.929,
-      "outcome": "miss",
-      "at": "2026-11-28T17:41:34.876704+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.466
-      },
-      "screen_seconds": 84.466,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "W97d_EQ",
       "venue": "DE",
@@ -8627,6 +8609,25 @@
       },
       "screen_seconds": 4.675,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "XTPd_EQ",
+      "venue": "DE",
+      "yahoo": "XTP.DE",
+      "isin": "DE0005765507",
+      "name": "XTP",
+      "seconds": 2.803,
+      "outcome": "miss",
+      "at": "2026-11-28T18:27:28.444678+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.871
+      },
+      "screen_seconds": 0.871,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94247,43 +94248,56 @@
       },
       "filing_parity": false,
       "finished_at": "2026-11-28T18:08:47.633742+00:00"
+    },
+    {
+      "t212_ticker": "XTPd_EQ",
+      "yahoo": "XTP.DE",
+      "name": "XTP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:27:28.444678+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "XSZd_EQ",
+    "t212_ticker": "XTPd_EQ",
     "venue": "DE",
-    "yahoo": "XSZ.DE",
-    "isin": "JP3358800005",
-    "name": "XSZ",
-    "seconds": 5.893,
+    "yahoo": "XTP.DE",
+    "isin": "DE0005765507",
+    "name": "XTP",
+    "seconds": 2.803,
     "outcome": "miss",
-    "at": "2026-11-28T18:27:16.275966+00:00",
+    "at": "2026-11-28T18:27:28.444678+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.675
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.871
     },
-    "screen_seconds": 4.675,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.871,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "XTPd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:27:16.275966+00:00",
+  "updated_at": "2026-11-28T18:27:28.444678+00:00",
   "totals": {
-    "screened": 7864,
+    "screened": 7865,
     "signals": {
-      "buy": 2046,
+      "buy": 2047,
       "avoid": 1591,
       "hold": 1515,
       "insufficient_data": 2671,
       "strong_buy": 41
     },
-    "signals_n": 7864,
-    "screen_seconds_sum": 121420.52400000053,
-    "screen_seconds_n": 7864,
+    "signals_n": 7865,
+    "screen_seconds_sum": 121421.39500000053,
+    "screen_seconds_n": 7865,
     "outcomes": {
-      "miss": 4047,
+      "miss": 4048,
       "saved": 3817
     }
   },
