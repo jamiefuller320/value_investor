@@ -8046,28 +8046,10 @@
     "BMVL_EQ",
     "BNKRL_EQ",
     "BODL_EQ",
-    "BOILL_EQ"
+    "BOILL_EQ",
+    "BOKUL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BAFl_EQ",
-      "venue": "LSE",
-      "yahoo": "BAF.L",
-      "isin": "GB0000653112",
-      "name": "BAF",
-      "seconds": 0.96,
-      "outcome": "miss",
-      "at": "2026-11-28T19:17:34.220987+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 0.96
-      },
-      "screen_seconds": 0.96,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BANKl_EQ",
       "venue": "LSE",
@@ -8808,6 +8790,25 @@
       },
       "screen_seconds": 85.45,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BOKUl_EQ",
+      "venue": "LSE",
+      "yahoo": "BOKU.L",
+      "isin": "USU7744C1063",
+      "name": "BOKU",
+      "seconds": 1.073,
+      "outcome": "miss",
+      "at": "2026-11-28T19:46:38.220535+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.073
+      },
+      "screen_seconds": 1.073,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95742,43 +95743,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:43:16.902441+00:00"
+    },
+    {
+      "t212_ticker": "BOKUl_EQ",
+      "yahoo": "BOKU.L",
+      "name": "BOKU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:46:38.220535+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BOILl_EQ",
+    "t212_ticker": "BOKUl_EQ",
     "venue": "LSE",
-    "yahoo": "BOIL.L",
-    "isin": "GB00BSHSGY88",
-    "name": "SNDA",
-    "seconds": 85.45,
+    "yahoo": "BOKU.L",
+    "isin": "USU7744C1063",
+    "name": "BOKU",
+    "seconds": 1.073,
     "outcome": "miss",
-    "at": "2026-11-28T19:46:27.509363+00:00",
+    "at": "2026-11-28T19:46:38.220535+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.45
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.073
     },
-    "screen_seconds": 85.45,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.073,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BOKUl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:46:27.509363+00:00",
+  "updated_at": "2026-11-28T19:46:38.220535+00:00",
   "totals": {
-    "screened": 8045,
+    "screened": 8046,
     "signals": {
-      "buy": 2087,
+      "buy": 2088,
       "avoid": 1624,
       "hold": 1535,
       "insufficient_data": 2758,
       "strong_buy": 41
     },
-    "signals_n": 8045,
-    "screen_seconds_sum": 124372.1570000005,
-    "screen_seconds_n": 8045,
+    "signals_n": 8046,
+    "screen_seconds_sum": 124373.2300000005,
+    "screen_seconds_n": 8046,
     "outcomes": {
-      "miss": 4228,
+      "miss": 4229,
       "saved": 3817
     }
   },
