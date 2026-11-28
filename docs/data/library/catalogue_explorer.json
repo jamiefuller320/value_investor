@@ -7940,28 +7940,10 @@
     "AGVIL_EQ",
     "AGYL_EQ",
     "AHTL_EQ",
-    "AICL_EQ"
+    "AICL_EQ",
+    "AIEAL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ZX7d_EQ",
-      "venue": "DE",
-      "yahoo": "ZX7.DE",
-      "isin": "CA37653W1014",
-      "name": "ZX7",
-      "seconds": 6.318,
-      "outcome": "miss",
-      "at": "2026-11-28T18:35:54.450490+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 5.034
-      },
-      "screen_seconds": 5.034,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "1947l_EQ",
       "venue": "LSE",
@@ -8702,6 +8684,25 @@
       },
       "screen_seconds": 0.882,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "AIEAl_EQ",
+      "venue": "LSE",
+      "yahoo": "AIEA.L",
+      "isin": "GB0008123027",
+      "name": "AIEA",
+      "seconds": 1.037,
+      "outcome": "miss",
+      "at": "2026-11-28T18:43:19.989069+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.037
+      },
+      "screen_seconds": 1.037,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94394,43 +94395,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:42:35.641622+00:00"
+    },
+    {
+      "t212_ticker": "AIEAl_EQ",
+      "yahoo": "AIEA.L",
+      "name": "AIEA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:43:19.989069+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AICl_EQ",
+    "t212_ticker": "AIEAl_EQ",
     "venue": "LSE",
-    "yahoo": "AIC.L",
-    "isin": "GG00BT3GKD08",
-    "name": "AIC",
-    "seconds": 0.882,
+    "yahoo": "AIEA.L",
+    "isin": "GB0008123027",
+    "name": "AIEA",
+    "seconds": 1.037,
     "outcome": "miss",
-    "at": "2026-11-28T18:43:09.714663+00:00",
+    "at": "2026-11-28T18:43:19.989069+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.2,
-      "seconds": 0.882
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.037
     },
-    "screen_seconds": 0.882,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.037,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AIEAl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:43:09.714663+00:00",
+  "updated_at": "2026-11-28T18:43:19.989069+00:00",
   "totals": {
-    "screened": 7939,
+    "screened": 7940,
     "signals": {
-      "buy": 2055,
+      "buy": 2056,
       "avoid": 1602,
       "hold": 1523,
       "insufficient_data": 2718,
       "strong_buy": 41
     },
-    "signals_n": 7939,
-    "screen_seconds_sum": 121641.69700000047,
-    "screen_seconds_n": 7939,
+    "signals_n": 7940,
+    "screen_seconds_sum": 121642.73400000046,
+    "screen_seconds_n": 7940,
     "outcomes": {
-      "miss": 4122,
+      "miss": 4123,
       "saved": 3817
     }
   },
