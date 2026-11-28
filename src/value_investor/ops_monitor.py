@@ -1740,14 +1740,15 @@ def check_universe_filing_archive_auto_widen(
     status_path: Path | None = None,
     now: datetime | None = None,
 ) -> list[OpsFinding]:
-    """Info when quiet-night auto-widen recently promoted a documented stage.
+    """Info when the quiet-night rule raises, holds, or heals the archive ceiling.
 
-    Observe-only (``auto_fixable=False``) — does not eng-spray or invent stages
-    past the hard ceiling. Reads ``universe_filing_archive_status.json``.
+    Reads ``universe_filing_archive_status.json``. A healed cap is already
+    snapped back onto the documented rung (``fixed=True``). Observe-only
+    issues stay reported and do not eng-spray.
     """
     from value_investor.universe_filing_archive_stage import (
         FINDING_TITLE_AUTO_WIDEN,
-        ops_finding_from_stage_ladder,
+        ops_findings_from_ceiling,
     )
     from value_investor.universe_filing_archive_status import DEFAULT_STATUS_PATH
 
@@ -1767,21 +1768,26 @@ def check_universe_filing_archive_auto_widen(
                 auto_fixable=False,
             )
         ]
-    finding = ops_finding_from_stage_ladder(
+    rows = ops_findings_from_ceiling(
         payload.get("stage_ladder") if isinstance(payload.get("stage_ladder"), dict) else {},
         now=now,
     )
-    if not finding:
-        return []
-    return [
-        OpsFinding(
-            severity=str(finding.get("severity") or "info"),
-            category=str(finding.get("category") or "ingest"),
-            title=str(finding.get("title") or FINDING_TITLE_AUTO_WIDEN),
-            summary=str(finding.get("summary") or ""),
-            auto_fixable=False,
+    findings: list[OpsFinding] = []
+    for finding in rows:
+        findings.append(
+            OpsFinding(
+                severity=str(finding.get("severity") or "info"),
+                category=str(finding.get("category") or "ingest"),
+                title=str(finding.get("title") or FINDING_TITLE_AUTO_WIDEN),
+                summary=str(finding.get("summary") or ""),
+                auto_fixable=bool(finding.get("auto_fixable")),
+                fixed=bool(finding.get("fixed")),
+                action_taken=(
+                    str(finding.get("action_taken")) if finding.get("action_taken") else None
+                ),
+            )
         )
-    ]
+    return findings
 
 
 def check_ingest_occupancy_mismatch(

@@ -20,7 +20,8 @@ def test_automation_subnav_and_hash_routes() -> None:
     assert 'aria-label="Automation sections"' in text
     assert "automation-subnav" in text
     assert (
-        'AUTOMATION_SECTION_IDS = ["daily", "tracks", "human", "queue", "ops", "settings"]' in text
+        'AUTOMATION_SECTION_IDS = ["daily", "tracks", "human", "queue", "ops", "archive", "settings"]'
+        in text
     )
     assert 'history.replaceState(null, "", "#automation")' in text
     assert "`#automation/${section}`" in text or "#automation/" in text
@@ -46,10 +47,16 @@ def test_render_automation_uses_section_panes() -> None:
     assert "renderUiReconcileTable(" in fn
     assert "renderColdStoreArchiveStatusPanel(" in fn
     assert "cold-store-archive-status" in text
+    assert "function renderColdStoreArchivePage(" in text
+    assert 'data-automation-pane="archive"' in text
+    assert 'id="cold-store-archive-page"' in text
+    assert "#automation/archive" in text or 'data-automation-section="archive"' in text
     assert '["universe_filing_archive_status", "data/universe_filing_archive_status.json"]' in text
     css = STYLES.read_text(encoding="utf-8")
     assert ".cold-store-archive-status" in css
     assert ".cold-store-archive-grid" in css
+    assert ".cold-store-archive-page" in css
+    assert ".cold-store-archive-list" in css
 
 
 def test_daily_hub_accept_discuss_ux() -> None:

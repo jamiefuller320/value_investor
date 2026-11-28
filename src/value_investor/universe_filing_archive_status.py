@@ -1,8 +1,9 @@
 """Compact UI status for the universe filing archive pack lane (thin L521).
 
 Derives a low-distraction Ops panel payload from the last pack run + bottleneck
-review. Observe-only for eng-spray / deepen; stage ladder auto-widen is the
-documented quiet-night promote (hard ceiling stage 4) — not N181 eng-spray.
+review. Observe-only for eng-spray / deepen. The quiet-night streak raises
+one documented ladder step (the next double past the static table). Issues at
+the current ceiling block that raise — not N181 eng-spray.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from value_investor.universe_filing_archive_stage import (
     QUIET_NIGHTS_REQUIRED,
     advance_stage_ladder,
     caps_for_stage,
+    ceiling_issues_from_review,
     load_stage_ladder_state,
 )
 
@@ -33,7 +35,11 @@ WIDEN_CRITERIA = (
     f"{QUIET_NIGHTS_REQUIRED} quiet apply nights with "
     "capacity_isolation.isolation_ok=true "
     "and no shared 429/runner collision vs euro maintenance or spare sprints; "
-    f"auto-promote one documented stage (hard ceiling stage {MAX_DOCUMENTED_STAGE})"
+    "auto-raise one documented ladder step (next double; tickers/bodies stay 2/1). "
+    "Issues at the current ceiling block the raise. "
+    "A safe heal snaps drifted caps back onto the rung and does not raise. "
+    "Observe-only archive problems stay reported and block the raise. "
+    f"Static table through stage {MAX_DOCUMENTED_STAGE}."
 )
 
 RUNBOOK = "docs/ops/universe-filing-archive-pack.md"
@@ -129,7 +135,8 @@ def _next_widen_step(
                 f"Quiet streak met; promoted to{stage_bit} "
                 f"(max_units={to_caps.get('max_units', max_units)}, "
                 f"max_http_fetches={to_caps.get('max_http_fetches', max_fetches)}). "
-                f"Streak reset; hard ceiling stage {MAX_DOCUMENTED_STAGE}."
+                "Streak reset. The next raise is one documented double after "
+                f"{required} clean nights. Issues at that ceiling block it."
             ),
             "current_caps": caps,
             "widen_criteria": WIDEN_CRITERIA,
@@ -212,13 +219,40 @@ def _next_widen_step(
             },
         }
 
-    if ladder.get("at_ceiling"):
+    if str(ladder.get("last_verdict") or "") == "hold":
+        held = _as_list(ladder.get("ceiling_issues"))
+        first = ""
+        for item in held:
+            if isinstance(item, dict) and item.get("summary"):
+                first = str(item.get("summary"))
+                break
+        return {
+            "id": "ceiling_issue",
+            "label": "Hold ceiling — issue at the current rung",
+            "detail": (
+                f"Keep{stage_bit} {caps_label}. Streak held at {streak}/{required}. "
+                "A safe heal snaps drifted caps back onto the rung and does not raise. "
+                "Observe-only problems stay reported and block the raise. "
+                + (f"First issue: {first[:180]}." if first else "")
+            ),
+            "current_caps": caps,
+            "widen_criteria": WIDEN_CRITERIA,
+            "stage_ladder": {
+                "current_stage": stage,
+                "streak": streak,
+                "required": required,
+                "raise_blocked": True,
+            },
+        }
+
+    if ladder.get("at_ceiling") and not ladder.get("next_stage"):
         return {
             "id": "at_max_stage",
-            "label": f"At max documented stage ({MAX_DOCUMENTED_STAGE})",
+            "label": f"Ceiling extension guard (stage {stage})",
             "detail": (
-                f"Keep{stage_bit} {caps_label}. Auto-widen will not invent stages "
-                f"past {MAX_DOCUMENTED_STAGE}; further raises need a documented ladder edit."
+                f"Keep{stage_bit} {caps_label}. Stored stage is at the corruption "
+                "guard. The quiet-night rule adds one double at a time and will "
+                "not jump further from this stage number."
             ),
             "current_caps": caps,
             "widen_criteria": WIDEN_CRITERIA,
@@ -275,6 +309,59 @@ def _next_widen_step(
     }
 
 
+def _ceiling_view(stage_ladder: dict[str, Any], caps: dict[str, Any]) -> dict[str, Any]:
+    ladder = stage_ladder if isinstance(stage_ladder, dict) else {}
+    nxt = _as_dict(ladder.get("next_stage_caps"))
+    return {
+        "stage": ladder.get("current_stage"),
+        "name": ladder.get("stage_name"),
+        "max_units": caps.get("max_units"),
+        "max_http_fetches": caps.get("max_http_fetches"),
+        "max_tickers_per_unit": caps.get("max_tickers_per_unit"),
+        "max_bodies_per_ticker": caps.get("max_bodies_per_ticker"),
+        "quiet_streak": ladder.get("quiet_isolation_ok_streak"),
+        "required_streak": ladder.get("required_streak"),
+        "next_stage": ladder.get("next_stage"),
+        "next_max_units": nxt.get("max_units"),
+        "next_max_http_fetches": nxt.get("max_http_fetches"),
+        "raise_blocked": bool(ladder.get("raise_blocked")),
+        "static_ceiling_stage": MAX_DOCUMENTED_STAGE,
+        "page": "#automation/archive",
+    }
+
+
+def _off_ladder_run_issue(run: dict[str, Any], expected: dict[str, Any]) -> dict[str, Any] | None:
+    """Heal record when a run used caps that are not the committed rung."""
+    if not expected:
+        return None
+    assemble = _as_dict(run.get("assemble_caps"))
+    units = run.get("max_units")
+    fetches = assemble.get("max_http_fetches")
+    if fetches is None:
+        fetches = run.get("max_http_fetches")
+    drifted = False
+    try:
+        if units is not None and int(units) != int(expected["max_units"]):
+            drifted = True
+        if fetches is not None and int(fetches) != int(expected["max_http_fetches"]):
+            drifted = True
+    except (TypeError, ValueError):
+        drifted = True
+    if not drifted:
+        return None
+    return {
+        "id": "off_ladder_run_caps",
+        "lane": "heal",
+        "severity": "info",
+        "auto_fixable": True,
+        "summary": (
+            f"Last run caps units={units} fetches={fetches} are not the documented rung "
+            f"{expected.get('max_units')}/{expected.get('max_http_fetches')}. "
+            "Ceiling stays on the ladder; this night does not raise."
+        ),
+    }
+
+
 def build_universe_filing_archive_status(
     *,
     pack_run: dict[str, Any] | None = None,
@@ -307,6 +394,13 @@ def build_universe_filing_archive_status(
     if not errors and outcome == "error":
         errors = ["pack_run outcome=error"]
 
+    ceiling_issues = ceiling_issues_from_review(review, now=clock)
+    if present and not dry_run:
+        committed = load_stage_ladder_state(status=prior)
+        off_ladder = _off_ladder_run_issue(run, _as_dict(committed.get("current_caps")))
+        if off_ladder is not None:
+            ceiling_issues.append(off_ladder)
+
     if present and advance_ladder:
         stage_ladder = advance_stage_ladder(
             prior,
@@ -321,21 +415,12 @@ def build_universe_filing_archive_status(
             ),
             run_id=str(run.get("run_id") or "") or None,
             now=clock,
+            ceiling_issues=ceiling_issues,
         )
     else:
         stage_ladder = load_stage_ladder_state(status=prior, pack_run=run or None)
 
     caps = dict(stage_ladder.get("current_caps") or PILOT_CAPS)
-    # Prefer ladder caps after a promote; otherwise mirror last-run caps when present.
-    if present and not stage_ladder.get("promoted"):
-        assemble_caps = _as_dict(run.get("assemble_caps"))
-        if run.get("max_units") is not None:
-            caps["max_units"] = run.get("max_units")
-        for key in ("max_tickers_per_unit", "max_bodies_per_ticker", "max_http_fetches"):
-            if assemble_caps.get(key) is not None:
-                caps[key] = assemble_caps.get(key)
-            elif run.get(key) is not None:
-                caps[key] = run.get(key)
 
     clash_flags = {
         "isolation_ok": isolation.get("isolation_ok"),
@@ -401,12 +486,17 @@ def build_universe_filing_archive_status(
         "capacity_isolation": isolation or None,
         "clash_flags": clash_flags,
         "current_caps": caps,
+        "ceiling": _ceiling_view(stage_ladder, caps),
+        "issues": _as_list(stage_ladder.get("ceiling_issues")),
+        "fixes_applied": _as_list(stage_ladder.get("fixes_applied")),
         "stage_ladder": stage_ladder,
         "next_widen_step": next_widen,
         "note": (
             "Thin Ops status from last pack_run + bottleneck review. "
-            f"Quiet-night auto-widen up to stage {MAX_DOCUMENTED_STAGE}; "
-            "no eng-spray / fourth sprint (N180/N181)."
+            f"Quiet-night auto-raise one documented step "
+            f"(static table through stage {MAX_DOCUMENTED_STAGE}, then the next double). "
+            "Issues at the current ceiling block the raise. "
+            "No eng-spray / fourth sprint (N180/N181)."
             if present
             else "No pack_run artifact yet — nightly 22:00 UTC workflow writes it."
         ),

@@ -47,8 +47,10 @@ def main(argv: list[str] | None = None) -> int:
             "Thin quiet cold-store writers (archive budgets; caps from committed "
             f"stage ladder, floor stage {DEFAULT_STAGE}="
             f"{floor['max_units']}/{floor['max_http_fetches']}; "
-            f"auto-widen ≤ stage {MAX_DOCUMENTED_STAGE} after "
-            f"{QUIET_NIGHTS_REQUIRED} clean nights; not a fourth equal sprint)"
+            f"auto-raise one documented step after "
+            f"{QUIET_NIGHTS_REQUIRED} clean nights "
+            f"(static ladder through stage {MAX_DOCUMENTED_STAGE}, then the next double; "
+            "issues at the ceiling block the raise; not a fourth equal sprint)"
         ),
     )
     parser.add_argument(
