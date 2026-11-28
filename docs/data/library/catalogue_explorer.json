@@ -7997,28 +7997,10 @@
     "ATYL_EQ",
     "AURAL_EQ",
     "AURRL_EQ",
-    "AUTGL_EQ"
+    "AUTGL_EQ",
+    "AVAPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AMGOl_EQ",
-      "venue": "LSE",
-      "yahoo": "AMGO.L",
-      "isin": "GB00BFFK8T45",
-      "name": "AMGO",
-      "seconds": 0.976,
-      "outcome": "miss",
-      "at": "2026-11-28T18:51:53.628345+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.976
-      },
-      "screen_seconds": 0.976,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "AMLl_EQ",
       "venue": "LSE",
@@ -8759,6 +8741,25 @@
       },
       "screen_seconds": 1.117,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "AVAPl_EQ",
+      "venue": "LSE",
+      "yahoo": "AVAP.L",
+      "isin": "GB00B196F554",
+      "name": "AVAP",
+      "seconds": 1.009,
+      "outcome": "miss",
+      "at": "2026-11-28T19:11:36.934501+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.009
+      },
+      "screen_seconds": 1.009,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94817,43 +94818,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:10:37.091924+00:00"
+    },
+    {
+      "t212_ticker": "AVAPl_EQ",
+      "yahoo": "AVAP.L",
+      "name": "AVAP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:11:36.934501+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "AUTGl_EQ",
+    "t212_ticker": "AVAPl_EQ",
     "venue": "LSE",
-    "yahoo": "AUTG.L",
-    "isin": "GB00BD37ZH08",
-    "name": "AUTG",
-    "seconds": 1.117,
+    "yahoo": "AVAP.L",
+    "isin": "GB00B196F554",
+    "name": "AVAP",
+    "seconds": 1.009,
     "outcome": "miss",
-    "at": "2026-11-28T19:11:27.002114+00:00",
+    "at": "2026-11-28T19:11:36.934501+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.117
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.009
     },
-    "screen_seconds": 1.117,
-    "signal": "avoid"
+    "screen_seconds": 1.009,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AVAPl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:11:27.002114+00:00",
+  "updated_at": "2026-11-28T19:11:36.934501+00:00",
   "totals": {
-    "screened": 7996,
+    "screened": 7997,
     "signals": {
-      "buy": 2071,
+      "buy": 2072,
       "avoid": 1617,
       "hold": 1529,
       "insufficient_data": 2738,
       "strong_buy": 41
     },
-    "signals_n": 7996,
-    "screen_seconds_sum": 122798.66300000048,
-    "screen_seconds_n": 7996,
+    "signals_n": 7997,
+    "screen_seconds_sum": 122799.67200000049,
+    "screen_seconds_n": 7997,
     "outcomes": {
-      "miss": 4179,
+      "miss": 4180,
       "saved": 3817
     }
   },
