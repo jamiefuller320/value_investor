@@ -7714,28 +7714,10 @@
     "TIH1D_EQ",
     "TIMD_EQ",
     "TK41D_EQ",
-    "TKAD_EQ"
+    "TKAD_EQ",
+    "TKCCD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SUSEd_EQ",
-      "venue": "DE",
-      "yahoo": "SUSE.DE",
-      "isin": "LU2333210958",
-      "name": "SUSE",
-      "seconds": 85.911,
-      "outcome": "miss",
-      "at": "2026-11-28T15:00:27.067745+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.759
-      },
-      "screen_seconds": 84.759,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SVEd_EQ",
       "venue": "DE",
@@ -8476,6 +8458,25 @@
       },
       "screen_seconds": 0.564,
       "signal": "buy"
+    },
+    {
+      "t212_ticker": "TKCCd_EQ",
+      "venue": "DE",
+      "yahoo": "TKCC.DE",
+      "isin": "DE000TKCC1S8",
+      "name": "TKCC",
+      "seconds": 2.12,
+      "outcome": "miss",
+      "at": "2026-11-28T16:32:23.858962+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.6,
+        "seconds": 0.655
+      },
+      "screen_seconds": 0.655,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -93276,45 +93277,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "TKAd_EQ",
+    "t212_ticker": "TKCCd_EQ",
     "venue": "DE",
-    "yahoo": "TKA.DE",
-    "isin": "DE0007500001",
-    "name": "TKA",
-    "seconds": 2.434,
+    "yahoo": "TKCC.DE",
+    "isin": "DE000TKCC1S8",
+    "name": "TKCC",
+    "seconds": 2.12,
     "outcome": "miss",
-    "at": "2026-11-28T16:32:15.277825+00:00",
+    "at": "2026-11-28T16:32:23.858962+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "buy",
-      "fits": true,
-      "data_quality_score": 1.0,
-      "seconds": 0.564
+      "signal": "avoid",
+      "fits": false,
+      "data_quality_score": 0.6,
+      "seconds": 0.655
     },
-    "screen_seconds": 0.564,
-    "signal": "buy",
-    "handoff": {
-      "status": "pending",
-      "signal": "buy",
-      "t212_ticker": "TKAd_EQ"
-    }
+    "screen_seconds": 0.655,
+    "signal": "avoid"
   },
-  "updated_at": "2026-11-28T16:32:15.277825+00:00",
+  "updated_at": "2026-11-28T16:32:23.858962+00:00",
   "totals": {
-    "screened": 7713,
+    "screened": 7714,
     "signals": {
       "buy": 2033,
-      "avoid": 1579,
+      "avoid": 1580,
       "hold": 1500,
       "insufficient_data": 2561,
       "strong_buy": 40
     },
-    "signals_n": 7713,
-    "screen_seconds_sum": 116540.2110000005,
-    "screen_seconds_n": 7713,
+    "signals_n": 7714,
+    "screen_seconds_sum": 116540.8660000005,
+    "screen_seconds_n": 7714,
     "outcomes": {
-      "miss": 3896,
+      "miss": 3897,
       "saved": 3817
     }
   },
