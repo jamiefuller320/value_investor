@@ -7951,28 +7951,10 @@
     "ALGWL_EQ",
     "ALKL_EQ",
     "ALML_EQ",
-    "ALNAL_EQ"
+    "ALNAL_EQ",
+    "ALTNL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AATGl_EQ",
-      "venue": "LSE",
-      "yahoo": "AATG.L",
-      "isin": "GB0005581672",
-      "name": "AATG",
-      "seconds": 0.938,
-      "outcome": "miss",
-      "at": "2026-11-28T18:37:55.502274+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 0.938
-      },
-      "screen_seconds": 0.938,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "AAUl_EQ",
       "venue": "LSE",
@@ -8713,6 +8695,25 @@
       },
       "screen_seconds": 1.114,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ALTNl_EQ",
+      "venue": "LSE",
+      "yahoo": "ALTN.L",
+      "isin": "GB00BMH19X50",
+      "name": "ALTN",
+      "seconds": 0.894,
+      "outcome": "miss",
+      "at": "2026-11-28T18:50:51.438700+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.894
+      },
+      "screen_seconds": 0.894,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -94421,43 +94422,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T18:43:40.249739+00:00"
+    },
+    {
+      "t212_ticker": "ALTNl_EQ",
+      "yahoo": "ALTN.L",
+      "name": "ALTN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T18:50:51.438700+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ALNAl_EQ",
+    "t212_ticker": "ALTNl_EQ",
     "venue": "LSE",
-    "yahoo": "ALNA.L",
-    "isin": "GB00B1VS7G47",
-    "name": "ALNA",
-    "seconds": 1.114,
+    "yahoo": "ALTN.L",
+    "isin": "GB00BMH19X50",
+    "name": "ALTN",
+    "seconds": 0.894,
     "outcome": "miss",
-    "at": "2026-11-28T18:50:41.301299+00:00",
+    "at": "2026-11-28T18:50:51.438700+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 1.114
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.894
     },
-    "screen_seconds": 1.114,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.894,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALTNl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T18:50:41.301299+00:00",
+  "updated_at": "2026-11-28T18:50:51.438700+00:00",
   "totals": {
-    "screened": 7950,
+    "screened": 7951,
     "signals": {
-      "buy": 2057,
+      "buy": 2058,
       "avoid": 1603,
       "hold": 1524,
       "insufficient_data": 2725,
       "strong_buy": 41
     },
-    "signals_n": 7950,
-    "screen_seconds_sum": 121991.36000000047,
-    "screen_seconds_n": 7950,
+    "signals_n": 7951,
+    "screen_seconds_sum": 121992.25400000047,
+    "screen_seconds_n": 7951,
     "outcomes": {
-      "miss": 4133,
+      "miss": 4134,
       "saved": 3817
     }
   },
