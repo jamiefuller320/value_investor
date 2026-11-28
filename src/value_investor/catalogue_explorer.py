@@ -17,6 +17,10 @@ This module does not add a third screener, and it does not add the name to an
 index or an investment book. Held overlay rows are skipped. A miss is still
 marked completed so the cursor cannot sit on the same line.
 
+After a slot has looked at its seated books, ``work_catalogue_buy_toward_parity``
+keeps fetching filing bodies for queued buy and strong_buy names until the
+name is at filing parity, the pass adds no bodies, or the window ends.
+
 A cursor saved before the venue-market quote (``cursor_epoch`` below
 ``CURSOR_EPOCH``) is cleared on the next screen or handoff. Those rows were
 scored on the wrong Yahoo symbol. A later merge keeps the new epoch and does
@@ -61,6 +65,9 @@ class CatalogueStateUnreadable(ValueError):
 
 BODY_CAP = 4
 BUY_SIGNALS = frozenset({"buy", "strong_buy"})
+# A name with fewer than three filing bodies is still thin. Parity needs the
+# indexed filings present as bodies, and at least this many of them.
+FILING_PARITY_MIN_BODIES = 3
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 FetchFn = Callable[[dict[str, Any]], Any]
@@ -772,6 +779,196 @@ def run_one_handoff(
         return {"action": "idle", "reason": "already_finished", **idle}
     save_state(fresh, root)
     return {"action": "ran", **row}
+
+
+def _summary_int(summary: dict[str, Any], key: str) -> int:
+    try:
+        return int(summary.get(key) or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def filings_summary_of(row: dict[str, Any] | None) -> dict[str, Any]:
+    """Filing counts stored on a handoff, if the last ingest wrote them."""
+    if not isinstance(row, dict):
+        return {}
+    ingest = row.get("ingest")
+    if isinstance(ingest, dict) and isinstance(ingest.get("filings_summary"), dict):
+        return dict(ingest["filings_summary"])
+    summary = row.get("filings_summary")
+    return dict(summary) if isinstance(summary, dict) else {}
+
+
+def catalogue_filing_parity(summary: dict[str, Any] | None) -> bool:
+    """True when the name has filing bodies and none are still missing.
+
+    Unmeasured (no indexed filings), zero-body, indexed-without-body, and thin
+    (fewer than three bodies) all stay open. The name is not added to a book.
+    """
+    row = summary if isinstance(summary, dict) else {}
+    total = _summary_int(row, "total")
+    with_body = _summary_int(row, "with_body")
+    if "indexed_without_body" in row:
+        indexed_without_body = _summary_int(row, "indexed_without_body")
+    else:
+        indexed_without_body = max(total - with_body, 0)
+    return (
+        total > 0
+        and indexed_without_body == 0
+        and with_body >= total
+        and with_body >= FILING_PARITY_MIN_BODIES
+    )
+
+
+def catalogue_buy_tier_rows(state: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Queued buy and strong_buy names that are not yet at filing parity.
+
+    Pending rows come first. Hold, sell, and names already at parity stay out.
+    """
+    payload = state if isinstance(state, dict) else {}
+    rank = {"pending": 0, "error": 1, "done": 2}
+    rows: list[dict[str, Any]] = []
+    for row in payload.get("handoffs") or []:
+        if not isinstance(row, dict):
+            continue
+        signal = str(row.get("signal") or "")
+        if signal not in BUY_SIGNALS:
+            continue
+        if catalogue_filing_parity(filings_summary_of(row)):
+            continue
+        rows.append(row)
+    rows.sort(
+        key=lambda row: (
+            rank.get(str(row.get("status") or ""), 3),
+            str(row.get("t212_ticker") or ""),
+        )
+    )
+    return rows
+
+
+def work_catalogue_buy_toward_parity(
+    library_root: Path | None,
+    ticker: str,
+    *,
+    ingest: Callable[[dict[str, Any], dict[str, Any], Path], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Fetch filings for one queued buy or strong_buy. Does not open a book.
+
+    The name must already be on the handoff queue. A successful pass stores the
+    new filing counts on that row. A second pass is allowed while parity is
+    still open, which the one-shot handoff does not do.
+    """
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    token = str(ticker or "").strip()
+    state = _load_ready_state(root)
+    row = next(
+        (
+            item
+            for item in (state.get("handoffs") or [])
+            if isinstance(item, dict)
+            and str(item.get("t212_ticker") or "").upper() == token.upper()
+        ),
+        None,
+    )
+    if row is None:
+        return {"action": "idle", "reason": "not_buy_tier", "targets": 0, "ticker": token}
+    signal = str(row.get("signal") or "")
+    if signal not in BUY_SIGNALS:
+        return {
+            "action": "idle",
+            "reason": "not_buy_tier",
+            "targets": 0,
+            "ticker": token,
+            "signal": signal,
+        }
+    before_summary = filings_summary_of(row)
+    if catalogue_filing_parity(before_summary):
+        return {
+            "action": "idle",
+            "reason": "filing_parity",
+            "targets": 0,
+            "improved": 0,
+            "filing_parity": True,
+            "ticker": token,
+            "signal": signal,
+        }
+    before = _summary_int(before_summary, "with_body")
+    started = time.perf_counter()
+    try:
+        runner = ingest or default_full_ingest
+        raw = runner(
+            {"ticker": token, "shortName": row.get("name")},
+            {"signal": signal, "fits": True},
+            root,
+        )
+    except Exception as exc:  # noqa: BLE001 — one name must not drop the rest of the slot
+        seconds = round(time.perf_counter() - started, 3)
+        fresh = _load_ready_state(root)
+        current = next(
+            (
+                item
+                for item in (fresh.get("handoffs") or [])
+                if isinstance(item, dict)
+                and str(item.get("t212_ticker") or "").upper() == token.upper()
+            ),
+            None,
+        )
+        if current is not None:
+            current["status"] = "error"
+            current["error"] = str(exc)
+            current["finished_at"] = datetime.now(UTC).isoformat()
+            fresh["updated_at"] = current["finished_at"]
+            save_state(fresh, root)
+        return {
+            "action": "idle",
+            "reason": "error",
+            "targets": 0,
+            "improved": 0,
+            "filing_parity": False,
+            "runtime_cutoff": False,
+            "seconds": seconds,
+            "ticker": token,
+            "signal": signal,
+            "error": str(exc),
+        }
+    summary = raw.get("filings_summary") if isinstance(raw, dict) else {}
+    if not isinstance(summary, dict):
+        summary = {}
+    after = _summary_int(summary, "with_body")
+    seconds = round(time.perf_counter() - started, 3)
+    parity = catalogue_filing_parity(summary)
+    fresh = _load_ready_state(root)
+    current = next(
+        (
+            item
+            for item in (fresh.get("handoffs") or [])
+            if isinstance(item, dict)
+            and str(item.get("t212_ticker") or "").upper() == token.upper()
+        ),
+        None,
+    )
+    if current is None:
+        return {"action": "idle", "reason": "not_buy_tier", "targets": 0, "ticker": token}
+    current["ingest"] = _slim_ingest(raw if isinstance(raw, dict) else {}, seconds=seconds)
+    current["status"] = "done"
+    current.pop("error", None)
+    current["filing_parity"] = parity
+    current["finished_at"] = datetime.now(UTC).isoformat()
+    fresh["updated_at"] = current["finished_at"]
+    save_state(fresh, root)
+    return {
+        "action": "ran",
+        "reason": "catalogue_buy_tier",
+        "targets": 1,
+        "improved": 1 if after > before else 0,
+        "filing_parity": parity,
+        "runtime_cutoff": False,
+        "seconds": seconds,
+        "t212_ticker": token,
+        "ticker": token,
+        "signal": signal,
+        "market": "catalogue_buy_tier",
+    }
 
 
 def _apply_handoff_update(

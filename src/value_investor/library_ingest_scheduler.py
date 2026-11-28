@@ -7,8 +7,11 @@ job ceiling. Leftover minutes still boost a spare clock that is shorter than
 the head's unused time. Spare streams pass live workflow busyness in from GHA.
 
 A slot that finishes early keeps its own window and walks the other seated
-books. That is not the spare handing its clock to the head workflow, and it
-does not pull in unseated Trading 212 catalogue names.
+books. After those books have been looked at, the same window continues into
+Trading 212 catalogue names already screened buy or strong_buy and works them
+toward filing parity. That continuation does not open a market or a strategy
+book, and it does not add a sprint workflow. The spare does not hand its
+clock to the head workflow.
 """
 
 from __future__ import annotations
@@ -671,6 +674,100 @@ def walk_slot_books(
     }
 
 
+def seated_walk_continues_to_buy_tier(reason: str) -> bool:
+    """Buy tier starts once the seated roster has been walked.
+
+    A cutoff or a spent window stays with the seated books. Euro depth's
+    first claim is decided before this, in ``plan_slot_rotation``.
+    """
+    return str(reason or "") == "rotation_done"
+
+
+def walk_catalogue_buy_tier(
+    names: list[str],
+    *,
+    run_name: Callable[[str, float], dict[str, Any]],
+    budget_seconds: float,
+    min_slice_seconds: float = SLOT_MIN_SLICE_SECONDS,
+) -> dict[str, Any]:
+    """Work buy and strong_buy catalogue names toward filing parity.
+
+    Called after the seated books have been looked at. ``run_name`` returns
+    ``targets``, ``improved``, ``filing_parity``, ``runtime_cutoff``, and
+    ``seconds``. A name that reaches parity, or a pass that adds no bodies,
+    is moved on from. An improving name that is still short of parity is
+    called again. This walk does not open a market or a strategy book.
+    """
+    tickers: list[str] = []
+    seen: set[str] = set()
+    for raw in names:
+        ticker = str(raw or "").strip()
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            tickers.append(ticker)
+    budget = max(0.0, float(budget_seconds))
+    spent = 0.0
+    visits: list[dict[str, Any]] = []
+    moved_on: list[dict[str, str]] = []
+    index = 0
+    reason = "buy_tier_done"
+    while index < len(tickers):
+        remaining = budget - spent
+        if remaining < float(min_slice_seconds):
+            reason = "budget_spent"
+            break
+        ticker = tickers[index]
+        outcome = dict(run_name(ticker, remaining) or {})
+        used = max(0.0, float(outcome.get("seconds") or 0.0))
+        spent += used
+        cutoff = bool(outcome.get("runtime_cutoff"))
+        targets = int(outcome.get("targets") or 0)
+        improved = improved_count(outcome.get("improved")) if "improved" in outcome else 0
+        parity = bool(outcome.get("filing_parity"))
+        move: str | None
+        if cutoff:
+            move = None
+        elif parity:
+            move = MOVE_ON_LIST_DONE
+        elif targets <= 0 or improved <= 0:
+            move = MOVE_ON_NOTHING_IMPROVES
+        else:
+            move = None
+        if not cutoff and move is None and used <= 0:
+            move = MOVE_ON_NOTHING_IMPROVES
+        visits.append(
+            {
+                "name": ticker,
+                "book": "catalogue_buy_tier",
+                "targets": targets,
+                "improved": improved,
+                "filing_parity": parity,
+                "runtime_cutoff": cutoff,
+                "seconds": used,
+                "move_on": move,
+            }
+        )
+        if cutoff:
+            reason = "runtime_cutoff"
+            break
+        if move:
+            moved_on.append({"name": ticker, "reason": move})
+            index += 1
+            continue
+    ran = any(int(visit.get("targets") or 0) > 0 for visit in visits)
+    if not visits and reason != "budget_spent":
+        reason = "buy_tier_idle"
+    return {
+        "action": "ran" if ran else "idle",
+        "reason": reason,
+        "book": "catalogue_buy_tier",
+        "visits": visits,
+        "moved_on": moved_on,
+        "spent_seconds": spent,
+        "remaining_seconds": max(0.0, budget - spent),
+    }
+
+
 def persist_head_runtime_from_loop(
     *,
     market_id: str,
@@ -718,5 +815,7 @@ __all__ = [
     "record_rotation_completed",
     "rotate_stable",
     "seated_book_ids",
+    "seated_walk_continues_to_buy_tier",
+    "walk_catalogue_buy_tier",
     "walk_slot_books",
 ]

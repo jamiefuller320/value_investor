@@ -12,8 +12,10 @@ filing body, then the rotating sample. A name that already has its bodies is
 counted as visited and is not downloaded again. Rememo is not part of this
 module.
 
-Either spare stream sets ``explore`` only when the seated backlog is idle.
-Hitting the clock or the 24-name ceiling leaves the catalogue for a later slot.
+After the seated books are idle, the same slice works Trading 212 catalogue
+names already screened buy or strong_buy toward filing parity. ``explore`` is
+set only when that buy tier is also idle. Hitting the clock or the 24-name
+ceiling leaves both for a later slot. The buy tier does not open a book.
 """
 
 from __future__ import annotations
@@ -35,12 +37,15 @@ from value_investor.library_ingest_scheduler import (
     FULL_STREAM_RUNTIME,
     FULL_STREAM_TARGETS,
     MOVE_ON_LIST_DONE,
+    MOVE_ON_NOTHING_IMPROVES,
     book_move_on,
     improved_count,
     load_rotation_cursor,
     plan_slot_rotation,
     record_rotation_completed,
     seated_book_ids,
+    seated_walk_continues_to_buy_tier,
+    walk_catalogue_buy_tier,
     walk_slot_books,
 )
 
@@ -186,6 +191,86 @@ def _sample_move_on(outcome: dict[str, Any]) -> str | None:
         improved=improved_count(outcome.get("improved")),
         runtime_cutoff=bool(outcome.get("runtime_cutoff")),
     )
+
+
+_BUY_TIER_IDLE_REASONS = frozenset({"backlog_idle", "maintenance_idle", "no_gaps", "empty_strand"})
+
+
+def _continue_catalogue_buy_tier(
+    state: dict[str, Any],
+    payload: dict[str, Any],
+    *,
+    library_root: Path,
+    deadline_epoch: float | None,
+    idle_reasons: frozenset[str] = _BUY_TIER_IDLE_REASONS,
+) -> dict[str, Any]:
+    """One buy or strong_buy name after the seated books are idle.
+
+    A name that reaches filing parity, or a pass that adds no bodies, is
+    yielded for the rest of this run. An improving name stays next. Hold and
+    sell rows are not taken. This does not open a market or a strategy book.
+    """
+    if str(payload.get("action") or "") != "idle":
+        return payload
+    if str(payload.get("reason") or "") not in idle_reasons:
+        return payload
+    if _budget_spent(deadline_epoch):
+        return payload
+    try:
+        from value_investor.catalogue_explorer import (
+            catalogue_buy_tier_rows,
+            load_state,
+            work_catalogue_buy_toward_parity,
+        )
+
+        rows = catalogue_buy_tier_rows(load_state(library_root))
+    except Exception as exc:  # noqa: BLE001 — a missing catalogue must not drop the slot
+        logger.warning("Catalogue buy tier could not be read: %s", exc)
+        return payload
+    yielded = [str(item) for item in (state.get("buy_tier_yielded") or []) if str(item)]
+    yielded_set = set(yielded)
+    for row in rows:
+        ticker = str(row.get("t212_ticker") or "").strip()
+        if not ticker or ticker in yielded_set:
+            continue
+        if _budget_spent(deadline_epoch):
+            break
+        try:
+            outcome = work_catalogue_buy_toward_parity(library_root, ticker)
+        except Exception as exc:  # noqa: BLE001 — one name must not drop the slot
+            logger.warning("Catalogue buy tier failed for %s: %s", ticker, exc)
+            yielded.append(ticker)
+            yielded_set.add(ticker)
+            state["buy_tier_yielded"] = yielded
+            continue
+        parity = bool(outcome.get("filing_parity"))
+        improved = int(outcome.get("improved") or 0)
+        targets = int(outcome.get("targets") or 0)
+        if parity or improved <= 0 or targets <= 0:
+            yielded.append(ticker)
+            yielded_set.add(ticker)
+            state["buy_tier_yielded"] = yielded
+        if targets <= 0:
+            continue
+        item = {
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+            "source": "catalogue_buy_tier",
+        }
+        _remember(state, item, outcome)
+        ran = _common(state, action="ran", explore=False, reason="catalogue_buy_tier")
+        ran.update(_ran_fields(item, outcome))
+        ran["improved"] = improved
+        ran["filing_parity"] = parity
+        ran["move_on"] = (
+            MOVE_ON_LIST_DONE if parity else (MOVE_ON_NOTHING_IMPROVES if improved <= 0 else None)
+        )
+        for key in ("targets_ceiling", "runtime_ceiling_seconds", "lane"):
+            if key in payload:
+                ran[key] = payload[key]
+        return ran
+    state["buy_tier_yielded"] = yielded
+    return payload
 
 
 def _record_moves(library_root: Path, payload: dict[str, Any]) -> None:
@@ -709,7 +794,12 @@ def maintenance_slice(
     _record_moves(library_root, payload)
     payload["lane"] = "maintenance"
     payload["runtime_ceiling_seconds"] = float(slot_runtime)
-    return payload
+    return _continue_catalogue_buy_tier(
+        state,
+        payload,
+        library_root=library_root,
+        deadline_epoch=deadline_epoch,
+    )
 
 
 def plan_sprint_from_disk(
@@ -936,7 +1026,12 @@ def sprint_slice(
         payload["targets_ceiling"] = ceiling
         payload["runtime_ceiling_seconds"] = runtime_ceiling
         payload["lane"] = "sprint"
-        return payload
+        return _continue_catalogue_buy_tier(
+            state,
+            payload,
+            library_root=library_root,
+            deadline_epoch=deadline_epoch,
+        )
 
     def runner(exclude: set[str]) -> dict[str, Any]:
         if fetch_one is not None:
@@ -962,7 +1057,12 @@ def sprint_slice(
     )
     _record_moves(library_root, payload)
     payload["lane"] = "sprint"
-    return payload
+    return _continue_catalogue_buy_tier(
+        state,
+        payload,
+        library_root=library_root,
+        deadline_epoch=deadline_epoch,
+    )
 
 
 def continue_after_head_slot(
@@ -973,12 +1073,15 @@ def continue_after_head_slot(
     head_summary: dict[str, Any],
     max_bodies: int = 20,
 ) -> dict[str, Any]:
-    """Walk the other seated books inside the head slot's remaining window.
+    """Walk the other seated books, then the catalogue buy tier.
 
     The head pass already ran. A cutoff means that window is spent. Otherwise
     a finished or unimproved head book is moved on from, and the same job
-    keeps its remaining seconds. This does not start a spare workflow and it
-    does not fetch unseated Trading 212 names.
+    keeps its remaining seconds. Once the seated roster has been walked, the
+    leftover window works Trading 212 names already screened buy or strong_buy
+    toward filing parity. Euro depth still has first claim while the fat slot
+    is on. This does not open a market or a strategy book and it does not
+    start another workflow.
     """
     from value_investor.agent_model_policy import load_policy
 
@@ -1057,4 +1160,67 @@ def continue_after_head_slot(
         moved.append({"market": market, "reason": reason})
     walked["moved_on"] = moved
     walked["lane"] = "head"
+    if seated_walk_continues_to_buy_tier(str(walked.get("reason") or "")):
+        buy = _catalogue_buy_tier_after_seated(
+            library_root,
+            budget_seconds=float(walked.get("remaining_seconds") or 0.0),
+        )
+        walked["catalogue_buy_tier"] = buy
+        if buy.get("action") == "ran":
+            walked["action"] = "ran"
+        if str(buy.get("reason") or "") == "runtime_cutoff":
+            walked["reason"] = "runtime_cutoff"
+        walked["spent_seconds"] = float(walked.get("spent_seconds") or 0.0) + float(
+            buy.get("spent_seconds") or 0.0
+        )
+        walked["remaining_seconds"] = buy.get("remaining_seconds", walked.get("remaining_seconds"))
     return walked
+
+
+def _catalogue_buy_tier_after_seated(
+    library_root: Path,
+    *,
+    budget_seconds: float,
+) -> dict[str, Any]:
+    """Buy and strong_buy names in the window the seated walk left over."""
+    from value_investor.catalogue_explorer import (
+        catalogue_buy_tier_rows,
+        load_state,
+        work_catalogue_buy_toward_parity,
+    )
+
+    try:
+        rows = catalogue_buy_tier_rows(load_state(library_root))
+    except Exception as exc:  # noqa: BLE001 — a missing catalogue must not drop the slot
+        logger.warning("Catalogue buy tier could not be read: %s", exc)
+        return {
+            "action": "idle",
+            "reason": "buy_tier_idle",
+            "book": "catalogue_buy_tier",
+            "visits": [],
+            "moved_on": [],
+            "spent_seconds": 0.0,
+            "remaining_seconds": max(0.0, float(budget_seconds)),
+        }
+    names = [str(row.get("t212_ticker") or "") for row in rows]
+
+    def run_name(ticker: str, seconds_left: float) -> dict[str, Any]:
+        del seconds_left
+        try:
+            return work_catalogue_buy_toward_parity(library_root, ticker)
+        except Exception as exc:  # noqa: BLE001 — one name must not drop the slot
+            logger.warning("Catalogue buy tier failed for %s: %s", ticker, exc)
+            return {
+                "targets": 0,
+                "improved": 0,
+                "filing_parity": False,
+                "runtime_cutoff": False,
+                "seconds": 0.0,
+                "error": str(exc),
+            }
+
+    return walk_catalogue_buy_tier(
+        names,
+        run_name=run_name,
+        budget_seconds=budget_seconds,
+    )

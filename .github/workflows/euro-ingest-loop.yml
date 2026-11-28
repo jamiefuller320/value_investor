@@ -258,8 +258,9 @@ jobs:
           fi
           ftse-library "${ARGS[@]}"
           # A short head list used to exit with runtime_cutoff false and most of
-          # the 2700s window unused. Walk the other seated books in what remains.
-          # Pinned gap-closure reruns stay on the one name.
+          # the 2700s window unused. Walk the other seated books in what remains,
+          # then catalogue names already screened buy or strong_buy, toward
+          # filing parity. Pinned gap-closure reruns stay on the one name.
           if [ -z "${PIN:-}" ] && [ "${RECORD_GAP_CLOSURE:-}" != "true" ]; then
             ROTATE=(
               ingest-slot-rotate

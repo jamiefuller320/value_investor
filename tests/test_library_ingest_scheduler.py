@@ -19,6 +19,8 @@ from value_investor.library_ingest_scheduler import (
     plan_slot_rotation,
     record_head_run,
     seated_book_ids,
+    seated_walk_continues_to_buy_tier,
+    walk_catalogue_buy_tier,
     walk_slot_books,
 )
 
@@ -407,3 +409,67 @@ def test_walk_stays_on_a_book_that_fills_the_batch():
         {"market": "sp500", "reason": "nothing_improves"},
     ]
     assert payload["reason"] == "rotation_done"
+
+
+def test_buy_tier_starts_only_after_the_seated_walk_finishes():
+    assert seated_walk_continues_to_buy_tier("rotation_done") is True
+    assert seated_walk_continues_to_buy_tier("runtime_cutoff") is False
+    assert seated_walk_continues_to_buy_tier("budget_spent") is False
+
+
+def test_buy_tier_moves_on_at_parity_or_when_nothing_improves():
+    calls = {"AAA": 0}
+
+    def run_name(ticker: str, seconds_left: float) -> dict:
+        del seconds_left
+        if ticker == "AAA_US_EQ":
+            calls["AAA"] += 1
+            if calls["AAA"] == 1:
+                return {
+                    "targets": 1,
+                    "improved": 1,
+                    "filing_parity": False,
+                    "runtime_cutoff": False,
+                    "seconds": 30,
+                }
+            return {
+                "targets": 1,
+                "improved": 1,
+                "filing_parity": True,
+                "runtime_cutoff": False,
+                "seconds": 20,
+            }
+        if ticker == "BBB_US_EQ":
+            return {
+                "targets": 1,
+                "improved": 0,
+                "filing_parity": False,
+                "runtime_cutoff": False,
+                "seconds": 15,
+            }
+        return {
+            "targets": 1,
+            "improved": 1,
+            "filing_parity": False,
+            "runtime_cutoff": True,
+            "seconds": 40,
+        }
+
+    payload = walk_catalogue_buy_tier(
+        ["AAA_US_EQ", "BBB_US_EQ", "CCC_US_EQ"],
+        run_name=run_name,
+        budget_seconds=2700,
+    )
+    assert [row["name"] for row in payload["visits"]] == [
+        "AAA_US_EQ",
+        "AAA_US_EQ",
+        "BBB_US_EQ",
+        "CCC_US_EQ",
+    ]
+    assert payload["reason"] == "runtime_cutoff"
+    assert payload["book"] == "catalogue_buy_tier"
+    assert payload["moved_on"] == [
+        {"name": "AAA_US_EQ", "reason": "list_done"},
+        {"name": "BBB_US_EQ", "reason": "nothing_improves"},
+    ]
+    assert all("market" not in row for row in payload["visits"])

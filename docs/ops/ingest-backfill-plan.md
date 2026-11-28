@@ -33,8 +33,11 @@ A slot that finishes in seconds because the list is short, or because a pass
 improves nothing, is not a timeout (`runtime_cutoff` false) and is not the
 spare handing its window to the head. The same run gives `euro_depth` first
 claim while `head_needs_fat_slot` is true, then walks the other seated books
-and moves on when that book's list is done or nothing improves. The walk does
-not add a stream and does not take unseated Trading 212 catalogue names.
+and moves on when that book's list is done or nothing improves. After those
+books have been looked at, the same window continues into Trading 212
+catalogue names already screened `buy` or `strong_buy` and works them toward
+filing parity. That continuation does not open a market or a strategy book
+and does not add a sprint workflow.
 
 Stream 2 waits on euro and stream 1 only while one of those runs is actually
 fetching. A later wave that is queued is not, by itself, a reason to skip.

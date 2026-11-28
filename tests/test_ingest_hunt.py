@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from value_investor.ingest_hunt import (
@@ -12,8 +13,10 @@ from value_investor.ingest_hunt import (
     advance_maintenance,
     advance_sprint,
     build_priority_names,
+    continue_after_head_slot,
     filing_coverage_needs_fetch,
     finish_maintenance_hunt,
+    maintenance_slice,
     spare_budget_when_head_released,
     sprint_slice,
 )
@@ -456,3 +459,255 @@ def test_sample_moves_on_when_nothing_improves():
     assert first["move_on"] == "nothing_improves"
     assert second["ticker"] == "RL"
     assert calls == ["euro_depth", "sp500"]
+
+
+def _buy_tier_library(root: Path) -> None:
+    payload = {
+        "schema_version": 1,
+        "cursor_epoch": 2,
+        "handoffs": [
+            {"t212_ticker": "HOLD_US_EQ", "signal": "hold", "status": "pending", "name": "Hold"},
+            {
+                "t212_ticker": "AAA_US_EQ",
+                "signal": "strong_buy",
+                "status": "pending",
+                "name": "Aaa",
+            },
+            {"t212_ticker": "BBB_US_EQ", "signal": "buy", "status": "pending", "name": "Bee"},
+        ],
+    }
+    (root / "catalogue_explorer.json").write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_sprint_continues_into_buy_tier_after_the_seated_books(tmp_path: Path, monkeypatch):
+    _buy_tier_library(tmp_path)
+    calls: list[str] = []
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        calls.append(ticker)
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": 1,
+            "filing_parity": False,
+            "runtime_cutoff": False,
+            "seconds": 4,
+            "ticker": ticker,
+            "t212_ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+
+    def planner_empty() -> dict:
+        return {
+            "action": "skip",
+            "code": "no_gaps",
+            "markets": [],
+            "max_targets": 24,
+            "max_runtime_seconds": 2100.0,
+        }
+
+    state: dict = {}
+    first = sprint_slice(
+        state,
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert first["action"] == "ran"
+    assert first["reason"] == "catalogue_buy_tier"
+    assert first["ticker"] == "AAA_US_EQ"
+    assert first["source"] == "catalogue_buy_tier"
+    assert first["explore"] is False
+    assert calls == ["AAA_US_EQ"]
+    second = sprint_slice(
+        state,
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert second["ticker"] == "AAA_US_EQ"
+    assert calls == ["AAA_US_EQ", "AAA_US_EQ"]
+
+
+def test_maintenance_takes_a_buy_after_the_sample_is_idle(tmp_path: Path, monkeypatch):
+    _buy_tier_library(tmp_path)
+    seen: list[str] = []
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        seen.append(ticker)
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": 0,
+            "filing_parity": False,
+            "runtime_cutoff": False,
+            "seconds": 2,
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+    state = {
+        "built": True,
+        "queue": [],
+        "sample": [],
+        "sample_i": 0,
+        "attempted": [],
+        "loops": [],
+        "results": [],
+        "errors": [],
+    }
+    payload = maintenance_slice(
+        state,
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        data_dir=tmp_path,
+        markets=[],
+        max_bodies=20,
+        slot_runtime=3600.0,
+        deadline_epoch=None,
+    )
+    assert payload["action"] == "ran"
+    assert payload["ticker"] == "AAA_US_EQ"
+    assert payload["lane"] == "maintenance"
+    assert payload["move_on"] == "nothing_improves"
+    assert "AAA_US_EQ" in state["buy_tier_yielded"]
+    assert seen == ["AAA_US_EQ"]
+
+
+def test_head_cutoff_does_not_open_the_buy_tier(tmp_path: Path, monkeypatch):
+    calls: list[str] = []
+
+    def walk(*_args, **_kwargs):
+        calls.append("buy")
+        return {
+            "action": "ran",
+            "reason": "buy_tier_done",
+            "spent_seconds": 1,
+            "remaining_seconds": 0,
+        }
+
+    monkeypatch.setattr("value_investor.ingest_hunt._catalogue_buy_tier_after_seated", walk)
+    monkeypatch.setattr(
+        "value_investor.ingest_hunt._seated_rotation",
+        lambda *_args, **_kwargs: ["euro_depth", "sp500"],
+    )
+
+    class _Loop:
+        used_seconds = 200.0
+        runtime_cutoff = True
+
+        def to_dict(self) -> dict:
+            return {
+                "targets": ["SHEL.AS"],
+                "improved": [],
+                "runtime_cutoff": True,
+                "used_seconds": 200.0,
+            }
+
+    monkeypatch.setattr(
+        "value_investor.library_ingest_loop.run_library_ingest_loop",
+        lambda *_args, **_kwargs: _Loop(),
+    )
+    (tmp_path / "policy.json").write_text('{"focus_market": "euro_depth"}', encoding="utf-8")
+    payload = continue_after_head_slot(
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        budget_seconds=2700,
+        head_summary={
+            "market_id": "euro_depth",
+            "runtime_cutoff": False,
+            "used_seconds": 40,
+            "targets": ["EVN.VI"],
+            "improved": ["EVN.VI"],
+        },
+    )
+    assert payload["reason"] == "runtime_cutoff"
+    assert calls == []
+    assert [row["market"] for row in payload["visits"]] == ["euro_depth"]
+
+
+def test_head_slot_continues_into_buy_tier_after_seated_books(tmp_path: Path, monkeypatch):
+    _buy_tier_library(tmp_path)
+    monkeypatch.setattr(
+        "value_investor.ingest_hunt._seated_rotation",
+        lambda *_args, **_kwargs: ["euro_depth"],
+    )
+
+    class _Loop:
+        used_seconds = 12.0
+        runtime_cutoff = False
+
+        def to_dict(self) -> dict:
+            return {
+                "targets": ["EVN.VI"],
+                "improved": ["EVN.VI"],
+                "runtime_cutoff": False,
+                "used_seconds": 12.0,
+            }
+
+    monkeypatch.setattr(
+        "value_investor.library_ingest_loop.run_library_ingest_loop",
+        lambda *_args, **_kwargs: _Loop(),
+    )
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": 1,
+            "filing_parity": True,
+            "runtime_cutoff": False,
+            "seconds": 8,
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+    (tmp_path / "policy.json").write_text('{"focus_market": "euro_depth"}', encoding="utf-8")
+    payload = continue_after_head_slot(
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        budget_seconds=2700,
+        head_summary={
+            "market_id": "euro_depth",
+            "runtime_cutoff": False,
+            "used_seconds": 30,
+            "targets": ["IFX.DE"],
+            "improved": ["IFX.DE"],
+        },
+    )
+    assert [row["market"] for row in payload["visits"]] == ["euro_depth"]
+    buy = payload["catalogue_buy_tier"]
+    assert [row["name"] for row in buy["visits"]] == ["AAA_US_EQ", "BBB_US_EQ"]
+    assert buy["book"] == "catalogue_buy_tier"
+    assert payload["action"] == "ran"
+    assert not (tmp_path / "markets").exists()

@@ -57,7 +57,7 @@ Unchanged: one ingest head while `head_needs_fat_slot` is true, through `sprint_
 equal-support after admission; no fourth equal sprint; no shard AI /
 `decision-review --apply` without marks.
 
-Each existing slot keeps its own window (euro 2700s, spare 2100s, maintenance 3600s). While `head_needs_fat_slot` is true, `euro_depth` takes the first claim; the run then walks the other seated books and moves on when a book's list is done or a pass improves nothing. A short list does not end the window. The spare does not hand that clock to the head workflow. The walk does not add a fourth sprint and does not chase the unseated Trading 212 catalogue.
+Each existing slot keeps its own window (euro 2700s, spare 2100s, maintenance 3600s). While `head_needs_fat_slot` is true, `euro_depth` takes the first claim; the run then walks the other seated books and moves on when a book's list is done or a pass improves nothing. After those books have been looked at, the same window continues into Trading 212 catalogue names already screened `buy` or `strong_buy` and works them toward filing parity. A short list does not end the window. The spare does not hand that clock to the head workflow. The continuation stays inside the existing slots: no new sprint workflow, and those names are not opened as a market or a strategy book.
 
 ## Do not deepen preemptively
 
