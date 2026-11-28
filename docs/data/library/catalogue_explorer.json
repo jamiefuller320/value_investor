@@ -8039,28 +8039,10 @@
     "BLUL_EQ",
     "BLVNL_EQ",
     "BMDL_EQ",
-    "BMPGL_EQ"
+    "BMPGL_EQ",
+    "BMSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AVCT1l_EQ",
-      "venue": "LSE",
-      "yahoo": "AVCT1.L",
-      "isin": "GB00BYYW9G87",
-      "name": "AVCT",
-      "seconds": 85.864,
-      "outcome": "miss",
-      "at": "2026-11-28T19:14:47.371382+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.864
-      },
-      "screen_seconds": 85.864,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "AVGRl_EQ",
       "venue": "LSE",
@@ -8801,6 +8783,25 @@
       },
       "screen_seconds": 85.469,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BMSl_EQ",
+      "venue": "LSE",
+      "yahoo": "BMS.L",
+      "isin": "GB0000600931",
+      "name": "BMS",
+      "seconds": 1.046,
+      "outcome": "miss",
+      "at": "2026-11-28T19:42:34.915430+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.045
+      },
+      "screen_seconds": 1.045,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95703,43 +95704,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:38:30.502260+00:00"
+    },
+    {
+      "t212_ticker": "BMSl_EQ",
+      "yahoo": "BMS.L",
+      "name": "BMS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:42:34.915430+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BMPGl_EQ",
+    "t212_ticker": "BMSl_EQ",
     "venue": "LSE",
-    "yahoo": "BMPG.L",
-    "isin": "GB00B2PP2527",
-    "name": "CMPG",
-    "seconds": 85.47,
+    "yahoo": "BMS.L",
+    "isin": "GB0000600931",
+    "name": "BMS",
+    "seconds": 1.046,
     "outcome": "miss",
-    "at": "2026-11-28T19:42:24.515066+00:00",
+    "at": "2026-11-28T19:42:34.915430+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.469
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.045
     },
-    "screen_seconds": 85.469,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.045,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BMSl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:42:24.515066+00:00",
+  "updated_at": "2026-11-28T19:42:34.915430+00:00",
   "totals": {
-    "screened": 8038,
+    "screened": 8039,
     "signals": {
-      "buy": 2083,
+      "buy": 2084,
       "avoid": 1623,
       "hold": 1535,
       "insufficient_data": 2756,
       "strong_buy": 41
     },
-    "signals_n": 8038,
-    "screen_seconds_sum": 124195.44000000051,
-    "screen_seconds_n": 8038,
+    "signals_n": 8039,
+    "screen_seconds_sum": 124196.48500000051,
+    "screen_seconds_n": 8039,
     "outcomes": {
-      "miss": 4221,
+      "miss": 4222,
       "saved": 3817
     }
   },
