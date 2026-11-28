@@ -8053,28 +8053,10 @@
     "BORL_EQ",
     "BOWL_EQ",
     "BP.AL_EQ",
-    "BP.BL_EQ"
+    "BP.BL_EQ",
+    "BPCRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BBOXl_EQ",
-      "venue": "LSE",
-      "yahoo": "BBOX.L",
-      "isin": "GB00BG49KP99",
-      "name": "BBOX",
-      "seconds": 1.004,
-      "outcome": "miss",
-      "at": "2026-11-28T19:24:28.244542+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 1.004
-      },
-      "screen_seconds": 1.004,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BBSNl_EQ",
       "venue": "LSE",
@@ -8815,6 +8797,25 @@
       },
       "screen_seconds": 83.968,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BPCRl_EQ",
+      "venue": "LSE",
+      "yahoo": "BPCR.L",
+      "isin": "GB00BDGKMY29",
+      "name": "BPCR",
+      "seconds": 1.162,
+      "outcome": "miss",
+      "at": "2026-11-28T19:50:35.741224+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.162
+      },
+      "screen_seconds": 1.162,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95765,43 +95766,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:46:59.121190+00:00"
+    },
+    {
+      "t212_ticker": "BPCRl_EQ",
+      "yahoo": "BPCR.L",
+      "name": "BPCR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:50:35.741224+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BP.Bl_EQ",
+    "t212_ticker": "BPCRl_EQ",
     "venue": "LSE",
-    "yahoo": "BP.B.L",
-    "isin": "GB0001385474",
-    "name": "BP.B",
-    "seconds": 83.968,
+    "yahoo": "BPCR.L",
+    "isin": "GB00BDGKMY29",
+    "name": "BPCR",
+    "seconds": 1.162,
     "outcome": "miss",
-    "at": "2026-11-28T19:50:25.333494+00:00",
+    "at": "2026-11-28T19:50:35.741224+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 83.968
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.162
     },
-    "screen_seconds": 83.968,
-    "signal": "hold"
+    "screen_seconds": 1.162,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BPCRl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:50:25.333494+00:00",
+  "updated_at": "2026-11-28T19:50:35.741224+00:00",
   "totals": {
-    "screened": 8052,
+    "screened": 8053,
     "signals": {
-      "buy": 2089,
+      "buy": 2090,
       "avoid": 1625,
       "hold": 1538,
       "insufficient_data": 2759,
       "strong_buy": 41
     },
-    "signals_n": 8052,
-    "screen_seconds_sum": 124545.12800000048,
-    "screen_seconds_n": 8052,
+    "signals_n": 8053,
+    "screen_seconds_sum": 124546.29000000047,
+    "screen_seconds_n": 8053,
     "outcomes": {
-      "miss": 4235,
+      "miss": 4236,
       "saved": 3817
     }
   },
