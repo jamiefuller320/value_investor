@@ -7723,28 +7723,10 @@
     "TLXD_EQ",
     "TM9D_EQ",
     "TMID_EQ",
-    "TMRAD_EQ"
+    "TMRAD_EQ",
+    "TMVD_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SYTd_EQ",
-      "venue": "DE",
-      "yahoo": "SYT.DE",
-      "isin": "DE0005178008",
-      "name": "SYT",
-      "seconds": 1.668,
-      "outcome": "miss",
-      "at": "2026-11-28T15:11:19.109604+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.721
-      },
-      "screen_seconds": 0.721,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SYVd_EQ",
       "venue": "DE",
@@ -8485,6 +8467,25 @@
       },
       "screen_seconds": 3.555,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "TMVd_EQ",
+      "venue": "DE",
+      "yahoo": "TMV.DE",
+      "isin": "DE000A2YN900",
+      "name": "TMV",
+      "seconds": 2.56,
+      "outcome": "miss",
+      "at": "2026-11-28T16:34:01.606093+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.603
+      },
+      "screen_seconds": 0.603,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -93290,43 +93291,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T16:33:17.286450+00:00"
+    },
+    {
+      "t212_ticker": "TMVd_EQ",
+      "yahoo": "TMV.DE",
+      "name": "TMV",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T16:34:01.606093+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TMRAd_EQ",
+    "t212_ticker": "TMVd_EQ",
     "venue": "DE",
-    "yahoo": "TMRA.DE",
-    "isin": "NO0012470089",
-    "name": "TMRA",
-    "seconds": 4.977,
+    "yahoo": "TMV.DE",
+    "isin": "DE000A2YN900",
+    "name": "TMV",
+    "seconds": 2.56,
     "outcome": "miss",
-    "at": "2026-11-28T16:33:52.563501+00:00",
+    "at": "2026-11-28T16:34:01.606093+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.555
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.603
     },
-    "screen_seconds": 3.555,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.603,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TMVd_EQ"
+    }
   },
-  "updated_at": "2026-11-28T16:33:52.563501+00:00",
+  "updated_at": "2026-11-28T16:34:01.606093+00:00",
   "totals": {
-    "screened": 7722,
+    "screened": 7723,
     "signals": {
-      "buy": 2034,
+      "buy": 2035,
       "avoid": 1580,
       "hold": 1501,
       "insufficient_data": 2567,
       "strong_buy": 40
     },
-    "signals_n": 7722,
-    "screen_seconds_sum": 116564.1350000005,
-    "screen_seconds_n": 7722,
+    "signals_n": 7723,
+    "screen_seconds_sum": 116564.7380000005,
+    "screen_seconds_n": 7723,
     "outcomes": {
-      "miss": 3905,
+      "miss": 3906,
       "saved": 3817
     }
   },
