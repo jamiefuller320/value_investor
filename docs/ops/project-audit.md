@@ -9,6 +9,9 @@ checks — not a new human cadence.
 
 **As of:** 2026-09-07 · agent run `bc-58e13586-9496-4300-8dcc-0be00303f9e3`
 
+Later review of rules vs objectives after the strategy book went live:
+[project-review-2026-11-28.md](project-review-2026-11-28.md).
+
 ## Re-run
 
 ```bash
