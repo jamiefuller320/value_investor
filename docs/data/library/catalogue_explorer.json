@@ -8013,28 +8013,10 @@
     "BAYL_EQ",
     "BBBL_EQ",
     "BBGIL_EQ",
-    "BBHL_EQ"
+    "BBHL_EQ",
+    "BBOXL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ARBBl_EQ",
-      "venue": "LSE",
-      "yahoo": "ARBB.L",
-      "isin": "GB0007922338",
-      "name": "ARBB",
-      "seconds": 1.117,
-      "outcome": "miss",
-      "at": "2026-11-28T19:00:15.829946+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 1.117
-      },
-      "screen_seconds": 1.117,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ARBl_EQ",
       "venue": "LSE",
@@ -8775,6 +8757,25 @@
       },
       "screen_seconds": 85.615,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BBOXl_EQ",
+      "venue": "LSE",
+      "yahoo": "BBOX.L",
+      "isin": "GB00BG49KP99",
+      "name": "BBOX",
+      "seconds": 1.004,
+      "outcome": "miss",
+      "at": "2026-11-28T19:24:28.244542+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.004
+      },
+      "screen_seconds": 1.004,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -95393,43 +95394,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-11-28T19:16:42.918127+00:00"
+    },
+    {
+      "t212_ticker": "BBOXl_EQ",
+      "yahoo": "BBOX.L",
+      "name": "BBOX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-11-28T19:24:28.244542+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "BBHl_EQ",
+    "t212_ticker": "BBOXl_EQ",
     "venue": "LSE",
-    "yahoo": "BBH.L",
-    "isin": "GB00BZCNLL95",
-    "name": "CTHT",
-    "seconds": 85.615,
+    "yahoo": "BBOX.L",
+    "isin": "GB00BG49KP99",
+    "name": "BBOX",
+    "seconds": 1.004,
     "outcome": "miss",
-    "at": "2026-11-28T19:24:17.961608+00:00",
+    "at": "2026-11-28T19:24:28.244542+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.615
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.004
     },
-    "screen_seconds": 85.615,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.004,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BBOXl_EQ"
+    }
   },
-  "updated_at": "2026-11-28T19:24:17.961608+00:00",
+  "updated_at": "2026-11-28T19:24:28.244542+00:00",
   "totals": {
-    "screened": 8012,
+    "screened": 8013,
     "signals": {
-      "buy": 2073,
+      "buy": 2074,
       "avoid": 1619,
       "hold": 1533,
       "insufficient_data": 2746,
       "strong_buy": 41
     },
-    "signals_n": 8012,
-    "screen_seconds_sum": 123407.11700000051,
-    "screen_seconds_n": 8012,
+    "signals_n": 8013,
+    "screen_seconds_sum": 123408.12100000051,
+    "screen_seconds_n": 8013,
     "outcomes": {
-      "miss": 4195,
+      "miss": 4196,
       "saved": 3817
     }
   },
