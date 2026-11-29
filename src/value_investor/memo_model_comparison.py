@@ -1232,8 +1232,9 @@ def render_review(
                 f"## {index}. {entry['name']} ({entry['ticker']}) — {entry['market']}",
                 "",
                 f"Screen `{entry['signal']}` on {entry['session']}; operating decline "
-                f"`{entry['decline_verdict']}`, sector `{entry['sector_verdict']}`; "
-                f"RSI {entry['rsi_14']}; {entry['filings_with_body']} filing bodies. "
+                f"`{entry.get('decline_verdict', 'n/a')}`, sector "
+                f"`{entry.get('sector_verdict', 'n/a')}`; RSI {entry.get('rsi_14', 'n/a')}; "
+                f"{entry.get('filings_with_body', 'n/a')} filing bodies. "
                 f"Ratings key: `{slug}`.",
                 "",
             ]
@@ -1689,6 +1690,7 @@ def run_judge(
             )
             continue
         memos = {label: _memo(root, slug, label, store) for label in ("A", "B")}
+        pair_as_of = str(status["pairs"][slug].get("as_of") or as_of)
         for o in todo:
             spent = float(judge_status["spend"]["estimated_usd"])
             cap = judge_cap_usd(manifest)
@@ -1709,7 +1711,9 @@ def run_judge(
                 }
                 break
             shown = _order_memos(o, memos)
-            prompt = judge_prompt(by_slug[slug], shown, sources_dir=snap_dir.resolve(), as_of=as_of)
+            prompt = judge_prompt(
+                by_slug[slug], shown, sources_dir=snap_dir.resolve(), as_of=pair_as_of
+            )
             prior = load_json(store / "judgements" / slug / f"{o}.json") or {}
             if prior and not prior.get("ok") and prior.get("problems"):
                 prompt += retry_note(prior["problems"])
@@ -1720,7 +1724,7 @@ def run_judge(
                 "order": o,
                 "shown_as": {"A": o[0], "B": o[1]},
                 "judge_model": judge_model,
-                "as_of": as_of,
+                "as_of": pair_as_of,
                 "inputs": inputs,
                 "at": moment.isoformat(),
                 "attempt": jp["attempts"][o],
@@ -1732,7 +1736,7 @@ def run_judge(
                         model=judge_model,
                         api_key=api_key or "",
                         cwd=str(snap_dir.parent.resolve()),
-                        as_of_date=as_of,
+                        as_of_date=pair_as_of,
                         capture=capture,
                     )
                     or ""

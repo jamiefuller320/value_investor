@@ -15,12 +15,13 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings)"
+        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings) | decide_shadow (shadow-pair comparison, after its ratings)"
         type: choice
         options:
           - generate
           - judge
           - decide
+          - decide_shadow
         default: generate
 
 permissions:
@@ -62,6 +63,9 @@ jobs:
             decide)
               ftse-memo-model-comparison --repo-root . decide --apply
               ;;
+            decide_shadow)
+              ftse-memo-shadow-comparison --repo-root . decide --apply
+              ;;
             judge)
               ftse-memo-model-comparison --repo-root . judge --apply --if-due
               ;;
@@ -71,6 +75,20 @@ jobs:
               ;;
           esac
 
+      # Second comparison (owner, 2026-11-29): the same blind judge on L703
+      # shadow pairs. Import waits for 24 eligible pairs; the judge then runs
+      # under the thresholds declared in its manifest. Decide is run by hand
+      # after the owner's calibration ratings.
+      - name: Shadow-pair comparison
+        if: ${{ github.event.inputs.action != 'decide' && github.event.inputs.action != 'decide_shadow' }}
+        env:
+          CURSOR_API_KEY_V2: ${{ secrets.CURSOR_API_KEY_V2 }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
+        run: |
+          set -euo pipefail
+          ftse-memo-shadow-comparison --repo-root . import --if-due
+          ftse-memo-shadow-comparison --repo-root . judge --if-due
+
       - name: Commit comparison artifacts
         if: always()
         env:
@@ -78,10 +96,12 @@ jobs:
           GHA_COMMIT_LABEL: "Memo model comparison"
           GHA_COMMIT_OWNED: |
             docs/data/memo_model_comparison
+            docs/data/memo_model_comparison_shadow
             docs/data/agent_usage
           GHA_COMMIT_OPTIONAL: |
             docs/data/library/policy.json
           # The owner's ratings are never restored from this job's checkout.
           GHA_COMMIT_EXCLUDE: |
             docs/data/memo_model_comparison/ratings.json
+            docs/data/memo_model_comparison_shadow/ratings.json
         run: bash scripts/gha_commit_artifacts.sh
