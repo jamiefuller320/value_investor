@@ -9,9 +9,11 @@ the head's unused time. Spare streams pass live workflow busyness in from GHA.
 A slot that finishes early keeps its own window and walks the other seated
 books. After those books have been looked at, the same window continues into
 Trading 212 catalogue names already screened buy or strong_buy and works them
-toward filing parity. That continuation does not open a market or a strategy
-book, and it does not add a sprint workflow. The spare does not hand its
-clock to the head workflow.
+toward filing parity. That walk resumes from ``catalogue_buy_tier_cursor.json``
+so a later slot does not start again at the first open name. A clock cutoff
+leaves the cursor on the name still being fetched. The continuation does not
+open a market or a strategy book, and it does not add a sprint workflow. The
+spare does not hand its clock to the head workflow.
 """
 
 from __future__ import annotations
@@ -40,8 +42,9 @@ from value_investor.storage import read_json, write_json
 
 DEFAULT_RUNTIME_STATE_PATH = Path("docs/data/library/ingest_cascade_runtime.json")
 ROTATION_CURSOR_FILENAME = "ingest_slot_rotation.json"
+BUY_TIER_CURSOR_FILENAME = "catalogue_buy_tier_cursor.json"
 FULL_STREAM_TARGETS = 24
-FULL_STREAM_RUNTIME = 2100.0
+FULL_STREAM_RUNTIME = 4200.0
 MOVE_ON_LIST_DONE = "list_done"
 MOVE_ON_NOTHING_IMPROVES = "nothing_improves"
 # Same floor the per-name hunt uses before it will start another name.
@@ -559,6 +562,77 @@ def book_move_on(
     return None
 
 
+def load_buy_tier_cursor(library_root: Path) -> dict[str, Any]:
+    """Where the catalogue buy-tier deepen walk should start. Missing means the top."""
+    path = Path(library_root) / BUY_TIER_CURSOR_FILENAME
+    if not path.exists():
+        return {}
+    try:
+        data = read_json(path)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def record_buy_tier_cursor(
+    library_root: Path,
+    resume: str | None,
+    *,
+    reason: str,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Remember the next catalogue name. ``None`` starts the next pass at the top."""
+    when = now or datetime.now(UTC)
+    token = _clean_market(resume)
+    payload = {
+        "schema_version": 1,
+        "updated_at": when.isoformat(),
+        "resume": token or None,
+        "reason": str(reason or ""),
+    }
+    dest = Path(library_root) / BUY_TIER_CURSOR_FILENAME
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    write_json(dest, payload, compact=False)
+    return payload
+
+
+def resume_name_order(names: list[str], resume: str | None) -> list[str]:
+    """Open names from ``resume`` through the end of this pass.
+
+    A missing resume, or a resume that is already past the last open name,
+    starts at the top. Names before the resume stay for a later full pass.
+    """
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for raw in names:
+        ticker = _clean_market(raw)
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            ordered.append(ticker)
+    token = _clean_market(resume)
+    if not token or not ordered:
+        return ordered
+    if token in ordered:
+        return ordered[ordered.index(token) :]
+    later = [name for name in ordered if name > token]
+    return later if later else ordered
+
+
+def next_open_name(names: list[str], ticker: str) -> str | None:
+    """The open name after ``ticker``, or None when this pass has walked off the end."""
+    ordered = resume_name_order(names, None)
+    token = _clean_market(ticker)
+    if not token or not ordered:
+        return None
+    if token in ordered:
+        index = ordered.index(token)
+        if index + 1 < len(ordered):
+            return ordered[index + 1]
+        return None
+    later = [name for name in ordered if name > token]
+    return later[0] if later else None
+
+
 def markets_still_open(order: list[str], yielded: list[str] | set[str]) -> list[str]:
     """Seated books this slot has not yet moved on from."""
     skipped = {_clean_market(market) for market in yielded if _clean_market(market)}
@@ -806,13 +880,18 @@ __all__ = [
     "fill_down_markets",
     "improved_count",
     "leftover_seconds",
+    "BUY_TIER_CURSOR_FILENAME",
+    "load_buy_tier_cursor",
     "load_rotation_cursor",
+    "next_open_name",
     "load_runtime_state",
     "markets_still_open",
     "persist_head_runtime_from_loop",
     "plan_slot_rotation",
+    "record_buy_tier_cursor",
     "record_head_run",
     "record_rotation_completed",
+    "resume_name_order",
     "rotate_stable",
     "seated_book_ids",
     "seated_walk_continues_to_buy_tier",

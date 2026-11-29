@@ -911,3 +911,77 @@ def test_cli_judge_and_decide(repo: Path) -> None:
     decision = json.loads((mmc.store_dir(repo) / "decision.json").read_text())
     assert decision["decision_rule_version"] == "v2" and "judge_trusted" in decision
     assert main(["--repo-root", str(repo), "select", "--apply"]) == 1  # manifest is frozen
+
+
+def _git_repo_with_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    root = tmp_path / "gitrepo"
+    sources = root / "docs" / "data" / "research" / "T0" / "sources"
+    shutil.copytree(_sources(tmp_path), sources)
+    store = mmc.store_dir(root)
+    store.mkdir(parents=True)
+    (store / "manifest.json").write_text(json.dumps(_manifest(1)), encoding="utf-8")
+    for args in (
+        ["init", "-q"],
+        ["config", "user.email", "t@example.com"],
+        ["config", "user.name", "t"],
+        ["add", "-A"],
+        ["commit", "-qm", "sources"],
+    ):
+        subprocess.run(["git", "-C", str(root), *args], check=True)
+    monkeypatch.setattr(mmc, "_sources_for", lambda entry, _root: sources)
+    monkeypatch.setattr(
+        mmc, "_report_for", lambda entry, _root: SimpleNamespace(ticker=entry["ticker"])
+    )
+    return root, sources
+
+
+def test_judge_restores_generation_sources_from_git(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, sources = _git_repo_with_sources(tmp_path, monkeypatch)
+    status = _generate(root, FakeRunner())
+    inputs = status["pairs"]["sp500__T0"]["inputs"]
+    head = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert inputs["git_commit"] == head
+
+    # A later checkout: the research store moved on and the work folder is gone.
+    (sources / "filings" / "bodies" / "late.txt").write_text("new body", encoding="utf-8")
+    subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(root), "commit", "-qm", "later"], check=True)
+    shutil.rmtree(mmc.work_dir(root))
+
+    judge = FakeJudge()
+    result = _judge(root, judge)
+
+    assert not any("sources changed" in e for e in result["errors"])
+    assert len(judge.calls) == 2
+    record = json.loads((mmc.store_dir(root) / "judgements" / "sp500__T0" / "AB.json").read_text())
+    assert record["inputs"]["sha256"] == inputs["sha256"]
+    assert record["inputs"]["restored_from"] == head
+    assert not (
+        mmc.work_dir(root) / "sp500__T0" / "sources" / "filings" / "bodies" / "late.txt"
+    ).exists()
+
+
+def test_uncommitted_sources_record_no_commit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, sources = _git_repo_with_sources(tmp_path, monkeypatch)
+    (sources / "draft.txt").write_text("unsaved", encoding="utf-8")
+    status = _generate(root, FakeRunner())
+    assert "git_commit" not in status["pairs"]["sp500__T0"]["inputs"]
+
+
+def test_judge_retry_tells_the_judge_what_was_wrong(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+    judge = FakeJudge(fail=True)
+    _judge(repo, judge)
+    assert all("could not be used" not in c["prompt"] for c in judge.calls)
+    judge.fail = False
+    judge.calls.clear()
+    result = _judge(repo, judge)
+    assert len(judge.calls) == 4
+    assert all("could not be used: no JSON object" in c["prompt"] for c in judge.calls)
+    assert result["state"] == mmc.JUDGE_STATE_DONE

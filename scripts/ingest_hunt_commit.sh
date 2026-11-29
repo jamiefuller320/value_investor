@@ -5,17 +5,17 @@
 # already on main. The budget argument is the existing slot ceiling. This
 # script does not raise it.
 #
-#   ingest_hunt_commit.sh --lane sprint --budget 2100 --stream 2 \
+#   ingest_hunt_commit.sh --lane sprint --budget 4200 --stream 2 \
 #     --loop-json /tmp/library_ingest_sprint.json \
 #     --commit-message 'chore: library ingest sprint [skip ci]' \
 #     [--explore] -- [extra ftse-library ingest-hunt-slice args]
 #
 # Catalogue walk, after the index hunt has already returned. Stream 1 uses
 # --catalogue screen. Stream 2 uses --catalogue handoff. The loop stops while
-# the 110-minute job can still commit. JOB_START_EPOCH is the job's start.
+# the 220-minute job can still commit. JOB_START_EPOCH is the job's start.
 # An empty handoff queue exits.
 #
-#   ingest_hunt_commit.sh --catalogue screen --job-seconds 6600 \
+#   ingest_hunt_commit.sh --catalogue screen --job-seconds 13200 \
 #     --commit-reserve 300 \
 #     --commit-message 'chore: catalogue explorer one name [skip ci]'
 set -euo pipefail

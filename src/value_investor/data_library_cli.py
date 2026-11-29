@@ -34,7 +34,9 @@ from .library_ingest_dispatch import (
     FTSE_MAINTENANCE_MAX_BODIES,
     FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS,
     FTSE_MAINTENANCE_MAX_TARGETS,
+    HEAD_SPRINT_RUNTIME_SECONDS,
 )
+from .library_ingest_scheduler import FULL_STREAM_RUNTIME
 from .library_retention import DEFAULT_MONTHLY_UNTIL_DAYS, DEFAULT_RETENTION_DAYS
 
 
@@ -453,7 +455,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Library market id (default: euro_depth)",
     )
     ingest_loop_p.add_argument("--max-targets", type=int, default=12)
-    ingest_loop_p.add_argument("--max-runtime-seconds", type=float, default=2100.0)
+    ingest_loop_p.add_argument(
+        "--max-runtime-seconds",
+        type=float,
+        default=HEAD_SPRINT_RUNTIME_SECONDS,
+    )
     ingest_loop_p.add_argument(
         "--per-ticker-max-seconds",
         type=float,
@@ -769,7 +775,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Parallel sprint stream (1=ingest_parallel_sprint, 2=ingest_parallel_sprint_2)",
     )
     ingest_sprint_p.add_argument("--max-targets", type=int, default=24)
-    ingest_sprint_p.add_argument("--max-runtime-seconds", type=float, default=2100.0)
+    ingest_sprint_p.add_argument("--max-runtime-seconds", type=float, default=FULL_STREAM_RUNTIME)
     ingest_sprint_p.add_argument("--max-bodies", type=int, default=20)
     ingest_sprint_p.add_argument(
         "--head-idle",
@@ -801,7 +807,7 @@ def build_parser() -> argparse.ArgumentParser:
     hunt_slice_p.add_argument("--deadline-epoch", type=float, default=None)
     hunt_slice_p.add_argument("--markets", default="")
     hunt_slice_p.add_argument("--max-targets", type=int, default=24)
-    hunt_slice_p.add_argument("--max-runtime-seconds", type=float, default=2100.0)
+    hunt_slice_p.add_argument("--max-runtime-seconds", type=float, default=FULL_STREAM_RUNTIME)
     hunt_slice_p.add_argument("--max-bodies", type=int, default=20)
     hunt_slice_p.add_argument("--head-idle", action="store_true")
     hunt_slice_p.add_argument("--json", action="store_true")
@@ -860,7 +866,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="parallel_stream",
     )
     ingest_sched_p.add_argument("--max-targets", type=int, default=24)
-    ingest_sched_p.add_argument("--max-runtime-seconds", type=float, default=2100.0)
+    ingest_sched_p.add_argument("--max-runtime-seconds", type=float, default=FULL_STREAM_RUNTIME)
     ingest_sched_p.add_argument(
         "--head-in-progress",
         action="store_true",

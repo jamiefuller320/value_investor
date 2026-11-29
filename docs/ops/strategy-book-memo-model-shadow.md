@@ -60,6 +60,14 @@ is not listed, or a failed quote check does not invent a verdict.
 Memos are appended to
 `docs/data/strategy_book_memo_model_shadow_memos.jsonl`.
 
+From 2026-11-29 (owner, L702) each requested memo also writes its full text
+to `docs/data/strategy_book_memo_model_shadow_memos/<market>/<ticker>/<session>/<model>.json`,
+with the digest of the sources copy it read and, when that folder was tracked
+and unchanged at the checkout, the commit (`inputs.git_commit`). The log row
+names that file (`memo_path`). The shadow-pair memo comparison reads these
+files ([memo-model-comparison.md](memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29)).
+Memos written before that date have no stored text and cannot be judged.
+
 ## Score (`l703-outcome-score-v1`)
 
 The 63-session outcome is the memo-free shadow's outcome: fair-cost return at

@@ -332,6 +332,12 @@ def test_round_three_sells_on_the_post_entry_trend_only():
     )
 
 
+def test_round_three_purpose_does_not_name_ticker_a():
+    """The privacy guard treats a whole word as a ticker. ``A`` is Agilent."""
+    purpose = rehearsal.EXIT_LAB_ROUNDS[3]["purpose"]
+    assert rehearsal.privacy_violations({"purpose": purpose}, ["A"]) == []
+
+
 def test_round_three_variants_are_fixed_and_new():
     columns = [rule.column for rule in lab.LAB_EXITS_ROUND_3]
     assert columns == [

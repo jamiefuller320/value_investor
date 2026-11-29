@@ -31,8 +31,9 @@ DEFAULT_STREAM_2_RUNTIME_FRACTION = 0.25
 KIND_FILING_BODY = "filing_body"
 KIND_DAILY_PRICE = "daily_price"
 KIND_MEMO = "memo"
-# Planning seconds for one name on this job's clock. Filing matches the spare
-# slot shape (24 names in 2100s). Daily prices and memos are cheaper kinds.
+# Planning seconds for one name. Filing stays at the measured pace (24 names
+# used to fill a 2100s clock). A longer slot does not change that pace.
+# Daily prices and memos are cheaper kinds.
 KIND_SECONDS_PER_NAME: dict[str, float] = {
     KIND_FILING_BODY: 87.5,
     KIND_DAILY_PRICE: 5.0,

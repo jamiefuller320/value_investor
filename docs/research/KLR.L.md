@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 16 · Updated 2026-11-15T09:11:57.307398+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-11-29T07:57:06.453273+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: The 12 November trading statement reaffirms record FY26 progress and consensus alignment, supporting the buy screen while cyclical UK/US residential weakness and execution risks persist.
+Rationale: The November trading statement still supports consensus and the order book, but research stays below full strong-buy while cyclical and execution risks remain and post-statement disclosure is buyback-only.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -88,3 +88,8 @@ Buy screen is 20 weeks and stable; RSI ~36 with neutral timing.
 12 November RNS trading statement: on track for a record 2026, with full-year revenue and profit growth in line with consensus and an order book of c.£2.5bn; £100m buyback c.£80m complete at 31 October.  
 No indexed news since 10 November; no new interim or results beyond 4 August H1 and the trading update.  
 Buy screen 21 weeks and stable; RSI ~46 with neutral timing.
+
+### 2026-11-29T07:57:06.453273+00:00
+No trading update or results since the 12 November trading statement; RNS since 15 November is routine buyback (17 and 24 November) and a PDMR filing only.  
+News is third-party commentary (Kalkine, Simply Wall St) on record-year momentum and insider dealing—nothing beyond the November statement.  
+Quant screen newly at **strong buy** (one week, improving); RSI ~34, neutral timing.

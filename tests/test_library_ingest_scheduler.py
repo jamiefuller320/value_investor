@@ -15,9 +15,13 @@ from value_investor.library_ingest_scheduler import (
     evaluate_scheduler,
     fill_down_markets,
     leftover_seconds,
+    load_buy_tier_cursor,
+    next_open_name,
     persist_head_runtime_from_loop,
     plan_slot_rotation,
+    record_buy_tier_cursor,
     record_head_run,
+    resume_name_order,
     seated_book_ids,
     seated_walk_continues_to_buy_tier,
     walk_catalogue_buy_tier,
@@ -150,7 +154,7 @@ def test_evaluate_scheduler_large_leftover_boosts_spare():
     assert decision.budget_mode == "leftover"
     assert decision.max_runtime_seconds == 1700.0
     assert decision.leftover_granted == 1700.0
-    assert decision.max_targets == 19
+    assert decision.max_targets == 10
 
 
 def test_evaluate_scheduler_peak_hour_fallback_only_when_head_unknown():
@@ -209,7 +213,7 @@ def test_evaluate_scheduler_phase2_release():
     assert released.action == "run"
     assert released.code == "head_released"
     assert released.budget_mode == "full"
-    assert released.max_runtime_seconds == 2100.0
+    assert released.max_runtime_seconds == 4200.0
 
 
 def test_evaluate_scheduler_disabled_uses_dynamic_width_not_fractions():
@@ -473,3 +477,22 @@ def test_buy_tier_moves_on_at_parity_or_when_nothing_improves():
         {"name": "BBB_US_EQ", "reason": "nothing_improves"},
     ]
     assert all("market" not in row for row in payload["visits"])
+
+
+def test_resume_name_order_starts_at_the_saved_name_and_does_not_wrap():
+    names = ["04Qd_EQ", "096d_EQ", "AAAd_EQ"]
+    assert resume_name_order(names, None) == names
+    assert resume_name_order(names, "096d_EQ") == ["096d_EQ", "AAAd_EQ"]
+    assert resume_name_order(names, "ZZZZ") == names
+    assert resume_name_order(names, "1Q5d_EQ") == ["AAAd_EQ"]
+    assert next_open_name(names, "04Qd_EQ") == "096d_EQ"
+    assert next_open_name(names, "AAAd_EQ") is None
+
+
+def test_buy_tier_cursor_round_trip(tmp_path: Path):
+    saved = record_buy_tier_cursor(tmp_path, "096d_EQ", reason="nothing_improves")
+    assert saved["resume"] == "096d_EQ"
+    assert saved["reason"] == "nothing_improves"
+    assert load_buy_tier_cursor(tmp_path)["resume"] == "096d_EQ"
+    cleared = record_buy_tier_cursor(tmp_path, None, reason="buy_tier_done")
+    assert cleared["resume"] is None

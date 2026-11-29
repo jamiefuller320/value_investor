@@ -109,13 +109,20 @@ _EURO_INGEST_LOOP_INPUTS = {
     "inputs": {
         "market": "euro_depth",
         "max_targets": "24",
+        "max_runtime_seconds": "5400",
+    }
+}
+_LIBRARY_SPRINT_INPUTS = {
+    "inputs": {
+        "max_targets": "24",
+        "max_runtime_seconds": "4200",
     }
 }
 _LIBRARY_MAINTENANCE_INPUTS = {
     "inputs": {
         "max_targets": "62",
         "max_bodies": "40",
-        "max_runtime_seconds": "3600",
+        "max_runtime_seconds": "7200",
     }
 }
 
@@ -440,7 +447,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-morning",
             title="Library ingest sprint (Mon-Sat morning)",
             workflow="library-ingest-sprint.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[7],
             minutes=[45],
             wdays=list(_LIBRARY_INGEST_PEAK_WDAYS),
@@ -449,7 +456,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-afternoon",
             title="Library ingest sprint (Mon-Sat afternoon)",
             workflow="library-ingest-sprint.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[10],
             minutes=[45],
             wdays=list(_LIBRARY_INGEST_PEAK_WDAYS),
@@ -458,7 +465,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-midafternoon",
             title="Library ingest sprint (daily mid-afternoon)",
             workflow="library-ingest-sprint.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[13],
             minutes=[45],
             wdays=list(_LIBRARY_INGEST_OFFPEAK_WDAYS),
@@ -467,7 +474,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-evening",
             title="Library ingest sprint (daily evening)",
             workflow="library-ingest-sprint.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[16],
             minutes=[45],
             wdays=list(_LIBRARY_INGEST_OFFPEAK_WDAYS),
@@ -476,7 +483,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-2-morning",
             title="Library ingest sprint 2 (Mon-Sat morning)",
             workflow="library-ingest-sprint-2.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[8],
             minutes=[15],
             wdays=list(_LIBRARY_INGEST_PEAK_WDAYS),
@@ -485,7 +492,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-2-afternoon",
             title="Library ingest sprint 2 (Mon-Sat afternoon)",
             workflow="library-ingest-sprint-2.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[11],
             minutes=[15],
             wdays=list(_LIBRARY_INGEST_PEAK_WDAYS),
@@ -494,7 +501,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-2-midafternoon",
             title="Library ingest sprint 2 (daily mid-afternoon)",
             workflow="library-ingest-sprint-2.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[14],
             minutes=[15],
             wdays=list(_LIBRARY_INGEST_OFFPEAK_WDAYS),
@@ -503,7 +510,7 @@ def _job_specs() -> list[CronJobSpec]:
             key="library-ingest-sprint-2-evening",
             title="Library ingest sprint 2 (daily evening)",
             workflow="library-ingest-sprint-2.yml",
-            body={"ref": REF, "inputs": {"max_targets": "24"}},
+            body={"ref": REF, **_LIBRARY_SPRINT_INPUTS},
             hours=[17],
             minutes=[15],
             wdays=list(_LIBRARY_INGEST_OFFPEAK_WDAYS),

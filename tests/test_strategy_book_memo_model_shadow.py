@@ -16,6 +16,7 @@ from value_investor.strategy_book_memo_model_shadow import (
     CHALLENGER_MODEL,
     INCUMBENT_MODEL,
     LIVE_MODEL,
+    MEMO_TEXT_DIR,
     STORE_NAME,
     TITLE_FAIL_CLOSED,
     TITLE_MISSING,
@@ -358,6 +359,8 @@ def test_workflow_requests_memos_without_blocking_the_commit() -> None:
     assert "--request-memos" in workflow
     assert f"docs/data/{STORE_NAME}" in workflow
     assert f"docs/data/{STORE_NAME}" in email
+    assert f"docs/data/{MEMO_TEXT_DIR}\n" in workflow
+    assert f"docs/data/{MEMO_TEXT_DIR}\n" in email
     assert "continue-on-error: true" in workflow
     forward_at = workflow.index("ftse-strategy-book-forward")
     shadow_at = workflow.index("ftse-strategy-book-memo-model-shadow")
@@ -366,3 +369,43 @@ def test_workflow_requests_memos_without_blocking_the_commit() -> None:
     assert "ResearchStore" not in text
     assert "default_memo_runner" not in text
     assert "forward_live" not in text
+
+
+def test_requested_memo_keeps_its_text_and_sources_digest(tmp_path: Path) -> None:
+    def runner(**kwargs: object) -> dict:
+        return {
+            "verdict": "accumulate",
+            "rationale": "Quote checked.",
+            "evidence": [],
+            "finished_at": "2026-11-22T12:00:00+00:00",
+            "raw_text": f"RESEARCH VERDICT\nVerdict: accumulate\n{kwargs['model']}",
+            "raw_sha256": "x",
+            "inputs": {"sha256": "abc", "files": 3, "filing_bodies": 1, "git_commit": "c" * 40},
+            "written_paths": [],
+        }
+
+    result = request_shadow_memos(
+        [_signal()],
+        [],
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 22, 18, 0, tzinfo=UTC),
+        apply=True,
+        decision_recorded=True,
+        configured_challenger=CHALLENGER_MODEL,
+        runner=runner,
+        list_models=lambda: [INCUMBENT_MODEL, CHALLENGER_MODEL],
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 100.0},
+        record_spend=lambda _amount: None,
+    )
+    for row in result["names"]:
+        assert row["inputs"]["sha256"] == "abc"
+        path = tmp_path / row["memo_path"]
+        assert row["memo_path"] == (
+            f"docs/data/{MEMO_TEXT_DIR}/ftse350/AAA.L/{SIGNAL.isoformat()}/{row['model']}.json"
+        )
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        assert stored["raw_text"].endswith(row["model"])
+        assert stored["inputs"]["git_commit"] == "c" * 40
+        assert stored["influences_live"] is False
+    log = tmp_path / "docs" / "data" / "strategy_book_memo_model_shadow_memos.jsonl"
+    assert "raw_text" not in log.read_text(encoding="utf-8")

@@ -87,7 +87,7 @@ def run_library_ingest_sprint(
     policy_path: Path = DEFAULT_POLICY_PATH,
     markets: list[str] | None = None,
     max_targets: int = DEFAULT_PARALLEL_SPRINT_MAX_TARGETS,
-    max_runtime_seconds: float = 2100.0,
+    max_runtime_seconds: float = 4200.0,
     max_bodies: int = 20,
     parallel_stream: int = 1,
     now: datetime | None = None,

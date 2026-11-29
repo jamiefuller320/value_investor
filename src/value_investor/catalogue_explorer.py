@@ -19,7 +19,9 @@ marked completed so the cursor cannot sit on the same line.
 
 After a slot has looked at its seated books, ``work_catalogue_buy_toward_parity``
 keeps fetching filing bodies for queued buy and strong_buy names until the
-name is at filing parity, the pass adds no bodies, or the window ends.
+name is at filing parity, the pass adds no bodies, or the window ends. The
+slot remembers the name it stopped on so the next run does not start again at
+the first open ticker.
 
 A cursor saved before the venue-market quote (``cursor_epoch`` below
 ``CURSOR_EPOCH``) is cleared on the next screen or handoff. Those rows were

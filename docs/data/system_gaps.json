@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "assessed_at": "2026-11-22T10:38:43.761499+00:00",
+  "assessed_at": "2026-11-29T10:38:41.565053+00:00",
   "purpose": "Latent learning-path gaps that healthy ops counters hide. Split produce / persist / publish / apply, and filing parity vs learning clock. Existence is not quality; unused budget is not demand met.",
   "probe_questions": [
     "Is the learning consumer seeing the research we already paid for?",
@@ -10,24 +10,51 @@
     "Are observe-sim / paper clocks accumulating on markets that look ingest-healthy?",
     "Did Sunday rememo include admitted buy-tier, or only the focus book?"
   ],
-  "flag_count": 0,
-  "high_flag_count": 0,
-  "flags": [],
+  "flag_count": 2,
+  "high_flag_count": 1,
+  "flags": [
+    {
+      "id": "research_skipped_already_done",
+      "severity": "high",
+      "layer": "produce",
+      "title": "Research skipped as already-done while the learning path may still be hungry",
+      "summary": "Last ladder executed 0 memos and skipped 569 as already researched. That is not proof the overlay or rememo path is fed.",
+      "evidence": {
+        "executed": 0,
+        "already_researched_count": 569,
+        "dedupe_skipped_count": 393,
+        "allow_research": true,
+        "budget_flag": "enforced"
+      }
+    },
+    {
+      "id": "unused_budget_zero_research",
+      "severity": "medium",
+      "layer": "produce",
+      "title": "Weekly ops budget is unused while research executed nothing",
+      "summary": "$181.76 remains on weekly_ops and last research executed=0. Unused budget is not evidence that learning needs are met.",
+      "evidence": {
+        "remaining_weekly_ops_usd": 181.76,
+        "executed": 0,
+        "budget_flag": "enforced"
+      }
+    }
+  ],
   "layers": {
     "produce": {
       "ladder_research": {
-        "run_at": "2026-11-22T06:23:16.911480+00:00",
+        "run_at": "2026-11-29T06:24:02.307459+00:00",
         "focus_market": "euro_depth",
         "allow_research": true,
-        "executed": 2,
-        "created": 2,
+        "executed": 0,
+        "created": 0,
         "updated": 0,
         "skipped": false,
-        "budget_flag": "near_limit",
+        "budget_flag": "enforced",
         "constraining": false,
-        "remaining_usd_before": 8.1,
-        "already_researched_count": 561,
-        "dedupe_skipped_count": 310,
+        "remaining_usd_before": 181.76,
+        "already_researched_count": 569,
+        "dedupe_skipped_count": 393,
         "rememo_eligible_count": 0,
         "research_markets": [
           "euro_depth",
@@ -83,6 +110,11 @@
           },
           {
             "market": "euro_depth",
+            "ticker": "DTE.DE",
+            "reason": "fresh_memo"
+          },
+          {
+            "market": "euro_depth",
             "ticker": "EG7.IR",
             "reason": "fresh_memo"
           },
@@ -90,19 +122,14 @@
             "market": "euro_depth",
             "ticker": "ERIC-B.ST",
             "reason": "fresh_memo"
-          },
-          {
-            "market": "euro_depth",
-            "ticker": "SGO.PA",
-            "reason": "fresh_memo"
           }
         ]
       },
       "weekly_ops": {
-        "remaining_weekly_ops_usd": 7.3,
-        "flag": "near_limit",
+        "remaining_weekly_ops_usd": 181.76,
+        "flag": "enforced",
         "constraining": false,
-        "estimated_spend_weekly_ops_usd_this_week": 117.2
+        "estimated_spend_weekly_ops_usd_this_week": 458.24
       },
       "live_committed": {
         "committed_count": 104,
@@ -112,7 +139,7 @@
       },
       "focus_library_research": {
         "market_id": "euro_depth",
-        "buy_tier_count": 40,
+        "buy_tier_count": 42,
         "memo_count": 27,
         "sampled": 27,
         "thin_or_zero_body": 0,
@@ -213,27 +240,27 @@
           "iseq20"
         ],
         "research_markets": [
-          "smi",
-          "dax",
-          "aim",
-          "psi20",
-          "euro_stoxx50",
-          "ftse_smallcap",
-          "hang_seng",
-          "us_adr_asia",
-          "omxs30",
-          "tsx60",
           "iseq20",
-          "ibex35",
-          "aex",
           "ftse_mib",
+          "dax",
+          "euro_stoxx50",
           "asx200",
           "nasdaq100",
+          "ftse_smallcap",
+          "aex",
           "sti",
-          "sp500",
+          "hang_seng",
           "bel20",
-          "cac40",
+          "aim",
+          "ibex35",
+          "us_adr_asia",
+          "sp500",
+          "psi20",
           "atx",
+          "smi",
+          "cac40",
+          "tsx60",
+          "omxs30",
           "euro_depth"
         ],
         "starved": [],
@@ -406,10 +433,10 @@
       "committed_not_indexed_sample": []
     },
     "apply": {
-      "buy_tier_count": 70,
-      "buy_tier_wired_count": 70,
-      "strong_buy_count": 16,
-      "strong_buy_wired_count": 16,
+      "buy_tier_count": 69,
+      "buy_tier_wired_count": 69,
+      "strong_buy_count": 18,
+      "strong_buy_wired_count": 18,
       "wired_missing_committed_verdicts": 1,
       "buy_tier_unwired_with_committed_verdict": [],
       "strong_buy_unwired_with_committed_verdict": []
@@ -422,29 +449,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 65,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 67
-        },
-        {
-          "market_id": "sp500",
-          "filing_ready": false,
-          "learning_ready": false,
-          "trajectory_ready": true,
-          "screen_stale": false,
-          "unique_days": 67,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 91
-        },
-        {
-          "market_id": "nasdaq100",
-          "filing_ready": null,
-          "learning_ready": null,
-          "trajectory_ready": null,
-          "screen_stale": false,
-          "unique_days": 54,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 71
+          "unique_days": 68,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 70
         },
         {
           "market_id": "asx200",
@@ -452,9 +459,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 65,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 90
+          "unique_days": 68,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 93
         },
         {
           "market_id": "cac40",
@@ -462,9 +469,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 52,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 60
+          "unique_days": 55,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 63
         },
         {
           "market_id": "iseq20",
@@ -472,9 +479,19 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 33,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 34
+          "unique_days": 36,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 37
+        },
+        {
+          "market_id": "sp500",
+          "filing_ready": true,
+          "learning_ready": true,
+          "trajectory_ready": true,
+          "screen_stale": false,
+          "unique_days": 70,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 96
         },
         {
           "market_id": "ftse_smallcap",
@@ -482,9 +499,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 58,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 80
+          "unique_days": 61,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 83
         },
         {
           "market_id": "tsx60",
@@ -492,9 +509,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 60,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 71
+          "unique_days": 63,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 75
         },
         {
           "market_id": "euro_stoxx50",
@@ -502,9 +519,19 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 58,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 70
+          "unique_days": 61,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 74
+        },
+        {
+          "market_id": "nasdaq100",
+          "filing_ready": null,
+          "learning_ready": null,
+          "trajectory_ready": null,
+          "screen_stale": false,
+          "unique_days": 57,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 74
         },
         {
           "market_id": "dax",
@@ -512,9 +539,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 52,
-          "last_screen": "2026-11-22",
-          "observe_snapshots": 68
+          "unique_days": 55,
+          "last_screen": "2026-11-29",
+          "observe_snapshots": 71
         }
       ],
       "filing_ready_learning_stale": [],

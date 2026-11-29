@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-29",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -114,6 +114,14 @@
           "automated": true,
           "doc_path": "docs/ops/dual-path-sleeve-lab.md",
           "doc_anchor": "artifacts"
+        },
+        {
+          "id": "weekday-ingest-post-run-authorise",
+          "title": "Authorise ingest review items outside the safe lanes",
+          "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. Do not treat the finding as permission to widen rememo, start a new market sprint, build the generic buy-tier pipeline (N280), rememo thin memos without new filing bodies, or unpark N138 off-buy-tier zero-filing memos. Leave those parked unless you explicitly authorise them.",
+          "automated": false,
+          "doc_path": "docs/ops/ops-monitor.md",
+          "doc_anchor": "ingest-post-run-review"
         }
       ]
     },
@@ -618,6 +626,14 @@
           "automated": false,
           "doc_path": "docs/ops/memo-model-comparison.md",
           "doc_anchor": "owner-calibration-review"
+        },
+        {
+          "id": "adhoc-memo-shadow-comparison-blind-review",
+          "title": "Rate the shadow-pair memo comparison calibration sample",
+          "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
+          "automated": false,
+          "doc_path": "docs/ops/memo-model-comparison.md",
+          "doc_anchor": "second-comparison-l703-shadow-pairs-owner-2026-11-29"
         },
         {
           "id": "adhoc-strategy-phase-gate",

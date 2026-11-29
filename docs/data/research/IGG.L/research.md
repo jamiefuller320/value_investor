@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 7 · Updated 2026-11-15T09:27:15.701140+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-11-29T08:12:12.161621+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Filing-aligned FCF and yield still support the buy screen; the 11 Nov redomiciliation RNS reaffirms guidance yet keeps governance and EPS-basis divergence on the caution list.
-RiskTags: regulatory, cyclical, leverage, competitive, governance
+Confidence: 0.73
+Rationale: Filing-backed FCF and yield still underpin the buy screen; the 16 Nov redomiciliation RNS completes the Jersey move but governance, leverage and EPS-basis divergence remain on watch.
+RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
 
@@ -43,3 +43,8 @@ Statutory vs adjusted EPS divergence warnings and prior Q3 commentary remain; US
 11 Nov RNS: court sanction of the Jersey redomiciliation scheme and FCA-approved prospectus; filing timetable points to 13–16 Nov implementation steps.  
 Since 10 Nov, news is only Yahoo quote/headline pages—no new trading statements or accounts in the supplied set.  
 Buy screen unchanged on filing-backed FCF and yield (11 weeks, accumulate timing); statutory vs adjusted EPS divergence warnings remain.
+
+### 2026-11-29T08:12:12.161621+00:00
+16 Nov RNS set confirms the Jersey scheme effective 13 Nov, cancellation of legacy listing shares, admission of Jersey parent shares, and issuer substitution on the senior notes.  
+Press (25 Nov) cites indicative FTSE 100 removal at the quarterly review; that is not corroborated in the supplied filing bodies.  
+Buy screen unchanged on filing-backed FCF and yield (13 weeks, neutral timing); statutory vs adjusted EPS divergence warnings persist.

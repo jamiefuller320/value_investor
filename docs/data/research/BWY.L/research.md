@@ -1,6 +1,6 @@
 # Bellway p.l.c. (BWY.L) — Research memo
 
-_Version 5 · Updated 2026-11-25T10:51:24.363596+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-29T09:09:06.012750+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Partially confirms buy: five-week persistent screen and filing-aligned FY26 FCF hold, but news is secondary-only and FY27 cyclical, safety-provision and litigation risks are unchanged.
+Rationale: Partially confirms buy: six-week persistent screen and filing-aligned FY26 FCF hold, but news is secondary-only and FY27 cyclical, safety-provision and litigation risks are unchanged.
 RiskTags: cyclical, regulatory, litigation
 
 ## Weekly updates
@@ -32,4 +32,9 @@ FY27 volume and margin guidance, legacy safety provision and litigation overhang
 ### 2026-11-25T10:51:24.363596+00:00
 Buy screen unchanged at 11/22 models with filing-aligned FY26 FCF; five weeks persistent and stable on the 25 Nov snapshot.
 Post–15 Nov flow is secondary media (buyback, dividend, valuation) and routine own-share RNS (16 and 23 Nov); no new trading update or results.
+FY27 guidance, legacy safety provision and litigation overhangs are unchanged from prior research.
+
+### 2026-11-29T09:09:06.012750+00:00
+Buy screen unchanged at 11/22 models with filing-aligned FY26 FCF; six weeks persistent and stable on the 29 Nov snapshot.  
+26 Nov AGM RNS passed all resolutions including a 52.0p final dividend; post–25 Nov news is one secondary dividend piece only—no new trading update.  
 FY27 guidance, legacy safety provision and litigation overhangs are unchanged from prior research.

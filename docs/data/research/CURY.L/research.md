@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 13 · Updated 2026-11-25T10:37:02.875357+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-11-29T08:36:41.433659+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Research is neutral on the strong-buy screen: the case still rests on the 10 Sep trading update and 28 Aug annual report, with no new filing-grade news and prior cyclical, pension and execution risks unchanged.
+Rationale: Research is neutral on the strong-buy screen: fundamentals still rest on the 10 Sep trading update and 28 Aug annual report, with no filing-grade news since 25 Nov and prior cyclical, pension and execution risks unchanged.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, other
 
 ## Weekly updates
@@ -73,3 +73,8 @@ Filing-backed fundamentals unchanged; prior cyclical, pension, liquidity and exe
 Strong buy screen holds (~79% composite, 13th week; models 15 Nov), trend stable.  
 No new RNS, trading statement or accounts since the 10 Nov refresh; interims remain due 17 Dec.  
 24 Nov press is Kalkine valuation commentary only; filing-backed fundamentals and prior risks are unchanged.
+
+### 2026-11-29T08:36:41.433659+00:00
+Strong buy screen holds (~79% composite, 14th week; models 25 Nov), trend stable.  
+No new RNS, trading statement or press since the 25 Nov refresh; news batch since then is empty; interims remain due 17 Dec.  
+Filing-backed fundamentals unchanged; prior cyclical, pension, liquidity and execution risks unchanged.

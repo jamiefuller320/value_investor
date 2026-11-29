@@ -1,6 +1,6 @@
 # Morgan Advanced Materials plc (MGAM.L) — Research memo
 
-_Version 5 · Updated 2026-11-07T19:30:02.287820+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-29T10:31:07.636012+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 RNS supports the screen buy on sales momentum and upper-end FY26 profit guidance; FCF basis mismatch and leverage remain medium-risk checks, with post-October debt refinancing not disclosed here.
+Rationale: Q3 RNS still supports the screen buy on sales and upper-end FY26 profit guidance; FCF basis mismatch and undisclosed post-October debt refinancing keep medium-risk leverage checks.
 RiskTags: cyclical, leverage, key_person, accounting, competitive, pension, other
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Fresh buy screen flags FCF basis mismatch and neutral timing; H2 cash, margins a
 5 November Q3 trading RNS: 9M organic sales +4.9% and FY26 adjusted operating profit guided to the upper end of the £100–105m analyst range.
 Thermal Products review is moving to formal engagement with potential buyers; CFO succession to Elizabeth Knowles from 1 January 2027 is confirmed.
 Indexed filings do not disclose October 2026 debt refinancing; H2 cash flow and leverage remain the main checkpoints.
+
+### 2026-11-29T10:31:07.636012+00:00
+No new Morgan RNS since the 5 November Q3 trading update and directorate change.  
+Since 7 November, only Kalkine and Simply Wall St commentary on profit-range timing; none corroborated in indexed filings.  
+Indexed sources still do not disclose October 2026 debt refinancing; H2 cash flow and leverage remain the main checkpoints.

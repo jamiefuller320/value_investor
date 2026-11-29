@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T10:48:50.624491+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-11-29T09:00:37.888696+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Buy screen still fits cheapness and yield; supportive conference commentary is thin versus no post-Q3 filings, so Q3 impairment, tax and rate risks keep research at accumulate, not full buy conviction.
+Rationale: Buy screen still fits cheapness and yield; wealth and advice headlines are supportive but thin versus no new filings, so Q3 impairment, tax and rate risks keep research at accumulate.
 RiskTags: regulatory, cyclical, leverage, litigation
 
 ## Weekly updates
@@ -37,4 +37,9 @@ No material change in impairment, surcharge/tax or BoE rate-risk narrative in su
 ### 2026-11-25T10:48:50.624491+00:00
 Since 10 Nov, press only: CFO Murray cited lending momentum, structural hedge income and cost discipline (JPMorgan, 24 Nov), and market chatter on a significant risk transfer on ~£7bn of corporate loans (23 Nov); no new RNS in the supplied batch.  
 Quant screen remains **Buy** (3w, stable); timing **accumulate**, RSI ~40 (was ~37 on 10 Nov).  
+30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.
+
+### 2026-11-29T09:00:37.888696+00:00
+Since 25 Nov, press only: preference-dividend notice, FCA approval for Targeted Support advice, and a £200bn wealth AUM target with higher Evelyn Partners savings; no new RNS in the batch.  
+Quant screen remains **Buy** (4w, stable); timing **neutral**, RSI ~48 (was accumulate, ~40 on 25 Nov).  
 30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.

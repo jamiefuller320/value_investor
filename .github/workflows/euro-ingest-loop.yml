@@ -29,7 +29,7 @@ on:
       max_runtime_seconds:
         description: "Runtime budget (seconds)"
         type: string
-        default: "2700"
+        default: "5400"
       max_bodies:
         description: "Max bodies to refetch per ticker"
         type: string
@@ -166,9 +166,10 @@ jobs:
     needs: check
     if: needs.check.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    # Must exceed Python budget (default 2700s) + setup + last-ticker overrun + commit.
+    # Must exceed Python budget (default 5400s) + setup + last-ticker overrun + commit.
     # Schedule events omit workflow_dispatch defaults; timed-out jobs show as cancelled.
-    timeout-minutes: 75
+    # 150 minutes is inside the 360-minute GitHub-hosted job limit.
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
 
@@ -224,7 +225,7 @@ jobs:
           # schedule/workflow_run events do not apply workflow_dispatch input defaults
           RUNTIME="${MAX_RUNTIME_SECONDS:-}"
           if [ -z "$RUNTIME" ]; then
-            RUNTIME="2700"
+            RUNTIME="5400"
           fi
           ARGS+=(--max-runtime-seconds "$RUNTIME")
           if [ -n "${MAX_BODIES:-}" ]; then
@@ -258,7 +259,7 @@ jobs:
           fi
           ftse-library "${ARGS[@]}"
           # A short head list used to exit with runtime_cutoff false and most of
-          # the 2700s window unused. Walk the other seated books in what remains,
+          # the 5400s window unused. Walk the other seated books in what remains,
           # then catalogue names already screened buy or strong_buy, toward
           # filing parity. Pinned gap-closure reruns stay on the one name.
           if [ -z "${PIN:-}" ] && [ "${RECORD_GAP_CLOSURE:-}" != "true" ]; then

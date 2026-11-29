@@ -1,55 +1,55 @@
 # News event journal (observe-only)
 
-- Generated: `2026-11-22T10:38:17.721985+00:00`
+- Generated: `2026-11-29T10:38:25.800347+00:00`
 - Source pool: `buy_boundary`
 - Mode: `rolling`
 - Extractor: `headline-rules-v1.1`
-- Cohort tickers: **145** (with news: **100**)
-- Articles walked: **2669**
-- Issuer rejects: **50**
-- Events kept: **320**
-- Later filings available: **317**
-- Filing-confirmed: **273**
-- Seek richer source (insufficient facts): **121**
+- Cohort tickers: **132** (with news: **87**)
+- Articles walked: **470**
+- Issuer rejects: **15**
+- Events kept: **335**
+- Later filings available: **326**
+- Filing-confirmed: **278**
+- Seek richer source (insufficient facts): **130**
 
 ## Rule confirmation (later filings, not live scores)
 
 | type | events | later filings | confirmed | rate | seek richer | status |
 |---|---:|---:|---:|---:|---:|---|
-| `leadership` | 60 | 60 | 39 | 65% | 0 | promising |
-| `m_and_a` | 221 | 218 | 207 | 95% | 110 | promising |
-| `contract` | 13 | 13 | 6 | 46% | 7 | promising |
+| `leadership` | 63 | 61 | 39 | 64% | 0 | promising |
+| `m_and_a` | 232 | 225 | 211 | 94% | 119 | promising |
+| `contract` | 14 | 14 | 7 | 50% | 7 | promising |
 | `strategy` | 26 | 26 | 21 | 81% | 4 | promising |
 
 ## Recent events
 
 | date | ticker | type | confirm | evidence | claim |
 |---|---|---|---|---|---|
-| 2026-10-29 | `GAMA.L` | `m_and_a` | unconfirmed | seek | Takeover Buzz Builds Around Gamma Communications (LSE:GAMA) - Kalkine Media |
-| 2026-10-30 | `HFD.L` | `leadership` | unconfirmed | sufficient | Halfords Group PLC: Directorate change - TradingView |
-| 2026-10-31 | `VTY.L` | `leadership` | unconfirmed | sufficient | Vistry Group (LSE:VTY) Names A New CFO, Is The Stock Still Cheap? |
-| 2026-11-01 | `RHIM.L` | `m_and_a` | unconfirmed | sufficient | RHI Magnesita (LSE:RHIM) Stock May Be Reasonable On Fresh Takeover Deadline News |
-| 2026-11-03 | `SHEL.L` | `m_and_a` | unconfirmed | seek | Abu Dhabi’s XRG to acquire Shell’s stake in Australian LNG project |
-| 2026-11-03 | `SHEL.L` | `m_and_a` | body_match | sufficient | Shell to divest North West Shelf stake to XRG for $1.5bn |
-| 2026-11-04 | `ITV.L` | `m_and_a` | pending | seek | UK government announces public interest investigation into Sky deal to takeover ITV's media arm - Audacy |
-| 2026-11-12 | `ATYM.L` | `m_and_a` | body_match | sufficient | Atalaya completes $139m acquisition of Tharsis Mining in Spain |
-| 2026-11-13 | `BARC.L` | `m_and_a` | body_match | seek | Barclays Capital Securities Reports 2.80% Long Stake in DCC Energy Amid Energy Capital Partners and KKR Takeover Bid - Kalkine Media |
-| 2026-11-18 | `VCT.L` | `leadership` | unconfirmed | sufficient | Does Victrex (LSE:VCT) Stock Gain Momentum This Week As A New CFO Completes Its Leadership Reset? - Kalkine Media |
-| 2026-11-18 | `GSK.L` | `m_and_a` | body_match | seek | GSK Wins FDA Approval for Nuvalent-Acquired Nelkarmi in Lung Cancer |
-| 2026-11-20 | `BARC.L` | `m_and_a` | body_match | seek | Barclays Capital Securities Reveals 3.08% Stake in DCC Energy PLC Amid Energy Capital Partners and KKR Takeover Bid - Kalkine Media |
+| 2026-11-21 | `SRP.L` | `m_and_a` | unconfirmed | seek | Serco Group (LSE:SRP) Agrees to Acquire QinetiQ's US Business as Its Plans Progress Below FTSE 100 - Kalkine Media |
+| 2026-11-23 | `VCT.L` | `leadership` | unconfirmed | sufficient | New CFO Appointment Could Be A Key Moment For Victrex (LSE:VCT) |
+| 2026-11-24 | `SHAW.L` | `m_and_a` | unconfirmed | seek | D. E. Shaw & Co. Reports 1.02% Cash-Settled Derivative Stake in DCC Energy plc Amid Irish Takeover Proceedings - Kalkine Media |
+| 2026-11-24 | `COST.L` | `m_and_a` | pending | seek | Fair market value of ESOP shares constitutes cost of acquisition under Section 49(2-AA) even if perquisite was taxed in UK, not India: ITAT Mumbai - SCC Online |
+| 2026-11-25 | `EZJ.L` | `m_and_a` | body_match | seek | easyJet Profit Slumps Ahead of Apollo Takeover as Fuel Costs Jump |
+| 2026-11-25 | `KIE.L` | `contract` | body_match | sufficient | Is Kier (LSE:KIE) On Track After A Positive Start And Fresh Defence Contract Win? - Kalkine Media |
+| 2026-11-25 | `HOC.L` | `leadership` | pending | sufficient | AXA stock: Jon Walker named interim UK and Ireland CEO - ad-hoc-news.de |
+| 2026-11-26 | `IMB.L` | `m_and_a` | unconfirmed | seek | Imperial Brands Shares Hit Nine-Year High as Japan Tobacco Reportedly Explores Takeover - Yahoo Finance UK |
+| 2026-11-27 | `IMB.L` | `m_and_a` | pending | seek | Imperial Brands: What a Potential Altria Takeover Means for the Stock - Morningstar |
+| 2026-11-27 | `IMB.L` | `m_and_a` | pending | sufficient | Altria’s Potential Acquisition Of Imperial Brands Is ‘No Doubt Accretive,’ Says Stifel |
+| 2026-11-28 | `HOC.L` | `m_and_a` | pending | seek | AkzoNobel stock: UK merger remedy clears a key hurdle - ad-hoc-news.de |
+| 2026-11-28 | `HOC.L` | `leadership` | pending | sufficient | AXA stock: Jon Walker named interim UK and Ireland CEO - ad-hoc-news.de |
 
 ## Insufficient evidence (seek richer source later)
 
 | date | ticker | type | missing | claim |
 |---|---|---|---|---|
-| 2026-10-22 | `SCT.L` | `m_and_a` | size | Why Did Softcat (LSE:SCT) Stock Slip After Strong Full-Year Results And A US Acquisition? - Kalkine Media |
-| 2026-10-27 | `GAMA.L` | `m_and_a` | size | What Is Next For Gamma Communications (LSE:GAMA) Stock As The Epiris Takeover Moves Toward Completion? - Kalkine Media |
-| 2026-10-29 | `GAMA.L` | `m_and_a` | size, likelihood | Takeover Buzz Builds Around Gamma Communications (LSE:GAMA) - Kalkine Media |
-| 2026-11-03 | `SHEL.L` | `m_and_a` | likelihood | Abu Dhabi’s XRG to acquire Shell’s stake in Australian LNG project |
-| 2026-11-04 | `ITV.L` | `m_and_a` | size, likelihood | UK government announces public interest investigation into Sky deal to takeover ITV's media arm - Audacy |
-| 2026-11-13 | `BARC.L` | `m_and_a` | size | Barclays Capital Securities Reports 2.80% Long Stake in DCC Energy Amid Energy Capital Partners and KKR Takeover Bid - Kalkine Media |
-| 2026-11-18 | `GSK.L` | `m_and_a` | size | GSK Wins FDA Approval for Nuvalent-Acquired Nelkarmi in Lung Cancer |
 | 2026-11-20 | `BARC.L` | `m_and_a` | size | Barclays Capital Securities Reveals 3.08% Stake in DCC Energy PLC Amid Energy Capital Partners and KKR Takeover Bid - Kalkine Media |
+| 2026-11-21 | `SRP.L` | `m_and_a` | size | Serco Group (LSE:SRP) Agrees to Acquire QinetiQ's US Business as Its Plans Progress Below FTSE 100 - Kalkine Media |
+| 2026-11-24 | `SHAW.L` | `m_and_a` | size, likelihood | D. E. Shaw & Co. Reports 1.02% Cash-Settled Derivative Stake in DCC Energy plc Amid Irish Takeover Proceedings - Kalkine Media |
+| 2026-11-24 | `COST.L` | `m_and_a` | size, likelihood | Fair market value of ESOP shares constitutes cost of acquisition under Section 49(2-AA) even if perquisite was taxed in UK, not India: ITAT Mumbai - SCC Online |
+| 2026-11-25 | `EZJ.L` | `m_and_a` | size | easyJet Profit Slumps Ahead of Apollo Takeover as Fuel Costs Jump |
+| 2026-11-26 | `IMB.L` | `m_and_a` | size, likelihood | Imperial Brands Shares Hit Nine-Year High as Japan Tobacco Reportedly Explores Takeover - Yahoo Finance UK |
+| 2026-11-27 | `IMB.L` | `m_and_a` | size | Imperial Brands: What a Potential Altria Takeover Means for the Stock - Morningstar |
+| 2026-11-28 | `HOC.L` | `m_and_a` | size, likelihood | AkzoNobel stock: UK merger remedy clears a key hurdle - ad-hoc-news.de |
 
 ## Coverage notes
 

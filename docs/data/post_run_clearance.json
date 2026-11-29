@@ -3,9 +3,9 @@
   "last_run": {
     "schema_version": 1,
     "trigger": "post_run_review_email",
-    "evaluated_at": "2026-11-25T13:25:45.021028+00:00",
+    "evaluated_at": "2026-11-29T11:18:20.400001+00:00",
     "review_source": "output/post_run_review.md",
-    "fingerprint": "393f82b54a22af2016dd",
+    "fingerprint": "94099526781d351b292a",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -16,27 +16,29 @@
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 3,
+      "open_count": 5,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
-      "candidate_count": 5,
+      "candidate_count": 6,
       "truncated_count": 0,
       "post_run_plan_beyond_cap": [
-        "Enforce automatic signal cap when `fcf_definition_divergence` exceeds configured threshold OR statutory OCF−CapEx dividend cover &lt; 1.0× (interim-quality path"
+        "Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.L, MG"
       ]
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Backfill RNS/PDF bodies for buy-tier indexed-without-body rows (INCH.L 16, IMB.L 26, BGEO.L 3)—use Investegate/LSE direct URLs, not Google News wrappers",
-        "Enforce automatic signal cap when `fcf_definition_divergence` exceeds configured threshold OR statutory OCF−CapEx dividend cover &lt; 1.0× (interim-quality path per MEGP.L)"
+        "Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline with headline classification",
+        "Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.L, MGNS.L cases in deep_analysis)"
       ],
-      "terminal_only_titles": []
+      "terminal_only_titles": [
+        "Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline with headline classification"
+      ]
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
     "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 3,
+      "open_count": 5,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
@@ -855,6 +857,50 @@
       "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
       "queue_after": {
         "open_count": 3,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-11-29T11:18:20.400001+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "94099526781d351b292a",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": true,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 5,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 6,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": [
+          "Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.L, MG"
+        ]
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline with headline classification",
+          "Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.L, MGNS.L cases in deep_analysis)"
+        ],
+        "terminal_only_titles": [
+          "Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline with headline classification"
+        ]
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 5,
         "pr_open_count": 0
       },
       "tasks_added_estimate": 0,
