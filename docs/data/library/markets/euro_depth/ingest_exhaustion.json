@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "market_id": "euro_depth",
-  "updated_at": "2026-11-27T07:21:59.534338+00:00",
+  "updated_at": "2026-11-29T13:51:06.279239+00:00",
   "exhausted": false,
-  "complete_zero_improve_runs": 0,
+  "complete_zero_improve_runs": 1,
   "min_zero_runs": 3,
   "parked": [
     {
@@ -77,12 +77,24 @@
       "indexed_without_body": 1,
       "thin": false,
       "source_surface": "euro_filings+cision_direct"
+    },
+    {
+      "ticker": "IFX.DE",
+      "reason": "awaiting_periodic_report",
+      "revisit_when": "Next statutory annual or interim report is issued and indexed",
+      "parked_at": "2026-11-29T13:51:06.279239+00:00",
+      "park_via": "straggler_soft_park",
+      "filings_total": 1,
+      "filings_with_body": 1,
+      "indexed_without_body": 0,
+      "thin": true,
+      "source_surface": "euro_filings+ir_allowlist_direct"
     }
   ],
   "note": "Leftover thin / indexed-without-body names parked after complete 0-improve sprints, or via straggler soft-park when a few leftovers starve the market-wide streak while peers still improve. Unmeasured and zero-body names are never parked.",
   "straggler_max_leftovers": 3,
   "straggler_zero_runs": 2,
-  "had_complete_targets": false,
+  "had_complete_targets": true,
   "leftover_tickers": [
     "ACKB.BR",
     "APAM.AS",
@@ -90,10 +102,11 @@
     "DQ7A.IR",
     "ESSITY-B.ST",
     "IFX.DE",
-    "UCB.BR"
+    "UCB.BR",
+    "UNA.AS"
   ],
   "unparked_leftover": [
-    "IFX.DE"
+    "UNA.AS"
   ],
   "surface_released": []
 }

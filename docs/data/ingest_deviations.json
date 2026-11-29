@@ -1,8 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T16:57:08.712775+00:00",
-  "open_count": 2,
+  "updated_at": "2026-11-29T13:52:20.794053+00:00",
+  "open_count": 3,
   "open_items": [
+    {
+      "id": "dev-euro_depth-UNA.AS-ir_exhausted",
+      "market_id": "euro_depth",
+      "ticker": "UNA.AS",
+      "kind": "ir_exhausted",
+      "status": "open",
+      "recommended_action": "replace_allowlist_or_pin",
+      "summary": "UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
+      "human_required": true,
+      "auto_actions": [
+        "ir_rows_marked_unfetchable"
+      ],
+      "evidence": {
+        "improved": false,
+        "ticker_budget_hit": false,
+        "ir_exhausted": true,
+        "indexed_without_body": 3,
+        "filings_with_body": 2,
+        "filings_total": 5
+      },
+      "reprocess": {
+        "approve": "ftse-library ingest-deviations approve dev-euro_depth-UNA.AS-ir_exhausted",
+        "dismiss": "ftse-library ingest-deviations dismiss dev-euro_depth-UNA.AS-ir_exhausted"
+      },
+      "first_seen_at": "2026-11-29T13:52:20.794053+00:00",
+      "last_seen_at": "2026-11-29T13:52:20.794053+00:00",
+      "run_at": "2026-11-29T13:52:20.794053+00:00",
+      "signal_triage": {
+        "observe_only": true,
+        "proposed_action": "park_hunter",
+        "human_action": "dismiss",
+        "reason": "buy_patchy_leftover",
+        "signal": "buy",
+        "parked": false,
+        "rationale": "Plain buy with thin leftover IWB — dismiss; maintenance / park-hunter.",
+        "policy": "leftover_dismiss__buy_park_hunter__strong_buy_pin",
+        "conviction_score": 0.2755,
+        "screen_found": true
+      }
+    },
     {
       "id": "dev-euro_depth-WIE.VI-blocker_no_improve",
       "market_id": "euro_depth",
@@ -390,6 +430,46 @@
   ],
   "signal_triage_policy": "observe_only: leftover/dismiss, buy/park_hunter, strong_buy/pin_intensive",
   "items": [
+    {
+      "id": "dev-euro_depth-UNA.AS-ir_exhausted",
+      "market_id": "euro_depth",
+      "ticker": "UNA.AS",
+      "kind": "ir_exhausted",
+      "status": "open",
+      "recommended_action": "replace_allowlist_or_pin",
+      "summary": "UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
+      "human_required": true,
+      "auto_actions": [
+        "ir_rows_marked_unfetchable"
+      ],
+      "evidence": {
+        "improved": false,
+        "ticker_budget_hit": false,
+        "ir_exhausted": true,
+        "indexed_without_body": 3,
+        "filings_with_body": 2,
+        "filings_total": 5
+      },
+      "reprocess": {
+        "approve": "ftse-library ingest-deviations approve dev-euro_depth-UNA.AS-ir_exhausted",
+        "dismiss": "ftse-library ingest-deviations dismiss dev-euro_depth-UNA.AS-ir_exhausted"
+      },
+      "first_seen_at": "2026-11-29T13:52:20.794053+00:00",
+      "last_seen_at": "2026-11-29T13:52:20.794053+00:00",
+      "run_at": "2026-11-29T13:52:20.794053+00:00",
+      "signal_triage": {
+        "observe_only": true,
+        "proposed_action": "park_hunter",
+        "human_action": "dismiss",
+        "reason": "buy_patchy_leftover",
+        "signal": "buy",
+        "parked": false,
+        "rationale": "Plain buy with thin leftover IWB — dismiss; maintenance / park-hunter.",
+        "policy": "leftover_dismiss__buy_park_hunter__strong_buy_pin",
+        "conviction_score": 0.2755,
+        "screen_found": true
+      }
+    },
     {
       "id": "dev-euro_depth-WIE.VI-blocker_no_improve",
       "market_id": "euro_depth",
