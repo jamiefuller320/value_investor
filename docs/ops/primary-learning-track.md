@@ -132,7 +132,7 @@ principle [`llm-live-path-evidence.md`](llm-live-path-evidence.md). Hard veto
 stays parked until the promotion gate in that doc (N173).
 
 Since 2026-10-06 `is_primary_learning_track` follows `paper_automation/assessment_model.json`
-(primary `ai_judgment_fair`, control `buy_tier_level`); the config pass stamps it every run
+(primary `ai_judgment_matched30_fair`, control `buy_tier_matched30_fair` since the 2026-10-31 switch; see the table above); the config pass stamps it every run
 and never rewrites frozen books. The single scoreboard is `assessment_scoreboard.json`.
 The dashboard **Automation → Learning tracks** panel still publishes the legacy dual-suite
 view (`learning_tracks_dual_suite`); its Suite B pair is the model's primary vs control and
@@ -270,4 +270,4 @@ per-track `automated_fund.json` / `decision_review.json` / `rebalance_log.json`
 - Does **not** rewrite base screen `assign_signal()` (N3).
 - Knob updates stay small and clamped (L1).
 - Evolutionary genomes (L2) wait until this loop has thick walk-forward history.
-- Live broker automation stays off until the primary track shows persistent excess.
+- This book never reaches live capital. Live capital goes only through the strategy book, at plan step 5.5 (owner decision once every step 3.2 proof bar is met).

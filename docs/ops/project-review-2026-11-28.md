@@ -27,6 +27,15 @@ that follows `AGENTS.md` literally today will:
 None of this is a code bug in the strategy book. It is drift between the
 instruction layer and the plan, and it is the main source of agent confusion.
 
+## Owner decisions (2026-11-28)
+
+| Finding | Decision | Applied |
+|---------|----------|---------|
+| 1. P1 serve order | Strategy-book open positions, then its signal-day names, then feeder and control books | `AGENTS.md`, `PROJECT_OBJECTIVE.md`, `data-pillar-priorities.md`; code: ingest hunter priority, FTSE decision-input inventory and holdings-first rememo read strategy-book open positions first |
+| 4. Admitted markets | All 22 admitted is intended | `AGENTS.md`, `market-sharded-learning.md` point at `equal_support_status.json` |
+| 5. Live-capital gate | Step 5.5 (every proof bar met plus owner decision); stage 6 is automated allocation | `PROJECT_OBJECTIVE.md` stage table; `primary-learning-track.md` Safety |
+| 9. Observe freeze | Open: owner asked first how the observe instruments interact with the super book | — |
+
 ## A. Conflicts between rules and objectives
 
 ### 1. P1 serve order does not name the strategy book (owner)

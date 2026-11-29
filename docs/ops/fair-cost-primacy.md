@@ -30,7 +30,7 @@ N201-only): size as a **fixed-stake mechanical test**, not a fund from day one.
 | **Primary scoreboard** | Fair-cost **episode %** (cohort median / sealed metric) — same primacy as above |
 | **Later twins** | Portfolio construction, weight caps, cash drag, DCA tranche splits (e.g. **100/n**) — new `registration_id`, not silent v0 defaults |
 
-This does **not** change live strand A capital books or the existing sealed N200
+This does **not** change strand A paper books or the existing sealed N200
 registration. Fair-cost primacy and stress-as-report-only are unchanged. See
 also `AGENTS.md` (Dialogue → instrument).
 

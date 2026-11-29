@@ -90,7 +90,7 @@ Work proceeds stage-by-stage. Do **not** skip ahead into global breadth or full 
 | **3** | Library-ready global data | Multi-market fundamentals/prices grow *offline* without polluting the live screen | Per-market manifests with coverage & freshness metrics; PIT constituent snapshots |
 | **4** | Controlled universe expansion | First non-UK market screened with same quality bar as FTSE 350 | Data-quality and liquidity floors pass; paper track only at first |
 | **5** | Self-improving automation | The strategy book improves through sealed versions: pre-registered challengers scored automatically on the same entries (the bench), owner-stamped promotion at version reviews, candidates screened first on long point-in-time history (step 2.5) | Two completed version reviews before any automatic rule change (evolution only if history is thick); cost-aware fitness; frozen screen signals for counterfactual safety |
-| **6** | Global automated portfolio | Multi-market automated allocation with human override | Capital at risk only after stages 2–5 proven in paper |
+| **6** | Global automated portfolio | Multi-market automated allocation with human override | Automated allocation only after stages 2–5 are proven in paper. Small live capital is a separate, earlier gate: plan step 5.5, an owner decision once every step 3.2 proof bar is met (owner, 2026-11-28). It does not wait for two version reviews |
 
 ### What “best progress” means now
 
@@ -109,7 +109,7 @@ Work proceeds stage-by-stage. Do **not** skip ahead into global breadth or full 
 
 Agent and engineering time, in order (also in [`AGENTS.md`](../AGENTS.md)):
 
-1. **P1 — Investment-demanded input quality (absolute availability).** Raise filings bodies, FCF basis, overlay bind, and memo recency for names Investment actually uses, in serve order: live holdings → already-running sealed units (today: FTSE buy-tier for strand A + N200 `raw_buy_tier`) → accepted F3 repairs on those sets → launch-queue head → waiters. Green inventory on the active set is success — do not invent rememo/ingest spray. Extra FTSE ingest on a green set, new paper tracks, and live breadth are factory, not foundation. See [`ops/data-pillar-priorities.md`](ops/data-pillar-priorities.md).
+1. **P1 — Investment-demanded input quality (absolute availability).** Raise filings bodies, FCF basis, overlay bind, and memo recency for names Investment actually uses, in serve order (owner, 2026-11-28): strategy-book open positions → strategy-book signal-day names → feeder and control books (strand A FTSE buy-tier and the assessment-model paper fund, N200 `raw_buy_tier`) → accepted F3 repairs on those sets → launch-queue head → waiters. Green inventory on the active set is success — do not invent rememo/ingest spray. Extra FTSE ingest on a green set, new paper tracks, and live breadth are factory, not foundation. See [`ops/data-pillar-priorities.md`](ops/data-pillar-priorities.md).
 2. **P2 — Offline ingest cascade.** After P1: euro depth first while it needs the fat slot, then seated books, then the Trading 212 catalogue buy tier toward filing parity. A slot moves on when its list is done or a pass improves nothing. Do not add a fourth equal sprint stream.
 
 ---
