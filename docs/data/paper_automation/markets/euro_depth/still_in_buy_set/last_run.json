@@ -1,15 +1,33 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-11-27T08:38:20.004487+01:00",
+    "local_time": "2026-11-29T08:04:48.365369+01:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-11-27T09:00:00+01:00",
-    "settle_at": "2026-11-27T09:30:00+01:00",
+    "market_open_at": "2026-11-29T09:00:00+01:00",
+    "settle_at": "2026-11-29T09:30:00+01:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "6ad384f5-2397-4f4e-b02e-d850952ac2d0",
+      "fund_id": "209e7801-81df-4109-938c-1715d2dcffbd",
+      "acted_at": "2026-11-29T08:04:48.365369+01:00",
+      "ticker": "BOL.ST",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 0.48007,
+      "price": 479.2,
+      "gross": 230.05,
+      "cost": 0.43,
+      "net_cash": 229.62,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Boliden AB (publ)",
+      "avg_cost_at_exit": 450.2,
+      "position_closed": true
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -25,8 +43,8 @@
       "Never-left-candidates rebuy block: do not rebuy a name that has remained in the buy candidate pool continuously since exit.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1074.93,
-    "cash": 446.46,
+    "nav": 1102.55,
+    "cash": 676.08,
     "max_positions": 5,
     "min_conviction": 0.0,
     "sector_cap": 0.3,
@@ -38,42 +56,42 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": true,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 214.99,
+    "target_sleeve_value": 220.51,
     "targets": [
       {
         "ticker": "UMI.BR",
         "name": "Umicore SA",
         "signal": "strong_buy",
         "conviction_score": 0.9373,
-        "price": 15.47
+        "price": 16.47
       },
       {
         "ticker": "AD.AS",
         "name": "Koninklijke Ahold Delhaize N.V.",
         "signal": "strong_buy",
-        "conviction_score": 0.8574,
-        "price": 35.73
+        "conviction_score": 0.8605,
+        "price": 35.99
       },
       {
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
         "signal": "strong_buy",
         "conviction_score": 0.7595000000000001,
-        "price": 2.795
+        "price": 2.915
+      },
+      {
+        "ticker": "DTE.DE",
+        "name": "Deutsche Telekom AG",
+        "signal": "strong_buy",
+        "conviction_score": 0.7542000000000001,
+        "price": 27.32
       },
       {
         "ticker": "EG7.IR",
         "name": "FBD Holdings plc",
         "signal": "strong_buy",
-        "conviction_score": 0.7416,
-        "price": 19.25
-      },
-      {
-        "ticker": "BOL.ST",
-        "name": "Boliden AB (publ)",
-        "signal": "buy",
-        "conviction_score": 0.6939000000000001,
-        "price": 447.1
+        "conviction_score": 0.7474000000000001,
+        "price": 18.9
       }
     ],
     "anticipated_exits": [],
@@ -83,29 +101,19 @@
     "anticipated_holds": [
       {
         "action": "hold",
-        "ticker": "BOL.ST",
-        "name": "Boliden AB (publ)",
-        "reason": "Already near equal-weight target",
-        "value": 214.64,
-        "target_value": 214.99,
-        "conviction_score": 0.6939000000000001,
-        "signal": "buy"
+        "ticker": "OIZ.IR",
+        "name": "Origin Enterprises plc",
+        "reason": "Still-in-buy-set hold \u2014 capacity bump with insufficient rank drop (drop 1 < 3)",
+        "value": 210.76,
+        "conviction_score": null,
+        "signal": null
       },
       {
         "action": "hold",
         "ticker": "DG.PA",
         "name": "Vinci SA",
         "reason": "Still-in-buy-set hold \u2014 capacity bump with insufficient rank drop (drop 1 < 3)",
-        "value": 210.1,
-        "conviction_score": null,
-        "signal": null
-      },
-      {
-        "action": "hold",
-        "ticker": "OIZ.IR",
-        "name": "Origin Enterprises plc",
-        "reason": "Still-in-buy-set hold \u2014 capacity bump with insufficient rank drop (drop 0 < 3)",
-        "value": 203.74,
+        "value": 215.71,
         "conviction_score": null,
         "signal": null
       }
@@ -115,7 +123,7 @@
         "ticker": "UMI.BR",
         "name": "Umicore SA",
         "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
-        "target_value": 214.99,
+        "target_value": 220.51,
         "conviction_score": 0.9373,
         "signal": "strong_buy"
       },
@@ -123,29 +131,37 @@
         "ticker": "AD.AS",
         "name": "Koninklijke Ahold Delhaize N.V.",
         "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
-        "target_value": 214.99,
-        "conviction_score": 0.8574,
+        "target_value": 220.51,
+        "conviction_score": 0.8605,
         "signal": "strong_buy"
       },
       {
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
         "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
-        "target_value": 214.99,
+        "target_value": 220.51,
         "conviction_score": 0.7595000000000001,
+        "signal": "strong_buy"
+      },
+      {
+        "ticker": "DTE.DE",
+        "name": "Deutsche Telekom AG",
+        "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
+        "target_value": 220.51,
+        "conviction_score": 0.7542000000000001,
         "signal": "strong_buy"
       },
       {
         "ticker": "EG7.IR",
         "name": "FBD Holdings plc",
         "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
-        "target_value": 214.99,
-        "conviction_score": 0.7416,
+        "target_value": 220.51,
+        "conviction_score": 0.7474000000000001,
         "signal": "strong_buy"
       }
     ],
     "waitlisted": [],
-    "summary": "Next rebalance would target 5 equal-weight sleeve(s); leave 3 near-target holding(s)."
+    "summary": "Next rebalance would target 5 equal-weight sleeve(s); leave 2 near-target holding(s)."
   },
   "alerts": [
     {
@@ -154,7 +170,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 112.4000015258789,
+      "mark": 115.4000015258789,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -165,18 +181,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 4.059999942779541,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "insufficient_data"
-    },
-    {
-      "ticker": "BOL.ST",
-      "name": "Boliden AB (publ)",
-      "source": "paper",
-      "severity": "info",
-      "message": "No stop/target breach; continue monitoring",
-      "mark": 447.1000061035156,
+      "mark": 4.199999809265137,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -197,7 +202,7 @@
       "id": "209e7801-81df-4109-938c-1715d2dcffbd",
       "created_at": "2026-10-04T07:05:34.607421+00:00"
     },
-    "cash": 446.46,
+    "cash": 676.08,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -222,17 +227,6 @@
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-06T08:43:22.990969+01:00"
-      },
-      "BOL.ST": {
-        "ticker": "BOL.ST",
-        "shares": 0.48007,
-        "avg_cost": 450.2,
-        "name": "Boliden AB (publ)",
-        "sector": "Basic Materials",
-        "currency": "SEK",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-11-26T08:22:17.504886+01:00"
       }
     },
     "trades": [
@@ -695,6 +689,23 @@
         "net_cash": -216.53,
         "note": "Automated buy",
         "name": "Boliden AB (publ)"
+      },
+      {
+        "id": "6ad384f5-2397-4f4e-b02e-d850952ac2d0",
+        "fund_id": "209e7801-81df-4109-938c-1715d2dcffbd",
+        "acted_at": "2026-11-29T08:04:48.365369+01:00",
+        "ticker": "BOL.ST",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 0.48007,
+        "price": 479.2,
+        "gross": 230.05,
+        "cost": 0.43,
+        "net_cash": 229.62,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Boliden AB (publ)",
+        "avg_cost_at_exit": 450.2,
+        "position_closed": true
       }
     ],
     "equity_curve": [
@@ -1834,16 +1845,52 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-29T07:47:45.176479+01:00",
+        "portfolio_value": 820.42,
+        "cash": 446.46,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83689,
+            "SEK": 0.07412
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-29T08:04:48.365369+01:00",
+        "portfolio_value": 1032.99,
+        "cash": 676.08,
+        "contributed_capital": 1000.0,
+        "positions": 2,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83689
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-11-27T08:38:20.004487+01:00",
+    "last_mark_at": "2026-11-29T08:04:48.365369+01:00",
     "rebalance_state": {
       "exit_streak": {},
-      "reentry_cooldown": {},
+      "reentry_cooldown": {
+        "BOL.ST": 2
+      },
       "entry_candidate_rank": {
         "DG.PA": 1,
-        "OIZ.IR": 12,
-        "BOL.ST": 9
+        "OIZ.IR": 12
       },
       "still_in_candidates_block": {
         "EG7.IR": true,
@@ -1854,20 +1901,21 @@
         "MELE.BR": true,
         "C5H.IR": true,
         "UMI.BR": true,
-        "DTE.DE": true
+        "DTE.DE": true,
+        "BOL.ST": true
       }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (1 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "euro_depth",
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-11-27T07:38:25.826419+00:00",
+    "generated_at": "2026-11-29T07:04:54.225435+00:00",
     "observe_only": true,
-    "open_count": 12,
+    "open_count": 13,
     "closed_count": 0,
     "by_exit_kind": {
       "grace": {
@@ -1902,7 +1950,7 @@
       }
     },
     "first_episode": {
-      "open_count": 12,
+      "open_count": 13,
       "closed_count": 0,
       "by_exit_kind": {
         "grace": {
@@ -1938,13 +1986,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-11-27T07:38:25.827702+00:00",
+    "generated_at": "2026-11-29T07:04:54.226955+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -1998,11 +2046,11 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 12,
+      "hold_closed_count": 13,
       "swap_closed_count": 0,
-      "hold_with_data_quality_count": 14,
+      "hold_with_data_quality_count": 15,
       "gaps": [
-        "hold_recovery closed episodes=12 (target >=15)",
+        "hold_recovery closed episodes=13 (target >=15)",
         "swap_rotation closed rotations=0 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
@@ -2016,11 +2064,11 @@
         }
       },
       "closed": {
-        "count": 12,
-        "recovered_to_breakeven": 8,
+        "count": 13,
+        "recovered_to_breakeven": 9,
         "close_reasons": {
           "sold_while_underwater": 4,
-          "sold_while_recovered": 8
+          "sold_while_recovered": 9
         }
       }
     },
@@ -2050,8 +2098,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "still_in_buy_set",
-    "updated_at": "2026-11-27T07:38:25.829121+00:00",
-    "as_of": "2026-11-27T08:38:20.004487+01:00",
+    "updated_at": "2026-11-29T07:04:54.228539+00:00",
+    "as_of": "2026-11-29T08:04:48.365369+01:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2063,16 +2111,16 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 3,
+    "holding_count": 2,
     "underwater_count": 0,
     "thesis_status_counts": {
-      "intact": 3,
+      "intact": 2,
       "weakening": 0,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 3,
+      "holding_count": 2,
       "loser_count": 0,
       "loser_share": 0.0,
       "loser_nav_share": 0.0,
@@ -2091,7 +2139,7 @@
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
-        "quality": 0.3333,
+        "quality": 0.5,
         "dividend": 0.0,
         "garp": 0.0,
         "risk": 0.0
@@ -2108,12 +2156,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.031,
-        "mark": 4.06,
+        "unrealized_pct": 0.0024,
+        "mark": 4.2,
         "avg_cost": 4.19,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6828,
+        "conviction_score": 0.677,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2143,58 +2191,18 @@
         "broken_reasons": []
       },
       {
-        "ticker": "BOL.ST",
-        "name": "Boliden AB (publ)",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0069,
-        "mark": 447.1,
-        "avg_cost": 450.2,
-        "signal": "buy",
-        "timing_signal": "insufficient_data",
-        "conviction_score": 0.6939,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 69%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 69%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
         "ticker": "DG.PA",
         "name": "Vinci SA",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0524,
-        "mark": 112.4,
+        "unrealized_pct": 0.0805,
+        "mark": 115.4,
         "avg_cost": 106.8,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.8755,
+        "conviction_score": 0.8818,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2230,13 +2238,13 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-11-27T07:38:25.830920+00:00",
+    "generated_at": "2026-11-29T07:04:54.230592+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 12,
+      "closed_total": 13,
       "closed_unknown_thesis": 0,
       "open_with_thesis": 2,
       "by_thesis_status": {
@@ -2244,14 +2252,14 @@
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 11,
-          "recovery_rate": 0.6364,
-          "sold_underwater_rate": 0.3636,
-          "mean_peak_unrealized_pct": 0.0248,
-          "mean_trough_unrealized_pct": 0.009,
+          "closed_count": 12,
+          "recovery_rate": 0.6667,
+          "sold_underwater_rate": 0.3333,
+          "mean_peak_unrealized_pct": 0.0281,
+          "mean_trough_unrealized_pct": 0.0137,
           "outcome_labels": {
             "sold_underwater": 4,
-            "recovered": 7
+            "recovered": 8
           }
         },
         "broken": {
@@ -2290,7 +2298,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 12,
+      "hold_closed_with_thesis": 13,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "hold thesis buckets thin (broken=1; target >=3 each)",
@@ -2305,19 +2313,19 @@
     "schema_version": 1,
     "track_id": "still_in_buy_set",
     "observe_only": true,
-    "generated_at": "2026-11-27T07:38:25.836069+00:00",
-    "open_count": 1,
-    "closed_count": 14,
-    "scored_count": 14,
-    "scored_count_all": 14,
+    "generated_at": "2026-11-29T07:04:54.236957+00:00",
+    "open_count": 0,
+    "closed_count": 15,
+    "scored_count": 15,
+    "scored_count_all": 15,
     "recommit_scored_count": 0,
     "entry_kind_counts": {
-      "first_entry": 14,
+      "first_entry": 15,
       "recommit": 0
     },
-    "any_de_risk_count": 6,
+    "any_de_risk_count": 7,
     "winning_cadence_counts": {
-      "dca_2x_weekly": 4,
+      "dca_2x_weekly": 5,
       "dca_5x_weekday": 6,
       "dca_2x_biweekly": 3,
       "dca_4x_weekly": 1
@@ -2325,56 +2333,56 @@
     "cadence_stats": {
       "dca_2x_weekly": {
         "label": "50/50 over 1 week",
-        "scored_episodes": 14,
-        "mean_end_value_delta": -1.3279,
-        "mean_de_risk_gbp": -0.8557,
-        "de_risk_rate": 0.3571,
-        "win_count": 4
+        "scored_episodes": 15,
+        "mean_end_value_delta": -1.7033,
+        "mean_de_risk_gbp": -0.7487,
+        "de_risk_rate": 0.4,
+        "win_count": 5
       },
       "dca_4x_weekly": {
         "label": "25% weekly \u00d7 4",
-        "scored_episodes": 14,
-        "mean_end_value_delta": -3.6021,
-        "mean_de_risk_gbp": -1.9486,
-        "de_risk_rate": 0.2857,
+        "scored_episodes": 15,
+        "mean_end_value_delta": -4.058,
+        "mean_de_risk_gbp": -1.744,
+        "de_risk_rate": 0.3333,
         "win_count": 1
       },
       "dca_2x_biweekly": {
         "label": "50/50 over 2 weeks",
-        "scored_episodes": 14,
-        "mean_end_value_delta": -2.6486,
-        "mean_de_risk_gbp": -1.5829,
-        "de_risk_rate": 0.2857,
+        "scored_episodes": 15,
+        "mean_end_value_delta": -2.936,
+        "mean_de_risk_gbp": -1.4273,
+        "de_risk_rate": 0.3333,
         "win_count": 3
       },
       "dca_5x_weekday": {
         "label": "20% over 5 weekday marks",
-        "scored_episodes": 14,
-        "mean_end_value_delta": -0.9629,
-        "mean_de_risk_gbp": -0.5621,
-        "de_risk_rate": 0.2857,
+        "scored_episodes": 15,
+        "mean_end_value_delta": -1.45,
+        "mean_de_risk_gbp": -0.8313,
+        "de_risk_rate": 0.2667,
         "win_count": 6
       }
     },
     "readiness": {
       "ready_for_cadence_analysis": false,
-      "closed_episodes": 14,
+      "closed_episodes": 15,
       "closed_target": 12,
       "tracks_with_closed": 1,
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
-      "first_entry_scored": 14,
+      "first_entry_scored": 15,
       "recommit_scored": 0
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
     "ingested_this_pass": 0,
     "marked_this_pass": 1,
-    "closed_this_pass": 0
+    "closed_this_pass": 1
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-11-27T08:38:20.004487+01:00",
+    "generated_at": "2026-11-29T08:04:48.365369+01:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2398,17 +2406,17 @@
       },
       "evidence_validity": "Additive observe store \u2014 does not invalidate prior NAV / decision-review / exit_shadow marks. Those remain valid for what they measured. Do not back-label historical NAV as dual-path sleeve evidence."
     },
-    "open_count": 57,
-    "closed_count": 8,
+    "open_count": 55,
+    "closed_count": 11,
     "open_by_capital_status": {
-      "on_book": 3,
-      "off_book": 12,
-      "never_funded": 42
+      "on_book": 2,
+      "off_book": 13,
+      "never_funded": 40
     },
     "closed_by_capital_status": {
       "on_book": 0,
       "off_book": 0,
-      "never_funded": 8
+      "never_funded": 11
     },
     "readiness": {
       "ready_for_sleeve_timing_analysis": false,
@@ -2416,7 +2424,7 @@
       "gaps": [
         "on_book closed=0 (target>=15)",
         "off_book closed=0 (target>=15)",
-        "never_funded closed=8 (target>=15)"
+        "never_funded closed=11 (target>=15)"
       ],
       "note": "Probability / nested counterfactual promotion waits until each capital_status tag has a thick closed cohort."
     },
@@ -2425,13 +2433,13 @@
       "opened": 0,
       "closed": 0,
       "tagged_on_book": 0,
-      "tagged_off_book": 0
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-11-27T08:38:20.004487+01:00",
+    "generated_at": "2026-11-29T08:04:48.365369+01:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2439,16 +2447,21 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 4,
-    "card_count": 4,
+    "proposal_count": 6,
+    "card_count": 6,
     "verdict_counts": {
-      "agree": 4,
+      "agree": 6,
       "veto": 0,
       "abstain": 0
     },
     "by_algo_action": {
       "rebuy_skip": {
-        "agree": 4,
+        "agree": 5,
+        "veto": 0,
+        "abstain": 0
+      },
+      "sell": {
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       }
@@ -2463,8 +2476,8 @@
         "shadow_verdict": "agree",
         "reasons": [
           "Explicit still-in-candidates rebuy block matches never having left the buy pool since exit.",
-          "still_buyish with strong_buy screen signal and accumulate research verdict; overlay_bound true.",
-          "rank_drop 0 versus entry_rank 1 \u2014 no decisive leave-buy-cohort signal; rebuy_skip avoids capacity-bump churn."
+          "still_buyish true with screen_signal strong_buy and rank_drop 0 versus entry_rank 1 \u2014 no cohort deterioration.",
+          "research_verdict accumulate with overlay_bound supports continuing skip over churning rebuy."
         ],
         "evidence": [
           {
@@ -2520,8 +2533,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-11-27T08:38:20.004487+01:00",
-        "proposal_id": "still_in_buy_set:UMI.BR:rebuy_skip:2026-11-27T08:38:20.004487+01:00",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:UMI.BR:rebuy_skip:2026-11-29T08:04:48.365369+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2556,9 +2569,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Still-in-candidates rebuy block is consistent with algo_reason that the name never left the pool.",
-          "still_buyish, strong_buy, and accumulate verdict with rank_drop 0 at conviction_rank 3.",
-          "Skipping rebuy aligns with low-churn policy while buyish evidence remains intact."
+          "Still-in-candidates rebuy block is consistent with sustained pool membership post-exit.",
+          "strong_buy and still_buyish with rank_drop 0 at conviction_rank 3 \u2014 hold/skip rebuy aligns with low churn.",
+          "accumulate research verdict and bound overlay do not contradict skipping immediate rebuy."
         ],
         "evidence": [
           {
@@ -2601,6 +2614,12 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -2608,8 +2627,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-11-27T08:38:20.004487+01:00",
-        "proposal_id": "still_in_buy_set:AD.AS:rebuy_skip:2026-11-27T08:38:20.004487+01:00",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:AD.AS:rebuy_skip:2026-11-29T08:04:48.365369+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2644,9 +2663,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Rebuy block while still in candidates matches supplied plan rationale.",
-          "strong_buy signal, still_buyish true, rank_drop 0 from entry_rank 5.",
-          "No evidence of material rank deterioration or exit from buyish cohort; agree with rebuy_skip."
+          "Rebuy skip follows documented still-in-candidates block; evidence does not show exit from buy cohort.",
+          "still_buyish with strong_buy and zero rank_drop from entry rank 5.",
+          "Conviction and research overlays support deferring rebuy rather than capacity-bump trading."
         ],
         "evidence": [
           {
@@ -2689,6 +2708,12 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -2696,8 +2721,102 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-11-27T08:38:20.004487+01:00",
-        "proposal_id": "still_in_buy_set:C5H.IR:rebuy_skip:2026-11-27T08:38:20.004487+01:00",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:C5H.IR:rebuy_skip:2026-11-29T08:04:48.365369+01:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "DTE.DE",
+        "name": "Deutsche Telekom AG",
+        "algo_action": "rebuy_skip",
+        "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Algo reason states name never left buy candidate pool; skip rebuy is rule-consistent.",
+          "still_buyish true, strong_buy signal, rank_drop 0 at rank 6.",
+          "No thin-evidence gap; accumulate with overlay_bound favors agree on skip."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 6
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 6
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "still_in_buy_set",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:DTE.DE:rebuy_skip:2026-11-29T08:04:48.365369+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2732,9 +2851,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Name remains in buy candidate pool per algo_reason; rebuy_skip is structurally consistent.",
-          "still_buyish with strong_buy and accumulate overlay_bound verdict; rank_drop 0.",
-          "Insufficient rank_drop to justify forced rebuy; agree with skip to limit turnover."
+          "Still-in-candidates rebuy block aligns with sustained buy-pool membership.",
+          "still_buyish and strong_buy with rank_drop 0 from entry rank 7.",
+          "Skip rebuy consistent with low-churn semantics when conviction remains buyish."
         ],
         "evidence": [
           {
@@ -2747,6 +2866,12 @@
             "source": "candidates",
             "detail": "Effective signal at decision time",
             "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 7
           },
           {
             "kind": "entry_rank",
@@ -2771,12 +2896,6 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -2784,8 +2903,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-11-27T08:38:20.004487+01:00",
-        "proposal_id": "still_in_buy_set:EG7.IR:rebuy_skip:2026-11-27T08:38:20.004487+01:00",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:EG7.IR:rebuy_skip:2026-11-29T08:04:48.365369+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2812,6 +2931,94 @@
         },
         "schema_version": 1,
         "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "BOL.ST",
+        "name": "Boliden AB (publ)",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Automated exit for leaving target set pairs with rank_drop 3 at hold gate threshold \u2014 cohort leave treated as decisive.",
+          "Entry rank 9 to current rank 12 documents the deterioration supporting exit despite still_buyish buy signal.",
+          "Rank-based leave outweighs still_buyish capacity-bump veto preference when rank_drop is not below 3."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 12
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 9
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 3
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "still_in_buy_set",
+        "logged_at": "2026-11-29T08:04:48.365369+01:00",
+        "proposal_id": "still_in_buy_set:BOL.ST:sell:2026-11-29T08:04:48.365369+01:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 3,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Rank drop 3 \u2265 3 \u2014 cohort leave looks decisive."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
       }
     ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
@@ -2819,27 +3026,32 @@
       "attempted": true,
       "ok": true,
       "fallback": null,
-      "llm_card_count": 4
+      "llm_card_count": 6
     },
     "review": {
       "schema_version": 1,
       "track_id": "still_in_buy_set",
-      "generated_at": "2026-11-27T08:38:20.004487+01:00",
+      "generated_at": "2026-11-29T08:04:48.365369+01:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 4,
+      "card_count": 6,
       "verdict_counts": {
-        "agree": 4,
+        "agree": 6,
         "veto": 0,
         "abstain": 0
       },
       "by_algo_action": {
         "rebuy_skip": {
-          "agree": 4,
+          "agree": 5,
+          "veto": 0,
+          "abstain": 0
+        },
+        "sell": {
+          "agree": 1,
           "veto": 0,
           "abstain": 0
         }
@@ -2859,7 +3071,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-11-27T07:38:30.452099+00:00",
+  "generated_at": "2026-11-29T07:04:59.135850+00:00",
   "track_id": "still_in_buy_set",
   "track_label": "Still-in-buy-set hold twin (rank-drop<3, never-left-candidates, CD2; Suite A)",
   "is_primary_learning_track": false,

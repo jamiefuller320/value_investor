@@ -1,31 +1,15 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-11-27T07:37:25.028282+00:00",
+    "local_time": "2026-11-29T07:03:28.124133+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-11-27T08:00:00+00:00",
-    "settle_at": "2026-11-27T09:15:00+00:00",
+    "market_open_at": "2026-11-29T08:00:00+00:00",
+    "settle_at": "2026-11-29T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [
-    {
-      "id": "c63a2526-c1cc-453c-a675-8589956a4445",
-      "fund_id": "8310904b-74e0-497e-92f0-649dd4d20b80",
-      "acted_at": "2026-11-27T07:37:25.028282+00:00",
-      "ticker": "5E2.SI",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 48.848253,
-      "price": 1.29,
-      "gross": 63.01,
-      "cost": 0.02,
-      "net_cash": -63.03,
-      "note": "Automated buy",
-      "name": "Seatrium Limited"
-    }
-  ],
+  "trades": [],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -39,7 +23,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 968.64,
+    "nav": 970.69,
     "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -52,35 +36,28 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 161.44,
+    "target_sleeve_value": 194.13,
     "targets": [
       {
         "ticker": "Y92.SI",
         "name": "Thai Beverage Public Company Limited",
         "signal": "buy",
-        "conviction_score": 0.7417,
-        "price": 0.43
+        "conviction_score": 0.6033000000000001,
+        "price": 0.425
       },
       {
         "ticker": "BS6.SI",
         "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
         "signal": "buy",
         "conviction_score": 0.534735,
-        "price": 4.23
-      },
-      {
-        "ticker": "5E2.SI",
-        "name": "Seatrium Limited",
-        "signal": "buy",
-        "conviction_score": 0.414035,
-        "price": 1.29
+        "price": 4.24
       },
       {
         "ticker": "J36.SI",
         "name": "Jardine Matheson Holdings Limited",
         "signal": "strong_buy",
         "conviction_score": 0.36974999999999997,
-        "price": 59.25
+        "price": 59.77
       },
       {
         "ticker": "G13.SI",
@@ -97,52 +74,80 @@
         "price": 2.11
       }
     ],
-    "anticipated_exits": [],
+    "anticipated_exits": [
+      {
+        "action": "sell",
+        "ticker": "5E2.SI",
+        "name": "Seatrium Limited",
+        "reason": "No longer in the top conviction target set",
+        "shares": 122.875902,
+        "price": 1.3081,
+        "value": 160.73
+      }
+    ],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [],
-    "anticipated_holds": [
+    "anticipated_buys": [
       {
-        "action": "hold",
+        "action": "buy",
+        "ticker": "Y92.SI",
+        "name": "Thai Beverage Public Company Limited",
+        "reason": "Top-up to equal weight",
+        "value": 29.49,
+        "price": 0.425,
+        "target_value": 194.13,
+        "conviction_score": 0.6033000000000001,
+        "signal": "buy"
+      },
+      {
+        "action": "buy",
         "ticker": "BS6.SI",
         "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
-        "reason": "Already near equal-weight target",
-        "value": 161.53,
-        "target_value": 161.44,
+        "reason": "Top-up to equal weight",
+        "value": 32.22,
+        "price": 4.24,
+        "target_value": 194.13,
         "conviction_score": 0.534735,
         "signal": "buy"
       },
       {
-        "action": "hold",
+        "action": "buy",
+        "ticker": "J36.SI",
+        "name": "Jardine Matheson Holdings Limited",
+        "reason": "Top-up to equal weight",
+        "value": 35.31,
+        "price": 59.77,
+        "target_value": 194.13,
+        "conviction_score": 0.36974999999999997,
+        "signal": "strong_buy"
+      },
+      {
+        "action": "buy",
+        "ticker": "G13.SI",
+        "name": "Genting Singapore Limited",
+        "reason": "Top-up to equal weight",
+        "value": 30.3,
+        "price": 0.535,
+        "target_value": 194.13,
+        "conviction_score": 0.29911499999999996,
+        "signal": "buy"
+      },
+      {
+        "action": "buy",
         "ticker": "A17U.SI",
         "name": "CapitaLand Ascendas REIT",
-        "reason": "Already near equal-weight target",
-        "value": 160.76,
-        "target_value": 161.44,
+        "reason": "Top-up to equal weight",
+        "value": 33.37,
+        "price": 2.11,
+        "target_value": 194.13,
         "conviction_score": 0.275825,
         "signal": "buy"
       }
     ],
-    "skipped": [
-      {
-        "ticker": "5E2.SI",
-        "name": "Seatrium Limited",
-        "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 161.44,
-        "conviction_score": 0.414035,
-        "signal": "buy"
-      },
-      {
-        "ticker": "J36.SI",
-        "name": "Jardine Matheson Holdings Limited",
-        "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 161.44,
-        "conviction_score": 0.36974999999999997,
-        "signal": "strong_buy"
-      }
-    ],
+    "anticipated_holds": [],
+    "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 6 equal-weight sleeve(s); leave 2 near-target holding(s)."
+    "summary": "Next rebalance would target 5 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 5 buy(s)."
   },
   "alerts": [
     {
@@ -151,7 +156,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 0.43,
+      "mark": 0.425,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -162,7 +167,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 4.23,
+      "mark": 4.24,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -173,7 +178,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 59.25,
+      "mark": 59.77,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -206,10 +211,10 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 1.29,
+      "mark": 1.3081,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "neutral"
+      "timing_signal": null
     }
   ],
   "fund": {
@@ -2346,22 +2351,40 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-29T07:03:28.124133+00:00",
+        "portfolio_value": 970.69,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 6,
+        "reporting_currency": "SGD",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "SGD": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-11-27T07:37:25.028282+00:00",
+    "last_mark_at": "2026-11-29T07:03:28.124133+00:00",
     "rebalance_state": {
-      "exit_streak": {},
+      "exit_streak": {
+        "5E2.SI": 1
+      },
       "reentry_cooldown": {}
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (1 trade(s)).",
+  "note": "Rebalanced after open settle (0 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "sti",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:25.034617+00:00",
+    "generated_at": "2026-11-29T07:03:28.131868+00:00",
     "observe_only": true,
     "open_count": 14,
     "closed_count": 0,
@@ -2440,7 +2463,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:25.036062+00:00",
+    "generated_at": "2026-11-29T07:03:28.133503+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2537,8 +2560,8 @@
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 0,
-      "swap_rotations": 1
+      "hold_episodes": 1,
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -2546,8 +2569,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-11-27T07:37:25.038120+00:00",
-    "as_of": "2026-11-27T07:37:25.028282+00:00",
+    "updated_at": "2026-11-29T07:03:28.135988+00:00",
+    "as_of": "2026-11-29T07:03:28.124133+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2563,8 +2586,8 @@
     "underwater_count": 0,
     "thesis_status_counts": {
       "intact": 1,
-      "weakening": 5,
-      "broken": 0,
+      "weakening": 4,
+      "broken": 1,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
@@ -2586,11 +2609,11 @@
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
-        "cheapness": 0.0,
-        "quality": 0.5,
-        "dividend": 0.0,
-        "garp": 0.5,
-        "risk": 0.0
+        "cheapness": 0.1667,
+        "quality": 0.6667,
+        "dividend": 0.1667,
+        "garp": 0.8333,
+        "risk": 0.1667
       },
       "selection_feedback_flags": [],
       "balancing_hint": "maintain",
@@ -2598,14 +2621,46 @@
     },
     "holdings": [
       {
+        "ticker": "5E2.SI",
+        "name": "5E2.SI",
+        "thesis_status": "broken",
+        "recommended_action": "exit_candidate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0,
+        "mark": 1.3081,
+        "avg_cost": 1.3081,
+        "signal": null,
+        "timing_signal": null,
+        "conviction_score": null,
+        "data_quality_score": null,
+        "passed_families": [],
+        "failed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "research_verdict": null,
+        "reasons": [
+          "cheapness lost and not in buy tier"
+        ],
+        "intact_reasons": [],
+        "weaken_reasons": [],
+        "broken_reasons": [
+          "cheapness lost and not in buy tier"
+        ]
+      },
+      {
         "ticker": "BS6.SI",
         "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
         "thesis_status": "weakening",
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0458,
-        "mark": 4.23,
+        "unrealized_pct": -0.0436,
+        "mark": 4.24,
         "avg_cost": 4.4332,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2684,8 +2739,8 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0174,
-        "mark": 59.25,
+        "unrealized_pct": -0.0088,
+        "mark": 59.77,
         "avg_cost": 60.3009,
         "signal": "strong_buy",
         "timing_signal": "neutral",
@@ -2718,42 +2773,44 @@
         "broken_reasons": []
       },
       {
-        "ticker": "5E2.SI",
-        "name": "Seatrium Limited",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
+        "ticker": "Y92.SI",
+        "name": "Thai Beverage Public Company Limited",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0138,
-        "mark": 1.29,
-        "avg_cost": 1.3081,
+        "unrealized_pct": -0.007,
+        "mark": 0.425,
+        "avg_cost": 0.428,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.414,
+        "conviction_score": 0.6033,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
           "quality",
           "dividend",
-          "garp",
           "risk"
         ],
-        "failed_families": [],
-        "research_verdict": "caution",
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
         "reasons": [
-          "research verdict caution",
           "still buy",
-          "cheapness family still passes"
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 60%"
         ],
         "intact_reasons": [
           "still buy",
+          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 41%"
+          "conviction 60%"
         ],
-        "weaken_reasons": [
-          "research verdict caution"
-        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       },
       {
@@ -2796,46 +2853,6 @@
           "conviction 28% below intact floor"
         ],
         "broken_reasons": []
-      },
-      {
-        "ticker": "Y92.SI",
-        "name": "Thai Beverage Public Company Limited",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0047,
-        "mark": 0.43,
-        "avg_cost": 0.428,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.7417,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 74%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 74%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
       }
     ],
     "note": "Hypothesis-first underwater review. Does not auto-sell. Feeds exit_urgency dampening/boost and portfolio balancing hints."
@@ -2845,7 +2862,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:25.040777+00:00",
+    "generated_at": "2026-11-29T07:03:28.139186+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2920,7 +2937,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-11-27T07:37:25.044602+00:00",
+    "generated_at": "2026-11-29T07:03:28.143881+00:00",
     "open_count": 3,
     "closed_count": 8,
     "scored_count": 3,
@@ -2986,7 +3003,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:25.028282+00:00",
+    "generated_at": "2026-11-29T07:03:28.124133+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -3010,16 +3027,16 @@
       },
       "evidence_validity": "Additive observe store \u2014 does not invalidate prior NAV / decision-review / exit_shadow marks. Those remain valid for what they measured. Do not back-label historical NAV as dual-path sleeve evidence."
     },
-    "open_count": 10,
-    "closed_count": 1,
+    "open_count": 9,
+    "closed_count": 2,
     "open_by_capital_status": {
       "on_book": 6,
-      "off_book": 4,
+      "off_book": 3,
       "never_funded": 0
     },
     "closed_by_capital_status": {
       "on_book": 1,
-      "off_book": 0,
+      "off_book": 1,
       "never_funded": 0
     },
     "readiness": {
@@ -3027,7 +3044,7 @@
       "closed_per_tag_target": 15,
       "gaps": [
         "on_book closed=1 (target>=15)",
-        "off_book closed=0 (target>=15)",
+        "off_book closed=1 (target>=15)",
         "never_funded closed=0 (target>=15)"
       ],
       "note": "Probability / nested counterfactual promotion waits until each capital_status tag has a thick closed cohort."
@@ -3035,7 +3052,7 @@
     "note": "Observe-only \u2014 does not change paper capital allocation. Stratify sleeve returns by capital_status; do not mix into NAV vs ^FTSE.",
     "ingested_this_pass": {
       "opened": 0,
-      "closed": 0,
+      "closed": 1,
       "tagged_on_book": 0,
       "tagged_off_book": 0
     }
@@ -3043,7 +3060,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:25.028282+00:00",
+    "generated_at": "2026-11-29T07:03:28.124133+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -3051,309 +3068,39 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 3,
-    "card_count": 3,
+    "proposal_count": 0,
+    "card_count": 0,
     "verdict_counts": {
-      "agree": 2,
-      "veto": 1,
+      "agree": 0,
+      "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {
-      "rebuy_skip": {
-        "agree": 2,
-        "veto": 0,
-        "abstain": 0
-      },
-      "buy": {
-        "agree": 0,
-        "veto": 1,
-        "abstain": 0
-      }
-    },
-    "disagree_vs_heuristic_count": 1,
-    "cards": [
-      {
-        "ticker": "5E2.SI",
-        "name": "Seatrium Limited",
-        "algo_action": "rebuy_skip",
-        "algo_reason": "Insufficient cash after higher-conviction fills",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "Explicit rebuy block from insufficient cash after higher-conviction fills.",
-          "still_buyish false and effective screen_signal hold \u2014 skip does not fight a live buy cohort.",
-          "rank_drop 0 offers no hold-gate tension against skipping rebuy."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Insufficient cash after higher-conviction fills"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "hold"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 3
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 3
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": false
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-11-27T07:37:25.028282+00:00",
-        "proposal_id": "buy_tier_level_native:5E2.SI:rebuy_skip:2026-11-27T07:37:25.028282+00:00",
-        "meta": {
-          "still_buyish": false,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "caution",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      },
-      {
-        "ticker": "J36.SI",
-        "name": "Jardine Matheson Holdings Limited",
-        "algo_action": "rebuy_skip",
-        "algo_reason": "Insufficient cash after higher-conviction fills",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "Cash constraint after higher-conviction fills is a valid rebuy_skip reason.",
-          "still_buyish true with rank_drop 0 \u2014 no decisive rank_drop to veto capacity-priority skip.",
-          "research_verdict caution with overlay_bound does not override explicit cash block."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Insufficient cash after higher-conviction fills"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "caution"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-11-27T07:37:25.028282+00:00",
-        "proposal_id": "buy_tier_level_native:J36.SI:rebuy_skip:2026-11-27T07:37:25.028282+00:00",
-        "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "caution",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      },
-      {
-        "ticker": "5E2.SI",
-        "name": "Seatrium Limited",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
-        "shadow_verdict": "veto",
-        "reasons": [
-          "Automated buy conflicts with effective screen_signal hold.",
-          "still_buyish false \u2014 name is not buy/strong_buy on the decision screen.",
-          "rank_drop 0 does not justify entering when not buyish; research_verdict caution with overlay_bound adds friction to a buy."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated buy"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "hold"
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "caution"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": false
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-11-27T07:37:25.028282+00:00",
-        "proposal_id": "buy_tier_level_native:5E2.SI:buy:2026-11-27T07:37:25.028282+00:00",
-        "meta": {
-          "still_buyish": false,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "caution",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "abstain",
-            "reasons": [
-              "Buy while not buyish \u2014 abstain."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      }
-    ],
+    "by_algo_action": {},
+    "disagree_vs_heuristic_count": 0,
+    "cards": [],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null,
-      "llm_card_count": 3
+      "fallback": null
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-11-27T07:37:25.028282+00:00",
+      "generated_at": "2026-11-29T07:03:28.124133+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 3,
+      "card_count": 0,
       "verdict_counts": {
-        "agree": 2,
-        "veto": 1,
+        "agree": 0,
+        "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {
-        "rebuy_skip": {
-          "agree": 2,
-          "veto": 0,
-          "abstain": 0
-        },
-        "buy": {
-          "agree": 0,
-          "veto": 1,
-          "abstain": 0
-        }
-      },
+      "by_algo_action": {},
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -3369,7 +3116,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-11-27T07:37:30.024983+00:00",
+  "generated_at": "2026-11-29T07:03:28.150627+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (SGD reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

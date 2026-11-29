@@ -574,7 +574,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-11-29T02:47:43.641230+00:00",
+  "updated_at": "2026-11-29T07:08:46.587762+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -600,10 +600,10 @@
     "research_hard_cap": 100,
     "research_all_graduated": false,
     "last_run": {
-      "run_at": "2026-11-27T06:53:44.375042+00:00",
+      "run_at": "2026-11-29T06:24:02.307459+00:00",
       "focus_market": "euro_depth",
       "focus_market_after": "euro_depth",
-      "screen_shortlist": 41,
+      "screen_shortlist": 42,
       "research": {
         "model": "composer-2.5",
         "research_cap": 100,
@@ -638,22 +638,17 @@
         "spend_checkpoint_usd": 60.0,
         "spend_since_checkpoint_usd": 10.4,
         "weekly_ops_cap_usd": 640.0,
-        "estimated_spend_weekly_ops_usd_this_week": 351.68,
+        "estimated_spend_weekly_ops_usd_this_week": 458.24,
         "constraining": false,
         "near_limit": false,
         "budget_flag": "enforced",
-        "remaining_usd_before": 289.12,
+        "remaining_usd_before": 181.76,
         "dedupe": {
-          "already_researched_count": 568,
-          "fresh_skipped_count": 567,
-          "rememo_eligible_count": 1,
-          "rememo_eligible_sample": [
-            {
-              "ticker": "TTE.PA",
-              "reason": "strong_grade_large_body_lag_27"
-            }
-          ],
-          "skipped_count": 396,
+          "already_researched_count": 569,
+          "fresh_skipped_count": 569,
+          "rememo_eligible_count": 0,
+          "rememo_eligible_sample": [],
+          "skipped_count": 393,
           "skipped_sample": [
             {
               "market": "euro_depth",
@@ -682,6 +677,11 @@
             },
             {
               "market": "euro_depth",
+              "ticker": "DTE.DE",
+              "reason": "fresh_memo"
+            },
+            {
+              "market": "euro_depth",
               "ticker": "EG7.IR",
               "reason": "fresh_memo"
             },
@@ -702,11 +702,6 @@
             },
             {
               "market": "euro_depth",
-              "ticker": "DTE.DE",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "euro_depth",
               "ticker": "ANDR.VI",
               "reason": "fresh_memo"
             },
@@ -717,7 +712,7 @@
             },
             {
               "market": "euro_depth",
-              "ticker": "VOE.VI",
+              "ticker": "EVN.VI",
               "reason": "fresh_memo"
             },
             {
@@ -727,7 +722,7 @@
             },
             {
               "market": "euro_depth",
-              "ticker": "EVN.VI",
+              "ticker": "MELE.BR",
               "reason": "fresh_memo"
             },
             {
@@ -737,12 +732,12 @@
             },
             {
               "market": "euro_depth",
-              "ticker": "BOL.ST",
+              "ticker": "RAND.AS",
               "reason": "fresh_memo"
             },
             {
               "market": "euro_depth",
-              "ticker": "RAND.AS",
+              "ticker": "BOL.ST",
               "reason": "fresh_memo"
             },
             {
@@ -751,47 +746,17 @@
               "reason": "fresh_memo"
             },
             {
-              "market": "sp500",
-              "ticker": "FIS",
+              "market": "euro_depth",
+              "ticker": "SHELL.AS",
               "reason": "fresh_memo"
             }
           ],
           "first_time_preferred": true,
           "note": "Exact Yahoo ticker match; earlier queue market wins. Each market queue puts no-memo buy-tier first, then rememo. Fresh memos are skipped; thin / body-lag memos rememo after ingest."
         },
-        "targets": [
-          {
-            "market": "euro_depth",
-            "ticker": "TTE.PA",
-            "name": "TotalEnergies SE",
-            "signal": "buy",
-            "conviction_score": 0.5917
-          },
-          {
-            "market": "aim",
-            "ticker": "POLR.L",
-            "name": "Polar Capital Holdings Plc",
-            "signal": "buy",
-            "conviction_score": 0.3399
-          }
-        ],
-        "executed": 2,
-        "created": 2,
-        "updated": 0,
-        "errors": [],
-        "rememo_seeds": [
-          {
-            "ticker": "TTE.PA",
-            "focus_market": "euro_depth",
-            "action": "seeded",
-            "home_market": "euro_stoxx50",
-            "canonical_bodies": 150,
-            "home_bodies_before": 145,
-            "home_bodies_after": 150
-          }
-        ],
-        "estimated_spend_usd": 0.8,
-        "remaining_usd_after": 288.32
+        "targets": [],
+        "dry_run": true,
+        "executed": 0
       },
       "graduation": {
         "graduated": false,

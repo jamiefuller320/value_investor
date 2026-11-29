@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-27T07:37:30.899669+00:00
+Track: `buy_tier_level` · updated 2026-11-29T07:03:36.803630+00:00
 
 ## Portfolio loser feedback
 
@@ -13,10 +13,10 @@ Track: `buy_tier_level` · updated 2026-11-27T07:37:30.899669+00:00
 
 ## Holding reviews
 
-### GALP.LS — intact / hold_tolerate (-9.8%)
+### GALP.LS — intact / hold_tolerate (-8.8%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 41%
+- conviction 42%

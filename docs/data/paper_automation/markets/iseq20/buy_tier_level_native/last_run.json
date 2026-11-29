@@ -1,45 +1,29 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-11-27T07:37:43.091339+00:00",
+    "local_time": "2026-11-29T07:03:56.878318+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-11-27T08:00:00+00:00",
-    "settle_at": "2026-11-27T09:15:00+00:00",
+    "market_open_at": "2026-11-29T08:00:00+00:00",
+    "settle_at": "2026-11-29T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
   "trades": [
     {
-      "id": "46e57785-d47d-453d-932f-65942221c1e5",
+      "id": "3f710ab6-29dd-45c9-b509-2cc8b1017b59",
       "fund_id": "3efc3014-f0fc-4192-a2ef-c8efbf9b7d0e",
-      "acted_at": "2026-11-27T07:37:43.091339+00:00",
-      "ticker": "GL9.IR",
+      "acted_at": "2026-11-29T07:03:56.878318+00:00",
+      "ticker": "OIZ.IR",
       "side": "buy",
       "sizing_mode": "cash",
-      "shares": 1.313261,
-      "price": 17.22,
-      "gross": 22.61,
-      "cost": 0.01,
-      "net_cash": -22.62,
-      "note": "Automated buy",
-      "name": "Glanbia plc"
-    },
-    {
-      "id": "addd30d5-8b59-40ef-9443-a691dcc7108e",
-      "fund_id": "3efc3014-f0fc-4192-a2ef-c8efbf9b7d0e",
-      "acted_at": "2026-11-27T07:37:43.091339+00:00",
-      "ticker": "OIZ.IR",
-      "side": "sell",
-      "sizing_mode": "cash",
-      "shares": 2.741342,
-      "price": 4.37,
-      "gross": 11.98,
+      "shares": 2.650715,
+      "price": 4.2,
+      "gross": 11.13,
       "cost": 0.0,
-      "net_cash": 11.98,
-      "note": "Automated trim",
-      "name": "Origin Enterprises plc",
-      "avg_cost_at_exit": 4.0894
+      "net_cash": -11.14,
+      "note": "Automated buy",
+      "name": "Origin Enterprises plc"
     }
   ],
   "plan": {
@@ -55,8 +39,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1075.76,
-    "cash": 11.98,
+    "nav": 1067.32,
+    "cash": 0.84,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -68,28 +52,28 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 358.59,
+    "target_sleeve_value": 355.77,
     "targets": [
       {
         "ticker": "GL9.IR",
         "name": "Glanbia plc",
         "signal": "buy",
         "conviction_score": 0.7333000000000001,
-        "price": 17.22
+        "price": 17.37
       },
       {
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
         "signal": "buy",
         "conviction_score": 0.6574000000000001,
-        "price": 2.895
+        "price": 2.915
       },
       {
         "ticker": "OIZ.IR",
         "name": "Origin Enterprises plc",
-        "signal": "buy",
-        "conviction_score": 0.3981,
-        "price": 4.37
+        "signal": "strong_buy",
+        "conviction_score": 0.4031,
+        "price": 4.2
       }
     ],
     "anticipated_exits": [],
@@ -101,9 +85,9 @@
         "action": "hold",
         "ticker": "GL9.IR",
         "name": "Glanbia plc",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 351.03,
-        "target_value": 358.59,
+        "reason": "Already near equal-weight target",
+        "value": 354.09,
+        "target_value": 355.77,
         "conviction_score": 0.7333000000000001,
         "signal": "buy"
       },
@@ -111,9 +95,9 @@
         "action": "hold",
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 354.17,
-        "target_value": 358.59,
+        "reason": "Already near equal-weight target",
+        "value": 356.61,
+        "target_value": 355.77,
         "conviction_score": 0.6574000000000001,
         "signal": "buy"
       },
@@ -122,10 +106,10 @@
         "ticker": "OIZ.IR",
         "name": "Origin Enterprises plc",
         "reason": "Already near equal-weight target",
-        "value": 358.59,
-        "target_value": 358.59,
-        "conviction_score": 0.3981,
-        "signal": "buy"
+        "value": 355.77,
+        "target_value": 355.77,
+        "conviction_score": 0.4031,
+        "signal": "strong_buy"
       }
     ],
     "skipped": [],
@@ -139,7 +123,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 4.37,
+      "mark": 4.2,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -150,7 +134,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 2.895,
+      "mark": 2.915,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -161,7 +145,7 @@
       "source": "paper",
       "severity": "info",
       "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 17.22,
+      "mark": 17.37,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -182,14 +166,14 @@
       "id": "3efc3014-f0fc-4192-a2ef-c8efbf9b7d0e",
       "created_at": "2026-10-05T14:16:45.935832+00:00"
     },
-    "cash": 11.98,
+    "cash": 0.84,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
       "OIZ.IR": {
         "ticker": "OIZ.IR",
-        "shares": 82.056443,
-        "avg_cost": 4.0894,
+        "shares": 84.707158,
+        "avg_cost": 4.0929,
         "name": "Origin Enterprises plc",
         "sector": "Basic Materials",
         "currency": "EUR",
@@ -1093,6 +1077,21 @@
         "note": "Automated trim",
         "name": "Origin Enterprises plc",
         "avg_cost_at_exit": 4.0894
+      },
+      {
+        "id": "3f710ab6-29dd-45c9-b509-2cc8b1017b59",
+        "fund_id": "3efc3014-f0fc-4192-a2ef-c8efbf9b7d0e",
+        "acted_at": "2026-11-29T07:03:56.878318+00:00",
+        "ticker": "OIZ.IR",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 2.650715,
+        "price": 4.2,
+        "gross": 11.13,
+        "cost": 0.0,
+        "net_cash": -11.14,
+        "note": "Automated buy",
+        "name": "Origin Enterprises plc"
       }
     ],
     "equity_curve": [
@@ -1887,9 +1886,25 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-29T07:03:56.878318+00:00",
+        "portfolio_value": 1067.32,
+        "cash": 0.84,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-11-27T07:37:43.091339+00:00",
+    "last_mark_at": "2026-11-29T07:03:56.878318+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -1897,12 +1912,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (2 trade(s)).",
+  "note": "Rebalanced after open settle (1 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "iseq20",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:43.096201+00:00",
+    "generated_at": "2026-11-29T07:03:56.884196+00:00",
     "observe_only": true,
     "open_count": 8,
     "closed_count": 0,
@@ -1976,12 +1991,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 2
+    "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:43.097378+00:00",
+    "generated_at": "2026-11-29T07:03:56.885408+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2075,7 +2090,7 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 1
+      "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
@@ -2087,8 +2102,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-11-27T07:37:43.098834+00:00",
-    "as_of": "2026-11-27T07:37:43.091339+00:00",
+    "updated_at": "2026-11-29T07:03:56.887060+00:00",
+    "as_of": "2026-11-29T07:03:56.878318+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2112,7 +2127,7 @@
       "holding_count": 3,
       "loser_count": 1,
       "loser_share": 0.3333,
-      "loser_nav_share": 0.33,
+      "loser_nav_share": 0.332,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -2145,8 +2160,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0993,
-        "mark": 17.22,
+        "unrealized_pct": -0.0915,
+        "mark": 17.37,
         "avg_cost": 19.119,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2180,14 +2195,55 @@
         "broken_reasons": []
       },
       {
+        "ticker": "OIZ.IR",
+        "name": "Origin Enterprises plc",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0262,
+        "mark": 4.2,
+        "avg_cost": 4.0929,
+        "signal": "strong_buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.4031,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "failed_families": [
+          "quality"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 40%"
+        ],
+        "intact_reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 40%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0585,
-        "mark": 2.895,
+        "unrealized_pct": 0.0658,
+        "mark": 2.915,
         "avg_cost": 2.735,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2218,47 +2274,6 @@
         ],
         "weaken_reasons": [],
         "broken_reasons": []
-      },
-      {
-        "ticker": "OIZ.IR",
-        "name": "Origin Enterprises plc",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0686,
-        "mark": 4.37,
-        "avg_cost": 4.0894,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.3981,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [
-          "quality"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 40%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 40%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
       }
     ],
     "note": "Hypothesis-first underwater review. Does not auto-sell. Feeds exit_urgency dampening/boost and portfolio balancing hints."
@@ -2268,7 +2283,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:43.100684+00:00",
+    "generated_at": "2026-11-29T07:03:56.889121+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2344,7 +2359,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-11-27T07:37:43.103597+00:00",
+    "generated_at": "2026-11-29T07:03:56.892401+00:00",
     "open_count": 0,
     "closed_count": 5,
     "scored_count": 2,
@@ -2411,7 +2426,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:43.091339+00:00",
+    "generated_at": "2026-11-29T07:03:56.878318+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2468,7 +2483,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-11-27T07:37:43.091339+00:00",
+    "generated_at": "2026-11-29T07:03:56.878318+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2493,39 +2508,34 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
-        "ticker": "GL9.IR",
-        "name": "Glanbia plc",
+        "ticker": "OIZ.IR",
+        "name": "Origin Enterprises plc",
         "algo_action": "buy",
         "algo_reason": "Automated buy",
         "shadow_verdict": "agree",
         "reasons": [
-          "Effective screen_signal is buy and still_buyish is true, consistent with adding to the buyish cohort.",
-          "conviction_rank and entry_rank are both 1 with rank_drop 0, so no material deterioration from sleeve entry.",
-          "research_verdict is accumulate and overlay_bound is true, supporting the automated buy rationale."
+          "Effective screen signal is strong_buy and still_buyish is true, consistent with automated buy into the buyish cohort.",
+          "Conviction rank 3 matches entry rank 3 (rank_drop 0), so no rank deterioration versus sleeve entry.",
+          "Research overlay is bound with verdict accumulate, aligning with the algo buy rather than warranting veto or abstain."
         ],
         "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated buy"
-          },
           {
             "kind": "screen_signal",
             "source": "candidates",
             "detail": "Effective signal at decision time",
-            "value": "buy"
+            "value": "strong_buy"
           },
           {
             "kind": "conviction_rank",
             "source": "candidates",
             "detail": "1-based conviction rank among buyish names",
-            "value": 1
+            "value": 3
           },
           {
             "kind": "entry_rank",
             "source": "rebalance_state",
             "detail": "Conviction rank recorded at sleeve entry",
-            "value": 1
+            "value": 3
           },
           {
             "kind": "rank_drop",
@@ -2557,8 +2567,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level_native",
-        "logged_at": "2026-11-27T07:37:43.091339+00:00",
-        "proposal_id": "buy_tier_level_native:GL9.IR:buy:2026-11-27T07:37:43.091339+00:00",
+        "logged_at": "2026-11-29T07:03:56.878318+00:00",
+        "proposal_id": "buy_tier_level_native:OIZ.IR:buy:2026-11-29T07:03:56.878318+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2597,7 +2607,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-11-27T07:37:43.091339+00:00",
+      "generated_at": "2026-11-29T07:03:56.878318+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -2632,7 +2642,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-11-27T07:37:47.550989+00:00",
+  "generated_at": "2026-11-29T07:04:02.790924+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

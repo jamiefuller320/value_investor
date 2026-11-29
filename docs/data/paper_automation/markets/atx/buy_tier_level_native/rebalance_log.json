@@ -21245,5 +21245,568 @@
       },
       "cards": []
     }
+  },
+  {
+    "schema_version": 2,
+    "logged_at": "2026-11-29T07:03:36.341810+00:00",
+    "track_id": "buy_tier_level_native",
+    "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
+    "strategy_mode": "automated",
+    "screen_source": {
+      "path": "docs/data/paper_automation/markets/atx/screen_latest.json",
+      "run_at": "2026-11-29T06:24:02.307459+00:00",
+      "generated_at": "2026-11-29T07:03:28.719657+00:00"
+    },
+    "knob_epoch_started_at": null,
+    "gate": {
+      "local_time": "2026-11-29T07:03:32.016320+00:00",
+      "trading_day": true,
+      "after_settle": false,
+      "market_open_at": "2026-11-29T08:00:00+00:00",
+      "settle_at": "2026-11-29T09:15:00+00:00",
+      "can_act": false,
+      "reason": "before market open"
+    },
+    "acted": true,
+    "note": "Rebalanced after open settle (1 trade(s)).",
+    "selection": {
+      "skip_timing_wait": true,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "use_adjusted_signal": false,
+      "require_research_accumulate": false,
+      "use_momentum_grace": false,
+      "use_graduated_allocation": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "min_rebalance_notional_gbp": 10.0,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false
+    },
+    "max_positions": 120,
+    "trade_cost_pct": 0.0003,
+    "candidates": [
+      {
+        "ticker": "OMV.VI",
+        "name": "OMV Aktiengesellschaft",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.6909000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Energy",
+        "price": 67.9,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "STR.VI",
+        "name": "Strabag SE",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.46249999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 106.4,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ANDR.VI",
+        "name": "Andritz AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.562,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 79.3,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "VOE.VI",
+        "name": "Voestalpine AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.5494,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 33.78,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "CAI.VI",
+        "name": "CA Immobilien Anlagen AG",
+        "signal": "avoid",
+        "adjusted_signal": "avoid",
+        "conviction_score": 0.162,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Real Estate",
+        "price": 21.55,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "screen_buy_tier": [
+      {
+        "ticker": "OMV.VI",
+        "name": "OMV Aktiengesellschaft",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.6909000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Energy",
+        "price": 67.9,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "STR.VI",
+        "name": "Strabag SE",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.46249999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 106.4,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ANDR.VI",
+        "name": "Andritz AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.562,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 79.3,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "VOE.VI",
+        "name": "Voestalpine AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.5494,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 33.78,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "CAI.VI",
+        "name": "CA Immobilien Anlagen AG",
+        "signal": "avoid",
+        "adjusted_signal": "avoid",
+        "conviction_score": 0.162,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Real Estate",
+        "price": 21.55,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "gate_excluded": [],
+    "plan": {
+      "rules": [
+        "Universe: only strong_buy / buy names from the latest screen.",
+        "Timing filter: names with timing_signal=wait are excluded from new buys.",
+        "Conviction floor: min_conviction=0.00.",
+        "Sector cap: disabled.",
+        "Ranking: highest conviction_score first, keep at most 120 names.",
+        "Sizing: equal-weight sleeves of current NAV after exits; buys limited by remaining cash.",
+        "Costs: buy 0.03% / sell 0.03% (legacy symmetric slot 0.03%).",
+        "Hold buffer: full exit only after 2 consecutive rebalance(s) outside the target set.",
+        "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
+        "Dust guard: skip trim/top-up adjustments below \u00a310."
+      ],
+      "nav": 989.53,
+      "cash": 0.0,
+      "max_positions": 120,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "skip_timing_wait": true,
+      "use_momentum_grace": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false,
+      "min_rebalance_notional_gbp": 10.0,
+      "target_sleeve_value": 247.37,
+      "targets": [
+        {
+          "ticker": "OMV.VI",
+          "name": "OMV Aktiengesellschaft",
+          "signal": "strong_buy",
+          "conviction_score": 0.6909000000000001,
+          "price": 67.9
+        },
+        {
+          "ticker": "ANDR.VI",
+          "name": "Andritz AG",
+          "signal": "buy",
+          "conviction_score": 0.562,
+          "price": 79.3
+        },
+        {
+          "ticker": "VOE.VI",
+          "name": "Voestalpine AG",
+          "signal": "buy",
+          "conviction_score": 0.5494,
+          "price": 33.78
+        },
+        {
+          "ticker": "STR.VI",
+          "name": "Strabag SE",
+          "signal": "buy",
+          "conviction_score": 0.46249999999999997,
+          "price": 106.4
+        }
+      ],
+      "anticipated_exits": [
+        {
+          "action": "sell",
+          "ticker": "CAI.VI",
+          "name": "CA Immobilien Anlagen AG",
+          "reason": "No longer in the top conviction target set",
+          "shares": 9.043045,
+          "price": 21.55,
+          "value": 194.88
+        }
+      ],
+      "anticipated_grace_holds": [],
+      "anticipated_trims": [],
+      "anticipated_buys": [
+        {
+          "action": "buy",
+          "ticker": "OMV.VI",
+          "name": "OMV Aktiengesellschaft",
+          "reason": "Top-up to equal weight",
+          "value": 41.86,
+          "price": 67.9,
+          "target_value": 247.37,
+          "conviction_score": 0.6909000000000001,
+          "signal": "strong_buy"
+        },
+        {
+          "action": "buy",
+          "ticker": "ANDR.VI",
+          "name": "Andritz AG",
+          "reason": "Top-up to equal weight",
+          "value": 52.42,
+          "price": 79.3,
+          "target_value": 247.37,
+          "conviction_score": 0.562,
+          "signal": "buy"
+        },
+        {
+          "action": "buy",
+          "ticker": "VOE.VI",
+          "name": "Voestalpine AG",
+          "reason": "Top-up to equal weight",
+          "value": 57.88,
+          "price": 33.78,
+          "target_value": 247.37,
+          "conviction_score": 0.5494,
+          "signal": "buy"
+        },
+        {
+          "action": "buy",
+          "ticker": "STR.VI",
+          "name": "Strabag SE",
+          "reason": "Top-up to equal weight",
+          "value": 42.67,
+          "price": 106.4,
+          "target_value": 247.37,
+          "conviction_score": 0.46249999999999997,
+          "signal": "buy"
+        }
+      ],
+      "anticipated_holds": [],
+      "skipped": [],
+      "waitlisted": [],
+      "summary": "Next rebalance would target 4 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 4 buy(s)."
+    },
+    "trades": [
+      {
+        "id": "010898a0-6d23-4f76-969e-a246f7fe85f8",
+        "fund_id": "491a3640-b3a1-4908-9e17-5c07f25ec1a2",
+        "acted_at": "2026-11-29T07:03:32.016320+00:00",
+        "ticker": "OMV.VI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.230723,
+        "price": 67.9,
+        "gross": 15.67,
+        "cost": 0.0,
+        "net_cash": -15.67,
+        "note": "Automated buy",
+        "name": "OMV Aktiengesellschaft"
+      }
+    ],
+    "nav_before": 989.54,
+    "cash_before": 15.67,
+    "contributed_capital_before": 1000.0,
+    "holdings_before": [
+      {
+        "ticker": "STR.VI",
+        "shares": 1.923866,
+        "avg_cost": 101.3479,
+        "sector": "Industrials",
+        "name": "Strabag SE",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "CAI.VI",
+        "shares": 9.043045,
+        "avg_cost": 21.3159,
+        "sector": "Real Estate",
+        "name": "CA Immobilien Anlagen AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "OMV.VI",
+        "shares": 2.795941,
+        "avg_cost": 72.5305,
+        "sector": "Energy",
+        "name": "OMV Aktiengesellschaft",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "VOE.VI",
+        "shares": 5.609541,
+        "avg_cost": 37.9562,
+        "sector": "Basic Materials",
+        "name": "Voestalpine AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "ANDR.VI",
+        "shares": 2.458459,
+        "avg_cost": 83.4,
+        "sector": "Industrials",
+        "name": "Andritz AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_before": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "nav_after": 989.53,
+    "cash_after": 0.0,
+    "holdings_after": [
+      {
+        "ticker": "STR.VI",
+        "shares": 1.923866,
+        "avg_cost": 101.3479,
+        "sector": "Industrials",
+        "name": "Strabag SE",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "CAI.VI",
+        "shares": 9.043045,
+        "avg_cost": 21.3159,
+        "sector": "Real Estate",
+        "name": "CA Immobilien Anlagen AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "OMV.VI",
+        "shares": 3.026664,
+        "avg_cost": 72.1775,
+        "sector": "Energy",
+        "name": "OMV Aktiengesellschaft",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "VOE.VI",
+        "shares": 5.609541,
+        "avg_cost": 37.9562,
+        "sector": "Basic Materials",
+        "name": "Voestalpine AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "ANDR.VI",
+        "shares": 2.458459,
+        "avg_cost": 83.4,
+        "sector": "Industrials",
+        "name": "Andritz AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_after": {
+      "exit_streak": {
+        "CAI.VI": 1
+      },
+      "reentry_cooldown": {}
+    },
+    "llm_agree_veto_shadow": {
+      "observe_only": true,
+      "influences_live": false,
+      "judge_backend": "llm",
+      "judge_spec_id": "llm.v1",
+      "parent_spec_id": "heuristic.v1",
+      "verdict_counts": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      },
+      "cards": [
+        {
+          "ticker": "OMV.VI",
+          "name": "OMV Aktiengesellschaft",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "agree",
+          "reasons": [
+            "Effective screen_signal is strong_buy with conviction_rank 1 and rank_drop 0 versus entry_rank 1, so capacity-bump sell veto logic does not apply to this buy.",
+            "still_buyish is true, research_verdict is accumulate, overlay_bound is true, and conviction_score ~0.69 support agreeing with the automated buy into the buyish cohort.",
+            "fcf_basis_overlay is false, so no cited FCF overlay binding that would argue against entry on supplied evidence."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "strong_buy"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 1
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 1
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "accumulate"
+            },
+            {
+              "kind": "conviction_score",
+              "source": "candidates",
+              "detail": "Conviction score at decision time",
+              "value": 0.6909000000000001
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": true
+            },
+            {
+              "kind": "fcf_basis_overlay",
+              "source": "candidates",
+              "detail": "FCF basis overlay flag bound on the live report at decision time",
+              "value": false
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level_native",
+          "logged_at": "2026-11-29T07:03:32.016320+00:00",
+          "proposal_id": "buy_tier_level_native:OMV.VI:buy:2026-11-29T07:03:32.016320+00:00",
+          "meta": {
+            "still_buyish": true,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "accumulate",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "agree",
+              "reasons": [
+                "Buy into buyish target set \u2014 agree with algo selection."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        }
+      ]
+    }
   }
 ]

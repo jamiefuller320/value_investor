@@ -1,16 +1,16 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `momentum_grace` · updated 2026-11-27T07:38:36.276577+00:00
+Track: `momentum_grace` · updated 2026-11-29T07:05:04.882790+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 5 (20% count, 19% NAV)
+- Losers: **1** / 5 (20% count, 20% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
 
-### UMI.BR — intact / hold_tolerate (-11.5%)
+### UMI.BR — intact / hold_tolerate (-5.8%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
@@ -18,30 +18,30 @@ Track: `momentum_grace` · updated 2026-11-27T07:38:36.276577+00:00
 - data_quality 1.00
 - conviction 94%
 
-### BOL.ST — intact / hold_tolerate (-0.7%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 69%
-
-### EG7.IR — intact / hold_tolerate (-0.3%)
+### EG7.IR — intact / hold_tolerate (-2.1%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 74%
+- conviction 75%
 
-### C5H.IR — intact / hold_tolerate (+0.9%)
+### DTE.DE — intact / hold_tolerate (+0.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 76%
+- conviction 75%
 
-### AD.AS — intact / hold_tolerate (+4.4%)
+### AD.AS — intact / hold_tolerate (+5.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 86%
+
+### C5H.IR — intact / hold_tolerate (+5.2%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 76%

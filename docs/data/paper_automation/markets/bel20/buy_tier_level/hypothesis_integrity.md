@@ -1,17 +1,16 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-27T07:37:08.489554+00:00
+Track: `buy_tier_level` · updated 2026-11-29T07:03:01.836313+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 1 (100% count, 100% NAV)
-- Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
-- Balancing hint: `hold_intact_review_selection`
+- Losers: **0** / 1 (0% count, 0% NAV)
+- Tolerance: count ≤ 40%, NAV ≤ 35% → within band
+- Balancing hint: `maintain`
 
 ## Holding reviews
 
-### UMI.BR — intact / hold_tolerate (-7.1%)
-- price drawdown alone does not invalidate value thesis
+### UMI.BR — intact / hold_tolerate (-3.6%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

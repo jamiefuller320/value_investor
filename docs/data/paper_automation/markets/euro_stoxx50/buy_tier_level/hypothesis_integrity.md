@@ -1,34 +1,31 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-27T07:35:16.557534+00:00
+Track: `buy_tier_level` · updated 2026-11-29T07:02:09.247814+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 11 (9% count, 9% NAV)
+- Losers: **1** / 10 (10% count, 11% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
 
-### IFX.DE — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
-
-### ENI.MI — intact / hold_tolerate (-9.1%)
+### ENI.MI — intact / hold_tolerate (-6.7%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 78%
+- conviction 79%
 
-### TTE.PA — intact / hold_tolerate (-0.8%)
+### TTE.PA — intact / hold_tolerate (-0.4%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 86%
+- conviction 87%
 
-### DHL.DE — intact / hold_tolerate (-0.6%)
+### DHL.DE — intact / hold_tolerate (+0.4%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -42,17 +39,12 @@ Track: `buy_tier_level` · updated 2026-11-27T07:35:16.557534+00:00
 - data_quality 1.00
 - conviction 86%
 
-### DTE.DE — intact / hold_tolerate (+2.1%)
+### DTE.DE — intact / hold_tolerate (+2.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 66%
-
-### PRX.AS — weakening / watch_review (+2.6%)
-- research verdict caution
-- still buy
-- cheapness family still passes
+- conviction 75%
 
 ### MC.PA — intact / hold_tolerate (+3.3%)
 - still buy
@@ -68,14 +60,21 @@ Track: `buy_tier_level` · updated 2026-11-27T07:35:16.557534+00:00
 - data_quality 1.00
 - conviction 93%
 
-### SGO.PA — intact / hold_tolerate (+6.9%)
+### PRX.AS — weakening / watch_review (+7.0%)
+- left buy tier (hold)
+- research verdict caution
+- conviction 28% below intact floor
+- cheapness family still passes
+- data_quality 1.00
+
+### SGO.PA — intact / hold_tolerate (+7.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 68%
 
-### SAN.PA — intact / hold_tolerate (+14.8%)
+### SAN.PA — intact / hold_tolerate (+13.4%)
 - still buy
 - research accumulate
 - cheapness family still passes

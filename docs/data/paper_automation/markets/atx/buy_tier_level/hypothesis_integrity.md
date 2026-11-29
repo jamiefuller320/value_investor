@@ -1,49 +1,47 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-27T07:37:30.538475+00:00
+Track: `buy_tier_level` · updated 2026-11-29T07:03:28.797205+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **3** / 5 (60% count, 59% NAV)
+- Losers: **2** / 5 (40% count, 40% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `hold_intact_review_selection`
+- Selection feedback:
+  - quality fails more often among losers (50% vs 0%)
 
 ## Holding reviews
 
-### VOE.VI — intact / hold_tolerate (-12.5%)
+### CAI.VI — broken / exit_candidate (+1.1%)
+- screen signal is avoid
+- cheapness lost and not in buy tier
+
+### VOE.VI — intact / hold_tolerate (-11.0%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 54%
+- conviction 55%
 
-### ANDR.VI — intact / hold_tolerate (-7.1%)
-- price drawdown alone does not invalidate value thesis
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 53%
-
-### OMV.VI — intact / hold_tolerate (-6.2%)
+### OMV.VI — intact / hold_tolerate (-5.9%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 68%
+- conviction 69%
 
-### CAI.VI — intact / hold_tolerate (+0.4%)
+### ANDR.VI — intact / hold_tolerate (-4.9%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 53%
+- conviction 56%
 
-### STR.VI — intact / hold_tolerate (+1.6%)
-- still strong_buy
+### STR.VI — intact / hold_tolerate (+5.0%)
+- still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 58%
+- conviction 46%

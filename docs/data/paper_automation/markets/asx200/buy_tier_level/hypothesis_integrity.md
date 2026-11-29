@@ -1,12 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
+Track: `buy_tier_level` · updated 2026-11-29T07:01:09.979097+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **8** / 29 (28% count, 24% NAV)
+- Losers: **8** / 31 (26% count, 23% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
+- Selection feedback:
+  - dividend fails more often among losers (62% vs 26%)
 
 ## Holding reviews
 
@@ -71,7 +73,7 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 54%
+- conviction 53%
 
 ### PRN.AX — intact / hold_tolerate (-3.2%)
 - still buy
@@ -80,12 +82,10 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - data_quality 0.95
 - conviction 38%
 
-### WDS.AX — intact / hold_tolerate (-3.1%)
+### WDS.AX — weakening / watch_review (-3.1%)
+- research verdict caution
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 54%
 
 ### ARB.AX — weakening / watch_review (-2.4%)
 - research verdict caution
@@ -94,7 +94,7 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 
 ### A2M.AX — weakening / watch_review (-2.3%)
 - research verdict caution
-- conviction 27% below intact floor
+- conviction 31% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -121,10 +121,20 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 42%
+- conviction 49%
+
+### CLW.AX — weakening / watch_review (+0.0%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### EBO.AX — weakening / watch_review (+0.0%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
 
 ### PXA.AX — weakening / watch_review (+0.2%)
-- conviction 24% below intact floor
+- conviction 28% below intact floor
 - still buy
 - research accumulate
 
@@ -143,7 +153,7 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 
 ### PLS.AX — weakening / watch_review (+1.5%)
 - research verdict caution
-- conviction 20% below intact floor
+- conviction 24% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -152,12 +162,14 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 48%
+- conviction 49%
 
 ### GMD.AX — weakening / watch_review (+2.7%)
+- left buy tier (hold)
 - research verdict caution
-- still buy
+- conviction 27% below intact floor
 - cheapness family still passes
+- data_quality 0.95
 
 ### ANN.AX — intact / hold_tolerate (+2.8%)
 - still buy
@@ -171,7 +183,7 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 56%
+- conviction 57%
 
 ### RDX.AX — weakening / watch_review (+6.8%)
 - research verdict caution
@@ -183,7 +195,7 @@ Track: `buy_tier_level` · updated 2026-11-27T07:34:33.265557+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.90
-- conviction 59%
+- conviction 58%
 
 ### CYL.AX — intact / hold_tolerate (+8.4%)
 - still buy

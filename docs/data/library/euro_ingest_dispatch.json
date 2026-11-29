@@ -1,11 +1,11 @@
 {
   "market_id": "euro_depth",
   "focus_market": "euro_depth",
-  "mode": "exhausted",
-  "reason": "Ingest avenues exhausted — parked 6 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, UCB.BR); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
+  "mode": "sprint",
+  "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=7, indexed_without_body=5)",
   "ingest_parity_met": false,
-  "ingest_exhausted": true,
-  "ingest_sprint_complete": true,
+  "ingest_exhausted": false,
+  "ingest_sprint_complete": false,
   "parked_tickers": [
     "ACKB.BR",
     "APAM.AS",
@@ -21,15 +21,15 @@
     "need 8 closed exit-shadow episodes (have 0)"
   ],
   "filing_health": {
-    "snapshot_at": "2026-11-28T23:37:50.087975+00:00",
+    "snapshot_at": "2026-11-29T07:07:34.565076+00:00",
     "market_id": "euro_depth",
-    "buy_tier_count": 41,
+    "buy_tier_count": 42,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
-    "thin_body_buy_tier": 5,
-    "indexed_without_body": 2,
+    "thin_body_buy_tier": 7,
+    "indexed_without_body": 5,
     "bodies_min": 1,
-    "bodies_median": 5,
+    "bodies_median": 4.5,
     "bodies_max": 150,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
@@ -40,15 +40,19 @@
       "APAM.AS",
       "BAS.DE",
       "UCB.BR",
-      "DQ7A.IR"
+      "UNA.AS",
+      "DQ7A.IR",
+      "IFX.DE"
     ],
     "indexed_without_body_tickers": [
+      "UCB.BR",
       "ESSITY-B.ST",
-      "UCB.BR"
+      "UNA.AS"
     ],
     "indexed_without_body_by_ticker": {
+      "UCB.BR": 1,
       "ESSITY-B.ST": 1,
-      "UCB.BR": 1
+      "UNA.AS": 3
     },
     "parked_tickers": [
       "ACKB.BR",
@@ -59,28 +63,33 @@
       "UCB.BR"
     ],
     "parked_count": 6,
-    "effective_thin_body_buy_tier": 0,
-    "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 0,
-    "effective_indexed_without_body_tickers": [],
-    "ingest_exhausted": true
+    "effective_thin_body_buy_tier": 2,
+    "effective_thin_body_tickers": [
+      "UNA.AS",
+      "IFX.DE"
+    ],
+    "effective_indexed_without_body": 3,
+    "effective_indexed_without_body_tickers": [
+      "UNA.AS"
+    ],
+    "ingest_exhausted": false
   },
   "filing_gaps": 0,
-  "max_daily_successes": 8,
-  "max_targets": 62,
-  "priority_slot_width": 0,
-  "priority_slot_unfilled": 0,
+  "max_daily_successes": 4,
+  "max_targets": 5,
+  "priority_slot_width": 5,
+  "priority_slot_unfilled": 5,
   "priority_slot_ceiling": 24,
-  "cron_morning": false,
-  "cron_afternoon": false,
-  "cron_midafternoon": false,
-  "cron_evening": false,
+  "cron_morning": true,
+  "cron_afternoon": true,
+  "cron_midafternoon": true,
+  "cron_evening": true,
   "cron_ladder_weekday": true,
   "cron_maintenance": true,
-  "should_run_sprint_ingest": false,
-  "should_run_maintenance_ingest": true,
-  "should_run_ingest": false,
-  "evaluated_at": "2026-11-28T23:37:50.099625+00:00",
+  "should_run_sprint_ingest": true,
+  "should_run_maintenance_ingest": false,
+  "should_run_ingest": true,
+  "evaluated_at": "2026-11-29T07:07:34.581359+00:00",
   "maintenance_markets": [
     "aex",
     "aim",
@@ -89,7 +98,6 @@
     "bel20",
     "cac40",
     "dax",
-    "euro_depth",
     "euro_stoxx50",
     "ftse_mib",
     "ftse_smallcap",
@@ -133,7 +141,9 @@
   "parallel_sprint_status": [],
   "parallel_sprint_2_markets": [],
   "parallel_sprint_2_status": [],
-  "sprint_markets": [],
+  "sprint_markets": [
+    "euro_depth"
+  ],
   "market_queue": [
     "sp500",
     "asx200",
@@ -161,13 +171,13 @@
   "ingest_cascade": {
     "enabled": true,
     "head_market": "euro_depth",
-    "head_at_parity": true,
-    "head_needs_fat_slot": false,
-    "hour_utc": 23,
+    "head_at_parity": false,
+    "head_needs_fat_slot": true,
+    "hour_utc": 7,
     "skip_stream_2_now": false,
-    "stream_1_mode": "full",
-    "stream_2_mode": "full",
-    "reason": "Head euro_depth is at ingest parity — spare streams return to full caps (priority slot may shift on the next focus advance).",
+    "stream_1_mode": "spare",
+    "stream_2_mode": "spare",
+    "reason": "Head euro_depth still has filing gaps; spare width is each strand's unfilled names capped by host budget left and time left.",
     "config": {
       "enabled": true,
       "stream_1_target_fraction": 0.5,
