@@ -44,7 +44,7 @@ DEFAULT_RUNTIME_STATE_PATH = Path("docs/data/library/ingest_cascade_runtime.json
 ROTATION_CURSOR_FILENAME = "ingest_slot_rotation.json"
 BUY_TIER_CURSOR_FILENAME = "catalogue_buy_tier_cursor.json"
 FULL_STREAM_TARGETS = 24
-FULL_STREAM_RUNTIME = 2100.0
+FULL_STREAM_RUNTIME = 4200.0
 MOVE_ON_LIST_DONE = "list_done"
 MOVE_ON_NOTHING_IMPROVES = "nothing_improves"
 # Same floor the per-name hunt uses before it will start another name.

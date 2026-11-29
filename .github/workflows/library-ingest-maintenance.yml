@@ -24,7 +24,7 @@ on:
       max_runtime_seconds:
         description: "Runtime budget per market (seconds)"
         type: string
-        default: "3600"
+        default: "7200"
       max_bodies:
         description: "Max bodies to refetch per ticker"
         type: string
@@ -109,8 +109,9 @@ jobs:
     needs: check
     if: needs.check.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    # Exceeds per-market budget (default 3600s) + setup + commit headroom.
-    timeout-minutes: 120
+    # Exceeds the slot budget (default 7200s) + the 40-minute wait + commit headroom.
+    # 240 minutes is inside the 360-minute GitHub-hosted job limit.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
 
@@ -168,7 +169,7 @@ jobs:
           require_safe max_bodies "${MAX_BODIES:-}" '^[0-9]+$'
           RUNTIME="${MAX_RUNTIME_SECONDS:-}"
           if [ -z "$RUNTIME" ]; then
-            RUNTIME="3600"
+            RUNTIME="7200"
           fi
           HUNT=(
             --lane maintenance

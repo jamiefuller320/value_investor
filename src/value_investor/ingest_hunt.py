@@ -3,8 +3,9 @@
 The FTSE ingest loop already flushes a partial summary when its own runtime
 budget ends, so the workflow can commit. The library sprint and maintenance
 jobs commit once, at the end. A GitHub job timeout before that step drops the
-whole pass. These slices keep the same ceilings (24 names / 2100s on a spare
-stream, 3600s for a maintenance slot, 2400s of waiting) and return after one
+whole pass. These slices keep the same name ceilings (24 on a spare stream) and the
+predecessor wait (2400s). The clocks are 4200s on a spare stream and 7200s
+for a maintenance slot. Each slice returns after one
 name so the workflow can commit what was saved.
 
 Maintenance order is holdings, then strategy-book opens that still need a

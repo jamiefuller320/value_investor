@@ -30,7 +30,7 @@ on:
       max_runtime_seconds:
         description: "Runtime budget per market (seconds)"
         type: string
-        default: "2100"
+        default: "4200"
       max_bodies:
         description: "Max bodies to refetch per ticker"
         type: string
@@ -113,7 +113,9 @@ jobs:
     needs: check
     if: needs.check.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    # Wait (up to 40m) + deepen budget (4200s) + handoff loop + commit.
+    # 220 minutes is inside the 360-minute GitHub-hosted job limit.
+    timeout-minutes: 220
     steps:
       - name: Note job start
         run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
@@ -174,7 +176,7 @@ jobs:
           require_safe max_bodies "${MAX_BODIES:-}" '^[0-9]+$'
           RUNTIME="${MAX_RUNTIME_SECONDS:-}"
           if [ -z "$RUNTIME" ]; then
-            RUNTIME="2100"
+            RUNTIME="4200"
           fi
           TARGETS="${MAX_TARGETS:-24}"
           HUNT=(
@@ -228,10 +230,10 @@ jobs:
         if: steps.wait_head.outputs.idle == 'true'
         run: |
           set -euo pipefail
-          # 6600s is the 110-minute job. Leave 300s so the commit can finish.
+          # 13200s is the 220-minute job. Leave 300s so the commit can finish.
           bash scripts/ingest_hunt_commit.sh \
             --catalogue handoff \
-            --job-seconds 6600 \
+            --job-seconds 13200 \
             --commit-reserve 300 \
             --commit-message "chore: catalogue explorer handoff ingest [skip ci]"
 

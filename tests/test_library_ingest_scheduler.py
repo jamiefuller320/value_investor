@@ -154,7 +154,7 @@ def test_evaluate_scheduler_large_leftover_boosts_spare():
     assert decision.budget_mode == "leftover"
     assert decision.max_runtime_seconds == 1700.0
     assert decision.leftover_granted == 1700.0
-    assert decision.max_targets == 19
+    assert decision.max_targets == 10
 
 
 def test_evaluate_scheduler_peak_hour_fallback_only_when_head_unknown():
@@ -213,7 +213,7 @@ def test_evaluate_scheduler_phase2_release():
     assert released.action == "run"
     assert released.code == "head_released"
     assert released.budget_mode == "full"
-    assert released.max_runtime_seconds == 2100.0
+    assert released.max_runtime_seconds == 4200.0
 
 
 def test_evaluate_scheduler_disabled_uses_dynamic_width_not_fractions():

@@ -70,8 +70,9 @@ def plan_maintenance_slot(
 ) -> dict[str, Any]:
     """Pick this slot's maintenance markets.
 
-    One sequential job at 62 targets / 3600s historically could not finish three
-    books inside ``timeout-minutes: 120``. Crowded rosters therefore rotate a
+    One sequential job at 62 targets historically could not finish three books
+    inside the old 120-minute timeout. The slot budget is now 120 minutes
+    inside ``timeout-minutes: 240``. Crowded rosters therefore rotate a
     bounded number of markets per slot (default **2**, from
     ``maintenance_capacity.json``) at full FTSE volume — see L323 / L454.
     """

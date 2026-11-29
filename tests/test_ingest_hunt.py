@@ -30,8 +30,8 @@ from value_investor.library_maintenance_capacity import load_maintenance_capacit
 
 def test_ceilings_match_the_existing_budgets():
     assert SPRINT_TARGET_CEILING == FULL_STREAM_TARGETS == 24
-    assert SPRINT_RUNTIME_CEILING_SECONDS == FULL_STREAM_RUNTIME == 2100.0
-    assert MAINTENANCE_SLOT_SECONDS == FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS == 3600.0
+    assert SPRINT_RUNTIME_CEILING_SECONDS == FULL_STREAM_RUNTIME == 4200.0
+    assert MAINTENANCE_SLOT_SECONDS == FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS == 7200.0
     assert SPARE_WAIT_SECONDS == DEFAULT_SPARE_WAIT_SECONDS == 2400.0
 
 
@@ -48,21 +48,26 @@ def test_released_head_does_not_raise_the_cap_for_a_short_book():
     assert runtime < 2100.0
 
 
-def test_workflow_ceilings_and_timeouts_are_unchanged():
+def test_workflow_ceilings_and_timeouts_match_the_slot_clocks():
     sprint_1 = Path(".github/workflows/library-ingest-sprint.yml").read_text(encoding="utf-8")
     sprint_2 = Path(".github/workflows/library-ingest-sprint-2.yml").read_text(encoding="utf-8")
     maintenance = Path(".github/workflows/library-ingest-maintenance.yml").read_text(
         encoding="utf-8"
     )
-    assert "timeout-minutes: 110" in sprint_1
-    assert "timeout-minutes: 110" in sprint_2
-    assert "timeout-minutes: 120" in maintenance
+    euro = Path(".github/workflows/euro-ingest-loop.yml").read_text(encoding="utf-8")
+    assert "timeout-minutes: 220" in sprint_1
+    assert "timeout-minutes: 220" in sprint_2
+    assert "timeout-minutes: 240" in maintenance
+    assert "timeout-minutes: 150" in euro
     assert 'MAX_WAIT_SECONDS: "2400"' in sprint_1
     assert 'MAX_WAIT_SECONDS: "2400"' in sprint_2
     assert 'MAX_WAIT_SECONDS: "2400"' in maintenance
-    assert 'RUNTIME="2100"' in sprint_1
-    assert 'RUNTIME="2100"' in sprint_2
-    assert 'RUNTIME="3600"' in maintenance
+    assert 'RUNTIME="4200"' in sprint_1
+    assert 'RUNTIME="4200"' in sprint_2
+    assert 'RUNTIME="7200"' in maintenance
+    assert 'RUNTIME="5400"' in euro
+    assert "--job-seconds 13200" in sprint_1
+    assert "--job-seconds 13200" in sprint_2
     assert "library-ingest-sprint-3" not in sprint_1
     assert "library-ingest-sprint-3" not in sprint_2
     assert "--explore" in sprint_1
