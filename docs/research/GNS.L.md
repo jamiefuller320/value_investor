@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 3 · Updated 2026-11-07T19:37:18.415073+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-11-29T10:53:47.400266+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: FY26 filings still support accumulation, but no new trading disclosure since October and persistent FCF definition gaps keep research only partly aligned with the buy screen.
+Confidence: 0.72
+Rationale: The November AGM trading update modestly supports the buy screen via solid early-year trading and unchanged FY27 guidance, while FCF definition gaps and weaker ABS markets still limit full confirmation.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -23,3 +23,8 @@ News flow is largely commentary on results and outlook; FY27 adjusted PBT is sti
 Since the 18 October verdict, RNS flow is routine only: further buyback transactions, total voting rights at 31 October, and a holdings notification on 5 November.  
 Google News adds no company-specific updates—only an LSE quote page and Simply Wall St analyst commentary.  
 No material change to FY26 outlook or screen inputs in supplied sources.
+
+### 2026-11-29T10:53:47.400266+00:00
+On 18 November the company published an AGM trading update: a solid start to FY27, with adjusted PBT expected in line with consensus and second-half weighted, plus a £3–4m currency headwind and softer ABS trading on low dairy prices.
+The same day brought AGM poll results and a non-executive director appointment; buyback transactions continued through 20 November.
+Google News since 7 November is commentary only (Kalkine on the AGM update, Simply Wall St forecasts).

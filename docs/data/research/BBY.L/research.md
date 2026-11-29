@@ -1,6 +1,6 @@
 # Balfour Beatty plc (BBY.L) — Research memo
 
-_Version 5 · Updated 2026-11-07T19:32:12.385143+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-29T10:33:05.755460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Gammon proceeds and buybacks support the longer-term case, but research is neutral on hold timing with no post-H1 trading RNS and screen FCF/earnings definition gaps still open.
+Confidence: 0.76
+Rationale: 24 Nov RNS upgrades 2026 PFO, revenue and cash outlook, weakening wait-on-fundamentals logic, but hold stays fair on rich screen multiples and lingering FCF/earnings definition noise.
 RiskTags: cyclical, pension, competitive, regulatory, governance, accounting, other
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Press on UK hiring and energy-transition orders was not corroborated by a new tr
 Buybacks continued (RNS 19 Oct, 26 Oct, 2 Nov); 2 Nov total voting rights only—no trading update or results RNS since H1.
 Press cited Birkhill Wood substation selection (23 Oct); not corroborated in company filings this period.
 Gammon sale was disclosed 13 Oct; outlook unchanged in supplied filings since then.
+
+### 2026-11-29T10:33:05.755460+00:00
+RNS 24 Nov trading update: 2026 PFO from continuing businesses guided 20–25% ahead of FY2025, revenue ~10% higher, average monthly net cash towards top of £1.5–£1.7bn; momentum into 2027 cited.  
+Buybacks continued (RNS 9, 16, 23 Nov; programme VWAP ~825–828p); update notes c£270m returned in 2026 and further buybacks planned for 2027.  
+Screen remains hold on neutral timing; filing-aligned FCF vs screen TTM and statutory/adjusted earnings growth divergence unchanged in supplied screen data.

@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 8 · Updated 2026-11-25T04:54:57.427459+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-28T03:57:59.982662+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Strong-buy screen fits filing-backed quality/GARP, but the three-way FCF gap and missing interim P&L/cash in extracts still block full alignment with the screen until half-year figures are reconciled.
+Confidence: 0.67
+Rationale: Research partly confirms buy: on-file GARP fits the screen, but the empty 28 Nov news batch, unresolved three-way FCF gap and missing interim P&L extract keep conviction below full quant alignment.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -48,3 +48,68 @@ The 12 Nov half-year report remains indexed with a body; interim P&L/cash is sti
 No material change since the 21:55 UTC refresh: **strong_buy** screen and the three-way FCF gap (£35M filing / £6M screen TTM / company-adj $22.3M) are unchanged.  
 The 04:54 news batch has **no articles**—no new RNS or headlines.  
 The 12 Nov half-year report remains indexed; interim P&L/cash is still absent from the financials extract.
+
+### 2026-11-25T18:12:04.873493+00:00
+Quant screen eased to **buy** (deteriorating trend); FCF basis mismatch unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).
+The 18:11 news batch has **no articles** since the 04:54 UTC run—no new RNS.
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-25T21:56:53.163355+00:00
+No material change since the 18:12 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 21:56 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-26T01:36:52.005470+00:00
+No material change since the 21:56 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 01:36 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-26T04:08:31.215584+00:00
+No material change since the 01:36 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 04:08 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-26T18:17:10.555972+00:00
+No material change since the 04:08 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 18:16 news batch has **no articles**—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-26T21:57:20.375338+00:00
+No material change since the 18:17 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 21:56 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-27T01:39:48.902468+00:00
+No material change since the 21:57 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap (filing £35M / screen TTM £38.7M / company-adj $22.3M) are unchanged.  
+The 01:39 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-27T02:34:52.838062+00:00
+Quant screen is **strong_buy** again (improving trend); the three-way FCF gap is unchanged (filing £35M / screen TTM £6.0M / company-adj $22.3M).
+The 02:34 UTC news batch has **no articles** since the 01:39 run—no new RNS.
+The 12 Nov half-year report stays indexed; interim P&L is still missing from the financials extract.
+
+### 2026-11-27T04:12:21.133140+00:00
+Since the 02:34 UTC run the quant screen is **buy** again (deteriorating trend); the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 04:11 news batch has **no articles**—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-27T18:14:02.613836+00:00
+No material change since the 04:12 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap are unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 18:13 news batch has **no articles**—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-27T22:08:43.218588+00:00
+No material change since the 18:14 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap are unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:06 news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-28T01:15:54.419763+00:00
+No material change since the 22:08 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap are unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 01:15 UTC news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.
+
+### 2026-11-28T03:57:59.982662+00:00
+No material change since the 01:15 UTC refresh: **buy** screen (deteriorating trend) and the three-way FCF gap are unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 03:57 UTC news batch has **no articles** since then—no new RNS or headlines.  
+The 12 Nov half-year report remains indexed; interim P&L is still absent from the financials extract.

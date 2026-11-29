@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T07:50:05.480104+00:00",
+  "generated_at": "2026-11-29T11:04:45.579320+00:00",
   "overall": "active",
   "headline": "Agent lane active.",
   "merge_lane": {
@@ -21,28 +21,28 @@
     "should_dispatch": true,
     "pause_active": false,
     "traffic_pause_active": false,
-    "attention_parked_count": 0,
-    "open_count": 1,
+    "attention_parked_count": 1,
+    "open_count": 5,
     "pr_open_count": 0,
-    "dispatch_eligible_count": 1,
+    "dispatch_eligible_count": 5,
     "blocked_task_count": 0,
-    "next_task_id": "eng-20261129-01",
-    "reason": "queue ready — dispatch next open task",
-    "detail": "queue ready — dispatch next open task"
+    "next_task_id": "eng-20261129-02",
+    "reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)",
+    "detail": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
   },
   "queue_clearing": {
     "pause_active": false,
     "attention_parked_count": 0,
-    "evaluated_at": "2026-11-29T07:50:03.262330+00:00"
+    "evaluated_at": "2026-11-29T02:40:50.129916+00:00"
   },
   "traffic_control": {
     "pause_active": false,
     "stuck_pr_count": 0,
     "pause_reasons": [],
-    "evaluated_at": "2026-11-29T07:50:03.588753+00:00"
+    "evaluated_at": "2026-11-29T02:36:31.642765+00:00"
   },
   "ops_monitor": {
-    "run_at": "2026-11-29T07:47:07.108637+00:00",
+    "run_at": "2026-11-29T02:32:27.446735+00:00",
     "overall": "warn",
     "should_dispatch_engineering": true
   },
@@ -235,16 +235,16 @@
   "library_stall_parks": [],
   "observe_utilization": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:04.770469+00:00",
+    "generated_at": "2026-11-29T11:04:45.441076+00:00",
     "observe_only": true,
-    "headline": "2 warn instrument(s); trajectory worsening on 1.",
+    "headline": "2 observe utilization warn(s) — cohorts need attention.",
     "surface_freshness": "fresh",
-    "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
+    "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
     "warn_instrument_count": 2,
     "trajectory_summary": {
-      "improving": 1,
-      "worsening": 1,
-      "flat": 6,
+      "improving": 0,
+      "worsening": 0,
+      "flat": 8,
       "unknown": 0,
       "history_points": 28,
       "note": "Deltas vs prior dashboard cycle (warn/gap counts; lower is better). Raw instrument stores commit with ops-monitor (L460)."
@@ -257,17 +257,17 @@
         "observe_only": true,
         "warn_active": true,
         "severity": "warn",
-        "finding_summary": "2 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across aim, nasdaq100: nasdaq100/CEG (no_index, 175.79h since flip), aim/POLR.L (no_key_bodies, 55.79h since flip). Blocking: no_index=1, no_key_bodies=1.",
+        "finding_summary": "2 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across aim, nasdaq100: nasdaq100/CEG (no_index, 170.54h since flip), aim/POLR.L (no_key_bodies, 50.54h since flip). Blocking: no_index=1, no_key_bodies=1.",
         "metrics": {
           "warn_not_usable": 2,
-          "open_not_usable": 11,
-          "cohort_count": 144,
-          "usable_in_window": 133,
+          "open_not_usable": 10,
+          "cohort_count": 145,
+          "usable_in_window": 135,
           "market_count": 23,
           "blocking_stage_counts": {
             "no_accumulate_verdict": 8,
             "no_index": 1,
-            "no_key_bodies": 2
+            "no_key_bodies": 1
           },
           "sibling_home_open_count": 1,
           "true_no_memo_open_count": 0,
@@ -278,7 +278,7 @@
               "blocking_stage": "no_index",
               "has_memo": true,
               "memo_home_market": "sp500",
-              "hours_since_flip": 175.79
+              "hours_since_flip": 170.54
             },
             {
               "ticker": "POLR.L",
@@ -286,7 +286,7 @@
               "blocking_stage": "no_key_bodies",
               "has_memo": true,
               "memo_home_market": "aim",
-              "hours_since_flip": 55.79
+              "hours_since_flip": 50.54
             }
           ]
         },
@@ -296,18 +296,18 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.1h ago.",
-          "as_of": "2026-11-29T07:47:09.932886+00:00",
-          "age_hours": 0.05,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:32:30.706647+00:00",
+          "age_hours": 8.54,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
         "trajectory": {
-          "delta": -1,
-          "direction": "improving",
-          "label": "Better since last cycle",
-          "prior_value": 3,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "delta": 0,
+          "direction": "flat",
+          "label": "Unchanged vs last cycle",
+          "prior_value": 2,
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -338,18 +338,18 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:29.792139+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:32:56.327234+00:00",
+          "age_hours": 8.53,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
         "trajectory": {
-          "delta": 6,
-          "direction": "worsening",
-          "label": "Worse since last cycle",
-          "prior_value": 9,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "delta": 0,
+          "direction": "flat",
+          "label": "Unchanged vs last cycle",
+          "prior_value": 15,
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -512,9 +512,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:30.237558+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:32:56.935999+00:00",
+          "age_hours": 8.53,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -523,7 +523,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 17,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -548,9 +548,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:30.429742+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:32:57.174605+00:00",
+          "age_hours": 8.53,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -559,7 +559,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 0,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -572,7 +572,7 @@
         "finding_summary": null,
         "metrics": {
           "market_count": 23,
-          "open_count": 1624,
+          "open_count": 1606,
           "closed_count": 0,
           "first_episode_closed_count": 0,
           "source_records_missing_market_id": 0,
@@ -584,9 +584,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:30.435837+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:32:57.177744+00:00",
+          "age_hours": 8.53,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -595,7 +595,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 0,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -659,9 +659,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:47.877311+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:33:26.434876+00:00",
+          "age_hours": 8.52,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -671,7 +671,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 50,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -700,9 +700,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:48.096053+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:33:26.707043+00:00",
+          "age_hours": 8.52,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -712,7 +712,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 40,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       },
       {
@@ -805,9 +805,9 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Last refresh 0.0h ago.",
-          "as_of": "2026-11-29T07:47:47.877311+00:00",
-          "age_hours": 0.04,
+          "detail": "Last refresh 8.5h ago.",
+          "as_of": "2026-11-29T02:33:26.434876+00:00",
+          "age_hours": 8.52,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -817,54 +817,11 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 177,
-          "prior_at": "2026-11-28T02:37:17.321839+00:00"
+          "prior_at": "2026-11-29T02:37:13.220946+00:00"
         }
       }
     ],
     "history": [
-      {
-        "at": "2026-11-11T07:53:46.853589+00:00",
-        "buy_tier_flip_lag": {
-          "primary_value": 0,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "decision_input_inventory": {
-          "primary_value": 0,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "universe_filing_archive_miss_rate": {
-          "primary_value": 10,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "shard_nav_fx_warp": {
-          "primary_value": 0,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "combined_tagged_learning": {
-          "primary_value": 0,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "cue_consumer_mft": {
-          "primary_value": 42,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "parallel_timing_lenses": {
-          "primary_value": 48,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        },
-        "lab_learning_progress": {
-          "primary_value": 168,
-          "warn_active": false,
-          "freshness_state": "fresh"
-        }
-      },
       {
         "at": "2026-11-12T02:37:53.774837+00:00",
         "buy_tier_flip_lag": {
@@ -2025,12 +1982,55 @@
           "warn_active": false,
           "freshness_state": "fresh"
         }
+      },
+      {
+        "at": "2026-11-29T11:04:45.441076+00:00",
+        "buy_tier_flip_lag": {
+          "primary_value": 2,
+          "warn_active": true,
+          "freshness_state": "fresh"
+        },
+        "decision_input_inventory": {
+          "primary_value": 15,
+          "warn_active": true,
+          "freshness_state": "fresh"
+        },
+        "universe_filing_archive_miss_rate": {
+          "primary_value": 17,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        },
+        "shard_nav_fx_warp": {
+          "primary_value": 0,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        },
+        "combined_tagged_learning": {
+          "primary_value": 0,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        },
+        "cue_consumer_mft": {
+          "primary_value": 50,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        },
+        "parallel_timing_lenses": {
+          "primary_value": 40,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        },
+        "lab_learning_progress": {
+          "primary_value": 177,
+          "warn_active": false,
+          "freshness_state": "fresh"
+        }
       }
     ]
   },
   "lifecycle_maturity_trajectory": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:04.784264+00:00",
+    "generated_at": "2026-11-29T11:04:45.459221+00:00",
     "observe_only": true,
     "instrument_id": "lifecycle_maturity_trajectory",
     "separation": {
@@ -2046,7 +2046,7 @@
     },
     "headline": "Focus EU depth composite (STOXX50 + periphery) still early-lifecycle-heavy (97% just_bought+growth) — expected for young books; not a heal cue.",
     "surface_freshness": "fresh",
-    "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
+    "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
     "board_generated_at": "2026-11-29T02:36:11.842300+00:00",
     "board_path": "docs/data/lifecycle_board.json",
     "market_count": 23,
@@ -2142,10 +2142,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2154,7 +2154,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 49.21,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2245,10 +2245,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2257,7 +2257,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 96.97,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2348,10 +2348,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2360,7 +2360,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 88.89,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2451,10 +2451,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2463,7 +2463,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2554,10 +2554,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2566,7 +2566,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2657,10 +2657,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2669,7 +2669,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2760,10 +2760,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2772,7 +2772,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2863,10 +2863,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2875,7 +2875,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -2966,10 +2966,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -2978,7 +2978,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3069,10 +3069,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3081,7 +3081,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 90.91,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3172,10 +3172,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3184,7 +3184,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3275,10 +3275,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3287,7 +3287,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 75.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3378,10 +3378,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3390,7 +3390,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3481,10 +3481,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3493,7 +3493,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3584,10 +3584,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3596,7 +3596,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3687,10 +3687,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3699,7 +3699,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3790,10 +3790,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3802,7 +3802,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 90.91,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3893,10 +3893,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -3905,7 +3905,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -3996,10 +3996,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -4008,7 +4008,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -4099,10 +4099,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -4111,7 +4111,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 98.33,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -4202,10 +4202,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -4214,7 +4214,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -4305,10 +4305,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -4317,7 +4317,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": 0,
@@ -4408,10 +4408,10 @@
         "freshness": {
           "state": "fresh",
           "label": "Fresh",
-          "detail": "Board last refresh 5.2h ago.",
+          "detail": "Board last refresh 8.5h ago.",
           "as_of": "2026-11-29T02:36:11.842300+00:00",
-          "store_as_of": "2026-11-29T07:50:04.784264+00:00",
-          "age_hours": 5.23,
+          "store_as_of": "2026-11-29T11:04:45.459221+00:00",
+          "age_hours": 8.48,
           "store_lag_hours": null,
           "stale_after_hours": 30.0
         },
@@ -4420,7 +4420,7 @@
           "direction": "flat",
           "label": "Unchanged vs last cycle",
           "prior_value": 100.0,
-          "prior_at": "2026-11-28T02:36:59.817135+00:00"
+          "prior_at": "2026-11-29T02:36:12.089519+00:00"
         },
         "uw_growth_trajectory": {
           "delta": null,
@@ -4430,216 +4430,6 @@
       }
     ],
     "history": [
-      {
-        "at": "2026-11-09T02:34:54.045942+00:00",
-        "ftse350": {
-          "primary_value": 41.27,
-          "early_share": 0.4127,
-          "uw_rate_growth": 0.6,
-          "uw_rate_held": 0.4444,
-          "median_days_held": 62.0,
-          "held_count": 63,
-          "freshness_state": "fresh"
-        },
-        "euro_depth": {
-          "primary_value": 94.87,
-          "early_share": 0.9487,
-          "uw_rate_growth": 0.3793,
-          "uw_rate_held": 0.3846,
-          "median_days_held": 37.0,
-          "held_count": 39,
-          "freshness_state": "fresh"
-        },
-        "aex": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.25,
-          "median_days_held": 16.5,
-          "held_count": 8,
-          "freshness_state": "fresh"
-        },
-        "aim": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.75,
-          "uw_rate_held": 0.7857,
-          "median_days_held": 44.0,
-          "held_count": 14,
-          "freshness_state": "fresh"
-        },
-        "asx200": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.5652,
-          "uw_rate_held": 0.4483,
-          "median_days_held": 51.0,
-          "held_count": 29,
-          "freshness_state": "fresh"
-        },
-        "atx": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.3333,
-          "median_days_held": 12.0,
-          "held_count": 3,
-          "freshness_state": "fresh"
-        },
-        "bel20": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.5,
-          "uw_rate_held": 0.5,
-          "median_days_held": 39.0,
-          "held_count": 2,
-          "freshness_state": "fresh"
-        },
-        "cac40": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0909,
-          "uw_rate_held": 0.0909,
-          "median_days_held": 32.0,
-          "held_count": 11,
-          "freshness_state": "fresh"
-        },
-        "dax": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.3333,
-          "median_days_held": 12.0,
-          "held_count": 3,
-          "freshness_state": "fresh"
-        },
-        "euro_stoxx50": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.25,
-          "uw_rate_held": 0.3333,
-          "median_days_held": 32.0,
-          "held_count": 9,
-          "freshness_state": "fresh"
-        },
-        "ftse_mib": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.5,
-          "uw_rate_held": 0.1429,
-          "median_days_held": 12.0,
-          "held_count": 7,
-          "freshness_state": "fresh"
-        },
-        "ftse_smallcap": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 1.0,
-          "uw_rate_held": 0.3333,
-          "median_days_held": 0.0,
-          "held_count": 3,
-          "freshness_state": "fresh"
-        },
-        "hang_seng": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.25,
-          "uw_rate_held": 0.2143,
-          "median_days_held": 31.0,
-          "held_count": 14,
-          "freshness_state": "fresh"
-        },
-        "ibex35": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.0,
-          "median_days_held": 15.5,
-          "held_count": 2,
-          "freshness_state": "fresh"
-        },
-        "iseq20": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.5,
-          "uw_rate_held": 0.6667,
-          "median_days_held": 33.0,
-          "held_count": 3,
-          "freshness_state": "fresh"
-        },
-        "nasdaq100": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.4815,
-          "uw_rate_held": 0.5143,
-          "median_days_held": 51.0,
-          "held_count": 35,
-          "freshness_state": "fresh"
-        },
-        "omxs30": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.4,
-          "uw_rate_held": 0.4,
-          "median_days_held": 32.0,
-          "held_count": 10,
-          "freshness_state": "fresh"
-        },
-        "psi20": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": null,
-          "uw_rate_held": 1.0,
-          "median_days_held": 10.0,
-          "held_count": 1,
-          "freshness_state": "fresh"
-        },
-        "smi": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.3333,
-          "uw_rate_held": 0.4,
-          "median_days_held": 34.0,
-          "held_count": 5,
-          "freshness_state": "fresh"
-        },
-        "sp500": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.5,
-          "uw_rate_held": 0.4625,
-          "median_days_held": 16.0,
-          "held_count": 120,
-          "freshness_state": "fresh"
-        },
-        "sti": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.25,
-          "median_days_held": 4.0,
-          "held_count": 4,
-          "freshness_state": "fresh"
-        },
-        "tsx60": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.3333,
-          "uw_rate_held": 0.3333,
-          "median_days_held": 58.0,
-          "held_count": 12,
-          "freshness_state": "fresh"
-        },
-        "us_adr_asia": {
-          "primary_value": 100.0,
-          "early_share": 1.0,
-          "uw_rate_growth": 0.0,
-          "uw_rate_held": 0.0,
-          "median_days_held": 23.0,
-          "held_count": 2,
-          "freshness_state": "fresh"
-        }
-      },
       {
         "at": "2026-11-09T07:51:04.300762+00:00",
         "ftse350": {
@@ -10309,12 +10099,222 @@
           "held_count": 2,
           "freshness_state": "fresh"
         }
+      },
+      {
+        "at": "2026-11-29T11:04:45.459221+00:00",
+        "ftse350": {
+          "primary_value": 49.21,
+          "early_share": 0.4921,
+          "uw_rate_growth": 0.5484,
+          "uw_rate_held": 0.5079,
+          "median_days_held": 82.0,
+          "held_count": 63,
+          "freshness_state": "fresh"
+        },
+        "euro_depth": {
+          "primary_value": 96.97,
+          "early_share": 0.9697,
+          "uw_rate_growth": 0.4231,
+          "uw_rate_held": 0.4848,
+          "median_days_held": 52.0,
+          "held_count": 33,
+          "freshness_state": "fresh"
+        },
+        "aex": {
+          "primary_value": 88.89,
+          "early_share": 0.8889,
+          "uw_rate_growth": 0.3333,
+          "uw_rate_held": 0.4444,
+          "median_days_held": 12.0,
+          "held_count": 9,
+          "freshness_state": "fresh"
+        },
+        "aim": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 1.0,
+          "uw_rate_held": 0.7778,
+          "median_days_held": 28.0,
+          "held_count": 18,
+          "freshness_state": "fresh"
+        },
+        "asx200": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.6471,
+          "uw_rate_held": 0.5517,
+          "median_days_held": 27.0,
+          "held_count": 29,
+          "freshness_state": "fresh"
+        },
+        "atx": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.5,
+          "uw_rate_held": 0.6,
+          "median_days_held": 16.0,
+          "held_count": 5,
+          "freshness_state": "fresh"
+        },
+        "bel20": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 1.0,
+          "uw_rate_held": 1.0,
+          "median_days_held": 59.0,
+          "held_count": 1,
+          "freshness_state": "fresh"
+        },
+        "cac40": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.2727,
+          "uw_rate_held": 0.2857,
+          "median_days_held": 52.0,
+          "held_count": 14,
+          "freshness_state": "fresh"
+        },
+        "dax": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 1.0,
+          "uw_rate_held": 0.5,
+          "median_days_held": 9.5,
+          "held_count": 4,
+          "freshness_state": "fresh"
+        },
+        "euro_stoxx50": {
+          "primary_value": 90.91,
+          "early_share": 0.9091,
+          "uw_rate_growth": 0.4286,
+          "uw_rate_held": 0.2727,
+          "median_days_held": 52.0,
+          "held_count": 11,
+          "freshness_state": "fresh"
+        },
+        "ftse_mib": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.75,
+          "uw_rate_held": 0.6667,
+          "median_days_held": 30.0,
+          "held_count": 6,
+          "freshness_state": "fresh"
+        },
+        "ftse_smallcap": {
+          "primary_value": 75.0,
+          "early_share": 0.75,
+          "uw_rate_growth": 1.0,
+          "uw_rate_held": 0.75,
+          "median_days_held": 12.0,
+          "held_count": 4,
+          "freshness_state": "fresh"
+        },
+        "hang_seng": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.5833,
+          "uw_rate_held": 0.5,
+          "median_days_held": 51.0,
+          "held_count": 14,
+          "freshness_state": "fresh"
+        },
+        "ibex35": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.0,
+          "uw_rate_held": 0.6667,
+          "median_days_held": 12.0,
+          "held_count": 3,
+          "freshness_state": "fresh"
+        },
+        "iseq20": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.0,
+          "uw_rate_held": 0.3333,
+          "median_days_held": 8.0,
+          "held_count": 3,
+          "freshness_state": "fresh"
+        },
+        "nasdaq100": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.6957,
+          "uw_rate_held": 0.5556,
+          "median_days_held": 31.0,
+          "held_count": 36,
+          "freshness_state": "fresh"
+        },
+        "omxs30": {
+          "primary_value": 90.91,
+          "early_share": 0.9091,
+          "uw_rate_growth": 0.4286,
+          "uw_rate_held": 0.3636,
+          "median_days_held": 52.0,
+          "held_count": 11,
+          "freshness_state": "fresh"
+        },
+        "psi20": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 1.0,
+          "uw_rate_held": 1.0,
+          "median_days_held": 30.0,
+          "held_count": 1,
+          "freshness_state": "fresh"
+        },
+        "smi": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.25,
+          "uw_rate_held": 0.2,
+          "median_days_held": 54.0,
+          "held_count": 5,
+          "freshness_state": "fresh"
+        },
+        "sp500": {
+          "primary_value": 98.33,
+          "early_share": 0.9833,
+          "uw_rate_growth": 0.75,
+          "uw_rate_held": 0.5584,
+          "median_days_held": 21.0,
+          "held_count": 120,
+          "freshness_state": "fresh"
+        },
+        "sti": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.6667,
+          "uw_rate_held": 0.8333,
+          "median_days_held": 18.0,
+          "held_count": 6,
+          "freshness_state": "fresh"
+        },
+        "tsx60": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": 0.25,
+          "uw_rate_held": 0.2,
+          "median_days_held": 62.0,
+          "held_count": 10,
+          "freshness_state": "fresh"
+        },
+        "us_adr_asia": {
+          "primary_value": 100.0,
+          "early_share": 1.0,
+          "uw_rate_growth": null,
+          "uw_rate_held": 0.0,
+          "median_days_held": 6.5,
+          "held_count": 2,
+          "freshness_state": "fresh"
+        }
       }
     ]
   },
   "n200_pipeline_health": {
     "schema_version": 2,
-    "generated_at": "2026-11-29T07:50:04.801415+00:00",
+    "generated_at": "2026-11-29T11:04:45.497717+00:00",
     "observe_only": true,
     "influences_live": false,
     "not_alpha_signal": true,
@@ -10324,7 +10324,7 @@
     "headline": "N200 pipeline functioning — phase 7.25/5.0 entries/week (floor met); volume gate met (116 ep / 16 wk); entry lever win, exit lever lose.",
     "disclaimer": "Phase floor, sample-thickness volume gate, and per-lever scoreboards measure factory mechanism / lever quality — not alpha or capital readiness (F8). Alone-path interestingness is separate Push/checklist heat. Lever wins are independent of path P&L. Observe-only.",
     "store_present": true,
-    "store_generated_at": "2026-11-29T07:47:59.406882+00:00",
+    "store_generated_at": "2026-11-29T02:33:43.640384+00:00",
     "phase": {
       "entries_per_week": 7.25,
       "floor": 5.0,
@@ -10371,9 +10371,9 @@
     "freshness": {
       "state": "fresh",
       "label": "Fresh",
-      "detail": "Last refresh 0.0h ago.",
-      "as_of": "2026-11-29T07:47:59.406882+00:00",
-      "age_hours": 0.03,
+      "detail": "Last refresh 8.5h ago.",
+      "as_of": "2026-11-29T02:33:43.640384+00:00",
+      "age_hours": 8.52,
       "store_lag_hours": null,
       "stale_after_hours": 30.0
     },
@@ -10381,14 +10381,14 @@
       "functioning": true,
       "ops_check_ok": true,
       "ops_finding_present": true,
-      "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
-      "detail": "Observe refresh path looks alive. Ops finding: N200 tech-timing observe refreshed Last refresh 0.0h ago. Entry lever win; exit lever lose (fair costs; independent of path P&L)."
+      "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
+      "detail": "Observe refresh path looks alive. Ops finding: N200 tech-timing observe refreshed Last refresh 8.5h ago. Entry lever win; exit lever lose (fair costs; independent of path P&L)."
     },
     "ops_doc": "docs/ops/n200-tech-timing-observe.md"
   },
   "n201_pipeline_health": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:04.802269+00:00",
+    "generated_at": "2026-11-29T11:04:45.499296+00:00",
     "observe_only": true,
     "influences_live": false,
     "not_alpha_signal": true,
@@ -10397,19 +10397,19 @@
     "launch_queue_waiter": true,
     "registration_id": "strand-c-short-horizon-value-mom-v0",
     "deferred_id": "N201",
-    "headline": "N201 pipeline functioning — phase 10.526/8.0 entries/week; volume met (200 ep / 19 wk); smooth_ret_cohort_median=0.019836.",
+    "headline": "N201 pipeline functioning — phase 11.111/8.0 entries/week; volume met (200 ep / 18 wk); smooth_ret_cohort_median=0.019836.",
     "disclaimer": "Phase floor and sample-thickness volume gate measure factory mechanism throughput — not alpha or capital readiness (F8). Alone-path interestingness is separate Push/checklist heat. Fixed-stake episode % is independent of fund NAV. Observe-only.",
     "store_present": true,
-    "store_generated_at": "2026-11-29T07:49:23.158654+00:00",
+    "store_generated_at": "2026-11-29T02:35:42.477998+00:00",
     "phase": {
-      "entries_per_week": 10.526,
+      "entries_per_week": 11.111,
       "floor": 8.0,
       "floor_met": true
     },
     "volume_gate": {
       "met": true,
       "episodes": 200,
-      "weeks": 19,
+      "weeks": 18,
       "min_episodes": 48,
       "min_weeks": 8,
       "role": "sample_thickness_pipeline_badge"
@@ -10437,9 +10437,9 @@
     "freshness": {
       "state": "fresh",
       "label": "Fresh",
-      "detail": "Last refresh 0.0h ago.",
-      "as_of": "2026-11-29T07:49:23.158654+00:00",
-      "age_hours": 0.01,
+      "detail": "Last refresh 8.5h ago.",
+      "as_of": "2026-11-29T02:35:42.477998+00:00",
+      "age_hours": 8.48,
       "store_lag_hours": null,
       "stale_after_hours": 30.0
     },
@@ -10447,14 +10447,14 @@
       "functioning": true,
       "ops_check_ok": true,
       "ops_finding_present": true,
-      "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
-      "detail": "Ops finding: N201 value-mom observe refreshed Last refresh 0.0h ago."
+      "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
+      "detail": "Ops finding: N201 value-mom observe refreshed Last refresh 8.5h ago."
     },
     "ops_doc": "docs/ops/n201-value-mom-observe.md"
   },
   "n210_pipeline_health": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:04.803383+00:00",
+    "generated_at": "2026-11-29T11:04:45.502414+00:00",
     "observe_only": true,
     "influences_live": false,
     "not_alpha_signal": true,
@@ -10468,7 +10468,7 @@
     "headline": "N210 pipeline functioning — phase 0.438/8.0 entries/week; volume not met (7 ep / 16 wk; open=2); smooth_ret_cohort_median=0.026937.",
     "disclaimer": "Phase floor and sample-thickness volume gate measure factory mechanism throughput — not alpha or capital readiness (F8). Alone-path interestingness is separate Push/checklist heat. Fixed-stake episode % is independent of fund NAV. Open episodes with 0 completed is honest thin-marks state while the walker runs. Observe-only; never assessment primary crown; matched-30 pots untouched.",
     "store_present": true,
-    "store_generated_at": "2026-11-29T07:49:23.448198+00:00",
+    "store_generated_at": "2026-11-29T02:35:42.807445+00:00",
     "pipeline_status": "episode_walker_active",
     "stub_gone": true,
     "walker_active": true,
@@ -10518,9 +10518,9 @@
     "freshness": {
       "state": "fresh",
       "label": "Fresh",
-      "detail": "Last refresh 0.0h ago.",
-      "as_of": "2026-11-29T07:49:23.448198+00:00",
-      "age_hours": 0.01,
+      "detail": "Last refresh 8.5h ago.",
+      "as_of": "2026-11-29T02:35:42.807445+00:00",
+      "age_hours": 8.48,
       "store_lag_hours": null,
       "stale_after_hours": 30.0
     },
@@ -10528,14 +10528,14 @@
       "functioning": true,
       "ops_check_ok": true,
       "ops_finding_present": true,
-      "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
-      "detail": "Ops finding: N210 AI-judgment observe refreshed Last refresh 0.0h ago."
+      "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
+      "detail": "Ops finding: N210 AI-judgment observe refreshed Last refresh 8.5h ago."
     },
     "ops_doc": "docs/ops/n210-ai-judgment-observe.md"
   },
   "n206_pipeline_health": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:04.803684+00:00",
+    "generated_at": "2026-11-29T11:04:45.503618+00:00",
     "observe_only": true,
     "influences_live": false,
     "not_alpha_signal": true,
@@ -10547,19 +10547,19 @@
     "data_deepen_requested": false,
     "registration_id": "strand-d-plain-ey-identity-v0",
     "deferred_id": "N206",
-    "headline": "N206 pipeline functioning — phase 16.684/8.0 entries/week; volume met (317 ep / 19 wk); smooth_ret_cohort_median=0.012429.",
+    "headline": "N206 pipeline functioning — phase 17.444/8.0 entries/week; volume met (314 ep / 18 wk); smooth_ret_cohort_median=0.012214.",
     "disclaimer": "Phase floor and sample-thickness volume gate measure factory mechanism throughput — not alpha or capital readiness (F8). Alone-path interestingness is separate Push/checklist heat. Fixed-stake episode % is independent of fund NAV. Alone-first (O3). Observe-only; influences_live is false. Not an assessment primary.",
     "store_present": true,
-    "store_generated_at": "2026-11-29T07:49:35.896512+00:00",
+    "store_generated_at": "2026-11-29T02:35:57.473744+00:00",
     "phase": {
-      "entries_per_week": 16.684,
+      "entries_per_week": 17.444,
       "floor": 8.0,
       "floor_met": true
     },
     "volume_gate": {
       "met": true,
-      "episodes": 317,
-      "weeks": 19,
+      "episodes": 314,
+      "weeks": 18,
       "min_episodes": 48,
       "min_weeks": 8,
       "role": "sample_thickness_pipeline_badge"
@@ -10568,7 +10568,7 @@
       "schema_version": 1,
       "met": true,
       "thickness_met": true,
-      "fair_cost_median": 0.012429,
+      "fair_cost_median": 0.012214,
       "fair_cost_median_ok": true,
       "rule": "thickness && smooth_ret_cohort_median > 0 (alone; no assessment crown)",
       "not_auto_promote": true,
@@ -10579,17 +10579,17 @@
       "not_assessment_primary": true
     },
     "path_scoreboard": {
-      "smooth_ret_cohort_median": 0.012429,
-      "cash_excess_report_only": 0.012429,
-      "smooth_ret_cohort_median_stress_report_only": -0.043216,
+      "smooth_ret_cohort_median": 0.012214,
+      "cash_excess_report_only": 0.012214,
+      "smooth_ret_cohort_median_stress_report_only": -0.043644,
       "independent_of_fund_nav": true
     },
     "freshness": {
       "state": "fresh",
       "label": "Fresh",
-      "detail": "Last refresh 0.0h ago.",
-      "as_of": "2026-11-29T07:49:35.896512+00:00",
-      "age_hours": 0.01,
+      "detail": "Last refresh 8.5h ago.",
+      "as_of": "2026-11-29T02:35:57.473744+00:00",
+      "age_hours": 8.48,
       "store_lag_hours": null,
       "stale_after_hours": 30.0
     },
@@ -10597,14 +10597,14 @@
       "functioning": true,
       "ops_check_ok": true,
       "ops_finding_present": true,
-      "ops_run_at": "2026-11-29T07:47:07.108637+00:00",
-      "detail": "Ops finding: N206 plain-EY observe refreshed Last refresh 0.0h ago."
+      "ops_run_at": "2026-11-29T02:32:27.446735+00:00",
+      "detail": "Ops finding: N206 plain-EY observe refreshed Last refresh 8.5h ago."
     },
     "ops_doc": "docs/ops/n206-plain-ey-observe.md"
   },
   "ingest_occupancy": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T07:50:05.493139+00:00",
+    "generated_at": "2026-11-29T11:04:45.617237+00:00",
     "focus_market": "euro_depth",
     "dispatch_mode": "sprint",
     "should_run_sprint_ingest": true,
@@ -10616,7 +10616,7 @@
     "cold_store_focus_pressure_reasons": [],
     "dispatch_evaluated_at": "2026-11-29T07:07:34.581359+00:00",
     "spare_should_run_parallel_ingest": null,
-    "eng_open_count": 1,
+    "eng_open_count": 5,
     "auto_fixable": false,
     "note": "Priority slot is occupied only while head_needs_fat_slot is true. Badge/bit mismatch is observe-only."
   }

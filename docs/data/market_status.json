@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-29T07:08:54.467891+00:00",
+  "generated_at": "2026-11-29T11:05:25.365389+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -101,16 +101,16 @@
       "failed_fetch_count": 0,
       "last_metrics_refresh": null,
       "last_constituents_refresh": null,
-      "last_screen_at": "2026-11-25T10:27:37.796545+00:00",
+      "last_screen_at": "2026-11-29T07:12:47.562245+00:00",
       "signal_counts": {
         "strong_buy": 18,
-        "buy": 51,
+        "buy": 52,
         "hold": 117,
-        "avoid": 62
+        "avoid": 61
       },
-      "shortlist_count": 69,
+      "shortlist_count": 70,
       "strong_buy": 18,
-      "buy": 51,
+      "buy": 52,
       "learning_phase": 4,
       "learning_phase_label": "Live screen",
       "phase_blockers": [],
@@ -1221,14 +1221,11 @@
       },
       "sprint_progress": {
         "window_days": 2,
-        "run_count": 1,
-        "targets": 3,
-        "improved": 2,
-        "improved_tickers": [
-          "EVN.VI",
-          "SHELL.AS"
-        ],
-        "last_run_at": "2026-11-27T07:21:59.528468+00:00",
+        "run_count": 0,
+        "targets": 0,
+        "improved": 0,
+        "improved_tickers": [],
+        "last_run_at": null,
         "runtime_cutoff_runs": 0,
         "error_runs": 0,
         "gaps_before": {
@@ -1241,15 +1238,15 @@
         "gaps_after": {
           "unmeasured": 0,
           "zero_body": 0,
-          "thin": 6,
-          "indexed_without_body": 2,
+          "thin": 7,
+          "indexed_without_body": 5,
           "filing_gaps": 0
         },
         "gap_delta": {
           "unmeasured": 0,
           "zero_body": 0,
-          "thin": -1,
-          "indexed_without_body": -3,
+          "thin": 0,
+          "indexed_without_body": 0,
           "filing_gaps": 0
         },
         "remaining": {
@@ -1261,7 +1258,13 @@
         },
         "admission_ready": true,
         "admission_gate": "sprint_ingest_complete",
-        "admission_warnings": [],
+        "admission_warnings": [
+          {
+            "id": "no_ingest_in_window",
+            "severity": "high",
+            "summary": "No ingest runs in the last 2 days"
+          }
+        ],
         "sprint_entered_at": null
       },
       "held_vs_market": {

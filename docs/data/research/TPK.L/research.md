@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 5 · Updated 2026-11-07T19:31:09.209114+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-29T10:31:59.247659+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Q3 RNS remains the latest trading disclosure; cheapness and filing FCF support value, but mixed fundamentals and FCF basis mismatch keep research neutral on the hold screen.
+Rationale: Benelux exit advances Q3 simplification, but cyclical Merchanting weakness and the filing vs screen FCF gap are unchanged—research stays neutral on the persistent hold screen with an accumulate timing overlay.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Screen still **hold** (cheapness/risk, ~9 weeks stable; filing vs TTM FCF mismat
 No RNS since the 15 Oct 2026 Q3 trading update; 6 Nov RNS appoints Peel Hunt as joint corporate broker alongside RBC (non-trading).
 News batch is Jupiter Fund TR-1 (6 Nov) and third-party valuation commentary only; screen still **hold** (~14 weeks, stable), neutral timing, RSI elevated; filing vs TTM FCF mismatch unchanged.
 No change to cyclical Merchanting, leverage, pension or governance risks in supplied filings.
+
+### 2026-11-29T10:31:59.247659+00:00
+10 Nov 2026 RNS: agreed Toolstation Benelux divestment (€1 consideration, ~£35m final injection; discontinued ops; ~£10m FY26 loss excluded from adjusted operating profit).  
+18 Nov 2026 RNS: AGM shareholder consultation on share-capital resolutions; dissent linked to institutional voting policy, not company-specific concerns.  
+No trading RNS since 15 Oct Q3; screen still **hold** (~19 weeks, stable); filing vs TTM FCF mismatch unchanged; news batch is third-party commentary only.

@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 12 · Updated 2026-11-25T04:51:32.651979+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-11-28T03:53:28.514398+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: H1 RNS refinancing and top-end FY guidance support the strong-buy screen, but liquidity optics, sub-threshold ROE and unreconciled screen FCF still cap conviction versus a full accumulate call.
+Rationale: Empty 03:52 news batch; 12 Nov H1 refi and top-end FY guidance still support the strong-buy screen, but FCF, ROE and liquidity optics gaps remain unresolved in sources.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -68,3 +68,63 @@ Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE a
 No new RNS or indexed filings since the 24 Nov refresh; the 04:50 UTC news batch is empty.  
 12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
 Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-25T18:07:41.278124+00:00
+No new RNS or indexed filings since the 04:51 UTC refresh; the 18:07 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists (second week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-25T21:53:00.479401+00:00
+No new RNS or indexed filings since the 18:07 UTC refresh; the 21:52 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists (second week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-26T01:31:55.115400+00:00
+No new RNS or indexed filings since the 25 Nov refresh; the 26 Nov news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists (third week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-26T04:04:25.821083+00:00
+No new RNS or indexed filings since the 25 Nov refresh; the 26 Nov 04:03 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-26T18:11:59.638515+00:00
+No new RNS or indexed filings since the 04:04 UTC refresh; the 18:11 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-26T21:54:00.443450+00:00
+No new RNS or indexed filings since the 18:11 UTC refresh; the 21:53 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists (second week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-27T01:35:20.337181+00:00
+No new RNS or indexed filings since the 26 Nov refresh; the 27 Nov news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-27T04:08:07.117772+00:00
+No new RNS or indexed filings since the 01:35 UTC refresh; the 04:07 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-27T18:10:34.931214+00:00
+No new RNS or indexed filings since the 04:08 UTC refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 27 Nov 18:10 news batch adds only syndicated Kalkine commentary—no new filing-backed facts.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-27T22:02:44.494743+00:00
+No new RNS or indexed filings since the 27 Nov 18:10 refresh; the 21:56 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-28T01:11:52.807230+00:00
+No new RNS or indexed filings since the 27 Nov refresh; the 28 Nov news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-11-28T03:53:28.514398+00:00
+No new RNS or indexed filings since the 01:11 UTC refresh; the 03:52 UTC news batch is empty.  
+12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
+Strong-buy screen persists (third week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.

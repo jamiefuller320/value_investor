@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 7 · Updated 2026-11-25T04:35:54.861942+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-28T03:33:25.068212+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Q3/YTD RNS still supports the buy screen on record EBITDA and net cash, but no new disclosures and the unresolved FCF basis gap keep research at accumulate rather than fully confirming buy.
+Rationale: No new disclosures; the 12 Nov Q3/YTD RNS still supports the buy screen, but an unresolved filing-vs-screen FCF gap stops short of full buy confirmation.
 RiskTags: cyclical, regulatory, governance, other
 
 ## Weekly updates
@@ -42,4 +42,74 @@ Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis
 ### 2026-11-25T04:35:54.861942+00:00
 No material change since the 24 Nov evening refresh: Q3/YTD RNS, Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
 The news batch since 21:36 UTC (to 25 Nov 04:35) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-25T17:51:16.268206+00:00
+No material change since the 25 Nov morning refresh: Q3/YTD RNS, Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+News batch since 04:35 UTC adds one Kalkine headline on record Q3 EBITDA (commentary only; already covered in the 12 Nov RNS).  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-25T21:37:02.343420+00:00
+No material change since the 25 Nov afternoon refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 17:51 UTC (to 25 Nov 21:36) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-26T01:15:15.610658+00:00
+No material change since the 25 Nov evening refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 21:37 UTC (to 26 Nov 01:14) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-26T02:34:35.084499+00:00
+No material change since the 26 Nov early refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 01:15 UTC (to 26 Nov 02:33) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-26T03:48:43.840106+00:00
+No material change since the 26 Nov 02:34 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 02:34 UTC (to 26 Nov 03:48) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-26T17:52:04.872608+00:00
+No material change since the 26 Nov 03:48 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+News batch since 03:48 UTC adds one Yahoo commodities piece naming ATYM among copper picks (sector commentary only; no new company disclosures).  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-26T21:37:30.039603+00:00
+No material change since the 26 Nov afternoon refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 17:52 UTC (to 26 Nov 21:36) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-27T01:16:17.393615+00:00
+No material change since the 26 Nov evening refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 21:37 UTC (to 27 Nov 01:15) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-27T02:34:23.585131+00:00
+No material change since the 27 Nov early refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 01:16 UTC (to 27 Nov 02:33) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-27T03:49:45.628690+00:00
+No material change since the 27 Nov 02:34 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 02:34 UTC (to 27 Nov 03:49) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-27T17:52:46.974592+00:00
+No material change since the 27 Nov 03:49 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 03:49 UTC (to 27 Nov 17:52) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-27T21:36:45.914596+00:00
+No material change since the 27 Nov afternoon refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 17:52 UTC (to 27 Nov 21:36) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-28T00:47:49.792363+00:00
+No material change since the 27 Nov evening refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 21:36 UTC (to 28 Nov 00:46) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-11-28T03:33:25.068212+00:00
+No material change since the 28 Nov 00:47 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
+The news batch since 00:47 UTC (to 28 Nov 03:32) returned no new articles.  
 Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.

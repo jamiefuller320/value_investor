@@ -1,6 +1,6 @@
 # Lancashire Holdings Limited (LRE.L) — Research memo
 
-_Version 1 · Updated 2026-11-02T11:34:53.827660+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-11-29T09:57:22.975416+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,13 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.68
-Rationale: FY2025 filings support quality and cheapness (RoE 20.9%, strong combined ratio, S&P upgrade) but statutory OCF−CapEx dividend cover ~1.06×, screen TTM FCF (£138.7M) vs FY2025 filing FCF (£318.7M), and PAT/EPS down YoY vs screen +27% TTM...
+Confidence: 0.70
+Rationale: Q3 operating commentary supports quality and ROE, but thin statutory dividend cover and unresolved filing vs screen FCF keep research neutral on the quantitative buy.
 RiskTags: cyclical, leverage, other
+
+## Weekly updates
+
+### 2026-11-29T09:57:22.975416+00:00
+Q3 2026 earnings-call coverage (4 Nov) reports continued underwriting momentum and a full-year ROE outlook in the high teens.
+FCF basis mismatch and statutory OCF−CapEx dividend cover ~1.06× are unchanged; no new filings in this batch.
+20 Nov market commentary notes ~£6.52 and valuation debate only — no balance-sheet or guidance update.
