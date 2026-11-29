@@ -28243,8 +28243,188 @@
       },
       "trigger": "stall_slowdown",
       "engineering_task_id": "eng-20261127-01"
+    },
+    {
+      "id": "igc-20261129-01",
+      "status": "pending_review",
+      "title": "Single-ticker library ingest gap-closure pass",
+      "summary": "Highest-priority buy-tier name with outstanding library filing gaps.",
+      "ticker": "UNA.AS",
+      "params": {
+        "max_targets": 1,
+        "max_bodies": 40,
+        "max_runtime_seconds": 2100.0,
+        "require_outstanding_gaps": true,
+        "intensive_gap_closure": true,
+        "pin_tickers": [
+          "UNA.AS"
+        ],
+        "market_id": "euro_depth",
+        "universe": "library",
+        "critical_path_blocker": "indexed_without_body"
+      },
+      "review_trigger": "horizon_scan",
+      "chain_root_id": "igc-20261129-01",
+      "chain_attempt": 1,
+      "recorded_at": "2026-11-29T14:28:55.356738+00:00",
+      "completed_at": "2026-11-29T14:30:51.121855+00:00",
+      "outcome": {
+        "delta_filings_with_body": 0,
+        "delta_indexed_without_body": 0,
+        "delta_zero_body_buy_tier": 0,
+        "targets_planned": null,
+        "targets_completed": null,
+        "runtime_cutoff": false,
+        "tickers": [
+          "UNA.AS"
+        ],
+        "results": [
+          {
+            "ticker": "UNA.AS",
+            "reason": "indexed_without_body",
+            "before": {
+              "filings_total": 5,
+              "filings_with_body": 2,
+              "indexed_without_body": 3
+            },
+            "after": {
+              "filings_total": 5,
+              "filings_with_body": 2,
+              "indexed_without_body": 3
+            },
+            "improved": false,
+            "regime": "euro_filings",
+            "filings_summary": {
+              "total": 5,
+              "annual": 3,
+              "interim": 2,
+              "trading_update": 0,
+              "other": 0,
+              "with_body": 2,
+              "period_coverage": {
+                "annual": {
+                  "total": 3,
+                  "with_body": 1
+                },
+                "interim": {
+                  "total": 2,
+                  "with_body": 1
+                },
+                "trading_update": {
+                  "total": 0,
+                  "with_body": 0
+                },
+                "other": {
+                  "total": 0,
+                  "with_body": 0
+                }
+              }
+            },
+            "ticker_budget_hit": false,
+            "hang_stop": null,
+            "ir_exhausted": true,
+            "ir_refetch": {
+              "attempted": 3,
+              "fetched": 0,
+              "failed": 3,
+              "with_body_before": 2,
+              "with_body_after": 2,
+              "retries_used": 6,
+              "retry_log": [
+                {
+                  "filing_id": "ir_79509f6d8e317731",
+                  "url": "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf",
+                  "attempt": 1,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_79509f6d8e317731",
+                  "url": "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf",
+                  "attempt": 2,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_79509f6d8e317731",
+                  "url": "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf",
+                  "attempt": 3,
+                  "outcome": "failed",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_aeff67f88c56b537",
+                  "url": "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf",
+                  "attempt": 1,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_aeff67f88c56b537",
+                  "url": "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf",
+                  "attempt": 2,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_aeff67f88c56b537",
+                  "url": "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf",
+                  "attempt": 3,
+                  "outcome": "failed",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_bc9aacbb180ec244",
+                  "url": "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf",
+                  "attempt": 1,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_bc9aacbb180ec244",
+                  "url": "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf",
+                  "attempt": 2,
+                  "outcome": "retry",
+                  "source": null
+                },
+                {
+                  "filing_id": "ir_bc9aacbb180ec244",
+                  "url": "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf",
+                  "attempt": 3,
+                  "outcome": "failed",
+                  "source": null
+                }
+              ],
+              "investegate_fallbacks": 0,
+              "skipped_unfetchable": 3,
+              "retry_cleared": 3,
+              "pre_merge_migrated": 0,
+              "deadline_hit": false,
+              "merge": {
+                "added": 0,
+                "migrated_urls": 0,
+                "url_deduped": 0,
+                "total_allowlist": 5,
+                "note": "merge_ir_allowlist_filings"
+              },
+              "mandatory": true,
+              "note": "refetch_ir_allowlist_filing_bodies"
+            }
+          }
+        ],
+        "per_ticker": [
+          {
+            "ticker": "UNA.AS",
+            "with_body_before": 2,
+            "with_body_after": 2,
+            "improved": false
+          }
+        ]
+      },
+      "trigger": "stall_slowdown",
+      "engineering_task_id": "eng-20261129-07"
     }
   ],
-  "updated_at": "2026-11-27T00:51:25.224978+00:00",
+  "updated_at": "2026-11-29T14:30:51.803032+00:00",
   "migrated_from": "docs/data/ingest_trials.json"
 }

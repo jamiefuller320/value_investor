@@ -1,11 +1,11 @@
 {
   "market_id": "euro_depth",
   "focus_market": "euro_depth",
-  "mode": "sprint",
-  "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=7, indexed_without_body=5)",
+  "mode": "exhausted",
+  "reason": "Ingest avenues exhausted — parked 8 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, IFX.DE, UCB.BR, UNA.AS); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
   "ingest_parity_met": false,
-  "ingest_exhausted": false,
-  "ingest_sprint_complete": false,
+  "ingest_exhausted": true,
+  "ingest_sprint_complete": true,
   "parked_tickers": [
     "ACKB.BR",
     "APAM.AS",
@@ -13,7 +13,8 @@
     "DQ7A.IR",
     "ESSITY-B.ST",
     "IFX.DE",
-    "UCB.BR"
+    "UCB.BR",
+    "UNA.AS"
   ],
   "phase3_ready": false,
   "current_phase": 3,
@@ -22,7 +23,7 @@
     "need 8 closed exit-shadow episodes (have 0)"
   ],
   "filing_health": {
-    "snapshot_at": "2026-11-29T14:17:07.964972+00:00",
+    "snapshot_at": "2026-11-29T14:31:40.732342+00:00",
     "market_id": "euro_depth",
     "buy_tier_count": 42,
     "unmeasured_buy_tier": 0,
@@ -62,35 +63,32 @@
       "DQ7A.IR",
       "ESSITY-B.ST",
       "IFX.DE",
-      "UCB.BR"
-    ],
-    "parked_count": 7,
-    "effective_thin_body_buy_tier": 1,
-    "effective_thin_body_tickers": [
+      "UCB.BR",
       "UNA.AS"
     ],
-    "effective_indexed_without_body": 3,
-    "effective_indexed_without_body_tickers": [
-      "UNA.AS"
-    ],
-    "ingest_exhausted": false
+    "parked_count": 8,
+    "effective_thin_body_buy_tier": 0,
+    "effective_thin_body_tickers": [],
+    "effective_indexed_without_body": 0,
+    "effective_indexed_without_body_tickers": [],
+    "ingest_exhausted": true
   },
   "filing_gaps": 0,
-  "max_daily_successes": 4,
-  "max_targets": 4,
-  "priority_slot_width": 4,
-  "priority_slot_unfilled": 4,
+  "max_daily_successes": 8,
+  "max_targets": 62,
+  "priority_slot_width": 0,
+  "priority_slot_unfilled": 0,
   "priority_slot_ceiling": 24,
-  "cron_morning": true,
-  "cron_afternoon": true,
-  "cron_midafternoon": true,
-  "cron_evening": true,
+  "cron_morning": false,
+  "cron_afternoon": false,
+  "cron_midafternoon": false,
+  "cron_evening": false,
   "cron_ladder_weekday": true,
   "cron_maintenance": true,
-  "should_run_sprint_ingest": true,
-  "should_run_maintenance_ingest": false,
-  "should_run_ingest": true,
-  "evaluated_at": "2026-11-29T14:17:07.977801+00:00",
+  "should_run_sprint_ingest": false,
+  "should_run_maintenance_ingest": true,
+  "should_run_ingest": false,
+  "evaluated_at": "2026-11-29T14:31:40.751098+00:00",
   "maintenance_markets": [
     "aex",
     "aim",
@@ -99,6 +97,7 @@
     "bel20",
     "cac40",
     "dax",
+    "euro_depth",
     "euro_stoxx50",
     "ftse_mib",
     "ftse_smallcap",
@@ -142,9 +141,7 @@
   "parallel_sprint_status": [],
   "parallel_sprint_2_markets": [],
   "parallel_sprint_2_status": [],
-  "sprint_markets": [
-    "euro_depth"
-  ],
+  "sprint_markets": [],
   "market_queue": [
     "sp500",
     "asx200",
@@ -172,13 +169,13 @@
   "ingest_cascade": {
     "enabled": true,
     "head_market": "euro_depth",
-    "head_at_parity": false,
-    "head_needs_fat_slot": true,
+    "head_at_parity": true,
+    "head_needs_fat_slot": false,
     "hour_utc": 14,
     "skip_stream_2_now": false,
-    "stream_1_mode": "spare",
-    "stream_2_mode": "spare",
-    "reason": "Head euro_depth still has filing gaps; spare width is each strand's unfilled names capped by host budget left and time left.",
+    "stream_1_mode": "full",
+    "stream_2_mode": "full",
+    "reason": "Head euro_depth is at ingest parity — spare streams return to full caps (priority slot may shift on the next focus advance).",
     "config": {
       "enabled": true,
       "stream_1_target_fraction": 0.5,
