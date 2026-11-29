@@ -207,6 +207,7 @@ lane change and readiness gate (see N152 / P1 pin rules).
   the euro badge says `sprint` and `head_needs_fat_slot` is false
   (`auto_fixable=false`). The same row is on `queue_health.ingest_occupancy`.
   Occupancy is that bit, not the badge. See the check table below.
+- **Ingest post-run review** — `check_ingest_post_run_review` reads the last run of the catalogue walker, both deepen slots, the live FTSE ingest loop, and seated-market maintenance. A corrupt FTSE health log and one stalled-ingest micro-compile are the existing safe heals (`auto_fixable=true` only while pending). Rememo widening, a new market sprint, N280, thin memos, and N138 are **Ingest review needs authorisation** (`auto_fixable=false`). Store `docs/data/ingest_post_run_review.json` is in `GHA_COMMIT_OPTIONAL`. See [Ingest post-run review](#ingest-post-run-review).
 - **Catalogue explorer** — `check_catalogue_explorer` reads
   `docs/data/library/catalogue_explorer.json` and files an info finding
   (`auto_fixable=false`). It quotes the last name, venue, total seconds, and
@@ -277,6 +278,49 @@ dedicated `workflow_run` responders — ops monitor does not wait on long GitHub
 before emailing. Healed local issues and in-flight recoveries are recorded in
 `ops_status.json` but do not generate alert email. Overdue ingest/paper dispatches are
 fire-and-forget; the next ops-monitor pass confirms success.
+
+## Ingest post-run review
+
+Daily, from `collect_ops_findings` (the same ops-monitor cron: 02:30, 07:45, and
+13:15 UTC). It does not add a workflow. Manual drill-down:
+
+```bash
+ftse-ops-monitor ingest-post-run-review --json
+ftse-ops-monitor ingest-post-run-review --apply --json   # safe heals only
+```
+
+The review reads the last run of:
+
+- the catalogue walker (`docs/data/library/catalogue_explorer.json`)
+- deepen slot 1 and deepen slot 2 (the seated markets on `ingest_parallel_sprint` and `ingest_parallel_sprint_2`, plus the shared head claim those slots already take first)
+- the live FTSE ingest loop (`docs/data/ingest_health_log.json`)
+- seated-market maintenance (the last `maintenance_slot_cursor.json` selection)
+
+It stays on the three clearance lanes. It does not open a second backlog, and it
+does not re-run Sunday `ftse-engineering run-post-run-clearance` or the daily
+so-what / compile-cap drain passes.
+
+**Auto-fixed** (`Ingest post-run review safe heal`, then `apply_auto_fixes`):
+
+- a corrupt FTSE ingest health log is normalized, with a sibling backup (the existing repair)
+- when FTSE buy-tier ingest is stalled and no ingest task is open, one existing micro-compile runs
+- when a deepen slot or maintenance last run is stalled and that FTSE task was not queued, one existing library micro-compile runs
+
+A runtime cutoff stays with the next slot. Lane A already resumes it.
+
+**Raised for authorisation only** (`Ingest review needs authorisation`,
+`auto_fixable=false`). Human task `weekday-ingest-post-run-authorise`:
+
+- rememo widening or a memo count above the body-lag cap
+- a new market sprint (a market outside the seated books and the market queue)
+- the generic buy-tier pipeline (N280)
+- thin memos counted as coverage, or a rememo with no filing bodies
+- off-buy-tier zero-filing memos (N138)
+
+Those are not applied. The Daily hub Push card uses the same checklist id when
+the warn is open.
+
+Store: `docs/data/ingest_post_run_review.json`.
 
 ## When it runs
 
@@ -541,6 +585,7 @@ They do **not** deepen ingest or rememo.
 | `check_universe_filing_archive_auto_widen` | **Cold-store archive pack auto-widened** / **Cold-store archive ceiling raise held** / **Cold-store archive ceiling issue healed** | Info when the quiet-night rule recently raised one documented step (≤36h), when an observe-only archive issue holds the next raise, or when a drifted cap was snapped back onto the rung (heal already applied, `fixed=true`). Static table through stage 5 (64/256); further clean streaks append the next double. Streak resets on suspend/isolation fail. Held issues stay `auto_fixable=false` — no eng-spray / fourth sprint (N180/N181). Dashboard: Automation → Archive (`#automation/archive`). See [universe-filing-archive-pack.md](universe-filing-archive-pack.md#scale--revisit) | `docs/data/universe_filing_archive_status.json` → `stage_ladder` | Live |
 | `check_ingest_occupancy_mismatch` | **Ingest occupancy mismatch** | Euro market-status `ingest` badge says `sprint` while dispatch `ingest_cascade.head_needs_fat_slot` is false. Observe-only (`auto_fixable=false`). Does not turn sprint back on, clear a park, or add a stream. The row also records dispatch mode, `should_run_sprint_ingest`, euro `ingest_reason`, cold-store gate time vs dispatch `evaluated_at`, spare `should_run_parallel_ingest`, and eng open count. | `docs/data/ingest_occupancy.json` (ops-monitor `GHA_COMMIT_OPTIONAL`); also `queue_health.ingest_occupancy` | Live |
 | `check_catalogue_explorer` | **Catalogue explorer** | Info each ops-monitor run (`auto_fixable=false`). Quotes the last name and its seconds, and counts names screened, seconds per screen, signals, buys handed off, buys ingested, and skips. Missing state means the walk has not started. An unreadable file warns **Catalogue explorer state unreadable** (`auto_fixable=false`) and is left in place. Does not fetch, add a screener, or seat a market. | `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests the buy queue) | Live |
+| `check_ingest_post_run_review` | **Ingest post-run review** (info) / **Ingest post-run review safe heal** (info, `auto_fixable=true` only while a heal is pending) / **Ingest review needs authorisation** (warn, `auto_fixable=false`) | Daily. Reviews the last run of the catalogue walker, both deepen slots, the live FTSE ingest loop, and seated-market maintenance. See [Ingest post-run review](#ingest-post-run-review). | `docs/data/ingest_post_run_review.json` (ops-monitor `GHA_COMMIT_OPTIONAL`) | Live |
 
 Thin **L521** Ops panel: `docs/data/universe_filing_archive_status.json` (last outcome,
 dry/apply, clash/`capacity_isolation` flags, `stage_ladder` streak/stage, next widen step). Written by the

@@ -76,6 +76,22 @@ def main(argv: list[str] | None = None) -> int:
     )
     email_p.set_defaults(func=_cmd_email)
 
+    review_p = sub.add_parser(
+        "ingest-post-run-review",
+        parents=[common],
+        help="Drill-down for the daily ingest last-run review (does not replace ops-monitor)",
+    )
+    review_p.add_argument(
+        "--apply",
+        action="store_true",
+        help="Apply only the existing safe heals (corrupt log repair, one micro-compile)",
+    )
+    review_p.add_argument("--library-root", type=Path, default=None)
+    review_p.add_argument("--health-log-path", type=Path, default=None)
+    review_p.add_argument("--tasks-path", type=Path, default=None)
+    review_p.add_argument("--store-path", type=Path, default=None)
+    review_p.set_defaults(func=_cmd_ingest_post_run_review)
+
     args = parser.parse_args(argv)
     return int(args.func(args))
 
@@ -141,6 +157,49 @@ def _cmd_run(args: argparse.Namespace) -> int:
         if report.should_dispatch_engineering:
             print("  engineering queue ready to dispatch")
     return exit_rc
+
+
+def _cmd_ingest_post_run_review(args: argparse.Namespace) -> int:
+    from value_investor.data_library import DEFAULT_LIBRARY_ROOT
+    from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
+    from value_investor.ingest_loop import DEFAULT_HEALTH_LOG_PATH
+    from value_investor.ingest_post_run_review import (
+        DEFAULT_STORE_PATH,
+        apply_pending_safe_heals,
+        review_ingest_last_runs,
+        write_review_store,
+    )
+
+    library_root = args.library_root or DEFAULT_LIBRARY_ROOT
+    health_log_path = args.health_log_path or DEFAULT_HEALTH_LOG_PATH
+    tasks_path = args.tasks_path or COMMITTED_TASKS_PATH
+    report = review_ingest_last_runs(
+        library_root=library_root,
+        health_log_path=health_log_path,
+        tasks_path=tasks_path,
+    )
+    if args.apply:
+        report = dict(report)
+        report["apply_result"] = apply_pending_safe_heals(
+            library_root=library_root,
+            health_log_path=health_log_path,
+            tasks_path=tasks_path,
+            report=report,
+        )
+    if args.store_path is not None:
+        write_review_store(report, args.store_path or DEFAULT_STORE_PATH)
+    if args.json:
+        print(json.dumps(report, indent=2, default=str))
+    else:
+        print("Ingest post-run review")
+        for row in report.get("streams") or []:
+            print(f"  {row.get('id')}: {row.get('detail')}")
+        pending = report.get("pending_heals") or []
+        print(f"  safe heals pending: {len(pending)}")
+        print(f"  authorisation items: {len(report.get('authorisation') or [])}")
+        if report.get("apply_result"):
+            print(f"  applied: {report['apply_result'].get('detail')}")
+    return 0
 
 
 def _cmd_email(args: argparse.Namespace) -> int:
