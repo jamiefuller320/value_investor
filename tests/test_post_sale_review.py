@@ -160,9 +160,9 @@ def test_build_queue_dedupes_same_day_near_dupes_keeps_cross_book(tmp_path: Path
     sealed = {
         "models": [
             {
-                "model_id": "n206",
-                "label": "N206",
-                "registration_id": "n206-reg",
+                "model_id": "n200",
+                "label": "N200",
+                "registration_id": "n200-reg",
                 "columns": {
                     "just_sold": {
                         "count": 2,
@@ -193,9 +193,9 @@ def test_build_queue_dedupes_same_day_near_dupes_keeps_cross_book(tmp_path: Path
                 },
             },
             {
-                "model_id": "n201",
-                "label": "N201",
-                "registration_id": "n201-reg",
+                "model_id": "n210",
+                "label": "N210",
+                "registration_id": "n210-reg",
                 "columns": {
                     "just_sold": {
                         "count": 1,
@@ -226,11 +226,11 @@ def test_build_queue_dedupes_same_day_near_dupes_keeps_cross_book(tmp_path: Path
     pypl = [row for row in payload["active"] if row["ticker"] == "PYPL"]
     assert len(pypl) == 2  # one per book
     books = {row["book_id"] for row in pypl}
-    assert books == {"n206", "n201"}
-    n206 = next(row for row in pypl if row["book_id"] == "n206")
+    assert books == {"n200", "n210"}
+    n200 = next(row for row in pypl if row["book_id"] == "n200")
     # Worse return kept when collapsing same-day jitter.
-    assert n206["return_pct"] == -2.5
-    assert "episode_key" in n206
+    assert n200["return_pct"] == -2.5
+    assert "episode_key" in n200
     assert payload["duplicate_policy"]["cross_book"].startswith("intentional")
     assert payload["sort_default"] == "interesting"
     assert any(row["id"] == "interesting" for row in payload["sort_options"])
@@ -790,3 +790,41 @@ def test_commented_episode_does_not_reappear_in_active(tmp_path: Path):
     )
     assert all(row.get("episode_key") != ep for row in again["active"])
     assert all(row.get("tag") != "reply" for row in again["active"])
+
+
+def test_n201_and_n206_exits_stay_out_of_the_queue(tmp_path: Path):
+    def model(model_id: str, ticker: str) -> dict:
+        return {
+            "model_id": model_id,
+            "label": model_id.upper(),
+            "registration_id": f"{model_id}-reg",
+            "columns": {
+                "just_sold": {
+                    "count": 1,
+                    "chips": [
+                        {
+                            "ticker": ticker,
+                            "phase": "just_sold",
+                            "status": "closed",
+                            "entry_run_at": "2026-07-18T12:36:13+00:00",
+                            "exit_run_at": "2026-10-16T06:52:34+00:00",
+                            "return_pct": -0.08,
+                            "return_basis": "fair_cost_episode",
+                            "days_in_phase": 3,
+                        }
+                    ],
+                },
+                "post_sale": {"count": 0, "chips": []},
+            },
+        }
+
+    payload = build_post_sale_review_queue(
+        data_dir=tmp_path,
+        sealed={"models": [model("n200", "AAA"), model("n201", "BBB"), model("n206", "CCC")]},
+        board={"markets": []},
+        labels={"actioned_review_ids": [], "events": [], "active_replies": []},
+    )
+    assert {row["book_id"] for row in payload["active"]} == {"n200"}
+    assert payload["coverage"]["excluded_sealed_models"] == ["n201", "n206"]
+    assert "n201" not in payload["coverage"]["sealed_models"]
+    assert payload["coverage"]["sealed_candidate_exits"] == 1

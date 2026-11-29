@@ -62,6 +62,9 @@ SEALED_POST_SALE_MAX_DAYS = POST_SALE_DAYS
 # Attention filter for active queue (Package M — not dump-all theater).
 # Uncommented exits only: just_sold always; post_sale when fresh or material loss.
 POST_SALE_ATTENTION_MAX_DAYS = 21
+# Owner, 2026-11-29: N201 and N206 keep running, but their exits go to the
+# strategy-book version review as candidate evidence, not to this queue.
+QUEUE_EXCLUDED_MODEL_IDS = frozenset({"n201", "n206"})
 POST_SALE_ATTENTION_LOSS_PCT = -5.0
 
 
@@ -295,7 +298,7 @@ def _sealed_items(
         if not isinstance(model, dict):
             continue
         model_id = str(model.get("model_id") or "").strip()
-        if not model_id:
+        if not model_id or model_id in QUEUE_EXCLUDED_MODEL_IDS:
             continue
         meta = model_meta.get(model_id) or {}
         book_tag = str(model.get("label") or meta.get("label") or model_id.upper())
@@ -738,7 +741,12 @@ def build_post_sale_review_queue(
             "wider_after_days": WIDER_AFTER_DAYS,
         },
         "coverage": {
-            "sealed_models": [row["model_id"] for row in SEALED_MODELS],
+            "sealed_models": [
+                row["model_id"]
+                for row in SEALED_MODELS
+                if row["model_id"] not in QUEUE_EXCLUDED_MODEL_IDS
+            ],
+            "excluded_sealed_models": sorted(QUEUE_EXCLUDED_MODEL_IDS),
             "control": {
                 "book_id": CONTROL_BOOK_ID,
                 "track_id": CONTROL_TRACK_ID,
@@ -893,6 +901,7 @@ __all__ = [
     "DEFAULT_DATA_DIR",
     "DEFAULT_STORE_PATH",
     "EMPTY_TRAIL_TITLE",
+    "QUEUE_EXCLUDED_MODEL_IDS",
     "FINDING_TITLE",
     "PENDING_REPLIES_TITLE",
     "STORE_FAILED_TITLE",

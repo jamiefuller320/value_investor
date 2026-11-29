@@ -21,6 +21,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from value_investor.observe_freeze import frozen_finding, frozen_payload, instrument_freeze
 from value_investor.storage import write_json
 
 SCHEMA_VERSION = 1
@@ -57,6 +58,7 @@ JUDGMENT_RUBRIC_ID = "judgment_in_the_round_v0"
 AUTOPSY_FEED_CAP = 25
 
 FINDING_TITLE = "Cue-consumer MFT lab refreshed"
+FROZEN_TITLE = "Cue-consumer MFT lab frozen"
 STORE_FAILED_TITLE = "Cue-consumer MFT lab failed"
 START_GATE_ELIGIBLE_TITLE = "Cue-consumer MFT start gate eligible (evolutionary shadows)"
 LAB_ARMED_TITLE = "Cue-consumer MFT lab armed (observe)"
@@ -1887,6 +1889,15 @@ def refresh_cue_consumer_mft(
 
     when = generated_at or _utcnow()
     prior = _safe_read(store) if store.is_file() else None
+    freeze = instrument_freeze(LAB_ID, data_dir=data_dir)
+    if freeze is not None:
+        payload = frozen_payload(
+            prior if isinstance(prior, dict) else None, freeze, instrument_id=LAB_ID
+        )
+        if persist:
+            store.parent.mkdir(parents=True, exist_ok=True)
+            write_json(store, payload, compact=False)
+        return payload
     prior_armed = None
     if isinstance(prior, dict):
         prior_armed = prior.get("lab_armed_at")
@@ -2029,6 +2040,9 @@ def refresh_cue_consumer_mft(
 
 
 def ops_findings_from_cue_consumer_mft(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    frozen = frozen_finding(payload, title=FROZEN_TITLE)
+    if frozen is not None:
+        return [frozen]
     gate = payload.get("start_gate") if isinstance(payload.get("start_gate"), dict) else {}
     cohort = (
         payload.get("start_gate_cohort")
