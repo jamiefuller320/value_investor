@@ -26,6 +26,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from value_investor.observe_freeze import frozen_finding, frozen_payload, instrument_freeze
 from value_investor.storage import read_json, write_json
 
 SCHEMA_VERSION = 1
@@ -35,6 +36,7 @@ PACKAGE = "M"
 STORE_FILENAME = "parallel_timing_lenses.json"
 OPS_DOC = "docs/ops/parallel-timing-lenses.md"
 FINDING_TITLE = "Parallel timing lenses (observe)"
+FROZEN_TITLE = "Parallel timing lenses frozen"
 DEFAULT_DATA_DIR = Path("docs/data")
 DEFAULT_STORE_PATH = DEFAULT_DATA_DIR / STORE_FILENAME
 
@@ -1152,7 +1154,14 @@ def refresh_parallel_timing_lenses(
 ) -> dict[str, Any]:
     root = Path(data_dir) if data_dir is not None else DEFAULT_DATA_DIR
     dest = Path(store_path) if store_path is not None else (root / STORE_FILENAME)
-    payload = build_parallel_timing_lenses(data_dir=root, asof=asof)
+    freeze = instrument_freeze(INSTRUMENT_ID, data_dir=root)
+    if freeze is not None:
+        prior = _safe_read(dest)
+        payload = frozen_payload(
+            prior if isinstance(prior, dict) else None, freeze, instrument_id=INSTRUMENT_ID
+        )
+    else:
+        payload = build_parallel_timing_lenses(data_dir=root, asof=asof)
     if persist:
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_json(dest, payload, compact=False)
@@ -1216,6 +1225,9 @@ def bind_parallel_timing_lenses_summary(
 def ops_findings_from_parallel_timing_lenses(
     payload: dict[str, Any] | None,
 ) -> list[dict[str, Any]]:
+    frozen = frozen_finding(payload or {}, title=FROZEN_TITLE)
+    if frozen is not None:
+        return [frozen]
     if not isinstance(payload, dict):
         return [
             {

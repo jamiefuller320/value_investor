@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-28T18:15:12+00:00",
+  "updated_at": "2026-11-29T08:13:49+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -15134,7 +15134,7 @@
       "section": "learning",
       "title": "Hardened ruleset proposals from cue-consumer MFT to new sealed twins",
       "summary": "Downstream of N222: when the mid-flight-tune sleeve has incorporation evidence, emit hardened_ruleset_proposal artifacts and re-test only as NEW sealed twins / cold-start observe seals (own registration_id). Never silent promote onto strand A; never mid-flight rewrite of existing sealed cue books; sealed re-test is a new epoch/identity. Distinct from N219 auto-promote of free-form agent mining.",
-      "revisit_when": "N222 eng reconsidered or running; open-autopsy clear (active_count==0 preferred with unreplied_comments==0, or Dec 2026 alternate); Q6B closes-primary + novelty/cap; O3 alone-first; lineage; cull\u2260live; no Data P1 steal.",
+      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
       "tags": [
         "super-book",
         "hardened-proposal",
@@ -15145,17 +15145,14 @@
       "status": "open",
       "source": "store docs/super-book-midflight-tune-2026-10-25.md",
       "added_at": "2026-10-25T07:29:38+00:00",
-      "updated_at": "2026-10-25T11:04:34+00:00",
+      "updated_at": "2026-11-29T08:13:49+00:00",
       "trigger": {
-        "any": [
+        "all": [
           {
-            "file": "docs/data/post_sale_review_queue.json",
-            "path": "active_count",
-            "op": "==",
-            "value": 0
-          },
-          {
-            "on_or_after": "2026-12-01"
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
           }
         ]
       }
@@ -15221,7 +15218,7 @@
       "section": "learning",
       "title": "Novelty/similarity gate before cue-consumer sealed twin spawn",
       "summary": "Hard anti-noise: before sealing a child from a hardened proposal, reject or merge near-duplicates of existing lineage members (ruleset distance / shared levers / same cue+timing recipe fingerprint). Prefer merge into parent over a second similar active seal. Prevents dozens of similar models.",
-      "revisit_when": "N222/N223 eng path open; fingerprint schema + reject/merge actions specified in eng pin; O1 capacity.",
+      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
       "tags": [
         "super-book",
         "novelty",
@@ -15230,7 +15227,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-93d64983-54dd-5774-b451-11565bce04bf",
-      "added_at": "2026-10-25T07:54:53+00:00"
+      "added_at": "2026-10-25T07:54:53+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-11-29T08:13:49+00:00"
     },
     {
       "id": "N227",
@@ -15238,7 +15246,7 @@
       "section": "learning",
       "title": "Per-root concurrent sealed-child cap with cull/replace (super-book lineage)",
       "summary": "Hard cap on concurrent active sealed children per evolutionary_root_id (v0 default \u22643) plus O1/launch-queue global budget. At cap: cull or replace weakest before spawn \u2014 never accumulate. Cull criteria declared (fair-cost episode % and/or MoM levers) not opaque rank. Cull\u2260auto-promote survivor to live capital. Meta-first: no linear review load per child.",
-      "revisit_when": "N222/N223 eng path open after open-autopsy clear (or Dec alternate); owner confirms/tightens Q7 cap (\u22643); cull_spec_id + Sunday/at-cap cadence wired.",
+      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
       "tags": [
         "super-book",
         "cap",
@@ -15251,19 +15259,16 @@
       "source": "https://cursor.com/agents/bc-93d64983-54dd-5774-b451-11565bce04bf",
       "added_at": "2026-10-25T07:54:53+00:00",
       "trigger": {
-        "any": [
+        "all": [
           {
-            "file": "docs/data/post_sale_review_queue.json",
-            "path": "active_count",
-            "op": "==",
-            "value": 0
-          },
-          {
-            "on_or_after": "2026-12-01"
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
           }
         ]
       },
-      "updated_at": "2026-10-25T11:04:34+00:00"
+      "updated_at": "2026-11-29T08:13:49+00:00"
     },
     {
       "id": "L630",

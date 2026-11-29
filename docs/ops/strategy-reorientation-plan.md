@@ -50,15 +50,15 @@ as versions of one book rather than as a new instrument each month.
    aim, training toward better timing, is the right one; its design cannot
    reach live because it tunes itself mid-run and declares its scores
    incomparable. From now on:
-   - its lab book keeps running unchanged on the FTSE screen as an outside
-     reference ("buy on the weekly cue, hold 63 trading days");
+   - its lab book is frozen with its history (owner, 2026-11-29; see
+     principle 5);
    - the strategy book carries the same policy as its own buy-on-signal
      control on the same universe, which answers whether timing adds anything;
    - its review machinery (post-sale reviews, the judgment-in-the-round trail,
      five-lever scoring) moves onto strategy-book episodes in step 2.4;
    - its tune proposals feed the version review below. Sealed-child spawn,
-     novelty distance and cull (N223, N226, N227) are not built while this
-     section holds. See [cue-consumer-mft.md](cue-consumer-mft.md#role-under-the-single-track-owner-2026-11-04).
+     novelty distance and cull (N223, N226, N227) stay queued until two
+     version reviews are complete. See [cue-consumer-mft.md](cue-consumer-mft.md#role-under-the-single-track-owner-2026-11-04).
 4. **Versions, not ideas.** v0 runs to its thickness gate. The version review
    happens at that gate and then at most once every 26 weeks. Between reviews,
    up to four sealed **bench** challengers (exit variants or entry filters)
@@ -67,16 +67,20 @@ as versions of one book rather than as a new instrument each month.
    At each review the owner may promote **at most one** challenger. The
    evidence also includes post-sale reviews, five-lever scores, the selection
    board, the gate-rejected shadows, channel columns (N254), the US rehearsal
-   (step 2.5) and demo-account fills. A promoted challenger becomes a new
+   (step 2.5), demo-account fills and the closed-episode results of the N201
+   and N206 sealed books. Each completed review is logged in
+   `docs/data/strategy_book_version_reviews.json`. A promoted challenger becomes a new
    `registration_id`; the old version is frozen with its history. New bench
    challengers are sealed only at a review. Ideas that arise between reviews go
    to the deferred store with the tag `strategy-version-review`; they are not
    built as instruments.
 5. **No new observe instruments** unless the instrument is a strategy-book
-   component or a step in this plan. When step 2.3 starts, the owner decides
-   which existing observe instruments to freeze. Candidates: N201, N206, the
-   parallel timing lenses (L652) and the super book's unbuilt spawn and cull
-   work. Frozen books keep their history.
+   component or a step in this plan. Freeze decision (owner, 2026-11-29): the
+   super-book lab book and the parallel timing lenses (L652) are frozen with
+   their history; N201 and N206 keep running, leave the post-sale review
+   queue and report to the version review; the spawn and cull work stays
+   queued. Record and mechanics:
+   [observe-instrument-freezes.md](observe-instrument-freezes.md).
 6. **Execution starts early.** Step 5.1 (Trading 212 demo-account mirroring)
    starts once the forward book is running, not after its gate. It risks no
    capital, and real fills are part of the Phase 3 proof standard.
@@ -302,3 +306,4 @@ merge clashes manageable.
 | Memo-free shadow | Owner-approved 2026-11-10 as a strategy-book component. Report-only forward shadow: the four F9-B binds and the memo verdict are labels, the decline and sector gates stay hard filters, early marks at 10 and 20 sessions sit in the shadow store. Not a thickness-gate or bench input. | #1365 | Grok 4.7 |
 | 3.1 | **Met on the live path; paper NAV not rebuilt** (supervisor check 2026-11-11, owner asked to run it). The strategy book, the only track to live, is total-return by registration: Yahoo adjusted closes (`auto_adjust=True`) put dividends into every episode return and into the matched basket on the same basis ([registration price basis](strategy-book-registration.md)), and the demo ledger books dividends as cash on their pay dates (step 5.1). The proof bars read only those episodes. The old paper funds (`paper_fund.py`) still credit no dividends and compare with `^FTSE`, a price index; under the single track they are feeders or controls and never promoted, so that rebuild is not done. L528 stays queued for the case where a paper-book excess number is used for a decision; do not set a TR-basis strategy-book figure beside a price-only paper NAV without that label | — | Supervisor |
 | 5.1 | Live on the demo account since 2026-11-11, Trading 212 demo host only (practice-account secrets; never the live key). From 2026-11-16 (owner) orders go 40 to 3 minutes before the fill session's close as capped market orders (a GTC limit 3% through the signal close), matching the registration's market buy at the close; the first limits at the signal close missed FOUR.L and NWSA when the price rose. Catch-up market orders keep the demo account holding what the book holds: an open primary the demo account lacks is bought (FOUR.L, NWSA, and CRM and FIS from before FX orders), and an unfilled exit or shares the book never filled are sold. The raw-price ledger is `strategy_book_demo_ledger.json`. Rate-limit pacing and per-instrument quantity precision fixed in #1364. The 2026-11-17 ledger has `measured_count` 3 and reconciliation `match`. The assumed half-spread stays the sealed fair-cost formula. Whether a later registration may use measured slippage is an owner question | #1363, #1364, near-close PR | Grok 4.7, supervisor |
+| Instrument freeze | **Decided 2026-11-29 (owner).** Super-book lab book and parallel timing lenses (L652) frozen with history; N201 and N206 keep running, leave the post-sale review queue and report to the version review; N223, N226 and N227 queued until two version reviews are complete. [observe-instrument-freezes.md](observe-instrument-freezes.md) | this PR | Supervisor |

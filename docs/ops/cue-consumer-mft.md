@@ -1,6 +1,8 @@
 # Cue-consumer MFT observe lab (super book)
 
-**Status:** observe-only **lab paper episode walker active** when Q8B/calendar
+**Status:** **frozen by the owner on 2026-11-29**: no new marks or entries;
+history kept ([observe-instrument-freezes.md](observe-instrument-freezes.md)).
+Earlier: observe-only lab paper episode walker active when Q8B/calendar
 eligible (2026-10-28).  
 **lab_id:** `cue_consumer_mft`  
 **registration_id:** `cue-consumer-mft-v0`  
@@ -30,11 +32,11 @@ declared incomparable.
 
 | Part of this lab | What happens |
 |------------------|--------------|
-| Lab paper book (buy on the weekly cue, hold 63 trading days or exit on an identity break) | Keeps running unchanged on the FTSE screen as an outside reference. No new knob epochs. |
+| Lab paper book (buy on the weekly cue, hold 63 trading days or exit on an identity break) | Frozen 2026-11-29 (owner): the buy-on-signal control below answers the same question. History kept. |
 | Same policy as a control | The strategy book carries it as its **buy-on-signal control** on the strategy book's own universe ([registration section 8](strategy-book-registration.md#8-scoring)). That is where "does timing add anything?" is answered. |
 | Post-sale reviews, judgment-in-the-round trail, five-lever scoring | On strategy-book closes ([strategy-book-reviews.md](strategy-book-reviews.md)). Built, awaiting the first close. The lab's own queue is unchanged. |
 | Mid-flight tunes and hardened-ruleset proposals | Become inputs to the strategy book's version review. They do not spawn sealed children. |
-| Sealed-child spawn, novelty distance, cull (N223, N226, N227) | Not built while the single-track section holds. |
+| Sealed-child spawn, novelty distance, cull (N223, N226, N227) | Queued until two strategy-book version reviews are complete (deferred trigger). |
 
 The open-cap raise to 50 (epoch 1) is the last knob epoch on this lab under
 this decision.

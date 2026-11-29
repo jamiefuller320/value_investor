@@ -1,5 +1,8 @@
 # Parallel timing lenses (L652) — observe-only
 
+**Status:** **frozen by the owner on 2026-11-29**: no new marks or entries;
+history kept ([observe-instrument-freezes.md](observe-instrument-freezes.md)).
+
 Package **M** instrument: after stock choice on a shared candidate (from
 `cue_consumer_mft` / `entry_blind`), spawn the owner-locked **buy trio** and
 (at exit) **sell learning quartet** + **mechanical baseline**. A **favourite**

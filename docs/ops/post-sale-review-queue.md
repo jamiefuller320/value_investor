@@ -4,6 +4,12 @@ Owner alignment loop for **closed exits** across all sealed Lifecycle books
 (N200 / N201 / N206 / N210+) **and** FTSE control (`buy_tier_level`), tagged.
 Observe-only — `influences_live=false`. Not Package **L** auto-tune.
 
+**N201 and N206 excluded (owner, 2026-11-29).** Those books keep running, but
+their exits no longer enter this queue (`QUEUE_EXCLUDED_MODEL_IDS`;
+`coverage.excluded_sealed_models`). Their closed-episode results go to the
+strategy-book version review instead
+([observe-instrument-freezes.md](observe-instrument-freezes.md)).
+
 ## Owner job
 
 1. Check that reviews of **relevant charts** are happening (episode + wider TF),
