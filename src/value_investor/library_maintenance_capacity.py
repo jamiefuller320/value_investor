@@ -28,10 +28,11 @@ MIN_MAX_MARKETS_WHEN_CROWDED = 1
 MAX_SEQUENTIAL_MARKETS_WHEN_CROWDED = 3
 SAMPLE_LIMIT = 24
 REVIEW_MIN_SAMPLES = 4
-# Soft wall vs workflow timeout-minutes: 120. Leave room for checkout / rememo.
-STEP_DOWN_USED_SECONDS = 50 * 60
-STEP_UP_USED_SECONDS = 35 * 60
-PROPOSE_MATRIX_USED_SECONDS = 40 * 60
+# Soft wall vs workflow timeout-minutes: 240. Same share of the slot as before
+# the clock doubled. Leave room for checkout / rememo.
+STEP_DOWN_USED_SECONDS = 100 * 60
+STEP_UP_USED_SECONDS = 70 * 60
+PROPOSE_MATRIX_USED_SECONDS = 80 * 60
 PROPOSE_MATRIX_MIN_CONFIGURED = 6
 
 

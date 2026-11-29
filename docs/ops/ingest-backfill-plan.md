@@ -23,11 +23,13 @@ pass. That is the failure a per-name commit matches.
 
 Spare streams and maintenance now fetch one name, commit the library
 artifacts, and fetch the next name until the same ceiling or an idle queue.
-Ceilings are unchanged: spare streams 24 names and 2100 seconds, maintenance
-one shared 3600-second slot (not 3600 seconds per market), predecessor wait
-2400 seconds. The euro head window stays 2700 seconds. `timeout-minutes` stays
-110 on the sprint workflows and 120 on maintenance. A timeout can drop only
-the name still in progress.
+Name ceilings stay 24 on a spare stream. The clocks are 70 minutes (4200s) on
+a spare stream and 120 minutes (7200s) for one shared maintenance slot, not
+120 minutes per market. The predecessor wait stays 2400 seconds. The euro head
+window is 90 minutes (5400s). `timeout-minutes` is 220 on the sprint workflows
+and 240 on maintenance. The catalogue screen and handoff steps stop 300
+seconds before that 220-minute job ends. A timeout can drop only the name
+still in progress.
 
 A slot that finishes in seconds because the list is short, or because a pass
 improves nothing, is not a timeout (`runtime_cutoff` false) and is not the

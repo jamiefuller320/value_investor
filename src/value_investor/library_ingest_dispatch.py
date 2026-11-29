@@ -42,11 +42,11 @@ MODE_IDLE = MODE_MAINTENANCE
 # Same learning-phase numbers as live FTSE ingest-loop.yml / ingest-scan-then-target.md.
 FTSE_MAINTENANCE_MAX_TARGETS = 62
 FTSE_MAINTENANCE_MAX_BODIES = 40
-FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS = 3600.0
+FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS = 7200.0
 FTSE_MAINTENANCE_MAX_DAILY_SUCCESSES = 8
 
 # Head job clock for names-that-fit. Matches euro-ingest-loop.yml schedule default.
-HEAD_SPRINT_RUNTIME_SECONDS = 2700.0
+HEAD_SPRINT_RUNTIME_SECONDS = 5400.0
 
 SPRINT_CONFIG: dict[str, Any] = {
     "max_daily_successes": 4,

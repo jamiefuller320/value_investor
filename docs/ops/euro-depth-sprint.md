@@ -41,7 +41,7 @@ Phase 3 is **complete** when `ftse-library shard-status --markets euro_depth` re
 ### Completion gate (ingest throttle)
 
 Sprint discovery is **time-capped** (`library_ingest_budget.py`): at most 25% of the
-2700s slot, critical-path tickers first, so body deepen is not starved when
+5400s slot, critical-path tickers first, so body deepen is not starved when
 `force_discovery_scan` is on.
 
 After a **complete** deepen that is stalled or improves nobody while gaps remain,
