@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "comparison_id": "memo-model-comparison-l703-shadow-v1",
+  "generated_at": "2026-11-29T10:31:15.285020+00:00",
+  "source": "l703_shadow_pairs",
+  "pair_rule": "The first 24 L703 shadow signals (market, ticker, signal session), in order of the later of the two memos' finish times and then the slug, where: both composer-2.5 and grok-4.6 memos were requested; both memo texts are stored; both memos read the same sources digest; that digest has a recorded git commit; and the sources rebuild from that commit to the same digest. Memos written before text storage began (2026-11-29) are not eligible. Each imported pair is final.",
+  "target_pairs": 24,
+  "names": [],
+  "models": {
+    "incumbent": "composer-2.5",
+    "challenger": "grok-4.6"
+  },
+  "decision_rule_version": "v2",
+  "decision_rule_variant": "v2-scaled-24-shadow",
+  "decision_thresholds": {
+    "min_complete_pairs": 20,
+    "min_challenger_preferred": 16,
+    "max_incumbent_preferred": 6,
+    "calibration_min_sample": 6
+  },
+  "declaration": {
+    "declared_on": "2026-11-29",
+    "owner_decision": "Judge the L703 shadow pairs instead of a fresh manifest; scale the first comparison's thresholds in proportion (at least 20 of 24 complete, challenger preferred on at least 16, incumbent on at most 6, calibration sample of 6).",
+    "before_any_results": true,
+    "state_at_declaration": "no shadow memo text stored; nothing imported or judged",
+    "doc": "docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29"
+  },
+  "judge": {
+    "model": "gpt-5.6-luna",
+    "family": "openai",
+    "orders": [
+      "AB",
+      "BA"
+    ],
+    "rubric": [
+      "evidence",
+      "thesis_break",
+      "verdict_justified"
+    ],
+    "max_attempts": 2,
+    "calls": 48,
+    "cap_usd": 56.0
+  },
+  "budget": {
+    "generation_usd": 0.0,
+    "generation_note": "memos are written and paid for by the L703 shadow",
+    "judge_cap_usd": 56.0,
+    "judge_estimated_usd_per_call": 0.94,
+    "judge_estimated_total_usd": 45.12,
+    "pool": "weekly_ops",
+    "strategy_book_reserve_usd": 22.0
+  },
+  "observe_only": true,
+  "influences_live": false
+}

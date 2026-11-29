@@ -53,6 +53,9 @@ from value_investor.strategy_book_signals import (
 
 STORE_NAME = "strategy_book_memo_model_shadow.json"
 MEMO_LOG_NAME = "strategy_book_memo_model_shadow_memos.jsonl"
+# Full memo text and its sources digest, one JSON per memo, read by the
+# shadow-pair judge (docs/ops/memo-model-comparison.md).
+MEMO_TEXT_DIR = "strategy_book_memo_model_shadow_memos"
 DECISION_REL = Path("docs/data/memo_model_comparison/decision.json")
 RULE_ID = "l703-outcome-score-v1"
 EARLY_MARK_SOURCE = "strategy_book_memo_free_shadow.early_marks_for_series"
@@ -635,6 +638,7 @@ def default_shadow_runner(
     )
     if not api_key:
         raise RuntimeError("CURSOR_API_KEY missing")
+    from value_investor.memo_model_comparison import snapshot_digest, sources_commit
     from value_investor.research.agent import run_initial_research_agent
     from value_investor.summary import CompanyReport
 
@@ -645,6 +649,10 @@ def default_shadow_runner(
             shutil.copytree(sources_dir, dest)
         else:
             raise RuntimeError("sources missing")
+        inputs = snapshot_digest(dest)
+        commit = sources_commit(repo_root, sources_dir)
+        if commit:
+            inputs["git_commit"] = commit
         report = CompanyReport.from_dict(
             {
                 **screen_row,
@@ -674,6 +682,8 @@ def default_shadow_runner(
             "evidence": _quotes(raw, dest, date.fromisoformat(as_of_date)),
             "finished_at": datetime.now(UTC).isoformat(),
             "raw_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+            "raw_text": raw,
+            "inputs": inputs,
             "written_paths": [],
             "market": market,
             "repo_root": str(repo_root),
@@ -827,6 +837,9 @@ def request_shadow_memos(
                             record["evidence"] = list(outcome.get("evidence") or [])
                             record["finished_at"] = outcome.get("finished_at")
                             record["raw_sha256"] = outcome.get("raw_sha256")
+                            if apply and str(outcome.get("raw_text") or "").strip():
+                                record["memo_path"] = _write_memo_text(repo_root, record, outcome)
+                                record["inputs"] = dict(outcome.get("inputs") or {})
                             record["estimated_spend_usd"] = cost
                             reserved += cost
                             spent_now += cost
@@ -850,6 +863,41 @@ def request_shadow_memos(
         "influences_live": False,
         "feeds_strategy_book": False,
     }
+
+
+def memo_text_path(repo_root: Path, market: str, ticker: str, session: str, model: str) -> Path:
+    return repo_paths(repo_root).data / MEMO_TEXT_DIR / market / ticker / session / f"{model}.json"
+
+
+def _write_memo_text(repo_root: Path, record: dict[str, Any], outcome: dict[str, Any]) -> str:
+    raw = str(outcome.get("raw_text") or "")
+    path = memo_text_path(
+        repo_root,
+        str(record["market"]),
+        str(record["ticker"]),
+        str(record["session"]),
+        str(record["model"]),
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "market": record["market"],
+        "ticker": record["ticker"],
+        "session": record["session"],
+        "model": record["model"],
+        "role": record["role"],
+        "verdict": outcome.get("verdict"),
+        "rationale": outcome.get("rationale"),
+        "finished_at": outcome.get("finished_at"),
+        "raw_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+        "raw_text": raw,
+        "inputs": dict(outcome.get("inputs") or {}),
+        "influences_live": False,
+    }
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    try:
+        return path.resolve().relative_to(Path(repo_root).resolve()).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def _sources(repo_root: Path, market: str, ticker: str) -> Path:

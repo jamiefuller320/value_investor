@@ -18,10 +18,14 @@ Runbook and the pre-declared decision rule: docs/ops/memo-model-comparison.md.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
 import re
 import shutil
+import subprocess
+import tarfile
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -149,12 +153,12 @@ _NUMBER_TOKEN_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _YEAR_RE = re.compile(r"\b(20\d{2})\b")
 
 
-def store_dir(repo_root: Path) -> Path:
-    return Path(repo_root) / STORE_REL
+def store_dir(repo_root: Path, rel: Path | None = None) -> Path:
+    return Path(repo_root) / (rel or STORE_REL)
 
 
-def work_dir(repo_root: Path) -> Path:
-    return Path(repo_root) / WORK_REL
+def work_dir(repo_root: Path, rel: Path | None = None) -> Path:
+    return Path(repo_root) / (rel or WORK_REL)
 
 
 def _grok_version(model_id: str) -> tuple[int, ...]:
@@ -521,6 +525,59 @@ def snapshot_sources(source: Path, dest: Path) -> dict[str, Any]:
     return snapshot_digest(dest)
 
 
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes] | None:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, check=False, timeout=300
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _repo_rel(root: Path, path: Path) -> str | None:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return None
+
+
+def sources_commit(root: Path, source: Path) -> str | None:
+    """HEAD when ``source`` is tracked and unchanged there, so a later run can restore it."""
+    rel = _repo_rel(root, source)
+    head = _git(root, "rev-parse", "HEAD")
+    tracked = _git(root, "ls-files", "--", rel) if rel else None
+    dirty = _git(root, "status", "--porcelain", "--untracked-files=all", "--", rel) if rel else None
+    if not (head and tracked and dirty) or head.returncode or tracked.returncode:
+        return None
+    if not tracked.stdout.strip() or dirty.returncode or dirty.stdout.strip():
+        return None
+    return head.stdout.decode("ascii", "replace").strip() or None
+
+
+def restore_sources(root: Path, commit: str, source: Path, dest: Path) -> dict[str, Any] | None:
+    """Rebuild ``dest`` from ``source`` as committed at ``commit``; None when git cannot."""
+    rel = _repo_rel(root, source)
+    if not rel or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return None
+    present = _git(root, "cat-file", "-e", f"{commit}^{{commit}}")
+    if present is None or present.returncode:
+        _git(root, "fetch", "--quiet", "--depth=1", "origin", commit)
+    archive = _git(root, "archive", "--format=tar", commit, "--", rel)
+    if archive is None or archive.returncode:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+            tar.extractall(tmp, filter="data")
+        restored = Path(tmp) / rel
+        if not restored.is_dir():
+            return None
+        if dest.exists():
+            shutil.rmtree(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(restored, dest)
+    return snapshot_digest(dest)
+
+
 def snapshot_digest(dest: Path) -> dict[str, Any]:
     digest = hashlib.sha256()
     files = 0
@@ -851,7 +908,11 @@ def run_generation(
         if budget_stop:
             continue
         snap_dir = work_dir(root) / slug / "sources"
-        inputs = snapshot_sources(_sources_for(entry, root), snap_dir)
+        source = _sources_for(entry, root)
+        inputs = snapshot_sources(source, snap_dir)
+        commit = sources_commit(root, source)
+        if commit:
+            inputs["git_commit"] = commit
         if pair.get("inputs") and pair["inputs"]["sha256"] != inputs["sha256"]:
             # One model saw different files; both memos are regenerated.
             pair["superseded"] = [*pair.get("superseded", []), pair["inputs"]]
@@ -1000,12 +1061,16 @@ def _persist_status(store: Path, status: dict[str, Any]) -> dict[str, Any]:
 # --- results, blind review, ratings ---------------------------------------
 
 
-def _memo(root: Path, slug: str, label: str) -> dict[str, Any]:
-    return load_json(store_dir(root) / "memos" / slug / f"{label}.json") or {}
+def _memo(root: Path, slug: str, label: str, store: Path | None = None) -> dict[str, Any]:
+    return load_json((store or store_dir(root)) / "memos" / slug / f"{label}.json") or {}
 
 
 def build_results(
-    root: Path, manifest: dict[str, Any], status: dict[str, Any], key: dict[str, Any]
+    root: Path,
+    manifest: dict[str, Any],
+    status: dict[str, Any],
+    key: dict[str, Any],
+    store: Path | None = None,
 ) -> dict[str, Any]:
     """Unblinded automated comparison. Rate the review before reading this."""
     per_name: list[dict[str, Any]] = []
@@ -1018,7 +1083,7 @@ def build_results(
         labels = key["names"][slug]
         rows = {}
         for label in ("A", "B"):
-            memo = _memo(root, slug, label)
+            memo = _memo(root, slug, label, store)
             model = labels[label]
             row = {
                 "model": model,
@@ -1134,7 +1199,9 @@ def _memo_block(memo: dict[str, Any]) -> list[str]:
     return lines
 
 
-def render_review(root: Path, manifest: dict[str, Any], complete: list[str]) -> str:
+def render_review(
+    root: Path, manifest: dict[str, Any], complete: list[str], store: Path | None = None
+) -> str:
     """Blind side-by-side doc for the calibration sample. Model names, cost, timing,
     the judge's scores and the reason a name was sampled are left out."""
     lines = [
@@ -1165,14 +1232,17 @@ def render_review(root: Path, manifest: dict[str, Any], complete: list[str]) -> 
                 f"## {index}. {entry['name']} ({entry['ticker']}) — {entry['market']}",
                 "",
                 f"Screen `{entry['signal']}` on {entry['session']}; operating decline "
-                f"`{entry['decline_verdict']}`, sector `{entry['sector_verdict']}`; "
-                f"RSI {entry['rsi_14']}; {entry['filings_with_body']} filing bodies. "
+                f"`{entry.get('decline_verdict', 'n/a')}`, sector "
+                f"`{entry.get('sector_verdict', 'n/a')}`; RSI {entry.get('rsi_14', 'n/a')}; "
+                f"{entry.get('filings_with_body', 'n/a')} filing bodies. "
                 f"Ratings key: `{slug}`.",
                 "",
             ]
         )
         for label in ("A", "B"):
-            lines.extend([f"### Memo {label}", "", *_memo_block(_memo(root, slug, label)), ""])
+            lines.extend(
+                [f"### Memo {label}", "", *_memo_block(_memo(root, slug, label, store)), ""]
+            )
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -1264,6 +1334,14 @@ Reply with one JSON object and nothing else, in this shape:
 
 {blocks[1]}
 """
+
+
+def retry_note(problems: list[str]) -> str:
+    listed = "; ".join(str(p) for p in problems[:3])
+    return (
+        f"\nYour previous reply to this request could not be used: {listed}. Reply again "
+        "with one valid JSON object in the shape above and nothing else.\n"
+    )
 
 
 def parse_judge_output(raw: str) -> tuple[dict[str, Any] | None, list[str]]:
@@ -1370,13 +1448,13 @@ def _to_stored(order: str, judge_label: str) -> str:
     return order[0] if judge_label == "A" else order[1]
 
 
-def _judgement(root: Path, slug: str, order: str) -> dict[str, Any]:
-    return load_json(store_dir(root) / "judgements" / slug / f"{order}.json") or {}
+def _judgement(root: Path, slug: str, order: str, store: Path | None = None) -> dict[str, Any]:
+    return load_json((store or store_dir(root)) / "judgements" / slug / f"{order}.json") or {}
 
 
-def summarise_pair(root: Path, slug: str) -> dict[str, Any] | None:
+def summarise_pair(root: Path, slug: str, store: Path | None = None) -> dict[str, Any] | None:
     """Both orders mapped back to stored labels; ``None`` unless both orders are valid."""
-    rows = {order: _judgement(root, slug, order) for order in JUDGE_ORDERS}
+    rows = {order: _judgement(root, slug, order, store) for order in JUDGE_ORDERS}
     if not all(row.get("ok") for row in rows.values()):
         return None
     picks = {order: _to_stored(order, rows[order]["parsed"]["preferred"]) for order in JUDGE_ORDERS}
@@ -1441,7 +1519,10 @@ CALIBRATION_RULE = (
 
 
 def select_calibration(
-    comparison_id: str, pairs: list[dict[str, Any]], memos: dict[str, dict[str, dict[str, Any]]]
+    comparison_id: str,
+    pairs: list[dict[str, Any]],
+    memos: dict[str, dict[str, dict[str, Any]]],
+    min_sample: int = CALIBRATION_MIN_SAMPLE,
 ) -> list[dict[str, Any]]:
     """Owner calibration sample under ``CALIBRATION_RULE``, in manifest order of ``pairs``."""
     sample: dict[str, list[str]] = {}
@@ -1464,7 +1545,7 @@ def select_calibration(
             _topup_rank(comparison_id, p["slug"]),
         ),
     )
-    for pair in rest[: max(0, CALIBRATION_MIN_SAMPLE - len(sample))]:
+    for pair in rest[: max(0, min_sample - len(sample))]:
         sample[pair["slug"]] = ["top_up"]
     return [
         {
@@ -1482,6 +1563,24 @@ def select_calibration(
     ]
 
 
+def judge_cap_usd(manifest: dict[str, Any]) -> float:
+    """The manifest's declared judge cap, else the first comparison's."""
+    declared = (manifest.get("judge") or {}).get("cap_usd")
+    return float(declared) if declared is not None else JUDGE_BUDGET_CAP_USD
+
+
+def decision_thresholds(manifest: dict[str, Any]) -> dict[str, int]:
+    """Thresholds declared in the manifest before any result, else rule v2's."""
+    base = {
+        "min_complete_pairs": MIN_COMPLETE_PAIRS,
+        "min_challenger_preferred": MIN_CHALLENGER_PREFERRED,
+        "max_incumbent_preferred": MAX_INCUMBENT_PREFERRED,
+        "calibration_min_sample": CALIBRATION_MIN_SAMPLE,
+    }
+    declared = manifest.get("decision_thresholds") or {}
+    return {key: int(declared.get(key, value)) for key, value in base.items()}
+
+
 def _initial_judge_status(manifest: dict[str, Any], moment: datetime) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1490,7 +1589,7 @@ def _initial_judge_status(manifest: dict[str, Any], moment: datetime) -> dict[st
         "judge_model": (manifest.get("judge") or {}).get("model", JUDGE_MODEL),
         "state": JUDGE_STATE_INCOMPLETE,
         "pairs": {},
-        "spend": {"estimated_usd": 0.0, "calls": 0, "cap_usd": JUDGE_BUDGET_CAP_USD},
+        "spend": {"estimated_usd": 0.0, "calls": 0, "cap_usd": judge_cap_usd(manifest)},
         "errors": [],
         "started_at": moment.isoformat(),
         "observe_only": True,
@@ -1507,10 +1606,12 @@ def run_judge(
     list_models: Callable[[], list[str]] | None = None,
     budget_status: Callable[[], dict[str, Any]] | None = None,
     record_spend: Callable[[float], Any] | None = None,
+    store_rel: Path | None = None,
+    work_rel: Path | None = None,
 ) -> dict[str, Any]:
     """Judge every generated pair in both orders; idempotent on rerun."""
     root = Path(repo_root)
-    store = store_dir(root)
+    store = store_dir(root, store_rel)
     manifest = load_json(store / "manifest.json")
     status = load_json(store / "status.json")
     moment = now or datetime.now(UTC)
@@ -1569,24 +1670,34 @@ def run_judge(
         ]
         if not todo:
             continue
-        snap_dir = work_dir(root) / slug / "sources"
-        expected = ((status["pairs"][slug]).get("inputs") or {}).get("sha256")
+        snap_dir = work_dir(root, work_rel) / slug / "sources"
+        generated_inputs = (status["pairs"][slug]).get("inputs") or {}
+        expected = generated_inputs.get("sha256")
         inputs = snapshot_digest(snap_dir) if snap_dir.is_dir() else None
         if inputs is None or inputs["sha256"] != expected:
-            inputs = snapshot_sources(_sources_for(by_slug[slug], root), snap_dir)
+            source = _sources_for(by_slug[slug], root)
+            inputs = snapshot_sources(source, snap_dir)
+            commit = str(generated_inputs.get("git_commit") or "")
+            if inputs["sha256"] != expected and commit:
+                # The judge usually runs on a later checkout than generation did.
+                restored = restore_sources(root, commit, source, snap_dir)
+                if restored is not None:
+                    inputs = {**restored, "restored_from": commit}
         if inputs["sha256"] != expected:
             jp["input_mismatch"] = inputs["sha256"]
             judge_status["errors"].append(
                 f"{slug}: sources changed since generation; judge refuses this pair"
             )
             continue
-        memos = {label: _memo(root, slug, label) for label in ("A", "B")}
+        memos = {label: _memo(root, slug, label, store) for label in ("A", "B")}
+        pair_as_of = str(status["pairs"][slug].get("as_of") or as_of)
         for o in todo:
             spent = float(judge_status["spend"]["estimated_usd"])
-            if spent + estimate > JUDGE_BUDGET_CAP_USD:
+            cap = judge_cap_usd(manifest)
+            if spent + estimate > cap:
                 budget_stop = {
                     "kind": "cap",
-                    "detail": f"judge cap ${JUDGE_BUDGET_CAP_USD:.2f} reached at ${spent:.2f}",
+                    "detail": f"judge cap ${cap:.2f} reached at ${spent:.2f}",
                 }
                 break
             remaining = float((budget() or {}).get("remaining_weekly_ops_usd") or 0.0)
@@ -1600,7 +1711,12 @@ def run_judge(
                 }
                 break
             shown = _order_memos(o, memos)
-            prompt = judge_prompt(by_slug[slug], shown, sources_dir=snap_dir.resolve(), as_of=as_of)
+            prompt = judge_prompt(
+                by_slug[slug], shown, sources_dir=snap_dir.resolve(), as_of=pair_as_of
+            )
+            prior = load_json(store / "judgements" / slug / f"{o}.json") or {}
+            if prior and not prior.get("ok") and prior.get("problems"):
+                prompt += retry_note(prior["problems"])
             jp["attempts"][o] = int(jp["attempts"].get(o) or 0) + 1
             capture: dict[str, Any] = {}
             record: dict[str, Any] = {
@@ -1608,7 +1724,7 @@ def run_judge(
                 "order": o,
                 "shown_as": {"A": o[0], "B": o[1]},
                 "judge_model": judge_model,
-                "as_of": as_of,
+                "as_of": pair_as_of,
                 "inputs": inputs,
                 "at": moment.isoformat(),
                 "attempt": jp["attempts"][o],
@@ -1620,7 +1736,7 @@ def run_judge(
                         model=judge_model,
                         api_key=api_key or "",
                         cwd=str(snap_dir.parent.resolve()),
-                        as_of_date=as_of,
+                        as_of_date=pair_as_of,
                         capture=capture,
                     )
                     or ""
@@ -1664,14 +1780,17 @@ def run_judge(
             for o in JUDGE_ORDERS
         )
 
-    summaries = [s for s in (summarise_pair(root, slug) for slug in generated) if s]
+    summaries = [s for s in (summarise_pair(root, slug, store) for slug in generated) if s]
     judge_status["judged_pairs"] = len(summaries)
     if generated and all(settled(slug) for slug in generated) and summaries:
         memos_by_slug = {
-            s["slug"]: {label: _memo(root, s["slug"], label) for label in ("A", "B")}
+            s["slug"]: {label: _memo(root, s["slug"], label, store) for label in ("A", "B")}
             for s in summaries
         }
-        sample = select_calibration(manifest["comparison_id"], summaries, memos_by_slug)
+        min_sample = decision_thresholds(manifest)["calibration_min_sample"]
+        sample = select_calibration(
+            manifest["comparison_id"], summaries, memos_by_slug, min_sample=min_sample
+        )
         judge_results = {
             "schema_version": SCHEMA_VERSION,
             "comparison_id": manifest["comparison_id"],
@@ -1687,7 +1806,7 @@ def run_judge(
             "schema_version": SCHEMA_VERSION,
             "comparison_id": manifest["comparison_id"],
             "rule": CALIBRATION_RULE,
-            "min_sample": CALIBRATION_MIN_SAMPLE,
+            "min_sample": min_sample,
             "sample": sample,
             "need_agree": calibration_need(len(sample)),
             "agree_fraction": CALIBRATION_AGREE_FRACTION,
@@ -1695,7 +1814,9 @@ def run_judge(
         write_json(store / "judge_results.json", judge_results, compact=False)
         write_json(store / "calibration.json", calibration, compact=False)
         slugs = [row["slug"] for row in sample]
-        (store / "review.md").write_text(render_review(root, manifest, slugs), encoding="utf-8")
+        (store / "review.md").write_text(
+            render_review(root, manifest, slugs, store), encoding="utf-8"
+        )
         write_json(
             store / "ratings_template.json", ratings_template(manifest, slugs), compact=False
         )
@@ -1741,6 +1862,11 @@ def decide(
     key: dict[str, Any],
 ) -> dict[str, Any]:
     """Apply pre-declared rule v2. Reports only; nothing is switched."""
+    th = decision_thresholds(manifest)
+    min_complete = th["min_complete_pairs"]
+    min_challenger = th["min_challenger_preferred"]
+    max_incumbent = th["max_incumbent_preferred"]
+    min_sample = th["calibration_min_sample"]
     incumbent = manifest["models"]["incumbent"]
     challenger = manifest["models"]["challenger"]
     generated = {row["slug"] for row in results.get("names") or []}
@@ -1777,9 +1903,7 @@ def decide(
     agree = sum(1 for row in cal_rows if row["agree"])
     rated = sum(1 for row in cal_rows if row["owner"] in {"A", "B", "tie"})
     need = calibration_need(len(sample))
-    judge_trusted = bool(
-        len(sample) >= CALIBRATION_MIN_SAMPLE and rated == len(sample) and agree >= need
-    )
+    judge_trusted = bool(len(sample) >= min_sample and rated == len(sample) and agree >= need)
 
     prefs = {"challenger": 0, "incumbent": 0, "tie": 0}
     effect = {"challenger": 0, "incumbent": 0, "tie": 0}
@@ -1811,18 +1935,17 @@ def decide(
     checks = {
         "complete_pairs": {
             "value": complete,
-            "need": f">= {MIN_COMPLETE_PAIRS} pairs with both memos and both judge orders",
-            "ok": complete >= MIN_COMPLETE_PAIRS,
+            "need": f">= {min_complete} pairs with both memos and both judge orders",
+            "ok": complete >= min_complete,
         },
         "judge_prefers_challenger": {
             "value": prefs,
             "need": (
-                f"order-consistent judge preference: challenger >= {MIN_CHALLENGER_PREFERRED} "
-                f"and incumbent <= {MAX_INCUMBENT_PREFERRED} (owner's non-tie pick governs "
+                f"order-consistent judge preference: challenger >= {min_challenger} "
+                f"and incumbent <= {max_incumbent} (owner's non-tie pick governs "
                 "book-effect disagreements)"
             ),
-            "ok": prefs["challenger"] >= MIN_CHALLENGER_PREFERRED
-            and prefs["incumbent"] <= MAX_INCUMBENT_PREFERRED,
+            "ok": prefs["challenger"] >= min_challenger and prefs["incumbent"] <= max_incumbent,
         },
         "judge_rubric_gain": {
             "value": round(mean(gains), 2) if gains else None,
@@ -1861,7 +1984,7 @@ def decide(
             "value": {"sample": len(sample), "rated": rated, "agree": agree},
             "need": (
                 f"owner agrees with the judge's preference on >= {need} of {len(sample)} "
-                f"(ceil({CALIBRATION_AGREE_FRACTION} x sample)), sample >= {CALIBRATION_MIN_SAMPLE}"
+                f"(ceil({CALIBRATION_AGREE_FRACTION} x sample)), sample >= {min_sample}"
             ),
             "ok": judge_trusted,
         },
@@ -1887,7 +2010,7 @@ def decide(
         governing = "judge"
         if all(row["ok"] for row in checks.values()):
             outcome = "switch"
-        elif complete >= MIN_COMPLETE_PAIRS and (
+        elif complete >= min_complete and (
             prefs["incumbent"] >= prefs["challenger"] or not checks["hallucination_not_worse"]["ok"]
         ):
             outcome = "keep"
@@ -1897,7 +2020,7 @@ def decide(
         governing = "owner_sample"
         if overwhelming and mechanical_ok:
             outcome = "switch"
-        elif complete >= MIN_COMPLETE_PAIRS and (
+        elif complete >= min_complete and (
             owner_prefs["incumbent"] >= owner_prefs["challenger"]
             or not checks["hallucination_not_worse"]["ok"]
         ):
@@ -1907,6 +2030,7 @@ def decide(
     return {
         "comparison_id": manifest["comparison_id"],
         "decision_rule_version": DECISION_RULE_VERSION,
+        "decision_thresholds": th,
         "outcome": outcome,
         "governing": governing,
         "judge_trusted": judge_trusted,
@@ -1979,16 +2103,29 @@ def _age_days(raw: Any, moment: datetime) -> int:
     return (moment - when).days
 
 
-def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any]]:
+def findings(
+    repo_root: Path,
+    now: datetime | None = None,
+    *,
+    store_rel: Path | None = None,
+    title_prefix: str = "",
+) -> list[dict[str, Any]]:
     """Read-only lifecycle findings. Never auto-fixable; no rememo or ingest.
 
     Stages: awaiting generation, awaiting judge, ready for owner calibration, stale, decided.
     """
-    moment = now or datetime.now(UTC)
-    store = store_dir(Path(repo_root))
+    out = _findings(Path(repo_root), now or datetime.now(UTC), store_rel or STORE_REL)
+    if title_prefix:
+        for row in out:
+            row["title"] = title_prefix + row["title"][:1].lower() + row["title"][1:]
+    return out
+
+
+def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, Any]]:
+    store = store_dir(repo_root, rel)
     manifest = load_json(store / "manifest.json")
     if manifest is None:
-        return [_finding("warn", TITLE_FAILED, f"{STORE_REL}/manifest.json missing or unreadable.")]
+        return [_finding("warn", TITLE_FAILED, f"{rel}/manifest.json missing or unreadable.")]
     if manifest.get("decision_rule_version") != DECISION_RULE_VERSION:
         return [
             _finding(
@@ -2080,7 +2217,7 @@ def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any
         _finding(
             severity,
             title,
-            f"{done}/{total} calibration names rated; ready {age} days. Read {STORE_REL}/review.md, "
+            f"{done}/{total} calibration names rated; ready {age} days. Read {rel}/review.md, "
             "copy ratings_template.json to ratings.json and fill it (human task "
             "adhoc-memo-model-comparison-blind-review). Observe-only.",
         )
@@ -2107,9 +2244,9 @@ def due_for_generation(repo_root: Path) -> bool:
     return stop.get("kind") != "cap"
 
 
-def due_for_judge(repo_root: Path) -> bool:
+def due_for_judge(repo_root: Path, store_rel: Path | None = None) -> bool:
     """True once generation is done while some judge order has attempts left and no cap stop."""
-    store = store_dir(Path(repo_root))
+    store = store_dir(Path(repo_root), store_rel)
     status = load_json(store / "status.json")
     if status is None or status.get("state") != STATE_GENERATED:
         return False
@@ -2141,10 +2278,12 @@ __all__ = [
     "book_effect",
     "check_judge_model",
     "decide",
+    "decision_thresholds",
     "decide_from_store",
     "due_for_generation",
     "due_for_judge",
     "findings",
+    "judge_cap_usd",
     "run_generation",
     "run_judge",
     "score_memo",

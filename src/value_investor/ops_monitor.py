@@ -2807,18 +2807,26 @@ def check_memo_model_comparison(
     repo_root: Path | None = None,
     now: datetime | None = None,
 ) -> list[OpsFinding]:
-    """Observe-only memo model comparison: generation, blind owner review, decision.
+    """Observe-only memo model comparisons: generation, blind owner review, decision.
 
-    Reads ``docs/data/memo_model_comparison/`` (written by
-    ``memo-model-comparison.yml``); never writes it and never calls a model.
+    Reads ``docs/data/memo_model_comparison/`` and the shadow-pair comparison
+    ``docs/data/memo_model_comparison_shadow/`` (both written by
+    ``memo-model-comparison.yml``); never writes them and never calls a model.
     See docs/ops/memo-model-comparison.md.
     """
+    from value_investor import memo_shadow_comparison
     from value_investor.memo_model_comparison import TITLE_FAILED, findings
 
+    root = Path(repo_root) if repo_root is not None else Path()
     try:
-        rows = findings(Path(repo_root) if repo_root is not None else Path(), now)
+        rows = findings(root, now)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         rows = [{"severity": "warn", "title": TITLE_FAILED, "summary": str(exc)}]
+    try:
+        rows += memo_shadow_comparison.findings(root, now)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        title = memo_shadow_comparison.TITLE_PREFIX + "memo model comparison failed"
+        rows.append({"severity": "warn", "title": title, "summary": str(exc)})
     return [
         OpsFinding(
             severity=str(row["severity"]),
