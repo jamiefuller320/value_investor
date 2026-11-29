@@ -182,8 +182,11 @@ def end_cutoffs(episodes: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, An
 def simulate(
     episodes: Sequence[Mapping[str, Any]],
     order_key: Callable[[Mapping[str, Any]], Any],
+    slot_count: int = SLOT_COUNT,
 ) -> dict[str, Any]:
-    """The book's 20-slot simulation (``strategy_book_observe._slot_book``) with a given order.
+    """The book's slot simulation (``strategy_book_observe._slot_book``) with a given order.
+
+    ``slot_count`` defaults to the registered 20; the slot-count lab passes others.
 
     Signals due on a fill session are offered in ``order_key`` order; a signal is taken
     while a slot and cash are free, else skipped. Also counts contested sessions, where
@@ -201,6 +204,8 @@ def simulate(
             "fill_sessions": 0,
             "skipped_contested": 0,
             "skipped_full": 0,
+            "mean_positions": None,
+            "mean_cash_share": None,
         }
     ordered = sorted(rows, key=order_key)
     days = sorted(
@@ -218,6 +223,8 @@ def simulate(
     skipped_contested = 0
     skipped_full = 0
     nav_path: list[float] = []
+    positions_path: list[int] = []
+    cash_path: list[float] = []
     for day in days:
         still = []
         for position in positions:
@@ -228,12 +235,12 @@ def simulate(
         positions = still
         nav = cash + sum(p["alloc"] * (1.0 + p["ret"]) for p in positions)
         due = due_by_day.get(day, [])
-        alloc = nav / SLOT_COUNT if SLOT_COUNT else 0.0
-        free = SLOT_COUNT - len(positions)
+        alloc = nav / slot_count if slot_count else 0.0
+        free = slot_count - len(positions)
         is_contest = bool(due) and 0 < free < len(due)
         contested += is_contest
         for episode in due:
-            if len(positions) >= SLOT_COUNT or cash <= 1e-12:
+            if len(positions) >= slot_count or cash <= 1e-12:
                 skipped += 1
                 if is_contest:
                     skipped_contested += 1
@@ -254,7 +261,10 @@ def simulate(
                 }
             )
             taken.append(episode)
-        nav_path.append(cash + sum(p["alloc"] * (1.0 + p["ret"]) for p in positions))
+        end_nav = cash + sum(p["alloc"] * (1.0 + p["ret"]) for p in positions)
+        nav_path.append(end_nav)
+        positions_path.append(len(positions))
+        cash_path.append(cash / end_nav if end_nav > 0 else 0.0)
     for position in positions:
         cash += position["alloc"] * (1.0 + position["ret"])
     span = max((datetime.fromisoformat(days[-1]) - datetime.fromisoformat(days[0])).days, 1)
@@ -274,6 +284,8 @@ def simulate(
         "fill_sessions": len(due_by_day),
         "skipped_contested": skipped_contested,
         "skipped_full": skipped_full,
+        "mean_positions": _mean([float(n) for n in positions_path]),
+        "mean_cash_share": _mean(cash_path),
     }
 
 
@@ -311,7 +323,10 @@ def kept(
     return keep, drop
 
 
-def random_order_median(episodes: Sequence[Mapping[str, Any]], seed: int) -> float | None:
+def random_order_returns(
+    episodes: Sequence[Mapping[str, Any]], seed: int, slot_count: int = SLOT_COUNT
+) -> list[float]:
+    """The slot book's annualised return under each of ``SLOT_RANDOM_ORDERS`` random orders."""
     values = []
     for offset in range(SLOT_RANDOM_ORDERS):
         rng = random.Random(seed + offset)
@@ -320,10 +335,14 @@ def random_order_median(episodes: Sequence[Mapping[str, Any]], seed: int) -> flo
         def key(episode: Mapping[str, Any], _draws: dict[int, float] = draws) -> tuple[str, float]:
             return (str(episode["fill_session"]), _draws[id(episode)])
 
-        result = simulate(episodes, key)["annualised_return"]
+        result = simulate(episodes, key, slot_count)["annualised_return"]
         if result is not None:
             values.append(float(result))
-    return _median(values)
+    return values
+
+
+def random_order_median(episodes: Sequence[Mapping[str, Any]], seed: int) -> float | None:
+    return _median(random_order_returns(episodes, seed))
 
 
 # --- Boards --------------------------------------------------------------------------------
