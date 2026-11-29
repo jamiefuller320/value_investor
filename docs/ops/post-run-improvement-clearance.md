@@ -265,6 +265,7 @@ tasks are intentionally in flight.
 |---------|------------|-------|
 | Weekday AM/PM | ingest-loop | A |
 | Weekday | library-ingest-maintenance admitted rememo | A |
+| Daily 02:30 / 07:45 / 13:15 UTC | ops-monitor ingest post-run review (last run of the catalogue walker, both deepen slots, the FTSE ingest loop, and seated maintenance). Safe heals only: corrupt FTSE health-log repair and one existing ingest micro-compile. Out-of-remit items are observe-only. Does not re-run this clearance command. | A/B |
 | Daily 07:45 / 13:15 UTC | ops-monitor (`so-what --apply`, micro-compile, queue dispatch) | A/B |
 | Hourly | engineering-queue (clash-aware, max 2) | B |
 | Sunday | email → post-run → compile (cap 8) → publish → **run-post-run-clearance** → dispatch eng queue | B (+ C signal) |
@@ -337,6 +338,8 @@ ftse-progress-report so-what --dry-run
 # Apply (automation usually owns these)
 ftse-engineering run-post-run-clearance --apply --trigger post_run_review_email
 ftse-engineering run-post-run-clearance --apply --trigger analysis_review_follow_up
+# Daily ingest last-run drill-down (ops-monitor owns the schedule)
+ftse-ops-monitor ingest-post-run-review --json
 ftse-engineering try-compile-cap-drain --apply
 ftse-progress-report so-what --apply
 ftse-engineering try-idle-compile-backstop --apply   # when plan truly new
@@ -405,3 +408,4 @@ Policy authors: when changing post-run behavior, update this doc and
 |------|--------|
 | 2026-09-21 | Initial canonical policy (lanes A/B/C, batching, agent playbook) |
 | 2026-09-21 | Auto `run-post-run-clearance` after email post-run + analysis-review follow-up |
+| 2026-11-29 | Daily ingest last-run review on ops-monitor. Same lanes. Out-of-remit items are observe-only. |

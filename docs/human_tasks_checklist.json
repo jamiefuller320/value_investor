@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-29",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -114,6 +114,14 @@
           "automated": true,
           "doc_path": "docs/ops/dual-path-sleeve-lab.md",
           "doc_anchor": "artifacts"
+        },
+        {
+          "id": "weekday-ingest-post-run-authorise",
+          "title": "Authorise ingest review items outside the safe lanes",
+          "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. Do not treat the finding as permission to widen rememo, start a new market sprint, build the generic buy-tier pipeline (N280), rememo thin memos without new filing bodies, or unpark N138 off-buy-tier zero-filing memos. Leave those parked unless you explicitly authorise them.",
+          "automated": false,
+          "doc_path": "docs/ops/ops-monitor.md",
+          "doc_anchor": "ingest-post-run-review"
         }
       ]
     },

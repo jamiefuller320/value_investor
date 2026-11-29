@@ -62,6 +62,12 @@ _PUSH_FINDING_MAP: tuple[tuple[str, str, str, str], ...] = (
         "docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
     ),
     (
+        "Ingest review needs authorisation",
+        "weekday-ingest-post-run-authorise",
+        "Authorise ingest review items outside the safe lanes",
+        "docs/ops/ops-monitor.md#ingest-post-run-review",
+    ),
+    (
         "Deferred idea triggers met",
         "sunday-deferred-triggers",
         "Act on met deferred triggers",

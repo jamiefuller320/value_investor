@@ -1846,6 +1846,57 @@ def check_ingest_occupancy_mismatch(
     ]
 
 
+def check_ingest_post_run_review(
+    *,
+    library_root: Path | None = None,
+    health_log_path: Path = DEFAULT_HEALTH_LOG_PATH,
+    policy: dict[str, Any] | None = None,
+    policy_path: Path | None = None,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    weekday_rememo_path: Path | None = None,
+    admitted_rememo_path: Path | None = None,
+    store_path: Path | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Daily last-run review for the ingest slots. CLI is drill-down only.
+
+    Safe heals stay on the existing lanes and are marked auto-fixable so
+    ``apply_auto_fixes`` runs them. Anything outside those lanes is
+    observe-only (``auto_fixable=false``) for human authorisation.
+    """
+    from value_investor.ingest_post_run_review import (
+        DEFAULT_STORE_PATH,
+        findings_for_review,
+        review_ingest_last_runs,
+        write_review_store,
+    )
+
+    report = review_ingest_last_runs(
+        library_root=library_root or Path("docs/data/library"),
+        policy=policy,
+        policy_path=policy_path,
+        health_log_path=health_log_path,
+        tasks_path=tasks_path,
+        weekday_rememo_path=weekday_rememo_path,
+        admitted_rememo_path=admitted_rememo_path,
+    )
+    if persist:
+        write_review_store(
+            report,
+            Path(store_path) if store_path is not None else DEFAULT_STORE_PATH,
+        )
+    return [
+        OpsFinding(
+            severity=str(row.get("severity") or "info"),
+            category=str(row.get("category") or "ingest"),
+            title=str(row.get("title") or "Ingest post-run review"),
+            summary=str(row.get("summary") or ""),
+            auto_fixable=bool(row.get("auto_fixable")),
+        )
+        for row in findings_for_review(report)
+    ]
+
+
 def check_catalogue_explorer(
     *,
     library_root: Path | None = None,
@@ -5247,10 +5298,28 @@ def apply_auto_fixes(
             ids = ", ".join(micro.get("task_ids") or [])
             action = f"micro-compiled ingest tasks: {ids}"
             results.append({"action": "micro_compile_ingest", "detail": action})
+        for finding in findings:
+            if finding.title == "Buy-tier filing ingest stalled":
+                finding.fixed = True
+                finding.action_taken = action
+
+    from value_investor.ingest_post_run_review import SAFE_HEAL_TITLE, apply_pending_safe_heals
+
+    heal_pending = any(
+        row.title == SAFE_HEAL_TITLE and row.auto_fixable and not row.fixed for row in findings
+    )
+    if heal_pending and apply:
+        healed = apply_pending_safe_heals(
+            health_log_path=health_log_path,
+            tasks_path=tasks_path,
+        )
+        detail = str(healed.get("detail") or "ingest post-run safe heal")
+        results.append({"action": "ingest_post_run_safe_heal", "detail": detail})
+        if healed.get("cleared"):
             for finding in findings:
-                if finding.title == "Buy-tier filing ingest stalled":
+                if finding.title == SAFE_HEAL_TITLE:
                     finding.fixed = True
-                    finding.action_taken = action
+                    finding.action_taken = detail
 
     backtest_fixable = any(
         row.category == "backtest" and row.auto_fixable and not row.fixed for row in findings
@@ -5650,6 +5719,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_universe_filing_archive_auto_widen))
     findings.extend(_guarded_check(check_ingest_occupancy_mismatch))
     findings.extend(_guarded_check(check_catalogue_explorer))
+    findings.extend(_guarded_check(check_ingest_post_run_review, health_log_path=health_log_path))
     findings.extend(_guarded_check(check_shard_nav_fx_warp))
     findings.extend(_guarded_check(check_combined_tagged_learning))
     findings.extend(_guarded_check(check_track_statistics))
