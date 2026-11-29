@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-11-29T08:13:49+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-11-29T10:58:10+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -74,6 +74,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261115-02 | What if positive replay delta (+0.46% on 19 log entries) and negative cumulative exclusion alpha (−0.1357%) are telling different stories—optimise ladder steps on “avoided loser signatures” rather than gross weekly alpha? | exclusion, regime, hypothesis |
 | frag-20261122-01 | Hypothesis: weekly exclusion alpha instability is driven by a small set of “timing_wait” names that mean-revert in weeks 2–4 — rolling slices might show u2 wins on 8w while u0 wins on 1w, suggesting a staged filter rather than a single step. | exclusion_ladder, counterfactual |
 | frag-20261122-02 | Hypothesis: scoring 1w “misses” against 4w realized labels (`within_4w_rate` 0.8153) — if we optimised the learning objective for 4w direction instead of 1w, upgrade events might look informative while 1w hit rate stays ~37%. | trajectory, labeling |
+| frag-20261129-01 | **[exclusion_ladder,regime,hypothesis]** If **u0** remains optimal while **u2–u5** bleed alpha, the bottom filter may be adding noise faster than conviction gates recover it — monthly scan: treat “no ladder” as the shadow benchmark rather than chasing marginal u-steps. *(hypothesis)* | — |
+| frag-20261129-02 | **[trajectory,assessment_model,labeling]** **`signal_unchanged`** dominates labeled events (n≈1248) with sub-random 1w forward returns — worth clustering whether staleness vs micro-structure drives miss, distinct from explicit flip keys already in analysis tasks. *(hypothesis)* | — |
 
 ---
 
