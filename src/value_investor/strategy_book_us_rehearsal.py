@@ -96,8 +96,8 @@ EXIT_LAB_ROUNDS: dict[int, dict[str, Any]] = {
             "before and after launch, with no 63-session deadline, no recovery hold, no +5% "
             "ratchet and no 252-session cap. Parameters are the round-1 trend definitions. "
             "Before launch the 50-session average and the 55-session low use only closes on "
-            "or after the fill. A flat trade that has not broken that trend gives up its slot "
-            "only at a thesis break or a 63-session review. Development signal sessions only. "
+            "or after the fill. Flat trades that have not broken that trend give up their "
+            "slot only at a thesis break or a 63-session review. Development signal sessions only. "
             "The choice rule is unchanged. This round seals nothing and is not evidence."
         ),
     },
