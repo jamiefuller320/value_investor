@@ -10,6 +10,7 @@ from value_investor.ingest_hunt import (
     SPARE_WAIT_SECONDS,
     SPRINT_RUNTIME_CEILING_SECONDS,
     SPRINT_TARGET_CEILING,
+    _fetch_one_sprint,
     advance_maintenance,
     advance_sprint,
     build_priority_names,
@@ -17,6 +18,7 @@ from value_investor.ingest_hunt import (
     filing_coverage_needs_fetch,
     finish_maintenance_hunt,
     maintenance_slice,
+    plan_sprint_from_disk,
     spare_budget_when_head_released,
     sprint_slice,
 )
@@ -712,3 +714,278 @@ def test_head_slot_continues_into_buy_tier_after_seated_books(tmp_path: Path, mo
     assert buy["book"] == "catalogue_buy_tier"
     assert payload["action"] == "ran"
     assert not (tmp_path / "markets").exists()
+
+
+def _open_buy(ticker: str) -> dict:
+    return {"t212_ticker": ticker, "signal": "buy", "status": "pending", "name": ticker}
+
+
+def test_buy_tier_resumes_after_a_pass_instead_of_restarting(tmp_path: Path, monkeypatch):
+    (tmp_path / "catalogue_explorer.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "cursor_epoch": 2,
+                "handoffs": [
+                    _open_buy("04Qd_EQ"),
+                    _open_buy("096d_EQ"),
+                    _open_buy("AAAd_EQ"),
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    seen: list[str] = []
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        seen.append(ticker)
+        improved = 0 if ticker == "04Qd_EQ" else 1
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": improved,
+            "filing_parity": False,
+            "runtime_cutoff": False,
+            "seconds": 3,
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+
+    def planner_empty() -> dict:
+        return {
+            "action": "skip",
+            "code": "no_gaps",
+            "markets": [],
+            "max_targets": 24,
+            "max_runtime_seconds": 2100.0,
+        }
+
+    first = sprint_slice(
+        {},
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert first["ticker"] == "04Qd_EQ"
+    assert first["move_on"] == "nothing_improves"
+    resumed = sprint_slice(
+        {},
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert resumed["ticker"] == "096d_EQ"
+    assert seen == ["04Qd_EQ", "096d_EQ"]
+
+
+def test_buy_tier_clock_cutoff_resumes_the_same_name(tmp_path: Path, monkeypatch):
+    (tmp_path / "catalogue_explorer.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "cursor_epoch": 2,
+                "handoffs": [_open_buy("04Qd_EQ"), _open_buy("096d_EQ")],
+            }
+        ),
+        encoding="utf-8",
+    )
+    seen: list[str] = []
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        seen.append(ticker)
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": 1,
+            "filing_parity": False,
+            "runtime_cutoff": True,
+            "seconds": 30,
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+
+    def planner_empty() -> dict:
+        return {
+            "action": "skip",
+            "code": "no_gaps",
+            "markets": [],
+            "max_targets": 24,
+            "max_runtime_seconds": 2100.0,
+        }
+
+    first = sprint_slice(
+        {},
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    again = sprint_slice(
+        {},
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=2,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert first["ticker"] == "04Qd_EQ"
+    assert again["ticker"] == "04Qd_EQ"
+    assert seen == ["04Qd_EQ", "04Qd_EQ"]
+
+
+def test_empty_scheduler_claims_euro_before_other_books(tmp_path: Path, monkeypatch):
+    policy = {
+        "focus_market": "euro_depth",
+        "ingest_parallel_sprint": [],
+        "ingest_parallel_sprint_2": [],
+        "market_queue": [],
+        "ingest_effort_cascade": {"enabled": True, "scheduler_enabled": True},
+    }
+
+    def health(market_id: str, **_kwargs):
+        if market_id == "euro_depth":
+            return {
+                "done": False,
+                "ingest_exhausted": False,
+                "unmeasured_buy_tier": 0,
+                "zero_body_buy_tier": 0,
+                "thin_body_buy_tier": 2,
+                "indexed_without_body": 3,
+            }
+        return {"done": True, "ingest_exhausted": False}
+
+    monkeypatch.setattr("value_investor.agent_model_policy.load_policy", lambda _path: policy)
+    monkeypatch.setattr(
+        "value_investor.library_ingest_maintenance.reconcile_parallel_sprint_queues",
+        lambda **_kwargs: None,
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_sprint.parallel_sprint_markets_needing_ingest",
+        lambda **_kwargs: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_dispatch.list_library_ingest_parallel_sprint_markets",
+        lambda **_kwargs: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_dispatch.sprint_expansion_market_order",
+        lambda _policy: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_dispatch.sprint_ingest_complete",
+        lambda row: bool(row.get("done")),
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_escalation.snapshot_library_buy_tier_filing_health",
+        health,
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_cascade.filing_names_unfilled",
+        lambda row: 0 if row.get("done") else 5,
+    )
+    monkeypatch.setattr(
+        "value_investor.market_shard_phases.evaluate_market_phase",
+        lambda *_args, **_kwargs: {"phase2_ready": False},
+    )
+    monkeypatch.setattr(
+        "value_investor.library_ingest_scheduler.load_runtime_state",
+        lambda _path: {},
+    )
+    monkeypatch.setattr(
+        "value_investor.market_shard_admission.admitted_learning_markets_for_policy",
+        lambda _policy: ["sp500", "omxs30"],
+    )
+
+    plan = plan_sprint_from_disk(
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=1,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        head_idle=True,
+    )
+    assert plan["action"] == "run"
+    assert plan["code"] == "slot_rotation"
+    assert plan["markets"][0] == "euro_depth"
+    assert plan["claim_head"] is True
+    assert plan["head_market"] == "euro_depth"
+    assert "sp500" in plan["markets"]
+
+
+def test_head_claim_runs_the_head_loop_before_a_gap_probe(tmp_path: Path, monkeypatch):
+    calls: list[dict] = []
+
+    class _Loop:
+        used_seconds = 9.0
+        runtime_cutoff = False
+
+        def to_dict(self) -> dict:
+            return {
+                "targets": ["UNA.AS"],
+                "improved": ["UNA.AS"],
+                "runtime_cutoff": False,
+                "used_seconds": 9.0,
+            }
+
+    def loop(market: str, **kwargs):
+        calls.append({"market": market, **kwargs})
+        return _Loop()
+
+    def boom(*_args, **_kwargs):
+        raise AssertionError("gap probe must not run when the head is claimed")
+
+    monkeypatch.setattr("value_investor.library_ingest_loop.run_library_ingest_loop", loop)
+    monkeypatch.setattr("value_investor.ingest_hunt._next_library_gap_ticker", boom)
+    payload = _fetch_one_sprint(
+        ["euro_depth", "sp500"],
+        set(),
+        library_root=tmp_path,
+        max_bodies=20,
+        deadline_epoch=None,
+        runtime_ceiling=2100.0,
+        claim_markets={"euro_depth"},
+    )
+    assert payload["ticker"] == "UNA.AS"
+    assert payload["market"] == "euro_depth"
+    assert calls[0]["market"] == "euro_depth"
+    assert "pin_tickers" not in calls[0]
+    assert calls[0]["max_targets"] == 1
+    assert calls[0]["discovery_scan"] is False
