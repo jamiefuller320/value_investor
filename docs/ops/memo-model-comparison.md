@@ -259,3 +259,43 @@ The memo runner's model then changes in its own PR. This is an operational switc
 | **Memo model comparison decided** | info | Calibration ratings complete; reports the rule v2 outcome, `judge_trusted`, which side governed, and failed checks |
 
 See [ops-monitor.md](ops-monitor.md#full-automation-wiring).
+
+The shadow-pair comparison reports through the same check with the prefix **Shadow-pair**. It adds **Shadow-pair memo comparison collecting pairs** (info) until 24 pairs are imported. After that it uses the titles above, for example **Shadow-pair memo model comparison ready for owner calibration**.
+
+## Second comparison: L703 shadow pairs (owner, 2026-11-29)
+
+**Why.** The first comparison came back `inconclusive_keep`. Only 5 of its 12 pairs completed, against a need of 10, and the owner agreed with the judge on 2 of 4 calibration names. grok-4.6 still leaned better: 3 wins, 0 losses and 2 ties, with no hallucination flags against composer-2.5's 5. Twelve names can only show a large gap (L702). **Owner, 2026-11-29:** judge the pairs the [L703 outcome shadow](strategy-book-memo-model-shadow.md) already writes for real strategy-book signals, instead of paying for a fresh manifest, and scale the thresholds in proportion.
+
+**Declared before any pair existed.** `ftse-memo-shadow-comparison declare` wrote `docs/data/memo_model_comparison_shadow/manifest.json` on 2026-11-29, before any shadow memo text was stored. It records:
+
+- comparison id `memo-model-comparison-l703-shadow-v1`, rule v2, variant `v2-scaled-24-shadow`;
+- the pair rule (`PAIR_RULE` in `src/value_investor/memo_shadow_comparison.py`);
+- the thresholds and the judge block.
+
+`import` refuses a manifest whose thresholds or models differ from the declared ones.
+
+| Check | First comparison (12 names) | Shadow pairs (24) |
+|-------|-----------------------------|-------------------|
+| Complete pairs (both memos, both judge orders) | at least 10 | at least 20 |
+| Judge prefers the challenger | at least 8 | at least 16 |
+| Judge prefers the incumbent | at most 3 | at most 6 |
+| Owner calibration sample | at least 4 | at least 6 |
+| Judge cap | $28 | $56 (48 calls at $0.94, plus retries) |
+
+The other checks are unchanged: rubric gain, citations not worse, hallucinations not worse, book-effect disagreements, weekly cost, and calibration agreement at three quarters of the sample.
+
+**Pairs.** The first 24 L703 signals, in order of the later memo's finish time, qualify when:
+
+- both models' memos were requested and their text is stored;
+- both memos read the same sources digest;
+- that digest has a recorded commit, and the sources rebuild from that commit to the same digest.
+
+Memos written before 2026-11-29 have no stored text, so they are not eligible. An imported pair is final. Each pair is judged as of its own signal session.
+
+**Differences from the first comparison.**
+
+- The memos use the L703 prompt, whose appendix asks only for quoted EVIDENCE lines. So the `numbers` and `thesis_breaks` automated checks are empty for both models, and the hallucination check compares 0 with 0. The judge still reads the full memo text and checks it against the sources.
+- The names are real strategy-book signals, not a selection rule, so gate-flagged contrast names appear only if the book signalled them.
+- No memo is generated or paid for here; the judge is the only spend.
+
+**Runs.** `memo-model-comparison.yml` runs `ftse-memo-shadow-comparison import --if-due` and then `judge --if-due` on its weekday slot. Both write only `docs/data/memo_model_comparison_shadow/`. The owner rates its `review.md` sample (human task `adhoc-memo-shadow-comparison-blind-review`), commits `ratings.json`, then runs `gh workflow run memo-model-comparison.yml -f action=decide_shadow`. A `switch` needs the same owner approval and registration row as the first comparison. Otherwise `composer-2.5` stays. L701 (a grok-4.7 challenger) waits for this decision.
