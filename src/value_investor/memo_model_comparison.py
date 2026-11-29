@@ -18,10 +18,14 @@ Runbook and the pre-declared decision rule: docs/ops/memo-model-comparison.md.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
 import re
 import shutil
+import subprocess
+import tarfile
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -521,6 +525,59 @@ def snapshot_sources(source: Path, dest: Path) -> dict[str, Any]:
     return snapshot_digest(dest)
 
 
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes] | None:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, check=False, timeout=300
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _repo_rel(root: Path, path: Path) -> str | None:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return None
+
+
+def sources_commit(root: Path, source: Path) -> str | None:
+    """HEAD when ``source`` is tracked and unchanged there, so a later run can restore it."""
+    rel = _repo_rel(root, source)
+    head = _git(root, "rev-parse", "HEAD")
+    tracked = _git(root, "ls-files", "--", rel) if rel else None
+    dirty = _git(root, "status", "--porcelain", "--untracked-files=all", "--", rel) if rel else None
+    if not (head and tracked and dirty) or head.returncode or tracked.returncode:
+        return None
+    if not tracked.stdout.strip() or dirty.returncode or dirty.stdout.strip():
+        return None
+    return head.stdout.decode("ascii", "replace").strip() or None
+
+
+def restore_sources(root: Path, commit: str, source: Path, dest: Path) -> dict[str, Any] | None:
+    """Rebuild ``dest`` from ``source`` as committed at ``commit``; None when git cannot."""
+    rel = _repo_rel(root, source)
+    if not rel or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return None
+    present = _git(root, "cat-file", "-e", f"{commit}^{{commit}}")
+    if present is None or present.returncode:
+        _git(root, "fetch", "--quiet", "--depth=1", "origin", commit)
+    archive = _git(root, "archive", "--format=tar", commit, "--", rel)
+    if archive is None or archive.returncode:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+            tar.extractall(tmp, filter="data")
+        restored = Path(tmp) / rel
+        if not restored.is_dir():
+            return None
+        if dest.exists():
+            shutil.rmtree(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(restored, dest)
+    return snapshot_digest(dest)
+
+
 def snapshot_digest(dest: Path) -> dict[str, Any]:
     digest = hashlib.sha256()
     files = 0
@@ -851,7 +908,11 @@ def run_generation(
         if budget_stop:
             continue
         snap_dir = work_dir(root) / slug / "sources"
-        inputs = snapshot_sources(_sources_for(entry, root), snap_dir)
+        source = _sources_for(entry, root)
+        inputs = snapshot_sources(source, snap_dir)
+        commit = sources_commit(root, source)
+        if commit:
+            inputs["git_commit"] = commit
         if pair.get("inputs") and pair["inputs"]["sha256"] != inputs["sha256"]:
             # One model saw different files; both memos are regenerated.
             pair["superseded"] = [*pair.get("superseded", []), pair["inputs"]]
@@ -1266,6 +1327,14 @@ Reply with one JSON object and nothing else, in this shape:
 """
 
 
+def retry_note(problems: list[str]) -> str:
+    listed = "; ".join(str(p) for p in problems[:3])
+    return (
+        f"\nYour previous reply to this request could not be used: {listed}. Reply again "
+        "with one valid JSON object in the shape above and nothing else.\n"
+    )
+
+
 def parse_judge_output(raw: str) -> tuple[dict[str, Any] | None, list[str]]:
     """First JSON object in ``raw`` and the reasons it fails the schema (empty when valid)."""
     text = raw.strip()
@@ -1570,10 +1639,18 @@ def run_judge(
         if not todo:
             continue
         snap_dir = work_dir(root) / slug / "sources"
-        expected = ((status["pairs"][slug]).get("inputs") or {}).get("sha256")
+        generated_inputs = (status["pairs"][slug]).get("inputs") or {}
+        expected = generated_inputs.get("sha256")
         inputs = snapshot_digest(snap_dir) if snap_dir.is_dir() else None
         if inputs is None or inputs["sha256"] != expected:
-            inputs = snapshot_sources(_sources_for(by_slug[slug], root), snap_dir)
+            source = _sources_for(by_slug[slug], root)
+            inputs = snapshot_sources(source, snap_dir)
+            commit = str(generated_inputs.get("git_commit") or "")
+            if inputs["sha256"] != expected and commit:
+                # The judge usually runs on a later checkout than generation did.
+                restored = restore_sources(root, commit, source, snap_dir)
+                if restored is not None:
+                    inputs = {**restored, "restored_from": commit}
         if inputs["sha256"] != expected:
             jp["input_mismatch"] = inputs["sha256"]
             judge_status["errors"].append(
@@ -1601,6 +1678,9 @@ def run_judge(
                 break
             shown = _order_memos(o, memos)
             prompt = judge_prompt(by_slug[slug], shown, sources_dir=snap_dir.resolve(), as_of=as_of)
+            prior = load_json(store / "judgements" / slug / f"{o}.json") or {}
+            if prior and not prior.get("ok") and prior.get("problems"):
+                prompt += retry_note(prior["problems"])
             jp["attempts"][o] = int(jp["attempts"].get(o) or 0) + 1
             capture: dict[str, Any] = {}
             record: dict[str, Any] = {
