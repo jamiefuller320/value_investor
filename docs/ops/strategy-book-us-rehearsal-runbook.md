@@ -292,6 +292,37 @@ ftse-strategy-book-rehearsal exit-lab --round 3 \
 
 It writes `docs/data/strategy_book_exit_lab_round3.json` (aggregates only; the privacy guard runs first) and leaves the round 1 and round 2 files and the rehearsal store untouched. Run it before step 7, and before N259's design-pass deadline of 2026-12-07. It refuses once `deleted_at` is stamped. Commit the JSON on its own branch. The ops-monitor info row **Strategy-book exit lab round 3: development-window scores committed** names the choice-rule pick.
 
+## 6f. Slot-count lab (exploratory, before deletion)
+
+**Question (owner, 2026-11-29).** The 20-slot book skipped about 70% of primary signals, and its return matched the median of random signal orders, so which signals got a slot was close to luck. On the whole Trading 212 buy tier the skip share would be higher. Would a wider book give up return? And how much less would its result depend on which signals happened to get in? Taking every signal at a fixed stake earned about what the 20-slot book did (capital-days return 9.7% and 5.4% a year, against 11.1% and 5.5%), and about 60 positions would be open at once.
+
+The lab replays the registered slot book on the primary's own mature episodes in both windows at 20, 40, 60, 100 and 150 slots (`SLOT_COUNTS` in `src/value_investor/strategy_book_slot_count_lab.py`, fixed before the first run). Sizing stays the registered rule: each fill takes NAV ÷ slot count. Episodes, exits and returns are unchanged. For each count, each window and each half, it reports:
+
+- the registered order's slot-book return and maximum drawdown;
+- the median, lowest and highest return across the 15 seeded random orders, and the spread between them;
+- the share of signals skipped, the mean number of open positions, and the mean share of the book in cash;
+- as context, the gain of the ranking lab's `rank_lo252` (L723) and `skip_lo252` rules at that count.
+
+**Choice rule (fixed before the first run).** A count above 20 is eligible when:
+
+- in all four halves, its random-order median is no more than 0.5 points a year below the 20-slot random-order median; and
+- in both whole windows, its random-order spread is at most half the 20-slot spread.
+
+The pick is the smallest eligible count: the least arbitrary book that gives up no return, with the lowest standing load of filings, overlay checks and memos. No eligible count means no pick. Both windows are spent, so a pick is a candidate for the version review (queued as a twin), not evidence. It seals nothing and does not change the book or the bench.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal slot-count-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/slot-count-lab-results
+git add docs/data/strategy_book_slot_count_lab.json
+git commit -m "Strategy-book slot-count lab: both-window scores"
+git push -u origin cursor/slot-count-lab-results
+```
+
+It walks both windows once, like the ranking lab (similar run time and memory; `--batch-size` works the same way). It prints one row per window and slot count, then the choice rule's result, and writes `docs/data/strategy_book_slot_count_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
 ## 7. Delete (by 2026-12-09 at the latest)
 
 ```bash
@@ -340,6 +371,7 @@ writes them. Both are excluded from GHA artifact commits.
 | Strategy-book exit lab round 2: development-window scores committed | info | `strategy_book_exit_lab_round2.json` exists (names the capital-days returns) |
 | Strategy-book exit lab round 3: development-window scores committed | info | `strategy_book_exit_lab_round3.json` exists (names the choice-rule pick; seals nothing) |
 | Strategy-book slot-ranking lab: scores committed | info | `strategy_book_ranking_lab.json` exists (names the registered order's slot-book return per window and the choice-rule pick) |
+| Strategy-book slot-count lab: scores committed | info | `strategy_book_slot_count_lab.json` exists (names each count's random-order spread per window and the choice-rule pick; seals nothing) |
 
 All are `auto_fixable=false`. None triggers rememo, ingest or engineering work.
 
