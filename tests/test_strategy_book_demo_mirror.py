@@ -2117,3 +2117,45 @@ def test_demo_slippage_strip_is_observe_only_and_matches_the_ledger() -> None:
     assert "button" not in strip_fn
     assert "fair_cost" not in strip_fn
     assert "promote" not in strip_fn
+
+
+def test_strategy_book_demo_sell_fill_with_negative_quantity_is_ledgered() -> None:
+    events: list[dict] = []
+    fills: list[dict] = []
+    orders = {
+        "sbdemo:nasdaq100:GOOG:primary:2026-11-19:exit": {
+            "client_order_ref": "sbdemo:nasdaq100:GOOG:primary:2026-11-19:exit",
+            "episode_id": "nasdaq100:GOOG:primary:2026-11-19",
+            "leg": "exit",
+            "t212_ticker": "GOOG_US_EQ",
+            "side": "SELL",
+            "broker_order_id": 58550106278,
+        }
+    }
+    history = [
+        {
+            "order": {"id": 58550106278, "ticker": "GOOG_US_EQ", "status": "FILLED"},
+            "fill": {
+                "id": 58550106280,
+                "price": 271.5,
+                "quantity": -0.3689,
+                "filledAt": "2026-11-26T20:40:00Z",
+                "type": "TRADE",
+            },
+        },
+        {
+            "order": {"id": 9, "ticker": "AAPL_US_EQ", "status": "FILLED"},
+            "fill": {"id": 10, "price": 200.0, "quantity": -1.5, "type": "TRADE"},
+        },
+    ]
+
+    gaps = ingest_statement(events, fills, {"history_orders": history}, orders, {})
+
+    assert gaps == []
+    goog = next(row for row in fills if row["fill_id"] == 58550106280)
+    assert goog["side"] == "SELL"
+    assert goog["quantity"] == pytest.approx(0.3689)
+    assert goog["leg"] == "exit"
+    unmatched = next(row for row in fills if row["fill_id"] == 10)
+    assert unmatched["side"] == "SELL"
+    assert unmatched["quantity"] == pytest.approx(1.5)

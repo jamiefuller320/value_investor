@@ -1673,8 +1673,13 @@ def ingest_statement(
             event_id = f"fill:{fill_id}"
             if event_id in known:
                 continue
+            raw_quantity = item.get("quantity")
+            signed = float(raw_quantity) if _number(raw_quantity) else None
             side = str(item.get("side") or (order or {}).get("side") or "").upper()
-            quantity = _positive(item.get("quantity"))
+            if side not in {"BUY", "SELL"} and signed:
+                side = "BUY" if signed > 0 else "SELL"
+            # Trading 212 history reports sell fills with a negative quantity.
+            quantity = _positive(abs(signed)) if signed is not None else None
             price = _positive(item.get("price"))
             if quantity is None or price is None or side not in {"BUY", "SELL"}:
                 gaps.append(f"fill {fill_id} missing price, quantity, or side")
