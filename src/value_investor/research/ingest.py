@@ -1945,12 +1945,37 @@ def _committed_research_dir(committed_root: Path, ticker: str) -> Path | None:
     return None
 
 
+def _resolve_committed_research_markdown(
+    *,
+    tree: Path,
+    ticker: str,
+    meta: dict[str, Any] | None = None,
+    output_dir: Path | None = None,
+) -> Path | None:
+    """Locate memo markdown for index reconcile (committed tree, research_path, or output/)."""
+    committed_md = tree / "research.md"
+    if committed_md.is_file():
+        return committed_md
+    if meta:
+        raw = str(meta.get("research_path") or "").strip()
+        if raw:
+            hinted = Path(raw)
+            if hinted.is_file():
+                return hinted
+    if output_dir is not None:
+        staged = Path(output_dir) / "research" / _research_ticker_key(ticker) / "research.md"
+        if staged.is_file():
+            return staged
+    return None
+
+
 def reconcile_committed_research_index(
     *,
     data_dir: Path,
     dest_dir: Path = Path("docs"),
     latest_path: Path | None = None,
     committed_root: Path | None = None,
+    output_dir: Path | None = None,
     tickers: list[str] | None = None,
 ) -> dict[str, Any]:
     """
@@ -1998,17 +2023,20 @@ def reconcile_committed_research_index(
         if tree is None:
             continue
         meta_path = tree / "research.json"
-        md_src = tree / "research.md"
-        if not md_src.is_file():
-            continue
         meta = read_json(meta_path)
         if not isinstance(meta, dict):
             continue
         if not str(meta.get("research_verdict") or "").strip():
             continue
+        md_src = _resolve_committed_research_markdown(
+            tree=tree,
+            ticker=ticker,
+            meta=meta,
+            output_dir=output_dir or Path("output"),
+        )
         slug = _slug_ticker(ticker)
         memo_dest = memo_dir / f"{slug}.md"
-        if not memo_dest.exists():
+        if md_src is not None and md_src.is_file() and not memo_dest.exists():
             shutil.copy2(md_src, memo_dest)
         by_ticker[ticker] = _research_index_entry(
             str(meta.get("ticker") or ticker),
@@ -2196,6 +2224,7 @@ def reconcile_committed_research_publish(
         dest_dir=dest_dir,
         latest_path=latest_path,
         committed_root=committed_root,
+        output_dir=output_dir,
         tickers=tickers,
     )
     overlay = reconcile_committed_research_overlay(

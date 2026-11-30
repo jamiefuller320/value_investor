@@ -4021,6 +4021,10 @@ def classify_rns_headline(
     ):
         return "annual"
 
+    # Dr. Martens-style "H1 FY27 Results" must not match ``fy\d+ results`` annual cues alone.
+    if re.search(r"\bh[12]\s+(?:fy\s*)?\d{2,4}\s+results\b", blob):
+        return "interim"
+
     if any(re.search(pat, blob) for pat in _ANNUAL_PATTERNS):
         return "annual"
     if any(re.search(pat, blob) for pat in _INTERIM_PATTERNS):
