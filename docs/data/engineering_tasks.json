@@ -5403,7 +5403,10 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "parked",
+      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_policy": "reburn_loop",
+      "parked_at": "2026-11-30T12:34:48.764126+00:00"
     },
     {
       "id": "eng-20261130-01",
@@ -21378,7 +21381,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-11-30T12:02:23.348468+00:00",
+    "evaluated_at": "2026-11-30T12:34:46.285691+00:00",
     "pause_active": true,
     "automation_waste_active": true,
     "automation_waste_signals": [
@@ -21386,10 +21389,10 @@
         "kind": "eng_agent_reburn",
         "title": "Automation waste: engineering agent reburn",
         "severity": "fail",
-        "summary": "10 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261130-01) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+        "summary": "10 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261130-02) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
         "workflow": "engineering-agent.yml",
         "task_ids": [
-          "eng-20261130-01"
+          "eng-20261130-02"
         ],
         "failure_count": 10,
         "window_hours": 6.0,
@@ -21402,7 +21405,7 @@
       }
     ],
     "automation_waste_parked_task_ids": [
-      "eng-20261130-01"
+      "eng-20261130-02"
     ],
     "automation_waste_cleared_at": "2026-11-30T07:52:44.350355+00:00",
     "last_change": {
@@ -21434,7 +21437,7 @@
         "last_head_sha": null
       }
     },
-    "last_action_at": "2026-11-30T12:02:23.348468+00:00",
+    "last_action_at": "2026-11-30T12:34:46.285691+00:00",
     "pause_reasons": [
       "automation_waste"
     ],
