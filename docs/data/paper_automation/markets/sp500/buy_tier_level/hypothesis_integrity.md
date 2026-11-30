@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:38:14.557371+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **34** / 120 (28% count, 25% NAV)
+- Losers: **33** / 120 (28% count, 24% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -131,12 +131,6 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - still strong_buy
 - cheapness family still passes
 
-### ALB — weakening / watch_review (-11.3%)
-- research verdict caution
-- conviction 35% below intact floor
-- still buy
-- cheapness family still passes
-
 ### EXE — intact / hold_tolerate (-10.7%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
@@ -233,7 +227,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 71%
+- conviction 70%
 
 ### TMUS — intact / hold_tolerate (-6.2%)
 - price drawdown alone does not invalidate value thesis
@@ -297,7 +291,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 68%
+- conviction 69%
 
 ### CI — intact / hold_tolerate (-3.7%)
 - still strong_buy
@@ -409,13 +403,6 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - data_quality 1.00
 - conviction 60%
 
-### MCK — intact / hold_tolerate (-0.1%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.90
-- conviction 57%
-
 ### GEN — intact / hold_tolerate (+0.0%)
 - still strong_buy
 - research accumulate
@@ -436,6 +423,20 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - cheapness family still passes
 - data_quality 0.90
 - conviction 44%
+
+### NXPI — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 60%
+
+### DHI — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 43%
 
 ### GL — intact / hold_tolerate (+0.0%)
 - still strong_buy
@@ -480,7 +481,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 45%
+- conviction 46%
 
 ### BR — intact / hold_tolerate (+1.0%)
 - still buy
@@ -558,7 +559,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 62%
+- conviction 63%
 
 ### KIM — intact / hold_tolerate (+2.6%)
 - still buy
@@ -710,7 +711,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:00:51.998431+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 64%
+- conviction 63%
 
 ### LHX — intact / hold_tolerate (+6.1%)
 - still buy

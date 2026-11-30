@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-11-29T07:03:28.799463+00:00",
+  "generated_at": "2026-11-30T07:41:27.777656+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 4,
+    "closed_total": 5,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 5,
+    "open_with_thesis": 4,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 2,
+        "closed_count": 3,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0336,
-        "mean_trough_unrealized_pct": -0.006,
+        "mean_peak_unrealized_pct": 0.0255,
+        "mean_trough_unrealized_pct": -0.0188,
         "outcome_labels": {
-          "recovered": 2
+          "recovered": 3
         }
       },
       "broken": {
@@ -62,11 +62,11 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 4,
+    "hold_closed_with_thesis": 5,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
-      "hold closed with thesis=4 (target >=8)",
-      "hold thesis buckets thin (weakening=2, broken=2; target >=3 each)",
+      "hold closed with thesis=5 (target >=8)",
+      "hold thesis buckets thin (broken=2; target >=3 each)",
       "swap sell legs with thesis=0 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
@@ -286,7 +286,7 @@
       "ticker": "CAI.VI",
       "name": "CA Immobilien Anlagen AG",
       "started_at": "2026-10-29T07:38:58.872894+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -336,9 +336,9 @@
       "peak_unrealized_pct": 0.0093,
       "trough_unrealized_pct": -0.0446,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-11-30T07:41:27.644380+00:00",
+      "linked_sell_trade_id": "f9692d16-70f1-4239-93f2-95dc889c3642"
     },
     {
       "episode_id": "buy_tier_level:ANDR.VI:2026-11-06T07:54:00.452531+00:00",
@@ -1248,6 +1248,81 @@
       "buy_returns_since_rotation": {
         "OMV.VI": -0.0679,
         "VOE.VI": -0.1063
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-11-30T07:41:27.644380+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-11-30T07:41:27.644380+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "CAI.VI",
+          "price": 21.55,
+          "shares": 8.955417,
+          "gross": 192.99,
+          "cost": 0.34,
+          "avg_cost_at_exit": 21.3164,
+          "realized_pct": 0.011,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "screen signal is avoid",
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.011
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "OMV.VI",
+          "price": 67.9,
+          "shares": 0.607692,
+          "gross": 41.26,
+          "cost": 0.07
+        },
+        {
+          "ticker": "ANDR.VI",
+          "price": 79.3,
+          "shares": 0.655402,
+          "gross": 51.97,
+          "cost": 0.09
+        },
+        {
+          "ticker": "VOE.VI",
+          "price": 33.78,
+          "shares": 1.688029,
+          "gross": 57.02,
+          "cost": 0.1
+        },
+        {
+          "ticker": "STR.VI",
+          "price": 106.4,
+          "shares": 0.395279,
+          "gross": 42.06,
+          "cost": 0.07
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "CAI.VI": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "OMV.VI": 0.0,
+        "ANDR.VI": 0.0,
+        "VOE.VI": 0.0,
+        "STR.VI": 0.0
       },
       "verdict": null,
       "closed_at": null

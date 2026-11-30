@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_dca` · updated 2026-11-29T07:04:43.209990+00:00
+Track: `buy_tier_level_dca` · updated 2026-11-30T07:42:17.197097+00:00
 
 ## Portfolio loser feedback
 
@@ -32,7 +32,7 @@ Track: `buy_tier_level_dca` · updated 2026-11-29T07:04:43.209990+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 58%
 
 ### PRX.AS — weakening / watch_review (-10.1%)
 - research verdict caution
@@ -116,7 +116,7 @@ Track: `buy_tier_level_dca` · updated 2026-11-29T07:04:43.209990+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 56%
+- conviction 63%
 
 ### AKZA.AS — intact / hold_tolerate (+0.3%)
 - still buy

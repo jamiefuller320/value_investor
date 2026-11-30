@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:39:57.449089+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **7** / 18 (39% count, 43% NAV)
+- Losers: **7** / 17 (41% count, 43% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -12,7 +12,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 
 ### PMI.L — weakening / watch_review (-17.5%)
 - research verdict caution
-- conviction 23% below intact floor
+- conviction 25% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -30,7 +30,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 68%
+- conviction 78%
 
 ### RWS.L — weakening / watch_review (-7.3%)
 - research verdict caution
@@ -61,7 +61,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 45%
+- conviction 54%
 
 ### PEBB.L — intact / hold_tolerate (-3.5%)
 - still buy
@@ -75,18 +75,18 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 - still buy
 - cheapness family still passes
 
-### WJG.L — weakening / watch_review (-3.2%)
-- research verdict caution
-- conviction 17% below intact floor
-- still buy
-- cheapness family still passes
-
 ### ASY.L — intact / hold_tolerate (-3.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 55%
+
+### WJG.L — weakening / watch_review (-1.8%)
+- research verdict caution
+- conviction 19% below intact floor
+- still buy
+- cheapness family still passes
 
 ### KGH.L — intact / hold_tolerate (-1.4%)
 - still buy
@@ -95,14 +95,9 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 - data_quality 1.00
 - conviction 58%
 
-### YNGN.L — weakening / watch_review (-0.8%)
+### YNGN.L — weakening / watch_review (-0.6%)
 - research verdict caution
 - still strong_buy
-- cheapness family still passes
-
-### YNGA.L — weakening / watch_review (-0.6%)
-- left buy tier (hold)
-- research accumulate
 - cheapness family still passes
 
 ### CRW.L — weakening / watch_review (+1.7%)
@@ -111,16 +106,16 @@ Track: `buy_tier_level` · updated 2026-11-29T07:02:58.280667+00:00
 - still buy
 - cheapness family still passes
 
-### POLR.L — intact / hold_tolerate (+3.1%)
+### POLR.L — intact / hold_tolerate (+2.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
-- data_quality 0.95
-- conviction 46%
+- data_quality 1.00
+- conviction 55%
 
 ### DOTD.L — intact / hold_tolerate (+3.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 47%
+- conviction 55%

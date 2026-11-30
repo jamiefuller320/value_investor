@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:05:30.263439+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:43:03.823207+00:00
 
 ## Portfolio loser feedback
 
@@ -40,7 +40,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:05:30.263439+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 58%
 
 ### PRX.AS — weakening / watch_review (-11.5%)
 - research verdict caution

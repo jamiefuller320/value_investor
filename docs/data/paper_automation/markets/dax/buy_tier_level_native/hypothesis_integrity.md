@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-11-29T07:02:50.593256+00:00
+Track: `buy_tier_level_native` · updated 2026-11-30T07:39:55.603718+00:00
 
 ## Portfolio loser feedback
 
@@ -27,10 +27,10 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:50.593256+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 46%
 
 ### VOW3.DE — weakening / watch_review (+5.1%)
 - research verdict caution
-- conviction 28% below intact floor
+- conviction 32% below intact floor
 - still buy
 - cheapness family still passes

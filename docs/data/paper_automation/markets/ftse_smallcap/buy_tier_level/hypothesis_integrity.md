@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:01:41.843056+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:39:04.715431+00:00
 
 ## Portfolio loser feedback
 
@@ -30,6 +30,6 @@ Track: `buy_tier_level` · updated 2026-11-29T07:01:41.843056+00:00
 - research accumulate
 
 ### SBRE.L — weakening / watch_review (+0.0%)
-- conviction 28% below intact floor
+- conviction 33% below intact floor
 - still buy
 - research accumulate

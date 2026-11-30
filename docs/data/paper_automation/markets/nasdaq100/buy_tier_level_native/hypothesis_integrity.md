@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-11-29T07:02:25.284367+00:00
+Track: `buy_tier_level_native` · updated 2026-11-30T07:39:26.230802+00:00
 
 ## Portfolio loser feedback
 
@@ -123,6 +123,13 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:25.284367+00:00
 - data_quality 1.00
 - conviction 57%
 
+### NXPI — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 66%
+
 ### CPRT — intact / hold_tolerate (+0.1%)
 - still buy
 - research accumulate
@@ -173,16 +180,16 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:25.284367+00:00
 - data_quality 1.00
 - conviction 69%
 
-### HON — weakening / watch_review (+3.2%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
-
-### AMAT — weakening / watch_review (+3.5%)
+### AMAT — weakening / watch_review (+2.4%)
 - research verdict neutral
 - cheapness family no longer passes
 - still buy
 - data_quality 0.90
+
+### HON — weakening / watch_review (+3.2%)
+- research verdict neutral
+- still strong_buy
+- cheapness family still passes
 
 ### MAR — intact / hold_tolerate (+3.5%)
 - still buy
@@ -209,11 +216,6 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:25.284367+00:00
 - cheapness family no longer passes
 - still buy
 - research accumulate
-
-### STX — weakening / watch_review (+9.9%)
-- left buy tier (hold)
-- research accumulate
-- cheapness family still passes
 
 ### MDLZ — intact / hold_tolerate (+11.3%)
 - still buy

@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-11-29T07:02:13.121143+00:00
+Track: `buy_tier_level_native` · updated 2026-11-30T07:39:11.769180+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 10 (10% count, 11% NAV)
+- Losers: **1** / 9 (11% count, 11% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -39,14 +39,14 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:13.121143+00:00
 - data_quality 1.00
 - conviction 86%
 
-### DTE.DE — intact / hold_tolerate (+2.6%)
+### DTE.DE — intact / hold_tolerate (+2.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 75%
 
-### MC.PA — intact / hold_tolerate (+3.3%)
+### MC.PA — intact / hold_tolerate (+2.7%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -60,21 +60,14 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:02:13.121143+00:00
 - data_quality 1.00
 - conviction 93%
 
-### PRX.AS — weakening / watch_review (+7.0%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 28% below intact floor
-- cheapness family still passes
-- data_quality 1.00
-
-### SGO.PA — intact / hold_tolerate (+7.8%)
+### SGO.PA — intact / hold_tolerate (+6.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 68%
 
-### SAN.PA — intact / hold_tolerate (+13.4%)
+### SAN.PA — intact / hold_tolerate (+10.4%)
 - still buy
 - research accumulate
 - cheapness family still passes

@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `momentum_grace` · updated 2026-11-29T07:05:04.882790+00:00
+Track: `momentum_grace` · updated 2026-11-30T07:42:52.295072+00:00
 
 ## Portfolio loser feedback
 
@@ -25,7 +25,7 @@ Track: `momentum_grace` · updated 2026-11-29T07:05:04.882790+00:00
 - data_quality 0.95
 - conviction 75%
 
-### DTE.DE — intact / hold_tolerate (+0.0%)
+### DTE.DE — intact / hold_tolerate (-0.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

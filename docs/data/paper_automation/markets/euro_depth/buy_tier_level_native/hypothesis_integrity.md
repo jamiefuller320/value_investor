@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-11-29T07:01:31.522201+00:00
+Track: `buy_tier_level_native` · updated 2026-11-30T07:38:52.310786+00:00
 
 ## Portfolio loser feedback
 
@@ -37,7 +37,7 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:01:31.522201+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 58%
 
 ### SHELL.AS — intact / hold_tolerate (-7.2%)
 - price drawdown alone does not invalidate value thesis
@@ -102,6 +102,13 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:01:31.522201+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
+
+### AD.AS — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 86%
 
 ### EG7.IR — intact / hold_tolerate (+0.0%)
 - still strong_buy
@@ -186,11 +193,6 @@ Track: `buy_tier_level_native` · updated 2026-11-29T07:01:31.522201+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
-
-### GL9.IR — weakening / watch_review (+4.5%)
-- left buy tier (hold)
-- research accumulate
-- cheapness family still passes
 
 ### OIZ.IR — intact / hold_tolerate (+5.0%)
 - still strong_buy

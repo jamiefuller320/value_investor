@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `graduated_allocation` · updated 2026-11-29T07:05:15.146565+00:00
+Track: `graduated_allocation` · updated 2026-11-30T07:42:57.851873+00:00
 
 ## Portfolio loser feedback
 
@@ -25,7 +25,7 @@ Track: `graduated_allocation` · updated 2026-11-29T07:05:15.146565+00:00
 - data_quality 0.95
 - conviction 75%
 
-### DTE.DE — intact / hold_tolerate (+0.0%)
+### DTE.DE — intact / hold_tolerate (-0.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
