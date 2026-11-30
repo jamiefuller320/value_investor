@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
+from _lab_privacy_risk import assert_word_ticker_safe
 from test_strategy_book_us_rehearsal import NAMES, licensed, make_repo  # noqa: F401
 
 from value_investor import strategy_book_score_lab as score_lab
@@ -264,6 +265,7 @@ def test_score_lab_needs_the_reveal_and_commits_aggregates_only(
     for ticker in NAMES:
         assert ticker not in text
     assert rehearsal.privacy_violations(payload, NAMES) == []
+    assert_word_ticker_safe(payload)
     assert set(payload["choice"]) == {"eligible", "pick", "failed"}
     table = rehearsal.score_lab_table(payload)
     assert len(table) == len(payload["boards"]) * len(score_lab.SCORES)

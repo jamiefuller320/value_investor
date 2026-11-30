@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from _lab_privacy_risk import assert_word_ticker_safe
 
 from value_investor import historical_screen_replay as hsr
 from value_investor import strategy_book_observe as sbo
@@ -329,6 +330,7 @@ def test_develop_review_reveal_and_confirm_deleted(licensed: dict[str, Path], tm
         assert ticker not in text
     assert "vendor" not in text and str(licensed["root"]) not in text
     assert rehearsal.privacy_violations(store, NAMES) == []
+    assert_word_ticker_safe(store)
 
     scratch = out["scratch"]
     assert scratch.is_relative_to(licensed["build"] / rehearsal.SCRATCH_DIRNAME)
@@ -371,6 +373,7 @@ def test_develop_review_reveal_and_confirm_deleted(licensed: dict[str, Path], tm
     assert len(revealed["month_series"]) == 12 + 18
     assert revealed["development"] == store["development"]
     assert rehearsal.privacy_violations(revealed, NAMES) == []
+    assert_word_ticker_safe(revealed)
     with pytest.raises(rehearsal.RehearsalRefused, match="already revealed"):
         rehearsal.reveal(licensed["build"], licensed["mid"], licensed["sharadar"], repo_root=repo)
     titles = {row["title"] for row in rehearsal.findings(repo)}
@@ -901,6 +904,17 @@ def test_privacy_guard_reads_api_keys_from_the_environment(monkeypatch: pytest.M
     monkeypatch.setenv("SHARADAR_API_KEY", "zz-not-a-real-key-123")
     assert rehearsal.privacy_violations({"x": "zz-not-a-real-key-123"})
     assert rehearsal.privacy_violations({"x": "fine", "episodes": 12, "month": "2000-01"}) == []
+
+
+def test_privacy_guard_catches_word_like_tickers_in_prose():
+    from _lab_privacy_risk import RISK_UNIVERSE, caps_tokens
+
+    payload = {"note": "20 slots, NAV / 20", "basis": "S&P 500 members", "purpose": "L691 run"}
+    assert rehearsal.privacy_violations(payload, RISK_UNIVERSE) == [
+        "$.note: contains a universe ticker",
+        "$.basis: contains a universe ticker",
+    ]
+    assert caps_tokens(payload) == ["$.note: NAV", "$.basis: S", "$.basis: P"]
 
 
 def test_cli_status_and_help(capsys: pytest.CaptureFixture[str]):

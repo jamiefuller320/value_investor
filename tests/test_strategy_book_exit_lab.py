@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from _lab_privacy_risk import assert_word_ticker_safe
 from test_strategy_book_us_rehearsal import NAMES, licensed, make_repo  # noqa: F401
 
 from value_investor import strategy_book_exit_lab as lab
@@ -139,6 +140,7 @@ def test_exit_lab_commits_development_aggregates_only(
     for ticker in NAMES:
         assert ticker not in text
     assert rehearsal.privacy_violations(payload, NAMES) == []
+    assert_word_ticker_safe(payload)
     table = rehearsal.exit_lab_table(payload)
     assert [row["column"] for row in table][0] == COLUMN_PRIMARY
     assert len(table) == 1 + len(lab.LAB_EXITS)
@@ -279,6 +281,7 @@ def test_exit_lab_round_two_writes_its_own_file_with_the_control(
     paths = (licensed["build"], licensed["mid"], licensed["sharadar"])
     rehearsal.develop(*paths, repo_root=repo)
     payload = rehearsal.exit_lab(*paths, repo_root=repo, round_number=2)["store"]
+    assert_word_ticker_safe(payload)
     assert not (repo / rehearsal.EXIT_LAB_PATH).exists()
     text = (repo / rehearsal.EXIT_LAB_ROUNDS[2]["path"]).read_text()
     assert payload["round"] == 2 and payload["controls"] == [COLUMN_LEAVE_TIER]
@@ -366,6 +369,7 @@ def test_exit_lab_round_three_writes_its_own_file(
     rehearsal.develop(*paths, repo_root=repo)
     before = (repo / rehearsal.STORE_PATH).read_bytes()
     payload = rehearsal.exit_lab(*paths, repo_root=repo, round_number=3)["store"]
+    assert_word_ticker_safe(payload)
     assert (repo / rehearsal.STORE_PATH).read_bytes() == before
     assert not (repo / rehearsal.EXIT_LAB_PATH).exists()
     assert not (repo / rehearsal.EXIT_LAB_ROUNDS[2]["path"]).exists()
