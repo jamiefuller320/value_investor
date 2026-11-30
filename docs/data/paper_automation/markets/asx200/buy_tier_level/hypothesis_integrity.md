@@ -1,14 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:01:09.979097+00:00
+Track: `buy_tier_level` · updated 2026-11-30T00:47:16.043169+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **8** / 31 (26% count, 23% NAV)
+- Losers: **8** / 30 (27% count, 24% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 - Selection feedback:
-  - dividend fails more often among losers (62% vs 26%)
+  - dividend fails more often among losers (62% vs 27%)
 
 ## Holding reviews
 
@@ -163,13 +163,6 @@ Track: `buy_tier_level` · updated 2026-11-29T07:01:09.979097+00:00
 - cheapness family still passes
 - data_quality 0.95
 - conviction 49%
-
-### GMD.AX — weakening / watch_review (+2.7%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 27% below intact floor
-- cheapness family still passes
-- data_quality 0.95
 
 ### ANN.AX — intact / hold_tolerate (+2.8%)
 - still buy

@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-11-29T07:01:09.987463+00:00",
+  "generated_at": "2026-11-30T00:47:16.054173+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 67,
+    "closed_total": 68,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 25,
+    "open_with_thesis": 24,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 54,
-        "recovery_rate": 0.7778,
-        "sold_underwater_rate": 0.2222,
-        "mean_peak_unrealized_pct": 0.0195,
-        "mean_trough_unrealized_pct": -0.0451,
+        "closed_count": 55,
+        "recovery_rate": 0.7818,
+        "sold_underwater_rate": 0.2182,
+        "mean_peak_unrealized_pct": 0.0196,
+        "mean_trough_unrealized_pct": -0.0465,
         "outcome_labels": {
-          "recovered": 42,
+          "recovered": 43,
           "sold_underwater": 12
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 67,
+    "hold_closed_with_thesis": 68,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -3593,6 +3593,14 @@
           "unrealized_pct": 0.0408,
           "peak_unrealized_pct": 0.0408,
           "trough_unrealized_pct": -0.074
+        },
+        {
+          "scored_at": "2026-11-30T11:47:15.652511+11:00",
+          "days_after": 28,
+          "price": 4.07,
+          "unrealized_pct": 0.0383,
+          "peak_unrealized_pct": 0.1327,
+          "trough_unrealized_pct": -0.074
         }
       ],
       "peak_unrealized_pct": 0.1327,
@@ -4396,7 +4404,7 @@
       "ticker": "GMD.AX",
       "name": "Genesis Minerals Limited",
       "started_at": "2026-11-18T11:47:01.847643+11:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -4439,9 +4447,9 @@
       "peak_unrealized_pct": 0.0271,
       "trough_unrealized_pct": -0.1205,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-11-30T11:47:15.652511+11:00",
+      "linked_sell_trade_id": "e04db8db-ef66-4649-bd8b-7465edcf4b32"
     },
     {
       "episode_id": "buy_tier_level:NWS.AX:2026-11-18T11:47:01.847643+11:00",
@@ -5069,6 +5077,13 @@
           "avg_sell_return": 0.0718,
           "avg_buy_return": -0.0746,
           "replacement_delta": -0.1464
+        },
+        {
+          "scored_at": "2026-11-30T11:47:15.652511+11:00",
+          "days_after": 56,
+          "avg_sell_return": -0.0105,
+          "avg_buy_return": -0.0953,
+          "replacement_delta": -0.0848
         }
       ],
       "sell_returns_since_rotation": {
@@ -7252,7 +7267,15 @@
           "cost": 0.06
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-11-30T11:47:15.652511+11:00",
+          "days_after": 7,
+          "avg_sell_return": 0.0242,
+          "avg_buy_return": 0.0202,
+          "replacement_delta": -0.004
+        }
+      ],
       "sell_returns_since_rotation": {
         "CQR.AX": 0.0284,
         "NEM.AX": 0.1052,
@@ -7397,6 +7420,56 @@
       "buy_returns_since_rotation": {
         "PXA.AX": 0.0016,
         "PLS.AX": 0.0154
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-11-30T11:47:15.652511+11:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-11-30T11:47:15.652511+11:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "GMD.AX",
+          "price": 6.82,
+          "shares": 4.436668,
+          "gross": 30.26,
+          "cost": 0.05,
+          "avg_cost_at_exit": 6.64,
+          "realized_pct": 0.0271,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.0271
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "EBO.AX",
+          "price": 18.08,
+          "shares": 0.846115,
+          "gross": 15.3,
+          "cost": 0.03
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "GMD.AX": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "EBO.AX": 0.0
       },
       "verdict": null,
       "closed_at": null

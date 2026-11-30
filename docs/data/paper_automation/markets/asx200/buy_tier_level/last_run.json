@@ -1,42 +1,44 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-11-29T18:01:09.835698+11:00",
+    "local_time": "2026-11-30T11:47:15.652511+11:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-11-29T10:00:00+11:00",
-    "settle_at": "2026-11-29T10:30:00+11:00",
+    "market_open_at": "2026-11-30T10:00:00+11:00",
+    "settle_at": "2026-11-30T10:30:00+11:00",
     "can_act": true,
     "reason": "ok"
   },
   "trades": [
     {
-      "id": "31459d5f-746e-4ec9-9ce6-9252c51462e4",
+      "id": "e04db8db-ef66-4649-bd8b-7465edcf4b32",
       "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
-      "acted_at": "2026-11-29T18:01:09.835698+11:00",
-      "ticker": "CLW.AX",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 9.095997,
-      "price": 3.57,
-      "gross": 32.47,
-      "cost": 0.06,
-      "net_cash": -32.53,
-      "note": "Automated buy",
-      "name": "Charter Hall Long WALE REIT"
+      "acted_at": "2026-11-30T11:47:15.652511+11:00",
+      "ticker": "GMD.AX",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 4.436668,
+      "price": 6.82,
+      "gross": 30.26,
+      "cost": 0.05,
+      "net_cash": 30.21,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Genesis Minerals Limited",
+      "avg_cost_at_exit": 6.64,
+      "position_closed": true
     },
     {
-      "id": "3bff7c0c-fc35-43b5-9b6c-1701ce75d36d",
+      "id": "d9937276-b014-48b6-aa71-0edf2428a991",
       "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
-      "acted_at": "2026-11-29T18:01:09.835698+11:00",
+      "acted_at": "2026-11-30T11:47:15.652511+11:00",
       "ticker": "EBO.AX",
       "side": "buy",
       "sizing_mode": "cash",
-      "shares": 0.951347,
+      "shares": 0.846115,
       "price": 18.08,
-      "gross": 17.2,
+      "gross": 15.3,
       "cost": 0.03,
-      "net_cash": -17.23,
+      "net_cash": -15.32,
       "note": "Automated buy",
       "name": "EBOS Group Limited"
     }
@@ -54,8 +56,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 975.8,
-    "cash": -0.0,
+    "nav": 975.72,
+    "cash": 14.88,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -280,32 +282,10 @@
         "price": 5.65
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "GMD.AX",
-        "name": "Genesis Minerals Limited",
-        "reason": "No longer in the top conviction target set",
-        "shares": 4.436668,
-        "price": 6.82,
-        "value": 30.26
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
-      {
-        "action": "buy",
-        "ticker": "EBO.AX",
-        "name": "EBOS Group Limited",
-        "reason": "Top-up to equal weight",
-        "value": 15.32,
-        "price": 18.08,
-        "target_value": 32.52,
-        "conviction_score": 0.4442,
-        "signal": "buy"
-      }
-    ],
+    "anticipated_buys": [],
     "anticipated_holds": [
       {
         "action": "hold",
@@ -419,6 +399,16 @@
       },
       {
         "action": "hold",
+        "ticker": "EBO.AX",
+        "name": "EBOS Group Limited",
+        "reason": "Already near equal-weight target",
+        "value": 32.5,
+        "target_value": 32.52,
+        "conviction_score": 0.4442,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
         "ticker": "WGX.AX",
         "name": "Westgold Resources Limited",
         "reason": "Top-up below min trade size (\u00a310)",
@@ -460,7 +450,7 @@
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 30 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 1 buy(s); leave 15 near-target holding(s)."
+    "summary": "Next rebalance would target 30 equal-weight sleeve(s); leave 16 near-target holding(s)."
   },
   "alerts": [
     {
@@ -673,17 +663,6 @@
       "timing_signal": "neutral"
     },
     {
-      "ticker": "GMD.AX",
-      "name": "Genesis Minerals Limited",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Screen signal is now hold",
-      "mark": 6.82,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "neutral"
-    },
-    {
       "ticker": "NWS.AX",
       "name": "News Corporation",
       "source": "paper",
@@ -820,7 +799,7 @@
       "id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
       "created_at": "2026-09-07T10:31:58.323814+00:00"
     },
-    "cash": -0.0,
+    "cash": 14.88,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -1033,17 +1012,6 @@
         "take_profit": null,
         "opened_at": "2026-11-17T10:47:14.367368+11:00"
       },
-      "GMD.AX": {
-        "ticker": "GMD.AX",
-        "shares": 4.436668,
-        "avg_cost": 6.64,
-        "name": "Genesis Minerals Limited",
-        "sector": "Basic Materials",
-        "currency": "AUD",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-11-18T11:47:01.847643+11:00"
-      },
       "NWS.AX": {
         "ticker": "NWS.AX",
         "shares": 0.652559,
@@ -1156,7 +1124,7 @@
       },
       "EBO.AX": {
         "ticker": "EBO.AX",
-        "shares": 0.951347,
+        "shares": 1.797462,
         "avg_cost": 18.08,
         "name": "EBOS Group Limited",
         "sector": "Healthcare",
@@ -4143,6 +4111,38 @@
         "net_cash": -17.23,
         "note": "Automated buy",
         "name": "EBOS Group Limited"
+      },
+      {
+        "id": "e04db8db-ef66-4649-bd8b-7465edcf4b32",
+        "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
+        "acted_at": "2026-11-30T11:47:15.652511+11:00",
+        "ticker": "GMD.AX",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 4.436668,
+        "price": 6.82,
+        "gross": 30.26,
+        "cost": 0.05,
+        "net_cash": 30.21,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Genesis Minerals Limited",
+        "avg_cost_at_exit": 6.64,
+        "position_closed": true
+      },
+      {
+        "id": "d9937276-b014-48b6-aa71-0edf2428a991",
+        "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
+        "acted_at": "2026-11-30T11:47:15.652511+11:00",
+        "ticker": "EBO.AX",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.846115,
+        "price": 18.08,
+        "gross": 15.3,
+        "cost": 0.03,
+        "net_cash": -15.32,
+        "note": "Automated buy",
+        "name": "EBOS Group Limited"
       }
     ],
     "equity_curve": [
@@ -6022,14 +6022,31 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-30T11:47:15.652511+11:00",
+        "portfolio_value": 501.74,
+        "cash": 14.88,
+        "contributed_capital": 1000.0,
+        "positions": 30,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "AUD": 0.5067
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-11-29T18:01:09.835698+11:00",
+    "last_mark_at": "2026-11-30T11:47:15.652511+11:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "GMD.AX": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
@@ -6039,9 +6056,9 @@
     "schema_version": 2,
     "market_id": "asx200",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:01:09.967738+00:00",
+    "generated_at": "2026-11-30T00:47:16.031623+00:00",
     "observe_only": true,
-    "open_count": 68,
+    "open_count": 69,
     "closed_count": 0,
     "by_exit_kind": {
       "grace": {
@@ -6112,13 +6129,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 4
+    "ingested_this_pass": 1,
+    "checkpoints_added_this_pass": 7
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:01:09.972403+00:00",
+    "generated_at": "2026-11-30T00:47:16.036452+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -6172,7 +6189,7 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 67,
+      "hold_closed_count": 68,
       "swap_closed_count": 0,
       "hold_with_data_quality_count": 89,
       "gaps": [
@@ -6182,26 +6199,26 @@
     },
     "hold_recovery": {
       "open": {
-        "count": 25,
-        "recovered_to_breakeven": 21,
+        "count": 24,
+        "recovered_to_breakeven": 20,
         "close_reasons": {
-          "open": 25
+          "open": 24
         }
       },
       "closed": {
-        "count": 67,
-        "recovered_to_breakeven": 51,
+        "count": 68,
+        "recovered_to_breakeven": 52,
         "close_reasons": {
-          "sold_while_recovered": 51,
+          "sold_while_recovered": 52,
           "sold_while_underwater": 16
         }
       }
     },
     "swap_rotation": {
       "open": {
-        "count": 27,
+        "count": 28,
         "verdicts": {
-          "open": 27
+          "open": 28
         }
       },
       "closed": {
@@ -6211,10 +6228,10 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 3,
+      "hold_episodes": 1,
       "swap_rotations": 2
     }
   },
@@ -6223,8 +6240,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-11-29T07:01:09.979097+00:00",
-    "as_of": "2026-11-29T18:01:09.835698+11:00",
+    "updated_at": "2026-11-30T00:47:16.043169+00:00",
+    "as_of": "2026-11-30T11:47:15.652511+11:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -6236,19 +6253,19 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 31,
+    "holding_count": 30,
     "underwater_count": 8,
     "thesis_status_counts": {
       "intact": 16,
-      "weakening": 15,
+      "weakening": 14,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 31,
+      "holding_count": 30,
       "loser_count": 8,
-      "loser_share": 0.2581,
-      "loser_nav_share": 0.2323,
+      "loser_share": 0.2667,
+      "loser_nav_share": 0.2359,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -6264,13 +6281,13 @@
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
-        "quality": 0.3478,
-        "dividend": 0.2609,
-        "garp": 0.4783,
+        "quality": 0.3636,
+        "dividend": 0.2727,
+        "garp": 0.5,
         "risk": 0.0
       },
       "selection_feedback_flags": [
-        "dividend fails more often among losers (62% vs 26%)"
+        "dividend fails more often among losers (62% vs 27%)"
       ],
       "balancing_hint": "tolerate_intact_losers",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
@@ -7253,47 +7270,6 @@
         "broken_reasons": []
       },
       {
-        "ticker": "GMD.AX",
-        "name": "Genesis Minerals Limited",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0271,
-        "mark": 6.82,
-        "avg_cost": 6.64,
-        "signal": "hold",
-        "timing_signal": "neutral",
-        "conviction_score": 0.2723,
-        "data_quality_score": 0.95,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "caution",
-        "reasons": [
-          "left buy tier (hold)",
-          "research verdict caution",
-          "conviction 27% below intact floor",
-          "cheapness family still passes",
-          "data_quality 0.95"
-        ],
-        "intact_reasons": [
-          "cheapness family still passes",
-          "data_quality 0.95"
-        ],
-        "weaken_reasons": [
-          "left buy tier (hold)",
-          "research verdict caution",
-          "conviction 27% below intact floor"
-        ],
-        "broken_reasons": []
-      },
-      {
         "ticker": "ANN.AX",
         "name": "Ansell Limited",
         "thesis_status": "intact",
@@ -7543,27 +7519,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:01:09.987463+00:00",
+    "generated_at": "2026-11-30T00:47:16.054173+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 67,
+      "closed_total": 68,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 25,
+      "open_with_thesis": 24,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 54,
-          "recovery_rate": 0.7778,
-          "sold_underwater_rate": 0.2222,
-          "mean_peak_unrealized_pct": 0.0195,
-          "mean_trough_unrealized_pct": -0.0451,
+          "closed_count": 55,
+          "recovery_rate": 0.7818,
+          "sold_underwater_rate": 0.2182,
+          "mean_peak_unrealized_pct": 0.0196,
+          "mean_trough_unrealized_pct": -0.0465,
           "outcome_labels": {
-            "recovered": 42,
+            "recovered": 43,
             "sold_underwater": 12
           }
         },
@@ -7604,7 +7580,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 67,
+      "hold_closed_with_thesis": 68,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "swap sell legs with thesis=0 (target >=5)"
@@ -7618,15 +7594,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-11-29T07:01:10.008609+00:00",
-    "open_count": 14,
-    "closed_count": 56,
+    "generated_at": "2026-11-30T00:47:16.106901+00:00",
+    "open_count": 13,
+    "closed_count": 57,
     "scored_count": 14,
-    "scored_count_all": 56,
-    "recommit_scored_count": 42,
+    "scored_count_all": 57,
+    "recommit_scored_count": 43,
     "entry_kind_counts": {
       "first_entry": 14,
-      "recommit": 42
+      "recommit": 43
     },
     "any_de_risk_count": 8,
     "winning_cadence_counts": {
@@ -7677,17 +7653,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 14,
-      "recommit_scored": 42
+      "recommit_scored": 43
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 2,
-    "marked_this_pass": 13,
+    "ingested_this_pass": 0,
+    "marked_this_pass": 14,
     "closed_this_pass": 1
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T18:01:09.835698+11:00",
+    "generated_at": "2026-11-30T11:47:15.652511+11:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -7714,8 +7690,8 @@
     "open_count": 41,
     "closed_count": 5,
     "open_by_capital_status": {
-      "on_book": 31,
-      "off_book": 10,
+      "on_book": 30,
+      "off_book": 11,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -7737,19 +7713,19 @@
     "ingested_this_pass": {
       "opened": 0,
       "closed": 0,
-      "tagged_on_book": 2,
-      "tagged_off_book": 0
+      "tagged_on_book": 0,
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T18:01:09.835698+11:00",
+    "generated_at": "2026-11-30T11:47:15.652511+11:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "llm",
-    "judge_spec_id": "llm.v1",
-    "parent_spec_id": "heuristic.v1",
+    "judge_backend": "evidence_heuristic",
+    "judge_spec_id": "heuristic.v1",
+    "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
     "proposal_count": 2,
@@ -7760,8 +7736,13 @@
       "abstain": 0
     },
     "by_algo_action": {
+      "sell": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      },
       "buy": {
-        "agree": 2,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       }
@@ -7769,52 +7750,49 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
-        "ticker": "CLW.AX",
-        "name": "Charter Hall Long WALE REIT",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
+        "ticker": "GMD.AX",
+        "name": "Genesis Minerals Limited",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
         "shadow_verdict": "agree",
         "reasons": [
-          "Effective screen_signal is buy and still_buyish is true at decision time.",
-          "conviction_rank 11 matches entry_rank 11 with rank_drop 0 (below hold gate), so no rank deterioration versus sleeve entry.",
-          "research_verdict is neutral with overlay_bound true; no cited evidence of leave-buy-cohort."
+          "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
         ],
         "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
           {
             "kind": "screen_signal",
             "source": "candidates",
             "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 11
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 11
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
+            "value": "hold"
           },
           {
             "kind": "research_verdict",
             "source": "candidates",
             "detail": "Research overlay verdict at decision time",
-            "value": "neutral"
+            "value": "caution"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.27225499999999997
           },
           {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
+            "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
           },
           {
             "kind": "overlay_bound",
@@ -7823,18 +7801,18 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-11-29T18:01:09.835698+11:00",
-        "proposal_id": "buy_tier_level:CLW.AX:buy:2026-11-29T18:01:09.835698+11:00",
+        "logged_at": "2026-11-30T11:47:15.652511+11:00",
+        "proposal_id": "buy_tier_level:GMD.AX:sell:2026-11-30T11:47:15.652511+11:00",
         "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
+          "still_buyish": false,
+          "rank_drop": null,
           "rank_drop_exit_min": 3,
-          "research_verdict": "neutral",
+          "research_verdict": "caution",
           "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
           "judge_spec_id": "heuristic.v1",
           "p1_live_inputs": {
@@ -7844,18 +7822,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "EBO.AX",
@@ -7864,11 +7833,14 @@
         "algo_reason": "Automated buy",
         "shadow_verdict": "agree",
         "reasons": [
-          "Effective screen_signal is buy and still_buyish is true at decision time.",
-          "conviction_rank 19 matches entry_rank 19 with rank_drop 0 (below hold gate), so no rank deterioration versus sleeve entry.",
-          "research_verdict is neutral with overlay_bound true; name remains in buyish cohort per supplied evidence."
+          "Buy into buyish target set \u2014 agree with algo selection."
         ],
         "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
           {
             "kind": "screen_signal",
             "source": "candidates",
@@ -7912,19 +7884,25 @@
             "value": true
           },
           {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
             "kind": "overlay_bound",
             "source": "candidates",
             "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-11-29T18:01:09.835698+11:00",
-        "proposal_id": "buy_tier_level:EBO.AX:buy:2026-11-29T18:01:09.835698+11:00",
+        "logged_at": "2026-11-30T11:47:15.652511+11:00",
+        "proposal_id": "buy_tier_level:EBO.AX:buy:2026-11-30T11:47:15.652511+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7939,36 +7917,21 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
-    "llm_judge": {
-      "attempted": true,
-      "ok": true,
-      "fallback": null,
-      "llm_card_count": 2
-    },
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-11-29T18:01:09.835698+11:00",
+      "generated_at": "2026-11-30T11:47:15.652511+11:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "llm",
-      "judge_spec_id": "llm.v1",
-      "parent_spec_id": "heuristic.v1",
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
       "card_count": 2,
       "verdict_counts": {
@@ -7977,8 +7940,13 @@
         "abstain": 0
       },
       "by_algo_action": {
+        "sell": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        },
         "buy": {
-          "agree": 2,
+          "agree": 1,
           "veto": 0,
           "abstain": 0
         }
@@ -7995,10 +7963,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-11-29T07:01:15.292115+00:00",
+  "generated_at": "2026-11-30T00:47:16.140850+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,
