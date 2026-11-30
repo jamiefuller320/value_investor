@@ -483,6 +483,60 @@ def test_reconcile_committed_research_overlay_binds_report_verdict(tmp_path: Pat
     assert report["adjusted_signal"] == "hold"
 
 
+def test_reconcile_committed_research_index_merges_docs_l_from_output_markdown(tmp_path: Path):
+    """eng-20261129-06: verdict in committed json before research.md lands — index from output/."""
+    from value_investor.research.ingest import (
+        reconcile_committed_research_index,
+        research_index_cohesion_metrics,
+    )
+    from value_investor.storage import write_json
+
+    data_dir = tmp_path / "data"
+    output_dir = tmp_path / "output"
+    committed = data_dir / "research" / "DOCS.L"
+    committed.mkdir(parents=True)
+    write_json(
+        committed / "research.json",
+        {
+            "ticker": "DOCS.L",
+            "name": "Dr. Martens plc",
+            "research_verdict": "caution",
+            "research_rationale": "H1 FY27 revenue decline and leverage.",
+            "research_path": str(output_dir / "research" / "DOCS.L" / "research.md"),
+            "version": 1,
+        },
+        compact=True,
+    )
+    staged_md = output_dir / "research" / "DOCS.L"
+    staged_md.mkdir(parents=True)
+    (staged_md / "research.md").write_text("# Dr. Martens plc memo\n", encoding="utf-8")
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [],
+            "reports": [{"ticker": "DOCS.L", "name": "Dr. Martens plc", "signal": "buy"}],
+        },
+        compact=True,
+    )
+
+    result = reconcile_committed_research_index(
+        data_dir=data_dir,
+        dest_dir=tmp_path / "docs",
+        latest_path=latest_path,
+        committed_root=committed.parent,
+        output_dir=output_dir,
+    )
+    assert result["reconciled"] == ["DOCS.L"]
+    after = research_index_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert after["index_missing_committed_verdicts"] == 0
+    assert (tmp_path / "docs" / "research" / "DOCS.L.md").is_file()
+
+
 def test_reconcile_committed_research_index_merges_enq_l(tmp_path: Path):
     from value_investor.research.ingest import (
         reconcile_committed_research_index,
