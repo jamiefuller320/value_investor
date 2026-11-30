@@ -18,7 +18,7 @@ ticker order. This lab scores a few signal scores fixed here before the first ru
 - ``fitted_top5`` / ``fitted_top10``: signed means of the features most rank-correlated
   with outperformance per capital-year, chosen on the fit window (development first
   half, 2000-2006) only and then frozen;
-- ``composite_score``: the screen's own score, as a contrast.
+- ``screen_composite``: the screen's own ``composite_score``, as a contrast.
 
 Each is checked on the development second half (2006-2012), which the fit did not
 see, and reported on the confirmation window and its halves. Per score:
@@ -68,7 +68,7 @@ FIT_MIN_PRESENT = 500
 FITTED_MIN_PARTS = 3
 DECILES = 10
 SKIP_BELOW = 0.2
-SCORES: tuple[str, ...] = ("price_position", "fitted_top5", "fitted_top10", "composite_score")
+SCORES: tuple[str, ...] = ("price_position", "fitted_top5", "fitted_top10", "screen_composite")
 
 OUTCOME = "excess_per_year"
 SECONDARY_OUTCOMES: tuple[str, ...] = ("matched_excess", "decision_return_floor")
@@ -226,7 +226,7 @@ def score_of(
     if name == "price_position":
         parts = [row[f] for f in PRICE_POSITION if f in row]
         return statistics.fmean(parts) if len(parts) == len(PRICE_POSITION) else None
-    if name == "composite_score":
+    if name == "screen_composite":
         return row.get("composite_score")
     parts = [
         row[w["feature"]] if w["sign"] > 0 else 1.0 - row[w["feature"]]
@@ -383,7 +383,8 @@ def score_board(
         "scored_share": None if not episodes else len(scored) / len(episodes),
         "rank_correlation": correlations[OUTCOME]["rho"],
         "rank_correlation_naive_t": correlations[OUTCOME]["naive_t"],
-        "rank_correlation_secondary": {o: correlations[o]["rho"] for o in SECONDARY_OUTCOMES},
+        "rank_correlation_matched_excess": correlations["matched_excess"]["rho"],
+        "rank_correlation_fair_cost": correlations["decision_return_floor"]["rho"],
         "fifths": fifths,
         "deciles": deciles,
         "top_minus_bottom_fifth": spread(fifths),

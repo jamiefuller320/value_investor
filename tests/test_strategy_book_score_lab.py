@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 import random
 from datetime import date, timedelta
+from pathlib import Path
 
 import pytest
+from test_strategy_book_us_rehearsal import NAMES, licensed, make_repo  # noqa: F401
 
 from value_investor import strategy_book_score_lab as score_lab
+from value_investor import strategy_book_us_rehearsal as rehearsal
 
 WINDOWS = {
     "development": ("2000-01-01", "2012-12-31"),
@@ -52,7 +55,12 @@ def _book(seed: int, *, planted: bool, size: int = 4000) -> list[dict]:
 
 
 def test_scores_target_and_constants_are_fixed():
-    assert score_lab.SCORES == ("price_position", "fitted_top5", "fitted_top10", "composite_score")
+    assert score_lab.SCORES == (
+        "price_position",
+        "fitted_top5",
+        "fitted_top10",
+        "screen_composite",
+    )
     assert set(score_lab.PRICE_POSITION) <= set(score_lab.FEATURES)
     assert "signal_rank" not in score_lab.FEATURES
     assert score_lab.DECILES == 10
@@ -131,7 +139,7 @@ def test_a_planted_signal_is_found_screened_and_picked():
     board = result["boards"]["check"]
     check = board["scores"]["price_position"]
     assert check["rank_correlation"] > 0.3
-    assert check["rank_correlation_secondary"]["matched_excess"] > 0
+    assert check["rank_correlation_matched_excess"] > 0
     assert check["top_minus_bottom_decile"] > check["top_minus_bottom_fifth"] > 0
     assert len(check["deciles"]) == 10
     assert check["fifths"][-1]["days_held_median"] < check["fifths"][0]["days_held_median"]
@@ -144,11 +152,11 @@ def test_a_planted_signal_is_found_screened_and_picked():
         > check["screens"]["top_half"]["kept"]["capital_days_excess"]
         > board["all_signals"]["capital_days_excess"]
     )
-    noise = board["scores"]["composite_score"]
+    noise = board["scores"]["screen_composite"]
     assert abs(noise["rank_correlation"]) < 0.1
     choice = score_lab.apply_choice_rule(result["boards"])
     assert choice["pick"] in {"price_position", "fitted_top5", "fitted_top10"}
-    assert "composite_score" in choice["failed"]
+    assert "screen_composite" in choice["failed"]
 
 
 def test_no_signal_means_no_pick():
@@ -194,14 +202,14 @@ def test_choice_rule_needs_check_reliability_and_both_confirmation_halves():
             "price_position": (0.05, 0.02, 0.10),
             "fitted_top5": (0.08, 0.03, 0.20),
             "fitted_top10": (0.06, -0.01, 0.30),
-            "composite_score": (-0.01, 0.01, 0.05),
+            "screen_composite": (-0.01, 0.01, 0.05),
         }
     )
     choice = score_lab.apply_choice_rule(boards)
     assert choice["eligible"] == ["fitted_top5", "price_position"]
     assert choice["pick"] == "fitted_top5"
     assert choice["failed"]["fitted_top10"] == ["screen_hit_rate_not_above_all_check"]
-    assert "rank_correlation_not_positive_check" in choice["failed"]["composite_score"]
+    assert "rank_correlation_not_positive_check" in choice["failed"]["screen_composite"]
 
     boards = json.loads(json.dumps(boards))
     half = boards["confirmation_second_half"]["scores"]["fitted_top5"]["screens"]["top_fifth"]
@@ -211,3 +219,63 @@ def test_choice_rule_needs_check_reliability_and_both_confirmation_halves():
     assert choice["failed"]["fitted_top5"] == [
         "screen_capital_days_excess_not_above_all_confirmation_second_half"
     ]
+
+
+def test_score_lab_needs_the_reveal_and_commits_aggregates_only(
+    licensed: dict[str, Path],  # noqa: F811
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setattr(score_lab, "WARMUP_SIGNALS", 3)
+    monkeypatch.setattr(score_lab, "FIT_MIN_PRESENT", 3)
+    repo = make_repo(tmp_path / "repo")
+    paths = (licensed["build"], licensed["mid"], licensed["sharadar"])
+    with pytest.raises(rehearsal.RehearsalRefused, match="development"):
+        rehearsal.score_lab(*paths, repo_root=repo)
+    rehearsal.develop(*paths, repo_root=repo)
+    with pytest.raises(rehearsal.RehearsalRefused, match="not revealed"):
+        rehearsal.score_lab(*paths, repo_root=repo)
+    rehearsal.reveal(*paths, repo_root=repo)
+    before = (repo / rehearsal.STORE_PATH).read_bytes()
+
+    payload = rehearsal.score_lab(*paths, repo_root=repo)["store"]
+    text = (repo / rehearsal.SCORE_LAB_PATH).read_text()
+    assert (repo / rehearsal.STORE_PATH).read_bytes() == before
+    assert payload["exploratory"] is True and payload["evidence"] is False
+    assert payload["influences_live"] is False
+    assert "owner, 2026-11-30" in payload["purpose"]
+    assert payload["windows_reproduced"] == {"development": True, "confirmation": True}
+    assert payload["rule"]["outcome"] == "excess_per_year"
+    assert payload["rule"]["min_days_held"] == score_lab.MIN_DAYS_HELD
+    assert payload["rule"]["screen_cuts"] == score_lab.SCREEN_CUTS
+    assert set(payload["weights"]) == {"fitted_top5", "fitted_top10"}
+    assert set(payload["boards"]) == {
+        "fit",
+        "check",
+        "development_whole",
+        "confirmation_whole",
+        "confirmation_first_half",
+        "confirmation_second_half",
+    }
+    for board in payload["boards"].values():
+        assert set(board["scores"]) == set(score_lab.SCORES)
+        for row in board["scores"].values():
+            assert set(row["screens"]) == set(score_lab.SCREEN_CUTS)
+    for ticker in NAMES:
+        assert ticker not in text
+    assert rehearsal.privacy_violations(payload, NAMES) == []
+    assert set(payload["choice"]) == {"eligible", "pick", "failed"}
+    table = rehearsal.score_lab_table(payload)
+    assert len(table) == len(payload["boards"]) * len(score_lab.SCORES)
+    assert rehearsal.TITLE_SCORE_LAB in {row["title"] for row in rehearsal.findings(repo)}
+
+    store = json.loads(before)
+    store["licensed_data"]["deleted_at"] = "2026-12-01T00:00:00+00:00"
+    (repo / rehearsal.STORE_PATH).write_text(json.dumps(store))
+    with pytest.raises(rehearsal.RehearsalRefused, match="deleted"):
+        rehearsal.score_lab(*paths, repo_root=repo)
+
+
+def test_cli_lists_the_score_lab():
+    with pytest.raises(SystemExit):
+        rehearsal.main(["score-lab", "--help"])
