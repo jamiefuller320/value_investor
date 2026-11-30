@@ -1855,6 +1855,7 @@ def check_ingest_post_run_review(
     tasks_path: Path = COMMITTED_TASKS_PATH,
     weekday_rememo_path: Path | None = None,
     admitted_rememo_path: Path | None = None,
+    authorisations_path: Path | None = None,
     store_path: Path | None = None,
     persist: bool = True,
 ) -> list[OpsFinding]:
@@ -1879,6 +1880,7 @@ def check_ingest_post_run_review(
         tasks_path=tasks_path,
         weekday_rememo_path=weekday_rememo_path,
         admitted_rememo_path=admitted_rememo_path,
+        authorisations_path=authorisations_path,
     )
     if persist:
         write_review_store(

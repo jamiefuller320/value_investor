@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "authorisations": [
+    {
+      "id": "auth-20261130-admitted-rememo",
+      "status": "open",
+      "checklist_task_id": "weekday-ingest-post-run-authorise",
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "scope": "further_body_lag_within_market_cap",
+      "authorised_by": "James Fuller",
+      "quote": "Happy to authorise further rememos.",
+      "authorised_at": "2026-11-30T10:39:00+00:00",
+      "source": "https://cursor.com/agents/bc-2305ce56-dcab-5f1c-ba08-1d524db191d2",
+      "batch": {
+        "run_at": "2026-11-30T01:36:44.169423+00:00",
+        "detail": "rememoed 5 names, above the cap of 3",
+        "names": [
+          "asx200:WDS.AX",
+          "tsx60:OTEX.TO",
+          "ftse_mib:TIT.MI",
+          "sti:5E2.SI",
+          "sti:A17U.SI"
+        ]
+      },
+      "covers": "Further admitted rememos whose reasons are already body-lag and that have filing bodies, while each market stays within its own effective cap (weekday 3, catch-up at most 5). A cross-market total above 3 is this kind. The 01:36 UTC batch already ran; accepting it does not run another memo.",
+      "refuses": [
+        "thin memos with no filing bodies",
+        "N138 off-buy-tier zero-filing memos",
+        "FTSE holdings and buy-tier memo_recent gap (observe-only)",
+        "reasons outside body-lag rememo",
+        "a market above its own effective cap",
+        "new market sprint",
+        "generic buy-tier pipeline (N280)",
+        "changes to the strategy-book signed exception"
+      ]
+    }
+  ]
+}
