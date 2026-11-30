@@ -86,8 +86,12 @@ def _pair(column: str, **kwargs: Any) -> tuple[SizingRule, SizingRule]:
 
 
 SIZING_RULES: tuple[SizingRule, ...] = (
-    *_pair(BASE_COLUMN, slots=SLOT_COUNT, note="Registered book: 20 slots, NAV / 20 a trade"),
-    *_pair("slots60", slots=60, note="60 slots, NAV / 60 a trade"),
+    *_pair(
+        BASE_COLUMN,
+        slots=SLOT_COUNT,
+        note="Registered book: 20 slots, the book's value / 20 a trade",
+    ),
+    *_pair("slots60", slots=60, note="60 slots, the book's value / 60 a trade"),
     *_pair(
         "dyn5_25",
         max_book=0.05,

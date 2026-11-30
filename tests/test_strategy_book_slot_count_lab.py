@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from _lab_privacy_risk import assert_word_ticker_safe
 from test_strategy_book_ranking_lab import _crowded_book
 from test_strategy_book_us_rehearsal import NAMES, licensed, make_repo  # noqa: F401
 
@@ -110,6 +111,7 @@ def test_slot_count_lab_needs_the_reveal_and_commits_aggregates_only(
     for ticker in NAMES:
         assert ticker not in text
     assert rehearsal.privacy_violations(payload, NAMES) == []
+    assert_word_ticker_safe(payload)
     assert set(payload["choice"]) == {"eligible", "pick", "failed"}
     table = rehearsal.slot_count_lab_table(payload)
     assert len(table) == 2 * len(slot_lab.SLOT_COUNTS)

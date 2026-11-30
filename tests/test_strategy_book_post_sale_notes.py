@@ -275,9 +275,16 @@ def test_committed_notes_match_the_observe_store() -> None:
     expected = build_strategy_book_post_sale_notes(observe, now=NOW, observe_status="ok")
     committed = dict(committed)
     expected = dict(expected)
-    committed.pop("generated_at", None)
-    expected.pop("generated_at", None)
+    # The forward job rewrites the observe store hours before ops-monitor rewrites the
+    # notes, so both stamps may trail the observe store; the notes themselves may not.
+    for stamp in ("generated_at", "scoring_date"):
+        committed.pop(stamp, None)
+        expected.pop(stamp, None)
     assert committed == expected
+    notes_scored = json.loads(
+        (REPO / "docs/data/strategy_book_post_sale_notes.json").read_text(encoding="utf-8")
+    ).get("scoring_date")
+    assert str(notes_scored or "") <= str(observe.get("scoring_date") or "")
     note = next(row for row in committed["notes"] if row["ticker"] == "GOOG")
     assert note["learning_point_status"] == "grounded"
     assert note["fair_cost_return_pct"] == 4.415
