@@ -6504,11 +6504,21 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     # eng-20261107-02: AZM.MI — emarketstorage CONSOB comunicati slugs are date_hash only.
     "https://www.emarketstorage.it/sites/default/files/comunicati/2026-04/20260402_181268.pdf": "annual",
     "https://www.emarketstorage.it/sites/default/files/comunicati/2025-07/20250731_170567.pdf": "interim",
-    # eng-20261127-01: TIT.MI — Finanziaria slug false-matches aif token; semestrale is H1 interim.
+    # eng-20261127-01 / eng-20261130-01: TIT.MI — %20Finanziaria false-matches 20f; semestrale is H1.
     "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/Relazione%20Finanziaria%20Semestrale%20al%2030%20Giugno%202025.pdf": "interim",
     # eng-20261103-09: SMR.AX — "6.-Website-Report.pdf" has no half-year token (would classify other).
     "https://www.stanmore.au/wp-content/uploads/2026/08/6.-Website-Report.pdf": "interim",
 }
+
+
+_FORM_FILE_TOKENS = frozenset({"20-f", "20f", "40-f", "40f", "10-k", "10k", "10-q", "10q"})
+
+
+def _ir_url_contains_period_token(lower: str, token: str) -> bool:
+    """Match period cue tokens without SEC form false-positives on ``%20`` URL encoding."""
+    if token in _FORM_FILE_TOKENS:
+        return bool(re.search(rf"(?<!%){re.escape(token)}", lower))
+    return token in lower
 
 
 def _ir_allowlist_period_from_url(url: str) -> str:
@@ -6519,7 +6529,7 @@ def _ir_allowlist_period_from_url(url: str) -> str:
         return override
     lower = cleaned.lower()
     if any(
-        token in lower
+        _ir_url_contains_period_token(lower, token)
         for token in (
             "annual",
             "aif",  # Canadian Annual Information Form (e.g. CNQ_2025-AIF-….pdf)
@@ -6559,7 +6569,20 @@ def _ir_allowlist_period_from_url(url: str) -> str:
         token in lower for token in ("announcement", "results", "full")
     ):
         return "annual"
-    if any(token in lower for token in ("interim", "half", "h1", "q1", "q2", "q3", "10-q", "10q")):
+    if any(
+        _ir_url_contains_period_token(lower, token)
+        for token in (
+            "interim",
+            "half",
+            "h1",
+            "q1",
+            "q2",
+            "q3",
+            "10-q",
+            "10q",
+            "semestrale",  # Italian H1 (e.g. TIT.MI gruppotim.it Relazione Finanziaria Semestrale)
+        )
+    ):
         return "interim"
     # Roche half-year CDN slugs (e.g. hy25e.pdf) — eng-20261003-02 smi RO.SW IR allowlist.
     if re.search(r"[-_/]hy\d{2}[a-z]?(?:[.?]|$)", lower):

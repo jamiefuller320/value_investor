@@ -15904,6 +15904,62 @@ def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
     assert valid_i, reason_i
 
 
+def test_ir_allowlist_period_tit_mi_semestrale_not_false_annual_eng_20261130_01():
+    """eng-20261130-01: %20Finanziaria must not classify Italian semestrale slug as annual."""
+    from value_investor.research.filings import (
+        _IR_ALLOWLIST_URL_PERIOD,
+        _ir_allowlist_period_from_url,
+    )
+
+    interim_url = (
+        "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/"
+        "Relazione%20Finanziaria%20Semestrale%20al%2030%20Giugno%202025.pdf"
+    )
+    annual_url = (
+        "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/"
+        "Annual%20report%202025.pdf"
+    )
+    saved = _IR_ALLOWLIST_URL_PERIOD.pop(interim_url, None)
+    try:
+        assert _ir_allowlist_period_from_url(interim_url) == "interim"
+        assert _ir_allowlist_period_from_url(annual_url) == "annual"
+    finally:
+        if saved is not None:
+            _IR_ALLOWLIST_URL_PERIOD[interim_url] = saved
+
+
+@patch("value_investor.research.filings._fetch_ir_allowlist_body")
+def test_refetch_euro_filings_primary_bodies_tit_mi_unmeasured_eng_20261130_01(
+    mock_fetch_body, tmp_path: Path
+):
+    """eng-20261130-01: euro primary bootstraps zero-body TIT.MI from builtin IR allowlist."""
+    from value_investor.research.filings import refetch_euro_filings_primary_bodies
+
+    body_text = (
+        "Telecom Italia TIM Group consolidated revenues EBITDA net debt "
+        "adjusted financial statements half year semestrale " * 40
+    )
+    mock_fetch_body.return_value = (body_text, "pdf")
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    result = refetch_euro_filings_primary_bodies(
+        filings_dir,
+        ticker="TIT.MI",
+        company_name="Telecom Italia S.p.A.",
+        max_bodies=5,
+    )
+    ir = result.get("ir_allowlist") or {}
+    merge = ir.get("merge") or {}
+    assert merge.get("total_allowlist", 0) == 2
+    assert merge.get("added", 0) == 2
+    assert result.get("fetched", 0) >= 1
+    assert result.get("with_body_after", 0) >= 1
+    payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    periods = {row["period"] for row in payload.get("filings") or []}
+    assert periods == {"annual", "interim"}
+    assert any(row.get("has_body") for row in payload.get("filings") or [])
+
+
 def test_parked_source_hunter_tit_mi_ftse_mib_has_fetchable_ir():
     """eng-20261127-01: TIT.MI gruppotim.it FY2025 annual + H1-2025 semestrale PDFs fetch and validate."""
     assert "TIT.MI" not in PARKED_SOURCE_HUNTER_SKIP
