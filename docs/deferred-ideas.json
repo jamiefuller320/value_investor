@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T09:58:30+00:00",
+  "updated_at": "2026-11-30T10:18:11+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18270,7 +18270,7 @@
       "section": "learning",
       "title": "Strategy book idle cash in a market tracker (twin)",
       "summary": "The slot-count lab showed that idle cash is what sinks wider books under NAV/N sizing (24% cash at 60 slots, 39% at 100), and even the 20-slot book averages about 10% cash. A twin that holds idle cash in a broad tracker (and sells it to fund fills) would test whether a wider, less order-dependent book can match the 20-slot return. Twin only, fair-cost scored, never an edit to the running book.",
-      "revisit_when": "First strategy-book version review, when the slot-count and L723 results are on the table",
+      "revisit_when": "When strategy_book_sizing_lab.json picks a tracker column, or at the first strategy-book version review, whichever comes first",
       "tags": [
         "strategy-book",
         "cash",
@@ -18279,7 +18279,24 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
-      "added_at": "2026-11-30T09:58:30+00:00"
+      "added_at": "2026-11-30T09:58:30+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_sizing_lab.json",
+            "path": "choice.pick",
+            "op": "in",
+            "value": [
+              "slots20_tracker",
+              "slots60_tracker",
+              "dyn5_25_tracker",
+              "dyn5_10_tracker",
+              "dyn3_25_tracker"
+            ]
+          }
+        ]
+      },
+      "updated_at": "2026-11-30T10:18:11+00:00"
     }
   ],
   "fragments": [
