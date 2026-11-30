@@ -19385,3 +19385,183 @@ def test_eng_20261110_08_bgeo_l_refetch_resolves_investegate_lse_pdf(tmp_path, m
     saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
     assert saved["filings"][0]["has_body"] is True
     assert lse_pdf in str(saved["filings"][0].get("url") or "")
+
+
+def test_eng_20261129_01_buy_tier_indexed_rns_refetch_budget_boosts_inch_l(tmp_path):
+    """eng-20261129-01: pinned buy-tier tickers scale RNS refetch past default ingest max_bodies."""
+    from value_investor.research.filings import (
+        BUY_TIER_INDEXED_RNS_REFETCH_MAX_BODIES,
+        buy_tier_indexed_rns_refetch_budget,
+    )
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    filings_index = {
+        "summary": {"total": 25, "with_body": 8},
+        "filings": [
+            {"id": f"r{i}", "url": "https://example.com", "has_body": i < 8} for i in range(25)
+        ],
+    }
+    (filings_dir / "filings_index.json").write_text(json.dumps(filings_index), encoding="utf-8")
+    boosted, meta = buy_tier_indexed_rns_refetch_budget(
+        "INCH.L",
+        filings_dir,
+        company_name="Inchcape plc",
+        max_bodies=20,
+    )
+    assert meta["buy_tier_backfill"] is True
+    assert meta["indexed_without_body"] == 17
+    assert boosted == min(BUY_TIER_INDEXED_RNS_REFETCH_MAX_BODIES, 25)
+    plain, plain_meta = buy_tier_indexed_rns_refetch_budget(
+        "HOLD.L",
+        filings_dir,
+        company_name="Hold plc",
+        max_bodies=20,
+    )
+    assert plain == 20
+    assert plain_meta["buy_tier_backfill"] is False
+
+
+def test_eng_20261129_01_uk_primary_passes_boosted_rns_budget(tmp_path, monkeypatch):
+    """eng-20261129-01: refetch_uk_primary uses scaled max_bodies on Investegate indexed refetch."""
+    from value_investor.research.filings import refetch_uk_primary_filing_bodies
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    rows = [{"id": f"r{i}", "url": "https://example.com", "has_body": i < 10} for i in range(30)]
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 30, "with_body": 10}, "filings": rows}),
+        encoding="utf-8",
+    )
+    captured: dict[str, int] = {}
+
+    def _indexed_refetch(*_args, **kwargs):
+        captured["max_bodies"] = int(kwargs.get("max_bodies") or 0)
+        return {
+            "attempted": 0,
+            "fetched": 0,
+            "with_body_after": 10,
+            "google_news_rejected": 0,
+            "investegate": {},
+            "ticker_rns": {},
+        }
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_indexed_without_body_filing_bodies",
+        _indexed_refetch,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.refresh_uk_filing_listings_into_index",
+        lambda *a, **k: {},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.reconcile_filings_index_body_flags",
+        lambda *a, **k: {},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.prepare_buy_tier_uk_rns_backfill",
+        lambda *a, **k: {"skipped": True},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_companies_house_filing_bodies",
+        lambda *a, **k: {"with_body_before": 10, "with_body_after": 10},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_residual_filing_bodies",
+        lambda *a, **k: {"with_body_after": 10},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.supplement_companies_house_pdf_bodies_when_rns_thin",
+        lambda *a, **k: {"skipped": True, "with_body_after": 10},
+    )
+    result = refetch_uk_primary_filing_bodies(
+        filings_dir,
+        ticker="IAG.L",
+        company_name="International Consolidated Airlines Group S.A.",
+        max_bodies=20,
+    )
+    assert captured["max_bodies"] > 20
+    assert result["buy_tier_rns_backfill"]["buy_tier_backfill"] is True
+    assert result["rns_max_bodies"] == captured["max_bodies"]
+
+
+def test_eng_20261129_01_inch_l_refetch_resolves_investegate_lse_pdf(tmp_path, monkeypatch):
+    """eng-20261129-01: INCH.L indexed RNS row persists body when LSE rns-pdf resolves at refetch."""
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    html_url = (
+        "https://www.investegate.co.uk/announcement/rns/inchcape--inch/"
+        "transaction-in-own-shares/9887449"
+    )
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/1354E_1-2026-11-20.pdf"
+    index = {
+        "ticker": "INCH.L",
+        "company_name": "Inchcape plc",
+        "filings": [
+            {
+                "id": "inch_own",
+                "source": "investegate_direct",
+                "headline": "Transaction in Own Shares",
+                "published_at": "2026-11-23T00:00:00+00:00",
+                "url": html_url,
+                "period": "other",
+                "has_body": False,
+                "body_path": None,
+                "priority": 90,
+            }
+        ],
+    }
+    (filings_dir / "filings_index.json").write_text(json.dumps(index), encoding="utf-8")
+    monkeypatch.setattr(
+        "value_investor.research.filings.enrich_filing_rows",
+        lambda rows, *, ticker, company_name: list(rows),
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.resolve_investegate_lse_pdf_url",
+        lambda url: lse_pdf if "investegate" in str(url) else url,
+    )
+    body_text = "Inchcape plc transaction in own shares programme update.\n" + ("shares " * 80)
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url, **kwargs: body_text if url == lse_pdf else None,
+    )
+    result = refetch_investegate_filing_bodies(
+        filings_dir,
+        ticker="INCH.L",
+        company_name="Inchcape plc",
+        max_bodies=5,
+    )
+    assert result["attempted"] == 1
+    assert result["fetched"] == 1
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert saved["filings"][0]["has_body"] is True
+    assert lse_pdf in str(saved["filings"][0].get("url") or "")
+
+
+def test_eng_20261129_01_prepare_buy_tier_merge_ir_allowlist_iag_l(tmp_path, monkeypatch):
+    """eng-20261129-01: buy-tier backfill merges IAG.L builtin IR allowlist before refetch."""
+    from value_investor.research.filings import prepare_buy_tier_uk_rns_backfill
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    merge_calls: list[str] = []
+
+    def _merge(ticker, *_args, **_kwargs):
+        merge_calls.append(ticker)
+        return {"added": 1, "total_allowlist": 1}
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.merge_ir_allowlist_filings",
+        _merge,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.reconcile_filings_index_body_flags",
+        lambda *a, **k: {},
+    )
+    result = prepare_buy_tier_uk_rns_backfill(
+        filings_dir,
+        ticker="IAG.L",
+        company_name="International Consolidated Airlines Group S.A.",
+    )
+    assert result["skipped"] is False
+    assert merge_calls == ["IAG.L"]

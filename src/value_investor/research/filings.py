@@ -181,12 +181,12 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://home.barclays/content/dam/home-barclays/documents/investor-relations/ResultAnnouncements/H12026Results/H126-Barclays-PLC-6-K.pdf",
         "https://home.barclays/content/dam/home-barclays/documents/investor-relations/ResultAnnouncements/H12026Results/Q226-BPLC-Results-RA.pdf",
     ],
-    # eng-20261110-08: ftse350 BGEO.L buy-tier body-lag sweep had empty IR allowlist; Lion Finance Group PDFs.
+    # eng-20261110-08 / eng-20261129-01: BGEO.L buy-tier body-lag — Lion Finance Group statutory PDFs.
     "BGEO.L": [
         "https://ramad.bog.ge/s3/BogGroup/49872-Lion-Finance-Group-AR-25.pdf",
         "https://ramad.bog.ge/s3/BogGroup/Lion-Finance-Group-publishes-Annual-Report-2025-003.pdf",
     ],
-    # eng-20261110-08: ftse350 IAG.L buy-tier body-lag sweep — iairgroup.com FY2025 statutory PDF.
+    # eng-20261110-08 / eng-20261129-01: IAG.L buy-tier body-lag — iairgroup.com FY2025 statutory PDF.
     "IAG.L": [
         "https://www.iairgroup.com/media/ktnlp1jx/iag-annual-report-and-accounts-2025.pdf",
     ],
@@ -11581,6 +11581,70 @@ def refetch_residual_filing_bodies(
     }
 
 
+BUY_TIER_BODY_LAG_SWEEP_PRIORITY_TICKERS: frozenset[str] = frozenset(
+    {"BGEO.L", "IAG.L", "IGG.L", "INCH.L"}
+)
+
+# eng-20261129-01: INCH.L / IAG.L / BGEO.L indexed-without-body rows exceed default 20/run ingest cap.
+BUY_TIER_INDEXED_RNS_REFETCH_MAX_BODIES = 50
+
+
+def buy_tier_indexed_rns_refetch_budget(
+    ticker: str,
+    filings_dir: Path,
+    *,
+    company_name: str,
+    max_bodies: int,
+    priority_tickers: frozenset[str] = BUY_TIER_BODY_LAG_SWEEP_PRIORITY_TICKERS,
+) -> tuple[int, dict[str, Any]]:
+    """Raise Investegate/LSE refetch budget when pinned buy-tier tickers have IWB backlog."""
+    ticker_key = str(ticker or "").strip().upper()
+    if ticker_key not in priority_tickers:
+        return max_bodies, {"buy_tier_backfill": False}
+    coverage = filings_index_coverage(
+        filings_dir,
+        company_name=company_name,
+        ticker=ticker_key,
+    )
+    iwb = int(coverage.get("indexed_without_body") or 0)
+    if iwb <= 0:
+        return max_bodies, {"buy_tier_backfill": False, "indexed_without_body": 0}
+    # Listing refresh can add rows mid-refetch; budget above bare IWB clears backlog in one pass.
+    boosted = min(
+        BUY_TIER_INDEXED_RNS_REFETCH_MAX_BODIES,
+        max(max_bodies, iwb + 8),
+    )
+    if boosted <= max_bodies:
+        return max_bodies, {"buy_tier_backfill": False, "indexed_without_body": iwb}
+    return boosted, {
+        "buy_tier_backfill": True,
+        "indexed_without_body": iwb,
+        "rns_max_bodies": boosted,
+    }
+
+
+def prepare_buy_tier_uk_rns_backfill(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+    priority_tickers: frozenset[str] = BUY_TIER_BODY_LAG_SWEEP_PRIORITY_TICKERS,
+) -> dict[str, Any]:
+    """Merge builtin IR allowlist rows before buy-tier Investegate/LSE body backfill."""
+    ticker_key = str(ticker or "").strip().upper()
+    if ticker_key not in priority_tickers:
+        return {"skipped": True, "reason": "not_priority_buy_tier"}
+    if not fetch_filings_ir_allowlist(ticker_key):
+        return {"skipped": True, "reason": "no_builtin_ir_allowlist"}
+    merge_meta = merge_ir_allowlist_filings(ticker_key, Path(filings_dir))
+    reconcile_filings_index_body_flags(
+        Path(filings_dir),
+        company_name=company_name,
+        ticker=ticker_key,
+    )
+    return {"skipped": False, "merge": merge_meta}
+
+
 def refetch_uk_primary_filing_bodies(
     filings_dir: Path,
     *,
@@ -11607,6 +11671,17 @@ def refetch_uk_primary_filing_bodies(
         company_name=company_name,
         ticker=ticker,
     )
+    buy_tier_ir_merge = prepare_buy_tier_uk_rns_backfill(
+        filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+    )
+    rns_max_bodies, buy_tier_rns_backfill = buy_tier_indexed_rns_refetch_budget(
+        ticker,
+        filings_dir,
+        company_name=company_name,
+        max_bodies=max_bodies,
+    )
     ch = refetch_companies_house_filing_bodies(
         filings_dir,
         max_bodies=max_bodies,
@@ -11617,7 +11692,7 @@ def refetch_uk_primary_filing_bodies(
         filings_dir,
         ticker=ticker,
         company_name=company_name,
-        max_bodies=max_bodies,
+        max_bodies=rns_max_bodies,
     )
     residual = refetch_residual_filing_bodies(
         filings_dir,
@@ -11669,13 +11744,11 @@ def refetch_uk_primary_filing_bodies(
         "with_body_before": before,
         "with_body_after": after,
         "google_news_rejected": int(rns.get("google_news_rejected") or 0),
+        "buy_tier_rns_backfill": buy_tier_rns_backfill,
+        "buy_tier_ir_merge": buy_tier_ir_merge,
+        "rns_max_bodies": rns_max_bodies,
         "note": "refetch_uk_primary_filing_bodies",
     }
-
-
-BUY_TIER_BODY_LAG_SWEEP_PRIORITY_TICKERS: frozenset[str] = frozenset(
-    {"BGEO.L", "IAG.L", "IGG.L", "INCH.L"}
-)
 
 
 def prioritize_buy_tier_body_lag_sweep_targets(
@@ -11749,11 +11822,24 @@ def run_buy_tier_body_lag_sweep(
             }
         refetch_result: dict[str, Any] = {}
         if filings_dir.joinpath("filings_index.json").exists():
+            prepare_buy_tier_uk_rns_backfill(
+                filings_dir,
+                ticker=ticker,
+                company_name=name,
+                priority_tickers=priority_tickers,
+            )
+            sweep_max_bodies, _ = buy_tier_indexed_rns_refetch_budget(
+                ticker,
+                filings_dir,
+                company_name=name,
+                max_bodies=max_bodies,
+                priority_tickers=priority_tickers,
+            )
             refetch_result = refetch(
                 filings_dir,
                 ticker=ticker,
                 company_name=name,
-                max_bodies=max_bodies,
+                max_bodies=sweep_max_bodies,
             )
             sanitize_filings_index(
                 filings_dir,
