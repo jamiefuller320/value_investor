@@ -1,19 +1,64 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T11:05:25.186236+00:00",
+  "generated_at": "2026-11-30T02:39:06.395545+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
-  "checklist_updated_at": "2026-11-18",
+  "checklist_updated_at": "2026-11-29",
   "counts": {
-    "new_info": 5,
-    "unacked": 26,
-    "acked": 37,
+    "new_info": 6,
+    "unacked": 28,
+    "acked": 36,
     "automated": 21,
-    "human": 68
+    "human": 70
   },
   "tasks": [
+    {
+      "id": "weekday-engineering-parked-backlog-clear",
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "automated": false,
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/ops-monitor.md",
+      "doc_anchor": "engineering-parked-backlog-clearing",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "4 attention-parked eng tasks",
+        "updated_at": "2026-11-30T02:38:15.094662+00:00",
+        "fingerprint": "cbeeec8af26aa39d",
+        "bullets": [
+          "Parked tasks: 7 (attention ~4)",
+          "Queue-clearing pause active: False — evaluated 2026-11-30T02:38:15.094662+00:00",
+          "Traffic pause active: True",
+          "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
+          "eng-20261129-02: Wire `operating_cashflow` (and related cash-flow fields) from `financials_annual.json`/Yahoo into `CompanyMetrics` before Piotroski and quality models run",
+          "eng-20261129-04: dividend: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L,",
+          "eng-20261129-05: Reconcile dedupe “fresh_memo” skips with filing body freshness: set `rememo_eligible` when `indexed_without_body` > 0 or ingest updates bodies after last memo v",
+          "eng-20261129-06: Close committed↔index↔overlay wiring gaps (`index_missing_committed_verdicts`, `wired_missing_committed_verdicts`, starting with DOCS.L committed_not_indexed)"
+        ],
+        "source_keys": [
+          "engineering_tasks"
+        ],
+        "ack_sufficient": false,
+        "auto_ackable": false,
+        "ack_reason": "attention_parked_remaining"
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-11-29T11:05:25.162663+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "9a0296f32f9374ff"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
     {
       "id": "sunday-assessment-scoreboard",
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
@@ -29,7 +74,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-11-29T02:36:13.665580+00:00",
+        "updated_at": "2026-11-30T02:37:51.375871+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -6.2% vs FTAL.L -2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.2% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -69,11 +114,12 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Ingest deviations · 2 open",
-        "updated_at": "2026-11-28T16:57:08.712775+00:00",
-        "fingerprint": "6dda3808006c2a3a",
+        "headline": "Ingest deviations · 3 open",
+        "updated_at": "2026-11-29T14:30:52.253086+00:00",
+        "fingerprint": "b5d51361b433b28b",
         "bullets": [
-          "Open deviations: 2",
+          "Open deviations: 3",
+          "UNA.AS: ir_exhausted — UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
           "WIE.VI: blocker_no_improve — WIE.VI hit the weekday ticker cap with no coverage gain and 1 indexed-without-body row(s). Pin intensive or fix sources.",
           "0288.HK: blocker_no_improve — 0288.HK hit the weekday ticker cap with no coverage gain and 4 indexed-without-body row(s). Pin intensive or fix sources."
         ],
@@ -147,11 +193,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Triage queue · 16 open",
+        "headline": "Triage queue · 22 open",
         "updated_at": null,
         "fingerprint": "94a61a029a0ec514",
         "bullets": [
-          "Open/proposed: 16 / 16",
+          "Open/proposed: 22 / 22",
           "ana-20260728-04: Exit-shadow cohort thickness dashboard: alert when any track reaches ≥10 closed exits with grace vs screen_rotation split — prerequisite before any momentum_grace knob experiment.",
           "ana-20260921-01: Exclusion-universe step u3 (conviction ≥ 0.25, cumulative_exclusion_alpha +0.00261) replay on ai_judgment candidate pool vs baseline — expected learning value: quantify whether priors improve filtered",
           "ana-20260921-02: Offline family-weight stress test for quality/dividend failures on avoid cohort (pattern AAL.L / AML.L opinion-flip triggers) — expected learning value: test whether tightening quality+dividend gates",
@@ -187,11 +233,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Triage queue · 6 open",
+        "headline": "Triage queue · 9 open",
         "updated_at": null,
-        "fingerprint": "3895878c27ce8d5b",
+        "fingerprint": "b4785dcb55fadeef",
         "bullets": [
-          "Open/proposed: 6 / 6",
+          "Open/proposed: 9 / 9",
           "plr-20261108-01: Run `ftse-rebalance-log buffered-hold` on `buy_tier_level` and `buy_tier_level_dca` with `--exit-confirm-variants 1,2` and `--lookback-days 28` (paper root `output/paper_automation`) — expected learni",
           "plr-20261108-02: Re-run buffered-hold on `ai_judgment_matched30_fair` and `buy_tier_matched30_fair` with `--lookback-days 28` and variants 1,2 only — expected learning value: test whether the 7d panel’s primary `trade",
           "plr-20261108-03: Cross-read active-book `exit_shadow` open cohorts (`buy_tier_matched30_fair` `open_count` 23 vs `closed_count` 0; primary `open_count` 9) with churn `full_exits_in_window` (3 primary, 6 control) under",
@@ -400,16 +446,47 @@
       "ack_sufficient": false
     },
     {
-      "id": "adhoc-observe-instrument-freeze",
-      "title": "Decide which observe instruments to freeze",
-      "summary": "When strategy-book step 2.3 starts, decide which existing observe instruments to freeze under the single-track decision. Candidates: N201, N206, the parallel timing lenses (L652) and the super book's unbuilt spawn and cull work (N223, N226, N227). Frozen books keep their history; the super book's lab book stays as an outside reference.",
+      "id": "adhoc-memo-shadow-comparison-blind-review",
+      "title": "Rate the shadow-pair memo comparison calibration sample",
+      "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
       "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/strategy-reorientation-plan.md",
-      "doc_anchor": "single-track-to-live-owner-2026-11-04",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04",
+      "doc_path": "docs/ops/memo-model-comparison.md",
+      "doc_anchor": "second-comparison-l703-shadow-pairs-owner-2026-11-29",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "b85f687e2189d0fe",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-observe-instrument-freeze",
+      "title": "Decide which observe instruments to freeze",
+      "summary": "Decided by the owner 2026-11-29. The super book's lab book (cue_consumer_mft) and the parallel timing lenses (L652) are frozen with their history (docs/data/observe_instrument_freezes.json). N201 and N206 keep running, are left out of the post-sale review queue, and report their closed-episode results to the strategy-book version review. Spawn, novelty and cull (N223, N226, N227) stay queued until two version reviews are complete. Keep as reference; do not unfreeze.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/observe-instrument-freezes.md",
+      "doc_anchor": "decision",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/observe-instrument-freezes.md#decision",
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
@@ -774,7 +851,7 @@
     {
       "id": "adhoc-strategy-version-review",
       "title": "Strategy book version review",
-      "summary": "At the strategy book's thickness gate, then at most every 26 weeks: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review). Promote at most one bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) into a new registration_id, or none; retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Do not tune the book between reviews.",
+      "summary": "At the strategy book's thickness gate, then at most every 26 weeks: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) into a new registration_id, or none; retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
@@ -1020,47 +1097,35 @@
       "ack_sufficient": false
     },
     {
-      "id": "weekday-engineering-parked-backlog-clear",
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "id": "weekday-ingest-post-run-authorise",
+      "title": "Authorise ingest review items outside the safe lanes",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. Do not treat the finding as permission to widen rememo, start a new market sprint, build the generic buy-tier pipeline (N280), rememo thin memos without new filing bodies, or unpark N138 off-buy-tier zero-filing memos. Leave those parked unless you explicitly authorise them.",
       "automated": false,
       "cadence": "weekday",
       "section_id": "weekday",
       "section_title": "Weekday (Mon–Fri)",
       "doc_path": "docs/ops/ops-monitor.md",
-      "doc_anchor": "engineering-parked-backlog-clearing",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+      "doc_anchor": "ingest-post-run-review",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#ingest-post-run-review",
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "0 attention-parked eng tasks · quiet (auto-ackable)",
-        "updated_at": "2026-11-29T02:40:50.129916+00:00",
-        "fingerprint": "9a0296f32f9374ff",
-        "bullets": [
-          "Quiet after recover-queue — observe Acknowledge is sufficient (no list-parked triage).",
-          "Parked tasks: 2 (attention ~0)",
-          "Queue-clearing pause active: False — evaluated 2026-11-29T02:40:50.129916+00:00",
-          "Traffic pause active: False",
-          "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
-          "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi"
-        ],
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "ack_sufficient": true,
-        "auto_ackable": true,
-        "ack_reason": "quiet_zero_attention_no_pause"
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "bf2614ce43018175",
+        "bullets": [],
+        "source_keys": []
       },
       "ack": {
-        "acked": true,
+        "acked": false,
         "stale": false,
-        "acked_at": "2026-11-29T11:05:25.162663+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "9a0296f32f9374ff"
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
       },
-      "sort_bucket": "acked",
-      "auto_ackable": true,
-      "ack_sufficient": true
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
     },
     {
       "id": "sunday-shadow-endurance",
@@ -1077,7 +1142,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-11-27T08:29:30.327648+00:00",
+        "updated_at": "2026-11-29T11:07:05.187491+00:00",
         "fingerprint": "8502bccd3c51ea03",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1327,7 +1392,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-11-29T07:08:54.467891+00:00",
+        "updated_at": "2026-11-30T01:36:42.948328+00:00",
         "fingerprint": "445acb0f9a3f9032",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=33",
@@ -2043,7 +2108,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Buy-cross archive review",
-        "updated_at": "2026-11-22T10:36:44.747019+00:00",
+        "updated_at": "2026-11-29T10:36:58.903146+00:00",
         "fingerprint": "d4d0703511ed9b06",
         "bullets": [],
         "source_keys": [
@@ -2076,7 +2141,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-11-27T08:29:30.325015+00:00",
+        "updated_at": "2026-11-29T11:07:05.186355+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2439,7 +2504,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Sunday analysis review synthesis",
-        "updated_at": "2026-11-25T13:25:44.761831+00:00",
+        "updated_at": "2026-11-29T11:18:20.102562+00:00",
         "fingerprint": "489f92d878371fa0",
         "bullets": [],
         "source_keys": [
@@ -3111,6 +3176,5 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ],
-  "path": "docs/data/human_tasks_board.json"
+  ]
 }
