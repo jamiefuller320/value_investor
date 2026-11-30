@@ -197,6 +197,15 @@ def _cmd_ingest_post_run_review(args: argparse.Namespace) -> int:
         pending = report.get("pending_heals") or []
         print(f"  safe heals pending: {len(pending)}")
         print(f"  authorisation items: {len(report.get('authorisation') or [])}")
+        authorised = report.get("authorised") or []
+        if authorised:
+            names = [
+                name
+                for row in authorised
+                if isinstance(row, dict)
+                for name in (row.get("names") or [])
+            ]
+            print(f"  authorised already rememoed: {', '.join(str(name) for name in names)}")
         if report.get("apply_result"):
             print(f"  applied: {report['apply_result'].get('detail')}")
     return 0

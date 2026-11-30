@@ -9,6 +9,13 @@ Memo spray, a new market sprint, the generic buy-tier pipeline (N280), thin
 memos without new bodies, and off-buy-tier zero-filing memos (N138) are
 recorded for a person to authorise. This module does not apply them and does
 not open a second backlog.
+
+A standing authorisation (``docs/data/ingest_review_authorisations.json``)
+accepts further admitted body-lag rememos that already ran, when each name has
+filing bodies and an allowed body-lag reason and each market stayed inside its
+own cap. A cross-market total above 3 is that kind. Those names are recorded
+as already rememoed and are not asked again. The authorisation does not run a
+new memo, and it does not cover thin memos, N138, a new sprint, or N280.
 """
 
 from __future__ import annotations
@@ -60,6 +67,8 @@ REVIEW_TITLE = "Ingest post-run review"
 SAFE_HEAL_TITLE = "Ingest post-run review safe heal"
 AUTHORISATION_TITLE = "Ingest review needs authorisation"
 CHECKLIST_TASK_ID = "weekday-ingest-post-run-authorise"
+DEFAULT_AUTHORISATIONS_PATH = Path("docs/data/ingest_review_authorisations.json")
+AUTHORISATION_SCOPE = "further_body_lag_within_market_cap"
 
 STREAM_CATALOGUE = "catalogue_walker"
 STREAM_SLOT_1 = "deepen_slot_1"
@@ -405,6 +414,174 @@ def _first_library_stall(
     return None
 
 
+def _authorised_body_lag_reason(reason: str) -> bool:
+    text = str(reason or "").strip()
+    if not text:
+        return False
+    return _rememo_reason_allowed(text)
+
+
+def _bodies_positive(grade: dict[str, Any]) -> bool:
+    raw = grade.get("bodies", grade.get("disk_bodies"))
+    if isinstance(raw, str) and "/" in raw:
+        left = raw.split("/", 1)[0].strip()
+        return left.isdigit() and int(left) > 0
+    try:
+        return int(raw) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def _split_market_ticker(name: str) -> tuple[str, str] | None:
+    if ":" not in name:
+        return None
+    market, ticker = name.split(":", 1)
+    market = market.strip()
+    ticker = ticker.strip()
+    if not market or not ticker or ":" in ticker:
+        return None
+    return market, ticker
+
+
+def load_open_rememo_authorisations(path: Path | None = None) -> list[dict[str, Any]]:
+    """Open admitted body-lag authorisations. Missing or unreadable means none."""
+    payload, error = _read(Path(path) if path is not None else DEFAULT_AUTHORISATIONS_PATH)
+    if error or not isinstance(payload, dict):
+        return []
+    rows = payload.get("authorisations")
+    if not isinstance(rows, list):
+        return []
+    open_rows: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "") != "open":
+            continue
+        if str(row.get("kind") or "") != KIND_REMEMO:
+            continue
+        if str(row.get("stream") or "") != "admitted_rememo":
+            continue
+        if str(row.get("scope") or "") != AUTHORISATION_SCOPE:
+            continue
+        open_rows.append(row)
+    return open_rows
+
+
+def admitted_body_lag_batch(payload: dict[str, Any] | None) -> list[str] | None:
+    """Names the standing authorisation covers, or None when the batch is not that kind.
+
+    Covered: admitted rememos above the aggregate weekday cap, each with an
+    allowed body-lag reason and filing bodies, each market inside its own
+    effective cap (at most the catch-up cap). A market over its cap, a thin
+    memo, or a reason outside body-lag is not this kind.
+    """
+    if not isinstance(payload, dict):
+        return None
+    rememoed = payload.get("rememoed")
+    if not isinstance(rememoed, list) or len(rememoed) <= _rememo_cap(payload):
+        return None
+    markets = payload.get("markets")
+    if not isinstance(markets, dict):
+        return None
+    names: list[str] = []
+    for item in rememoed:
+        if not isinstance(item, str):
+            return None
+        parsed = _split_market_ticker(item)
+        if parsed is None:
+            return None
+        names.append(f"{parsed[0]}:{parsed[1]}")
+    if len(names) != len(set(names)):
+        return None
+    for name in names:
+        market_id, ticker = name.split(":", 1)
+        row = markets.get(market_id)
+        if not isinstance(row, dict):
+            return None
+        selected = row.get("selected")
+        if not isinstance(selected, list) or ticker not in selected:
+            return None
+        try:
+            cap = int(row.get("effective_cap"))
+        except (TypeError, ValueError):
+            return None
+        if cap < 1 or cap > int(DEFAULT_CATCHUP_REMEMO_CAP) or len(selected) > cap:
+            return None
+        grades = row.get("grades_after")
+        if not isinstance(grades, dict):
+            return None
+        grade = grades.get(ticker)
+        if not isinstance(grade, dict):
+            return None
+        if not _authorised_body_lag_reason(str(grade.get("reason") or "")):
+            return None
+        if not _bodies_positive(grade):
+            return None
+    for row in markets.values():
+        if not isinstance(row, dict):
+            continue
+        selected = row.get("selected") or []
+        if not isinstance(selected, list) or not selected:
+            continue
+        try:
+            cap = int(row.get("effective_cap"))
+        except (TypeError, ValueError):
+            return None
+        if cap < 1 or cap > int(DEFAULT_CATCHUP_REMEMO_CAP) or len(selected) > cap:
+            return None
+    top_reasons = payload.get("reasons")
+    if isinstance(top_reasons, dict):
+        for _ticker, reason in top_reasons.items():
+            if not _authorised_body_lag_reason(str(reason or "")):
+                return None
+    return names
+
+
+def _count_widening_notice(notice: dict[str, str]) -> bool:
+    detail = str(notice.get("detail") or "")
+    return (
+        notice.get("kind") == KIND_REMEMO
+        and notice.get("stream") == "admitted_rememo"
+        and detail.startswith("rememoed ")
+        and "above the cap of" in detail
+    )
+
+
+def accept_authorised_rememos(
+    notices: list[dict[str, str]],
+    admitted_payload: dict[str, Any] | None,
+    authorisations: list[dict[str, Any]],
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    """Move a covered admitted over-cap notice out of the ask-again list.
+
+    The memos already ran. Accepting them does not start another rememo.
+    """
+    if not authorisations:
+        return list(notices), []
+    names = admitted_body_lag_batch(admitted_payload)
+    if not names:
+        return list(notices), []
+    auth = authorisations[0]
+    remaining: list[dict[str, str]] = []
+    accepted: list[dict[str, Any]] = []
+    for notice in notices:
+        if _count_widening_notice(notice):
+            accepted.append(
+                {
+                    "kind": notice["kind"],
+                    "stream": notice["stream"],
+                    "detail": notice["detail"],
+                    "authorisation_id": str(auth.get("id") or ""),
+                    "authorised_by": str(auth.get("authorised_by") or ""),
+                    "names": list(names),
+                    "apply": "already_rememoed",
+                }
+            )
+            continue
+        remaining.append(notice)
+    return remaining, accepted
+
+
 def review_ingest_last_runs(
     *,
     library_root: Path = DEFAULT_LIBRARY_ROOT,
@@ -414,6 +591,7 @@ def review_ingest_last_runs(
     tasks_path: Path = COMMITTED_TASKS_PATH,
     weekday_rememo_path: Path | None = None,
     admitted_rememo_path: Path | None = None,
+    authorisations_path: Path | None = None,
 ) -> dict[str, Any]:
     """Read last runs and decide heals versus authorisation. Writes nothing."""
     library_root = Path(library_root)
@@ -541,12 +719,20 @@ def review_ingest_last_runs(
         }
     )
 
+    admitted_payload: dict[str, Any] | None = None
     for label, path in (
         ("weekday_rememo", weekday_rememo_path or DEFAULT_WEEKDAY_REMEMO_PATH),
         ("admitted_rememo", admitted_rememo_path or DEFAULT_ADMITTED_REMEMO_PATH),
     ):
         payload, _error = _read(Path(path))
+        if label == "admitted_rememo":
+            admitted_payload = payload
         _extend_unique(notices, _scan(payload, label, known))
+    notices, authorised = accept_authorised_rememos(
+        notices,
+        admitted_payload,
+        load_open_rememo_authorisations(authorisations_path),
+    )
 
     open_ingest = has_open_ingest_engineering_tasks(tasks_path)
     ftse_stalled = False
@@ -603,6 +789,7 @@ def review_ingest_last_runs(
         "seated_walk": seated_walk,
         "pending_heals": pending,
         "authorisation": notices,
+        "authorised": authorised,
         "lane_notes": lane_notes,
         "does_not": list(DOES_NOT),
     }
@@ -632,6 +819,12 @@ def review_finding_summary(report: dict[str, Any]) -> str:
         text += " No safe heal pending."
     auth = report.get("authorisation") or []
     text += f" Authorisation items: {len(auth)}."
+    authorised = [row for row in (report.get("authorised") or []) if isinstance(row, dict)]
+    if authorised:
+        names: list[str] = []
+        for row in authorised:
+            names.extend(str(item) for item in (row.get("names") or []))
+        text += " Authorised already-rememoed admitted names: " + ", ".join(names) + "."
     text += " Does not " + "; ".join(DOES_NOT) + "."
     return text
 
@@ -710,9 +903,10 @@ def apply_pending_safe_heals(
     tasks_path: Path = COMMITTED_TASKS_PATH,
     weekday_rememo_path: Path | None = None,
     admitted_rememo_path: Path | None = None,
+    authorisations_path: Path | None = None,
     report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Apply pending heals only. Authorisation items stay on the report."""
+    """Apply pending heals only. Unauthorised items stay on the report."""
     current = report or review_ingest_last_runs(
         library_root=library_root,
         policy=policy,
@@ -721,6 +915,7 @@ def apply_pending_safe_heals(
         tasks_path=tasks_path,
         weekday_rememo_path=weekday_rememo_path,
         admitted_rememo_path=admitted_rememo_path,
+        authorisations_path=authorisations_path,
     )
     applied: list[dict[str, Any]] = []
     for row in current.get("pending_heals") or []:
@@ -784,6 +979,7 @@ def apply_pending_safe_heals(
     return {
         "applied": applied,
         "authorisation": list(current.get("authorisation") or []),
+        "authorised": list(current.get("authorised") or []),
         "does_not": list(DOES_NOT),
         "cleared": bool(cleared) and bool(applied),
         "detail": detail,
@@ -791,16 +987,21 @@ def apply_pending_safe_heals(
 
 
 __all__ = [
+    "AUTHORISATION_SCOPE",
     "AUTHORISATION_TITLE",
     "CHECKLIST_TASK_ID",
+    "DEFAULT_AUTHORISATIONS_PATH",
     "DEFAULT_STORE_PATH",
     "DOES_NOT",
     "REVIEW_TITLE",
     "SAFE_HEAL_TITLE",
     "STREAM_IDS",
+    "accept_authorised_rememos",
+    "admitted_body_lag_batch",
     "apply_pending_safe_heals",
     "findings_for_review",
     "health_log_is_corrupt",
+    "load_open_rememo_authorisations",
     "repair_corrupt_ftse_health_log",
     "review_finding_summary",
     "review_ingest_last_runs",

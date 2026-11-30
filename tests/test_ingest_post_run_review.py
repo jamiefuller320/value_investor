@@ -10,6 +10,7 @@ from value_investor.daily_hub_attention import _PUSH_FINDING_MAP
 from value_investor.ingest_post_run_review import (
     AUTHORISATION_TITLE,
     CHECKLIST_TASK_ID,
+    DEFAULT_AUTHORISATIONS_PATH,
     DOES_NOT,
     REVIEW_TITLE,
     SAFE_HEAL_TITLE,
@@ -515,6 +516,230 @@ def test_checklist_registers_the_authorisation_gate() -> None:
     assert row["doc_anchor"] == "ingest-post-run-review"
     assert "N280" in row["summary"]
     assert "N138" in row["summary"]
+    assert "James Fuller" in row["summary"]
+    assert "WDS.AX" in row["summary"]
+    assert "memo_recent" in row["summary"]
     markdown = Path("docs/ops/human-tasks-checklist.md").read_text(encoding="utf-8")
     assert "Authorise ingest review items outside the safe lanes" in markdown
     assert "ops-monitor.md#ingest-post-run-review" in markdown
+    assert "James Fuller" in markdown
+    assert "WDS.AX" in markdown
+    assert "N138" in markdown
+
+
+_HISTORICAL_GRADES = {
+    "asx200:WDS.AX": ("strong_grade_large_body_lag_57", "162/162"),
+    "tsx60:OTEX.TO": ("stale_adequate_grade_zero_body_catchup_12", "12/12"),
+    "ftse_mib:TIT.MI": ("stale_adequate_grade_zero_body_catchup_2", "2/2"),
+    "sti:5E2.SI": ("stale_adequate_grade_zero_body_catchup_2", "2/3"),
+    "sti:A17U.SI": ("stale_adequate_grade_zero_body_catchup_7", "7/7"),
+}
+
+
+def _admitted_payload(grades: dict[str, tuple[str, str]], *, cap: int = 3) -> dict:
+    markets: dict[str, dict] = {}
+    names = list(grades)
+    for name, (reason, bodies) in grades.items():
+        market, ticker = name.split(":", 1)
+        row = markets.setdefault(
+            market,
+            {
+                "action": "maintain",
+                "effective_cap": cap,
+                "selected": [],
+                "grades_after": {},
+            },
+        )
+        row["selected"].append(ticker)
+        row["grades_after"][ticker] = {
+            "grade": "strong",
+            "bodies": bodies,
+            "reason": reason,
+            "action": "created",
+        }
+    return {
+        "run_at": "2026-11-30T01:36:44.169423+00:00",
+        "dry_run": False,
+        "markets": markets,
+        "selected": names,
+        "rememoed": names,
+    }
+
+
+def _review_admitted(tmp_path: Path, payload: dict, *, authorisations: Path | None):
+    paths = _layout(tmp_path)
+    _write(paths["admitted"], payload)
+    return review_ingest_last_runs(
+        library_root=paths["library"],
+        policy=POLICY,
+        health_log_path=paths["health"],
+        tasks_path=paths["tasks"],
+        weekday_rememo_path=paths["rememo"],
+        admitted_rememo_path=paths["admitted"],
+        authorisations_path=authorisations,
+    )
+
+
+def test_standing_authorisation_accepts_the_five_name_batch(tmp_path: Path) -> None:
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(_HISTORICAL_GRADES),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorisation"] == []
+    assert report["authorised"][0]["apply"] == "already_rememoed"
+    assert report["authorised"][0]["names"] == list(_HISTORICAL_GRADES)
+    assert report["authorised"][0]["authorisation_id"] == "auth-20261130-admitted-rememo"
+    findings = findings_for_review(report)
+    assert [row["title"] for row in findings] == [REVIEW_TITLE]
+    assert "WDS.AX" in findings[0]["summary"]
+    assert "Authorisation items: 0." in findings[0]["summary"]
+
+
+def test_same_batch_still_asks_without_the_authorisation(tmp_path: Path) -> None:
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(_HISTORICAL_GRADES),
+        authorisations=tmp_path / "missing.json",
+    )
+    assert report["authorised"] == []
+    assert any(
+        row["stream"] == "admitted_rememo" and "above the cap of 3" in row["detail"]
+        for row in report["authorisation"]
+    )
+    titles = {row["title"] for row in findings_for_review(report)}
+    assert AUTHORISATION_TITLE in titles
+
+
+def test_later_body_lag_batch_of_the_same_kind_is_accepted(tmp_path: Path) -> None:
+    grades = {
+        "dax:AAA.DE": ("ingest_improved_bodies", "4/4"),
+        "dax:BBB.DE": ("missing_verdict", "1/1"),
+        "cac40:CCC.PA": ("stale_adequate_grade_body_lag_3", "3/3"),
+        "cac40:DDD.PA": ("strong_grade_large_body_lag_9", "9/9"),
+    }
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorisation"] == []
+    assert report["authorised"][0]["names"] == list(grades)
+
+
+def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
+    tmp_path: Path,
+) -> None:
+    thin = dict(_HISTORICAL_GRADES)
+    thin["sti:5E2.SI"] = ("stale_adequate_grade_zero_body_catchup_2", "0/3")
+    thin_report = _review_admitted(
+        tmp_path,
+        _admitted_payload(thin),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert thin_report["authorised"] == []
+    assert any("above the cap of 3" in row["detail"] for row in thin_report["authorisation"])
+
+    bad = dict(_HISTORICAL_GRADES)
+    bad["asx200:WDS.AX"] = ("widen_everything", "162/162")
+    bad_payload = _admitted_payload(bad)
+    bad_payload["reasons"] = {"WDS.AX": "widen_everything"}
+    bad_report = _review_admitted(
+        tmp_path / "bad",
+        bad_payload,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert bad_report["authorised"] == []
+    assert any("widen_everything" in row["detail"] for row in bad_report["authorisation"])
+
+    over = _admitted_payload(_HISTORICAL_GRADES)
+    over["markets"]["sti"]["effective_cap"] = 3
+    over["markets"]["sti"]["selected"] = ["5E2.SI", "A17U.SI", "EXTRA.SI", "MORE.SI"]
+    over_report = _review_admitted(
+        tmp_path / "over",
+        over,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert over_report["authorised"] == []
+    assert any("above the cap of 3" in row["detail"] for row in over_report["authorisation"])
+
+
+def test_n138_and_weekday_widening_are_not_covered_by_the_rememo_authorisation(
+    tmp_path: Path,
+) -> None:
+    payload = _admitted_payload(_HISTORICAL_GRADES)
+    payload["off_buy_tier_zero_filing"] = ["ZZ.L"]
+    report = _review_admitted(
+        tmp_path,
+        payload,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert [row["kind"] for row in report["authorisation"]] == ["n138_off_buy_tier"]
+    assert report["authorised"][0]["names"] == list(_HISTORICAL_GRADES)
+    findings = findings_for_review(report)
+    auth = next(row for row in findings if row["title"] == AUTHORISATION_TITLE)
+    assert "n138" in auth["summary"]
+    assert "above the cap of 3" not in auth["summary"]
+
+    paths = _layout(tmp_path / "weekday")
+    _write(
+        paths["rememo"],
+        {
+            "rememoed": ["A", "B", "C", "D", "E"],
+            "reasons": {ticker: "ingest_improved_bodies" for ticker in "ABCDE"},
+        },
+    )
+    weekday = review_ingest_last_runs(
+        library_root=paths["library"],
+        policy=POLICY,
+        health_log_path=paths["health"],
+        tasks_path=paths["tasks"],
+        weekday_rememo_path=paths["rememo"],
+        admitted_rememo_path=paths["admitted"],
+        authorisations_path=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert weekday["authorised"] == []
+    assert any(row["stream"] == "weekday_rememo" for row in weekday["authorisation"])
+
+
+def test_closed_authorisation_does_not_cover_the_batch(tmp_path: Path) -> None:
+    closed = {
+        "authorisations": [
+            {
+                "id": "auth-closed",
+                "status": "closed",
+                "kind": "rememo_widening",
+                "stream": "admitted_rememo",
+                "scope": "further_body_lag_within_market_cap",
+            }
+        ]
+    }
+    path = tmp_path / "authorisations.json"
+    _write(path, closed)
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(_HISTORICAL_GRADES),
+        authorisations=path,
+    )
+    assert report["authorised"] == []
+    assert any("above the cap of 3" in row["detail"] for row in report["authorisation"])
+
+
+def test_check_omits_the_warn_for_the_authorised_batch(tmp_path: Path) -> None:
+    paths = _layout(tmp_path)
+    _write(paths["admitted"], _admitted_payload(_HISTORICAL_GRADES))
+    store = tmp_path / "ingest_post_run_review.json"
+    findings = check_ingest_post_run_review(
+        library_root=paths["library"],
+        policy=POLICY,
+        health_log_path=paths["health"],
+        tasks_path=paths["tasks"],
+        weekday_rememo_path=paths["rememo"],
+        admitted_rememo_path=paths["admitted"],
+        authorisations_path=DEFAULT_AUTHORISATIONS_PATH,
+        store_path=store,
+    )
+    assert AUTHORISATION_TITLE not in {row.title for row in findings}
+    saved = json.loads(store.read_text(encoding="utf-8"))
+    assert saved["authorisation"] == []
+    assert saved["authorised"][0]["apply"] == "already_rememoed"
