@@ -1,0 +1,1298 @@
+{
+  "lab_id": "strategy-book-slot-count-lab-v0",
+  "registration_id": "strategy-book-us-rehearsal-v0",
+  "parent_registration_id": "owner-strategy-book-v0",
+  "observe_only": true,
+  "influences_live": false,
+  "exploratory": true,
+  "evidence": false,
+  "purpose": "How many slots the strategy book should hold (owner, 2026-11-29): the registered 20-slot book against wider books, fixed before the first run, on the primary's own episodes in both US windows. Reports each count's return, how much that return depends on which signals happened to get a slot, occupancy and idle cash. Both windows were already read, so this is design input for the strategy book version review, not evidence. It seals nothing.",
+  "computed_at": "2026-11-30T08:46:31+00:00",
+  "windows_reproduced": {
+    "development": true,
+    "confirmation": true
+  },
+  "rule": {
+    "slot_counts": [
+      20,
+      40,
+      60,
+      100,
+      150
+    ],
+    "registered_slot_count": 20,
+    "random_orders": 15,
+    "return_tolerance": 0.005,
+    "spread_share": 0.5,
+    "sizing": "nav / slot_count at each fill, as the registered book",
+    "context_rules": [
+      "rank_lo252",
+      "skip_lo252"
+    ]
+  },
+  "boards": {
+    "development": {
+      "signal_window": {
+        "first": "2000-01-01",
+        "last": "2012-12-31"
+      },
+      "whole": {
+        "all_signals": {
+          "count": 3802,
+          "fair_cost_median": 0.019510311107427014,
+          "fair_cost_mean": 0.020456455483602927,
+          "matched_excess_median": -0.0011250453986914937,
+          "share_above_zero": 0.578642819568648
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.11190140933758719,
+              "max_drawdown": -0.39427718971611714,
+              "trades_taken": 1139,
+              "trades_skipped": 2663,
+              "skipped_share": 0.7004208311415044,
+              "mean_positions": 18.11246063877643,
+              "mean_cash_share": 0.09631680430539824,
+              "contested_sessions": 272,
+              "fill_sessions": 1489
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.12087558709275914,
+              "low": 0.10284403428723943,
+              "high": 0.12812265303957515,
+              "spread": 0.025278618752335724
+            },
+            "taken": {
+              "count": 1139,
+              "fair_cost_median": 0.026346263585681318,
+              "fair_cost_mean": 0.02865462167405867,
+              "matched_excess_median": -0.0015538699546992461,
+              "share_above_zero": 0.6031606672519754
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.12983406324414992,
+                "annualised_vs_registered": 0.017932653906562734
+              },
+              "skip_lo252": {
+                "annualised_return": 0.11669972809102114,
+                "annualised_vs_registered": 0.00479831875343395
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.08285504484347395,
+              "max_drawdown": -0.35832664655236945,
+              "trades_taken": 2014,
+              "trades_skipped": 1788,
+              "skipped_share": 0.4702788006312467,
+              "mean_positions": 32.82860998650472,
+              "mean_cash_share": 0.1709665847225176,
+              "contested_sessions": 269,
+              "fill_sessions": 1489
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.08382350449043452,
+              "low": 0.07483658912372859,
+              "high": 0.09619653479866974,
+              "spread": 0.02135994567494115
+            },
+            "taken": {
+              "count": 2014,
+              "fair_cost_median": 0.024301223133375405,
+              "fair_cost_mean": 0.023946829717758387,
+              "matched_excess_median": -0.0013958761412690146,
+              "share_above_zero": 0.5953326713008937
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.08368363222683639,
+                "annualised_vs_registered": 0.0008285873833624446
+              },
+              "skip_lo252": {
+                "annualised_return": 0.08287688535422455,
+                "annualised_vs_registered": 2.184051075060367e-05
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.07768773951486474,
+              "max_drawdown": -0.3296281500501559,
+              "trades_taken": 2691,
+              "trades_skipped": 1111,
+              "skipped_share": 0.2922146238821673,
+              "mean_positions": 44.64147548358075,
+              "mean_cash_share": 0.23681056815671186,
+              "contested_sessions": 167,
+              "fill_sessions": 1489
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.07592511784786082,
+              "low": 0.0720116526196044,
+              "high": 0.08076273468379225,
+              "spread": 0.008751082064187843
+            },
+            "taken": {
+              "count": 2691,
+              "fair_cost_median": 0.0225869565217392,
+              "fair_cost_mean": 0.02419807583018119,
+              "matched_excess_median": 0.000721024827097301,
+              "share_above_zero": 0.5893719806763285
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.0736189370303395,
+                "annualised_vs_registered": -0.004068802484525236
+              },
+              "skip_lo252": {
+                "annualised_return": 0.0754000248922706,
+                "annualised_vs_registered": -0.002287714622594139
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.05084798362170284,
+              "max_drawdown": -0.26741827269199403,
+              "trades_taken": 3408,
+              "trades_skipped": 394,
+              "skipped_share": 0.10362966859547607,
+              "mean_positions": 58.16869095816464,
+              "mean_cash_share": 0.3933773931132843,
+              "contested_sessions": 58,
+              "fill_sessions": 1489
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.052025760135141264,
+              "low": 0.050186662043986585,
+              "high": 0.053364289574579615,
+              "spread": 0.00317762753059303
+            },
+            "taken": {
+              "count": 3408,
+              "fair_cost_median": 0.019460484067981565,
+              "fair_cost_mean": 0.020469500094854834,
+              "matched_excess_median": -0.0010757063564284831,
+              "share_above_zero": 0.5768779342723005
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.05142613550809205,
+                "annualised_vs_registered": 0.000578151886389211
+              },
+              "skip_lo252": {
+                "annualised_return": 0.051012908526863576,
+                "annualised_vs_registered": 0.00016492490516073488
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.03841582918222186,
+              "max_drawdown": -0.18216643849680625,
+              "trades_taken": 3756,
+              "trades_skipped": 46,
+              "skipped_share": 0.01209889531825355,
+              "mean_positions": 65.44399460188934,
+              "mean_cash_share": 0.5416629291851417,
+              "contested_sessions": 8,
+              "fill_sessions": 1489
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.038522422810834955,
+              "low": 0.03802599715549215,
+              "high": 0.03902230445621124,
+              "spread": 0.0009963073007190903
+            },
+            "taken": {
+              "count": 3756,
+              "fair_cost_median": 0.020073658578193265,
+              "fair_cost_mean": 0.021187285938100816,
+              "matched_excess_median": -0.0010757063564284831,
+              "share_above_zero": 0.5806709265175719
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.03844543959954483,
+                "annualised_vs_registered": 2.961041732296721e-05
+              },
+              "skip_lo252": {
+                "annualised_return": 0.035144802719521806,
+                "annualised_vs_registered": -0.003271026462700055
+              }
+            }
+          }
+        }
+      },
+      "first_half": {
+        "signal_window": {
+          "first": "2000-01-01",
+          "last": "2006-07-02"
+        },
+        "all_signals": {
+          "count": 1921,
+          "fair_cost_median": 0.027395754612136003,
+          "fair_cost_mean": 0.034009432559927805,
+          "matched_excess_median": 0.0004409015913262979,
+          "share_above_zero": 0.6199895887558563
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.15551491522958605,
+              "max_drawdown": -0.15293475930553402,
+              "trades_taken": 598,
+              "trades_skipped": 1323,
+              "skipped_share": 0.6887038001041125,
+              "mean_positions": 17.933985330073348,
+              "mean_cash_share": 0.10451111753531747,
+              "contested_sessions": 134,
+              "fill_sessions": 822
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.14099060199688052,
+              "low": 0.12779116053798578,
+              "high": 0.16541709289436612,
+              "spread": 0.03762593235638034
+            },
+            "taken": {
+              "count": 598,
+              "fair_cost_median": 0.03147743264706809,
+              "fair_cost_mean": 0.03743483864620078,
+              "matched_excess_median": 0.0030051172093315606,
+              "share_above_zero": 0.6337792642140468
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.16286862977018246,
+                "annualised_vs_registered": 0.007353714540596412
+              },
+              "skip_lo252": {
+                "annualised_return": 0.15034361073991587,
+                "annualised_vs_registered": -0.005171304489670181
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.11092182349206015,
+              "max_drawdown": -0.13141561117433598,
+              "trades_taken": 1058,
+              "trades_skipped": 863,
+              "skipped_share": 0.44924518479958353,
+              "mean_positions": 32.1442542787286,
+              "mean_cash_share": 0.186326830904083,
+              "contested_sessions": 135,
+              "fill_sessions": 822
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.10694597245124826,
+              "low": 0.09687607738288628,
+              "high": 0.1151648940412704,
+              "spread": 0.01828881665838411
+            },
+            "taken": {
+              "count": 1058,
+              "fair_cost_median": 0.027366182633204172,
+              "fair_cost_mean": 0.030755318615575553,
+              "matched_excess_median": -0.00013335882433073917,
+              "share_above_zero": 0.6200378071833649
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.11243119585461958,
+                "annualised_vs_registered": 0.0015093723625594357
+              },
+              "skip_lo252": {
+                "annualised_return": 0.11199856497730476,
+                "annualised_vs_registered": 0.0010767414852446144
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.10992459802910881,
+              "max_drawdown": -0.12785091062294685,
+              "trades_taken": 1405,
+              "trades_skipped": 516,
+              "skipped_share": 0.26861009890681936,
+              "mean_positions": 43.70334148329258,
+              "mean_cash_share": 0.2512188725483576,
+              "contested_sessions": 88,
+              "fill_sessions": 822
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.10876335301683415,
+              "low": 0.10431197550297377,
+              "high": 0.1116132350669754,
+              "spread": 0.007301259564001628
+            },
+            "taken": {
+              "count": 1405,
+              "fair_cost_median": 0.027045338237645933,
+              "fair_cost_mean": 0.03340651482133745,
+              "matched_excess_median": 0.0032564587163029166,
+              "share_above_zero": 0.6170818505338078
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.10957563128438097,
+                "annualised_vs_registered": -0.00034896674472784106
+              },
+              "skip_lo252": {
+                "annualised_return": 0.11057060053521184,
+                "annualised_vs_registered": 0.0006460025061030272
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.07893944319755453,
+              "max_drawdown": -0.08959924568686939,
+              "trades_taken": 1732,
+              "trades_skipped": 189,
+              "skipped_share": 0.09838625715773035,
+              "mean_positions": 56.3879380603097,
+              "mean_cash_share": 0.41002835657008985,
+              "contested_sessions": 31,
+              "fill_sessions": 822
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.07936092013026852,
+              "low": 0.0764439276252653,
+              "high": 0.08240382420577008,
+              "spread": 0.0059598965805047754
+            },
+            "taken": {
+              "count": 1732,
+              "fair_cost_median": 0.026854884820768865,
+              "fair_cost_mean": 0.03230832259408104,
+              "matched_excess_median": 0.001106720056684371,
+              "share_above_zero": 0.6131639722863741
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.07896785706390652,
+                "annualised_vs_registered": 2.8413866351995054e-05
+              },
+              "skip_lo252": {
+                "annualised_return": 0.08066714856056145,
+                "annualised_vs_registered": 0.0017277053630069261
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.06076446109173261,
+              "max_drawdown": -0.060607885566749675,
+              "trades_taken": 1912,
+              "trades_skipped": 9,
+              "skipped_share": 0.004685059864653826,
+              "mean_positions": 63.92746536267319,
+              "mean_cash_share": 0.5497500804019336,
+              "contested_sessions": 3,
+              "fill_sessions": 822
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.06061877274814198,
+              "low": 0.06020383693368814,
+              "high": 0.06121258648649097,
+              "spread": 0.0010087495528028345
+            },
+            "taken": {
+              "count": 1912,
+              "fair_cost_median": 0.027428009756399196,
+              "fair_cost_mean": 0.03420523601270067,
+              "matched_excess_median": 0.0004932881848079907,
+              "share_above_zero": 0.6192468619246861
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.060757652289609165,
+                "annualised_vs_registered": -6.808802123448032e-06
+              },
+              "skip_lo252": {
+                "annualised_return": 0.056098532360858266,
+                "annualised_vs_registered": -0.004665928730874347
+              }
+            }
+          }
+        }
+      },
+      "second_half": {
+        "signal_window": {
+          "first": "2006-07-03",
+          "last": "2012-12-31"
+        },
+        "all_signals": {
+          "count": 1881,
+          "fair_cost_median": 0.009680149992021662,
+          "fair_cost_mean": 0.006615270494969181,
+          "matched_excess_median": -0.0019769091987407728,
+          "share_above_zero": 0.5364167995746943
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.07121184262404512,
+              "max_drawdown": -0.3760892338128238,
+              "trades_taken": 549,
+              "trades_skipped": 1332,
+              "skipped_share": 0.7081339712918661,
+              "mean_positions": 17.66247582205029,
+              "mean_cash_share": 0.11914849752171201,
+              "contested_sessions": 140,
+              "fill_sessions": 667
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.07825913224667547,
+              "low": 0.05474182857508114,
+              "high": 0.09057480715492217,
+              "spread": 0.035832978579841024
+            },
+            "taken": {
+              "count": 549,
+              "fair_cost_median": 0.02190993866566543,
+              "fair_cost_mean": 0.022527263853853924,
+              "matched_excess_median": -0.002255891503056745,
+              "share_above_zero": 0.5792349726775956
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.0860046686521676,
+                "annualised_vs_registered": 0.014792826028122485
+              },
+              "skip_lo252": {
+                "annualised_return": 0.0757113560621332,
+                "annualised_vs_registered": 0.004499513438088076
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.04718616736882497,
+              "max_drawdown": -0.3599392409878308,
+              "trades_taken": 958,
+              "trades_skipped": 923,
+              "skipped_share": 0.49069643806485913,
+              "mean_positions": 32.01934235976789,
+              "mean_cash_share": 0.19126107537450746,
+              "contested_sessions": 127,
+              "fill_sessions": 667
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.050759792348835875,
+              "low": 0.04028962418873783,
+              "high": 0.05792052206056164,
+              "spread": 0.017630897871823814
+            },
+            "taken": {
+              "count": 958,
+              "fair_cost_median": 0.01821319010485284,
+              "fair_cost_mean": 0.015779427745404435,
+              "matched_excess_median": -0.0020553275136135987,
+              "share_above_zero": 0.5668058455114823
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.04929234161579443,
+                "annualised_vs_registered": 0.002106174246969461
+              },
+              "skip_lo252": {
+                "annualised_return": 0.04623407893396703,
+                "annualised_vs_registered": -0.000952088434857945
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.03884714768032249,
+              "max_drawdown": -0.3329995134937309,
+              "trades_taken": 1298,
+              "trades_skipped": 583,
+              "skipped_share": 0.30994152046783624,
+              "mean_positions": 43.62572533849129,
+              "mean_cash_share": 0.25599258564036786,
+              "contested_sessions": 76,
+              "fill_sessions": 667
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.03669815878741378,
+              "low": 0.03329632889049039,
+              "high": 0.04117561828161587,
+              "spread": 0.007879289391125477
+            },
+            "taken": {
+              "count": 1298,
+              "fair_cost_median": 0.016557400189234184,
+              "fair_cost_mean": 0.014089800077633092,
+              "matched_excess_median": -0.0011392390289589986,
+              "share_above_zero": 0.5608628659476117
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.03220294406655744,
+                "annualised_vs_registered": -0.006644203613765054
+              },
+              "skip_lo252": {
+                "annualised_return": 0.03351473549141537,
+                "annualised_vs_registered": -0.005332412188907121
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.01821846948699357,
+              "max_drawdown": -0.26741827269199336,
+              "trades_taken": 1679,
+              "trades_skipped": 202,
+              "skipped_share": 0.10738968633705476,
+              "mean_positions": 56.98936170212766,
+              "mean_cash_share": 0.40874951778029933,
+              "contested_sessions": 27,
+              "fill_sessions": 667
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.01893157453864691,
+              "low": 0.017708120184369625,
+              "high": 0.020062113144201144,
+              "spread": 0.002353992959831519
+            },
+            "taken": {
+              "count": 1679,
+              "fair_cost_median": 0.010833025680004275,
+              "fair_cost_mean": 0.00834091752325645,
+              "matched_excess_median": -0.002689962497163738,
+              "share_above_zero": 0.5402025014889815
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.01933703781805174,
+                "annualised_vs_registered": 0.0011185683310581673
+              },
+              "skip_lo252": {
+                "annualised_return": 0.016376694953235793,
+                "annualised_vs_registered": -0.0018417745337577784
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.01228542323875792,
+              "max_drawdown": -0.18216643849680292,
+              "trades_taken": 1844,
+              "trades_skipped": 37,
+              "skipped_share": 0.019670388091440724,
+              "mean_positions": 62.95938104448743,
+              "mean_cash_share": 0.5627284467558072,
+              "contested_sessions": 5,
+              "fill_sessions": 667
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.012676191247788404,
+              "low": 0.01189772147559176,
+              "high": 0.013215367020525726,
+              "spread": 0.0013176455449339652
+            },
+            "taken": {
+              "count": 1844,
+              "fair_cost_median": 0.010904369697333053,
+              "fair_cost_mean": 0.007689281305435452,
+              "matched_excess_median": -0.002116400350898759,
+              "share_above_zero": 0.5406724511930586
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.012345847652771802,
+                "annualised_vs_registered": 6.04244140138821e-05
+              },
+              "skip_lo252": {
+                "annualised_return": 0.010613895550755093,
+                "annualised_vs_registered": -0.0016715276880028274
+              }
+            }
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "signal_window": {
+        "first": "2013-01-01",
+        "last": "2025-09-30"
+      },
+      "whole": {
+        "all_signals": {
+          "count": 4113,
+          "fair_cost_median": 0.017261876961249423,
+          "fair_cost_mean": 0.01129462821146101,
+          "matched_excess_median": -0.001043484478546056,
+          "share_above_zero": 0.5657670799902748
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.05456940220179418,
+              "max_drawdown": -0.2640723484184867,
+              "trades_taken": 1159,
+              "trades_skipped": 2954,
+              "skipped_share": 0.7182105519085825,
+              "mean_positions": 18.26991351843423,
+              "mean_cash_share": 0.09184440917045518,
+              "contested_sessions": 287,
+              "fill_sessions": 1460
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.05809745507176345,
+              "low": 0.052486642594073096,
+              "high": 0.0747186443727037,
+              "spread": 0.022232001778630606
+            },
+            "taken": {
+              "count": 1159,
+              "fair_cost_median": 0.01641976760271119,
+              "fair_cost_mean": 0.01364412881313598,
+              "matched_excess_median": -0.0047041802514022416,
+              "share_above_zero": 0.5539257981018119
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.06480758534283981,
+                "annualised_vs_registered": 0.010238183141045631
+              },
+              "skip_lo252": {
+                "annualised_return": 0.05010441595360837,
+                "annualised_vs_registered": -0.004464986248185809
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.03784002995426117,
+              "max_drawdown": -0.25671823684025297,
+              "trades_taken": 2109,
+              "trades_skipped": 2004,
+              "skipped_share": 0.48723559445660103,
+              "mean_positions": 33.95129722348657,
+              "mean_cash_share": 0.15174226518035852,
+              "contested_sessions": 296,
+              "fill_sessions": 1460
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.040736122808380015,
+              "low": 0.03251428956694591,
+              "high": 0.044892285932633724,
+              "spread": 0.012377996365687816
+            },
+            "taken": {
+              "count": 2109,
+              "fair_cost_median": 0.0181594142668558,
+              "fair_cost_mean": 0.011337355873605636,
+              "matched_excess_median": -0.003491629659668004,
+              "share_above_zero": 0.5666192508297772
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.04312133285544717,
+                "annualised_vs_registered": 0.005281302901186002
+              },
+              "skip_lo252": {
+                "annualised_return": 0.05372703453123551,
+                "annualised_vs_registered": 0.01588700457697434
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.035962695286650526,
+              "max_drawdown": -0.2504540823097152,
+              "trades_taken": 2846,
+              "trades_skipped": 1267,
+              "skipped_share": 0.3080476537806954,
+              "mean_positions": 46.98588984979518,
+              "mean_cash_share": 0.21131513060778356,
+              "contested_sessions": 212,
+              "fill_sessions": 1460
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.036139562392117464,
+              "low": 0.032189658078269234,
+              "high": 0.04032865420912102,
+              "spread": 0.008138996130851783
+            },
+            "taken": {
+              "count": 2846,
+              "fair_cost_median": 0.018361756252738004,
+              "fair_cost_mean": 0.011055095255392944,
+              "matched_excess_median": -0.0029258034236042223,
+              "share_above_zero": 0.5681658468025299
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.03753539841399767,
+                "annualised_vs_registered": 0.0015727031273471415
+              },
+              "skip_lo252": {
+                "annualised_return": 0.04884773047491109,
+                "annualised_vs_registered": 0.012885035188260563
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.03393471674208559,
+              "max_drawdown": -0.25044391849048286,
+              "trades_taken": 3827,
+              "trades_skipped": 286,
+              "skipped_share": 0.06953561876975443,
+              "mean_positions": 64.87027765134275,
+              "mean_cash_share": 0.33360751087821816,
+              "contested_sessions": 47,
+              "fill_sessions": 1460
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.033959044046155906,
+              "low": 0.03268793473646103,
+              "high": 0.03504231041406913,
+              "spread": 0.0023543756776081004
+            },
+            "taken": {
+              "count": 3827,
+              "fair_cost_median": 0.017166894275634503,
+              "fair_cost_mean": 0.012319597775808183,
+              "matched_excess_median": -0.0014780098435632884,
+              "share_above_zero": 0.5670237784165142
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.033044976562918826,
+                "annualised_vs_registered": -0.0008897401791667647
+              },
+              "skip_lo252": {
+                "annualised_return": 0.03813912458184188,
+                "annualised_vs_registered": 0.004204407839756286
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.022391234949375338,
+              "max_drawdown": -0.22639368240708624,
+              "trades_taken": 4098,
+              "trades_skipped": 15,
+              "skipped_share": 0.0036469730123997084,
+              "mean_positions": 70.00409649522075,
+              "mean_cash_share": 0.5165166416271989,
+              "contested_sessions": 7,
+              "fill_sessions": 1460
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.022300273084307154,
+              "low": 0.022100352298562997,
+              "high": 0.02248566603721125,
+              "spread": 0.0003853137386482519
+            },
+            "taken": {
+              "count": 4098,
+              "fair_cost_median": 0.017201489777796286,
+              "fair_cost_mean": 0.011280470660355882,
+              "matched_excess_median": -0.0011669056068604037,
+              "share_above_zero": 0.56564177647633
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.022341808658870033,
+                "annualised_vs_registered": -4.942629050530556e-05
+              },
+              "skip_lo252": {
+                "annualised_return": 0.025875439068118178,
+                "annualised_vs_registered": 0.0034842041187428396
+              }
+            }
+          }
+        }
+      },
+      "first_half": {
+        "signal_window": {
+          "first": "2013-01-01",
+          "last": "2019-05-17"
+        },
+        "all_signals": {
+          "count": 2151,
+          "fair_cost_median": 0.020636353237245386,
+          "fair_cost_mean": 0.01879403788297272,
+          "matched_excess_median": -0.002290881830513694,
+          "share_above_zero": 0.5894932589493259
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.03826833453909173,
+              "max_drawdown": -0.19025782938904368,
+              "trades_taken": 531,
+              "trades_skipped": 1620,
+              "skipped_share": 0.7531380753138075,
+              "mean_positions": 18.47043918918919,
+              "mean_cash_share": 0.0824000101684028,
+              "contested_sessions": 134,
+              "fill_sessions": 780
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.053034323207788336,
+              "low": 0.04382776842306457,
+              "high": 0.07987007173328076,
+              "spread": 0.036042303310216184
+            },
+            "taken": {
+              "count": 531,
+              "fair_cost_median": 0.012666883963494083,
+              "fair_cost_mean": 0.010970893600349151,
+              "matched_excess_median": -0.007042726086449749,
+              "share_above_zero": 0.5404896421845574
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.07804304747963098,
+                "annualised_vs_registered": 0.03977471294053925
+              },
+              "skip_lo252": {
+                "annualised_return": 0.05308257403360206,
+                "annualised_vs_registered": 0.014814239494510328
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.050500585750685056,
+              "max_drawdown": -0.16349705848887264,
+              "trades_taken": 1016,
+              "trades_skipped": 1135,
+              "skipped_share": 0.5276615527661552,
+              "mean_positions": 35.201013513513516,
+              "mean_cash_share": 0.12143037965673692,
+              "contested_sessions": 164,
+              "fill_sessions": 780
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.052602271223364916,
+              "low": 0.04613830416168274,
+              "high": 0.06214412774550104,
+              "spread": 0.0160058235838183
+            },
+            "taken": {
+              "count": 1016,
+              "fair_cost_median": 0.020459421952539414,
+              "fair_cost_mean": 0.016201019048468452,
+              "matched_excess_median": -0.0028617697807584407,
+              "share_above_zero": 0.5836614173228346
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.05292617321085902,
+                "annualised_vs_registered": 0.0024255874601739613
+              },
+              "skip_lo252": {
+                "annualised_return": 0.06892273243533698,
+                "annualised_vs_registered": 0.01842214668465192
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.051869940108946855,
+              "max_drawdown": -0.13747405027890502,
+              "trades_taken": 1423,
+              "trades_skipped": 728,
+              "skipped_share": 0.33844723384472336,
+              "mean_positions": 49.93158783783784,
+              "mean_cash_share": 0.16402386076190695,
+              "contested_sessions": 124,
+              "fill_sessions": 780
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.055697649582194586,
+              "low": 0.05034811429587149,
+              "high": 0.06013288671988537,
+              "spread": 0.009784772424013877
+            },
+            "taken": {
+              "count": 1423,
+              "fair_cost_median": 0.02135963911490074,
+              "fair_cost_mean": 0.01641166764719501,
+              "matched_excess_median": -0.003270634986762458,
+              "share_above_zero": 0.5917076598735067
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.05395144362752524,
+                "annualised_vs_registered": 0.002081503518578387
+              },
+              "skip_lo252": {
+                "annualised_return": 0.06509852067067734,
+                "annualised_vs_registered": 0.013228580561730485
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.04872239146058721,
+              "max_drawdown": -0.1162136599822352,
+              "trades_taken": 1960,
+              "trades_skipped": 191,
+              "skipped_share": 0.08879590887959089,
+              "mean_positions": 69.88766891891892,
+              "mean_cash_share": 0.28051477269195146,
+              "contested_sessions": 30,
+              "fill_sessions": 780
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.04940396779994649,
+              "low": 0.0485505760066931,
+              "high": 0.05145852389579497,
+              "spread": 0.0029079478891018695
+            },
+            "taken": {
+              "count": 1960,
+              "fair_cost_median": 0.019974908768981392,
+              "fair_cost_mean": 0.017891762195459456,
+              "matched_excess_median": -0.0028617697807584407,
+              "share_above_zero": 0.5867346938775511
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.04735818416516646,
+                "annualised_vs_registered": -0.0013642072954207496
+              },
+              "skip_lo252": {
+                "annualised_return": 0.0554369996333155,
+                "annualised_vs_registered": 0.006714608172728287
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.03777060025836931,
+              "max_drawdown": -0.09977124879871258,
+              "trades_taken": 2136,
+              "trades_skipped": 15,
+              "skipped_share": 0.00697350069735007,
+              "mean_positions": 76.98648648648648,
+              "mean_cash_share": 0.4653438239801837,
+              "contested_sessions": 7,
+              "fill_sessions": 780
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.03759435038093839,
+              "low": 0.03720702919534502,
+              "high": 0.03795358726464815,
+              "spread": 0.0007465580693031271
+            },
+            "taken": {
+              "count": 2136,
+              "fair_cost_median": 0.020797988914542154,
+              "fair_cost_mean": 0.018819540458180517,
+              "matched_excess_median": -0.00238063095986566,
+              "share_above_zero": 0.5894194756554307
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.037674828931641535,
+                "annualised_vs_registered": -9.577132672777822e-05
+              },
+              "skip_lo252": {
+                "annualised_return": 0.03958431724705824,
+                "annualised_vs_registered": 0.0018137169886889293
+              }
+            }
+          }
+        }
+      },
+      "second_half": {
+        "signal_window": {
+          "first": "2019-05-18",
+          "last": "2025-09-30"
+        },
+        "all_signals": {
+          "count": 1962,
+          "fair_cost_median": 0.012622305562539574,
+          "fair_cost_mean": 0.003072798342234869,
+          "matched_excess_median": -0.00047631660775121487,
+          "share_above_zero": 0.5397553516819572
+        },
+        "counts": {
+          "20": {
+            "slot_count": 20,
+            "slot_book": {
+              "annualised_return": 0.06997481005945616,
+              "max_drawdown": -0.26344818180364993,
+              "trades_taken": 640,
+              "trades_skipped": 1322,
+              "skipped_share": 0.6738022426095821,
+              "mean_positions": 17.68563162970106,
+              "mean_cash_share": 0.11946890873518046,
+              "contested_sessions": 152,
+              "fill_sessions": 680
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.06783838145170473,
+              "low": 0.05082995437155158,
+              "high": 0.08416222656568051,
+              "spread": 0.03333227219412893
+            },
+            "taken": {
+              "count": 640,
+              "fair_cost_median": 0.019700377945057357,
+              "fair_cost_mean": 0.017057888521460163,
+              "matched_excess_median": -0.0006728258262434714,
+              "share_above_zero": 0.5671875
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.054086256602061455,
+                "annualised_vs_registered": -0.015888553457394705
+              },
+              "skip_lo252": {
+                "annualised_return": 0.054098839234572926,
+                "annualised_vs_registered": -0.015875970824883234
+              }
+            }
+          },
+          "40": {
+            "slot_count": 40,
+            "slot_book": {
+              "annualised_return": 0.020522236466936628,
+              "max_drawdown": -0.26188092812651165,
+              "trades_taken": 1114,
+              "trades_skipped": 848,
+              "skipped_share": 0.4322120285423038,
+              "mean_positions": 31.782063645130183,
+              "mean_cash_share": 0.20452889960111265,
+              "contested_sessions": 124,
+              "fill_sessions": 680
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.024313273951342307,
+              "low": 0.014095360488227682,
+              "high": 0.03121953064744787,
+              "spread": 0.017124170159220187
+            },
+            "taken": {
+              "count": 1114,
+              "fair_cost_median": 0.016167299544393166,
+              "fair_cost_mean": 0.006524330328982172,
+              "matched_excess_median": -0.004642605345609651,
+              "share_above_zero": 0.5502692998204668
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.0272611466374455,
+                "annualised_vs_registered": 0.006738910170508872
+              },
+              "skip_lo252": {
+                "annualised_return": 0.03680536546680879,
+                "annualised_vs_registered": 0.016283128999872165
+              }
+            }
+          },
+          "60": {
+            "slot_count": 60,
+            "slot_book": {
+              "annualised_return": 0.016581080456940178,
+              "max_drawdown": -0.2507979625630655,
+              "trades_taken": 1441,
+              "trades_skipped": 521,
+              "skipped_share": 0.2655453618756371,
+              "mean_positions": 42.372227579556416,
+              "mean_cash_share": 0.2860477229945298,
+              "contested_sessions": 83,
+              "fill_sessions": 680
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.014382906957787656,
+              "low": 0.010010166478504168,
+              "high": 0.019535554970949498,
+              "spread": 0.00952538849244533
+            },
+            "taken": {
+              "count": 1441,
+              "fair_cost_median": 0.014810169865431102,
+              "fair_cost_mean": 0.005510826275266601,
+              "matched_excess_median": -0.0029506701576386546,
+              "share_above_zero": 0.5440666204024983
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.017138580500017486,
+                "annualised_vs_registered": 0.000557500043077308
+              },
+              "skip_lo252": {
+                "annualised_return": 0.028350368103130297,
+                "annualised_vs_registered": 0.011769287646190119
+              }
+            }
+          },
+          "100": {
+            "slot_count": 100,
+            "slot_book": {
+              "annualised_return": 0.016081588414596837,
+              "max_drawdown": -0.237638120645978,
+              "trades_taken": 1872,
+              "trades_skipped": 90,
+              "skipped_share": 0.045871559633027525,
+              "mean_positions": 56.54773384763742,
+              "mean_cash_share": 0.4205813521348815,
+              "contested_sessions": 16,
+              "fill_sessions": 680
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.015357909338511222,
+              "low": 0.013457966877995942,
+              "high": 0.01681960309688546,
+              "spread": 0.003361636218889519
+            },
+            "taken": {
+              "count": 1872,
+              "fair_cost_median": 0.014504579772838646,
+              "fair_cost_mean": 0.0064869117672368215,
+              "matched_excess_median": -0.000554276978474896,
+              "share_above_zero": 0.5470085470085471
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.015390591516498908,
+                "annualised_vs_registered": -0.0006909968980979286
+              },
+              "skip_lo252": {
+                "annualised_return": 0.017356230836413244,
+                "annualised_vs_registered": 0.0012746424218164076
+              }
+            }
+          },
+          "150": {
+            "slot_count": 150,
+            "slot_book": {
+              "annualised_return": 0.005124985216811595,
+              "max_drawdown": -0.20007197961744583,
+              "trades_taken": 1962,
+              "trades_skipped": 0,
+              "skipped_share": 0.0,
+              "mean_positions": 59.16007714561234,
+              "mean_cash_share": 0.5945267533710858,
+              "contested_sessions": 0,
+              "fill_sessions": 680
+            },
+            "random_orders": {
+              "count": 15,
+              "median": 0.005124985216811595,
+              "low": 0.005124985216811595,
+              "high": 0.005124985216811595,
+              "spread": 0.0
+            },
+            "taken": {
+              "count": 1962,
+              "fair_cost_median": 0.012622305562539574,
+              "fair_cost_mean": 0.003072798342234869,
+              "matched_excess_median": -0.00047631660775121487,
+              "share_above_zero": 0.5397553516819572
+            },
+            "rules": {
+              "rank_lo252": {
+                "annualised_return": 0.005124985216811595,
+                "annualised_vs_registered": 0.0
+              },
+              "skip_lo252": {
+                "annualised_return": 0.00982937920913507,
+                "annualised_vs_registered": 0.0047043939923234745
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "choice": {
+    "eligible": [],
+    "pick": null,
+    "failed": {
+      "40": [
+        "return_below_20_slot_development_first_half",
+        "return_below_20_slot_development_second_half",
+        "spread_not_halved_development",
+        "return_below_20_slot_confirmation_second_half",
+        "spread_not_halved_confirmation"
+      ],
+      "60": [
+        "return_below_20_slot_development_first_half",
+        "return_below_20_slot_development_second_half",
+        "return_below_20_slot_confirmation_second_half"
+      ],
+      "100": [
+        "return_below_20_slot_development_first_half",
+        "return_below_20_slot_development_second_half",
+        "return_below_20_slot_confirmation_second_half"
+      ],
+      "150": [
+        "return_below_20_slot_development_first_half",
+        "return_below_20_slot_development_second_half",
+        "return_below_20_slot_confirmation_first_half",
+        "return_below_20_slot_confirmation_second_half"
+      ]
+    }
+  }
+}
