@@ -1,23 +1,44 @@
-"""Score lab: can a signal score rank strategy-book trades, and how finely (exploratory).
+"""Score lab: a screen that reliably finds quick market-beating trades (exploratory).
 
-The registered book treats every buy signal as interchangeable: it fills slots in
-ticker order. Ranking only pays if a score separates better trades from worse ones.
-The rehearsal's selection board showed the screen's value scores do not order
-trades inside the buy tier, while price position at the signal does, partly. This
-lab scores a few signal scores fixed here before the first run:
+Owner direction (2026-11-30): use the licensed US data while we have it. The target
+is not the best historical trades but a screen that reliably finds trades with good
+market outperformance, ideally turning over quickly so the capital compounds. So the
+primary outcome is **outperformance per capital-year**: each episode's
+``matched_excess`` divided by the years it held capital (calendar days from
+``fill_session`` to ``exit_session`` over ``DAYS_PER_YEAR``, with days floored at
+``MIN_DAYS_HELD`` so a very short trade cannot blow up the ratio). Outperformance per
+trade (``matched_excess``) and the fair-cost return (``decision_return_floor``) are
+reported beside it.
+
+The registered book treats every buy signal as interchangeable and fills slots in
+ticker order. This lab scores a few signal scores fixed here before the first run:
 
 - ``price_position``: a fixed score, the mean point-in-time percentile of the
   distance above the 52-week low and the distance from the 200-day average;
 - ``fitted_top5`` / ``fitted_top10``: signed means of the features most rank-correlated
-  with the trade outcome, chosen on the fit window (development first half,
-  2000-2006) only and then frozen;
+  with outperformance per capital-year, chosen on the fit window (development first
+  half, 2000-2006) only and then frozen;
 - ``composite_score``: the screen's own score, as a contrast.
 
 Each is checked on the development second half (2006-2012), which the fit did not
-see, and reported on the confirmation window. Decile tables show whether a finer
-score carries more information than fifths. Both US windows were already read, and
-the ranking rules were chosen after the confirmation board, so this is design input
-for the strategy book version review, not evidence. It seals nothing.
+see, and reported on the confirmation window and its halves. Per score:
+
+- rank correlation with each outcome;
+- fifths and deciles by score, each with count, hit rate (share beating the market),
+  median and mean outperformance, median days held, capital-days excess (sum of
+  outperformance over sum of years held) and median fair-cost return;
+- the 20-slot book ranked by the score, and with the bottom fifth skipped, against the
+  random-order median;
+- a **screen**: keep only signals whose score is in the top half / top fifth. The cut
+  is on the score's point-in-time percentile among strictly earlier signals (the
+  fitted scores are means of percentiles, so their raw values bunch near 0.5 and a
+  fixed raw cut would keep far fewer than a fifth). Before ``WARMUP_SIGNALS`` earlier
+  scored signals exist, or when a signal has no score, it is not kept. The kept set
+  is compared with every signal of the window.
+
+The choice rule is ``apply_choice_rule``. Both US windows were already read and the
+ranking rules were chosen after the confirmation board, so this is design input for
+the strategy book version review, not evidence. It seals nothing.
 """
 
 from __future__ import annotations
@@ -28,6 +49,7 @@ import random
 import statistics
 from collections import defaultdict
 from collections.abc import Callable, Mapping, Sequence
+from datetime import date
 from typing import Any
 
 from value_investor import strategy_book_observe as sbo
@@ -47,7 +69,13 @@ FITTED_MIN_PARTS = 3
 DECILES = 10
 SKIP_BELOW = 0.2
 SCORES: tuple[str, ...] = ("price_position", "fitted_top5", "fitted_top10", "composite_score")
-OUTCOME = "decision_return_floor"
+
+OUTCOME = "excess_per_year"
+SECONDARY_OUTCOMES: tuple[str, ...] = ("matched_excess", "decision_return_floor")
+DAYS_PER_YEAR = 365.0
+MIN_DAYS_HELD = 5
+SCREEN_CUTS: dict[str, float] = {"top_half": 0.5, "top_fifth": 0.8}
+CHOICE_SCREEN = "top_fifth"
 
 
 def _finite(value: Any) -> float | None:
@@ -64,6 +92,59 @@ def _session(episode: Mapping[str, Any]) -> str:
     return str(episode.get("signal_session") or "")[:10]
 
 
+def days_held(episode: Mapping[str, Any]) -> int | None:
+    """Calendar days from fill to exit, floored at ``MIN_DAYS_HELD``."""
+    try:
+        fill = date.fromisoformat(str(episode.get("fill_session") or "")[:10])
+        exit_ = date.fromisoformat(str(episode.get("exit_session") or "")[:10])
+    except ValueError:
+        return None
+    return max((exit_ - fill).days, MIN_DAYS_HELD)
+
+
+def with_outcomes(episode: Mapping[str, Any]) -> dict[str, Any]:
+    """A shallow copy carrying ``days_held``, ``years_held`` and ``excess_per_year``."""
+    days = days_held(episode)
+    excess = _finite(episode.get("matched_excess"))
+    years = None if days is None else days / DAYS_PER_YEAR
+    return {
+        **episode,
+        "days_held": days,
+        "years_held": years,
+        OUTCOME: None if years is None or excess is None else excess / years,
+    }
+
+
+def _pit_percentiles(
+    episodes: Sequence[Mapping[str, Any]],
+    columns: Sequence[str],
+    value: Callable[[Mapping[str, Any], str], float | None],
+) -> dict[tuple[str, str, str], dict[str, float]]:
+    by_session: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for episode in episodes:
+        by_session[_session(episode)].append(episode)
+    seen: dict[str, list[float]] = {c: [] for c in columns}
+    out: dict[tuple[str, str, str], dict[str, float]] = {}
+    for session in sorted(by_session):
+        day = by_session[session]
+        values = [{c: value(e, c) for c in columns} for e in day]
+        for episode, row_values in zip(day, values, strict=True):
+            row: dict[str, float] = {}
+            for column, number in row_values.items():
+                prior = seen[column]
+                if number is None or len(prior) < WARMUP_SIGNALS:
+                    continue
+                below = bisect.bisect_left(prior, number)
+                equal = bisect.bisect_right(prior, number) - below
+                row[column] = (below + 0.5 * equal) / len(prior)
+            out[ranking._key(episode)] = row
+        for row_values in values:
+            for column, number in row_values.items():
+                if number is not None:
+                    bisect.insort(seen[column], number)
+    return out
+
+
 def percentiles(
     episodes: Sequence[Mapping[str, Any]],
 ) -> dict[tuple[str, str, str], dict[str, float]]:
@@ -71,30 +152,17 @@ def percentiles(
 
     As in the ranking lab: missing until ``WARMUP_SIGNALS`` earlier values exist.
     """
-    by_session: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
-    for episode in episodes:
-        by_session[_session(episode)].append(episode)
-    seen: dict[str, list[float]] = {f: [] for f in FEATURES}
-    out: dict[tuple[str, str, str], dict[str, float]] = {}
-    for session in sorted(by_session):
-        day = by_session[session]
-        for episode in day:
-            row: dict[str, float] = {}
-            for feature in FEATURES:
-                value = sbo._feature_number(dict(episode), feature)
-                prior = seen[feature]
-                if value is None or len(prior) < WARMUP_SIGNALS:
-                    continue
-                below = bisect.bisect_left(prior, value)
-                equal = bisect.bisect_right(prior, value) - below
-                row[feature] = (below + 0.5 * equal) / len(prior)
-            out[ranking._key(episode)] = row
-        for episode in day:
-            for feature in FEATURES:
-                value = sbo._feature_number(dict(episode), feature)
-                if value is not None:
-                    bisect.insort(seen[feature], value)
-    return out
+    return _pit_percentiles(episodes, FEATURES, ranking.feature_value)
+
+
+def score_percentiles(
+    episodes: Sequence[Mapping[str, Any]],
+    all_scores: Mapping[str, Mapping[tuple[str, str, str], float | None]],
+) -> dict[tuple[str, str, str], dict[str, float]]:
+    """Each episode's score percentile among strictly earlier signals' scores (the screen)."""
+    return _pit_percentiles(
+        episodes, tuple(all_scores), lambda e, name: all_scores[name].get(ranking._key(e))
+    )
 
 
 def _ranks(values: Sequence[float]) -> list[float]:
@@ -129,7 +197,7 @@ def fit_weights(
     pct: Mapping[tuple[str, str, str], Mapping[str, float]],
     top: int,
 ) -> list[dict[str, Any]]:
-    """The ``top`` features by absolute rank correlation with the outcome, with signs."""
+    """The ``top`` features by absolute rank correlation with ``OUTCOME``, with signs."""
     rows = []
     for feature in FEATURES:
         xs, ys = [], []
@@ -171,16 +239,38 @@ def score_of(
 # --- Boards ----------------------------------------------------------------------------------
 
 
+def trade_stats(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Reliability and turnover of a set of trades (episodes carrying ``with_outcomes``)."""
+    excess = [v for r in rows if (v := _finite(r.get("matched_excess"))) is not None]
+    fair = [v for r in rows if (v := _finite(r.get("decision_return_floor"))) is not None]
+    days = [float(r["days_held"]) for r in rows if r.get("days_held") is not None]
+    per_year = [v for r in rows if (v := _finite(r.get(OUTCOME))) is not None]
+    paired = [
+        (float(r["matched_excess"]), float(r["years_held"]))
+        for r in rows
+        if _finite(r.get("matched_excess")) is not None and r.get("years_held")
+    ]
+    capital_years = sum(y for _e, y in paired)
+    return {
+        "count": len(rows),
+        "hit_rate": None if not excess else sum(v > 0 for v in excess) / len(excess),
+        "matched_excess_median": ranking._median(excess),
+        "matched_excess_mean": ranking._mean(excess),
+        "excess_per_year_median": ranking._median(per_year),
+        "capital_days_excess": None
+        if not capital_years
+        else sum(e for e, _y in paired) / capital_years,
+        "days_held_median": ranking._median(days),
+        "fair_cost_median": ranking._median(fair),
+    }
+
+
 def _buckets(scored: list[tuple[float, Mapping[str, Any]]], count: int) -> list[dict[str, Any]]:
     scored = sorted(scored, key=lambda item: item[0])
     groups: list[list[Mapping[str, Any]]] = [[] for _ in range(count)]
     for index, (_score, episode) in enumerate(scored):
         groups[min(count - 1, index * count // len(scored))].append(episode)
-    out = []
-    for slot, group in enumerate(groups, start=1):
-        stats = ranking._set_stats(group)
-        out.append({"bucket": slot, **stats})
-    return out
+    return [{"bucket": slot, **trade_stats(group)} for slot, group in enumerate(groups, start=1)]
 
 
 def _order(
@@ -210,75 +300,127 @@ def _random_median(episodes: Sequence[Mapping[str, Any]], seed: int) -> float | 
     return ranking._median(values)
 
 
+def _minus(a: float | None, b: float | None) -> float | None:
+    return None if a is None or b is None else a - b
+
+
+def _correlation(scored: list[tuple[float, Mapping[str, Any]]], outcome: str) -> dict[str, Any]:
+    pairs = [(v, y) for v, e in scored if (y := _finite(e.get(outcome))) is not None]
+    rho = spearman([v for v, _y in pairs], [y for _v, y in pairs])
+    n = len(pairs)
+    return {
+        "rho": rho,
+        "naive_t": None
+        if rho is None or n < 3 or abs(rho) >= 1
+        else rho * math.sqrt((n - 2) / (1 - rho * rho)),
+    }
+
+
+def screen_board(
+    episodes: Sequence[Mapping[str, Any]],
+    score_pct: Mapping[tuple[str, str, str], Mapping[str, float]],
+    name: str,
+    cut: float,
+    base: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Signals whose point-in-time score percentile is at least ``cut``, against all signals."""
+    kept = [
+        e
+        for e in episodes
+        if (p := (score_pct.get(ranking._key(e)) or {}).get(name)) is not None and p >= cut
+    ]
+    stats = trade_stats(kept)
+    book = ranking.simulate(kept, ranking.registered_order).get("annualised_return")
+    every = base["all_signals"]
+    return {
+        "count": len(kept),
+        "cut": cut,
+        "kept": stats,
+        "kept_share": None if not episodes else len(kept) / len(episodes),
+        "hit_rate_gain": _minus(stats["hit_rate"], every.get("hit_rate")),
+        "capital_days_excess_gain": _minus(
+            stats["capital_days_excess"], every.get("capital_days_excess")
+        ),
+        "slot_book": book,
+        "slot_book_vs_registered": _minus(book, base["registered_order"]["annualised_return"]),
+        "slot_book_vs_random": _minus(book, base["registered_order"]["random_order_median"]),
+    }
+
+
 def score_board(
     episodes: Sequence[Mapping[str, Any]],
+    name: str,
     scores: Mapping[tuple[str, str, str], float | None],
-    random_median: float | None,
+    score_pct: Mapping[tuple[str, str, str], Mapping[str, float]],
+    base: Mapping[str, Any],
 ) -> dict[str, Any]:
+    random_median = base["registered_order"]["random_order_median"]
     scored = [(v, e) for e in episodes if (v := scores.get(ranking._key(e))) is not None]
-    xs = [v for v, _e in scored if _finite(_e.get(OUTCOME)) is not None]
-    ys = [float(e[OUTCOME]) for _v, e in scored if _finite(e.get(OUTCOME)) is not None]
-    rho = spearman(xs, ys)
-    n = len(xs)
     fifths = _buckets(scored, 5) if len(scored) >= 5 else []
     deciles = _buckets(scored, DECILES) if len(scored) >= DECILES else []
     ranked = ranking.simulate(episodes, _order(scores))
     keep = [
         e
         for e in episodes
-        if (scores.get(ranking._key(e)) is None) or scores[ranking._key(e)] >= SKIP_BELOW
+        if (p := (score_pct.get(ranking._key(e)) or {}).get(name)) is None or p >= SKIP_BELOW
     ]
     skipped = ranking.simulate(keep, _order(scores))
-
-    def gain(result: Mapping[str, Any]) -> float | None:
-        mine = result.get("annualised_return")
-        return None if mine is None or random_median is None else mine - random_median
 
     def spread(buckets: list[dict[str, Any]]) -> float | None:
         if not buckets:
             return None
-        top, bottom = buckets[-1].get("fair_cost_median"), buckets[0].get("fair_cost_median")
-        return None if top is None or bottom is None else top - bottom
+        return _minus(buckets[-1].get("capital_days_excess"), buckets[0].get("capital_days_excess"))
 
     def rises(buckets: list[dict[str, Any]]) -> int | None:
-        values = [b.get("fair_cost_median") for b in buckets]
+        values = [b.get("capital_days_excess") for b in buckets]
         if not values or any(v is None for v in values):
             return None
         return sum(1 for a, b in zip(values, values[1:], strict=False) if b > a)
 
+    correlations = {o: _correlation(scored, o) for o in (OUTCOME, *SECONDARY_OUTCOMES)}
     return {
         "scored": len(scored),
         "scored_share": None if not episodes else len(scored) / len(episodes),
-        "rank_correlation": rho,
-        "rank_correlation_naive_t": None
-        if rho is None or n < 3 or abs(rho) >= 1
-        else rho * math.sqrt((n - 2) / (1 - rho * rho)),
+        "rank_correlation": correlations[OUTCOME]["rho"],
+        "rank_correlation_naive_t": correlations[OUTCOME]["naive_t"],
+        "rank_correlation_secondary": {o: correlations[o]["rho"] for o in SECONDARY_OUTCOMES},
         "fifths": fifths,
         "deciles": deciles,
         "top_minus_bottom_fifth": spread(fifths),
         "top_minus_bottom_decile": spread(deciles),
         "decile_rises": rises(deciles),
         "slot_book_ranked": ranked.get("annualised_return"),
-        "slot_book_ranked_vs_random": gain(ranked),
+        "slot_book_ranked_vs_random": _minus(ranked.get("annualised_return"), random_median),
         "slot_book_skip_bottom_fifth_ranked": skipped.get("annualised_return"),
-        "slot_book_skip_bottom_fifth_vs_random": gain(skipped),
+        "slot_book_skip_bottom_fifth_vs_random": _minus(
+            skipped.get("annualised_return"), random_median
+        ),
+        "screens": {
+            label: screen_board(episodes, score_pct, name, cut, base)
+            for label, cut in SCREEN_CUTS.items()
+        },
     }
 
 
 def section_board(
     episodes: Sequence[Mapping[str, Any]],
     all_scores: Mapping[str, Mapping[tuple[str, str, str], float | None]],
+    score_pct: Mapping[tuple[str, str, str], Mapping[str, float]],
     seed: int = SLOT_BOOK_RANDOM_SEED,
 ) -> dict[str, Any]:
-    base = ranking.simulate(episodes, ranking.registered_order)
-    random_median = _random_median(episodes, seed)
-    return {
-        "all_signals": ranking._set_stats(episodes),
+    registered = ranking.simulate(episodes, ranking.registered_order)
+    base = {
+        "all_signals": trade_stats(episodes),
         "registered_order": {
-            "annualised_return": base.get("annualised_return"),
-            "random_order_median": random_median,
+            "annualised_return": registered.get("annualised_return"),
+            "random_order_median": _random_median(episodes, seed),
         },
-        "scores": {name: score_board(episodes, s, random_median) for name, s in all_scores.items()},
+    }
+    return {
+        **base,
+        "scores": {
+            name: score_board(episodes, name, s, score_pct, base) for name, s in all_scores.items()
+        },
     }
 
 
@@ -287,7 +429,7 @@ def lab_boards(
     windows: Mapping[str, tuple[str, str]],
 ) -> dict[str, Any]:
     """Fit on the development first half; boards for the fit, check and confirmation windows."""
-    ordered = sorted(episodes, key=_session)
+    ordered = [with_outcomes(e) for e in sorted(episodes, key=_session)]
     pct = percentiles(ordered)
     dev_first, dev_last = windows["development"]
     (fit_a, fit_b), (check_a, check_b) = ranking.halves_of(dev_first, dev_last)
@@ -307,6 +449,7 @@ def lab_boards(
         }
         for name in SCORES
     }
+    score_pct = score_percentiles(ordered, all_scores)
     sections: dict[str, tuple[str, str]] = {
         "fit": (fit_a, fit_b),
         "check": (check_a, check_b),
@@ -319,7 +462,10 @@ def lab_boards(
             ):
                 sections[f"{name}_{label}"] = (a, b)
     boards = {
-        key: {"signal_window": {"first": a, "last": b}, **section_board(within(a, b), all_scores)}
+        key: {
+            "signal_window": {"first": a, "last": b},
+            **section_board(within(a, b), all_scores, score_pct),
+        }
         for key, (a, b) in sections.items()
     }
     return {"weights": weights, "boards": boards}
@@ -328,31 +474,38 @@ def lab_boards(
 def apply_choice_rule(boards: Mapping[str, Any]) -> dict[str, Any]:
     """Fixed before the lab first ran (owner, 2026-11-30).
 
-    A score is eligible when, on the check window (development second half, unseen
-    by the fit), its rank correlation with the outcome is above zero, its top fifth's
-    median beats its bottom fifth's, and the 20-slot book ranked by it beats the
-    random-order median; and in both confirmation halves the ranked book also beats
-    the random-order median. The pick is the eligible score with the largest
-    check-window gain. No eligible score means no pick.
+    A score is eligible when, on the check window (development second half, unseen by
+    the fit), its rank correlation with outperformance per capital-year is above zero
+    and its top-fifth screen has both a higher capital-days excess and a higher hit
+    rate than all signals; and in both confirmation halves its top-fifth screen's
+    capital-days excess is above all signals'. The pick is the eligible score with the
+    largest check-window capital-days excess gain of its top-fifth screen. No eligible
+    score means no pick. A cell suppressed for size counts as a failure.
     """
     failed: dict[str, list[str]] = {}
     eligible: list[tuple[float, str]] = []
-    check = (boards.get("check") or {}).get("scores") or {}
+
+    def screen(section: str, name: str) -> Mapping[str, Any]:
+        row = ((boards.get(section) or {}).get("scores") or {}).get(name) or {}
+        return (row.get("screens") or {}).get(CHOICE_SCREEN) or {}
+
     for name in SCORES:
-        row = check.get(name) or {}
+        row = ((boards.get("check") or {}).get("scores") or {}).get(name) or {}
         reasons = []
-        if (row.get("rank_correlation") or 0.0) <= 0:
+        rho = row.get("rank_correlation")
+        if rho is None or rho <= 0:
             reasons.append("rank_correlation_not_positive_check")
-        if (row.get("top_minus_bottom_fifth") or 0.0) <= 0:
-            reasons.append("top_fifth_not_above_bottom_check")
-        gain = row.get("slot_book_ranked_vs_random")
+        check = screen("check", name)
+        gain = check.get("capital_days_excess_gain")
         if gain is None or gain <= 0:
-            reasons.append("ranked_book_not_above_random_check")
+            reasons.append("screen_capital_days_excess_not_above_all_check")
+        hit = check.get("hit_rate_gain")
+        if hit is None or hit <= 0:
+            reasons.append("screen_hit_rate_not_above_all_check")
         for label in ("confirmation_first_half", "confirmation_second_half"):
-            half = ((boards.get(label) or {}).get("scores") or {}).get(name) or {}
-            value = half.get("slot_book_ranked_vs_random")
+            value = screen(label, name).get("capital_days_excess_gain")
             if value is None or value <= 0:
-                reasons.append(f"ranked_book_not_above_random_{label}")
+                reasons.append(f"screen_capital_days_excess_not_above_all_{label}")
         if reasons:
             failed[name] = reasons
         else:
