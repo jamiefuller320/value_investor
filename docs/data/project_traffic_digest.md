@@ -1,8 +1,8 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-11-30T12:34:46.285691+00:00`
-Trajectory: **blocked_by_pr_queue**
-Dispatch pause: **active** (stuck PRs: 0)
+Generated: `2026-11-30T17:33:51.000209+00:00`
+Trajectory: **on_track**
+Dispatch pause: **inactive** (stuck PRs: 0)
 
 ## Achieved (grounded)
 - Infrastructure and offline library are ahead of schedule; the primary AI learning track is running but not yet beating the market.
@@ -27,10 +27,11 @@ Dispatch pause: **active** (stuck PRs: 0)
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
 - [ok] Queue health overall=blocked; headline=Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation _(source: docs/data/queue_health.json)_
 - [ok] Ops monitor overall=warn at 2026-11-30T11:58:04.342014+00:00 _(source: docs/data/ops_status.json)_
-- [ok] Traffic pause_active=True; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
+- [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `stop_automation_waste` — signals=1; parked=eng-20261130-02; pause=True (applied)
+- `stop_automation_waste` — cleared automation-waste hold — no remediable signal (applied)
+- `resume_dispatch` — resumed — no stuck monitored PRs and idle window elapsed (applied)
 
 ## Merges today (monitor independent verify)
 - `scoring_narrow`/verified PR #1512 `eng-20261129-04` — dividend: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L,
@@ -39,7 +40,7 @@ Dispatch pause: **active** (stuck PRs: 0)
 - `human`/human PR #1507 `eng-20261129-02` — Wire `operating_cashflow` (and related cash-flow fields) from `financials_annual.json`/Yahoo into `CompanyMetrics` before Piotroski and quality models run
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 427
+- Occasion count: 429
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
