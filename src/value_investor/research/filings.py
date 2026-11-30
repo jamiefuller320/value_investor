@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html import unescape
@@ -12179,6 +12179,9 @@ def _supplemental_fresh_memo_rememo_reason(
     ):
         return f"stale_{label}_grade_index_body_gap_{disk_bodies_i}_of_{disk_total}"
 
+    if disk_bodies_i > memo_bodies_i and memo_bodies_i > 0:
+        return f"stale_{label}_grade_ingest_body_refresh_{disk_bodies_i}_was_{memo_bodies_i}"
+
     if memo_source_quality_score is not None:
         try:
             score = float(memo_source_quality_score)
@@ -12274,6 +12277,100 @@ def rememo_eligibility_from_research_meta(
         company_name=company_name,
         ticker=ticker,
     )
+
+
+def _library_filings_dir_for_rememo(
+    canonical_dir: Path | None,
+    home_dir: Path | None,
+) -> Path | None:
+    """Prefer canonical ingest index, else home-market sources."""
+    for base in (canonical_dir, home_dir):
+        if base is None:
+            continue
+        filings_dir = base / "sources" / "filings"
+        if (filings_dir / "filings_index.json").exists():
+            return filings_dir
+    return None
+
+
+def library_rememo_eligible_tickers(
+    library_root: Path,
+    *,
+    tickers: Iterable[str],
+    market_id: str,
+    body_lag_threshold: int = 10,
+) -> dict[str, str]:
+    """
+    Buy-tier tickers whose library memo is stale vs filing index coverage.
+
+    Reconciles Sunday ``fresh_memo`` dedupe with ``body_lag_rememo_gate`` (index
+    penetration, ``indexed_without_body``, and post-ingest body refresh).
+    """
+    from value_investor.library_dedupe import canonical_library_ticker, research_home_market
+    from value_investor.research.market_store import (
+        committed_research_dir,
+        library_ticker_dir,
+    )
+
+    root = Path(library_root)
+    canonical = committed_research_dir(market_id, library_root=root)
+    eligible: dict[str, str] = {}
+    for raw in tickers:
+        ticker = canonical_library_ticker(str(raw or ""))
+        if not ticker:
+            continue
+        home_id = research_home_market(root, ticker)
+        home_dir = (
+            library_ticker_dir(committed_research_dir(home_id, library_root=root), ticker)
+            if home_id
+            else None
+        )
+        canonical_dir = library_ticker_dir(canonical, ticker)
+        meta_dir = home_dir
+        if meta_dir is None or not (meta_dir / "research.json").exists():
+            meta_dir = canonical_dir
+        if meta_dir is None or not (meta_dir / "research.json").exists():
+            continue
+        try:
+            meta = json.loads((meta_dir / "research.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            continue
+        if not isinstance(meta, dict):
+            continue
+        filings_dir = _library_filings_dir_for_rememo(canonical_dir, home_dir)
+        if filings_dir is None:
+            continue
+        company_name = str(meta.get("name") or meta.get("company_name") or ticker).strip()
+        gate = rememo_eligibility_from_research_meta(
+            meta,
+            filings_dir,
+            company_name=company_name or None,
+            ticker=ticker,
+            body_lag_threshold=int(body_lag_threshold),
+        )
+        reason = gate.get("reason")
+        if gate.get("eligible") and reason:
+            eligible[ticker] = str(reason)
+    return eligible
+
+
+def install_library_rememo_reconciliation() -> None:
+    """Route ``market_store.library_rememo_eligible_tickers`` through filings coverage gate."""
+    import sys
+
+    from value_investor.research import market_store as ms
+
+    if getattr(install_library_rememo_reconciliation, "_installed", False):
+        return
+    ms.library_rememo_eligible_tickers = library_rememo_eligible_tickers
+    for mod_name in (
+        "value_investor.library_ladder",
+        "value_investor.library_equal_support",
+    ):
+        mod = sys.modules.get(mod_name)
+        if mod is not None and getattr(mod, "library_rememo_eligible_tickers", None) is not None:
+            mod.library_rememo_eligible_tickers = library_rememo_eligible_tickers
+    install_library_rememo_reconciliation._installed = True  # type: ignore[attr-defined]
 
 
 def memo_quality_body_fields(meta: dict[str, Any]) -> tuple[str | None, int]:
@@ -13640,4 +13737,5 @@ def install_fetch_cashflow_fallback() -> None:
     fetch_mod.fetch_company_metrics = fetch_company_metrics_with_cashflow_fallback
 
 
+install_library_rememo_reconciliation()
 install_fetch_cashflow_fallback()

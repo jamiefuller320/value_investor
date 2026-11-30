@@ -19451,3 +19451,84 @@ def test_eng_20261110_08_bgeo_l_refetch_resolves_investegate_lse_pdf(tmp_path, m
     saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
     assert saved["filings"][0]["has_body"] is True
     assert lse_pdf in str(saved["filings"][0].get("url") or "")
+
+
+def test_eng_20261129_05_body_lag_ingest_body_refresh_below_threshold(tmp_path: Path):
+    """eng-20261129-05: weak memo rememos when ingest adds bodies below body_lag threshold."""
+    from value_investor.research.filings import body_lag_rememo_gate
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    rows = []
+    for i in range(10):
+        rows.append(
+            {
+                "id": f"row_{i}",
+                "source": "ir_allowlist",
+                "period": "annual",
+                "has_body": True,
+                "url": f"https://example.com/doc{i}.pdf",
+            }
+        )
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": rows, "summary": {"total": 10, "with_body": 10}}),
+        encoding="utf-8",
+    )
+    gate = body_lag_rememo_gate(
+        grade="adequate",
+        memo_bodies=8,
+        memo_filings_total=8,
+        filings_dir=filings_dir,
+        body_lag_threshold=10,
+    )
+    assert gate["eligible"] is True
+    assert gate["reason"] == "stale_adequate_grade_ingest_body_refresh_10_was_8"
+    assert gate["indexed_without_body"] == 0
+
+
+def test_eng_20261129_05_library_rememo_reconciles_fresh_memo_index_gap(tmp_path: Path):
+    """eng-20261129-05: Sunday rememo list uses index penetration, not summary-only body lag."""
+    import value_investor.research.filings  # noqa: F401 — install_library_rememo_reconciliation
+    from value_investor.research import market_store
+    from value_investor.research.document import ResearchDocument
+    from value_investor.storage import write_json
+
+    root = tmp_path / "library"
+    research = root / "markets" / "euro_depth" / "screen" / "research"
+    ticker_dir = research / "GAP.DE"
+    (ticker_dir / "sources" / "filings").mkdir(parents=True)
+    write_json(
+        ticker_dir / "research.json",
+        ResearchDocument(
+            ticker="GAP.DE",
+            name="Gap Corp",
+            signal="buy",
+            version=1,
+            created_at="2026-07-01T00:00:00+00:00",
+            updated_at="2026-07-01T00:00:00+00:00",
+            mode="initial",
+            research_verdict="accumulate",
+            research_confidence=0.7,
+            memo_quality={
+                "grade": "adequate",
+                "filings_with_body": 8,
+                "filings_total": 8,
+            },
+            source_counts={"filings_with_body": 8, "filings_total": 8},
+        ).to_dict(),
+        compact=True,
+    )
+    rows = [{"id": f"r{i}", "has_body": i < 8, "period": "other"} for i in range(30)]
+    write_json(
+        ticker_dir / "sources" / "filings" / "filings_index.json",
+        {"filings": rows, "summary": {"total": 30, "with_body": 8}},
+        compact=True,
+    )
+
+    eligible = market_store.library_rememo_eligible_tickers(
+        root,
+        tickers=["GAP.DE"],
+        market_id="euro_depth",
+        body_lag_threshold=10,
+    )
+    assert eligible["GAP.DE"] == "stale_adequate_grade_index_body_gap_8_of_30"
