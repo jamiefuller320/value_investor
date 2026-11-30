@@ -3,15 +3,15 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-11-29T07:02:58.285237+00:00",
+  "generated_at": "2026-11-30T07:39:57.452854+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 14,
+    "closed_total": 15,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 16,
+    "open_with_thesis": 15,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
@@ -28,13 +28,14 @@
         }
       },
       "broken": {
-        "closed_count": 1,
-        "recovery_rate": 1.0,
-        "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.1443,
-        "mean_trough_unrealized_pct": -0.0481,
+        "closed_count": 2,
+        "recovery_rate": 0.5,
+        "sold_underwater_rate": 0.5,
+        "mean_peak_unrealized_pct": 0.0692,
+        "mean_trough_unrealized_pct": -0.027,
         "outcome_labels": {
-          "recovered": 1
+          "recovered": 1,
+          "sold_underwater": 1
         }
       },
       "insufficient_data": {
@@ -63,10 +64,10 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 14,
+    "hold_closed_with_thesis": 15,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
-      "hold thesis buckets thin (broken=1; target >=3 each)",
+      "hold thesis buckets thin (broken=2; target >=3 each)",
       "swap sell legs with thesis=0 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
@@ -1725,7 +1726,7 @@
       "ticker": "YNGA.L",
       "name": "Young & Co.'s Brewery, P.L.C.",
       "started_at": "2026-11-29T07:02:58.261413+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak",
         "signal_downgrade"
@@ -1757,9 +1758,9 @@
       "peak_unrealized_pct": -0.006,
       "trough_unrealized_pct": -0.006,
       "recovered_to_breakeven": null,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_underwater",
+      "closed_at": "2026-11-30T07:39:57.432835+00:00",
+      "linked_sell_trade_id": "c824e46f-edec-47ca-999f-d7963402ee90"
     }
   ],
   "swap_rotations": [
@@ -1818,6 +1819,13 @@
           "avg_sell_return": 0.1788,
           "avg_buy_return": -0.0902,
           "replacement_delta": -0.269
+        },
+        {
+          "scored_at": "2026-11-30T07:39:57.432835+00:00",
+          "days_after": 56,
+          "avg_sell_return": 0.0751,
+          "avg_buy_return": -0.0492,
+          "replacement_delta": -0.1243
         }
       ],
       "sell_returns_since_rotation": {
@@ -3140,7 +3148,15 @@
           "cost": 0.07
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-11-30T07:39:57.432835+00:00",
+          "days_after": 7,
+          "avg_sell_return": -0.0591,
+          "avg_buy_return": 0.07,
+          "replacement_delta": 0.129
+        }
+      ],
       "sell_returns_since_rotation": {
         "WJG.L": -0.0591
       },
@@ -3515,6 +3531,72 @@
         "YNGA.L": -0.0019,
         "POLR.L": 0.0307,
         "WJG.L": -0.0318
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-11-30T07:39:57.432835+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-11-30T07:39:57.432835+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0032,
+      "sells": [
+        {
+          "ticker": "YNGA.L",
+          "price": 1032.0,
+          "shares": 0.042168,
+          "gross": 43.52,
+          "cost": 0.03,
+          "avg_cost_at_exit": 1038.2433,
+          "realized_pct": -0.006,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": -0.006
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "YNGN.L",
+          "price": 788.0,
+          "shares": 0.017569,
+          "gross": 13.84,
+          "cost": 0.08
+        },
+        {
+          "ticker": "POLR.L",
+          "price": 704.0,
+          "shares": 0.014236,
+          "gross": 10.02,
+          "cost": 0.06
+        },
+        {
+          "ticker": "WJG.L",
+          "price": 14.0,
+          "shares": 1.383553,
+          "gross": 19.37,
+          "cost": 0.11
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "YNGA.L": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "YNGN.L": 0.0,
+        "POLR.L": 0.0,
+        "WJG.L": 0.0
       },
       "verdict": null,
       "closed_at": null

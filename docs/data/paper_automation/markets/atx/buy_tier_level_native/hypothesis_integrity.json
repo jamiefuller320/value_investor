@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "updated_at": "2026-11-29T07:03:32.024736+00:00",
-  "as_of": "2026-11-29T07:03:32.016320+00:00",
+  "updated_at": "2026-11-30T07:41:32.285141+00:00",
+  "as_of": "2026-11-30T07:41:32.277774+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,86 +16,46 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 5,
-  "underwater_count": 2,
+  "holding_count": 4,
+  "underwater_count": 1,
   "thesis_status_counts": {
     "intact": 4,
     "weakening": 0,
-    "broken": 1,
+    "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 5,
-    "loser_count": 2,
-    "loser_share": 0.4,
-    "loser_nav_share": 0.3992,
+    "holding_count": 4,
+    "loser_count": 1,
+    "loser_share": 0.25,
+    "loser_nav_share": 0.25,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
-    "within_tolerance": false,
-    "intact_loser_count": 2,
+    "within_tolerance": true,
+    "intact_loser_count": 1,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
-      "quality": 0.5,
+      "quality": 0.0,
       "dividend": 0.0,
-      "garp": 0.5,
+      "garp": 1.0,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.3333,
-      "quality": 0.0,
+      "cheapness": 0.0,
+      "quality": 0.3333,
       "dividend": 0.0,
-      "garp": 0.6667,
-      "risk": 0.3333
+      "garp": 0.3333,
+      "risk": 0.0
     },
     "selection_feedback_flags": [
-      "quality fails more often among losers (50% vs 0%)"
+      "garp fails more often among losers (100% vs 33%)"
     ],
-    "balancing_hint": "hold_intact_review_selection",
+    "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
-    {
-      "ticker": "CAI.VI",
-      "name": "CA Immobilien Anlagen AG",
-      "thesis_status": "broken",
-      "recommended_action": "exit_candidate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.011,
-      "mark": 21.55,
-      "avg_cost": 21.3159,
-      "signal": "avoid",
-      "timing_signal": "neutral",
-      "conviction_score": 0.162,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "quality",
-        "dividend"
-      ],
-      "failed_families": [
-        "cheapness",
-        "garp",
-        "risk"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "screen signal is avoid",
-        "cheapness lost and not in buy tier"
-      ],
-      "intact_reasons": [
-        "research accumulate",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 16% below intact floor"
-      ],
-      "broken_reasons": [
-        "screen signal is avoid",
-        "cheapness lost and not in buy tier"
-      ]
-    },
     {
       "ticker": "VOE.VI",
       "name": "Voestalpine AG",
@@ -103,9 +63,9 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.11,
+      "unrealized_pct": -0.0865,
       "mark": 33.78,
-      "avg_cost": 37.9562,
+      "avg_cost": 36.9792,
       "signal": "buy",
       "timing_signal": "neutral",
       "conviction_score": 0.5494,
@@ -143,11 +103,11 @@
       "name": "OMV Aktiengesellschaft",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
-      "underwater": true,
+      "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0593,
+      "unrealized_pct": -0.0497,
       "mark": 67.9,
-      "avg_cost": 72.1775,
+      "avg_cost": 71.4538,
       "signal": "strong_buy",
       "timing_signal": "neutral",
       "conviction_score": 0.6909,
@@ -163,7 +123,6 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
@@ -187,9 +146,9 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0492,
+      "unrealized_pct": -0.0392,
       "mark": 79.3,
-      "avg_cost": 83.4,
+      "avg_cost": 82.5314,
       "signal": "buy",
       "timing_signal": "neutral",
       "conviction_score": 0.562,
@@ -228,12 +187,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0498,
+      "unrealized_pct": 0.0409,
       "mark": 106.4,
-      "avg_cost": 101.3479,
+      "avg_cost": 102.2192,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.4625,
+      "conviction_score": 0.545,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -249,14 +208,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 46%"
+        "conviction 55%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 46%"
+        "conviction 55%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []

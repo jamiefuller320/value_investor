@@ -14973,7 +14973,7 @@
         "not-now",
         "unit-results"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "https://cursor.com/agents/bc-e6a6e64e-56de-580b-b15b-ac53e42268b0",
       "added_at": "2026-10-24T10:59:41+00:00",
       "trigger": {
@@ -14991,7 +14991,9 @@
             "value": true
           }
         ]
-      }
+      },
+      "updated_at": "2026-11-29T10:20:02+00:00",
+      "status_note": "Owner, 2026-11-29: the trigger met, but the same markets (AIM, ASX 200, DAX, Hang Seng, STI, ISEQ 20 and others) return no_bodies every night since 2026-11-21. These are structural source-mapping misses, so a retry queue would only repeat them; nightly fetch budget is not short (52 of 128). Per-market mapping fixes go through ingest gap closure."
     },
     {
       "id": "L625",
@@ -16949,7 +16951,7 @@
       "section": "research",
       "title": "Exit challenger scored on capital-days return, with trend-led exits and no fixed time cap",
       "summary": "Owner goal (2026-11-07): a steady pipeline of trades on rallying names, so that capital gets several attempts per year rather than one long hold; when trades generally succeed, that turnover acts as a multiplier. No holding period is preferred: the owner's '6 months' was an illustration, not a target. A trade closes when its exit criteria are met and runs on while a strong upward trend shows no sign of breaking; a fixed time limit is not part of the exit. Turnover is rewarded through the score (capital-days return), not forced by the rule. Learning question: on the book's own entries, does a trend-led exit raise capital-days return without lowering median matched excess? Shape: an unlaunched trade is sold when its post-entry trend breaks, instead of the 63-session deadline and the recovery hold; a launched trade is held while its trend holds and sold when the trend breaks, instead of the +5% ratchet and the 252-session cap. Open design question: how a flat trade that is neither breaking nor rising gives up its slot, judged by capital-days rather than a calendar limit. One exit challenger in the free fourth bench slot, sealed at a version review before its scores are read. Parameters chosen on the US development window (2000-2012) only; the 2013-2025 window is spent, so evidence comes from forward marks.",
-      "revisit_when": "Owner calls a version review to seal it, ideally before forward_live; any US development-window design pass must finish before the licensed data deletion on 2026-12-07.",
+      "revisit_when": "First completed strategy-book version review, which reads exit-lab round 3 (docs/data/strategy_book_exit_lab_round3.json). Owner, 2026-11-29: run round 3 before the Sharadar deletion on 2026-12-07 (checklist adhoc-strategy-exit-lab-round-3). The bench is full (four columns since 2026-11-10), so a pick is sealed only if a challenger retires.",
       "tags": [
         "strategy-version-review",
         "strategy-book",
@@ -16957,16 +16959,21 @@
         "capital-days",
         "bench-challenger"
       ],
-      "status": "open",
+      "status": "done",
       "source": "Owner dialogue after the US rehearsal reveal, 2026-11-07",
       "added_at": "2026-11-07T20:11:43+00:00",
       "trigger": {
         "all": [
           {
-            "on_or_after": "2026-11-21"
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 1
           }
         ]
-      }
+      },
+      "updated_at": "2026-11-29T19:28:39+00:00",
+      "status_note": "Exit-lab round 3 (owner laptop run 2026-11-29, PR #1505) scored the N259 shape on the 2000-2012 development window: no pick. Every variant's median matched excess was below the primary's. The trails raised mean per trade (+4 to +6 points) but lowered the 20-slot book (9.7-10.2% vs 11.2% a year) by holding slots 2-3x longer. Results are in runbook section 6e. The sealed exit stands."
     },
     {
       "id": "L689",
@@ -17293,7 +17300,7 @@
       "section": "research",
       "title": "Memo model comparison: add grok-4.7 as a challenger",
       "summary": "The Cursor runtime lists grok-4.7 (and claude/gpt/gemini frontier models) for our key on 2026-11-10, but agent_model_policy has no rate for it, so the comparison uses grok-4.6 as the strongest configured Grok. Adding a grok-4.7 rate would make strongest_configured_grok pick it for a second comparison.",
-      "revisit_when": "After the 12-name composer-2.5 vs grok-4.6 comparison has a decision.json, or when a grok-4.7 rate is added to MODEL_API_RATES",
+      "revisit_when": "After the larger memo comparison (L702) is decided (L702 status done). Owner, 2026-11-29: keep grok-4.6 as the challenger for that run; one challenger at a time.",
       "tags": [
         "memo",
         "model",
@@ -17304,14 +17311,16 @@
       "source": "memo model comparison PR (cursor/memo-model-comparison-567c, owner decision 2026-11-10)",
       "added_at": "2026-11-10T11:18:39+00:00",
       "trigger": {
-        "any": [
+        "all": [
           {
-            "file": "docs/data/memo_model_comparison/decision.json",
-            "path": "outcome",
-            "op": "exists"
+            "file": "docs/deferred-ideas.json",
+            "path": "ideas[id=L702].status",
+            "op": "==",
+            "value": "done"
           }
         ]
-      }
+      },
+      "updated_at": "2026-11-29T10:20:02+00:00"
     },
     {
       "id": "L702",
@@ -17325,7 +17334,7 @@
         "model",
         "strategy-book"
       ],
-      "status": "open",
+      "status": "now",
       "source": "memo model comparison PR (cursor/memo-model-comparison-567c, owner decision 2026-11-10)",
       "added_at": "2026-11-10T11:18:39+00:00",
       "trigger": {
@@ -17337,7 +17346,9 @@
             "value": "inconclusive_keep"
           }
         ]
-      }
+      },
+      "updated_at": "2026-11-29T11:04:20+00:00",
+      "status_note": "Owner 2026-11-29: second comparison judges 24 L703 shadow pairs (real signals, ~$45 judge), thresholds scaled (>=20 complete, challenger >=16, incumbent <=6, calibration 6). Built in PR #1501 (ftse-memo-shadow-comparison); pairs accrue from merge."
     },
     {
       "id": "L703",
@@ -19092,6 +19103,19 @@
       "status": "open",
       "source": "learning_director:20261129",
       "added_at": "2026-11-29T10:58:10+00:00"
+    },
+    {
+      "id": "frag-20261129-03",
+      "text": "Exit-lab round 3: trailing-stop exits (15%/25% from peak) raised paired mean per trade by +4/+6 points (t~8) and cut max drawdown, but held slots 2-3x longer, so the 20-slot book lost 1-1.5 points a year while ~70% of signals were skipped. If slot capacity ever stops binding (more slots, fixed-stake observe, cash surplus), a trail exit could win on episode mean. Sharadar data is deleted after 2026-12-09, so a re-test needs another long US history.",
+      "tags": [
+        "exit",
+        "strategy-book",
+        "slots",
+        "n259"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-11-29T19:28:39+00:00"
     }
   ],
   "schema_version": 1

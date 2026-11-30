@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:03:15.656063+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:40:57.426718+00:00
 
 ## Portfolio loser feedback
 
@@ -10,7 +10,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:03:15.656063+00:00
 
 ## Holding reviews
 
-### SONY — intact / hold_tolerate (+2.5%)
+### SONY — intact / hold_tolerate (+2.4%)
 - still buy
 - research accumulate
 - cheapness family still passes

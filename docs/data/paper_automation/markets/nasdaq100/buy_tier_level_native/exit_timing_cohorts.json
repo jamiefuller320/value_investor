@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-11-29T07:02:25.278522+00:00",
+  "updated_at": "2026-11-30T07:39:26.226015+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level_native:SNDK:2026-09-25T03:28:43.348350-04:00",
@@ -3270,7 +3270,7 @@
       "ticker": "STX",
       "name": "Seagate Technology Holdings plc",
       "started_at": "2026-11-16T02:26:43.985243-05:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak",
         "signal_downgrade"
@@ -3311,9 +3311,9 @@
       "peak_unrealized_pct": 0.1392,
       "trough_unrealized_pct": -0.0145,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-11-30T02:39:26.203616-05:00",
+      "linked_sell_trade_id": "a4652750-bc6d-4f81-b9c5-28645abf448e"
     },
     {
       "episode_id": "buy_tier_level_native:PYPL:2026-11-17T02:30:33.492551-05:00",
@@ -4545,6 +4545,13 @@
           "avg_sell_return": 0.0355,
           "avg_buy_return": 0.0214,
           "replacement_delta": -0.0141
+        },
+        {
+          "scored_at": "2026-11-30T02:39:26.203616-05:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0463,
+          "avg_buy_return": 0.0383,
+          "replacement_delta": -0.008
         }
       ],
       "sell_returns_since_rotation": {
@@ -5404,7 +5411,65 @@
       },
       "verdict": null,
       "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-11-30T02:39:26.203616-05:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-11-30T02:39:26.203616-05:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "STX",
+          "price": 509.66,
+          "shares": 0.061793,
+          "gross": 31.49,
+          "cost": 0.01,
+          "avg_cost_at_exit": 463.7512,
+          "realized_pct": 0.099,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.099
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "NXPI",
+          "price": 253.19,
+          "shares": 0.105093,
+          "gross": 26.61,
+          "cost": 0.01
+        },
+        {
+          "ticker": "AMAT",
+          "price": 322.04,
+          "shares": 0.01512,
+          "gross": 4.87,
+          "cost": 0.0
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "STX": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "NXPI": 0.0,
+        "AMAT": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-11-29T02:02:25.146708-05:00"
+  "hypothesis_outcome_link_updated_at": "2026-11-30T02:39:26.203616-05:00"
 }

@@ -1,0 +1,825 @@
+{
+  "lab_id": "strategy-book-exit-lab-round-3",
+  "round": 3,
+  "registration_id": "strategy-book-us-rehearsal-v0",
+  "parent_registration_id": "owner-strategy-book-v0",
+  "observe_only": true,
+  "influences_live": false,
+  "exploratory": true,
+  "evidence": false,
+  "purpose": "Score the N259 shape the first two rounds did not run: the same trend break before and after launch, with no 63-session deadline, no recovery hold, no +5% ratchet and no 252-session cap. Parameters are the round-1 trend definitions. Before launch the 50-session average and the 55-session low use only closes on or after the fill. Flat trades that have not broken that trend give up their slot only at a thesis break or a 63-session review. Development signal sessions only. The choice rule is unchanged. This round seals nothing and is not evidence.",
+  "computed_at": "2026-11-29T19:10:57+00:00",
+  "signal_window": {
+    "first": "2000-01-01",
+    "last": "2012-12-31"
+  },
+  "development_reproduced": true,
+  "variants": [
+    {
+      "column": "lab_trail15_both",
+      "launched": {
+        "rule": "trail",
+        "param": 0.15
+      },
+      "unlaunched": {
+        "rule": "trail",
+        "param": 0.15,
+        "buffer": 0.0
+      },
+      "time_cap": null,
+      "review_spacing": 63
+    },
+    {
+      "column": "lab_trail25_both",
+      "launched": {
+        "rule": "trail",
+        "param": 0.25
+      },
+      "unlaunched": {
+        "rule": "trail",
+        "param": 0.25,
+        "buffer": 0.0
+      },
+      "time_cap": null,
+      "review_spacing": 63
+    },
+    {
+      "column": "lab_sma50_both",
+      "launched": {
+        "rule": "sma",
+        "param": 50
+      },
+      "unlaunched": {
+        "rule": "sma",
+        "param": 50,
+        "buffer": 0.0
+      },
+      "time_cap": null,
+      "review_spacing": 63
+    },
+    {
+      "column": "lab_low55_both",
+      "launched": {
+        "rule": "low",
+        "param": 55
+      },
+      "unlaunched": {
+        "rule": "low",
+        "param": 55,
+        "buffer": 0.0
+      },
+      "time_cap": null,
+      "review_spacing": 63
+    }
+  ],
+  "boards": {
+    "whole": {
+      "signal_window": {
+        "first": "2000-01-01",
+        "last": "2012-12-31"
+      },
+      "primary": {
+        "mature": 3802,
+        "still_open": 0,
+        "fair_cost_median": 0.019510311107427014,
+        "fair_cost_mean": 0.020456455483602927,
+        "matched_excess_median": -0.0011250453986914937,
+        "share_above_zero": 0.578642819568648,
+        "launch_share": 0.4095213045765387,
+        "held_sessions_median": 56.0,
+        "held_calendar_days_mean": 76.612309310889,
+        "turns_per_slot_year": 4.764247459489152,
+        "capital_days_return": 0.09745961606790816,
+        "slot_book": {
+          "annualised_return": 0.11190140933758719,
+          "max_drawdown": -0.39427718971611714,
+          "random_order_median": 0.11792435511435007,
+          "trades_taken": 1139,
+          "trades_skipped": 2663
+        },
+        "by_exit_reason": {
+          "delisted": {
+            "count": 11,
+            "fair_cost_median": 0.4047991803278689
+          },
+          "fail_to_launch": {
+            "count": 1121,
+            "fair_cost_median": -0.02221811453617878
+          },
+          "floor_exit": {
+            "count": 1332,
+            "fair_cost_median": 0.08994644997760187
+          },
+          "review_insufficient_data": {
+            "count": 8,
+            "fair_cost_median": 0.16443741636199644
+          },
+          "thesis_break": {
+            "count": 1296,
+            "fair_cost_median": -0.03891197123741175
+          },
+          "time_cap": {
+            "count": 34,
+            "fair_cost_median": 0.6706136506202646
+          }
+        }
+      },
+      "variants": {
+        "lab_trail15_both": {
+          "mature": 3802,
+          "still_open": 0,
+          "fair_cost_median": -0.006279873082869088,
+          "fair_cost_mean": 0.062096613424601356,
+          "matched_excess_median": -0.016702423299342604,
+          "share_above_zero": 0.4857969489742241,
+          "launch_share": 0.5136770120988953,
+          "held_sessions_median": 59.0,
+          "held_calendar_days_mean": 165.9731720147291,
+          "turns_per_slot_year": 2.199150595058872,
+          "capital_days_return": 0.13655980436385232,
+          "slot_book": {
+            "annualised_return": 0.10209238778099605,
+            "max_drawdown": -0.29132203162389225,
+            "random_order_median": 0.10971300211793666,
+            "trades_taken": 720,
+            "trades_skipped": 3082
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 30,
+              "fair_cost_median": 0.48157425738960224
+            },
+            "review_insufficient_data": {
+              "count": 37,
+              "fair_cost_median": 0.11194473972174462
+            },
+            "thesis_break": {
+              "count": 1756,
+              "fair_cost_median": 0.026917562235743986
+            },
+            "trail_exit": {
+              "count": 1979,
+              "fair_cost_median": -0.06268321649413505
+            }
+          },
+          "paired": {
+            "n": 3802,
+            "entry_weeks": 567,
+            "mean_difference_vs_primary": 0.04164015794099843,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.005405167932296348,
+            "t": 7.7037676650516005,
+            "share_variant_better": 0.3603366649132036
+          }
+        },
+        "lab_trail25_both": {
+          "mature": 3802,
+          "still_open": 0,
+          "fair_cost_median": 0.006294132536829592,
+          "fair_cost_mean": 0.08475866689067232,
+          "matched_excess_median": -0.011431458765449725,
+          "share_above_zero": 0.5168332456601789,
+          "launch_share": 0.5578642819568648,
+          "held_sessions_median": 89.0,
+          "held_calendar_days_mean": 239.44029458179907,
+          "turns_per_slot_year": 1.5243883684552788,
+          "capital_days_return": 0.12920512593391645,
+          "slot_book": {
+            "annualised_return": 0.09680434315789821,
+            "max_drawdown": -0.25608032987047624,
+            "random_order_median": 0.10595108114661911,
+            "trades_taken": 466,
+            "trades_skipped": 3336
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 44,
+              "fair_cost_median": 0.48945060117221995
+            },
+            "review_insufficient_data": {
+              "count": 65,
+              "fair_cost_median": 0.09280200308166414
+            },
+            "thesis_break": {
+              "count": 2855,
+              "fair_cost_median": 0.022855227120045563
+            },
+            "trail_exit": {
+              "count": 838,
+              "fair_cost_median": -0.14036057876087604
+            }
+          },
+          "paired": {
+            "n": 3802,
+            "entry_weeks": 567,
+            "mean_difference_vs_primary": 0.06430221140706939,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.007300459785520202,
+            "t": 8.807967346742595,
+            "share_variant_better": 0.3634928984744871
+          }
+        },
+        "lab_sma50_both": {
+          "mature": 3802,
+          "still_open": 0,
+          "fair_cost_median": 0.011715596233084217,
+          "fair_cost_mean": 0.017349862448276666,
+          "matched_excess_median": -0.0013345127306685738,
+          "share_above_zero": 0.5470804839558128,
+          "launch_share": 0.43082588111520254,
+          "held_sessions_median": 50.0,
+          "held_calendar_days_mean": 69.82272488164124,
+          "turns_per_slot_year": 5.227524428740404,
+          "capital_days_return": 0.09069682978365201,
+          "slot_book": {
+            "annualised_return": 0.10733039486074603,
+            "max_drawdown": -0.34686597052713986,
+            "random_order_median": 0.0992035398512241,
+            "trades_taken": 1236,
+            "trades_skipped": 2566
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 6,
+              "fair_cost_median": 0.3474162997078495
+            },
+            "review_insufficient_data": {
+              "count": 8,
+              "fair_cost_median": 0.16443741636199644
+            },
+            "thesis_break": {
+              "count": 1161,
+              "fair_cost_median": -0.032749730220934914
+            },
+            "trend_break": {
+              "count": 2627,
+              "fair_cost_median": 0.03619613890792778
+            }
+          },
+          "paired": {
+            "n": 3802,
+            "entry_weeks": 567,
+            "mean_difference_vs_primary": -0.0031065930353262592,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.0025826460495309957,
+            "t": -1.2028721612434703,
+            "share_variant_better": 0.29773803261441345
+          }
+        },
+        "lab_low55_both": {
+          "mature": 3802,
+          "still_open": 0,
+          "fair_cost_median": 0.0004952600431659714,
+          "fair_cost_mean": 0.03868064560407061,
+          "matched_excess_median": -0.01477905520275248,
+          "share_above_zero": 0.5015781167806418,
+          "launch_share": 0.5092056812204103,
+          "held_sessions_median": 65.0,
+          "held_calendar_days_mean": 124.95397159389795,
+          "turns_per_slot_year": 2.921075619639004,
+          "capital_days_return": 0.11298909082594716,
+          "slot_book": {
+            "annualised_return": 0.08889993776734029,
+            "max_drawdown": -0.35750814387903296,
+            "random_order_median": 0.10827918118419233,
+            "trades_taken": 781,
+            "trades_skipped": 3021
+          },
+          "by_exit_reason": {
+            "channel_low_exit": {
+              "count": 2023,
+              "fair_cost_median": 0.009101541345553136
+            },
+            "delisted": {
+              "count": 20,
+              "fair_cost_median": 0.6364329999022292
+            },
+            "review_insufficient_data": {
+              "count": 30,
+              "fair_cost_median": 0.0525866085263485
+            },
+            "thesis_break": {
+              "count": 1729,
+              "fair_cost_median": -0.012214083843617714
+            }
+          },
+          "paired": {
+            "n": 3802,
+            "entry_weeks": 567,
+            "mean_difference_vs_primary": 0.018224190120467686,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.0036722004038751135,
+            "t": 4.962743890893452,
+            "share_variant_better": 0.27301420305102575
+          }
+        }
+      }
+    },
+    "first_half": {
+      "signal_window": {
+        "first": "2000-01-01",
+        "last": "2006-07-02"
+      },
+      "primary": {
+        "mature": 1921,
+        "still_open": 0,
+        "fair_cost_median": 0.027395754612136003,
+        "fair_cost_mean": 0.034009432559927805,
+        "matched_excess_median": 0.0004409015913262979,
+        "share_above_zero": 0.6199895887558563,
+        "launch_share": 0.43310775637688703,
+        "held_sessions_median": 61.0,
+        "held_calendar_days_mean": 78.79437792816242,
+        "turns_per_slot_year": 4.632310192648186,
+        "capital_days_return": 0.15754224109353446,
+        "slot_book": {
+          "annualised_return": 0.15551491522958605,
+          "max_drawdown": -0.15293475930553402,
+          "random_order_median": 0.13959331149626109,
+          "trades_taken": 598,
+          "trades_skipped": 1323
+        },
+        "by_exit_reason": {
+          "delisted": {
+            "count": 6,
+            "fair_cost_median": 0.3735889212761495
+          },
+          "fail_to_launch": {
+            "count": 626,
+            "fair_cost_median": -0.016733876052729243
+          },
+          "floor_exit": {
+            "count": 701,
+            "fair_cost_median": 0.09258257420941424
+          },
+          "review_insufficient_data": {
+            "count": 7,
+            "fair_cost_median": 0.19094915685542696
+          },
+          "thesis_break": {
+            "count": 563,
+            "fair_cost_median": -0.02084469952734641
+          },
+          "time_cap": {
+            "count": 18,
+            "fair_cost_median": 0.6706136506202646
+          }
+        }
+      },
+      "variants": {
+        "lab_trail15_both": {
+          "mature": 1921,
+          "still_open": 0,
+          "fair_cost_median": 0.016070636005467487,
+          "fair_cost_mean": 0.08201964741833431,
+          "matched_excess_median": -0.022787434326980466,
+          "share_above_zero": 0.547631441957314,
+          "launch_share": 0.5663716814159292,
+          "held_sessions_median": 68.0,
+          "held_calendar_days_mean": 183.71421134825613,
+          "turns_per_slot_year": 1.9867815196293723,
+          "capital_days_return": 0.16295511973726343,
+          "slot_book": {
+            "annualised_return": 0.12088055831407263,
+            "max_drawdown": -0.0844021055777171,
+            "random_order_median": 0.13517997330955067,
+            "trades_taken": 369,
+            "trades_skipped": 1552
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 24,
+              "fair_cost_median": 0.46440430496916874
+            },
+            "review_insufficient_data": {
+              "count": 27,
+              "fair_cost_median": 0.1035936639118456
+            },
+            "thesis_break": {
+              "count": 865,
+              "fair_cost_median": 0.05239664875927358
+            },
+            "trail_exit": {
+              "count": 1005,
+              "fair_cost_median": -0.045143518518518555
+            }
+          },
+          "paired": {
+            "n": 1921,
+            "entry_weeks": 299,
+            "mean_difference_vs_primary": 0.04801021485840652,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.006554081861282635,
+            "t": 7.325238816747234,
+            "share_variant_better": 0.38521603331598125
+          }
+        },
+        "lab_trail25_both": {
+          "mature": 1921,
+          "still_open": 0,
+          "fair_cost_median": 0.04182865583456424,
+          "fair_cost_mean": 0.11953126728168963,
+          "matched_excess_median": -0.012300910974528331,
+          "share_above_zero": 0.5976054138469548,
+          "launch_share": 0.6153045288912025,
+          "held_sessions_median": 115.0,
+          "held_calendar_days_mean": 274.2201978136387,
+          "turns_per_slot_year": 1.3310471034232703,
+          "capital_days_return": 0.15910174708380523,
+          "slot_book": {
+            "annualised_return": 0.12740278663957416,
+            "max_drawdown": -0.08121850557713872,
+            "random_order_median": 0.13463265268573088,
+            "trades_taken": 230,
+            "trades_skipped": 1691
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 36,
+              "fair_cost_median": 0.5141979753601766
+            },
+            "review_insufficient_data": {
+              "count": 40,
+              "fair_cost_median": 0.09914122786472307
+            },
+            "thesis_break": {
+              "count": 1415,
+              "fair_cost_median": 0.06304544182956257
+            },
+            "trail_exit": {
+              "count": 430,
+              "fair_cost_median": -0.11007095602675698
+            }
+          },
+          "paired": {
+            "n": 1921,
+            "entry_weeks": 299,
+            "mean_difference_vs_primary": 0.08552183472176182,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.008621182714161508,
+            "t": 9.919965456860131,
+            "share_variant_better": 0.4305049453409682
+          }
+        },
+        "lab_sma50_both": {
+          "mature": 1921,
+          "still_open": 0,
+          "fair_cost_median": 0.02146983348081416,
+          "fair_cost_mean": 0.030315116038055517,
+          "matched_excess_median": -0.0008586432554170444,
+          "share_above_zero": 0.584070796460177,
+          "launch_share": 0.45757418011452367,
+          "held_sessions_median": 50.0,
+          "held_calendar_days_mean": 71.65226444560125,
+          "turns_per_slot_year": 5.094046961727355,
+          "capital_days_return": 0.1544266247480689,
+          "slot_book": {
+            "annualised_return": 0.14128042011193087,
+            "max_drawdown": -0.1477296033866532,
+            "random_order_median": 0.13249470559194032,
+            "trades_taken": 643,
+            "trades_skipped": 1278
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 4,
+              "fair_cost_median": null
+            },
+            "review_insufficient_data": {
+              "count": 6,
+              "fair_cost_median": 0.19631357519146747
+            },
+            "thesis_break": {
+              "count": 514,
+              "fair_cost_median": -0.01669585098056114
+            },
+            "trend_break": {
+              "count": 1397,
+              "fair_cost_median": 0.03957032798155874
+            }
+          },
+          "paired": {
+            "n": 1921,
+            "entry_weeks": 299,
+            "mean_difference_vs_primary": -0.003694316521872281,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.00423491341351529,
+            "t": -0.8723475927706693,
+            "share_variant_better": 0.30973451327433627
+          }
+        },
+        "lab_low55_both": {
+          "mature": 1921,
+          "still_open": 0,
+          "fair_cost_median": 0.011415130164249391,
+          "fair_cost_mean": 0.0597601617542266,
+          "matched_excess_median": -0.017694171318066783,
+          "share_above_zero": 0.5481520041644976,
+          "launch_share": 0.5507548152004165,
+          "held_sessions_median": 70.0,
+          "held_calendar_days_mean": 133.6444560124935,
+          "turns_per_slot_year": 2.7311271330692435,
+          "capital_days_return": 0.16321259924357498,
+          "slot_book": {
+            "annualised_return": 0.13418268911311793,
+            "max_drawdown": -0.10390706680832806,
+            "random_order_median": 0.14466584104850932,
+            "trades_taken": 390,
+            "trades_skipped": 1531
+          },
+          "by_exit_reason": {
+            "channel_low_exit": {
+              "count": 1098,
+              "fair_cost_median": 0.013107758031940812
+            },
+            "delisted": {
+              "count": 16,
+              "fair_cost_median": 0.7570396994213955
+            },
+            "review_insufficient_data": {
+              "count": 21,
+              "fair_cost_median": 0.05583400605449024
+            },
+            "thesis_break": {
+              "count": 786,
+              "fair_cost_median": 0.007734003846416152
+            }
+          },
+          "paired": {
+            "n": 1921,
+            "entry_weeks": 299,
+            "mean_difference_vs_primary": 0.025750729194298803,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.005352579641654389,
+            "t": 4.8109007092400216,
+            "share_variant_better": 0.30661114003123374
+          }
+        }
+      }
+    },
+    "second_half": {
+      "signal_window": {
+        "first": "2006-07-03",
+        "last": "2012-12-31"
+      },
+      "primary": {
+        "mature": 1881,
+        "still_open": 0,
+        "fair_cost_median": 0.009680149992021662,
+        "fair_cost_mean": 0.006615270494969181,
+        "matched_excess_median": -0.0019769091987407728,
+        "share_above_zero": 0.5364167995746943,
+        "launch_share": 0.3854332801701223,
+        "held_sessions_median": 53.0,
+        "held_calendar_days_mean": 74.38383838383838,
+        "turns_per_slot_year": 4.906979902227051,
+        "capital_days_return": 0.03246099936660938,
+        "slot_book": {
+          "annualised_return": 0.07121184262404512,
+          "max_drawdown": -0.3760892338128238,
+          "random_order_median": 0.07657692123278581,
+          "trades_taken": 549,
+          "trades_skipped": 1332
+        },
+        "by_exit_reason": {
+          "delisted": {
+            "count": 5,
+            "fair_cost_median": 0.4061839155940813
+          },
+          "fail_to_launch": {
+            "count": 495,
+            "fair_cost_median": -0.034140205928755274
+          },
+          "floor_exit": {
+            "count": 631,
+            "fair_cost_median": 0.08722407045009778
+          },
+          "review_insufficient_data": {
+            "count": 1,
+            "fair_cost_median": null
+          },
+          "thesis_break": {
+            "count": 733,
+            "fair_cost_median": -0.05714258239859965
+          },
+          "time_cap": {
+            "count": 16,
+            "fair_cost_median": 0.6556396163386765
+          }
+        }
+      },
+      "variants": {
+        "lab_trail15_both": {
+          "mature": 1881,
+          "still_open": 0,
+          "fair_cost_median": -0.024728203184230357,
+          "fair_cost_mean": 0.04174991044641901,
+          "matched_excess_median": -0.013102200706091194,
+          "share_above_zero": 0.4226475279106858,
+          "launch_share": 0.45986177565124936,
+          "held_sessions_median": 49.0,
+          "held_calendar_days_mean": 147.8548644338118,
+          "turns_per_slot_year": 2.468637074591446,
+          "capital_days_return": 0.10306537678890271,
+          "slot_book": {
+            "annualised_return": 0.07154645382723546,
+            "max_drawdown": -0.3098459258258812,
+            "random_order_median": 0.07010401977382696,
+            "trades_taken": 372,
+            "trades_skipped": 1509
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 6,
+              "fair_cost_median": 0.48157425738960224
+            },
+            "review_insufficient_data": {
+              "count": 10,
+              "fair_cost_median": 0.1366831869152047
+            },
+            "thesis_break": {
+              "count": 891,
+              "fair_cost_median": 0.010689060213366079
+            },
+            "trail_exit": {
+              "count": 974,
+              "fair_cost_median": -0.07948705459222927
+            }
+          },
+          "paired": {
+            "n": 1881,
+            "entry_weeks": 268,
+            "mean_difference_vs_primary": 0.03513463995144982,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.008796184723506526,
+            "t": 3.9943044690225293,
+            "share_variant_better": 0.3349282296650718
+          }
+        },
+        "lab_trail25_both": {
+          "mature": 1881,
+          "still_open": 0,
+          "fair_cost_median": -0.02189791598827745,
+          "fair_cost_mean": 0.04924661726220648,
+          "matched_excess_median": -0.010607343696445878,
+          "share_above_zero": 0.43434343434343436,
+          "launch_share": 0.49920255183413076,
+          "held_sessions_median": 70.0,
+          "held_calendar_days_mean": 203.92078681552366,
+          "turns_per_slot_year": 1.7899107084664017,
+          "capital_days_return": 0.08814704759337003,
+          "slot_book": {
+            "annualised_return": 0.05397964996684457,
+            "max_drawdown": -0.3165950474694925,
+            "random_order_median": 0.05722057723001073,
+            "trades_taken": 275,
+            "trades_skipped": 1606
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 8,
+              "fair_cost_median": 0.4405969721236882
+            },
+            "review_insufficient_data": {
+              "count": 25,
+              "fair_cost_median": 0.042916299957803494
+            },
+            "thesis_break": {
+              "count": 1440,
+              "fair_cost_median": -0.0035288151221761735
+            },
+            "trail_exit": {
+              "count": 408,
+              "fair_cost_median": -0.17027793602214075
+            }
+          },
+          "paired": {
+            "n": 1881,
+            "entry_weeks": 268,
+            "mean_difference_vs_primary": 0.0426313467672373,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.012056078693431652,
+            "t": 3.536087300961593,
+            "share_variant_better": 0.29505582137161085
+          }
+        },
+        "lab_sma50_both": {
+          "mature": 1881,
+          "still_open": 0,
+          "fair_cost_median": 0.0027487401733521967,
+          "fair_cost_mean": 0.004108899053292528,
+          "matched_excess_median": -0.001560352951333388,
+          "share_above_zero": 0.5093035619351409,
+          "launch_share": 0.40350877192982454,
+          "held_sessions_median": 50.0,
+          "held_calendar_days_mean": 67.95427963849016,
+          "turns_per_slot_year": 5.371258468808186,
+          "capital_days_return": 0.02206995883747542,
+          "slot_book": {
+            "annualised_return": 0.056366877828637474,
+            "max_drawdown": -0.3468645664896688,
+            "random_order_median": 0.0617421850197144,
+            "trades_taken": 601,
+            "trades_skipped": 1280
+          },
+          "by_exit_reason": {
+            "delisted": {
+              "count": 2,
+              "fair_cost_median": null
+            },
+            "review_insufficient_data": {
+              "count": 2,
+              "fair_cost_median": null
+            },
+            "thesis_break": {
+              "count": 647,
+              "fair_cost_median": -0.04876244035446481
+            },
+            "trend_break": {
+              "count": 1230,
+              "fair_cost_median": 0.03354026346242539
+            }
+          },
+          "paired": {
+            "n": 1881,
+            "entry_weeks": 268,
+            "mean_difference_vs_primary": -0.002506371441676653,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.002741061514192187,
+            "t": -0.9143798592988895,
+            "share_variant_better": 0.28548644338118023
+          }
+        },
+        "lab_low55_both": {
+          "mature": 1881,
+          "still_open": 0,
+          "fair_cost_median": -0.010981513701609321,
+          "fair_cost_mean": 0.017152867547478565,
+          "matched_excess_median": -0.012582353119110545,
+          "share_above_zero": 0.4540138224348751,
+          "launch_share": 0.46677299308878256,
+          "held_sessions_median": 61.0,
+          "held_calendar_days_mean": 116.07868155236577,
+          "turns_per_slot_year": 3.144418898618693,
+          "capital_days_return": 0.0539358008817948,
+          "slot_book": {
+            "annualised_return": 0.041980624001194844,
+            "max_drawdown": -0.36721896583797187,
+            "random_order_median": 0.05626098492265563,
+            "trades_taken": 399,
+            "trades_skipped": 1482
+          },
+          "by_exit_reason": {
+            "channel_low_exit": {
+              "count": 925,
+              "fair_cost_median": 0.0039123317267740244
+            },
+            "delisted": {
+              "count": 4,
+              "fair_cost_median": null
+            },
+            "review_insufficient_data": {
+              "count": 9,
+              "fair_cost_median": 0.042916299957803494
+            },
+            "thesis_break": {
+              "count": 943,
+              "fair_cost_median": -0.0300187893057407
+            }
+          },
+          "paired": {
+            "n": 1881,
+            "entry_weeks": 268,
+            "mean_difference_vs_primary": 0.010537597052509383,
+            "median_difference_vs_primary": 0.0,
+            "standard_error": 0.004957774900091377,
+            "t": 2.125469039006826,
+            "share_variant_better": 0.23870281765018608
+          }
+        }
+      }
+    }
+  },
+  "choice": {
+    "eligible": [],
+    "pick": null,
+    "failed": {
+      "lab_trail15_both": [
+        "matched_excess_below_primary"
+      ],
+      "lab_trail25_both": [
+        "matched_excess_below_primary"
+      ],
+      "lab_sma50_both": [
+        "paired_mean_not_above_zero_first_half",
+        "capital_days_not_above_primary_first_half",
+        "paired_mean_not_above_zero_second_half",
+        "capital_days_not_above_primary_second_half",
+        "matched_excess_below_primary"
+      ],
+      "lab_low55_both": [
+        "matched_excess_below_primary"
+      ]
+    }
+  }
+}

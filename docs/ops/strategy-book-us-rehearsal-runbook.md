@@ -292,6 +292,20 @@ ftse-strategy-book-rehearsal exit-lab --round 3 \
 
 It writes `docs/data/strategy_book_exit_lab_round3.json` (aggregates only; the privacy guard runs first) and leaves the round 1 and round 2 files and the rehearsal store untouched. Run it before step 7, and before N259's design-pass deadline of 2026-12-07. It refuses once `deleted_at` is stamped. Commit the JSON on its own branch. The ops-monitor info row **Strategy-book exit lab round 3: development-window scores committed** names the choice-rule pick.
 
+**Result (run 2026-11-29, development reproduced, 3,802 mature episodes): no pick.** Every variant's median matched excess was below the primary's. `lab_sma50_both` also failed the paired mean and capital-days return in both halves. This answers N259: on the development window, the trend-break shape does not clear the choice rule.
+
+| Column | Slot book a year | Median fair-cost | Paired mean vs primary (t) | Max drawdown | Mean days held |
+|---|---|---|---|---|---|
+| Primary (sealed) | 11.2% | +2.0% | — | −39% | 77 |
+| `lab_trail15_both` | 10.2% | −0.6% | +4.2 points (7.7) | −29% | 166 |
+| `lab_trail25_both` | 9.7% | +0.6% | +6.4 points (8.8) | −26% | 239 |
+| `lab_sma50_both` | 10.7% | +1.2% | −0.3 points (−1.2) | −35% | 70 |
+| `lab_low55_both` | 8.9% | +0.1% | +1.8 points (5.0) | −36% | 125 |
+
+- The trails let big winners run, so the mean trade and capital-days return rise and drawdown falls. The typical trade is worse, though: about 36% of paired trades beat the primary. Each trade also holds a slot two to three times longer.
+- With about 70% of primary signals already skipped for want of a slot, longer holds cost the 20-slot book more than the bigger winners add. Every variant's slot book trails the primary in the whole window.
+- The 2013–2025 window was not read. Nothing is sealed, and the bench is unchanged.
+
 ## 6f. Slot-count lab (exploratory, before deletion)
 
 **Question (owner, 2026-11-29).** The 20-slot book skipped about 70% of primary signals, and its return matched the median of random signal orders, so which signals got a slot was close to luck. On the whole Trading 212 buy tier the skip share would be higher. Would a wider book give up return? And how much less would its result depend on which signals happened to get in? Taking every signal at a fixed stake earned about what the 20-slot book did (capital-days return 9.7% and 5.4% a year, against 11.1% and 5.5%), and about 60 positions would be open at once.

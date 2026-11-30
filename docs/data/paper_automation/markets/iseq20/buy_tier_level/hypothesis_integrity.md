@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-29T07:03:52.849462+00:00
+Track: `buy_tier_level` · updated 2026-11-30T07:41:50.837719+00:00
 
 ## Portfolio loser feedback
 
@@ -23,7 +23,7 @@ Track: `buy_tier_level` · updated 2026-11-29T07:03:52.849462+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 47%
 
 ### C5H.IR — intact / hold_tolerate (+6.6%)
 - still buy

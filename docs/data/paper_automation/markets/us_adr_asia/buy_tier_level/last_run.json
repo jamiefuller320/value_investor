@@ -1,45 +1,29 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-11-29T07:03:15.590957+00:00",
+    "local_time": "2026-11-30T07:40:57.356267+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-11-29T08:00:00+00:00",
-    "settle_at": "2026-11-29T09:15:00+00:00",
+    "market_open_at": "2026-11-30T08:00:00+00:00",
+    "settle_at": "2026-11-30T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
   "trades": [
     {
-      "id": "0956f74f-57d6-4569-a474-a350d6bc1938",
+      "id": "1c79b624-4531-454b-894f-b9337a298181",
       "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
-      "acted_at": "2026-11-29T07:03:15.590957+00:00",
+      "acted_at": "2026-11-30T07:40:57.356267+00:00",
       "ticker": "SONY",
       "side": "buy",
       "sizing_mode": "cash",
-      "shares": 0.019273,
+      "shares": 0.584504,
       "price": 27.97,
-      "gross": 0.54,
-      "cost": 0.0,
-      "net_cash": -0.54,
+      "gross": 16.35,
+      "cost": 0.03,
+      "net_cash": -16.38,
       "note": "Automated buy",
       "name": "Sony Group Corporation"
-    },
-    {
-      "id": "f7c3e6a4-de12-48d6-99e2-0f02b5899a53",
-      "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
-      "acted_at": "2026-11-29T07:03:15.590957+00:00",
-      "ticker": "WIT",
-      "side": "sell",
-      "sizing_mode": "cash",
-      "shares": 7.430273,
-      "price": 2.21,
-      "gross": 16.42,
-      "cost": 0.03,
-      "net_cash": 16.39,
-      "note": "Automated trim",
-      "name": "Wipro Limited",
-      "avg_cost_at_exit": 2.02
     }
   ],
   "plan": {
@@ -55,8 +39,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1297.17,
-    "cash": 16.39,
+    "nav": 1297.14,
+    "cash": 0.01,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -68,7 +52,7 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 648.58,
+    "target_sleeve_value": 648.57,
     "targets": [
       {
         "ticker": "SONY",
@@ -88,34 +72,32 @@
     "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
+    "anticipated_buys": [],
+    "anticipated_holds": [
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "SONY",
         "name": "Sony Group Corporation",
-        "reason": "Top-up to equal weight",
-        "value": 16.38,
-        "price": 27.97,
-        "target_value": 648.58,
+        "reason": "Already near equal-weight target",
+        "value": 648.55,
+        "target_value": 648.57,
         "conviction_score": 0.7042,
         "signal": "buy"
-      }
-    ],
-    "anticipated_holds": [
+      },
       {
         "action": "hold",
         "ticker": "WIT",
         "name": "Wipro Limited",
         "reason": "Already near equal-weight target",
         "value": 648.57,
-        "target_value": 648.58,
+        "target_value": 648.57,
         "conviction_score": 0.5833,
         "signal": "strong_buy"
       }
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 2 equal-weight sleeve(s); deploy cash into 1 buy(s); leave 1 near-target holding(s)."
+    "summary": "Next rebalance would target 2 equal-weight sleeve(s); leave 2 near-target holding(s)."
   },
   "alerts": [
     {
@@ -156,7 +138,7 @@
       "id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
       "created_at": "2026-10-02T14:18:46.267801+00:00"
     },
-    "cash": 16.39,
+    "cash": 0.01,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -173,8 +155,8 @@
       },
       "SONY": {
         "ticker": "SONY",
-        "shares": 22.603005,
-        "avg_cost": 27.2906,
+        "shares": 23.187509,
+        "avg_cost": 27.3077,
         "name": "Sony Group Corporation",
         "sector": "Technology",
         "currency": "USD",
@@ -887,6 +869,21 @@
         "note": "Automated trim",
         "name": "Wipro Limited",
         "avg_cost_at_exit": 2.02
+      },
+      {
+        "id": "1c79b624-4531-454b-894f-b9337a298181",
+        "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
+        "acted_at": "2026-11-30T07:40:57.356267+00:00",
+        "ticker": "SONY",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.584504,
+        "price": 27.97,
+        "gross": 16.35,
+        "cost": 0.03,
+        "net_cash": -16.38,
+        "note": "Automated buy",
+        "name": "Sony Group Corporation"
       }
     ],
     "equity_curve": [
@@ -1780,9 +1777,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-11-30T07:40:57.356267+00:00",
+        "portfolio_value": 992.09,
+        "cash": 0.01,
+        "contributed_capital": 1000.0,
+        "positions": 2,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "USD": 0.76483
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-11-29T07:03:15.590957+00:00",
+    "last_mark_at": "2026-11-30T07:40:57.356267+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -1790,12 +1804,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (2 trade(s)).",
+  "note": "Rebalanced after open settle (1 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "us_adr_asia",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:03:15.652996+00:00",
+    "generated_at": "2026-11-30T07:40:57.423858+00:00",
     "observe_only": true,
     "open_count": 7,
     "closed_count": 0,
@@ -1874,7 +1888,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:03:15.654276+00:00",
+    "generated_at": "2026-11-30T07:40:57.425026+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -1963,11 +1977,11 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 1
+      "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 2
+      "swap_rotations": 0
     }
   },
   "hypothesis_integrity": {
@@ -1975,8 +1989,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-11-29T07:03:15.656063+00:00",
-    "as_of": "2026-11-29T07:03:15.590957+00:00",
+    "updated_at": "2026-11-30T07:40:57.426718+00:00",
+    "as_of": "2026-11-30T07:40:57.356267+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2033,9 +2047,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0249,
+        "unrealized_pct": 0.0243,
         "mark": 27.97,
-        "avg_cost": 27.2906,
+        "avg_cost": 27.3077,
         "signal": "buy",
         "timing_signal": "neutral",
         "conviction_score": 0.7042,
@@ -2114,7 +2128,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:03:15.658231+00:00",
+    "generated_at": "2026-11-30T07:40:57.428762+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2188,7 +2202,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-11-29T07:03:15.662238+00:00",
+    "generated_at": "2026-11-30T07:40:57.432460+00:00",
     "open_count": 2,
     "closed_count": 7,
     "scored_count": 3,
@@ -2254,7 +2268,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:03:15.590957+00:00",
+    "generated_at": "2026-11-30T07:40:57.356267+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2311,7 +2325,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-11-29T07:03:15.590957+00:00",
+    "generated_at": "2026-11-30T07:40:57.356267+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2342,10 +2356,9 @@
         "algo_reason": "Automated buy",
         "shadow_verdict": "agree",
         "reasons": [
-          "Effective screen signal is buy with still_buyish true at decision time.",
-          "Conviction rank 1 with rank_drop 0 versus entry rank 1 \u2014 no deterioration versus hold gate.",
-          "Research verdict accumulate with overlay_bound true; conviction_score 0.7042 supports inclusion in buyish cohort.",
-          "Automated buy aligns with top-ranked buyish candidate; no cited overlay or FCF basis flag blocking entry."
+          "screen_signal buy with conviction_rank 1 and entry_rank 1; rank_drop 0 is below the hold gate threshold, so no rank-based reason to veto a buy.",
+          "still_buyish true with research_verdict accumulate and conviction_score 0.7042 supports staying in the buyish cohort rather than abstaining.",
+          "overlay_bound true with fcf_basis_overlay false; evidence does not flag overlay/capacity issues that would contradict an automated buy."
         ],
         "evidence": [
           {
@@ -2413,8 +2426,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-11-29T07:03:15.590957+00:00",
-        "proposal_id": "buy_tier_level:SONY:buy:2026-11-29T07:03:15.590957+00:00",
+        "logged_at": "2026-11-30T07:40:57.356267+00:00",
+        "proposal_id": "buy_tier_level:SONY:buy:2026-11-30T07:40:57.356267+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2453,7 +2466,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-11-29T07:03:15.590957+00:00",
+      "generated_at": "2026-11-30T07:40:57.356267+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -2488,7 +2501,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-11-29T07:03:21.105347+00:00",
+  "generated_at": "2026-11-30T07:41:03.236487+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

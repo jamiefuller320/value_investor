@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-11-29T07:02:19.360011+00:00",
+  "updated_at": "2026-11-30T07:39:18.664503+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level:KHC:2026-09-17T20:46:47.721135-04:00",
@@ -3361,7 +3361,7 @@
       "ticker": "STX",
       "name": "Seagate Technology Holdings plc",
       "started_at": "2026-11-16T02:26:37.796858-05:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak",
         "signal_downgrade"
@@ -3402,9 +3402,9 @@
       "peak_unrealized_pct": 0.1453,
       "trough_unrealized_pct": -0.0092,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-11-30T02:39:18.582242-05:00",
+      "linked_sell_trade_id": "bdd87b55-c6b5-4424-9afd-6489b39c993f"
     },
     {
       "episode_id": "buy_tier_level:PYPL:2026-11-17T02:30:24.779302-05:00",
@@ -5049,6 +5049,13 @@
           "avg_sell_return": 0.0355,
           "avg_buy_return": 0.0214,
           "replacement_delta": -0.0141
+        },
+        {
+          "scored_at": "2026-11-30T02:39:18.582242-05:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0463,
+          "avg_buy_return": 0.0383,
+          "replacement_delta": -0.008
         }
       ],
       "sell_returns_since_rotation": {
@@ -6133,7 +6140,15 @@
           "cost": 0.02
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-11-30T02:39:18.582242-05:00",
+          "days_after": 7,
+          "avg_sell_return": 0.0776,
+          "avg_buy_return": 0.0561,
+          "replacement_delta": -0.0215
+        }
+      ],
       "sell_returns_since_rotation": {
         "REGN": 0.0776
       },
@@ -6322,7 +6337,65 @@
       },
       "verdict": null,
       "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-11-30T02:39:18.582242-05:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-11-30T02:39:18.582242-05:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "STX",
+          "price": 509.66,
+          "shares": 0.060782,
+          "gross": 30.98,
+          "cost": 0.05,
+          "avg_cost_at_exit": 461.2563,
+          "realized_pct": 0.1049,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.1049
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "NXPI",
+          "price": 253.19,
+          "shares": 0.102988,
+          "gross": 26.08,
+          "cost": 0.05
+        },
+        {
+          "ticker": "AMAT",
+          "price": 322.04,
+          "shares": 0.014888,
+          "gross": 4.79,
+          "cost": 0.01
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "STX": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "NXPI": 0.0,
+        "AMAT": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-11-29T02:02:19.277517-05:00"
+  "hypothesis_outcome_link_updated_at": "2026-11-30T02:39:18.582242-05:00"
 }

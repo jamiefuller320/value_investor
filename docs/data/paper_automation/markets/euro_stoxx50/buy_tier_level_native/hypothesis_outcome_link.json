@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-11-29T07:02:13.125199+00:00",
+  "generated_at": "2026-11-30T07:39:11.772686+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 13,
+    "closed_total": 14,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 10,
+    "open_with_thesis": 9,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 10,
-        "recovery_rate": 0.8,
-        "sold_underwater_rate": 0.2,
-        "mean_peak_unrealized_pct": 0.1052,
-        "mean_trough_unrealized_pct": 0.0421,
+        "closed_count": 11,
+        "recovery_rate": 0.8182,
+        "sold_underwater_rate": 0.1818,
+        "mean_peak_unrealized_pct": 0.102,
+        "mean_trough_unrealized_pct": 0.0407,
         "outcome_labels": {
-          "recovered": 8,
+          "recovered": 9,
           "sold_underwater": 2
         }
       },
@@ -63,7 +63,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 13,
+    "hold_closed_with_thesis": 14,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -1172,7 +1172,7 @@
       "ticker": "PRX.AS",
       "name": "Prosus N.V.",
       "started_at": "2026-11-26T08:37:16.541653+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -1206,9 +1206,9 @@
       "peak_unrealized_pct": 0.07,
       "trough_unrealized_pct": 0.026,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-11-30T08:39:11.752633+01:00",
+      "linked_sell_trade_id": "5ed73ee2-1514-4e33-a57f-9039c06335af"
     },
     {
       "episode_id": "buy_tier_level_native:IFX.DE:2026-11-26T08:37:16.541653+01:00",
@@ -2233,6 +2233,13 @@
           "avg_sell_return": 0.0042,
           "avg_buy_return": 0.0304,
           "replacement_delta": 0.0262
+        },
+        {
+          "scored_at": "2026-11-30T08:39:11.752633+01:00",
+          "days_after": 28,
+          "avg_sell_return": 0.004,
+          "avg_buy_return": 0.0376,
+          "replacement_delta": 0.0335
         }
       ],
       "sell_returns_since_rotation": {
@@ -3213,6 +3220,88 @@
         "AD.AS": 0.0,
         "ENI.MI": 0.0,
         "DTE.DE": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-11-30T08:39:11.752633+01:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-11-30T08:39:11.752633+01:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "PRX.AS",
+          "price": 31.325,
+          "shares": 3.356349,
+          "gross": 105.14,
+          "cost": 0.03,
+          "avg_cost_at_exit": 29.275,
+          "realized_pct": 0.07,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.07
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "DTE.DE",
+          "price": 27.32,
+          "shares": 0.534605,
+          "gross": 14.61,
+          "cost": 0.0
+        },
+        {
+          "ticker": "SGO.PA",
+          "price": 74.54,
+          "shares": 0.288803,
+          "gross": 21.53,
+          "cost": 0.01
+        },
+        {
+          "ticker": "SAN.PA",
+          "price": 97.65,
+          "shares": 0.256041,
+          "gross": 25.0,
+          "cost": 0.01
+        },
+        {
+          "ticker": "DHL.DE",
+          "price": 57.5,
+          "shares": 0.381957,
+          "gross": 21.96,
+          "cost": 0.01
+        },
+        {
+          "ticker": "MC.PA",
+          "price": 400.95,
+          "shares": 0.054838,
+          "gross": 21.99,
+          "cost": 0.01
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "PRX.AS": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "DTE.DE": 0.0,
+        "SGO.PA": 0.0,
+        "SAN.PA": 0.0,
+        "DHL.DE": 0.0,
+        "MC.PA": 0.0
       },
       "verdict": null,
       "closed_at": null
