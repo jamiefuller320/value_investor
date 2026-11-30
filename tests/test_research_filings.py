@@ -1601,6 +1601,72 @@ def test_eng_20261125_05_apply_cashflow_fallback_reads_ifrs_rows_from_annual_jso
     assert enriched["cashflow_metrics"]["operating_cashflow"] == pytest.approx(90_762_000.0)
 
 
+def test_eng_20261129_02_fetch_backfills_ocf_before_quality_models(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261129-02): CompanyMetrics OCF from financials_annual before model scoring."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+    from value_investor.models.piotroski import PiotroskiFScoreModel
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "ME Group International plc",
+                "marketCap": 2_000_000_000.0,
+                "netIncomeToCommon": 56_572_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000_000.0)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    assert getattr(fetch_mod.fetch_company_metrics, "_cashflow_fallback_installed", False)
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    row = metrics.to_dict()
+    row["net_income"] = 56_572_000.0
+    result = PiotroskiFScoreModel().evaluate(row)
+    components = (result.details or {}).get("components") or []
+    assert any(
+        c.get("name") == "positive operating cash flow" and c.get("passed") for c in components
+    )
+
+
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
     cashflow_df = pd.DataFrame(
         {"2024": [90_800_000.0, 55_000_000.0]},
@@ -19385,3 +19451,84 @@ def test_eng_20261110_08_bgeo_l_refetch_resolves_investegate_lse_pdf(tmp_path, m
     saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
     assert saved["filings"][0]["has_body"] is True
     assert lse_pdf in str(saved["filings"][0].get("url") or "")
+
+
+def test_eng_20261129_05_body_lag_ingest_body_refresh_below_threshold(tmp_path: Path):
+    """eng-20261129-05: weak memo rememos when ingest adds bodies below body_lag threshold."""
+    from value_investor.research.filings import body_lag_rememo_gate
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    rows = []
+    for i in range(10):
+        rows.append(
+            {
+                "id": f"row_{i}",
+                "source": "ir_allowlist",
+                "period": "annual",
+                "has_body": True,
+                "url": f"https://example.com/doc{i}.pdf",
+            }
+        )
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": rows, "summary": {"total": 10, "with_body": 10}}),
+        encoding="utf-8",
+    )
+    gate = body_lag_rememo_gate(
+        grade="adequate",
+        memo_bodies=8,
+        memo_filings_total=8,
+        filings_dir=filings_dir,
+        body_lag_threshold=10,
+    )
+    assert gate["eligible"] is True
+    assert gate["reason"] == "stale_adequate_grade_ingest_body_refresh_10_was_8"
+    assert gate["indexed_without_body"] == 0
+
+
+def test_eng_20261129_05_library_rememo_reconciles_fresh_memo_index_gap(tmp_path: Path):
+    """eng-20261129-05: Sunday rememo list uses index penetration, not summary-only body lag."""
+    import value_investor.research.filings  # noqa: F401 — install_library_rememo_reconciliation
+    from value_investor.research import market_store
+    from value_investor.research.document import ResearchDocument
+    from value_investor.storage import write_json
+
+    root = tmp_path / "library"
+    research = root / "markets" / "euro_depth" / "screen" / "research"
+    ticker_dir = research / "GAP.DE"
+    (ticker_dir / "sources" / "filings").mkdir(parents=True)
+    write_json(
+        ticker_dir / "research.json",
+        ResearchDocument(
+            ticker="GAP.DE",
+            name="Gap Corp",
+            signal="buy",
+            version=1,
+            created_at="2026-07-01T00:00:00+00:00",
+            updated_at="2026-07-01T00:00:00+00:00",
+            mode="initial",
+            research_verdict="accumulate",
+            research_confidence=0.7,
+            memo_quality={
+                "grade": "adequate",
+                "filings_with_body": 8,
+                "filings_total": 8,
+            },
+            source_counts={"filings_with_body": 8, "filings_total": 8},
+        ).to_dict(),
+        compact=True,
+    )
+    rows = [{"id": f"r{i}", "has_body": i < 8, "period": "other"} for i in range(30)]
+    write_json(
+        ticker_dir / "sources" / "filings" / "filings_index.json",
+        {"filings": rows, "summary": {"total": 30, "with_body": 8}},
+        compact=True,
+    )
+
+    eligible = market_store.library_rememo_eligible_tickers(
+        root,
+        tickers=["GAP.DE"],
+        market_id="euro_depth",
+        body_lag_threshold=10,
+    )
+    assert eligible["GAP.DE"] == "stale_adequate_grade_index_body_gap_8_of_30"

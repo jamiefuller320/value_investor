@@ -23,6 +23,7 @@ from value_investor.research.filings import (
 from value_investor.research.ingest import (
     fetch_google_news_rss,
     fetch_google_news_rss_query,
+    install_fetch_cashflow_fallback,
     merge_news_articles,
 )
 from value_investor.storage import (
@@ -33,6 +34,7 @@ from value_investor.storage import (
 )
 
 register_enhanced_ch_body_fetch()
+install_fetch_cashflow_fallback()
 
 logger = logging.getLogger(__name__)
 

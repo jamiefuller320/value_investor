@@ -26,6 +26,7 @@ from value_investor.research.filings import (
     refetch_euro_filings_primary_bodies,
     refetch_ir_presentation_sources,
     refetch_uk_primary_filing_bodies,
+    refresh_sources_yahoo_cashflow_metrics,
     sanitize_filings_index,
     thin_zero_body_memo_needs_ingest,
 )
@@ -1528,6 +1529,10 @@ def _execute_ingest_improvement_pass(
                 company_name=target.name,
                 ticker=target.ticker,
             )
+            yahoo_cashflow_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=target.ticker,
+                sources_dir=sources_dir,
+            )
             after_inventory = inspect_local_sources(sources_dir)
             after = int(
                 (after_inventory.get("filings_summary") or {}).get("with_body")
@@ -1582,6 +1587,7 @@ def _execute_ingest_improvement_pass(
                     "screen_run_manifest": screen_run_manifest,
                     "alternate_sources": alternate,
                     "deepen": deepen,
+                    "yahoo_cashflow_metrics_refresh": yahoo_cashflow_refresh,
                 }
             )
         except TickerBudgetExceeded as exc:
