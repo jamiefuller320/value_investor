@@ -1,13 +1,13 @@
 # Telecom Italia S.p.A. (TIT.MI) — Research memo
 
-_Version 1 · Updated 2026-11-26T07:19:35.086733+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-11-30T01:39:00.874932+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
 Verdict: caution
-Risk: high
-Confidence: 0.38
-Rationale: The quantitative buy leans on FCF Yield (16.2%) using screen TTM FCF (~USD 1.8bn/key metric vs Yahoo FY2025 FCF USD 37m and TTM USD 527m); with zero filing bodies, leverage, weak liquidity and 0% screen yield weaken filing support for th...
-RiskTags: leverage, governance, regulatory, litigation, liquidity, competitive
+Risk: medium
+Confidence: 0.58
+Rationale: FY2025 filings support deleveraging (~2.1× adj. net debt/EBITDA) and a return to parent profit (€297m), but Yahoo/screen FY25 FCF (€37m) is far below TIM equity FCF (€1,120m) and net operating FCF fell to €352m (2024: €1,198m), weakening...
+RiskTags: leverage, governance, regulatory, competitive, accounting
