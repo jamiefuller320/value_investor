@@ -106,6 +106,37 @@ def _fcf_bundle_from_row(
     return _hydrate_fcf_bundle_from_basis_registry(bundle)
 
 
+def fcf_bundle_for_dividend_overlay_row(
+    row: pd.Series | dict[str, Any] | None,
+    *,
+    ticker: str = "",
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Reconciled FCF bundle for dividend-family overlays and export enforcement."""
+    series = _row_as_series(row)
+    ticker = ticker or str(series.get("ticker") or "").strip().upper()
+    return _fcf_bundle_from_row(series, ticker=ticker, output_dir=output_dir)
+
+
+def resolve_dividend_overlay_free_cashflow(
+    row: pd.Series | dict[str, Any] | None,
+    *,
+    output_dir: Path | None = None,
+) -> float | None:
+    """Filing-aligned primary FCF for dividend overlays when screen TTM diverges."""
+    from value_investor.scoring.fcf import (
+        overlay_free_cashflow_from_bundle,
+        resolve_free_cashflow,
+    )
+
+    series = _row_as_series(row)
+    bundle = fcf_bundle_for_dividend_overlay_row(series, output_dir=output_dir)
+    primary = overlay_free_cashflow_from_bundle(series, bundle)
+    if primary is not None:
+        return primary
+    return resolve_free_cashflow(series)
+
+
 def dividend_yield_family_fcf_basis_suppressed(
     *,
     ticker: str = "",

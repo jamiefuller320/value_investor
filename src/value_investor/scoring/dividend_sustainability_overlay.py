@@ -10,9 +10,10 @@ import pandas as pd
 from value_investor.scoring.cash_conversion_overlay import dividend_screen_passed
 from value_investor.scoring.dividend_yield_overlay import (
     dividend_yield_family_fcf_basis_suppressed,
+    fcf_bundle_for_dividend_overlay_row,
     high_dividend_screen_passed,
+    resolve_dividend_overlay_free_cashflow,
 )
-from value_investor.scoring.fcf import resolve_free_cashflow
 from value_investor.scoring.healthcare_overlay import piotroski_score_for_ticker
 
 STATUTORY_DIVIDEND_COVERAGE_MAX = 1.05
@@ -46,9 +47,17 @@ def resolve_statutory_dividend_coverage_for_overlay(
     capital_expenditure: float | None = None,
     dividends_paid: float | None = None,
     free_cashflow: float | None = None,
+    filing_aligned: float | None = None,
+    screen_ttm: float | None = None,
+    divergence_flagged: bool = False,
+    fcf_definition_divergence: bool = False,
 ) -> float | None:
     """Statutory OCF−CapEx dividend cover (never management/company-adjusted FCF)."""
-    from value_investor.scoring.fcf import fcf_dividend_coverage, filing_aligned_fcf
+    from value_investor.scoring.fcf import (
+        fcf_dividend_coverage,
+        fcf_filing_screen_mismatch,
+        filing_aligned_fcf,
+    )
 
     if (
         operating_cashflow is not None
@@ -63,16 +72,29 @@ def resolve_statutory_dividend_coverage_for_overlay(
         computed = fcf_dividend_coverage(statutory_fcf, dividends_paid)
         if computed is not None and not (isinstance(computed, float) and pd.isna(computed)):
             return float(computed)
-    if fcf_dividend_coverage_net is not None and not (
-        isinstance(fcf_dividend_coverage_net, float) and pd.isna(fcf_dividend_coverage_net)
-    ):
-        return float(fcf_dividend_coverage_net)
-    statutory_fcf = filing_aligned_fcf(
+    filing_screen_mismatch = fcf_filing_screen_mismatch(
+        filing_aligned=filing_aligned,
+        screen_ttm=screen_ttm,
+        divergence_flagged=divergence_flagged,
+    )
+    overlay_fcf = filing_aligned_fcf(
         operating_cashflow,
         capital_expenditure,
         free_cashflow=free_cashflow,
     )
-    return fcf_dividend_coverage(statutory_fcf, dividends_paid)
+    if (
+        (filing_screen_mismatch or fcf_definition_divergence)
+        and overlay_fcf is not None
+        and dividends_paid is not None
+    ):
+        computed = fcf_dividend_coverage(overlay_fcf, dividends_paid)
+        if computed is not None and not (isinstance(computed, float) and pd.isna(computed)):
+            return float(computed)
+    if fcf_dividend_coverage_net is not None and not (
+        isinstance(fcf_dividend_coverage_net, float) and pd.isna(fcf_dividend_coverage_net)
+    ):
+        return float(fcf_dividend_coverage_net)
+    return fcf_dividend_coverage(overlay_fcf, dividends_paid)
 
 
 def _float_coverage(fcf_dividend_coverage_net: float | None) -> float | None:
@@ -175,6 +197,31 @@ def interim_dividend_cut_flagged(
     return float(interim_dividend_cut_pct) > 0
 
 
+def _dividend_fcf_bundle_overlay_kwargs(
+    row: pd.Series | dict[str, Any] | None,
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    series = _row_as_series(row)
+    bundle = fcf_bundle_for_dividend_overlay_row(series, output_dir=output_dir)
+    from value_investor.scoring.fcf import _float_or_none, screen_ttm_from_row
+
+    filing_aligned = _float_or_none(bundle.get("filing_aligned"))
+    if filing_aligned is None:
+        filing_aligned = _float_or_none(series.get("free_cashflow"))
+    screen_ttm = bundle.get("screen_ttm")
+    if screen_ttm is None:
+        screen_ttm = screen_ttm_from_row(series)
+    return {
+        "filing_aligned": filing_aligned,
+        "screen_ttm": screen_ttm,
+        "divergence_flagged": bool(bundle.get("divergence_flagged"))
+        or bool(bundle.get("fcf_divergence_flagged")),
+        "fcf_definition_divergence": bool(bundle.get("fcf_definition_divergence"))
+        or bool(series.get("fcf_definition_divergence")),
+    }
+
+
 def dividend_sustainability_overlay_triggered(
     *,
     ticker_models: pd.DataFrame,
@@ -183,6 +230,10 @@ def dividend_sustainability_overlay_triggered(
     capital_expenditure: float | None = None,
     dividends_paid: float | None = None,
     free_cashflow: float | None = None,
+    filing_aligned: float | None = None,
+    screen_ttm: float | None = None,
+    divergence_flagged: bool = False,
+    fcf_definition_divergence: bool = False,
 ) -> bool:
     """Dividend family passes with statutory cover ≤1.05× and weak Piotroski (ITV pattern)."""
     if not dividend_screen_passed(ticker_models):
@@ -193,6 +244,10 @@ def dividend_sustainability_overlay_triggered(
         capital_expenditure=capital_expenditure,
         dividends_paid=dividends_paid,
         free_cashflow=free_cashflow,
+        filing_aligned=filing_aligned,
+        screen_ttm=screen_ttm,
+        divergence_flagged=divergence_flagged,
+        fcf_definition_divergence=fcf_definition_divergence,
     )
     if statutory_cover is None or statutory_cover > STATUTORY_DIVIDEND_COVERAGE_MAX:
         return False
@@ -418,6 +473,10 @@ def apply_dividend_sustainability_overlay_to_signal(
     capital_expenditure: float | None = None,
     dividends_paid: float | None = None,
     free_cashflow: float | None = None,
+    filing_aligned: float | None = None,
+    screen_ttm: float | None = None,
+    divergence_flagged: bool = False,
+    fcf_definition_divergence: bool = False,
     interim_dividend_cut_pct: float | None = None,
     conviction_score: float,
     adjusted_signal: str | None = None,
@@ -436,6 +495,10 @@ def apply_dividend_sustainability_overlay_to_signal(
         capital_expenditure=capital_expenditure,
         dividends_paid=dividends_paid,
         free_cashflow=free_cashflow,
+        filing_aligned=filing_aligned,
+        screen_ttm=screen_ttm,
+        divergence_flagged=divergence_flagged,
+        fcf_definition_divergence=fcf_definition_divergence,
     )
     if not triggered:
         return False, cut_flagged, base_adjusted, base_conviction
@@ -446,6 +509,37 @@ def apply_dividend_sustainability_overlay_to_signal(
         _more_conservative_signal(base_adjusted, capped_signal),
         cap_conviction_for_dividend_sustainability_overlay(base_conviction),
     )
+
+
+def enforce_filing_aligned_dividend_coverage_in_snapshot(
+    snapshot: dict[str, Any],
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Recompute statutory net dividend cover when screen TTM diverges from filing FCF."""
+    from value_investor.scoring.fcf import (
+        _float_or_none,
+        fcf_dividend_coverage,
+        fcf_filing_screen_mismatch,
+    )
+
+    updated = dict(snapshot)
+    bundle_kwargs = _dividend_fcf_bundle_overlay_kwargs(updated, output_dir=output_dir)
+    if not fcf_filing_screen_mismatch(
+        filing_aligned=bundle_kwargs.get("filing_aligned"),
+        screen_ttm=bundle_kwargs.get("screen_ttm"),
+        divergence_flagged=bool(bundle_kwargs.get("divergence_flagged")),
+    ) and not bool(bundle_kwargs.get("fcf_definition_divergence")):
+        return updated
+    overlay_fcf = resolve_dividend_overlay_free_cashflow(updated, output_dir=output_dir)
+    dividends_paid = _float_or_none(updated.get("dividends_paid"))
+    if overlay_fcf is None or dividends_paid is None:
+        return updated
+    recomputed = fcf_dividend_coverage(overlay_fcf, dividends_paid)
+    if recomputed is None or (isinstance(recomputed, float) and pd.isna(recomputed)):
+        return updated
+    updated["fcf_dividend_coverage_net"] = float(recomputed)
+    return updated
 
 
 def apply_dividend_sustainability_export_enforcement(
@@ -460,6 +554,10 @@ def apply_dividend_sustainability_export_enforcement(
     capital_expenditure: float | None = None,
     dividends_paid: float | None = None,
     free_cashflow: float | None = None,
+    filing_aligned: float | None = None,
+    screen_ttm: float | None = None,
+    divergence_flagged: bool = False,
+    fcf_definition_divergence: bool = False,
     interim_dividend_cut_pct: float | None = None,
     research_verdict: str | None = None,
 ) -> tuple[bool, bool, str, float]:
@@ -492,6 +590,10 @@ def apply_dividend_sustainability_export_enforcement(
         capital_expenditure=capital_expenditure,
         dividends_paid=dividends_paid,
         free_cashflow=free_cashflow,
+        filing_aligned=filing_aligned,
+        screen_ttm=screen_ttm,
+        divergence_flagged=divergence_flagged,
+        fcf_definition_divergence=fcf_definition_divergence,
         interim_dividend_cut_pct=interim_dividend_cut_pct,
         conviction_score=conviction_score,
         adjusted_signal=adjusted_signal,
@@ -573,6 +675,7 @@ def enrich_signals_with_dividend_sustainability_overlay(
             else None
         )
 
+        bundle_kwargs = _dividend_fcf_bundle_overlay_kwargs(row, output_dir=output_dir)
         triggered, cut_flagged, new_adjusted, new_conviction = (
             apply_dividend_sustainability_overlay_to_signal(
                 str(row.get("signal") or "hold"),
@@ -581,7 +684,11 @@ def enrich_signals_with_dividend_sustainability_overlay(
                 operating_cashflow=operating_cashflow,
                 capital_expenditure=capital_expenditure,
                 dividends_paid=dividends_paid,
-                free_cashflow=resolve_free_cashflow(row),
+                free_cashflow=resolve_dividend_overlay_free_cashflow(row, output_dir=output_dir),
+                filing_aligned=bundle_kwargs.get("filing_aligned"),
+                screen_ttm=bundle_kwargs.get("screen_ttm"),
+                divergence_flagged=bool(bundle_kwargs.get("divergence_flagged")),
+                fcf_definition_divergence=bool(bundle_kwargs.get("fcf_definition_divergence")),
                 interim_dividend_cut_pct=interim_dividend_cut_pct,
                 conviction_score=float(row.get("conviction_score") or 0.0),
                 adjusted_signal=existing_adjusted,
