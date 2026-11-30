@@ -755,6 +755,14 @@
           "doc_anchor": "6f-slot-count-lab-exploratory-before-deletion"
         },
         {
+          "id": "adhoc-strategy-sizing-lab",
+          "title": "Run the sizing lab on the US data before it is deleted",
+          "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
+          "doc_anchor": "6g-sizing-lab-exploratory-before-deletion"
+        },
+        {
           "id": "adhoc-observe-instrument-freeze",
           "title": "Decide which observe instruments to freeze",
           "summary": "Decided by the owner 2026-11-29. The super book's lab book (cue_consumer_mft) and the parallel timing lenses (L652) are frozen with their history (docs/data/observe_instrument_freezes.json). N201 and N206 keep running, are left out of the post-sale review queue, and report their closed-episode results to the strategy-book version review. Spawn, novelty and cull (N223, N226, N227) stay queued until two version reviews are complete. Keep as reference; do not unfreeze.",

@@ -337,6 +337,56 @@ git push -u origin cursor/slot-count-lab-results
 
 It walks both windows once, like the ranking lab (similar run time and memory; `--batch-size` works the same way). It prints one row per window and slot count, then the choice rule's result, and writes `docs/data/strategy_book_slot_count_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
 
+## 6g. Sizing lab (exploratory, before deletion)
+
+**Question (owner, 2026-11-30).** The slot-count lab showed that wider books lose return in two ways. About a third of the loss is idle cash. The larger part is that the extra trades, which arrive in bursts, earn less. The owner asked whether dynamic sizing would do better, with idle cash held in a tracker. Dynamic sizing here means each trade is at most a share of the book and at most a share of the cash still free, with a minimum trade size. Capping a trade at a share of free cash also makes later trades in a burst smaller.
+
+The lab replays the primary's own mature episodes in both windows under ten columns fixed before the first run (`SIZING_RULES` in `src/value_investor/strategy_book_sizing_lab.py`). Episodes, exits and fair-cost returns are unchanged. Each rule runs twice: with idle cash at zero, and with idle cash in the tracker (the `_tracker` columns).
+
+| Column | Rule |
+|---|---|
+| `slots20` | Registered book: 20 slots, NAV ÷ 20 a trade |
+| `slots60` | 60 slots, NAV ÷ 60 a trade |
+| `dyn5_25` | At most 5% of the book and 25% of free cash a trade; skip below 1% of the book; no slot cap |
+| `dyn5_10` | At most 5% of the book and 10% of free cash a trade; skip below 1% |
+| `dyn3_25` | At most 3% of the book and 25% of free cash a trade; skip below 1% |
+
+**Tracker.** The rehearsal has no index series, so the tracker is an equal-weight index of the walked names. On each day it averages the daily return of every name that was an S&P 500 or S&P 400 member on the prior session, from the same adjusted closes the book uses.
+
+- A name in both indexes counts once.
+- Per-name daily returns are clipped to −50% and +100%, against bad bars.
+- A day with fewer than 50 names returns 0.
+- The tracker charges 0.1% a year, plus 0.1% on every switch into or out of it, each time a trade is funded or closed.
+- Delisted names stop at their last bar, so the index carries some survivorship lift.
+
+Each board also reports the tracker held alone, which is plain market replication of these names. Only summary figures of the index are committed, never the daily series.
+
+For each column, window and half, the lab reports:
+
+- the registered order's return and maximum drawdown;
+- the median, lowest and highest return across the 15 seeded random orders, and the spread between them;
+- the share of signals skipped (and how many fell below the minimum), the mean number of open positions, and the mean share of the book in cash or the tracker.
+
+**Choice rule (fixed before the first run).** A column other than `slots20` is eligible when:
+
+- in all four halves, its random-order median is above `slots20`'s; and
+- in both whole windows, its random-order spread is no wider than `slots20`'s.
+
+The pick is the eligible column with the largest smaller-of-the-two whole-window gains. No eligible column means no pick. Both windows are spent, so a pick is a candidate for the version review, not evidence. It seals nothing and does not change the book or the bench. If it picks a `_tracker` column, it also answers L733.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal sizing-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/sizing-lab-results
+git add docs/data/strategy_book_sizing_lab.json
+git commit -m "Strategy-book sizing lab: both-window scores"
+git push -u origin cursor/sizing-lab-results
+```
+
+It walks both windows once, like the ranking and slot-count labs (similar run time and memory; `--batch-size` works the same way). It prints one row per window and column plus the tracker held alone, then the choice rule's result, and writes `docs/data/strategy_book_sizing_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
 ## 7. Delete (by 2026-12-09 at the latest)
 
 ```bash
@@ -385,6 +435,7 @@ writes them. Both are excluded from GHA artifact commits.
 | Strategy-book exit lab round 2: development-window scores committed | info | `strategy_book_exit_lab_round2.json` exists (names the capital-days returns) |
 | Strategy-book exit lab round 3: development-window scores committed | info | `strategy_book_exit_lab_round3.json` exists (names the choice-rule pick; seals nothing) |
 | Strategy-book slot-ranking lab: scores committed | info | `strategy_book_ranking_lab.json` exists (names the registered order's slot-book return per window and the choice-rule pick) |
+| Strategy-book sizing lab: scores committed | info | `strategy_book_sizing_lab.json` exists (names the registered book and the tracker alone per window, and the choice-rule pick; seals nothing) |
 | Strategy-book slot-count lab: scores committed | info | `strategy_book_slot_count_lab.json` exists (names each count's random-order spread per window and the choice-rule pick; seals nothing) |
 
 All are `auto_fixable=false`. None triggers rememo, ingest or engineering work.
