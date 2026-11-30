@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 21 · Updated 2026-11-28T03:34:20.548240+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T17:55:10.499979+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still align with the strong-buy screen, but the empty 28 Nov 03:33 news batch and unverified post-Chart earnings keep research at accumulate.
+Confidence: 0.75
+Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still align with the strong-buy screen; LNG Canada liquefaction headlines add IET momentum but normalised post-Chart earnings stay unverified in filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -112,4 +112,9 @@ Normalised post-Chart BKR earnings remain unverified in supplied primary filings
 ### 2026-11-28T03:34:20.548240+00:00
 No articles in the 28 Nov 03:33 UTC news batch since the 00:48 refresh; no new SEC filing bodies in supplied sources.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+Normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-11-30T17:55:10.499979+00:00
+30 Nov headlines report Baker Hughes liquefaction trains for LNG Canada’s planned capacity expansion; a Seeking Alpha watchlist mention and steady 28 Nov rig count are ancillary only.  
+Strong-buy screen unchanged with Q3 revenue ~$8.0bn and TTM FCF ~$3.2bn; no new SEC filing bodies since the 20 Nov 8-K.  
 Normalised post-Chart BKR earnings remain unverified in supplied primary filings.

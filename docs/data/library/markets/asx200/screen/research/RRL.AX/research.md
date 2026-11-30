@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 13 · Updated 2026-11-28T03:55:25.683876+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-11-30T18:19:52.087534+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Research stays neutral on the strong buy case: empty incremental news, no filings after Q1 FY27 and Duketon visit, empty key_metrics and McPhillamys heritage remain unresolved.
+Rationale: Research stays neutral on the strong buy: no new news or filings, empty key_metrics and unresolved McPhillamys heritage in the pack, so screen cash metrics remain unverified.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -70,5 +70,10 @@ Screen stays **strong_buy**; `key_metrics` are still empty and Yahoo quarterly c
 
 ### 2026-11-28T03:55:25.683876+00:00
 No articles in the incremental news batch since the 28 Nov 01:13 UTC refresh; the filing index was re-fetched at 03:55 UTC with no new ASX disclosures.  
+Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen stays **strong_buy**; `key_metrics` are still empty and Yahoo quarterly cashflow is suppressed, so TTM FCF is unverified.
+
+### 2026-11-30T18:19:52.087534+00:00
+No articles in the incremental news batch since the 28 Nov refresh; the filing index was re-fetched on 30 Nov with no new ASX disclosures.  
 Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
 Screen stays **strong_buy**; `key_metrics` are still empty and Yahoo quarterly cashflow is suppressed, so TTM FCF is unverified.

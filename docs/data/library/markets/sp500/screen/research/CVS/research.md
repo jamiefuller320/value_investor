@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 21 · Updated 2026-11-28T03:37:48.752619+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T17:58:22.069266+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Nine-month Q3 filing profits and cash still support accumulate, but breakup and Medicare Advantage risks leave research short of fully endorsing the screen’s strong-buy signal.
+Rationale: Nine-month Q3 filing profits and cash still support accumulate, but Medicare Advantage proposal headlines and unresolved breakup economics leave research short of endorsing the screen’s strong-buy signal.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -113,3 +113,8 @@ No material change to the accumulate overlay versus the 27 Nov refresh.
 Since 28 Nov 00:52 UTC the news batch is empty; no new CVS headlines in the supplied pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q.  
 No material change to the accumulate overlay versus the prior refresh.
+
+### 2026-11-30T17:58:22.069266+00:00
+Since 28 Nov the batch adds CMS-linked Medicare Advantage 4-star payment rhetoric, retail–Aetna breakup rehash, and Worldquant/Prana buying headlines (news only, not filings).
+UnitedHealth audit sell-off commentary still frames sector insurer pressure including CVS; sponsorship and town-hall pieces are operational noise.
+No new SEC extracts beyond the 4 Nov Q3 10-Q; separation economics remain undisclosed in filings.

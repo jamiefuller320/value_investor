@@ -1,13 +1,19 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 1 · Updated 2026-11-07T12:36:09.049144+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-11-30T18:11:15.642272+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: caution
+Verdict: neutral
 Risk: high
-Confidence: 0.55
-Rationale: Filings show cyclical recovery and stronger recent cash generation, but FY2026 XBRL FCF ($871m) trailed common dividends ($984m); screen TTM FCF (~$1.54bn) exceeds filing annual figures, and leverage plus rich multiples weaken the divide...
+Confidence: 0.58
+Rationale: Raised December-quarter sales outlook and a planned data-centre spin-off support cyclical recovery, but FY2026 FCF still trails common dividends and leverage plus thin cash weaken the buy case.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
+
+## Weekly updates
+
+### 2026-11-30T18:11:15.642272+00:00
+Company announced a Data Center Solutions spin-off (PMC Solutions) with a possible IPO and raised its December-quarter sales outlook; market reaction dominated the news batch.  
+Quarterly filings show revenue and FCF recovering, but FY2026 annual FCF still trails common dividends and cash remains low versus net debt.

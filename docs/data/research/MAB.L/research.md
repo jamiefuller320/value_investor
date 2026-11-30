@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 5 · Updated 2026-11-28T03:47:24.149651+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-30T18:10:50.151898+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: FY26 RNS backs LFL outperformance, modest adjusted profit growth and lower net debt, but higher capex, post-amortisation cash outflow and unresolved FCF screen mismatch limit alignment with the buy screen.
+Rationale: FY26 RNS supports LFL outperformance and lower net debt, but the FCF hold overlay persists (filing £187m vs screen TTM £75.5m), so research only partially aligns with the buy screen.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -32,4 +32,9 @@ No material change to FY26 trading, leverage or post-amortisation cash-flow in s
 ### 2026-11-28T03:47:24.149651+00:00
 28 Nov 03:46 UTC news pull returned no articles since the 01:05 refresh.  
 Buy screen and FCF hold overlay unchanged; filing FCF £187m vs screen TTM £103.9m still unreconciled in snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.
+
+### 2026-11-30T18:10:50.151898+00:00
+30 Nov news pull returned no articles since the 28 Nov refresh.  
+Buy screen unchanged with FCF hold overlay; snapshot still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
 No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.

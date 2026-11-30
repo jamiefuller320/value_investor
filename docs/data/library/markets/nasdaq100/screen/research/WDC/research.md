@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 20 · Updated 2026-11-28T03:58:32.217032+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T18:23:13.746705+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.63
-Rationale: Empty 03:58 news batch; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF still partly confirm the buy screen; customer concentration and accounting risks remain unresolved.
+Confidence: 0.64
+Rationale: 30 Nov memory rebound and AI-storage press partly confirm the buy screen; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; customer concentration and accounting risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -108,3 +108,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 No material change. The batch since the last refresh contains no new articles.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-11-30T18:23:13.746705+00:00
+Weekend–Monday press reports a late-November memory rebound with WDC cited up about 5% alongside SanDisk and Seagate; items mix AI storage demand, constructive analyst takes and third-party valuation debate.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K; peer NAND cycle warnings are unchanged.

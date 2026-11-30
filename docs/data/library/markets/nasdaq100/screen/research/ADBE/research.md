@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 23 · Updated 2026-11-28T03:32:38.406992+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-11-30T17:53:40.406261+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 FY2026 10-Q still supports revenue, ARR and cash flow; Black Friday Analytics headlines are neutral for the buy screen; competitive, regulatory, litigation and leverage risks are unchanged.
+Rationale: Q3 FY2026 10-Q still backs revenue, ARR and cash flow; late-Nov news mixes Analytics holiday data with AI and valuation debate but adds no new filings; buy screen stays research-confirmed at accumulate.
 RiskTags: competitive, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -123,3 +123,8 @@ Quantitative screen signal remains **buy**; filing-backed fundamentals are uncha
 Since the 00:46 UTC refresh, the 03:32 news batch adds two items: Adobe Analytics’ Black Friday online-spend forecast (exceeding US$13bn) and derivative share-reaction commentary.  
 No new SEC filings; Q3 FY2026 10-Q (Aug 2026) remains the latest interim disclosure.  
 Quantitative screen signal remains **buy**; filing-backed revenue, ARR and cash flow are unchanged.
+
+### 2026-11-30T17:53:40.406261+00:00
+Since the 28 Nov refresh, the 30 Nov batch adds Adobe Analytics Black Friday spend ($13.1bn record), Cyber Monday outlook, and mixed bargain versus AI-monetisation commentary; share-move and macro pieces dominate.  
+Q3 FY2026 10-Q (Aug 2026) remains the latest SEC disclosure; filing-backed revenue, ARR and cash flow are unchanged.  
+Quantitative screen signal remains **buy**.

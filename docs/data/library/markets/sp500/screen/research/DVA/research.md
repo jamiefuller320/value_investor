@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 25 · Updated 2026-11-28T03:39:48.387182+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-11-30T17:59:58.376593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -133,3 +133,8 @@ The quantitative screen remains **strong_buy**; the filing pack is unchanged.
 No material change since the 28 November 00:57 UTC refresh.  
 The 03:39 UTC news batch adds no articles; HHS, leverage and litigation overlays are unchanged.  
 The quantitative screen remains **strong_buy**; the filing pack is unchanged.
+
+### 2026-11-30T17:59:58.376593+00:00
+No material change since the 28 November 03:39 UTC refresh.  
+The 30 November batch adds one Zacks/Yahoo “retain” piece citing Expanded HD adoption, kidney-care earnings and international growth, with volume and cost pressures flagged; no new filings.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.

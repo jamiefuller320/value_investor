@@ -1,15 +1,15 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 21 · Updated 2026-11-28T03:59:04.895100+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T18:24:30.462270+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.65
-Rationale: Research stays neutral on hold: empty 28 Nov news batch; filed FY2025 growth and positive FCF are unchanged, but unverified screen TTM FCF and the co-CEO handover still argue for patience.
+Confidence: 0.63
+Rationale: Research partly confirms the renewed buy screen via filed FY2025 revenue, EPS and positive FCF, but unverified TTM FCF and the planned co-CEO handover cap conviction.
 RiskTags: competitive, regulatory, accounting, key_person
 
 ## Weekly updates
@@ -113,3 +113,8 @@ The **hold** screen signal and planned co-CEO handover are unchanged.
 No indexed news since the 28 Nov 01:17 UTC refresh (`news_batch_20261128_035833.json` is empty).  
 On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
 The **hold** screen signal and planned co-CEO handover are unchanged.
+
+### 2026-11-30T18:24:30.462270+00:00
+Quant screen is back to **buy** (new trend); on-file FY2025 revenue, EPS and positive FCF are unchanged.  
+Since the 28 Nov refresh, indexed news is one 30 Nov Dutch piece on buyer-driven share gains; no new issuer filings in the batch.  
+Yahoo quarterly cash flow remains empty, so screen TTM FCF stays unverified; the planned co-CEO handover remains the main watch item.

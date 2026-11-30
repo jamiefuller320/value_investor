@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 32 · Updated 2026-11-28T03:36:10.733349+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-11-30T17:56:35.985662+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: One pre-earnings Globe and Mail piece adds no new disclosure; filing-backed FY26 FCF (~$14.4bn) still mildly confirms Strong Buy, while leverage and competitive themes temper conviction.
+Confidence: 0.68
+Rationale: Wells Fargo M&A worry and heavy Q3 13F selling add pre-earnings noise, but unchanged filing-backed FY26 FCF (~$14.4bn) and cheapness commentary still mildly confirm the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -163,3 +163,8 @@ Leverage and competitive pre-earnings themes are unchanged ahead of 2 Dec result
 Globe and Mail (28 Nov) adds routine pre-earnings buy-timing commentary ahead of 2 Dec results; article body detail is not in the supplied pack.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Leverage and competitive pre-earnings themes are unchanged.
+
+### 2026-11-30T17:56:35.985662+00:00
+30 Nov headlines add Wells Fargo scepticism on ~$11bn recent deal activity and Yahoo on heavy Q3 13F selling, offset by cheapness and AI-bookings bull cases ahead of 2 Dec earnings.  
+No new primary filings; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+Leverage and competitive pre-earnings themes persist.

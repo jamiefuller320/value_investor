@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 19 · Updated 2026-11-28T03:44:39.521636+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-11-30T18:05:12.921756+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: No new filings or headlines in this batch; filed FY25 FCF $3.71bn still far below Yahoo TTM ~$17.1bn—research still weakens the buy case.
+Rationale: Commentary flags an ~18% monthly slide and data-centre fears; no new filings—filed FY25 FCF $3.71bn still far below Yahoo TTM ~$17.1bn, weakening the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
 
 ## Weekly updates
@@ -102,4 +102,9 @@ Wind execution and the FCF-basis gap from prior updates remain unresolved.
 ### 2026-11-28T03:44:39.521636+00:00
 Incremental news batch since 01:02 UTC is empty; no new headlines or SEC filings in the supplied sources.  
 Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged; Yahoo TTM FCF (~$17.1bn) still far exceeds annual filed cash flow underpinning the screen.  
+Wind execution and the FCF-basis gap from prior updates remain unresolved.
+
+### 2026-11-30T18:05:12.921756+00:00
+Batch is mostly options noise; Yahoo and press recap an ~18% monthly fall on data-centre demand fears and valuation debate—no new SEC filings.  
+Filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; Yahoo TTM FCF (~$17.1bn) still far exceeds annual filed cash flow underpinning the screen.  
 Wind execution and the FCF-basis gap from prior updates remain unresolved.

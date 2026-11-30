@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 20 · Updated 2026-11-28T03:50:27.504400+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T18:13:59.470386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF supports the strong-buy screen, but editorial-only news, zero model passes and cyclical pricing keep research at accumulate, not full strong buy.
+Rationale: ~$59bn TTM FCF still backs the strong-buy screen, but the 30 Nov rally and bull–bear editorials add no filings; zero model passes and cyclical memory risk keep accumulate.
 RiskTags: cyclical, competitive, leverage, customer_concentration
 
 ## Weekly updates
@@ -106,3 +106,8 @@ Filing-based cyclical, leverage, competitive and customer-concentration risks ar
 No material change.  
 Follow-on batch only repeats the Yahoo Jim Cramer “comically cheap” piece already in the 01:09 refresh; no new filings or sourced financials.  
 Screen stays strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks unchanged.
+
+### 2026-11-30T18:13:59.470386+00:00
+On 30 Nov MU and memory peers rallied roughly 4–7% ahead of a 17 Dec earnings narrative; coverage mixes KB Securities AI-demand optimism with Seeking Alpha cycle-top debate and Barron’s US rivalry.  
+No new filings or sourced financials in the batch; screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
+Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.

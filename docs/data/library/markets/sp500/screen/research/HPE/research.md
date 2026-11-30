@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 19 · Updated 2026-11-28T04:00:17.310058+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-11-30T18:30:01.289661+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.56
-Rationale: Empty 03:59 news batch; furnished Q4 beat-and-raise and buyback still partly confirm the strong-buy screen, but no periodic report after Q3 leaves margin and inventory risks unverified.
-RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity
+Confidence: 0.57
+Rationale: Weekend–Monday press partly rekindles the strong-buy case on capital returns and orders, but without a Q4 periodic report the furnished margin and inventory worries still cap conviction versus the screen.
+RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
 
@@ -103,3 +103,8 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 No material change.  
 The 28 November 03:59 news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
 Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+
+### 2026-11-30T18:30:01.289661+00:00
+30 November headlines mix a reported bounce and server-refresh optimism (Barron's, Quiver) with lingering post-Q4 margin narratives and a third-party Strong Buy re-rating.  
+Coverage adds US tariff risk for hardware supply chains; hybrid-cloud and product-launch pieces are otherwise promotional.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).

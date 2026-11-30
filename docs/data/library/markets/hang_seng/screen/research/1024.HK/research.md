@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 36 · Updated 2026-11-28T03:29:52.976301+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-11-30T17:51:06.747726+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.72
-Rationale: Filed Q3 operating loss and heavier Kling spend still weaken the buy screen; the 8K Kling headline is incremental and quarterly cash flow is empty, so TTM FCF stays unverified.
+Rationale: Filed Q3 operating loss and Kling spend still weaken the buy screen; the 30 Nov batch adds only conflicted analyst holds and US chip-curb noise, with quarterly cash flow empty so TTM FCF stays unverified.
 RiskTags: regulatory, competitive, leverage, key_person, other
 
 ## Weekly updates
@@ -188,3 +188,8 @@ HKEX index refreshed at 00:44 UTC; Q3/nine-month results to 30 Sep 2026 unchange
 Since the 00:44 UTC refresh, the news batch adds one Yahoo piece on Kling’s 8K image model launch, framed against muted revenue disclosure after results.  
 Yahoo pack refreshed at 03:29 UTC—quarterly income still through Sep 2026 (Q3 diluted EPS −0.22); quarterly cash flow remains empty (TTM suppressed).  
 HKEX Q3/nine-month results to 30 Sep 2026 are unchanged; no new in-window filings.
+
+### 2026-11-30T17:51:06.747726+00:00
+Since the 28 Nov refresh, the news batch adds a conflicted sell-side recap (Goldman Hold, TipRanks Hold on Kuaishou) plus US advanced-chip licence macro headlines; one item is unrelated “1024” query noise.  
+Yahoo pack unchanged—quarterly income through Sep 2026 (Q3 diluted EPS −0.22); quarterly cash flow still empty (TTM suppressed).  
+HKEX Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.

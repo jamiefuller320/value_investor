@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 19 · Updated 2026-11-28T03:52:05.120961+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-11-30T18:15:28.933525+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.66
-Rationale: Empty news since the 01:10 refresh; with no new filings, Aug-2026 10-Q revenue and Q1 cash-flow weakness plus tariff, competition and FY27 reset themes still weaken the screen buy.
+Rationale: Commentary adds World of Athletes product launches and holiday retail pieces, but no new filings; Aug-2026 10-Q revenue and Q1 cash-flow weakness still weaken the screen buy.
 RiskTags: cyclical, competitive, regulatory, customer_concentration
 
 ## Weekly updates
@@ -103,3 +103,8 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 News batch since the 28 Nov 01:10 refresh is empty; no new company filings or headlines.  
 Aug-2026 10-Q revenue decline, weak Q1 cash flow, and prior Vietnam tariff, competition and FY27 reset themes are unchanged in the file set.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-11-30T18:15:28.933525+00:00
+Since the 28 Nov refresh, the batch is mostly commentary and options noise; no new SEC filings.  
+Headlines cite World of Athletes product platforms, a Black Friday retail recap including Nike, and sceptical demand versus innovation commentary.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus prior tariff and FY27 reset themes, are unchanged in the file set.

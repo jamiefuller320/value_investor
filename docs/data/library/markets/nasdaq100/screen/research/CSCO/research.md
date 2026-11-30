@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 19 · Updated 2026-11-28T03:37:01.614839+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-11-30T17:57:37.671350+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue; DXC and Qumulo AI-security partnerships mildly support the buy screen with no new SEC bodies.
+Rationale: 30 Nov headlines add Cisco–AWS AI threat investigation tooling and a CSM Advisors sale; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue modestly confirms the buy screen with no new SEC bodies.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -103,3 +103,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 00:51 pass, one headline covers DXC AgenticOps and Qumulo ransomware partnerships with Hypershield; fundamentals are unchanged.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen still shows Q1 FY27 EPS $1.14 on ~$18.5bn revenue; earlier margin, insider-sale and governance themes are unchanged.
+
+### 2026-11-30T17:57:37.671350+00:00
+Since 28 Nov, headlines add a Cisco–AWS AI cyber-threat investigation tool and a CSM Advisors share sale; macro AI-debt and generic trading pieces dominate otherwise.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes from earlier passes are unchanged.
