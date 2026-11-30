@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 20 · Updated 2026-11-30T18:14:22.186226+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T21:57:23.946795+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Sourced ~$10.1bn TTM free cash flow still underpins the strong-buy screen; 30 Nov headlines are gold-slide macro and relative price moves only—no SEC news—leaving research neutral on timing.
+Rationale: Sourced ~$10.1bn TTM free cash flow still underpins the strong-buy screen; the empty 30 Nov evening news batch and no new SEC filings leave research neutral on timing.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -108,3 +108,8 @@ No material change versus the prior refresh; buy screen and accumulate overlay u
 Since the 28 Nov refresh, headlines cite gold’s three-month slide, NEM falling less than gold, and third-party long-term pick lists; Zacks search traffic and quote pages add no operations.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 Headlines are cyclical and sentiment colour only; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-11-30T21:57:23.946795+00:00
+News batch since the 18:14 refresh is empty; no new articles in the supplied sources.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+No material change versus the afternoon refresh; accumulate overlay unchanged versus the strong-buy screen.

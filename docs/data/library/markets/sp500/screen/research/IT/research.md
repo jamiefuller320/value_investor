@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 21 · Updated 2026-11-30T18:09:33.684107+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T21:52:41.072680+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: On-file Q3 still anchors cash economics; the 30 Nov batch adds no Gartner-specific news—accumulate continues to moderate strong buy amid leverage, competitive, cyclical and litigation risks.
+Rationale: On-file Q3 still anchors cash economics; the 30 Nov evening batch adds no Gartner-specific news—accumulate continues to moderate strong buy amid leverage, competitive, cyclical and litigation risks.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -113,3 +113,8 @@ No material change to Q3 metrics, guidance or prior leverage, competitive, cycli
 No new SEC filings since the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 30 Nov news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Broadcom, Anthropic, etc.).  
 No material change to Q3 metrics, guidance or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-11-30T21:52:41.072680+00:00
+Filings refreshed at 21:52 UTC add no disclosures after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The evening news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Broadcom, Anthropic, and similar).  
+No material change to Q3 metrics, guidance, or prior leverage, competitive, cyclical and litigation themes.

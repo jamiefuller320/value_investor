@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 21 · Updated 2026-11-30T18:17:44.721322+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T22:00:06.851022+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.69
-Rationale: 30 Nov press cites HYMPAVZI FDA approval (unverified in filings); no new SEC packet since 3 Nov Q3; LNP litigation, dividend–patent-cliff and US pricing risks still weaken the screen buy case.
+Rationale: Bullish press adds no filing-backed news; HYMPAVZI approval is unverified in SEC files; Q3 impairments, LNP litigation and dividend–patent-cliff risks still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -108,4 +108,9 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and US
 ### 2026-11-30T18:17:44.721322+00:00
 The 30 Nov batch adds a press headline on FDA approval for HYMPAVZI (not in SEC filings) plus Nasdaq/Viatris relative-performance and Eli Lilly valuation commentary.  
 No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file set.
+
+### 2026-11-30T22:00:06.851022+00:00
+The 30 Nov evening batch adds a Seeking Alpha bullish commentary headline only; no new issuer fundamentals in the supplied files.  
+No new SEC filings since the 3 Nov Q3 packet; HYMPAVZI FDA approval remains press-only and unverified in filings.  
 Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file set.

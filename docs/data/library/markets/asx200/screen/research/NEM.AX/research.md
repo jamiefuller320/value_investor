@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 14 · Updated 2026-11-30T18:15:05.563975+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-11-30T21:57:59.648604+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: ~$7.3bn filing and ~$10.1bn TTM FCF stay sourced; 30 Nov news is cyclical gold macro plus Kalkine on Q3 income—no new filings—so research stays neutral on buy timing.
+Rationale: Sourced ~$7.3bn filing and ~$10.1bn TTM FCF unchanged; empty 30 Nov evening news and no new ASX bodies leave research neutral on the buy screen.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -78,3 +78,8 @@ Filings index refreshed at 03:51 on 28 Nov with 20 items; no new company-specifi
 Since 28 Nov, seven items: macro gold slide/rebound, NEM falling less than gold, and Kalkine on Q3 $2.3bn adjusted net income and miner chart setup.  
 Buy screen and zero model passes unchanged; filing ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.  
 Filings index refreshed at 18:14 on 30 Nov with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-11-30T21:57:59.648604+00:00
+News batch since the 30 Nov 18:15 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 21:57 on 30 Nov with 20 items; no new company-specific disclosure in the batch.

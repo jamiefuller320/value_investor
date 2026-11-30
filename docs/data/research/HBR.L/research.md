@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 3 · Updated 2026-11-30T18:29:44.184762+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-11-30T22:11:28.789583+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -23,3 +23,8 @@ Buy signal persistent (6w); no new annual/interim accounts in the batch.
 News batch since 29 Nov is empty; source refresh adds no new operating or accounts disclosures.  
 Buy screen stable (6w); filing FCF ~£1.47bn (3.2× cover) vs screen TTM ~£4.8bn and definition-divergence flag unchanged.  
 Latest indexed RNS is 24 Nov routine repurchases; Nov trading update and $150m buyback programme narrative unchanged.
+
+### 2026-11-30T22:11:28.789583+00:00
+News batch since the 18:29 memo is empty; no new operating, RNS or accounts disclosures in sources as of 22:08 UTC.
+Buy screen unchanged (6w, stable); filing FCF ~£1.47bn (3.2× cover) vs screen TTM ~£4.8bn and FCF definition-divergence flag unchanged.
+Nov trading update, $150m buyback and routine repurchase narrative (latest indexed RNS 24 Nov) unchanged.

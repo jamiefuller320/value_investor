@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 26 · Updated 2026-11-30T18:18:50.219585+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-11-30T22:01:13.566781+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -136,5 +136,10 @@ Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencen
 
 ### 2026-11-30T18:18:50.219585+00:00
 No new articles in the 30 Nov incremental batch since the 28 Nov refresh.  
+Filings index unchanged on re-fetch; no new filing bodies in the pack.  
+Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencent-disposal headlines remain the latest flow.
+
+### 2026-11-30T22:01:13.566781+00:00
+No new articles in the 30 Nov 22:01 incremental batch since the 18:18 refresh.  
 Filings index unchanged on re-fetch; no new filing bodies in the pack.  
 Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencent-disposal headlines remain the latest flow.

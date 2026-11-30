@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 21 · Updated 2026-11-30T18:13:59.470386+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T21:57:03.961888+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still backs the strong-buy screen, but the 30 Nov rally and bull–bear editorials add no filings; zero model passes and cyclical memory risk keep accumulate.
+Rationale: ~$59bn TTM FCF still backs the strong-buy screen, but the late 30 Nov ~8% rally and Citi/Barron’s headlines add no filings; zero model passes and cyclical memory risk keep accumulate.
 RiskTags: cyclical, competitive, leverage, customer_concentration
 
 ## Weekly updates
@@ -110,4 +110,9 @@ Screen stays strong buy with ~$59bn TTM FCF and zero quantitative models passed;
 ### 2026-11-30T18:13:59.470386+00:00
 On 30 Nov MU and memory peers rallied roughly 4–7% ahead of a 17 Dec earnings narrative; coverage mixes KB Securities AI-demand optimism with Seeking Alpha cycle-top debate and Barron’s US rivalry.  
 No new filings or sourced financials in the batch; screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
+Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.
+
+### 2026-11-30T21:57:03.961888+00:00
+Evening headlines extend Monday’s memory rally (coverage cites MU up roughly 8% with SK Hynix) and Citi’s no-NAND-slowdown view, plus Barron’s US rivalry and cyclical 48%-drop retrospectives ahead of Huang hearings.  
+No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
 Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.

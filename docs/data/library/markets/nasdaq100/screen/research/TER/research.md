@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 20 · Updated 2026-11-30T18:21:47.445902+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T22:04:22.611126+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Research still weakens the buy: chip-rebound headlines do not offset zero passed screen models, no SEC filings after the 30 Oct 10-Q, and unresolved cyclical SoC and competitive risks.
+Rationale: Research still weakens the buy: empty 30 Nov news batch, no filings after the 30 Oct 10-Q, zero passed screen models, and unresolved cyclical, concentration and competitive risks.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -108,3 +108,8 @@ Yahoo TTM free cash flow remains about $800m; the buy screen and prior valuation
 Since the 28 Nov refresh, Monday coverage cites a chip rebound and investor-event rally, Seeking Alpha on upside if SoC reaccelerates, and a sceptical Yahoo brokers/ABR piece.  
 The batch is still mostly options quotes; the filings index was refreshed with no new SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; the buy screen shows zero models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-11-30T22:04:22.611126+00:00
+No material change since the 18:21 refresh: the 22:04 news batch is empty.  
+The filings index was refreshed at 22:04 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.

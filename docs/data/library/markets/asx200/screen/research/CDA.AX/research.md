@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 6 · Updated 2026-11-30T17:55:48.405890+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-11-30T21:39:05.471336+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: The 30 Nov ASX trading update sharply lifts H1 FY27 NPAT and Communications guidance, confirming the buy screen; conflict-driven mix and unverified TTM FCF keep conviction below full buy.
+Rationale: The 30 Nov trading update confirms the buy screen on earnings; added valuation caution in news and unverified TTM FCF keep conviction at accumulate, not full buy.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -36,4 +36,9 @@ No material change versus the prior verdict.
 ### 2026-11-30T17:55:48.405890+00:00
 30 Nov ASX trading update raises H1 FY27 Communications revenue to $475–485m, EBIT margin ~45%, and Group NPAT to not less than $195m; FY27 Communications growth now 50–60%.  
 Eight news pieces since 28 Nov amplify the upgrade and flag conflict-order dependence and valuation durability questions.  
+Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.
+
+### 2026-11-30T21:39:05.471336+00:00
+Since the 17:55 refresh, the 21:38 news batch adds one Yahoo piece questioning whether the price fits expected cash flows; no new ASX filings.  
+Financials and filings were re-fetched; the 30 Nov H1 FY27 trading update is unchanged in corpus.  
 Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.

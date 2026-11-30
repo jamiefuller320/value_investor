@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 36 · Updated 2026-11-30T18:20:40.579608+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-11-30T22:02:39.274723+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: 30 Nov memory rally and bullish press lean on strong on-file FCF, but no new SNDK disclosures and unresolved 2027 NAND fears still weaken the strong-buy case.
+Rationale: Bullish Monday press and Citi’s NAND demand read lean on record on-file cash generation, but with no new SNDK disclosures cyclical 2027 oversupply fears still weaken the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -172,3 +172,8 @@ Post-holiday memory rebound press and the 2027 NAND oversupply / value-trap deba
 On 30 November press reports SNDK extending the post-holiday memory rebound with Micron and SK Hynix; bullish pieces argue the selloff overshoots record on-file fundamentals.  
 Commentary cites a large third-party SNDK stake and a 2 December UBS 2027 NAND briefing; counter-notes still warn memory booms rarely last.  
 No new SNDK issuer filings in the batch; financials re-fetched 30 November still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-11-30T22:02:39.274723+00:00
+The 22:02 batch extends Monday’s memory rally (press cites SNDK ~+5% with Micron and SK Hynix) and adds bullish 2027 storage pieces; Citi reports no NAND demand slowdown for Micron.
+Coverage still labels SNDK a past-month laggard and flags Jensen Huang’s Congress week plus broader AI-bubble and Fed fears.
+No new SNDK issuer filings; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 21 · Updated 2026-11-30T18:23:13.746705+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T22:05:58.675052+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: 30 Nov memory rebound and AI-storage press partly confirm the buy screen; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; customer concentration and accounting risks stay unresolved.
+Rationale: Thin evening batch adds sector AI-storage demand colour only; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; buy screen partly confirmed but customer and accounting risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -113,3 +113,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 Weekend–Monday press reports a late-November memory rebound with WDC cited up about 5% alongside SanDisk and Seagate; items mix AI storage demand, constructive analyst takes and third-party valuation debate.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K; peer NAND cycle warnings are unchanged.
+
+### 2026-11-30T22:05:58.675052+00:00
+The post-refresh batch is thin: one Yahoo sector piece on best data-storage stocks for 2027 and AI-driven demand, not new WDC fundamentals.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

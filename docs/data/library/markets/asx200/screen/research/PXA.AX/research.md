@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 2 · Updated 2026-11-30T18:19:28.789314+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-11-30T22:01:54.806733+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.55
-Rationale: Headline FY27 guidance cuts and softer Australian transfers weaken near-term earnings support for the buy screen; FCF and deleveraging still partially confirm cheapness, but IPART remains unresolved.
+Rationale: FY27 guidance cuts and softer volumes weaken near-term support for the buy screen; FCF and deleveraging still partly confirm cheapness, while IPART remains unresolved.
 RiskTags: regulatory, cyclical, competitive, accounting, leverage
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: regulatory, cyclical, competitive, accounting, leverage
 Early-Nov syndicated coverage reports PEXA lowered FY27 guidance as Australian transfer volumes softened, with headlines citing a ~15% September-quarter decline.
 Kalkine pieces through late Nov still centre on the pending IPART final ELNO fee review, weaker property volumes and UK expansion; the batch has no new ASX filing bodies.
 Cyclical volume and regulatory timing add near-term risk versus the September memo, while cheapness and deleveraging themes in the corpus are unchanged.
+
+### 2026-11-30T22:01:54.806733+00:00
+No material change: the news batch since the prior refresh (2026-11-30T18:19:28Z) contains no new articles.
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.
+No new ASX filing bodies in this batch.

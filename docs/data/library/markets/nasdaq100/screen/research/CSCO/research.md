@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 20 · Updated 2026-11-30T17:57:37.671350+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T21:41:23.012039+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: 30 Nov headlines add Cisco–AWS AI threat investigation tooling and a CSM Advisors sale; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue modestly confirms the buy screen with no new SEC bodies.
+Rationale: No new headlines in the 21:41 UTC batch; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue modestly supports the buy screen while prior margin, governance and competitive risks are unchanged.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -108,3 +108,8 @@ No new SEC filing bodies in the supplied sources.
 Since 28 Nov, headlines add a Cisco–AWS AI cyber-threat investigation tool and a CSM Advisors share sale; macro AI-debt and generic trading pieces dominate otherwise.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes from earlier passes are unchanged.
+
+### 2026-11-30T21:41:23.012039+00:00
+The 21:41 UTC news batch has no CSCO articles since the 17:57 pass; no new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the screening snapshot.  
+Post-earnings margin, insider-sale and governance narratives from earlier passes are unchanged.

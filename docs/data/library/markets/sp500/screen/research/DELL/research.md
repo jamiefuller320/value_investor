@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 26 · Updated 2026-11-30T17:59:45.690346+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-11-30T21:44:06.713404+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: On-file Q3 8-K still supports ~$132bn backlog, but export-control pause copy and Capitol Hill AI testimony add regulatory noise, leaving research neutral on the hold screen.
+Rationale: On-file Q3 8-K still supports ~$132bn backlog, but Capitol Hill AI testimony and export-control headlines add regulatory noise, leaving research neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -137,4 +137,9 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 ### 2026-11-30T17:59:45.690346+00:00
 The 30 Nov batch adds a post-weekend rebound (press cites roughly 4–5%), strong Q3 free-cash-flow and dip-buy copy, and repeated south-east Asia AI-server shipment-pause headlines.  
 Wider pieces flag Jensen Huang’s Congressional testimony and Blackwell export-control risk; on-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged.  
+Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-11-30T21:44:06.713404+00:00
+The 21:43 UTC batch largely repeats Monday’s ~5–6% rebound and dip-buy headlines citing ~$132bn backlog and raised FY guidance; Jensen Huang Congressional testimony preview adds sector regulatory overhang.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

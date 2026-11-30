@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 37 · Updated 2026-11-30T17:51:06.747726+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-11-30T21:34:46.928640+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.72
-Rationale: Filed Q3 operating loss and Kling spend still weaken the buy screen; the 30 Nov batch adds only conflicted analyst holds and US chip-curb noise, with quarterly cash flow empty so TTM FCF stays unverified.
+Rationale: Filed Q3 operating loss and Kling spend still weaken the buy screen; no incremental news since 17:51, with quarterly cash flow empty so TTM FCF stays unverified.
 RiskTags: regulatory, competitive, leverage, key_person, other
 
 ## Weekly updates
@@ -193,3 +193,8 @@ HKEX Q3/nine-month results to 30 Sep 2026 are unchanged; no new in-window filing
 Since the 28 Nov refresh, the news batch adds a conflicted sell-side recap (Goldman Hold, TipRanks Hold on Kuaishou) plus US advanced-chip licence macro headlines; one item is unrelated “1024” query noise.  
 Yahoo pack unchanged—quarterly income through Sep 2026 (Q3 diluted EPS −0.22); quarterly cash flow still empty (TTM suppressed).  
 HKEX Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.
+
+### 2026-11-30T21:34:46.928640+00:00
+No material change: the 21:34 UTC news batch since the 17:51 refresh returned zero Kuaishou articles.  
+Yahoo pack refreshed—quarterly income still through Sep 2026 (Q3 diluted EPS −0.22); quarterly cash flow empty (TTM suppressed).  
+HKEX index refreshed at 21:34 UTC; Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.

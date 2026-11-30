@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 22 · Updated 2026-11-30T18:22:50.162116+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-11-30T22:05:33.239023+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Research partly confirms buy: on-file GARP and a stable buy screen fit, but the unresolved three-way FCF gap and missing interim P&L extract keep conviction below full quant alignment.
+Rationale: Research partly confirms the buy: stable screen and on-file GARP/timing fit, but the unresolved three-way FCF gap and missing interim P&L extract keep conviction below full quant alignment.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -117,4 +117,9 @@ The 12 Nov half-year report remains indexed; interim P&L is still absent from th
 ### 2026-11-30T18:22:50.162116+00:00
 No material change since the 28 Nov refresh: **buy** screen with **stable** trend (was deteriorating) and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).
 The 30 Nov news batch has **no articles** since then—no new RNS or headlines.
+The 12 Nov half-year report remains indexed; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-11-30T22:05:33.239023+00:00
+No material change since the 18:22 UTC refresh: **buy** screen with **stable** trend and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:04 news batch has **no articles** since then—no new RNS or headlines.  
 The 12 Nov half-year report remains indexed; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

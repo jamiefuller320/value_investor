@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 21 · Updated 2026-11-30T18:13:29.105357+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T21:56:48.833507+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -113,3 +113,8 @@ Screen TTM OCF US$149.3m and FCF US$124.5m are unchanged; strong_buy signal and 
 News adds one third-party Kalkine cash-flow piece; no new operating fundamentals in the supplied batch.  
 Filings fetch at 18:12 UTC shows no RNS after the 27 Nov crop and production update; substantive disclosures are unchanged.  
 Screen signal is buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-11-30T21:56:48.833507+00:00
+News batch since the 18:13 refresh is empty; no new articles in the supplied sources.  
+Filings fetch at 21:55 UTC shows no RNS after the 27 Nov crop and production update; substantive disclosures are unchanged.  
+Screen signal buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

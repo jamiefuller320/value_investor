@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 20 · Updated 2026-11-30T18:30:01.289661+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-11-30T22:11:48.446068+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.57
-Rationale: Weekend–Monday press partly rekindles the strong-buy case on capital returns and orders, but without a Q4 periodic report the furnished margin and inventory worries still cap conviction versus the screen.
+Rationale: Research partly confirms the strong-buy screen on furnished Q4 growth and buybacks, but absent a Q4 periodic filing and with margin, inventory and leverage still prominent, conviction stays below the screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -108,3 +108,8 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 30 November headlines mix a reported bounce and server-refresh optimism (Barron's, Quiver) with lingering post-Q4 margin narratives and a third-party Strong Buy re-rating.  
 Coverage adds US tariff risk for hardware supply chains; hybrid-cloud and product-launch pieces are otherwise promotional.  
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-11-30T22:11:48.446068+00:00
+Since the afternoon refresh, the news batch adds only sector-wide AI-chip commentary (Huang testimony preview), with no HPE-specific headlines.
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
+The furnished post-Q4 debate—beat-and-raise and buybacks versus margin, inventory and working-capital worries—is unchanged.

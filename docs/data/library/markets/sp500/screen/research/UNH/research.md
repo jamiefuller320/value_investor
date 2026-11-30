@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 23 · Updated 2026-11-30T18:31:53.665766+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-11-30T22:13:37.582705+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Strong_buy screen cash metrics hold, but headlines reiterate CMS audit and star-rating stress without new filing quantification; dip-buy pieces do not offset that overhang.
+Rationale: Strong_buy screen cash metrics hold, but the evening batch adds only a speculative Renaissance position headline; unresolved CMS star-rating and audit stress still weakens the case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -122,4 +122,9 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 ### 2026-11-30T18:31:53.665766+00:00
 28–30 Nov news reiterates Medicare Advantage audit pressure (coverage cites a ~14% monthly slide) and a $100bn CMS star-rating proposal headline, alongside wide-moat and dip-buy commentary.  
 CMS star-rating litigation from 24 Nov is unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-11-30T22:13:37.582705+00:00
+The evening batch adds a Jim Simons/Renaissance Technologies large-position headline questioning whether the UNH turnaround is real; no quantified detail in this pack.  
+CMS star-rating litigation and Medicare Advantage reimbursement stress from 24 Nov are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

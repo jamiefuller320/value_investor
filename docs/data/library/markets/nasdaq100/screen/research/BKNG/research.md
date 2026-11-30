@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 21 · Updated 2026-11-30T17:54:43.214098+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-11-30T21:37:38.616354+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Mixed Q3 13F headlines and mostly options stubs since 28 Nov; EDGAR unchanged at 23 filings and 22 bodies—research neutrally confirms accumulate versus the buy screen amid the same risk themes.
+Rationale: No new articles or filing extracts since the 17:54 UTC pull; EDGAR unchanged at 23 filings and 22 bodies—research neutrally confirms accumulate versus the buy screen.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -113,3 +113,8 @@ No material change.
 Since the 28 Nov 03:33 UTC pull, readable items include Q3 13F flow (11 large funds bought, 13 sold, sellers moved more notional), a Ruffer LLP add, and a Booking–versus–Uber valuation piece; most of the batch is options-chart stubs.  
 EDGAR re-fetch at 17:54 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-11-30T21:37:38.616354+00:00
+No articles in the 21:37 UTC news batch since the 17:54 UTC pull.  
+EDGAR re-fetch at 21:37 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.

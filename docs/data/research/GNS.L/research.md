@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 5 · Updated 2026-11-30T18:08:38.345444+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-11-30T21:52:06.647203+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: With no new filings since the AGM update, research still modestly confirms the buy screen on unchanged FY27 guidance, while FCF definition gaps and softer ABS trading cap conviction.
+Rationale: Empty news batch and only routine buyback RNS since the AGM update; research still modestly confirms the buy screen on unchanged FY27 guidance, with FCF gaps and softer ABS trading capping conviction.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -32,4 +32,9 @@ Google News since 7 November is commentary only (Kalkine on the AGM update, Simp
 ### 2026-11-30T18:08:38.345444+00:00
 No new RNS since the 18 November AGM trading update already reflected in the 29 November verdict.
 Google News adds only Kalkine commentary (30 November) on second-half profit weighting—no new company disclosure.
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-11-30T21:52:06.647203+00:00
+No company-specific articles in the 30 November evening news batch since the earlier same-day refresh.
+Filings add only a routine transaction-in-own-shares RNS (27 November buyback); no new trading or results disclosure.
 No material change to FY27 outlook or screen inputs in the supplied sources.
