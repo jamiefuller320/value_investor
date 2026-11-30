@@ -1601,6 +1601,72 @@ def test_eng_20261125_05_apply_cashflow_fallback_reads_ifrs_rows_from_annual_jso
     assert enriched["cashflow_metrics"]["operating_cashflow"] == pytest.approx(90_762_000.0)
 
 
+def test_eng_20261129_02_fetch_backfills_ocf_before_quality_models(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261129-02): CompanyMetrics OCF from financials_annual before model scoring."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+    from value_investor.models.piotroski import PiotroskiFScoreModel
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "ME Group International plc",
+                "marketCap": 2_000_000_000.0,
+                "netIncomeToCommon": 56_572_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000_000.0)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    assert getattr(fetch_mod.fetch_company_metrics, "_cashflow_fallback_installed", False)
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    row = metrics.to_dict()
+    row["net_income"] = 56_572_000.0
+    result = PiotroskiFScoreModel().evaluate(row)
+    components = (result.details or {}).get("components") or []
+    assert any(
+        c.get("name") == "positive operating cash flow" and c.get("passed") for c in components
+    )
+
+
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
     cashflow_df = pd.DataFrame(
         {"2024": [90_800_000.0, 55_000_000.0]},
