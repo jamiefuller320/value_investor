@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-30T18:37:07.336277+00:00",
+  "generated_at": "2026-11-30T22:32:17.571732+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -70,7 +70,7 @@
       "us_adr_asia"
     ],
     "spare_sprint": {},
-    "equal_support_generated_at": "2026-11-30T14:17:10.627228+00:00"
+    "equal_support_generated_at": "2026-11-30T21:42:21.269486+00:00"
   },
   "markets": [
     {
@@ -929,6 +929,20 @@
               "buy_tier_level_dca_market": 1997.97
             },
             "market": 1005.34
+          },
+          {
+            "date": "2026-11-30",
+            "held": 977.69,
+            "nav": 977.69,
+            "held_stock": 977.69,
+            "cash": 0.0,
+            "positions": 63,
+            "contributed_capital": null,
+            "branches": {
+              "buy_tier_level_dca": 1973.44,
+              "buy_tier_level_dca_market": 1997.97
+            },
+            "market": 1005.34
           }
         ],
         "series": [
@@ -988,16 +1002,16 @@
               "monthly_deposit": 500.0,
               "kind": "deposit_matched_index"
             },
-            "point_count": 47
+            "point_count": 48
           }
         ],
         "last": {
-          "date": "2026-11-27",
-          "held": 987.55,
+          "date": "2026-11-30",
+          "held": 977.69,
           "market": 1005.34,
-          "nav": 987.55,
+          "nav": 977.69,
           "positions": 63,
-          "excess_pct": -0.017696
+          "excess_pct": -0.027503
         }
       },
       "learning_depth": null,
@@ -17433,7 +17447,7 @@
         "hold_near_buy_count": 49,
         "not_buy_tier_count": 163,
         "never_buy_tier_count": 137,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
@@ -18445,7 +18459,7 @@
         "hold_near_buy_count": 13,
         "not_buy_tier_count": 42,
         "never_buy_tier_count": 35,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
@@ -20316,7 +20330,7 @@
         "hold_near_buy_count": 8,
         "not_buy_tier_count": 21,
         "never_buy_tier_count": 19,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
