@@ -1129,6 +1129,24 @@ def test_resolve_primary_fcf_for_overlay_precedence_and_basis_labels():
     ) == (100.0, "screen_ttm")
 
 
+def test_resolve_primary_fcf_prefers_filing_when_screen_matches_company_adj():
+    """AEP-style: Yahoo screen and IR KPI agree but statutory filing FCF diverges."""
+    row = pd.Series({"free_cashflow_screen_ttm": 45_442_000.0})
+    bundle = {
+        "filing_aligned": 83_641_000.0,
+        "screen_ttm": 45_442_000.0,
+        "company_adjusted": 45_442_000.0,
+        "company_adjusted_currency": "GBP",
+        "currency": "GBP",
+        "canonical": 45_442_000.0,
+        "source": "screen_ttm",
+        "filing_screen_mismatch": True,
+    }
+    primary, basis = resolve_primary_fcf_for_overlay(row, bundle)
+    assert primary == pytest.approx(83_641_000.0)
+    assert basis == "filing_aligned"
+
+
 def test_stamp_primary_fcf_on_bundle_attaches_basis():
     from value_investor.scoring.fcf import stamp_primary_fcf_on_bundle
 
@@ -5296,6 +5314,47 @@ def test_resolve_universe_divergence_flagged_from_fcf_bases():
         )
         is False
     )
+
+
+@pytest.mark.parametrize(
+    ("ticker", "filing", "screen"),
+    [
+        ("MEGP.L", 25_153_000.0, 15_565_750.0),
+        ("AEP.L", 83_641_000.0, 45_442_000.0),
+        ("MGNS.L", 170_700_000.0, 141_537_504.0),
+    ],
+)
+def test_guard_screening_export_filing_primary_two_way_post_run_tickers(
+    ticker: str,
+    filing: float,
+    screen: float,
+):
+    """eng-20261129-03: filing-aligned primary and FCF basis overlay caps on export."""
+    from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
+
+    snapshot = {
+        "ticker": ticker,
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.53,
+        "fcf_basis_overlay": False,
+        "action_note": "Strong Buy — neutral timing",
+        "free_cashflow": filing,
+        "free_cashflow_screen_ttm": screen,
+        "fcf": {
+            "filing_aligned": filing,
+            "screen_ttm": screen,
+            "currency": "GBP",
+            "filing_screen_mismatch": True,
+        },
+    }
+    guarded = guard_screening_snapshot_export(snapshot)
+    assert guarded["primary_fcf"] == pytest.approx(filing)
+    assert guarded["primary_fcf_basis"] == "filing_aligned"
+    assert guarded["free_cashflow"] == pytest.approx(filing)
+    assert guarded["fcf_basis_overlay"] is True
+    assert guarded["adjusted_signal"] == "buy"
+    assert "fcf basis mismatch" in guarded["action_note"].lower()
 
 
 @pytest.mark.parametrize(

@@ -4618,7 +4618,49 @@ def test_fcf_overlay_models_exclude_divergent_screen_ttm(tmp_path: Path):
     assert "FCF/NI=" in str(earnings_quality["reasons"])
 
 
-def test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical(tmp_path: Path):
+def test_suppress_fcf_yield_passes_uses_filing_primary_when_screen_matches_company_kpi(
+    tmp_path: Path,
+):
+    """eng-20261129-03: yield suppression must fail-closed on harmonised filing-primary FCF."""
+    sources = tmp_path / "research" / "AEP.L" / "sources"
+    sources.mkdir(parents=True)
+    (sources / "financials_annual.json").write_text(
+        json.dumps(
+            {
+                "ticker": "AEP.L",
+                "cash_flow": {
+                    "2025": {
+                        "Operating Cash Flow": 120_000_000.0,
+                        "Capital Expenditure": -36_359_000.0,
+                        "Free Cash Flow": 83_641_000.0,
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    universe = pd.DataFrame(
+        [
+            {
+                "ticker": "AEP.L",
+                "free_cashflow": 83_641_000.0,
+                "free_cashflow_screen_ttm": 45_442_000.0,
+                "market_cap": 500_000_000.0,
+            }
+        ]
+    )
+    universe = enrich_universe_with_canonical_fcf(universe, tmp_path)
+    assert universe.iloc[0]["primary_fcf_basis"] == "filing_aligned"
+    model_results = evaluate_universe(universe, models=[FCFYieldModel()])
+    assert bool(model_results.loc[model_results["model_id"] == "fcf_yield", "passed"].iloc[0])
+    model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
+    row = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
+    assert bool(row["passed"]) is False
+    assert "FCF yield suppressed" in str(row["failed_criteria"])
+
+
+def test_suppress_fcf_yield_passes_suppresses_when_harmonised_primary_is_filing(tmp_path: Path):
+    """FGP-style: filing-primary harmonisation must fail-close FCF Yield vs company-adj bridge."""
     _fgp_style_research_tree(tmp_path)
     universe = pd.DataFrame(
         [
@@ -4630,6 +4672,7 @@ def test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical(tmp_path:
         ]
     )
     universe = enrich_universe_with_canonical_fcf(universe, tmp_path)
+    assert universe.iloc[0]["primary_fcf_basis"] == "filing_aligned"
     universe = enrich_universe_with_filing_metrics(universe, tmp_path)
     model_results = evaluate_universe(universe, models=[FCFYieldModel()])
     fcf_yield_before = model_results.loc[model_results["model_id"] == "fcf_yield", "passed"].iloc[0]
@@ -4637,8 +4680,8 @@ def test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical(tmp_path:
 
     model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
     fcf_yield = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
-    assert bool(fcf_yield["passed"]) is True
-    assert "FCF yield suppressed" not in str(fcf_yield["failed_criteria"])
+    assert bool(fcf_yield["passed"]) is False
+    assert "FCF yield suppressed" in str(fcf_yield["failed_criteria"])
 
 
 def test_enrich_universe_with_filing_metrics_canonicalizes_earnings_growth(tmp_path: Path):

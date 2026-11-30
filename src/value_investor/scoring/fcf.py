@@ -2281,9 +2281,12 @@ def suppress_fcf_yield_passes(
         definition = bool(urow.get("fcf_definition_divergence")) or bool(
             bundle.get("fcf_definition_divergence")
         )
+        canonical_for_yield, _ = resolve_primary_fcf_for_overlay(urow, bundle)
+        if canonical_for_yield is None:
+            canonical_for_yield = bundle.get("canonical")
         if not fcf_yield_pass_suppressed(
             divergence_flagged=bool(bundle.get("divergence_flagged")),
-            canonical=bundle.get("canonical"),
+            canonical=canonical_for_yield,
             company_adjusted=bundle.get("company_adjusted"),
             company_adjusted_currency=bundle.get("company_adjusted_currency"),
             filing_currency=filing_currency,
@@ -3178,12 +3181,22 @@ def resolve_primary_fcf_for_overlay(
         return float(policy_fcf), policy_basis or "policy_fcf"
 
     if company_adjusted is not None:
-        if screen_ttm is None or not fcf_basis_values_diverge(
+        screen_company_agree = screen_ttm is None or not fcf_basis_values_diverge(
             screen_ttm,
             company_adjusted,
             left_currency=filing_currency,
             right_currency=company_adjusted_currency or filing_currency,
             threshold=FCF_UNIVERSE_DIVERGENCE_THRESHOLD,
+        )
+        filing_disagrees_screen = fcf_filing_screen_mismatch(
+            filing_aligned=filing_aligned,
+            screen_ttm=screen_ttm,
+            divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+        )
+        if (
+            screen_company_agree
+            and not filing_disagrees_screen
+            and not _fcf_yield_unit_fx_error_from_row(row)
         ):
             return company_adjusted, "company_adjusted"
 
