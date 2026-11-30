@@ -6664,6 +6664,7 @@ def test_refresh_uk_filing_listings_merges_kgf_half_year_and_reconciles_orphan_b
 
 def test_classify_rns_headline_annual_interim_and_trading_update():
     assert classify_rns_headline("ME Group Full Year Results") == "annual"
+    assert classify_rns_headline("H1 FY27 Results") == "interim"
     assert classify_rns_headline("Half-year Results for the six months ended 30 June") == "interim"
     assert classify_rns_headline("ITV plc Q1 Trading Update") == "trading_update"
     assert (
@@ -6671,6 +6672,20 @@ def test_classify_rns_headline_annual_interim_and_trading_update():
     )
     assert classify_rns_headline("Transaction in Own Shares") == "other"
     assert classify_rns_headline("Shell plc First Quarter 2026 Interim Dividend") == "other"
+
+
+def test_eng_20261129_06_apply_headline_period_docs_h1_fy27_interim():
+    """DOCS.L H1 FY27 Results must reclassify from mis-tagged annual to interim on sanitize."""
+    from value_investor.research.filings import _apply_headline_period
+
+    row = _apply_headline_period(
+        {
+            "headline": "H1 FY27 Results",
+            "period": "annual",
+            "source": "investegate_direct",
+        }
+    )
+    assert row["period"] == "interim"
 
 
 def test_classify_rns_headline_rio_l_routine_and_operating_rns():

@@ -3,7 +3,7 @@
   "registration_id": "n215-soft-band-veto-v0",
   "recipe_id": "n215-soft-score-recipe-v0",
   "deferred_id": "N215",
-  "generated_at": "2026-11-30T07:51:56.685817+00:00",
+  "generated_at": "2026-11-30T12:01:39.729963+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "For each pre-registered soft-veto band threshold on sealed N200 closed episodes (charts \u2264 buy_ts), what is catch rate among deep losers (fair-cost \u2264 \u221210%) vs miss rate among large winners (\u2265 +10%)? Companion: risk_score distribution. Observe labels only \u2014 no live gate.",
@@ -64,8 +64,8 @@
   "cohort": {
     "N200_closed": 119,
     "N200_coverage": 117,
-    "N206_closed": 318,
-    "N206_coverage": 308,
+    "N206_closed": 319,
+    "N206_coverage": 309,
     "N210_closed": 7,
     "deep_losers": 8,
     "large_winners": 9,
@@ -193,8 +193,8 @@
         "live_veto": false
       },
       "N206": {
-        "closed": 318,
-        "coverage": 308,
+        "closed": 319,
+        "coverage": 309,
         "fired": 58,
         "deep_catch": "10/37",
         "deep_n": 10,
@@ -202,10 +202,10 @@
         "large_miss": "4/56",
         "large_n": 4,
         "large_total": 56,
-        "base_fc_median": 0.0122135,
-        "alt_fc_median": 0.018341999999999997,
-        "base_fc_sum": 8.320445,
-        "alt_fc_sum": 8.919152,
+        "base_fc_median": 0.012429,
+        "alt_fc_median": 0.01739,
+        "base_fc_sum": 8.333552,
+        "alt_fc_sum": 8.932259,
         "delta_fc_sum": 0.598707,
         "live_veto": false,
         "role": "full_cohort_contaminated_report_only",
@@ -233,8 +233,8 @@
         "claim_set": false
       },
       "N206_post_warm": {
-        "closed": 56,
-        "coverage": 55,
+        "closed": 57,
+        "coverage": 56,
         "fired": 10,
         "deep_catch": "0/1",
         "deep_n": 0,
@@ -242,10 +242,10 @@
         "large_miss": "0/5",
         "large_n": 0,
         "large_total": 5,
-        "base_fc_median": 0.0229175,
-        "alt_fc_median": 0.0281385,
-        "base_fc_sum": 1.392053,
-        "alt_fc_sum": 1.267811,
+        "base_fc_median": 0.020419,
+        "alt_fc_median": 0.027768,
+        "base_fc_sum": 1.40516,
+        "alt_fc_sum": 1.280918,
         "delta_fc_sum": -0.124242,
         "live_veto": false,
         "role": "n206_warm_claim_set",
@@ -23381,6 +23381,79 @@
         "death_cross": true,
         "lost_200": true,
         "bars": 502,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "ARB.AX",
+      "book": "N206",
+      "buy_ts": "2026-11-26T06:53:57+00:00",
+      "buy_day": "2026-11-26",
+      "fair_cost": 0.013107,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 507,
+      "risk_score": 0.008003,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0080 band=PASS",
+        "f_r20=0.080\u00d7w0.10\u21920.008",
+        "twin_peak elev_abs=0.10557029177718842 elev_range=0.4316702819956621",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.080032,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_r20",
+          "value": 0.080032,
+          "weight": 0.1,
+          "contribution": 0.008003
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.163866,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 16.86,
+        "dist_abs": 0.20018975332068306,
+        "r20": 0.01200480192076836,
+        "rsi_t0": 42.414558593178384,
+        "mid_range_60": 0.16386554621848745,
+        "twin": {
+          "i1": 400,
+          "i2": 491,
+          "peak1": 18.82,
+          "peak2": 18.85,
+          "trough": 16.47,
+          "peak_hi": 18.85,
+          "elev_abs": 0.10557029177718842,
+          "elev_range": 0.4316702819956621
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 507,
         "lookback_used": 126
       }
     },

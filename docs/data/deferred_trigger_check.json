@@ -1,74 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T07:52:15.841098+00:00",
+  "generated_at": "2026-11-30T12:01:55.654207+00:00",
   "observe_only": true,
-  "open_ideas": 698,
-  "with_trigger": 38,
+  "open_ideas": 697,
+  "with_trigger": 37,
   "met": [
-    {
-      "id": "N220",
-      "title": "Archive pack incomplete-unit retry / leftover queue",
-      "status": "open",
-      "first_met_at": "2026-11-28T07:50:34.386227+00:00",
-      "conditions": [
-        {
-          "condition": {
-            "file": "docs/data/universe_filing_archive_pack_run.json",
-            "path": "unit_status_counts.no_bodies",
-            "op": ">=",
-            "value": 2
-          },
-          "state": "met",
-          "actual": 9
-        },
-        {
-          "condition": {
-            "file": "docs/data/universe_filing_archive_status.json",
-            "path": "capacity_isolation.isolation_ok",
-            "op": "==",
-            "value": true
-          },
-          "state": "met",
-          "actual": true
-        }
-      ]
-    },
-    {
-      "id": "N259",
-      "title": "Exit challenger scored on capital-days return, with trend-led exits and no fixed time cap",
-      "status": "open",
-      "first_met_at": "2026-11-21T02:36:59.502577+00:00",
-      "conditions": [
-        {
-          "condition": {
-            "on_or_after": "2026-11-21"
-          },
-          "state": "met",
-          "actual": "2026-11-30"
-        }
-      ]
-    },
-    {
-      "id": "L701",
-      "title": "Memo model comparison: add grok-4.7 as a challenger",
-      "status": "open",
-      "first_met_at": "2026-11-26T02:40:21.002008+00:00",
-      "conditions": [
-        {
-          "condition": {
-            "file": "docs/data/memo_model_comparison/decision.json",
-            "path": "outcome",
-            "op": "exists"
-          },
-          "state": "met",
-          "actual": "inconclusive_keep"
-        }
-      ]
-    },
     {
       "id": "L702",
       "title": "Larger memo model comparison if the 12-name result is inconclusive",
-      "status": "open",
+      "status": "now",
       "first_met_at": "2026-11-26T02:40:21.002008+00:00",
       "conditions": [
         {
@@ -114,7 +54,18 @@
       ]
     }
   ],
-  "unknown": [],
+  "unknown": [
+    {
+      "id": "L733",
+      "title": "Strategy book idle cash in a market tracker (twin)",
+      "status": "open",
+      "unknown_since": "2026-11-30T12:01:55.654207+00:00",
+      "invalid": false,
+      "reasons": [
+        "docs/data/strategy_book_sizing_lab.json not found"
+      ]
+    }
+  ],
   "unmet": [
     "N13",
     "N135",
@@ -141,6 +92,7 @@
     "L658",
     "N246",
     "L699",
+    "L701",
     "L704",
     "L705",
     "L706",

@@ -337,6 +337,23 @@ git push -u origin cursor/slot-count-lab-results
 
 It walks both windows once, like the ranking lab (similar run time and memory; `--batch-size` works the same way). It prints one row per window and slot count, then the choice rule's result, and writes `docs/data/strategy_book_slot_count_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
 
+**Result (run 2026-11-30, both windows reproduced): no pick.** Every wider book gave up far more than 0.5 points a year in at least three of the four halves. Only 60 slots and above halved the spread across random orders.
+
+| Slots | Return a year, 2000–2012 | Return a year, 2013–2025 | Random-order spread (2000–2012 / 2013–2025) | Signals skipped | Mean open positions | Mean cash | Max drawdown, 2000–2012 |
+|---|---|---|---|---|---|---|---|
+| 20 (registered) | 11.2% | 5.5% | 2.5 / 2.2 points | 70% | 18 | 10% | −39% |
+| 40 | 8.3% | 3.8% | 2.1 / 1.2 | 47% | 33 | 17% | −36% |
+| 60 | 7.8% | 3.6% | 0.9 / 0.8 | 29% | 45 | 24% | −33% |
+| 100 | 5.1% | 3.4% | 0.3 / 0.2 | 10% | 58 | 39% | −27% |
+| 150 | 3.8% | 2.2% | 0.1 / 0.0 | 1% | 65 | 54% | −18% |
+
+- The 20-slot book's luck is real. Across random orders its yearly return varied by 2.2 to 2.5 points over each window, and by up to 3.8 points within a half.
+- Widening removes that luck but costs more than it saves. Signals arrive in bursts, so NAV ÷ N sizing leaves a growing share of the book in cash: 24% at 60 slots, 39% at 100. Even per pound invested, wider books earned less: 10.2% at 60 slots against 12.4% at 20 in 2000–2012, and 4.6% against 6.0% in 2013–2025.
+- The full 20-slot book seems to act as a crowding filter. When many signals fire at once it takes only the first ones, and the extra signals from such bursts did worse per pound invested. The book still beat its own take-every-signal capital-days return of 9.7% and 5.4%. This reading comes from aggregates, not a per-trade test.
+- The wider books did have smaller drawdowns: −33% at 60 slots against −39% at 20 in 2000–2012.
+- `rank_lo252` (L723) again added about 1.8 and 1.0 points a year at 20 slots. Its effect fades to nothing as slots widen, because fewer sessions are contested.
+- L732 (a wider-book twin) is dropped on this result. Idle cash held in a market tracker is queued separately as a later idea.
+
 ## 6g. Sizing lab (exploratory, before deletion)
 
 **Question (owner, 2026-11-30).** The slot-count lab showed that wider books lose return in two ways. About a third of the loss is idle cash. The larger part is that the extra trades, which arrive in bursts, earn less. The owner asked whether dynamic sizing would do better, with idle cash held in a tracker. Dynamic sizing here means each trade is at most a share of the book and at most a share of the cash still free, with a minimum trade size. Capping a trade at a share of free cash also makes later trades in a burst smaller.

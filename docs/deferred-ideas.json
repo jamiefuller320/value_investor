@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T10:26:56+00:00",
+  "updated_at": "2026-11-30T10:18:11+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18249,7 +18249,7 @@
         "l723",
         "l691"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
       "added_at": "2026-11-29T21:12:17+00:00",
       "trigger": {
@@ -18260,10 +18260,46 @@
             "op": "truthy"
           }
         ]
-      }
+      },
+      "updated_at": "2026-11-30T09:58:30+00:00",
+      "status_note": "Slot-count lab (owner laptop run 2026-11-30): no pick. Wider NAV/N books lost 3-7 points a year in 2000-2012 and about 2-3 in 2013-2025 against 20 slots, mostly idle cash (24% at 60 slots) plus weaker returns per pound invested. They did cut the random-order spread from about 2.5 to 0.9 points at 60 slots. Results are in runbook section 6f."
     },
     {
       "id": "L733",
+      "category": "later",
+      "section": "learning",
+      "title": "Strategy book idle cash in a market tracker (twin)",
+      "summary": "The slot-count lab showed that idle cash is what sinks wider books under NAV/N sizing (24% cash at 60 slots, 39% at 100), and even the 20-slot book averages about 10% cash. A twin that holds idle cash in a broad tracker (and sells it to fund fills) would test whether a wider, less order-dependent book can match the 20-slot return. Twin only, fair-cost scored, never an edit to the running book.",
+      "revisit_when": "When strategy_book_sizing_lab.json picks a tracker column, or at the first strategy-book version review, whichever comes first",
+      "tags": [
+        "strategy-book",
+        "cash",
+        "slots",
+        "version-review"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-11-30T09:58:30+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_sizing_lab.json",
+            "path": "choice.pick",
+            "op": "in",
+            "value": [
+              "slots20_tracker",
+              "slots60_tracker",
+              "dyn5_25_tracker",
+              "dyn5_10_tracker",
+              "dyn3_25_tracker"
+            ]
+          }
+        ]
+      },
+      "updated_at": "2026-11-30T10:18:11+00:00"
+    },
+    {
+      "id": "L734",
       "category": "later",
       "section": "learning",
       "title": "Forward fixed signal score beside ticker order (observe)",

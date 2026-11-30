@@ -320,7 +320,23 @@ A runtime cutoff stays with the next slot. Lane A already resumes it.
 Those are not applied. The Daily hub Push card uses the same checklist id when
 the warn is open.
 
-Store: `docs/data/ingest_post_run_review.json`.
+**Standing authorisation (2026-11-30).** James Fuller authorised further admitted
+body-lag rememos. The record is
+`docs/data/ingest_review_authorisations.json`
+(`auth-20261130-admitted-rememo`, scope `further_body_lag_within_market_cap`).
+It covers the 01:36 UTC batch — asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI,
+sti/5E2.SI, sti/A17U.SI — and later admitted passes of that kind: each name has
+an allowed body-lag reason and filing bodies, and each market stays inside its
+own effective cap (weekday 3, catch-up at most 5). A cross-market total above 3
+is this kind. The review records those names as already rememoed and does not
+raise this warn for that batch again. It does not run a new memo. Thin memos
+without filing bodies, N138, a reason outside body-lag, a market above its own
+cap, a new sprint, the generic buy-tier pipeline (N280), and the observe-only
+FTSE holdings ∪ buy-tier `memo_recent` gap stay unauthorised. The strategy-book
+signed exception is unchanged.
+
+Store: `docs/data/ingest_post_run_review.json`. The authorisation record is not
+rewritten by this job.
 
 ## When it runs
 
