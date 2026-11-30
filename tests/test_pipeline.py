@@ -4966,6 +4966,85 @@ def test_resolve_statutory_dividend_coverage_prefers_ocf_minus_capex_over_stored
     assert cover == pytest.approx(148_000_000.0 / 200_000_000.0)
 
 
+def test_resolve_statutory_dividend_coverage_uses_filing_fcf_when_screen_ttm_diverges():
+    from value_investor.scoring.dividend_sustainability_overlay import (
+        resolve_statutory_dividend_coverage_for_overlay,
+    )
+
+    cover = resolve_statutory_dividend_coverage_for_overlay(
+        fcf_dividend_coverage_net=1.68,
+        dividends_paid=29_769_000.0,
+        free_cashflow=25_153_000.0,
+        filing_aligned=25_153_000.0,
+        screen_ttm=15_565_750.0,
+        fcf_definition_divergence=True,
+    )
+    assert cover == pytest.approx(25_153_000.0 / 29_769_000.0)
+
+
+def test_resolve_dividend_overlay_free_cashflow_prefers_filing_when_screen_column_stale():
+    from value_investor.scoring.dividend_yield_overlay import resolve_dividend_overlay_free_cashflow
+
+    row = {
+        "ticker": "MEGP.L",
+        "free_cashflow": 15_565_750.0,
+        "free_cashflow_screen_ttm": 15_565_750.0,
+        "fcf_definition_divergence": True,
+        "fcf": {
+            "filing_aligned": 25_153_000.0,
+            "screen_ttm": 15_565_750.0,
+            "currency": "GBP",
+        },
+    }
+    assert resolve_dividend_overlay_free_cashflow(row) == pytest.approx(25_153_000.0)
+
+
+def test_enforce_filing_aligned_dividend_coverage_in_snapshot_megp_style():
+    from value_investor.scoring.dividend_sustainability_overlay import (
+        enforce_filing_aligned_dividend_coverage_in_snapshot,
+    )
+
+    snapshot = {
+        "ticker": "MEGP.L",
+        "fcf_definition_divergence": True,
+        "fcf_dividend_coverage_net": 1.68,
+        "dividends_paid": 29_769_000.0,
+        "free_cashflow": 15_565_750.0,
+        "free_cashflow_screen_ttm": 15_565_750.0,
+        "fcf": {
+            "filing_aligned": 25_153_000.0,
+            "screen_ttm": 15_565_750.0,
+            "currency": "GBP",
+        },
+    }
+    enforced = enforce_filing_aligned_dividend_coverage_in_snapshot(snapshot)
+    assert enforced["fcf_dividend_coverage_net"] == pytest.approx(25_153_000.0 / 29_769_000.0)
+
+
+def test_enforce_fcf_basis_in_snapshot_recomputes_dividend_cover_on_filing_screen_gap():
+    from value_investor.scoring.snapshot import enforce_fcf_basis_in_snapshot
+
+    snapshot = {
+        "ticker": "AEP.L",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.45,
+        "research_verdict": "watchlist",
+        "fcf_definition_divergence": True,
+        "fcf_dividend_coverage_net": 2.1,
+        "dividends_paid": 40_000_000.0,
+        "free_cashflow": 45_442_000.0,
+        "free_cashflow_screen_ttm": 45_442_000.0,
+        "fcf": {
+            "filing_aligned": 83_641_000.0,
+            "screen_ttm": 45_442_000.0,
+            "currency": "GBP",
+        },
+    }
+    enforced = enforce_fcf_basis_in_snapshot(snapshot, model_results=pd.DataFrame())
+    assert enforced["fcf_dividend_coverage_net"] == pytest.approx(83_641_000.0 / 40_000_000.0)
+
+
 def test_dividend_sustainability_overlay_triggers_on_statutory_ocf_when_stored_net_high():
     from value_investor.scoring.dividend_sustainability_overlay import (
         dividend_sustainability_overlay_triggered,

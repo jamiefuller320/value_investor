@@ -10,13 +10,16 @@ import pandas as pd
 
 from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.scoring.dividend_sustainability_overlay import (
+    _dividend_fcf_bundle_overlay_kwargs,
     apply_dividend_sustainability_export_enforcement,
+    enforce_filing_aligned_dividend_coverage_in_snapshot,
     enforce_neutral_watchlist_dividend_caution_in_snapshot,
     enrich_screening_snapshot_dividend_dual_fcf_research_prompts,
 )
 from value_investor.scoring.dividend_yield_overlay import (
     enforce_dividend_yield_family_in_snapshot,
     enforce_neutral_watchlist_dividend_caution_after_yield_export,
+    resolve_dividend_overlay_free_cashflow,
 )
 from value_investor.scoring.fcf import (
     _float_or_none,
@@ -282,6 +285,13 @@ def enforce_fcf_basis_in_snapshot(
     if model_results is not None and not model_results.empty and ticker:
         ticker_models = model_results[model_results["ticker"] == ticker]
 
+    updated = enforce_filing_aligned_dividend_coverage_in_snapshot(
+        updated,
+        output_dir=output_dir,
+    )
+    dividend_overlay_fcf = resolve_dividend_overlay_free_cashflow(updated, output_dir=output_dir)
+    bundle_kwargs = _dividend_fcf_bundle_overlay_kwargs(updated, output_dir=output_dir)
+
     div_overlay, cut_flagged, div_adjusted, div_conviction = (
         apply_dividend_sustainability_export_enforcement(
             signal=screen_signal,
@@ -293,7 +303,11 @@ def enforce_fcf_basis_in_snapshot(
             operating_cashflow=_float_or_none(updated.get("operating_cashflow")),
             capital_expenditure=_float_or_none(updated.get("capital_expenditure")),
             dividends_paid=_float_or_none(updated.get("dividends_paid")),
-            free_cashflow=overlay_fcf,
+            free_cashflow=dividend_overlay_fcf or overlay_fcf,
+            filing_aligned=bundle_kwargs.get("filing_aligned"),
+            screen_ttm=bundle_kwargs.get("screen_ttm"),
+            divergence_flagged=bool(bundle_kwargs.get("divergence_flagged")),
+            fcf_definition_divergence=bool(bundle_kwargs.get("fcf_definition_divergence")),
             interim_dividend_cut_pct=_float_or_none(updated.get("interim_dividend_cut_pct")),
             research_verdict=updated.get("research_verdict"),
         )
