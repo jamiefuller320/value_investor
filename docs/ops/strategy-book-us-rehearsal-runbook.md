@@ -354,6 +354,102 @@ It walks both windows once, like the ranking lab (similar run time and memory; `
 - `rank_lo252` (L723) again added about 1.8 and 1.0 points a year at 20 slots. Its effect fades to nothing as slots widen, because fewer sessions are contested.
 - L732 (a wider-book twin) is dropped on this result. Idle cash held in a market tracker is queued separately as a later idea.
 
+## 6g. Sizing lab (exploratory, before deletion)
+
+**Question (owner, 2026-11-30).** The slot-count lab showed that wider books lose return in two ways. About a third of the loss is idle cash. The larger part is that the extra trades, which arrive in bursts, earn less. The owner asked whether dynamic sizing would do better, with idle cash held in a tracker. Dynamic sizing here means each trade is at most a share of the book and at most a share of the cash still free, with a minimum trade size. Capping a trade at a share of free cash also makes later trades in a burst smaller.
+
+The lab replays the primary's own mature episodes in both windows under ten columns fixed before the first run (`SIZING_RULES` in `src/value_investor/strategy_book_sizing_lab.py`). Episodes, exits and fair-cost returns are unchanged. Each rule runs twice: with idle cash at zero, and with idle cash in the tracker (the `_tracker` columns).
+
+| Column | Rule |
+|---|---|
+| `slots20` | Registered book: 20 slots, NAV ÷ 20 a trade |
+| `slots60` | 60 slots, NAV ÷ 60 a trade |
+| `dyn5_25` | At most 5% of the book and 25% of free cash a trade; skip below 1% of the book; no slot cap |
+| `dyn5_10` | At most 5% of the book and 10% of free cash a trade; skip below 1% |
+| `dyn3_25` | At most 3% of the book and 25% of free cash a trade; skip below 1% |
+
+**Tracker.** The rehearsal has no index series, so the tracker is an equal-weight index of the walked names. On each day it averages the daily return of every name that was an S&P 500 or S&P 400 member on the prior session, from the same adjusted closes the book uses.
+
+- A name in both indexes counts once.
+- Per-name daily returns are clipped to −50% and +100%, against bad bars.
+- A day with fewer than 50 names returns 0.
+- The tracker charges 0.1% a year, plus 0.1% on every switch into or out of it, each time a trade is funded or closed.
+- Delisted names stop at their last bar, so the index carries some survivorship lift.
+
+Each board also reports the tracker held alone, which is plain market replication of these names. Only summary figures of the index are committed, never the daily series.
+
+For each column, window and half, the lab reports:
+
+- the registered order's return and maximum drawdown;
+- the median, lowest and highest return across the 15 seeded random orders, and the spread between them;
+- the share of signals skipped (and how many fell below the minimum), the mean number of open positions, and the mean share of the book in cash or the tracker.
+
+**Choice rule (fixed before the first run).** A column other than `slots20` is eligible when:
+
+- in all four halves, its random-order median is above `slots20`'s; and
+- in both whole windows, its random-order spread is no wider than `slots20`'s.
+
+The pick is the eligible column with the largest smaller-of-the-two whole-window gains. No eligible column means no pick. Both windows are spent, so a pick is a candidate for the version review, not evidence. It seals nothing and does not change the book or the bench. If it picks a `_tracker` column, it also answers L733.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal sizing-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/sizing-lab-results
+git add docs/data/strategy_book_sizing_lab.json
+git commit -m "Strategy-book sizing lab: both-window scores"
+git push -u origin cursor/sizing-lab-results
+```
+
+It walks both windows once, like the ranking and slot-count labs (similar run time and memory; `--batch-size` works the same way). It prints one row per window and column plus the tracker held alone, then the choice rule's result, and writes `docs/data/strategy_book_sizing_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
+## 6h. Score lab (exploratory, before deletion)
+
+**Question (owner, 2026-11-30).** "We might as well maximise the use of the data whilst we have it. We don't need to target the best historical trades — a screen that seems to reliably find trades that offer good market outperformance and ideally turn over relatively quickly to benefit from a multiplier effect would be good enough." So the lab looks for a screen, not the best trades.
+
+**Target.** The primary outcome is **outperformance per capital-year**: each episode's `matched_excess` divided by the years it held capital. Years held are the calendar days from `fill_session` to `exit_session` over 365, with days floored at 5 (`MIN_DAYS_HELD`) so a very short trade cannot blow up the ratio. Outperformance per trade (`matched_excess`) and the fair-cost return (`decision_return_floor`) are reported beside it. A set of trades is summarised by its **capital-days excess**: summed outperformance over summed years held.
+
+**Scores** (fixed before the first run in `src/value_investor/strategy_book_score_lab.py`). Every feature is first turned into its percentile among primary signals of strictly earlier signal sessions (none until 250 earlier values exist).
+
+| Score | Rule |
+|---|---|
+| `price_position` | Mean percentile of the distance above the 52-week low and the distance from the 200-day average |
+| `fitted_top5` / `fitted_top10` | Signed mean of the 5 / 10 features most rank-correlated with outperformance per capital-year on the **fit window** (development first half), then frozen; the weights are committed in the store |
+| `screen_composite` | The screen's own composite score, as a contrast |
+
+Each score is checked on the **check window** (development second half), which the fit did not see, and reported on the whole development window, the confirmation window and both confirmation halves.
+
+For each score and section the lab reports:
+
+- the rank correlation with each outcome;
+- fifths and deciles by score, each with count, hit rate (share beating the market), median and mean outperformance, median days held, capital-days excess and median fair-cost return;
+- the 20-slot book ranked by the score, and with the bottom fifth skipped, against the random-order median;
+- the **screen**: keep only signals whose score is in the top half or the top fifth, and compare the kept trades with every signal of the section: share kept, hit rate, capital-days excess, median days held, and the 20-slot book of the kept set against the all-signal registered-order book and the random-order median.
+
+The screen cut is on the score's point-in-time percentile among strictly earlier signals' scores, so it uses no later data. The fitted scores are means of percentiles, so their raw values bunch near 0.5, and a fixed raw cut would keep far fewer than a fifth. A signal with no score, or one before 250 earlier scored signals, is not kept.
+
+**Choice rule (fixed before the first run).** A score is eligible when:
+
+- on the check window, its rank correlation with outperformance per capital-year is above zero;
+- on the check window, its top-fifth screen has both a higher capital-days excess and a higher hit rate than all signals; and
+- in both confirmation halves, its top-fifth screen's capital-days excess is above all signals'.
+
+The pick is the eligible score with the largest check-window capital-days excess gain of its top-fifth screen. A cell suppressed for size counts as a failure. No eligible score means no pick. Both windows are spent, so a pick is a candidate for the version review, not evidence. It seals nothing and does not change the book or the bench.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal score-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/score-lab-results
+git add docs/data/strategy_book_score_lab.json
+git commit -m "Strategy-book score lab: both-window scores"
+git push -u origin cursor/score-lab-results
+```
+
+It walks both windows once, like the other labs (similar run time and memory; `--batch-size` works the same way); the scoring itself takes seconds. It prints one row per section and score (rank correlation and the top-fifth screen against all signals), then the choice rule's result, and writes `docs/data/strategy_book_score_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
 ## 7. Delete (by 2026-12-09 at the latest)
 
 ```bash
@@ -402,7 +498,9 @@ writes them. Both are excluded from GHA artifact commits.
 | Strategy-book exit lab round 2: development-window scores committed | info | `strategy_book_exit_lab_round2.json` exists (names the capital-days returns) |
 | Strategy-book exit lab round 3: development-window scores committed | info | `strategy_book_exit_lab_round3.json` exists (names the choice-rule pick; seals nothing) |
 | Strategy-book slot-ranking lab: scores committed | info | `strategy_book_ranking_lab.json` exists (names the registered order's slot-book return per window and the choice-rule pick) |
+| Strategy-book sizing lab: scores committed | info | `strategy_book_sizing_lab.json` exists (names the registered book and the tracker alone per window, and the choice-rule pick; seals nothing) |
 | Strategy-book slot-count lab: scores committed | info | `strategy_book_slot_count_lab.json` exists (names each count's random-order spread per window and the choice-rule pick; seals nothing) |
+| Strategy-book score lab: scores committed | info | `strategy_book_score_lab.json` exists (names the check window's all-signal capital-days excess and hit rate, the eligible scores, the pick and its top-fifth screen gain; seals nothing) |
 
 All are `auto_fixable=false`. None triggers rememo, ingest or engineering work.
 
