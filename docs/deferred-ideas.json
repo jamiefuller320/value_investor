@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T19:28:39+00:00",
+  "updated_at": "2026-11-29T21:12:17+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18233,6 +18233,34 @@
       "status": "open",
       "source": "docs/ops/project-review-2026-11-28.md",
       "added_at": "2026-11-28T18:15:12+00:00"
+    },
+    {
+      "id": "L732",
+      "category": "later",
+      "section": "learning",
+      "title": "Version review: wider strategy book (more slots) twin",
+      "summary": "The 20-slot book skipped about 70% of US rehearsal primary signals and its return matched random signal orders, so which names got in was close to luck. On the whole Trading 212 buy tier that share grows. Taking every signal at a fixed stake earned about what the 20-slot book did (capital-days 9.7%/5.4% vs slot book 11.1%/5.5% a year), with about 60 positions open at once on 900 US names. Candidate: a twin book with the slot-count lab's pick (40-150 slots, NAV/N sizing), with L723's rank_lo252 order as the tie-break on contested sessions. It is a capital-policy change, so it comes as a twin or sealed version at a version review, not an edit to the running book. Costs to weigh: standing P1 load (filings, FCF basis, overlay, fresh memo per holding), clustered signals in sell-offs, and fixed FX costs on smaller positions.",
+      "revisit_when": "When strategy_book_slot_count_lab.json names a pick, or at the first strategy-book version review (thickness gate), whichever comes first",
+      "tags": [
+        "strategy-book",
+        "slots",
+        "version-review",
+        "breadth",
+        "l723",
+        "l691"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-11-29T21:12:17+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_slot_count_lab.json",
+            "path": "choice.pick",
+            "op": "truthy"
+          }
+        ]
+      }
     }
   ],
   "fragments": [

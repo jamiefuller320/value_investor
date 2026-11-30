@@ -36,6 +36,7 @@ from value_investor import historical_screen_replay as hsr
 from value_investor import strategy_book_exit_lab as lab
 from value_investor import strategy_book_observe as sbo
 from value_investor import strategy_book_ranking_lab as ranking
+from value_investor import strategy_book_slot_count_lab as slot_lab
 from value_investor.strategy_book_rules import (
     COLUMN_ALTERNATIVE,
     COLUMN_BUY_ON_SIGNAL,
@@ -109,6 +110,15 @@ RANKING_LAB_PURPOSE = (
     "both US windows. Both windows were already read, so this is design input for the "
     "strategy book version review, not evidence."
 )
+SLOT_COUNT_LAB_PATH = Path("docs/data") / slot_lab.LAB_STORE_NAME
+SLOT_COUNT_LAB_PURPOSE = (
+    "How many slots the strategy book should hold (owner, 2026-11-29): the registered "
+    "20-slot book against wider books, fixed before the first run, on the primary's own "
+    "episodes in both US windows. Reports each count's return, how much that return "
+    "depends on which signals happened to get a slot, occupancy and idle cash. Both "
+    "windows were already read, so this is design input for the strategy book version "
+    "review, not evidence. It seals nothing."
+)
 PARENT_SEAL = Path("docs/data") / REGISTRATION_STORE_NAME
 SCRATCH_DIRNAME = "strategy_book_rehearsal"
 DELETION_DAYS = 30
@@ -134,6 +144,7 @@ TITLE_EXIT_LAB = "Strategy-book exit lab: development-window scores committed"
 TITLE_EXIT_LAB_ROUND_2 = "Strategy-book exit lab round 2: development-window scores committed"
 TITLE_EXIT_LAB_ROUND_3 = "Strategy-book exit lab round 3: development-window scores committed"
 TITLE_RANKING_LAB = "Strategy-book slot-ranking lab: scores committed"
+TITLE_SLOT_COUNT_LAB = "Strategy-book slot-count lab: scores committed"
 
 
 class RehearsalRefused(RuntimeError):
@@ -1611,21 +1622,19 @@ def exit_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
 # --- Slot-ranking lab ----------------------------------------------------------------------
 
 
-def ranking_lab(
+def _both_window_primary(
     build: Path,
     mid_build: Path,
     sharadar_dir: Path,
     *,
-    scratch: Path | None = None,
-    repo_root: Path = REPO_ROOT,
-    batch_size: int = DEFAULT_BATCH_SIZE,
-    rules: tuple[ranking.RankRule, ...] = ranking.RANK_RULES,
-) -> dict[str, Any]:
-    """Score slot-ranking rules on both windows' primary episodes (exploratory).
+    scratch: Path | None,
+    repo_root: Path,
+    batch_size: int,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[str, str]], list[dict[str, Any]], Any]:
+    """The primary's mature episodes over both windows, for the labs that read both.
 
-    Writes ``docs/data/strategy_book_ranking_lab.json`` only. Needs the reveal (the
-    confirmation window is read) and refuses once the licensed data is recorded as
-    deleted. Never writes the rehearsal store.
+    Needs the committed development block and the reveal, and refuses once the licensed
+    data is recorded as deleted.
     """
     scratch_dir = _scratch_dir(scratch, build)
     registration = preflight(repo_root, build, mid_build, sharadar_dir, scratch_dir)
@@ -1634,8 +1643,8 @@ def ranking_lab(
         raise RehearsalRefused("No development block is committed. Run `develop` first.")
     if not store.get("reveal"):
         raise RehearsalRefused(
-            "The confirmation window is not revealed. The ranking lab reads both windows, so "
-            "it runs only after the reveal."
+            "The confirmation window is not revealed. The lab reads both windows, so it runs "
+            "only after the reveal."
         )
     if (store.get("licensed_data") or {}).get("deleted_at"):
         raise RehearsalRefused("The licensed data is recorded as deleted; the lab cannot run.")
@@ -1670,14 +1679,47 @@ def ranking_lab(
     finally:
         source.remove()
     named = {"development": windows["development"], "confirmation": windows["confirmation"]}
-    boards = ranking.lab_boards(rows, named, rules)
-    reproduced = {}
+    return registration, store, named, rows, tickers
+
+
+def _reproduced(
+    store: Mapping[str, Any], named: Mapping[str, Any], all_signals: Mapping[str, Mapping[str, Any]]
+) -> dict[str, bool]:
+    out = {}
     for name in named:
         committed = (store.get(name) or {}).get("primary") or {}
-        mine = boards[name]["whole"]["registered_order"]["all_signals"]
-        reproduced[name] = mine.get("count") == committed.get("mature") and mine.get(
+        mine = all_signals[name]
+        out[name] = mine.get("count") == committed.get("mature") and mine.get(
             "fair_cost_median"
         ) == committed.get("fair_cost_median")
+    return out
+
+
+def ranking_lab(
+    build: Path,
+    mid_build: Path,
+    sharadar_dir: Path,
+    *,
+    scratch: Path | None = None,
+    repo_root: Path = REPO_ROOT,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    rules: tuple[ranking.RankRule, ...] = ranking.RANK_RULES,
+) -> dict[str, Any]:
+    """Score slot-ranking rules on both windows' primary episodes (exploratory).
+
+    Writes ``docs/data/strategy_book_ranking_lab.json`` only. Needs the reveal (the
+    confirmation window is read) and refuses once the licensed data is recorded as
+    deleted. Never writes the rehearsal store.
+    """
+    registration, store, named, rows, tickers = _both_window_primary(
+        build, mid_build, sharadar_dir, scratch=scratch, repo_root=repo_root, batch_size=batch_size
+    )
+    boards = ranking.lab_boards(rows, named, rules)
+    reproduced = _reproduced(
+        store,
+        named,
+        {name: boards[name]["whole"]["registered_order"]["all_signals"] for name in named},
+    )
     payload = {
         "lab_id": ranking.LAB_ID,
         "registration_id": registration.get("registration_id"),
@@ -1704,6 +1746,93 @@ def ranking_lab(
     payload["choice"] = ranking.apply_choice_rule(payload["boards"])
     write_store(Path(repo_root) / RANKING_LAB_PATH, payload, tickers)
     return {"store": payload}
+
+
+def slot_count_lab(
+    build: Path,
+    mid_build: Path,
+    sharadar_dir: Path,
+    *,
+    scratch: Path | None = None,
+    repo_root: Path = REPO_ROOT,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    counts: tuple[int, ...] = slot_lab.SLOT_COUNTS,
+) -> dict[str, Any]:
+    """Replay the slot book at several slot counts on both windows (exploratory).
+
+    Writes ``docs/data/strategy_book_slot_count_lab.json`` only, with the same
+    preconditions as the ranking lab. Never writes the rehearsal store.
+    """
+    registration, store, named, rows, tickers = _both_window_primary(
+        build, mid_build, sharadar_dir, scratch=scratch, repo_root=repo_root, batch_size=batch_size
+    )
+    boards = slot_lab.lab_boards(rows, named, counts)
+    payload = {
+        "lab_id": slot_lab.LAB_ID,
+        "registration_id": registration.get("registration_id"),
+        "parent_registration_id": registration.get("parent_registration_id"),
+        "observe_only": True,
+        "influences_live": False,
+        "exploratory": True,
+        "evidence": False,
+        "purpose": SLOT_COUNT_LAB_PURPOSE,
+        "computed_at": _now(),
+        "windows_reproduced": _reproduced(
+            store, named, {name: boards[name]["whole"]["all_signals"] for name in named}
+        ),
+        "rule": {
+            "slot_counts": list(counts),
+            "registered_slot_count": slot_lab.SLOT_COUNT,
+            "random_orders": ranking.SLOT_RANDOM_ORDERS,
+            "return_tolerance": slot_lab.RETURN_TOLERANCE,
+            "spread_share": slot_lab.SPREAD_SHARE,
+            "sizing": "nav / slot_count at each fill, as the registered book",
+            "context_rules": list(slot_lab.CONTEXT_RULES),
+        },
+        "boards": suppress_small(boards),
+    }
+    payload["choice"] = slot_lab.apply_choice_rule(payload["boards"])
+    write_store(Path(repo_root) / SLOT_COUNT_LAB_PATH, payload, tickers)
+    return {"store": payload}
+
+
+def slot_count_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """One row per window and slot count: what the owner compares."""
+    out = []
+    for name, block in (payload.get("boards") or {}).items():
+        for key, board in (((block.get("whole") or {}).get("counts")) or {}).items():
+            slot = board.get("slot_book") or {}
+            draws = board.get("random_orders") or {}
+            halves = [
+                (
+                    (((block.get(half) or {}).get("counts") or {}).get(key) or {}).get(
+                        "random_orders"
+                    )
+                    or {}
+                ).get("median")
+                for half in ("first_half", "second_half")
+            ]
+            out.append(
+                {
+                    "window": name,
+                    "slots": key,
+                    "annualised": slot.get("annualised_return"),
+                    "random_median": draws.get("median"),
+                    "random_spread": draws.get("spread"),
+                    "random_median_halves": halves,
+                    "max_drawdown": slot.get("max_drawdown"),
+                    "skipped_share": slot.get("skipped_share"),
+                    "mean_positions": slot.get("mean_positions"),
+                    "mean_cash_share": slot.get("mean_cash_share"),
+                    "rank_lo252_gain": ((board.get("rules") or {}).get("rank_lo252") or {}).get(
+                        "annualised_vs_registered"
+                    ),
+                    "skip_lo252_gain": ((board.get("rules") or {}).get("skip_lo252") or {}).get(
+                        "annualised_vs_registered"
+                    ),
+                }
+            )
+    return out
 
 
 def ranking_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -1825,6 +1954,29 @@ def findings(repo_root: Path = REPO_ROOT, now: datetime | None = None) -> list[d
                     f"{'; '.join(parts)}; choice-rule pick: "
                     f"{(ranking_store.get('choice') or {}).get('pick')}). Exploratory, not "
                     "evidence: input to the strategy book version review (L691)."
+                ),
+            }
+        )
+    slot_store = _load_json(Path(repo_root) / SLOT_COUNT_LAB_PATH)
+    if slot_store:
+        boards = slot_store.get("boards") or {}
+        parts = []
+        for name in ("development", "confirmation"):
+            counts = ((boards.get(name) or {}).get("whole") or {}).get("counts") or {}
+            spreads = ", ".join(
+                f"{key}: {(board.get('random_orders') or {}).get('spread')}"
+                for key, board in counts.items()
+            )
+            parts.append(f"{name} random-order spread {spreads}")
+        out.append(
+            {
+                "severity": "info",
+                "title": TITLE_SLOT_COUNT_LAB,
+                "summary": (
+                    f"Slot-count lab computed {slot_store.get('computed_at')} "
+                    f"({'; '.join(parts)}; choice-rule pick: "
+                    f"{(slot_store.get('choice') or {}).get('pick')}). Exploratory, not "
+                    "evidence: input to the strategy book version review. It seals nothing."
                 ),
             }
         )
@@ -1961,6 +2113,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Score slot-ranking rules on both windows after the reveal (exploratory)",
     )
     _paths(rank_p)
+    slots_p = sub.add_parser(
+        "slot-count-lab",
+        help="Replay the slot book at wider slot counts on both windows (exploratory)",
+    )
+    _paths(slots_p)
     sub.add_parser("status", help="Print the store status (reads the committed store only)")
     del_p = sub.add_parser("confirm-deleted", help="Stamp licensed_data.deleted_at after deletion")
     del_p.add_argument("--at", help="Deletion timestamp (default: the screen replay's deleted_at)")
@@ -1992,6 +2149,18 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(ranking_lab_table(rank_out["store"]), indent=2))
             print(json.dumps({"choice": rank_out["store"]["choice"]}, indent=2))
             print(f"wrote {RANKING_LAB_PATH}", file=sys.stderr)
+            return 0
+        if args.command == "slot-count-lab":
+            slot_out = slot_count_lab(
+                args.build,
+                args.mid_build,
+                args.sharadar_dir,
+                scratch=args.scratch,
+                batch_size=args.batch_size,
+            )
+            print(json.dumps(slot_count_lab_table(slot_out["store"]), indent=2))
+            print(json.dumps({"choice": slot_out["store"]["choice"]}, indent=2))
+            print(f"wrote {SLOT_COUNT_LAB_PATH}", file=sys.stderr)
             return 0
         if args.command == "exit-lab":
             lab_out = exit_lab(
