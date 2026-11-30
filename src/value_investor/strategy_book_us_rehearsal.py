@@ -36,6 +36,7 @@ from value_investor import historical_screen_replay as hsr
 from value_investor import strategy_book_exit_lab as lab
 from value_investor import strategy_book_observe as sbo
 from value_investor import strategy_book_ranking_lab as ranking
+from value_investor import strategy_book_sizing_lab as sizing
 from value_investor import strategy_book_slot_count_lab as slot_lab
 from value_investor.strategy_book_rules import (
     COLUMN_ALTERNATIVE,
@@ -110,6 +111,16 @@ RANKING_LAB_PURPOSE = (
     "both US windows. Both windows were already read, so this is design input for the "
     "strategy book version review, not evidence."
 )
+SIZING_LAB_PATH = Path("docs/data") / sizing.LAB_STORE_NAME
+SIZING_LAB_PURPOSE = (
+    "Dynamic position sizing and idle cash in a tracker (owner, 2026-11-30): each trade "
+    "at most a share of the book and of the free cash, with a minimum, against the "
+    "registered 20-slot book, with and without idle cash held in an equal-weight index "
+    "of the walked names. Rules fixed before the first run, on the primary's own "
+    "episodes in both US windows. Also reports the index held alone. Both windows were "
+    "already read, so this is design input for the strategy book version review, not "
+    "evidence. It seals nothing."
+)
 SLOT_COUNT_LAB_PATH = Path("docs/data") / slot_lab.LAB_STORE_NAME
 SLOT_COUNT_LAB_PURPOSE = (
     "How many slots the strategy book should hold (owner, 2026-11-29): the registered "
@@ -145,6 +156,7 @@ TITLE_EXIT_LAB_ROUND_2 = "Strategy-book exit lab round 2: development-window sco
 TITLE_EXIT_LAB_ROUND_3 = "Strategy-book exit lab round 3: development-window scores committed"
 TITLE_RANKING_LAB = "Strategy-book slot-ranking lab: scores committed"
 TITLE_SLOT_COUNT_LAB = "Strategy-book slot-count lab: scores committed"
+TITLE_SIZING_LAB = "Strategy-book sizing lab: scores committed"
 
 
 class RehearsalRefused(RuntimeError):
@@ -1630,11 +1642,13 @@ def _both_window_primary(
     scratch: Path | None,
     repo_root: Path,
     batch_size: int,
+    index: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[str, str]], list[dict[str, Any]], Any]:
     """The primary's mature episodes over both windows, for the labs that read both.
 
     Needs the committed development block and the reveal, and refuses once the licensed
-    data is recorded as deleted.
+    data is recorded as deleted. When ``index`` is given, ``index["accumulator"]`` gets
+    an equal-weight index of the walked names (the sizing lab's tracker).
     """
     scratch_dir = _scratch_dir(scratch, build)
     registration = preflight(repo_root, build, mid_build, sharadar_dir, scratch_dir)
@@ -1664,8 +1678,12 @@ def _both_window_primary(
         warning = memory_warning(source.names_walked, len(source.calendar), batch_size)
         if warning:
             print(warning, file=sys.stderr)
+        if index is not None:
+            index["accumulator"] = sizing.IndexAccumulator(source.calendar)
         for position in range(max(len(source.batches), 1)):
             specs = source.specs(position) if source.batches else []
+            if index is not None:
+                index["accumulator"].add(specs)
             result = sbo.walk_book(
                 with_variant(specs, source.haircuts, BASELINE), options=options, cross=source.cross
             )
@@ -1794,6 +1812,107 @@ def slot_count_lab(
     payload["choice"] = slot_lab.apply_choice_rule(payload["boards"])
     write_store(Path(repo_root) / SLOT_COUNT_LAB_PATH, payload, tickers)
     return {"store": payload}
+
+
+def sizing_lab(
+    build: Path,
+    mid_build: Path,
+    sharadar_dir: Path,
+    *,
+    scratch: Path | None = None,
+    repo_root: Path = REPO_ROOT,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    rules: tuple[sizing.SizingRule, ...] = sizing.SIZING_RULES,
+) -> dict[str, Any]:
+    """Score sizing rules, with and without the tracker, on both windows (exploratory).
+
+    Writes ``docs/data/strategy_book_sizing_lab.json`` only, with the same
+    preconditions as the ranking lab. The tracker's daily series is not committed.
+    """
+    index: dict[str, Any] = {}
+    registration, store, named, rows, tickers = _both_window_primary(
+        build,
+        mid_build,
+        sharadar_dir,
+        scratch=scratch,
+        repo_root=repo_root,
+        batch_size=batch_size,
+        index=index,
+    )
+    tracker = index["accumulator"].daily_returns()
+    boards = sizing.lab_boards(rows, tracker, named, rules)
+    payload = {
+        "lab_id": sizing.LAB_ID,
+        "registration_id": registration.get("registration_id"),
+        "parent_registration_id": registration.get("parent_registration_id"),
+        "observe_only": True,
+        "influences_live": False,
+        "exploratory": True,
+        "evidence": False,
+        "purpose": SIZING_LAB_PURPOSE,
+        "computed_at": _now(),
+        "windows_reproduced": _reproduced(
+            store, named, {name: boards[name]["whole"]["all_signals"] for name in named}
+        ),
+        "rule": {
+            "base_column": sizing.BASE_COLUMN,
+            "random_orders": ranking.SLOT_RANDOM_ORDERS,
+            "tracker": {
+                "basis": "equal-weight daily return of walked S&P 500 and S&P 400 members",
+                "annual_fee": sizing.TRACKER_ANNUAL_FEE,
+                "switch_cost": sizing.TRACKER_SWITCH_COST,
+                "min_names_a_day": sizing.INDEX_MIN_NAMES,
+                "name_return_clip": [sizing.NAME_RETURN_FLOOR, sizing.NAME_RETURN_CAP],
+            },
+        },
+        "variants": [rule.describe() for rule in rules],
+        "boards": suppress_small(boards),
+    }
+    payload["choice"] = sizing.apply_choice_rule(payload["boards"])
+    write_store(Path(repo_root) / SIZING_LAB_PATH, payload, tickers)
+    return {"store": payload}
+
+
+def sizing_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """One row per window and column, plus the tracker held alone."""
+    out = []
+    for name, block in (payload.get("boards") or {}).items():
+        whole = block.get("whole") or {}
+        alone = whole.get("tracker_only") or {}
+        out.append(
+            {
+                "window": name,
+                "column": "tracker_only",
+                "annualised": alone.get("annualised_return"),
+                "max_drawdown": alone.get("max_drawdown"),
+            }
+        )
+        for column, board in (whole.get("columns") or {}).items():
+            slot = board.get("slot_book") or {}
+            draws = board.get("random_orders") or {}
+            out.append(
+                {
+                    "window": name,
+                    "column": column,
+                    "annualised": slot.get("annualised_return"),
+                    "random_median": draws.get("median"),
+                    "random_spread": draws.get("spread"),
+                    "random_median_halves": [
+                        (
+                            (((block.get(half) or {}).get("columns") or {}).get(column) or {}).get(
+                                "random_orders"
+                            )
+                            or {}
+                        ).get("median")
+                        for half in ("first_half", "second_half")
+                    ],
+                    "max_drawdown": slot.get("max_drawdown"),
+                    "skipped_share": slot.get("skipped_share"),
+                    "mean_positions": slot.get("mean_positions"),
+                    "mean_cash_share": slot.get("mean_cash_share"),
+                }
+            )
+    return out
 
 
 def slot_count_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -1954,6 +2073,30 @@ def findings(repo_root: Path = REPO_ROOT, now: datetime | None = None) -> list[d
                     f"{'; '.join(parts)}; choice-rule pick: "
                     f"{(ranking_store.get('choice') or {}).get('pick')}). Exploratory, not "
                     "evidence: input to the strategy book version review (L691)."
+                ),
+            }
+        )
+    sizing_store = _load_json(Path(repo_root) / SIZING_LAB_PATH)
+    if sizing_store:
+        boards = sizing_store.get("boards") or {}
+        parts = []
+        for name in ("development", "confirmation"):
+            whole = (boards.get(name) or {}).get("whole") or {}
+            base = (
+                ((whole.get("columns") or {}).get(sizing.BASE_COLUMN) or {}).get("random_orders")
+                or {}
+            ).get("median")
+            alone = (whole.get("tracker_only") or {}).get("annualised_return")
+            parts.append(f"{name} registered book {base}, tracker alone {alone}")
+        out.append(
+            {
+                "severity": "info",
+                "title": TITLE_SIZING_LAB,
+                "summary": (
+                    f"Sizing lab computed {sizing_store.get('computed_at')} "
+                    f"({'; '.join(parts)}; choice-rule pick: "
+                    f"{(sizing_store.get('choice') or {}).get('pick')}). Exploratory, not "
+                    "evidence: input to the strategy book version review. It seals nothing."
                 ),
             }
         )
@@ -2118,6 +2261,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Replay the slot book at wider slot counts on both windows (exploratory)",
     )
     _paths(slots_p)
+    sizing_p = sub.add_parser(
+        "sizing-lab",
+        help="Score dynamic sizing and idle cash in a tracker on both windows (exploratory)",
+    )
+    _paths(sizing_p)
     sub.add_parser("status", help="Print the store status (reads the committed store only)")
     del_p = sub.add_parser("confirm-deleted", help="Stamp licensed_data.deleted_at after deletion")
     del_p.add_argument("--at", help="Deletion timestamp (default: the screen replay's deleted_at)")
@@ -2149,6 +2297,18 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(ranking_lab_table(rank_out["store"]), indent=2))
             print(json.dumps({"choice": rank_out["store"]["choice"]}, indent=2))
             print(f"wrote {RANKING_LAB_PATH}", file=sys.stderr)
+            return 0
+        if args.command == "sizing-lab":
+            sizing_out = sizing_lab(
+                args.build,
+                args.mid_build,
+                args.sharadar_dir,
+                scratch=args.scratch,
+                batch_size=args.batch_size,
+            )
+            print(json.dumps(sizing_lab_table(sizing_out["store"]), indent=2))
+            print(json.dumps({"choice": sizing_out["store"]["choice"]}, indent=2))
+            print(f"wrote {SIZING_LAB_PATH}", file=sys.stderr)
             return 0
         if args.command == "slot-count-lab":
             slot_out = slot_count_lab(
