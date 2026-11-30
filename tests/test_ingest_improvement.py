@@ -1295,6 +1295,63 @@ def test_ingest_improvement_installs_fetch_cashflow_fallback():
     assert getattr(fetch_mod.fetch_company_metrics, "_cashflow_fallback_installed", False)
 
 
+@patch("value_investor.research.ingest_improvement.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist", return_value=[])
+@patch("value_investor.research.ingest_improvement.deepen_thin_filings_if_needed")
+@patch("value_investor.research.ingest_improvement.execute_planned_alternate_sources")
+@patch("value_investor.research.ingest_improvement.ingest_research_sources")
+@patch("value_investor.research.ingest_improvement.sanitize_filings_index")
+@patch("value_investor.research.ingest_improvement.bootstrap_buy_tier_research")
+@patch("value_investor.research.ingest_improvement.refetch_uk_primary_filing_bodies")
+def test_eng_20261129_02_ingest_improvement_refreshes_yahoo_cashflow_metrics(
+    mock_primary_refetch,
+    mock_bootstrap,
+    mock_sanitize,
+    mock_ingest_sources,
+    mock_alternate,
+    mock_deepen,
+    mock_ir_allowlist,
+    mock_refresh_cashflow,
+    tmp_path: Path,
+):
+    """Ingest improvement must mirror OCF onto financials_annual for fetch backfill."""
+    output_dir = tmp_path / "output"
+    sources = output_dir / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    (sources / "filings").mkdir()
+    (sources / "filings" / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 0, "with_body": 0}, "filings": []}),
+        encoding="utf-8",
+    )
+    mock_ingest_sources.return_value = {"filings_summary": {"with_body": 0, "total": 0}}
+    mock_alternate.return_value = {"fetched": 0}
+    mock_deepen.return_value = {"skipped": True}
+    mock_primary_refetch.return_value = {
+        "companies_house": {},
+        "rns": {},
+        "residual": {},
+        "fetched": 0,
+    }
+    mock_refresh_cashflow.return_value = {
+        "updated": True,
+        "operating_cashflow": 90_762_000.0,
+        "ticker": "MEGP.L",
+    }
+
+    summary = run_ingest_improvement_pass(
+        reports=[_report("MEGP.L", "ME Group International plc")],
+        output_dir=output_dir,
+        market="ftse350",
+        max_targets=1,
+        suggestions_path=tmp_path / "missing.json",
+        discovery_scan=False,
+    )
+
+    mock_refresh_cashflow.assert_called_once()
+    assert mock_refresh_cashflow.call_args.kwargs["ticker"] == "MEGP.L"
+    assert summary.results[0]["yahoo_cashflow_metrics_refresh"]["updated"] is True
+
+
 def test_intensive_refetch_before_source_ingest_only_for_pins():
     assert _intensive_refetch_before_source_ingest(
         intensive_gap_closure=True,
