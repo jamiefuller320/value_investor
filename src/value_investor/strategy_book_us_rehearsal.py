@@ -70,6 +70,9 @@ REGISTRATION_PATH = Path("docs/data/strategy_book_us_rehearsal_registration.json
 STORE_PATH = Path("docs/data/strategy_book_us_rehearsal.json")
 EXIT_LAB_PATH = Path("docs/data") / lab.LAB_STORE_NAME
 EXIT_LAB_ID = "strategy-book-exit-lab-v0"
+# Store prose is checked case-sensitively against every walked ticker, and real
+# members include single letters and words (A, S, P, NAV, ALL, IT…): keep all-caps
+# words out of purposes, notes and bases. tests/test_strategy_book_lab_privacy.py.
 EXIT_LAB_ROUNDS: dict[int, dict[str, Any]] = {
     1: {
         "path": EXIT_LAB_PATH,
@@ -109,7 +112,7 @@ RANKING_LAB_PATH = Path("docs/data") / ranking.LAB_STORE_NAME
 RANKING_LAB_PURPOSE = (
     "Which primary signals should take a slot when the 20-slot book is full (L691): "
     "ranking and skip rules fixed before the first run, against the registered order, on "
-    "both US windows. Both windows were already read, so this is design input for the "
+    "both rehearsal windows. Both windows were already read, so this is design input for the "
     "strategy book version review, not evidence."
 )
 SIZING_LAB_PATH = Path("docs/data") / sizing.LAB_STORE_NAME
@@ -118,7 +121,7 @@ SIZING_LAB_PURPOSE = (
     "at most a share of the book and of the free cash, with a minimum, against the "
     "registered 20-slot book, with and without idle cash held in an equal-weight index "
     "of the walked names. Rules fixed before the first run, on the primary's own "
-    "episodes in both US windows. Also reports the index held alone. Both windows were "
+    "episodes in both rehearsal windows. Also reports the index held alone. Both windows were "
     "already read, so this is design input for the strategy book version review, not "
     "evidence. It seals nothing."
 )
@@ -126,15 +129,15 @@ SLOT_COUNT_LAB_PATH = Path("docs/data") / slot_lab.LAB_STORE_NAME
 SLOT_COUNT_LAB_PURPOSE = (
     "How many slots the strategy book should hold (owner, 2026-11-29): the registered "
     "20-slot book against wider books, fixed before the first run, on the primary's own "
-    "episodes in both US windows. Reports each count's return, how much that return "
+    "episodes in both rehearsal windows. Reports each count's return, how much that return "
     "depends on which signals happened to get a slot, occupancy and idle cash. Both "
     "windows were already read, so this is design input for the strategy book version "
     "review, not evidence. It seals nothing."
 )
 SCORE_LAB_PATH = Path("docs/data") / scoring.LAB_STORE_NAME
 SCORE_LAB_PURPOSE = (
-    "A screen that reliably finds quick market-beating trades (owner, 2026-11-30: use the "
-    "data while we have it; not the best historical trades, but trades that reliably "
+    "Find a screen that reliably finds quick market-beating trades (owner, 2026-11-30: use "
+    "the data while we have it; not the best historical trades, but trades that reliably "
     "beat the market and ideally turn over quickly so capital compounds). Primary "
     "outcome: outperformance per capital-year (matched excess over years held). Signal "
     "scores fixed before the first run, fitted only on the development first half, "
@@ -1872,7 +1875,7 @@ def sizing_lab(
             "base_column": sizing.BASE_COLUMN,
             "random_orders": ranking.SLOT_RANDOM_ORDERS,
             "tracker": {
-                "basis": "equal-weight daily return of walked S&P 500 and S&P 400 members",
+                "basis": "equal-weight daily return of the walked large-cap and mid-cap members",
                 "annual_fee": sizing.TRACKER_ANNUAL_FEE,
                 "switch_cost": sizing.TRACKER_SWITCH_COST,
                 "min_names_a_day": sizing.INDEX_MIN_NAMES,
