@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 7 · Updated 2026-12-01T18:40:07.315360+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T22:06:16.656561+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Cheapness/risk screen still supports buy, but absent indexed interim RNS and unverified demand/completion press weaken how far filings confirm the case.
+Rationale: Screen cheapness/risk still supports buy, but annual-only indexed filings and unverified softer-demand press limit how far research can confirm the case.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Buy screen remains persistent (~71% composite, 10/22 models, 16w); FCF filing vs
 Since 10 Nov: no interim or trading-update RNS indexed; filings index remains annual-only.  
 News batch adds unverified press on weaker Autumn demand, FY profit at the lower end of forecasts, and ~10,500 2026 completions; third-party buyback to 27 Nov only—no filing bodies.  
 Buy screen persists (19w, 10 models); FCF filing vs screen gap and ~0.38× statutory cover unchanged; price still ~8% below the 200-day MA.
+
+### 2026-12-01T22:06:16.656561+00:00
+Since the earlier 1 Dec pass: incremental news batch is empty; filings refresh is still annual-only (no interim or trading-update RNS).  
+Buy screen unchanged (19 weeks, 10 models); FCF filing vs screen gap and ~0.38× statutory cover unchanged; price still ~8% below the 200-day MA.  
+No filing-verified delta since the last update.

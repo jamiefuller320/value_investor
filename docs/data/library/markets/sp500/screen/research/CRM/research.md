@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 35 · Updated 2026-12-01T18:00:53.335574+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-01T21:42:13.573119+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Debt-check and Amodei displacement pieces add pre-earnings noise, but unchanged filing-backed FY26 FCF (~$14.4bn) still mildly confirms the Strong Buy screen ahead of 2 Dec results.
+Rationale: Pre-earnings cheapness and bellwether commentary mildly confirm filing-backed ~$14.4bn FCF, but debt-check and AI-sector scepticism still temper conviction versus the Strong Buy screen ahead of 2 Dec results.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -178,3 +178,8 @@ No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy scr
 1 Dec headlines stack Missionforce Foundry/Nvidia ties and a reiterated Barclays Buy against Yahoo debt-check, Seeking Alpha scepticism and Amodei-led software pressure ahead of 2 Dec earnings.  
 MarketBeat cites further 13F trims; no new primary filings appear in the supplied pack.  
 Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes persist.
+
+### 2026-12-01T21:42:13.573119+00:00
+Since the 18:00 UTC refresh, headlines add pre-earnings undervaluation and Agentforce-on-test commentary, plus a sector piece framing CRM as the software bellwether ahead of 2 Dec results; Okta earnings is peer-only.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Leverage and competitive pre-earnings themes are unchanged.

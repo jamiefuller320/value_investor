@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 24 · Updated 2026-12-01T18:43:39.194634+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-01T22:09:52.453046+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Research partly confirms the buy: stable screen and on-file accumulate timing, but the unresolved three-way FCF gap and empty quarterly_income extract keep conviction below full quant alignment.
+Rationale: Research partly confirms the buy: stable screen and favourable accumulate timing on file, but the unresolved three-way FCF gap and empty quarterly_income extract keep conviction below full quant alignment.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -127,4 +127,9 @@ The 12 Nov half-year report remains indexed; `quarterly_income` is still empty i
 ### 2026-12-01T18:43:39.194634+00:00
 No material change since the 30 Nov refresh: **buy** screen with **stable** trend and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
 The 1 Dec news batch has one Kalkine “rebound / power and data-transmission demand” headline only—no new RNS.  
+The 12 Nov half-year report remains indexed; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-01T22:09:52.453046+00:00
+No material change since the 18:43 UTC refresh: **buy** screen with **stable** trend and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:09 news batch has **no articles** since then—no new RNS or headlines.  
 The 12 Nov half-year report remains indexed; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

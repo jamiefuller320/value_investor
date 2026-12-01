@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 4 · Updated 2026-12-01T18:46:39.378522+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-01T22:11:25.491602+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: 1 Dec commentariat stresses cash yield but lithium oversupply pieces add cyclical colour; on-file FY FCF gap, FY2025 loss and leverage still weaken the buy case.
+Rationale: No new filings or news since the prior refresh; on-file FCF basis gap, FY2025 statutory loss and leverage still weaken the quantitative buy case.
 RiskTags: cyclical, leverage, accounting
 
 ## Weekly updates
@@ -28,3 +28,8 @@ No material change versus the prior caution view.
 Since the 30 Nov evening refresh, one ALB cash-yield comment piece and sector lithium price-weakness headlines appeared; no new SEC filing beyond the indexed Q3 10-Q (filed 4 Nov).  
 On-file screen inputs unchanged: FY2025 filing FCF ~$692m versus TTM ~$1.44bn, positive recent-quarter EPS and FY2025 statutory loss.  
 Caution view unchanged; press does not replace filing evidence on leverage or the FCF basis gap.
+
+### 2026-12-01T22:11:25.491602+00:00
+Since the 18:46 refresh, `news_batch_20261201_221111.json` has no new ALB articles; filings index and screen inputs are unchanged.  
+FY2025 filing FCF ~$692m versus TTM ~$1.44bn, Q3 10-Q (filed 4 Nov) and FY2025 statutory loss remain on file.  
+No material change versus the prior caution view.

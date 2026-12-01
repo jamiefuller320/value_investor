@@ -1,6 +1,6 @@
 # Yangzijiang Shipbuilding (Holdings) Ltd. (BS6.SI) — Research memo
 
-_Version 35 · Updated 2026-12-01T17:58:06.955947+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-01T21:40:14.581834+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -183,3 +183,8 @@ The screen still shows zero filed metrics; filing corpus unchanged (five bodies)
 The 1 Dec news batch adds no articles since the 30 Nov evening refresh.  
 Yahoo annuals at 17:57 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow empty (TTM suppressed).  
 The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.
+
+### 2026-12-01T21:40:14.581834+00:00
+The 21:39 UTC news batch adds no articles since the 17:58 refresh.  
+Yahoo annuals at 21:39 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow remains empty (TTM suppressed).  
+The screen still shows zero filed metrics; filing corpus unchanged (five bodies).

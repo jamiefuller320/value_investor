@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 24 · Updated 2026-12-01T18:02:31.755902+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-01T21:43:15.197029+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 revenue near $5.7bn and quarter FCF $925m still support the strong buy screen; empty 01 Dec news adds nothing new and Capital IQ talks remain unconfirmed in filings.
+Rationale: Q3 revenue near $5.66bn and quarter FCF $925m still support the strong buy screen; a truncated Government Solutions consortium headline is unconfirmed in filings and Capital IQ talks remain unsettled.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -126,5 +126,10 @@ Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 
 ### 2026-12-01T18:02:31.755902+00:00
 The 01 Dec 18:02 news batch since the 30 Nov refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-01T21:43:15.197029+00:00
+The 01 Dec 21:42 batch since the 18:02 refresh adds one Quantisnow headline on Cognizant Government Solutions leading a designated consortium—the title is truncated and filings do not confirm terms.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.

@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 12 · Updated 2026-12-01T18:34:34.279768+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-01T22:01:01.945639+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Two 1 Dec headlines cite the $1bn programme and price forecasts; the new 8-K is routine ASX repurchase disclosure only, leaving Q1 beat, negative Sep FCF and zero passing families to temper the buy screen.
+Rationale: No new articles or filings since the routine 1 Dec buy-back 8-K; unchanged Q1 beat, negative Sep FCF and zero passing families still temper the buy screen without fresh evidence either way.
 RiskTags: competitive, governance, litigation, cyclical
 
 ## Weekly updates
@@ -66,5 +66,10 @@ Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-01T18:34:34.279768+00:00
 Press cites a 1 Dec 8-K under the $1bn programme and a generic price-forecast headline; the filing is routine Item 8.01 ASX repurchase disclosure only.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-01T22:01:01.945639+00:00
+News batch since the 1 Dec afternoon refresh is empty; filings index shows no SEC items after the routine 1 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.

@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 7 · Updated 2026-12-01T17:57:43.601051+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T21:39:42.803248+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -43,3 +43,8 @@ H1 2026 interim results remain the latest disclosure; thesis and risk tags uncha
 19 Nov RNS trading update: ten-month revenue +7% (+5% like-for-like), but FY26 underlying EBITDA expected at the low end of company-compiled consensus (£272m–£286m) after energy-led H2 cost inflation proved hard to recover through pricing.  
 Also indexed since 10 Nov: holdings-in-company (17 Nov), PDMR dividend reinvestment (13 Nov), total voting rights (30 Nov); update notes UK CBAM from 1 Jan 2027.  
 Late-Nov news is third-party Kalkine/Yahoo commentary only.
+
+### 2026-12-01T21:39:42.803248+00:00
+No new articles in the 21:39 news batch since the earlier 1 Dec refresh; no additional indexed RNS.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.

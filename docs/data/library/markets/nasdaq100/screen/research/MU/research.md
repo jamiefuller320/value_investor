@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 23 · Updated 2026-12-01T18:40:51.739827+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T22:07:15.403537+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still backs the strong-buy screen; 1 Dec buyback-restart and tight-supply CEO headlines add no filings—zero model passes and cyclical memory risk keep accumulate.
+Rationale: ~$59bn TTM FCF still backs the strong-buy screen; 1 Dec supply-tight and export headlines add no filings—zero model passes keep research at accumulate amid cyclical memory risk.
 RiskTags: cyclical, competitive, leverage, customer_concentration
 
 ## Weekly updates
@@ -119,5 +119,10 @@ Filing-based cyclical, leverage, competitive and customer-concentration risks ar
 
 ### 2026-12-01T18:40:51.739827+00:00
 1 Dec headlines add CEO tight-supply-through-2028 and buyback-restart-from-9 Dec colour (CHIPS Act limits), record Korean memory exports and MU up ~2%; Barron’s China rivalry and cyclical valuation debate are narrative only.  
+No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
+Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.
+
+### 2026-12-01T22:07:15.403537+00:00
+Evening headlines extend 1 Dec’s memory rally (MU up roughly 6%) with CEO tight-supply-through-2028 and customer contracts to 2031, record Korean chip exports, and SK Hynix DRAM share-gap coverage.  
 No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
 Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.

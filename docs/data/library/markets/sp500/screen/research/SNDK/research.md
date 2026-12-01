@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 39 · Updated 2026-12-01T18:39:29.583815+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-01T22:05:55.836535+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: On-file cash generation and Tuesday memory-rally press support the screen, but Morningstar’s long-cycle bust framing and absent new SNDK guidance still weaken the strong-buy case.
+Rationale: Micron’s tighter-supply-through-2028 press and on-file cash generation modestly support the screen, but no new SNDK disclosures and enduring NAND cycle or margin debate still weaken the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -187,3 +187,7 @@ Financials re-fetched 1 December still show very strong free cash flow (~$11.5bn
 1 December afternoon press adds memory-rally and Sandisk–Micron 2027 AI memory pieces as chip names firm during Jensen Huang’s Capitol Hill week.  
 Commentary still pits a deep peak-to-trough slide against bargain narratives; Morningstar long-cycle bust warnings remain in the file set.  
 No new SNDK issuer filings; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-01T22:05:55.836535+00:00
+Evening batch cites Micron’s CEO on tighter memory supply into 2027–2028, lifting peers; Yahoo attributes SNDK’s move to sector momentum, not issuer news.  
+Commentary still hinges on whether very high margins hold, with cyclical exit warnings; no new SNDK issuer filings in the batch.

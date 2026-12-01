@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 32 · Updated 2026-12-01T18:00:28.169570+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-01T21:41:47.088497+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: The 01 Dec batch adds only a generic AI data-centre thematic headline with no verified disclosure; Q3 EPS of $8.25 and about $3.2bn TTM free cash flow still modestly confirm the strong buy case amid unchanged filing risks.
+Rationale: No new headlines since 18:00 UTC; refreshed Q3 diluted EPS of $8.25 and about $3.5bn TTM free cash flow still modestly confirm the strong buy case amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -168,3 +168,8 @@ Prior institutional-flow, peer data-centre and sentiment themes are unchanged; f
 The 01 Dec news batch adds one Yahoo thematic piece naming CMI among peers on AI data-centre power demand; it carries no verified company disclosure.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
 Prior institutional-flow and peer sentiment themes are unchanged; filing risk tags are unchanged.
+
+### 2026-12-01T21:41:47.088497+00:00
+The 21:41 UTC news batch adds no articles since the 18:00 UTC refresh.
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.
+Prior peer data-centre, institutional-flow and sentiment themes are unchanged; filing risk tags are unchanged.

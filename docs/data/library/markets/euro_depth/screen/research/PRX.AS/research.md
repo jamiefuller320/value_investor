@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 28 · Updated 2026-12-01T18:37:44.465614+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-01T22:03:39.602690+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,3 +148,8 @@ Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencen
 The 1 Dec batch adds a TipRanks headline on an updated open-ended share repurchase programme; terms and amounts are not in the pack.  
 One ASX Prodigy Gold piece matched the `PRX` query only; the filings index is unchanged on re-fetch.  
 Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit and cash-flow headlines remain the latest substantive flow.
+
+### 2026-12-01T22:03:39.602690+00:00
+No new articles in the 1 Dec evening incremental batch since the 18:37 refresh.  
+Filings index unchanged on re-fetch; no new filing bodies in the pack.  
+Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.

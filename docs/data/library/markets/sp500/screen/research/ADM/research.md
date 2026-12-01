@@ -1,6 +1,6 @@
 # Archer-Daniels-Midland Company (ADM) — Research memo
 
-_Version 4 · Updated 2026-12-01T18:44:51.098744+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-01T22:10:28.130313+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: 1 Dec news adds protein-biotech strategy colour and sugar-tariff commodity context plus ticker noise; on-file FCF gap and zero quant passes unchanged, so research still partly confirms the buy.
+Rationale: No new ADM headlines in this batch; unchanged FY2025 versus TTM FCF gap and zero quant passes leave research partly confirming, not strengthening, the buy screen.
 RiskTags: cyclical, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -26,5 +26,10 @@ The screen stays buy with zero quant models passed; no new ADM SEC filing in the
 
 ### 2026-12-01T18:44:51.098744+00:00
 Since the 30 Nov evening refresh, one Yahoo piece cites ADM biotechnology and whey-protein substitute projects; other items are Admiral Group ticker noise, a generic dividend list and US sugar-tariff commentary naming Bunge.  
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
+The screen stays buy with zero quant models passed; no new ADM SEC filing in this batch.
+
+### 2026-12-01T22:10:28.130313+00:00
+Since the 18:44 refresh, the indexed news batch has no ADM articles.  
 On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
 The screen stays buy with zero quant models passed; no new ADM SEC filing in this batch.

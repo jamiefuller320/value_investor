@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 16 · Updated 2026-12-01T18:50:52.372861+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-01T22:15:09.019410+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: On-file Q3 EPS €3.14 and ~€2.53bn TTM FCF still confirm the strong-buy screen; 1 Dec PFAS and supplier press adds regulatory noise but no filing-backed change.
+Rationale: On-file Q3 EPS €3.14 and ~€2.53bn TTM FCF still confirm the strong-buy screen; empty post-18:50 news and unchanged filings add no filing-backed change.
 RiskTags: cyclical, governance, regulatory, key_person
 
 ## Weekly updates
@@ -88,3 +88,8 @@ Strong_buy screen and accumulate overlay stand; cooperation coverage is strategy
 `news_batch_20261201_185022` adds three items: Greenpeace PFAS allegations at Schwechat, an engineering contractor insolvency after an OMV framework contract ended, and oil-price/share-move commentary (1 Dec).  
 On-file Q3 2026 EPS €3.14, revenue €8.96bn and TTM free cash flow ~€2.53bn are unchanged; indexed filings remain three bodies, unchanged.  
 Strong_buy screen and accumulate overlay stand; headlines are regulatory or market noise without filing-backed fundamentals.
+
+### 2026-12-01T22:15:09.019410+00:00
+No material change: `news_batch_20261201_221451` since the 18:50 UTC refresh contains no articles.  
+On-file Q3 2026 EPS €3.14, revenue €8.96bn and TTM free cash flow ~€2.53bn are unchanged; indexed filings remain three bodies, unchanged.  
+Strong_buy screen and accumulate overlay stand.

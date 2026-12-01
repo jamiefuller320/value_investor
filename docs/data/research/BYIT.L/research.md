@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 7 · Updated 2026-12-01T17:59:34.195896+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T21:40:55.180016+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Audited HY27 and reiterated upgraded FY27 guidance still support the buy screen; since mid-November only a 1 December total voting rights RNS and syndicated growth/AI commentary—unchanged channel and margin risks.
+Rationale: Audited HY27 and reiterated upgraded FY27 guidance still support the buy screen; this refresh adds no new disclosures—unchanged channel, margin and governance risks versus the quantitative screen.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -42,3 +42,8 @@ News in the batch is syndicated Yahoo/Simply Wall St commentary only—nothing t
 No new trading statement or guidance change since the 13 October HY27 results and CyberOne acquisition.  
 Since the last refresh: routine RNS only (1 December total voting rights).  
 News in the batch is syndicated Yahoo Finance UK and Kalkine growth/AI commentary only—nothing that alters the FY27 picture.
+
+### 2026-12-01T21:40:55.180016+00:00
+No material change since the earlier 1 December refresh.  
+News batch since then is empty; no new trading statement, guidance or filing beyond prior routine disclosures.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.

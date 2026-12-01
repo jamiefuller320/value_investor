@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 23 · Updated 2026-12-01T18:20:47.288376+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T21:52:28.822319+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 on file still anchors economics; 1 Dec survey press on AI and workforce cuts is secondary but modestly supports research demand—accumulate still moderates strong buy amid leverage, competitive, cyclical and litigation risks.
+Rationale: Filed Q3 still anchors economics; the 1 Dec survey on AI and SG&A cuts modestly supports research demand, but accumulate still moderates strong buy amid leverage, competitive, cyclical and litigation risks.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -123,3 +123,8 @@ No material change to Q3 metrics, guidance, or prior leverage, competitive, cycl
 Filings refreshed on 1 Dec add no disclosures after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 1 Dec batch includes one Gartner-specific Yahoo piece on a Gartner survey linking AI adoption to expected SG&A headcount cuts—secondary to filed Q3.  
 Other headlines are generic “IT” ticker noise; leverage, competitive, cyclical and litigation themes are unchanged.
+
+### 2026-12-01T21:52:28.822319+00:00
+Filings refreshed at 21:52 UTC add nothing after the 19 Nov executive RSU 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest on file.  
+The 21:52 news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Anthropic, AbbVie, and similar).  
+No material change to Q3 metrics, guidance, or prior risk themes.

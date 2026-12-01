@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 22 · Updated 2026-12-01T18:02:07.284539+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T21:42:54.695633+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Splunk SecOps on AWS and institutional buying lightly reinforce the buy screen; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue with prior margin, governance and competitive risks.
+Rationale: A Dec-1 bounce and valuation narrative lightly reinforce the screen; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue still confirms buy amid margin, governance and competitive risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -118,3 +118,8 @@ Post-earnings margin, insider-sale and governance narratives from earlier passes
 Since the 30 Nov evening pass, headlines add Splunk SecOps on AWS and repeat the AWS AI security partnership; Innovator Capital and Groupama 13F buying plus Barchart value commentary.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance narratives are unchanged.
+
+### 2026-12-01T21:42:54.695633+00:00
+Since the 18:02 UTC pass, headlines cite a ~3.7% 1 Dec session gain and a Yahoo piece on AI networking versus recurring-software narrative at roughly 26× earnings.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes from earlier passes are unchanged.

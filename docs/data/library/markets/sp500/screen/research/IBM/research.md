@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 23 · Updated 2026-12-01T18:20:24.365418+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T21:52:15.484237+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Headlines since 30 Nov cite Confluent execution risk, mixed 13F flows and third-party Q3 software themes; no new filings, so research stays neutral on the buy case.
+Rationale: Lightwell/Microsoft and AWS marketplace headlines add distribution reach only; with no new filings, research stays neutral on the buy case after prior Confluent and flow themes.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -121,5 +121,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-01T18:20:24.365418+00:00
 Since 30 Nov, headlines cite Confluent integration risk (Motley Fool), third-party Q3 software growth commentary, Nasdaq underperformance versus a moderately bullish Street, and mixed 13F buys and sells.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-01T21:52:15.484237+00:00
+Since the 18:20 run, one headline frames a stronger bull case after Lightwell Network expansion via Microsoft and AWS marketplaces; it adds no filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

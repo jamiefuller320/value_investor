@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 22 · Updated 2026-12-01T18:34:07.675698+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T22:00:35.219019+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Sourced ~$10.1bn TTM free cash flow still underpins the strong-buy screen; officer sale headlines and thin third-party pieces leave research neutral on timing.
+Rationale: Sourced ~$10.1bn TTM free cash flow still underpins the strong-buy screen; officer-sale headlines from the prior window and no fresh news leave research neutral on timing.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -118,3 +118,8 @@ No material change versus the afternoon refresh; accumulate overlay unchanged ve
 Since the 30 Nov evening refresh, Stock Titan reports a Newmont officer proposing another ~3,882-share sale after sales in September–November; the rest of the batch is Trefis/Yahoo sentiment, a generic December-gainers list, and options quote pages.
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.
 Headlines add governance and market colour only; no material operational change versus the prior refresh.
+
+### 2026-12-01T22:00:35.219019+00:00
+News batch since the 18:34 refresh is empty; no new articles in the supplied sources.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+No material change versus the evening refresh; accumulate overlay unchanged versus the strong-buy screen.

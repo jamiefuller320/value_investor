@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 4 · Updated 2026-12-01T18:42:04.011446+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-01T22:08:38.343569+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.62
-Rationale: Early-Dec rally and demand/buyback headlines fit on-file cash flow, but zero quant passes, a third-party downgrade on cycle timing and earnings–price disconnect keep research neutral on hold.
-RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory
+Rationale: Mosley sale headline and fresh earnings–price disconnect pieces add noise, but rally/demand themes and zero quant passes leave research neutral on the hold screen.
+RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
 
@@ -26,4 +26,9 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF
 ### 2026-12-01T18:42:04.011446+00:00
 1-Dec news pairs a cited sharp rally (Morgan Stanley buy-list, S&P 500 winner) with post-earnings drawdown and a Seeking Alpha downgrade on upcycle timing.  
 The State of Data Value report and conference quotes on HDD demand and buybacks add colour only; no new company filings in this batch.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-01T22:08:38.343569+00:00
+Post-18:42 headlines add a Mosley proposed 90,000-share sale (42,000 via options) and Yahoo pieces on whether the recent rally matches reported fundamentals.  
+Rally and conference-demand narratives largely repeat earlier Morgan Stanley and value-list themes; no new company filings in this batch.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.

@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 7 · Updated 2026-12-01T18:19:30.123269+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T21:51:58.326954+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Routine 1 December voting-rights RNS and TipRanks commentary only since the AGM update; research still modestly confirms the buy screen on unchanged FY27 guidance, with ABS softness and FCF risks unchanged.
+Rationale: Empty 1 December evening news batch; no RNS after voting rights—research still modestly confirms buy on unchanged FY27 guidance, with ABS softness and FCF definition divergence unchanged.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -42,4 +42,9 @@ No material change to FY27 outlook or screen inputs in the supplied sources.
 ### 2026-12-01T18:19:30.123269+00:00
 On 1 December the company published total voting rights as at 30 November (64,473,173 ordinary shares); no shares were held in treasury.  
 Google News adds only TipRanks coverage of that routine RNS—no new trading or results disclosure.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-01T21:51:58.326954+00:00
+No company-specific articles in the 1 December evening news batch since the earlier same-day refresh.  
+Supplied filings add no RNS after the total voting-rights notice already reflected in the prior verdict.  
 No material change to FY27 outlook or screen inputs in the supplied sources.

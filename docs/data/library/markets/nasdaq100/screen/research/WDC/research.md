@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 23 · Updated 2026-12-01T18:44:19.103509+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T22:10:03.068036+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.65
-Rationale: 1 Dec press adds memory rally and third-party HDD pricing outlook colour; on-file Q1 FY26 $4.38bn revenue and ~$4.29bn TTM FCF unchanged; buy partly confirmed but cyclical, customer and accounting risks stay unresolved.
+Rationale: Peer-led rally press cites WDC up ~10% with HDD demand colour; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged—buy partly supported but cyclical, customer and accounting risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -122,4 +122,9 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 ### 2026-12-01T18:44:19.103509+00:00
 Monday’s batch pairs a memory/chip rebound with third-party HDD pricing and FY2027 margin commentary, plus planned insider sales and vesting tax withholdings; Seeking Alpha flags market scepticism versus growth narratives.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; much coverage is peer-led (Seagate, SanDisk).  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-01T22:10:03.068036+00:00
+The post-18:44 batch is thin and peer-led: Micron and Seagate rose on a broad chip rally, with WDC cited up about 10% the same day and Seagate’s CFO citing still-strong demand—no WDC SEC filing.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

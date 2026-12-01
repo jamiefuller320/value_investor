@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 25 · Updated 2026-12-01T18:54:19.765349+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-01T22:16:59.630565+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Strong_buy screen cash metrics hold; Distillate 13F add and clawback-headline colour do not offset unresolved CMS star-rating litigation and audit stress in this pack.
+Rationale: Strong_buy screen cash metrics hold, but unresolved CMS star-rating litigation and Medicare Advantage audit stress in this pack still weaken the case versus the screen.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -131,5 +131,10 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 
 ### 2026-12-01T18:54:19.765349+00:00
 The 1 Dec batch adds a Distillate Capital Q3 UNH add, a Seeking Alpha clawback headline, hedge-fund-holdings colour and price-tape items; Trefis and CVS peer pieces lack quantified UNH detail here.  
+CMS star-rating litigation and Medicare Advantage reimbursement stress from 24 Nov are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-01T22:16:59.630565+00:00
+No articles in the 1 Dec evening news batch since the prior refresh.  
 CMS star-rating litigation and Medicare Advantage reimbursement stress from 24 Nov are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

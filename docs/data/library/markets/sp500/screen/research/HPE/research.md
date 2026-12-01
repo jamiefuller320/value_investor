@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 22 · Updated 2026-12-01T18:50:20.820154+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T22:14:49.780504+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.57
-Rationale: Headlines add Nvidia partnerships and capital-return recaps, partly confirming the screen, but with no Q4 periodic filing and margin, inventory and leverage risks unchanged, conviction stays below strong buy.
+Rationale: No new headlines or SEC items since the afternoon refresh; furnished Q4 beat-and-raise and buybacks partly support the screen, but absent periodic Q4 detail and unchanged margin, inventory, leverage risks keep conviction below strong buy.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -118,3 +118,8 @@ The furnished post-Q4 debate—beat-and-raise and buybacks versus margin, invent
 1 December headlines mix post-Q4 trading recaps, Nvidia AI Factory and agentic-AI partnership items, and dividend or buyback pieces echoing the 23 November 8-K.  
 Coverage cites CEO neocloud commentary and December momentum lists; sector pieces note tighter Nvidia export controls affecting server supply chains.  
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-12-01T22:14:49.780504+00:00
+No material change.
+The evening news batch since the afternoon refresh returned no articles; the filing index still shows no SEC items after the 23 November 8-K.
+Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); the furnished beat-and-raise versus margin, inventory and leverage debate is unchanged.

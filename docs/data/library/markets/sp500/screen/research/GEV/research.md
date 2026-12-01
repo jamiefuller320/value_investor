@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 22 · Updated 2026-12-01T18:15:17.308612+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T21:49:14.766905+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Commentary adds NY offshore-wind port context and Zacks risk framing; no new filings—filed FY25 FCF $3.71bn still far below Yahoo TTM ~$17.1bn, weakening the buy case.
+Rationale: Evening batch is rebound and BTM-valuation commentary only; no new filings—filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, weakening the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
 
 ## Weekly updates
@@ -118,3 +118,8 @@ Wind execution and the FCF-basis gap from prior updates remain unresolved.
 Incremental batch is mostly options noise; press cites New York’s $228m offshore wind port and a Zacks piece on growth and risks—no verified fundamentals beyond prior themes.  
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged in supplied sources.  
 Yahoo TTM FCF (~$17.1bn) still far exceeds annual filed FCF; Wind execution and the FCF-basis gap remain unresolved.
+
+### 2026-12-01T21:49:14.766905+00:00
+Commentary-only batch: Yahoo notes a 30 Nov rebound with no company filing; Investing.com flags stretched behind-the-meter power valuations among peers; TradingKey cites a ~3.5% 1 Dec move.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged in supplied sources.  
+Sourced TTM FCF (~$17.1bn) still far exceeds annual filed FCF; Wind execution and the FCF-basis gap remain unresolved.

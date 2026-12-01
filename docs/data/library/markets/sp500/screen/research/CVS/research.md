@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 24 · Updated 2026-12-01T18:02:54.874119+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-01T21:43:36.888555+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Nine-month Q3 profits and cash still support accumulate, but 2027 Health Services trough headlines and unresolved split economics keep research short of endorsing the screen’s strong-buy signal.
+Rationale: Nine-month Q3 profits and cash still support accumulate, but a flagged 2027 New Hampshire Medicare Advantage exit and unresolved split economics keep research short of endorsing the screen’s strong-buy signal.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -128,3 +128,8 @@ No material change to the accumulate overlay versus the 17:58 refresh.
 Since the 30 Nov refresh, headlines add Arizona Bashas’ prescription transfers and commentary on a 2027 Health Services earnings trough before recovery (news only, not filings).
 A Morgan Stanley dividend-piece mention is peripheral; nothing new on retail–Aetna split economics.
 No material change to the accumulate overlay versus the 30 Nov refresh.
+
+### 2026-12-01T21:43:36.888555+00:00
+Since 18:02 UTC, news adds a planned 2027 New Hampshire Medicare Advantage exit (14,200+ enrollees, news only) and rehashed split/undervaluation commentary; distributor pieces cite spinoff and federal-investigation risks.  
+Cardinal Health–CVS supply renewal is peripheral; no new SEC extracts beyond the 4 Nov Q3 10-Q.  
+No material change to the accumulate overlay versus the 18:02 refresh.

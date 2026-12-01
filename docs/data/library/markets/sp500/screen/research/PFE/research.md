@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 23 · Updated 2026-12-01T18:36:15.469656+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T22:02:25.419499+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.69
-Rationale: 1 Dec press adds dividend–patent-cliff warnings and Prevnar comparator context only; Q3 impairments, LNP litigation and filing-unverified approvals still weaken the screen buy case.
+Confidence: 0.70
+Rationale: 1 Dec evening press highlights Prevnar 20 versus Vaxcyte and ten Phase 3 obesity trials only; Q3 impairments, LNP litigation and dividend–patent-cliff concerns still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -118,4 +118,9 @@ Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file
 ### 2026-12-01T18:36:15.469656+00:00
 The 1 Dec batch adds dividend-and-patent-expiry commentary, Prevnar 20 references in rival vaccine trial pieces, and trending-stock articles; acting FDA commissioner is sector context only.  
 No new SEC filings since the 3 Nov Q3 packet.  
+HYMPAVZI approval, Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file set.
+
+### 2026-12-01T22:02:25.419499+00:00
+The 22:02 batch adds Vaxcyte–Prevnar 20 comparator pieces and press on ten Phase 3 obesity/GLP-1 trials; neither appears in new SEC filings.  
+No new company filings since the 3 Nov Q3 packet.  
 HYMPAVZI approval, Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file set.
