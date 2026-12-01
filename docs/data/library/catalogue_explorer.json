@@ -8383,28 +8383,10 @@
     "IFRXL_EQ",
     "IGASL_EQ",
     "IGCL_EQ",
-    "IGEL_EQ"
+    "IGEL_EQ",
+    "IGPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HEMOl_EQ",
-      "venue": "LSE",
-      "yahoo": "HEMO.L",
-      "isin": "GB00BQVXM815",
-      "name": "HEMO",
-      "seconds": 0.798,
-      "outcome": "miss",
-      "at": "2026-12-01T14:19:36.551111+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.798
-      },
-      "screen_seconds": 0.798,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "HERCl_EQ",
       "venue": "LSE",
@@ -9145,6 +9127,25 @@
       },
       "screen_seconds": 1.117,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "IGPl_EQ",
+      "venue": "LSE",
+      "yahoo": "IGP.L",
+      "isin": "GB0003287249",
+      "name": "IGP",
+      "seconds": 1.03,
+      "outcome": "miss",
+      "at": "2026-12-01T18:05:53.161585+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.03
+      },
+      "screen_seconds": 1.03,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101361,43 +101362,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:04:51.788952+00:00"
+    },
+    {
+      "t212_ticker": "IGPl_EQ",
+      "yahoo": "IGP.L",
+      "name": "IGP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:05:53.161585+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "IGEl_EQ",
+    "t212_ticker": "IGPl_EQ",
     "venue": "LSE",
-    "yahoo": "IGE.L",
-    "isin": "GB0031410581",
-    "name": "IGE",
-    "seconds": 1.117,
+    "yahoo": "IGP.L",
+    "isin": "GB0003287249",
+    "name": "IGP",
+    "seconds": 1.03,
     "outcome": "miss",
-    "at": "2026-12-01T18:05:44.568685+00:00",
+    "at": "2026-12-01T18:05:53.161585+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.117
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.03
     },
-    "screen_seconds": 1.117,
-    "signal": "hold"
+    "screen_seconds": 1.03,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "IGPl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:05:44.568685+00:00",
+  "updated_at": "2026-12-01T18:05:53.161585+00:00",
   "totals": {
-    "screened": 8382,
+    "screened": 8383,
     "signals": {
-      "buy": 2165,
+      "buy": 2166,
       "avoid": 1736,
       "hold": 1588,
       "insufficient_data": 2851,
       "strong_buy": 42
     },
-    "signals_n": 8382,
-    "screen_seconds_sum": 131142.32600000058,
-    "screen_seconds_n": 8382,
+    "signals_n": 8383,
+    "screen_seconds_sum": 131143.35600000058,
+    "screen_seconds_n": 8383,
     "outcomes": {
-      "miss": 4562,
+      "miss": 4563,
       "saved": 3820
     }
   },
