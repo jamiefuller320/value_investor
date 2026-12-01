@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 3 · Updated 2026-11-30T22:04:01.370178+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-01T18:42:04.011446+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.62
-Rationale: Late-Nov rally and headline FQ1 revenue/guidance fit on-file cash strength, but zero quant model passes and prior de-rating leave research neutral on the hold signal.
+Rationale: Early-Dec rally and demand/buyback headlines fit on-file cash flow, but zero quant passes, a third-party downgrade on cycle timing and earnings–price disconnect keep research neutral on hold.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory
 
 ## Weekly updates
@@ -22,3 +22,8 @@ No new company filings in this batch; screening snapshot still shows hold with z
 Post-18:21 headlines add a sharp 30-Nov storage rally (cited ~10%) and Barron’s Outperform on AI HDD demand, with third-party pieces echoing FQ1 ~$4.2bn revenue and ~$4.8bn guidance.  
 The same batch still references the earlier post-earnings drawdown and listicle storage-demand themes; no new company filings.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-01T18:42:04.011446+00:00
+1-Dec news pairs a cited sharp rally (Morgan Stanley buy-list, S&P 500 winner) with post-earnings drawdown and a Seeking Alpha downgrade on upcycle timing.  
+The State of Data Value report and conference quotes on HDD demand and buybacks add colour only; no new company filings in this batch.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.

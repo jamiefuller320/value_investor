@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-30T07:39:18.670177+00:00
+Track: `buy_tier_level` · updated 2026-12-01T16:39:40.718364+00:00
 
 ## Portfolio loser feedback
 
@@ -119,7 +119,7 @@ Track: `buy_tier_level` · updated 2026-11-30T07:39:18.670177+00:00
 - conviction 69%
 
 ### MCHP — weakening / watch_review (-2.5%)
-- research verdict caution
+- research verdict neutral
 - cheapness family no longer passes
 - still buy
 - data_quality 1.00

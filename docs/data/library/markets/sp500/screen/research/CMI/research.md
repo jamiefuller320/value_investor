@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 31 · Updated 2026-11-30T21:40:12.677353+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-01T18:00:28.169570+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: The 21:39 UTC batch adds only a repeat congressional sale headline with no verified disclosure; Q3 EPS of $8.25 and about $3.5bn TTM free cash flow still modestly confirm the strong buy case amid unchanged filing risks.
+Rationale: The 01 Dec batch adds only a generic AI data-centre thematic headline with no verified disclosure; Q3 EPS of $8.25 and about $3.2bn TTM free cash flow still modestly confirm the strong buy case amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -163,3 +163,8 @@ Prior institutional-flow and peer sentiment themes are unchanged; filing risk ta
 The 21:39 UTC news batch adds one item since 17:56 UTC: a Benzinga headline on Rep. Kevin Hern trimming Cummins holdings, with no verified company disclosure.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
 Prior institutional-flow, peer data-centre and sentiment themes are unchanged; filing risk tags are unchanged.
+
+### 2026-12-01T18:00:28.169570+00:00
+The 01 Dec news batch adds one Yahoo thematic piece naming CMI among peers on AI data-centre power demand; it carries no verified company disclosure.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
+Prior institutional-flow and peer sentiment themes are unchanged; filing risk tags are unchanged.

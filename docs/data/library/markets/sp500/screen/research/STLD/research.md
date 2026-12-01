@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 7 · Updated 2026-11-30T22:13:05.861457+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T18:52:01.481100+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -43,3 +43,8 @@ On-file buyback, 9M cash flow, and screen FCF-yield tensions are unchanged.
 No material change.  
 The 30 November news batch (since the 18:31 refresh) returned no articles; no new SEC filings after the 10 November 8-K.  
 On-file $3.0bn repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-01T18:52:01.481100+00:00
+No material change.  
+The 1 December news batch since the 30 November refresh is three Yahoo Finance options-chart items with no new fundamentals.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q.

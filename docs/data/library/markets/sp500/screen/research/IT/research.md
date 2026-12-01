@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 22 · Updated 2026-11-30T21:52:41.072680+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T18:20:47.288376+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: On-file Q3 still anchors cash economics; the 30 Nov evening batch adds no Gartner-specific news—accumulate continues to moderate strong buy amid leverage, competitive, cyclical and litigation risks.
+Rationale: Q3 on file still anchors economics; 1 Dec survey press on AI and workforce cuts is secondary but modestly supports research demand—accumulate still moderates strong buy amid leverage, competitive, cyclical and litigation risks.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -118,3 +118,8 @@ No material change to Q3 metrics, guidance or prior leverage, competitive, cycli
 Filings refreshed at 21:52 UTC add no disclosures after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The evening news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Broadcom, Anthropic, and similar).  
 No material change to Q3 metrics, guidance, or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-12-01T18:20:47.288376+00:00
+Filings refreshed on 1 Dec add no disclosures after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 1 Dec batch includes one Gartner-specific Yahoo piece on a Gartner survey linking AI adoption to expected SG&A headcount cuts—secondary to filed Q3.  
+Other headlines are generic “IT” ticker noise; leverage, competitive, cyclical and litigation themes are unchanged.

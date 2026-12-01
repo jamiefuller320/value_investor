@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 10 · Updated 2026-12-01T02:37:42.703155+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-01T18:27:10.844318+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Q3 trading via press narrows profit guidance and broker Holds flag prolonged weakness; Strong Buy cheapness and unchanged FCF divergence persist—research weakens near-term confirmation of the screen.
+Rationale: No news since the Q3 press and broker Holds; Strong Buy cheapness and unchanged FCF-divergence overlay persist—research still weakens near-term confirmation without an indexed Q3 trading RNS.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Filings index adds nothing material versus the prior interim/H1 tagging gap.
 19 Nov press on Q3: organic sales −1.1% (nine months £8.8bn); FY adjusted PBT guidance narrowed to £700–750m amid footwear weakness and France civil unrest.  
 Brokers (Peel Hunt, UBS, Deutsche) stayed cautious; Deutsche cut target to 100p (Hold, 23 Nov); Meta Muse UK partnership (24 Nov).  
 Strong Buy screen (3 weeks; neutral timing); filings index still lacks a tagged Q3 trading RNS; FCF basis overlay unchanged.
+
+### 2026-12-01T18:27:10.844318+00:00
+No company-specific articles in the afternoon news batch since the earlier same-day Q3 recap.  
+Filings index refresh adds nothing material; still no indexed Q3 trading RNS on the allowlist.  
+Strong Buy screen (3 weeks; neutral timing); FCF definition/basis overlay unchanged.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 22 · Updated 2026-11-30T21:52:22.991157+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T18:20:24.365418+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: No new news or filings since the prior run; unchanged leverage, pension and competitive risks keep research neutral versus the buy screen.
+Rationale: Headlines since 30 Nov cite Confluent execution risk, mixed 13F flows and third-party Q3 software themes; no new filings, so research stays neutral on the buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -116,5 +116,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-11-30T21:52:22.991157+00:00
 The news batch since the 18:09 structured run contains no IBM-specific articles.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-01T18:20:24.365418+00:00
+Since 30 Nov, headlines cite Confluent integration risk (Motley Fool), third-party Q3 software growth commentary, Nasdaq underperformance versus a moderately bullish Street, and mixed 13F buys and sells.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

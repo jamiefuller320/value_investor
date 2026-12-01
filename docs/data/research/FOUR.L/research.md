@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 27 · Updated 2026-11-30T21:48:26.852333+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-01T18:14:49.007490+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: The 10 November trading update supports FY26 guidance and $152m cash, but dual FCF/dividend definitions and tariff or cycle risks keep research neutral versus the buy screen.
+Rationale: No new disclosures; the 10 Nov trading update still supports FY26 guidance and $152m cash, but unresolved FCF/dividend definitions and tariff or cycle risks leave research neutral on the buy screen.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -140,5 +140,10 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 
 ### 2026-11-30T21:48:26.852333+00:00
 No new 4imprint RNS or company-specific press in the 30 November (21:47) news batch since the 18:04 refresh.  
+Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch on screen).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-01T18:14:49.007490+00:00
+No new 4imprint RNS or company-specific press in the 1 December news batch since the 30 November refresh (false-positive “four years” headlines only).  
 Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch on screen).  
 Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.

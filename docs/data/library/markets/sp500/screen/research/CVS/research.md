@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 23 · Updated 2026-11-30T21:41:49.921961+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T18:02:54.874119+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Nine-month Q3 filing profits and cash still support accumulate, but Medicare Advantage headlines and unresolved split economics leave research short of endorsing the screen’s strong-buy signal.
+Rationale: Nine-month Q3 profits and cash still support accumulate, but 2027 Health Services trough headlines and unresolved split economics keep research short of endorsing the screen’s strong-buy signal.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -123,3 +123,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; separation economics remain undisc
 Since the 30 Nov 17:58 refresh, the batch adds a Bloomberg CEO interview on healthcare and drug costs and Simply Wall St commentary on investor reaction to the pharmacy split (news only).
 No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.
 No material change to the accumulate overlay versus the 17:58 refresh.
+
+### 2026-12-01T18:02:54.874119+00:00
+Since the 30 Nov refresh, headlines add Arizona Bashas’ prescription transfers and commentary on a 2027 Health Services earnings trough before recovery (news only, not filings).
+A Morgan Stanley dividend-piece mention is peripheral; nothing new on retail–Aetna split economics.
+No material change to the accumulate overlay versus the 30 Nov refresh.

@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 1 · Updated 2026-12-01T01:39:47.941897+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-01T18:35:12.690899+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: Filings show solid FY26-style cash generation (e.g. nine-month OCF $821m to Mar-26; Q1 FY27 FCF ~$139m) and dividends near $66m/quarter, but ~$5.7bn debt, negative working capital, Q1 revenue down ~4% YoY, and a strong_buy screen with ze...
+Rationale: Solid FY26 FCF (~$808m) and quarterly dividends (~$66m) contrast with ~$6.0bn debt, negative working capital, and ~4% YoY revenue slip in Q1 FY27, which weakens confidence in the strong_buy screen.
 RiskTags: leverage, competitive, accounting, liquidity
+
+## Weekly updates
+
+### 2026-12-01T18:35:12.690899+00:00
+Since the morning verdict, the news batch adds only third-party Kalkine commentary (TSX trending, debt/dividend/cloud); no new issuer filings in the refreshed index.  
+FY26/Yahoo financials are unchanged: FCF ~$808m, total debt ~$5.97bn, Q1 FY27 revenue ~$1.24bn (~4% below the prior-year quarter).  
+No material change to the leverage, liquidity, or revenue picture versus the prior refresh.
