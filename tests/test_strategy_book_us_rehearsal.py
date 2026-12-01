@@ -383,7 +383,7 @@ def test_develop_review_reveal_and_confirm_deleted(licensed: dict[str, Path], tm
         rehearsal.confirm_deleted(repo_root=repo, still_present=[licensed["sharadar"]])
     with pytest.raises(rehearsal.RehearsalRefused, match="confirm-deleted"):
         rehearsal.confirm_deleted(repo_root=repo)
-    stamp = "2026-12-01T10:00:00+00:00"
+    stamp = json.loads((repo / rehearsal.STORE_PATH).read_text())["licensed_data"]["first_used_at"]
     (repo / hsr.DEFAULT_STORE_PATH).write_text(json.dumps({"licensed_data": {"deleted_at": stamp}}))
     assert rehearsal.confirm_deleted(repo_root=repo)["deleted_at"] == stamp
     titles = {row["title"] for row in rehearsal.findings(repo)}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T08:03:16.736875+00:00",
-  "occasion_count": 431,
+  "updated_at": "2026-12-01T10:36:47.327423+00:00",
+  "occasion_count": 433,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -7835,6 +7835,42 @@
       ],
       "notes": null,
       "details": {}
+    },
+    {
+      "id": "prf-20261201-002",
+      "recorded_at": "2026-12-01T10:17:38.446394+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge conflict with main in ingest post-run review",
+      "pr_number": 1519,
+      "branch": "cursor/admitted-rememo-cap-10-5f50",
+      "title": "Raise the admitted rememo cap to 10 until 8 Dec",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1519",
+      "task_id": null,
+      "head_sha": "a971246285393812df40a02ca6632a03f2f5e423",
+      "mergeable_state": "DIRTY",
+      "failed_check_names": [],
+      "notes": "Overlapping edits in ingest_post_run_review.py and test_ingest_post_run_review.py after #1518",
+      "details": {}
+    },
+    {
+      "id": "prf-20261201-003",
+      "recorded_at": "2026-12-01T10:36:47.327423+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test_develop_review_reveal_and_confirm_deleted deletion stamp predates rehearsal",
+      "pr_number": 1519,
+      "branch": "cursor/admitted-rememo-cap-10-5f50",
+      "title": "Raise the admitted rememo cap to 10 until 8 Dec",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1519",
+      "task_id": null,
+      "head_sha": "0ff3fe545e0789b28e5ff783f0dd92fc7d084ddc",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (0)"
+      ],
+      "notes": "Hardcoded deleted_at 2026-12-01T10:00:00+00:00 is before first_used_at once CI runs after 10:00 UTC",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8083,11 +8119,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 227
+        "count": 228
       },
       {
         "kind": "merge_conflict",
-        "count": 203
+        "count": 204
       },
       {
         "kind": "ci_and_merge",
@@ -8097,7 +8133,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 425
+        "count": 427
       },
       {
         "source": "traffic_controller",
