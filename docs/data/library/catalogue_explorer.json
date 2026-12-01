@@ -8366,28 +8366,10 @@
     "HSPL_EQ",
     "HSSL_EQ",
     "HUIL_EQ",
-    "HUWL_EQ"
+    "HUWL_EQ",
+    "HVTAL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GSTl_EQ",
-      "venue": "LSE",
-      "yahoo": "GST.L",
-      "isin": "VGG4164C1005",
-      "name": "GST",
-      "seconds": 0.711,
-      "outcome": "miss",
-      "at": "2026-12-01T14:11:38.169319+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.711
-      },
-      "screen_seconds": 0.711,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GTCOl_EQ",
       "venue": "LSE",
@@ -9128,6 +9110,25 @@
       },
       "screen_seconds": 0.947,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "HVTAl_EQ",
+      "venue": "LSE",
+      "yahoo": "HVTA.L",
+      "isin": "GB0004182720",
+      "name": "HVTA",
+      "seconds": 0.991,
+      "outcome": "miss",
+      "at": "2026-12-01T18:02:42.177306+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.991
+      },
+      "screen_seconds": 0.991,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101295,43 +101296,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:02:00.748839+00:00"
+    },
+    {
+      "t212_ticker": "HVTAl_EQ",
+      "yahoo": "HVTA.L",
+      "name": "HVTA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:02:42.177306+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "HUWl_EQ",
+    "t212_ticker": "HVTAl_EQ",
     "venue": "LSE",
-    "yahoo": "HUW.L",
-    "isin": "GB00B23XLS45",
-    "name": "HUW",
-    "seconds": 0.947,
+    "yahoo": "HVTA.L",
+    "isin": "GB0004182720",
+    "name": "HVTA",
+    "seconds": 0.991,
     "outcome": "miss",
-    "at": "2026-12-01T18:02:32.068419+00:00",
+    "at": "2026-12-01T18:02:42.177306+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.947
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.991
     },
-    "screen_seconds": 0.947,
-    "signal": "hold"
+    "screen_seconds": 0.991,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "HVTAl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:02:33.297148+00:00",
+  "updated_at": "2026-12-01T18:02:42.177306+00:00",
   "totals": {
-    "screened": 8365,
+    "screened": 8366,
     "signals": {
-      "buy": 2160,
+      "buy": 2161,
       "avoid": 1732,
       "hold": 1585,
       "insufficient_data": 2847,
       "strong_buy": 41
     },
-    "signals_n": 8365,
-    "screen_seconds_sum": 131109.97600000055,
-    "screen_seconds_n": 8365,
+    "signals_n": 8366,
+    "screen_seconds_sum": 131110.96700000056,
+    "screen_seconds_n": 8366,
     "outcomes": {
-      "miss": 4545,
+      "miss": 4546,
       "saved": 3820
     }
   },
