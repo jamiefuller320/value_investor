@@ -15,13 +15,14 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings) | decide_shadow (shadow-pair comparison, after its ratings)"
+        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings) | decide_shadow (shadow-pair comparison, after its ratings) | decide_grok47 (grok-4.7 comparison, after its ratings)"
         type: choice
         options:
           - generate
           - judge
           - decide
           - decide_shadow
+          - decide_grok47
         default: generate
 
 permissions:
@@ -66,6 +67,9 @@ jobs:
             decide_shadow)
               ftse-memo-shadow-comparison --repo-root . decide --apply
               ;;
+            decide_grok47)
+              ftse-memo-grok47-comparison --repo-root . decide --apply
+              ;;
             judge)
               ftse-memo-model-comparison --repo-root . judge --apply --if-due
               ;;
@@ -80,7 +84,7 @@ jobs:
       # under the thresholds declared in its manifest. Decide is run by hand
       # after the owner's calibration ratings.
       - name: Shadow-pair comparison
-        if: ${{ github.event.inputs.action != 'decide' && github.event.inputs.action != 'decide_shadow' }}
+        if: ${{ github.event.inputs.action != 'decide' && github.event.inputs.action != 'decide_shadow' && github.event.inputs.action != 'decide_grok47' }}
         env:
           CURSOR_API_KEY_V2: ${{ secrets.CURSOR_API_KEY_V2 }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
@@ -88,6 +92,23 @@ jobs:
           set -euo pipefail
           ftse-memo-shadow-comparison --repo-root . import --if-due
           ftse-memo-shadow-comparison --repo-root . judge --if-due
+
+      # L701 (owner, 2026-12-01): composer-2.5 against grok-4.7 on the same
+      # frozen 12 names and rule v2. Does not touch the grok-4.6 runs above.
+      - name: Grok-4.7 comparison
+        if: ${{ github.event.inputs.action != 'decide' && github.event.inputs.action != 'decide_shadow' && github.event.inputs.action != 'decide_grok47' }}
+        env:
+          ACTION: ${{ github.event.inputs.action || 'generate' }}
+          CURSOR_API_KEY_V2: ${{ secrets.CURSOR_API_KEY_V2 }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "${ACTION}" = "judge" ]; then
+            ftse-memo-grok47-comparison --repo-root . judge --apply --if-due
+          else
+            ftse-memo-grok47-comparison --repo-root . generate --apply --if-due
+            ftse-memo-grok47-comparison --repo-root . judge --apply --if-due
+          fi
 
       - name: Commit comparison artifacts
         if: always()
@@ -97,6 +118,7 @@ jobs:
           GHA_COMMIT_OWNED: |
             docs/data/memo_model_comparison
             docs/data/memo_model_comparison_shadow
+            docs/data/memo_model_comparison_grok47
             docs/data/agent_usage
           GHA_COMMIT_OPTIONAL: |
             docs/data/library/policy.json
@@ -104,4 +126,5 @@ jobs:
           GHA_COMMIT_EXCLUDE: |
             docs/data/memo_model_comparison/ratings.json
             docs/data/memo_model_comparison_shadow/ratings.json
+            docs/data/memo_model_comparison_grok47/ratings.json
         run: bash scripts/gha_commit_artifacts.sh
