@@ -8100,28 +8100,10 @@
     "CCZL_EQ",
     "CDFFL_EQ",
     "CDGPL_EQ",
-    "CDLL_EQ"
+    "CDLL_EQ",
+    "CEPSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BRLAl_EQ",
-      "venue": "LSE",
-      "yahoo": "BRLA.L",
-      "isin": "GB0005058408",
-      "name": "BRLA",
-      "seconds": 0.934,
-      "outcome": "miss",
-      "at": "2026-11-28T19:51:46.842959+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 0.934
-      },
-      "screen_seconds": 0.934,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BRNAl_EQ",
       "venue": "LSE",
@@ -8862,6 +8844,25 @@
       },
       "screen_seconds": 0.692,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CEPSl_EQ",
+      "venue": "LSE",
+      "yahoo": "CEPS.L",
+      "isin": "GB00B86TNX04",
+      "name": "CEPS",
+      "seconds": 0.837,
+      "outcome": "miss",
+      "at": "2026-12-01T12:17:19.218506+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.837
+      },
+      "screen_seconds": 0.837,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98783,43 +98784,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:16:54.098064+00:00"
+    },
+    {
+      "t212_ticker": "CEPSl_EQ",
+      "yahoo": "CEPS.L",
+      "name": "CEPS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:17:19.218506+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CDLl_EQ",
+    "t212_ticker": "CEPSl_EQ",
     "venue": "LSE",
-    "yahoo": "CDL.L",
-    "isin": "GB00B44LQR57",
-    "name": "CDL",
-    "seconds": 0.692,
+    "yahoo": "CEPS.L",
+    "isin": "GB00B86TNX04",
+    "name": "CEPS",
+    "seconds": 0.837,
     "outcome": "miss",
-    "at": "2026-12-01T12:17:10.992173+00:00",
+    "at": "2026-12-01T12:17:19.218506+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.692
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.837
     },
-    "screen_seconds": 0.692,
-    "signal": "avoid"
+    "screen_seconds": 0.837,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CEPSl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:17:10.992173+00:00",
+  "updated_at": "2026-12-01T12:17:19.218506+00:00",
   "totals": {
-    "screened": 8099,
+    "screened": 8100,
     "signals": {
-      "buy": 2103,
+      "buy": 2104,
       "avoid": 1638,
       "hold": 1541,
       "insufficient_data": 2776,
       "strong_buy": 41
     },
-    "signals_n": 8099,
-    "screen_seconds_sum": 125762.42900000048,
-    "screen_seconds_n": 8099,
+    "signals_n": 8100,
+    "screen_seconds_sum": 125763.26600000048,
+    "screen_seconds_n": 8100,
     "outcomes": {
-      "miss": 4279,
+      "miss": 4280,
       "saved": 3820
     }
   },
