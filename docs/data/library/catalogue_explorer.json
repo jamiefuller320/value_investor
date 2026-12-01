@@ -8170,28 +8170,10 @@
     "CTYL_EQ",
     "CUSNL_EQ",
     "CYBAL_EQ",
-    "D4T4L_EQ"
+    "D4T4L_EQ",
+    "DARL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CMLl_EQ",
-      "venue": "LSE",
-      "yahoo": "CML.L",
-      "isin": "GB0001602944",
-      "name": "CML",
-      "seconds": 0.7,
-      "outcome": "miss",
-      "at": "2026-12-01T12:27:09.764454+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.7
-      },
-      "screen_seconds": 0.7,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CMOl_EQ",
       "venue": "LSE",
@@ -8932,6 +8914,25 @@
       },
       "screen_seconds": 84.737,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "DARl_EQ",
+      "venue": "LSE",
+      "yahoo": "DAR.L",
+      "isin": "GB00BQXNJY41",
+      "name": "DAR",
+      "seconds": 0.562,
+      "outcome": "miss",
+      "at": "2026-12-01T12:50:12.513164+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.562
+      },
+      "screen_seconds": 0.562,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98973,43 +98974,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:44:53.720704+00:00"
+    },
+    {
+      "t212_ticker": "DARl_EQ",
+      "yahoo": "DAR.L",
+      "name": "DAR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:50:12.513164+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "D4T4l_EQ",
+    "t212_ticker": "DARl_EQ",
     "venue": "LSE",
-    "yahoo": "D4T4.L",
-    "isin": "GB0001351955",
-    "name": "CLBS",
-    "seconds": 84.737,
+    "yahoo": "DAR.L",
+    "isin": "GB00BQXNJY41",
+    "name": "DAR",
+    "seconds": 0.562,
     "outcome": "miss",
-    "at": "2026-12-01T12:49:59.071614+00:00",
+    "at": "2026-12-01T12:50:12.513164+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.737
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.562
     },
-    "screen_seconds": 84.737,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.562,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DARl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:49:59.071614+00:00",
+  "updated_at": "2026-12-01T12:50:12.513164+00:00",
   "totals": {
-    "screened": 8169,
+    "screened": 8170,
     "signals": {
-      "buy": 2118,
+      "buy": 2119,
       "avoid": 1666,
       "hold": 1549,
       "insufficient_data": 2795,
       "strong_buy": 41
     },
-    "signals_n": 8169,
-    "screen_seconds_sum": 127161.87700000053,
-    "screen_seconds_n": 8169,
+    "signals_n": 8170,
+    "screen_seconds_sum": 127162.43900000054,
+    "screen_seconds_n": 8170,
     "outcomes": {
-      "miss": 4349,
+      "miss": 4350,
       "saved": 3820
     }
   },
