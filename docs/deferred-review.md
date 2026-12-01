@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-01T20:39:44+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-01T21:19:44+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -794,6 +794,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L719 | **Dated Trading 212 catalogue for the UK replay tradable bar** | The step 3.2 tradable-subset bar needs t212_listed as of the signal date. The UK replay leaves that label not_applicable so today's catalogue is not painted backward. | A dated Trading 212 catalogue history exists that can be read as of each signal session. |
 | L730 | **Non-gating retry for live_network tests in nightly CI** | Nightly CI keeps live IR/SEC/ASX fetch tests; a third-party outage (e.g. test_parked_source_hunter_pebb_l_aim_has_fetchable_ir on 2026-11-28 07:30 UTC) turns main red and raises an ops-monitor workflow-failure finding. Retry on network errors or move them to a separate non-gating job. | A second live_network-only nightly failure inside 30 days, or the engineering queue is idle |
 | L731 | **Split oversized modules and runbooks for agent edit safety** | research/filings.py (13.6k lines), tests/test_research_filings.py (19.4k), ops_monitor.py (6.5k) and docs/ops/ops-monitor.md (112 KB) are read piecemeal by agents and raise merge-clash risk under the two-agent cap. Split by concern with no behaviour change; keep ops-monitor.md as a short index. | Engineering queue idle with no P1/P2 work, or a merge clash traced to one of these files |
+| L735 | **Forward job rewrites post-sale notes in the same commit** | Post-sale notes are rewritten only by ops-monitor, so the committed notes trail the observe store after each forward close; CI tolerates the lag but not how long it lasts. Rewrite the notes in the forward job's commit (or bound the lag in the test). | Next time strategy_book_post_sale_notes drift breaks CI or the forward workflow is next edited |
 
 ---
 

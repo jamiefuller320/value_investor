@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T20:39:44+00:00",
+  "updated_at": "2026-12-01T21:19:44+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18376,6 +18376,22 @@
           }
         ]
       }
+    },
+    {
+      "id": "L735",
+      "category": "later",
+      "section": "ops",
+      "title": "Forward job rewrites post-sale notes in the same commit",
+      "summary": "Post-sale notes are rewritten only by ops-monitor, so the committed notes trail the observe store after each forward close; CI tolerates the lag but not how long it lasts. Rewrite the notes in the forward job's commit (or bound the lag in the test).",
+      "revisit_when": "Next time strategy_book_post_sale_notes drift breaks CI or the forward workflow is next edited",
+      "tags": [
+        "ci",
+        "strategy-book",
+        "ops-monitor"
+      ],
+      "status": "open",
+      "source": "PR #1520 CI fix prf-20261201-004",
+      "added_at": "2026-12-01T21:19:44+00:00"
     }
   ],
   "fragments": [
