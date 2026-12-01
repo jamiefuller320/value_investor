@@ -8446,28 +8446,10 @@
     "KKVLL_EQ",
     "KMKL_EQ",
     "KNBL_EQ",
-    "KODL_EQ"
+    "KODL_EQ",
+    "KOOL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IVPGl_EQ",
-      "venue": "LSE",
-      "yahoo": "IVPG.L",
-      "isin": "GB00B1DQ6472",
-      "name": "IGET",
-      "seconds": 4.896,
-      "outcome": "miss",
-      "at": "2026-12-01T18:10:27.976030+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.896
-      },
-      "screen_seconds": 4.896,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "IX1l_EQ",
       "venue": "LSE",
@@ -9208,6 +9190,25 @@
       },
       "screen_seconds": 0.957,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "KOOl_EQ",
+      "venue": "LSE",
+      "yahoo": "KOO.L",
+      "isin": "GB00BMCZLK30",
+      "name": "KOO",
+      "seconds": 1.171,
+      "outcome": "miss",
+      "at": "2026-12-01T18:17:53.702710+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 1.17
+      },
+      "screen_seconds": 1.17,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101537,43 +101538,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:16:31.013081+00:00"
+    },
+    {
+      "t212_ticker": "KOOl_EQ",
+      "yahoo": "KOO.L",
+      "name": "KOO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:17:53.702710+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "KODl_EQ",
+    "t212_ticker": "KOOl_EQ",
     "venue": "LSE",
-    "yahoo": "KOD.L",
-    "isin": "GB00BH3X7Y70",
-    "name": "KOD",
-    "seconds": 0.957,
+    "yahoo": "KOO.L",
+    "isin": "GB00BMCZLK30",
+    "name": "KOO",
+    "seconds": 1.171,
     "outcome": "miss",
-    "at": "2026-12-01T18:17:38.051490+00:00",
+    "at": "2026-12-01T18:17:53.702710+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.957
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 1.17
     },
-    "screen_seconds": 0.957,
-    "signal": "hold"
+    "screen_seconds": 1.17,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KOOl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:17:38.051490+00:00",
+  "updated_at": "2026-12-01T18:17:53.702710+00:00",
   "totals": {
-    "screened": 8445,
+    "screened": 8446,
     "signals": {
-      "buy": 2179,
+      "buy": 2180,
       "avoid": 1749,
       "hold": 1595,
       "insufficient_data": 2880,
       "strong_buy": 42
     },
-    "signals_n": 8445,
-    "screen_seconds_sum": 131307.49100000062,
-    "screen_seconds_n": 8445,
+    "signals_n": 8446,
+    "screen_seconds_sum": 131308.66100000063,
+    "screen_seconds_n": 8446,
     "outcomes": {
-      "miss": 4625,
+      "miss": 4626,
       "saved": 3820
     }
   },
