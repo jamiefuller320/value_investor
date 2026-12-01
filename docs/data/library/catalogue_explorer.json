@@ -8599,28 +8599,10 @@
     "OVBL_EQ",
     "PALML_EQ",
     "PANRL_EQ",
-    "PATL_EQ"
+    "PATL_EQ",
+    "PAYL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NLBl_EQ",
-      "venue": "LSE",
-      "yahoo": "NLB.L",
-      "isin": "US66980N2036",
-      "name": "NLB",
-      "seconds": 1.052,
-      "outcome": "miss",
-      "at": "2026-12-01T18:38:32.869771+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 1.052
-      },
-      "screen_seconds": 1.052,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "NMCl_EQ",
       "venue": "LSE",
@@ -9361,6 +9343,25 @@
       },
       "screen_seconds": 0.985,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PAYl_EQ",
+      "venue": "LSE",
+      "yahoo": "PAY.L",
+      "isin": "GB00BVMTNR93",
+      "name": "PAY",
+      "seconds": 0.94,
+      "outcome": "miss",
+      "at": "2026-12-01T19:03:27.038483+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.94
+      },
+      "screen_seconds": 0.94,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101980,43 +101981,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:48:47.477162+00:00"
+    },
+    {
+      "t212_ticker": "PAYl_EQ",
+      "yahoo": "PAY.L",
+      "name": "PAY",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:03:27.038483+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PATl_EQ",
+    "t212_ticker": "PAYl_EQ",
     "venue": "LSE",
-    "yahoo": "PAT.L",
-    "isin": "GB00BD2B4L05",
-    "name": "PAT",
-    "seconds": 0.985,
+    "yahoo": "PAY.L",
+    "isin": "GB00BVMTNR93",
+    "name": "PAY",
+    "seconds": 0.94,
     "outcome": "miss",
-    "at": "2026-12-01T19:03:18.277787+00:00",
+    "at": "2026-12-01T19:03:27.038483+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.985
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.94
     },
-    "screen_seconds": 0.985,
-    "signal": "avoid"
+    "screen_seconds": 0.94,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PAYl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:03:18.277787+00:00",
+  "updated_at": "2026-12-01T19:03:27.038483+00:00",
   "totals": {
-    "screened": 8598,
+    "screened": 8599,
     "signals": {
-      "buy": 2215,
+      "buy": 2216,
       "avoid": 1787,
       "hold": 1627,
       "insufficient_data": 2927,
       "strong_buy": 42
     },
-    "signals_n": 8598,
-    "screen_seconds_sum": 132648.32000000076,
-    "screen_seconds_n": 8598,
+    "signals_n": 8599,
+    "screen_seconds_sum": 132649.26000000077,
+    "screen_seconds_n": 8599,
     "outcomes": {
-      "miss": 4778,
+      "miss": 4779,
       "saved": 3820
     }
   },
