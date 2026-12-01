@@ -8194,28 +8194,10 @@
     "DPAL_EQ",
     "DPEUL_EQ",
     "DPPL_EQ",
-    "DSGL_EQ"
+    "DSGL_EQ",
+    "DSWL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CRPRl_EQ",
-      "venue": "LSE",
-      "yahoo": "CRPR.L",
-      "isin": "GB0002346053",
-      "name": "CRPR",
-      "seconds": 1.295,
-      "outcome": "miss",
-      "at": "2026-12-01T12:40:18.244120+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 1.295
-      },
-      "screen_seconds": 1.295,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CRSTl_EQ",
       "venue": "LSE",
@@ -8956,6 +8938,25 @@
       },
       "screen_seconds": 0.88,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "DSWl_EQ",
+      "venue": "LSE",
+      "yahoo": "DSW.L",
+      "isin": "GB00BNG9H550",
+      "name": "DSW",
+      "seconds": 0.929,
+      "outcome": "miss",
+      "at": "2026-12-01T13:06:06.621728+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.929
+      },
+      "screen_seconds": 0.929,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99029,43 +99030,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:57:52.008891+00:00"
+    },
+    {
+      "t212_ticker": "DSWl_EQ",
+      "yahoo": "DSW.L",
+      "name": "DSW",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:06:06.621728+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "DSGl_EQ",
+    "t212_ticker": "DSWl_EQ",
     "venue": "LSE",
-    "yahoo": "DSG.L",
-    "isin": "GB00B13QQB40",
-    "name": "DSG",
-    "seconds": 0.88,
+    "yahoo": "DSW.L",
+    "isin": "GB00BNG9H550",
+    "name": "DSW",
+    "seconds": 0.929,
     "outcome": "miss",
-    "at": "2026-12-01T13:05:57.783569+00:00",
+    "at": "2026-12-01T13:06:06.621728+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.88
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.929
     },
-    "screen_seconds": 0.88,
-    "signal": "avoid"
+    "screen_seconds": 0.929,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DSWl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:05:57.783569+00:00",
+  "updated_at": "2026-12-01T13:06:06.621728+00:00",
   "totals": {
-    "screened": 8193,
+    "screened": 8194,
     "signals": {
-      "buy": 2122,
+      "buy": 2123,
       "avoid": 1673,
       "hold": 1554,
       "insufficient_data": 2803,
       "strong_buy": 41
     },
-    "signals_n": 8193,
-    "screen_seconds_sum": 127854.91500000055,
-    "screen_seconds_n": 8193,
+    "signals_n": 8194,
+    "screen_seconds_sum": 127855.84400000055,
+    "screen_seconds_n": 8194,
     "outcomes": {
-      "miss": 4373,
+      "miss": 4374,
       "saved": 3820
     }
   },
