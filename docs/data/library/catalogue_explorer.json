@@ -8263,28 +8263,10 @@
     "FGTL_EQ",
     "FIHL_EQ",
     "FIPPL_EQ",
-    "FIVEL_EQ"
+    "FIVEL_EQ",
+    "FKEL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EMRl_EQ",
-      "venue": "LSE",
-      "yahoo": "EMR.L",
-      "isin": "GB00B0358N07",
-      "name": "EMR",
-      "seconds": 0.772,
-      "outcome": "miss",
-      "at": "2026-12-01T13:17:28.004627+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.772
-      },
-      "screen_seconds": 0.772,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ENETl_EQ",
       "venue": "LSE",
@@ -9025,6 +9007,25 @@
       },
       "screen_seconds": 84.825,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "FKEl_EQ",
+      "venue": "LSE",
+      "yahoo": "FKE.L",
+      "isin": "GB0003353157",
+      "name": "FKE",
+      "seconds": 0.655,
+      "outcome": "miss",
+      "at": "2026-12-01T13:42:43.212620+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.655
+      },
+      "screen_seconds": 0.655,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99210,43 +99211,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:38:48.843904+00:00"
+    },
+    {
+      "t212_ticker": "FKEl_EQ",
+      "yahoo": "FKE.L",
+      "name": "FKE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:42:43.212620+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FIVEl_EQ",
+    "t212_ticker": "FKEl_EQ",
     "venue": "LSE",
-    "yahoo": "FIVE.L",
-    "isin": "US98387E2054",
-    "name": "FIVE",
-    "seconds": 84.825,
+    "yahoo": "FKE.L",
+    "isin": "GB0003353157",
+    "name": "FKE",
+    "seconds": 0.655,
     "outcome": "miss",
-    "at": "2026-12-01T13:42:34.964927+00:00",
+    "at": "2026-12-01T13:42:43.212620+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.825
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.655
     },
-    "screen_seconds": 84.825,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.655,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FKEl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:42:34.964927+00:00",
+  "updated_at": "2026-12-01T13:42:43.212620+00:00",
   "totals": {
-    "screened": 8262,
+    "screened": 8263,
     "signals": {
-      "buy": 2136,
+      "buy": 2137,
       "avoid": 1694,
       "hold": 1570,
       "insufficient_data": 2821,
       "strong_buy": 41
     },
-    "signals_n": 8262,
-    "screen_seconds_sum": 129337.43700000051,
-    "screen_seconds_n": 8262,
+    "signals_n": 8263,
+    "screen_seconds_sum": 129338.09200000051,
+    "screen_seconds_n": 8263,
     "outcomes": {
-      "miss": 4442,
+      "miss": 4443,
       "saved": 3820
     }
   },
