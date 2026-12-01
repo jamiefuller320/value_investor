@@ -8620,28 +8620,10 @@
     "PHEL_EQ",
     "PHIL_EQ",
     "PHPL_EQ",
-    "PIERL_EQ"
+    "PIERL_EQ",
+    "PINTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OMIPl_EQ",
-      "venue": "LSE",
-      "yahoo": "OMIP.L",
-      "isin": "GB00B1DRDZ07",
-      "name": "OMIP",
-      "seconds": 0.974,
-      "outcome": "miss",
-      "at": "2026-12-01T18:52:13.638520+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.974
-      },
-      "screen_seconds": 0.974,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "OMIl_EQ",
       "venue": "LSE",
@@ -9382,6 +9364,25 @@
       },
       "screen_seconds": 85.476,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "PINTl_EQ",
+      "venue": "LSE",
+      "yahoo": "PINT.L",
+      "isin": "GB00BLNNFL88",
+      "name": "PINT",
+      "seconds": 1.031,
+      "outcome": "miss",
+      "at": "2026-12-01T19:10:53.913872+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.031
+      },
+      "screen_seconds": 1.031,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102065,43 +102066,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:09:12.100561+00:00"
+    },
+    {
+      "t212_ticker": "PINTl_EQ",
+      "yahoo": "PINT.L",
+      "name": "PINT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:10:53.913872+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PIERl_EQ",
+    "t212_ticker": "PINTl_EQ",
     "venue": "LSE",
-    "yahoo": "PIER.L",
-    "isin": "GB00BG49KW66",
-    "name": "PIER",
-    "seconds": 85.476,
+    "yahoo": "PINT.L",
+    "isin": "GB00BLNNFL88",
+    "name": "PINT",
+    "seconds": 1.031,
     "outcome": "miss",
-    "at": "2026-12-01T19:10:45.291017+00:00",
+    "at": "2026-12-01T19:10:53.913872+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.476
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.031
     },
-    "screen_seconds": 85.476,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.031,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PINTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:10:45.291017+00:00",
+  "updated_at": "2026-12-01T19:10:53.913872+00:00",
   "totals": {
-    "screened": 8619,
+    "screened": 8620,
     "signals": {
-      "buy": 2223,
+      "buy": 2224,
       "avoid": 1792,
       "hold": 1630,
       "insufficient_data": 2932,
       "strong_buy": 42
     },
-    "signals_n": 8619,
-    "screen_seconds_sum": 132923.32700000078,
-    "screen_seconds_n": 8619,
+    "signals_n": 8620,
+    "screen_seconds_sum": 132924.35800000076,
+    "screen_seconds_n": 8620,
     "outcomes": {
-      "miss": 4799,
+      "miss": 4800,
       "saved": 3820
     }
   },
