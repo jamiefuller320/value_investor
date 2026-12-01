@@ -8439,28 +8439,10 @@
     "KATL_EQ",
     "KCRL_EQ",
     "KDNCL_EQ",
-    "KEFIL_EQ"
+    "KEFIL_EQ",
+    "KEYSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IPFl_EQ",
-      "venue": "LSE",
-      "yahoo": "IPF.L",
-      "isin": "GB00B1YKG049",
-      "name": "IPF",
-      "seconds": 1.037,
-      "outcome": "miss",
-      "at": "2026-12-01T18:09:02.648329+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 1.037
-      },
-      "screen_seconds": 1.037,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "IPUl_EQ",
       "venue": "LSE",
@@ -9201,6 +9183,25 @@
       },
       "screen_seconds": 1.016,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "KEYSl_EQ",
+      "venue": "LSE",
+      "yahoo": "KEYS.L",
+      "isin": "GB00BZ020557",
+      "name": "KEYS",
+      "seconds": 1.054,
+      "outcome": "miss",
+      "at": "2026-12-01T18:16:31.013081+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.054
+      },
+      "screen_seconds": 1.054,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101522,43 +101523,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:15:11.859415+00:00"
+    },
+    {
+      "t212_ticker": "KEYSl_EQ",
+      "yahoo": "KEYS.L",
+      "name": "KEYS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:16:31.013081+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "KEFIl_EQ",
+    "t212_ticker": "KEYSl_EQ",
     "venue": "LSE",
-    "yahoo": "KEFI.L",
-    "isin": "GB00BD8GP619",
-    "name": "KEFI",
-    "seconds": 1.016,
+    "yahoo": "KEYS.L",
+    "isin": "GB00BZ020557",
+    "name": "KEYS",
+    "seconds": 1.054,
     "outcome": "miss",
-    "at": "2026-12-01T18:16:22.445703+00:00",
+    "at": "2026-12-01T18:16:31.013081+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.016
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.054
     },
-    "screen_seconds": 1.016,
-    "signal": "avoid"
+    "screen_seconds": 1.054,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KEYSl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:16:26.825864+00:00",
+  "updated_at": "2026-12-01T18:16:31.013081+00:00",
   "totals": {
-    "screened": 8438,
+    "screened": 8439,
     "signals": {
-      "buy": 2178,
+      "buy": 2179,
       "avoid": 1747,
       "hold": 1593,
       "insufficient_data": 2878,
       "strong_buy": 42
     },
-    "signals_n": 8438,
-    "screen_seconds_sum": 131292.36400000058,
-    "screen_seconds_n": 8438,
+    "signals_n": 8439,
+    "screen_seconds_sum": 131293.4180000006,
+    "screen_seconds_n": 8439,
     "outcomes": {
-      "miss": 4618,
+      "miss": 4619,
       "saved": 3820
     }
   },
