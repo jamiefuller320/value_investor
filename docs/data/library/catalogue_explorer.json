@@ -8420,28 +8420,10 @@
     "JEGIL_EQ",
     "JELL_EQ",
     "JEMIL_EQ",
-    "JESCL_EQ"
+    "JESCL_EQ",
+    "JFJL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IGASl_EQ",
-      "venue": "LSE",
-      "yahoo": "IGAS.L",
-      "isin": "GB00BZ042C28",
-      "name": "STAR",
-      "seconds": 4.826,
-      "outcome": "miss",
-      "at": "2026-12-01T18:05:22.421952+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.826
-      },
-      "screen_seconds": 4.826,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "IGCl_EQ",
       "venue": "LSE",
@@ -9182,6 +9164,25 @@
       },
       "screen_seconds": 4.684,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "JFJl_EQ",
+      "venue": "LSE",
+      "yahoo": "JFJ.L",
+      "isin": "GB0001740025",
+      "name": "JFJ",
+      "seconds": 1.027,
+      "outcome": "miss",
+      "at": "2026-12-01T18:12:59.192727+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.027
+      },
+      "screen_seconds": 1.027,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101470,43 +101471,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:12:24.555421+00:00"
+    },
+    {
+      "t212_ticker": "JFJl_EQ",
+      "yahoo": "JFJ.L",
+      "name": "JFJ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:12:59.192727+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "JESCl_EQ",
+    "t212_ticker": "JFJl_EQ",
     "venue": "LSE",
-    "yahoo": "JESC.L",
-    "isin": "GB00BMTS0Z37",
-    "name": "JEDT",
-    "seconds": 4.684,
+    "yahoo": "JFJ.L",
+    "isin": "GB0001740025",
+    "name": "JFJ",
+    "seconds": 1.027,
     "outcome": "miss",
-    "at": "2026-12-01T18:12:50.692933+00:00",
+    "at": "2026-12-01T18:12:59.192727+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.684
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.027
     },
-    "screen_seconds": 4.684,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.027,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "JFJl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:12:50.692933+00:00",
+  "updated_at": "2026-12-01T18:12:59.192727+00:00",
   "totals": {
-    "screened": 8419,
+    "screened": 8420,
     "signals": {
-      "buy": 2174,
+      "buy": 2175,
       "avoid": 1744,
       "hold": 1590,
       "insufficient_data": 2869,
       "strong_buy": 42
     },
-    "signals_n": 8419,
-    "screen_seconds_sum": 131245.81100000054,
-    "screen_seconds_n": 8419,
+    "signals_n": 8420,
+    "screen_seconds_sum": 131246.83800000054,
+    "screen_seconds_n": 8420,
     "outcomes": {
-      "miss": 4599,
+      "miss": 4600,
       "saved": 3820
     }
   },
