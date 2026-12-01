@@ -8724,28 +8724,10 @@
     "SBDSL_EQ",
     "SBIZL_EQ",
     "SBIL_EQ",
-    "SBOL_EQ"
+    "SBOL_EQ",
+    "SBSIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RFXRl_EQ",
-      "venue": "LSE",
-      "yahoo": "RFXR.L",
-      "isin": "GB00BDR6V192",
-      "name": "RFX",
-      "seconds": 85.745,
-      "outcome": "miss",
-      "at": "2026-12-01T19:46:00.657386+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.745
-      },
-      "screen_seconds": 85.745,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "RGGl_EQ",
       "venue": "LSE",
@@ -9486,6 +9468,25 @@
       },
       "screen_seconds": 0.866,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SBSIl_EQ",
+      "venue": "LSE",
+      "yahoo": "SBSI.L",
+      "isin": "GB00BF781319",
+      "name": "SBSI",
+      "seconds": 1.052,
+      "outcome": "miss",
+      "at": "2026-12-01T20:09:06.746222+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.052
+      },
+      "screen_seconds": 1.052,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102289,43 +102290,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T20:03:42.909934+00:00"
+    },
+    {
+      "t212_ticker": "SBSIl_EQ",
+      "yahoo": "SBSI.L",
+      "name": "SBSI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T20:09:06.746222+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SBOl_EQ",
+    "t212_ticker": "SBSIl_EQ",
     "venue": "LSE",
-    "yahoo": "SBO.L",
-    "isin": "GB00BN7JZR28",
-    "name": "SBO",
-    "seconds": 0.866,
+    "yahoo": "SBSI.L",
+    "isin": "GB00BF781319",
+    "name": "SBSI",
+    "seconds": 1.052,
     "outcome": "miss",
-    "at": "2026-12-01T20:08:58.019581+00:00",
+    "at": "2026-12-01T20:09:06.746222+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.35,
-      "seconds": 0.866
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.052
     },
-    "screen_seconds": 0.866,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.052,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SBSIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T20:08:58.019581+00:00",
+  "updated_at": "2026-12-01T20:09:06.746222+00:00",
   "totals": {
-    "screened": 8723,
+    "screened": 8724,
     "signals": {
-      "buy": 2238,
+      "buy": 2239,
       "avoid": 1827,
       "hold": 1651,
       "insufficient_data": 2965,
       "strong_buy": 42
     },
-    "signals_n": 8723,
-    "screen_seconds_sum": 135565.58800000083,
-    "screen_seconds_n": 8723,
+    "signals_n": 8724,
+    "screen_seconds_sum": 135566.64000000083,
+    "screen_seconds_n": 8724,
     "outcomes": {
-      "miss": 4903,
+      "miss": 4904,
       "saved": 3820
     }
   },
