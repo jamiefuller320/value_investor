@@ -8575,28 +8575,10 @@
     "OAP3L_EQ",
     "OBDL_EQ",
     "OBIL_EQ",
-    "OHGL_EQ"
+    "OHGL_EQ",
+    "OIGL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MUSTl_EQ",
-      "venue": "LSE",
-      "yahoo": "MUST.L",
-      "isin": "GB00BQYLVW97",
-      "name": "CYKL",
-      "seconds": 4.616,
-      "outcome": "miss",
-      "at": "2026-12-01T18:34:16.773572+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.616
-      },
-      "screen_seconds": 4.616,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "MUTl_EQ",
       "venue": "LSE",
@@ -9337,6 +9319,25 @@
       },
       "screen_seconds": 85.617,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "OIGl_EQ",
+      "venue": "LSE",
+      "yahoo": "OIG.L",
+      "isin": "GG00B3BTVQ94",
+      "name": "OIG",
+      "seconds": 1.043,
+      "outcome": "miss",
+      "at": "2026-12-01T18:48:38.661243+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.043
+      },
+      "screen_seconds": 1.043,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101940,43 +101941,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:46:18.596707+00:00"
+    },
+    {
+      "t212_ticker": "OIGl_EQ",
+      "yahoo": "OIG.L",
+      "name": "OIG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:48:38.661243+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "OHGl_EQ",
+    "t212_ticker": "OIGl_EQ",
     "venue": "LSE",
-    "yahoo": "OHG.L",
-    "isin": "GB00BLF79495",
-    "name": "ZNT",
-    "seconds": 85.617,
+    "yahoo": "OIG.L",
+    "isin": "GG00B3BTVQ94",
+    "name": "OIG",
+    "seconds": 1.043,
     "outcome": "miss",
-    "at": "2026-12-01T18:48:28.466628+00:00",
+    "at": "2026-12-01T18:48:38.661243+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.617
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.043
     },
-    "screen_seconds": 85.617,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.043,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "OIGl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:48:28.466628+00:00",
+  "updated_at": "2026-12-01T18:48:38.661243+00:00",
   "totals": {
-    "screened": 8574,
+    "screened": 8575,
     "signals": {
-      "buy": 2213,
+      "buy": 2214,
       "avoid": 1777,
       "hold": 1624,
       "insufficient_data": 2918,
       "strong_buy": 42
     },
-    "signals_n": 8574,
-    "screen_seconds_sum": 131947.3000000008,
-    "screen_seconds_n": 8574,
+    "signals_n": 8575,
+    "screen_seconds_sum": 131948.3430000008,
+    "screen_seconds_n": 8575,
     "outcomes": {
-      "miss": 4754,
+      "miss": 4755,
       "saved": 3820
     }
   },
