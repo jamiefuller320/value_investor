@@ -8496,28 +8496,10 @@
     "MET1L_EQ",
     "MEXL_EQ",
     "MFAIL_EQ",
-    "MFXL_EQ"
+    "MFXL_EQ",
+    "MGCIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LBOWl_EQ",
-      "venue": "LSE",
-      "yahoo": "LBOW.L",
-      "isin": "GG00B8C23S81",
-      "name": "LBOW",
-      "seconds": 0.884,
-      "outcome": "miss",
-      "at": "2026-12-01T18:19:48.994077+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.35,
-        "seconds": 0.884
-      },
-      "screen_seconds": 0.884,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "LEKl_EQ",
       "venue": "LSE",
@@ -9258,6 +9240,25 @@
       },
       "screen_seconds": 0.896,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MGCIl_EQ",
+      "venue": "LSE",
+      "yahoo": "MGCI.L",
+      "isin": "GB00BFYYL325",
+      "name": "MGCI",
+      "seconds": 0.968,
+      "outcome": "miss",
+      "at": "2026-12-01T18:27:15.984299+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.968
+      },
+      "screen_seconds": 0.968,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101644,43 +101645,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:25:15.003024+00:00"
+    },
+    {
+      "t212_ticker": "MGCIl_EQ",
+      "yahoo": "MGCI.L",
+      "name": "MGCI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:27:15.984299+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MFXl_EQ",
+    "t212_ticker": "MGCIl_EQ",
     "venue": "LSE",
-    "yahoo": "MFX.L",
-    "isin": "IM00B28ZPX83",
-    "name": "MFX",
-    "seconds": 0.896,
+    "yahoo": "MGCI.L",
+    "isin": "GB00BFYYL325",
+    "name": "MGCI",
+    "seconds": 0.968,
     "outcome": "miss",
-    "at": "2026-12-01T18:27:06.693460+00:00",
+    "at": "2026-12-01T18:27:15.984299+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.896
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.968
     },
-    "screen_seconds": 0.896,
-    "signal": "hold"
+    "screen_seconds": 0.968,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MGCIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:27:06.693460+00:00",
+  "updated_at": "2026-12-01T18:27:15.984299+00:00",
   "totals": {
-    "screened": 8495,
+    "screened": 8496,
     "signals": {
-      "buy": 2186,
+      "buy": 2187,
       "avoid": 1765,
       "hold": 1609,
       "insufficient_data": 2893,
       "strong_buy": 42
     },
-    "signals_n": 8495,
-    "screen_seconds_sum": 131396.13400000072,
-    "screen_seconds_n": 8495,
+    "signals_n": 8496,
+    "screen_seconds_sum": 131397.1020000007,
+    "screen_seconds_n": 8496,
     "outcomes": {
-      "miss": 4675,
+      "miss": 4676,
       "saved": 3820
     }
   },
