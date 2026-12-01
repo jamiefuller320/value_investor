@@ -106,6 +106,8 @@ BODY_GAP_BATCH_TICKERS = frozenset(
         "TRST.L",
         # eng-20261123-01: euro_depth EVN.VI recurring indexed_without_body on stale IR hub.
         "EVN.VI",
+        # eng-20261201-01: euro_depth IFX.DE thin_body until ESEF H1 rows deepen (igc-20261126-01).
+        "IFX.DE",
     }
 )
 BODY_GAP_BATCH_PRIORITY_BONUS = 8.0

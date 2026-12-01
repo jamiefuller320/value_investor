@@ -15670,6 +15670,67 @@ def test_parked_source_hunter_sie_de_dax_has_fetchable_ir():
     assert valid, reason
 
 
+def test_parked_source_hunter_ifx_de_euro_depth_has_fetchable_ir():
+    """eng-20261201-01: IFX.DE FY2025 annual + H1 statutory PDFs fetch and validate."""
+    assert "IFX.DE" not in PARKED_SOURCE_HUNTER_SKIP
+    rows = fetch_filings_ir_allowlist("IFX.DE")
+    assert len(rows) == 3
+    annual = [row for row in rows if row["period"] == "annual"]
+    interim = [row for row in rows if row["period"] == "interim"]
+    assert len(annual) == 1
+    assert len(interim) == 2
+    assert "2025-annual-report-v01-00-en.pdf" in annual[0]["url"]
+    assert "DE0006231004-Q2-2025-EQ-E-00.pdf" in interim[0]["url"] or any(
+        "DE0006231004-Q2-2025-EQ-E-00.pdf" in row["url"] for row in interim
+    )
+    annual_body = _live_fetch_filing_body(annual[0]["url"])
+    if not annual_body:
+        pytest.skip("IFX.DE annual body fetch unavailable (rate-limit / network) — retry later")
+    assert len(annual_body) >= 50000
+    valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="IFX.DE")
+    assert valid, reason
+    for row in interim:
+        body = _live_fetch_filing_body(row["url"])
+        if not body:
+            pytest.skip(
+                "IFX.DE interim body fetch unavailable (rate-limit / network) — retry later"
+            )
+        assert len(body) >= 20000
+        valid, reason = _validate_ir_allowlist_body_content(row, body, ticker="IFX.DE")
+        assert valid, reason
+
+
+@patch("value_investor.research.filings.fetch_filing_body")
+def test_refetch_euro_filings_primary_bodies_ifx_de_merges_allowlist(mock_fetch, tmp_path: Path):
+    """eng-20261201-01: euro primary refetch merges IFX.DE H1 allowlist rows into index."""
+    from value_investor.research.filings import refetch_euro_filings_primary_bodies
+
+    def _mock_body(url: str | None, **_kwargs):
+        slug = (url or "").rsplit("/", 1)[-1]
+        return (
+            f"Infineon Technologies AG {slug} consolidated revenue operating result "
+            "segment result cash flows from operating activities free cash flow " * 40
+        )
+
+    mock_fetch.side_effect = _mock_body
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {"with_body": 0, "total": 0}}),
+        encoding="utf-8",
+    )
+    result = refetch_euro_filings_primary_bodies(
+        filings_dir,
+        ticker="IFX.DE",
+        company_name="Infineon Technologies AG",
+        max_bodies=5,
+    )
+    payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert int(result["with_body_after"]) >= 3
+    assert int(payload["summary"]["with_body"]) >= 3
+    assert int(result["ir_allowlist"]["allowlist_count"]) == 3
+
+
 def test_parked_source_hunter_bnr_de_dax_has_fetchable_ir_eng_20261113_04():
     """eng-20261113-04: BNR.DE e-spirit FY2024 annual + H1 2025 half-year PDFs fetch and validate."""
     assert "BNR.DE" not in PARKED_SOURCE_HUNTER_SKIP

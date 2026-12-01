@@ -642,9 +642,12 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "EL.PA": [
         "https://www.essilorluxottica.com/api/getCapContent/?download=true&id=284350",
     ],
-    # euro_depth zero-body initial memo — IFX.DE ESEF lag; direct FY2025 annual report PDF.
+    # euro_depth thin ingest — eng-20261201-01: igc-20261126-01 gaps_remain_without_refetch;
+    # FY2025 annual is bodied but library parity needs ≥3 statutory bodies (ESEF lag).
     "IFX.DE": [
         "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf",
+        "https://www.eqs-news.com/media/document/007a05a6-db94-406f-a198-8b3c79bdf600/assets/DE0006231004-Q2-2025-EQ-E-00.pdf",
+        "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2025/2025-05-08-infineon-half-year-financial-report-31-march-2025-v01-00-en.pdf",
     ],
     # dax buy-tier deepen — eng-20260922-05: ESEF index empty; IR PDF seeds unmeasured names.
     # eng-20261006-01: igc-20260920-03 0/0 — add H1 statutory report so library deepen clears thin_body (≥3).
