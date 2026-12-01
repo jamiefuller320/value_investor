@@ -8415,28 +8415,10 @@
     "JAML_EQ",
     "JANL_EQ",
     "JAYL_EQ",
-    "JCGIL_EQ"
+    "JCGIL_EQ",
+    "JCHL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IDEl_EQ",
-      "venue": "LSE",
-      "yahoo": "IDE.L",
-      "isin": "GB00BN4M3M55",
-      "name": "TIA",
-      "seconds": 4.7,
-      "outcome": "miss",
-      "at": "2026-12-01T18:04:34.016872+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.7
-      },
-      "screen_seconds": 4.7,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "IDHCl_EQ",
       "venue": "LSE",
@@ -9176,6 +9158,25 @@
         "seconds": 0.996
       },
       "screen_seconds": 0.996,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "JCHl_EQ",
+      "venue": "LSE",
+      "yahoo": "JCH.L",
+      "isin": "GB0003422184",
+      "name": "JCH",
+      "seconds": 1.378,
+      "outcome": "miss",
+      "at": "2026-12-01T18:12:06.140621+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.378
+      },
+      "screen_seconds": 1.378,
       "signal": "buy"
     }
   ],
@@ -101441,48 +101442,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:11:57.012359+00:00"
+    },
+    {
+      "t212_ticker": "JCHl_EQ",
+      "yahoo": "JCH.L",
+      "name": "JCH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:12:06.140621+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "JCGIl_EQ",
+    "t212_ticker": "JCHl_EQ",
     "venue": "LSE",
-    "yahoo": "JCGI.L",
-    "isin": "GB0003435012",
-    "name": "JCGI",
-    "seconds": 0.996,
+    "yahoo": "JCH.L",
+    "isin": "GB0003422184",
+    "name": "JCH",
+    "seconds": 1.378,
     "outcome": "miss",
-    "at": "2026-12-01T18:11:57.012359+00:00",
+    "at": "2026-12-01T18:12:06.140621+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
-      "data_quality_score": 0.5,
-      "seconds": 0.996
+      "data_quality_score": 0.55,
+      "seconds": 1.378
     },
-    "screen_seconds": 0.996,
+    "screen_seconds": 1.378,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "JCGIl_EQ"
+      "t212_ticker": "JCHl_EQ"
     }
   },
-  "updated_at": "2026-12-01T18:11:57.012359+00:00",
+  "updated_at": "2026-12-01T18:12:06.140621+00:00",
   "totals": {
-    "screened": 8414,
+    "screened": 8415,
     "signals": {
-      "buy": 2171,
+      "buy": 2172,
       "avoid": 1744,
       "hold": 1590,
       "insufficient_data": 2867,
       "strong_buy": 42
     },
-    "signals_n": 8414,
-    "screen_seconds_sum": 131236.72600000052,
-    "screen_seconds_n": 8414,
+    "signals_n": 8415,
+    "screen_seconds_sum": 131238.10400000052,
+    "screen_seconds_n": 8415,
     "outcomes": {
-      "miss": 4594,
+      "miss": 4595,
       "saved": 3820
     }
   },
