@@ -8712,28 +8712,10 @@
     "S247L_EQ",
     "SAASL_EQ",
     "SAAL_EQ",
-    "SAEL_EQ"
+    "SAEL_EQ",
+    "SAFEL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RDTl_EQ",
-      "venue": "LSE",
-      "yahoo": "RDT.L",
-      "isin": "GB00BMV2DB09",
-      "name": "RDT",
-      "seconds": 0.964,
-      "outcome": "miss",
-      "at": "2026-12-01T19:37:08.633917+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.964
-      },
-      "screen_seconds": 0.964,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "RE.Bl_EQ",
       "venue": "LSE",
@@ -9474,6 +9456,25 @@
       },
       "screen_seconds": 85.595,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SAFEl_EQ",
+      "venue": "LSE",
+      "yahoo": "SAFE.L",
+      "isin": "GB00B1N7Z094",
+      "name": "SAFE",
+      "seconds": 0.928,
+      "outcome": "miss",
+      "at": "2026-12-01T20:03:03.397847+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.928
+      },
+      "screen_seconds": 0.928,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102245,43 +102246,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:57:17.098157+00:00"
+    },
+    {
+      "t212_ticker": "SAFEl_EQ",
+      "yahoo": "SAFE.L",
+      "name": "SAFE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T20:03:03.397847+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SAEl_EQ",
+    "t212_ticker": "SAFEl_EQ",
     "venue": "LSE",
-    "yahoo": "SAE.L",
-    "isin": "SG9999011118",
-    "name": "AMP",
-    "seconds": 85.595,
+    "yahoo": "SAFE.L",
+    "isin": "GB00B1N7Z094",
+    "name": "SAFE",
+    "seconds": 0.928,
     "outcome": "miss",
-    "at": "2026-12-01T20:02:45.607056+00:00",
+    "at": "2026-12-01T20:03:03.397847+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.595
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.928
     },
-    "screen_seconds": 85.595,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.928,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SAFEl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T20:02:45.607056+00:00",
+  "updated_at": "2026-12-01T20:03:03.397847+00:00",
   "totals": {
-    "screened": 8711,
+    "screened": 8712,
     "signals": {
-      "buy": 2234,
+      "buy": 2235,
       "avoid": 1825,
       "hold": 1649,
       "insufficient_data": 2961,
       "strong_buy": 42
     },
-    "signals_n": 8711,
-    "screen_seconds_sum": 135300.09400000077,
-    "screen_seconds_n": 8711,
+    "signals_n": 8712,
+    "screen_seconds_sum": 135301.02200000078,
+    "screen_seconds_n": 8712,
     "outcomes": {
-      "miss": 4891,
+      "miss": 4892,
       "saved": 3820
     }
   },
