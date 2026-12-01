@@ -9,11 +9,13 @@ the head's unused time. Spare streams pass live workflow busyness in from GHA.
 A slot that finishes early keeps its own window and walks the other seated
 books. After those books have been looked at, the same window continues into
 Trading 212 catalogue names already screened buy or strong_buy and works them
-toward filing parity. That walk resumes from ``catalogue_buy_tier_cursor.json``
-so a later slot does not start again at the first open name. A clock cutoff
-leaves the cursor on the name still being fetched. The continuation does not
-open a market or a strategy book, and it does not add a sprint workflow. The
-spare does not hand its clock to the head workflow.
+toward filing parity. Sprint, sprint 2, maintenance, and the head continuation
+each resume from their own cursor, so one slot cannot move another's name. A
+slot that has not written a cursor yet continues once from
+``catalogue_buy_tier_cursor.json``, then keeps its own file. A clock cutoff
+leaves that slot's cursor on the name still being fetched. The continuation
+does not open a market or a strategy book, and it does not add a sprint
+workflow. The spare does not hand its clock to the head workflow.
 """
 
 from __future__ import annotations
@@ -43,6 +45,9 @@ from value_investor.storage import read_json, write_json
 DEFAULT_RUNTIME_STATE_PATH = Path("docs/data/library/ingest_cascade_runtime.json")
 ROTATION_CURSOR_FILENAME = "ingest_slot_rotation.json"
 BUY_TIER_CURSOR_FILENAME = "catalogue_buy_tier_cursor.json"
+# One resume file per slot. Sharing the legacy file let sprint and maintenance
+# commit over each other and skip the name the other slot was still on.
+BUY_TIER_CURSOR_SLOTS = ("sprint", "sprint_2", "maintenance", "head")
 FULL_STREAM_TARGETS = 24
 FULL_STREAM_RUNTIME = 4200.0
 MOVE_ON_LIST_DONE = "list_done"
@@ -562,16 +567,42 @@ def book_move_on(
     return None
 
 
-def load_buy_tier_cursor(library_root: Path) -> dict[str, Any]:
-    """Where the catalogue buy-tier deepen walk should start. Missing means the top."""
-    path = Path(library_root) / BUY_TIER_CURSOR_FILENAME
+def buy_tier_cursor_filename(slot: str | None = None) -> str:
+    """Resume file for one slot. An empty slot is the legacy shared file."""
+    token = str(slot or "").strip()
+    if not token:
+        return BUY_TIER_CURSOR_FILENAME
+    safe = "".join(ch if ch.isalnum() or ch == "_" else "_" for ch in token)
+    return f"catalogue_buy_tier_cursor_{safe}.json"
+
+
+def _read_cursor_file(path: Path) -> dict[str, Any] | None:
+    """The saved object, or None when the file is not there yet."""
     if not path.exists():
-        return {}
+        return None
     try:
         data = read_json(path)
     except (OSError, ValueError):
         return {}
     return data if isinstance(data, dict) else {}
+
+
+def load_buy_tier_cursor(library_root: Path, *, slot: str | None = None) -> dict[str, Any]:
+    """Where this slot's catalogue buy-tier deepen walk should start.
+
+    Missing means the top. A named slot with no file of its own continues from
+    the legacy shared cursor once. After that slot writes, only its file is read,
+    so another slot's later commit cannot move it.
+    """
+    root = Path(library_root)
+    own = _read_cursor_file(root / buy_tier_cursor_filename(slot))
+    if own is not None:
+        return own
+    if slot:
+        legacy = _read_cursor_file(root / BUY_TIER_CURSOR_FILENAME)
+        if legacy is not None:
+            return legacy
+    return {}
 
 
 def record_buy_tier_cursor(
@@ -580,17 +611,24 @@ def record_buy_tier_cursor(
     *,
     reason: str,
     now: datetime | None = None,
+    slot: str | None = None,
 ) -> dict[str, Any]:
-    """Remember the next catalogue name. ``None`` starts the next pass at the top."""
+    """Remember the next catalogue name for this slot.
+
+    ``None`` starts the next pass at the top. A named slot writes only its own
+    file and leaves the other slots, including the legacy shared file, in place.
+    """
     when = now or datetime.now(UTC)
     token = _clean_market(resume)
-    payload = {
+    payload: dict[str, Any] = {
         "schema_version": 1,
         "updated_at": when.isoformat(),
         "resume": token or None,
         "reason": str(reason or ""),
     }
-    dest = Path(library_root) / BUY_TIER_CURSOR_FILENAME
+    if slot:
+        payload["slot"] = str(slot)
+    dest = Path(library_root) / buy_tier_cursor_filename(slot)
     dest.parent.mkdir(parents=True, exist_ok=True)
     write_json(dest, payload, compact=False)
     return payload
@@ -881,6 +919,8 @@ __all__ = [
     "improved_count",
     "leftover_seconds",
     "BUY_TIER_CURSOR_FILENAME",
+    "BUY_TIER_CURSOR_SLOTS",
+    "buy_tier_cursor_filename",
     "load_buy_tier_cursor",
     "load_rotation_cursor",
     "next_open_name",

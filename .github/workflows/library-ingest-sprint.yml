@@ -3,8 +3,10 @@ name: Library ingest sprint (parallel)
 # High-tempo buy-tier filing deepen for parallel queue markets (e.g. sp500 while
 # euro_depth remains focus). Focus market sprint stays on euro-ingest-loop.yml.
 # An empty seated backlog still runs this slot. Stream 1 then screens catalogue
-# names until this 220-minute job must stop for the commit. It does not ingest
-# the buy. Cadence mirrors euro focus: Mon–Sat peak + daily off-peak (incl.
+# names until this 220-minute job must stop for the commit. A hunt that is
+# still deepening does not skip that screen, and this workflow is the morning
+# screen as well. It does not ingest the buy and it does not add a workflow.
+# Cadence mirrors euro focus: Mon–Sat peak + daily off-peak (incl.
 # Sunday after quiet bundle).
 on:
   schedule:
@@ -223,7 +225,10 @@ jobs:
         run: bash scripts/dispatch_library_gap_closure_followups.sh /tmp/gap_followup.json
 
       - name: Screen catalogue names
-        if: steps.wait_head.outputs.idle == 'true' && steps.hunt.outputs.catalogue_explore == 'true'
+        # A deepen in the hunt does not skip this step. The walker stayed on
+        # BVX.L while the step was gated on an idle hunt. The screen still
+        # stops for the commit.
+        if: steps.wait_head.outputs.idle == 'true'
         run: |
           set -euo pipefail
           # 13200s is the 220-minute job. Leave 300s so the commit can finish.

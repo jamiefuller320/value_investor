@@ -293,8 +293,24 @@ def run_admitted_rememo_pass(
         write_json(summary_path, summary)
         return summary
     if not force and already_ran_today(summary_path, now=now):
+        # A later same-day skip must not wipe the pass the review authorises.
+        prior: dict[str, Any] = {}
+        if summary_path.exists():
+            try:
+                loaded = read_json(summary_path)
+            except (OSError, ValueError, TypeError):
+                loaded = {}
+            if isinstance(loaded, dict):
+                prior = loaded
         summary["skipped"].append("already_ran_today")
         summary["skipped_reason"] = "already_ran_today"
+        for key in ("rememoed", "selected", "markets", "reasons"):
+            if prior.get(key):
+                summary[key] = prior[key]
+        if prior.get("skipped_reason") == "already_ran_today" and prior.get("prior_run_at"):
+            summary["prior_run_at"] = prior["prior_run_at"]
+        elif prior.get("run_at") and prior.get("skipped_reason") != "already_ran_today":
+            summary["prior_run_at"] = prior["run_at"]
         write_json(summary_path, summary)
         return summary
 
