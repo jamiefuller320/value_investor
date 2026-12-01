@@ -8423,28 +8423,10 @@
     "JESCL_EQ",
     "JFJL_EQ",
     "JGGIL_EQ",
-    "JIIL_EQ"
+    "JIIL_EQ",
+    "JIML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IGPl_EQ",
-      "venue": "LSE",
-      "yahoo": "IGP.L",
-      "isin": "GB0003287249",
-      "name": "IGP",
-      "seconds": 1.03,
-      "outcome": "miss",
-      "at": "2026-12-01T18:05:53.161585+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.03
-      },
-      "screen_seconds": 1.03,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "IGVl_EQ",
       "venue": "LSE",
@@ -9185,6 +9167,25 @@
       },
       "screen_seconds": 4.915,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "JIMl_EQ",
+      "venue": "LSE",
+      "yahoo": "JIM.L",
+      "isin": "GB00BKS9NN22",
+      "name": "JIM",
+      "seconds": 0.941,
+      "outcome": "miss",
+      "at": "2026-12-01T18:13:29.868784+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.85,
+        "seconds": 0.941
+      },
+      "screen_seconds": 0.941,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101489,43 +101490,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:13:08.445737+00:00"
+    },
+    {
+      "t212_ticker": "JIMl_EQ",
+      "yahoo": "JIM.L",
+      "name": "JIM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:13:29.868784+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "JIIl_EQ",
+    "t212_ticker": "JIMl_EQ",
     "venue": "LSE",
-    "yahoo": "JII.L",
-    "isin": "GB0003450359",
-    "name": "JIGI",
-    "seconds": 4.915,
+    "yahoo": "JIM.L",
+    "isin": "GB00BKS9NN22",
+    "name": "JIM",
+    "seconds": 0.941,
     "outcome": "miss",
-    "at": "2026-12-01T18:13:21.006526+00:00",
+    "at": "2026-12-01T18:13:29.868784+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.915
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.85,
+      "seconds": 0.941
     },
-    "screen_seconds": 4.915,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.941,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "JIMl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:13:21.006526+00:00",
+  "updated_at": "2026-12-01T18:13:29.868784+00:00",
   "totals": {
-    "screened": 8422,
+    "screened": 8423,
     "signals": {
-      "buy": 2176,
+      "buy": 2177,
       "avoid": 1744,
       "hold": 1590,
       "insufficient_data": 2870,
       "strong_buy": 42
     },
-    "signals_n": 8422,
-    "screen_seconds_sum": 131252.79000000056,
-    "screen_seconds_n": 8422,
+    "signals_n": 8423,
+    "screen_seconds_sum": 131253.73100000055,
+    "screen_seconds_n": 8423,
     "outcomes": {
-      "miss": 4602,
+      "miss": 4603,
       "saved": 3820
     }
   },
