@@ -8269,28 +8269,10 @@
     "FLOL_EQ",
     "FLTRL_EQ",
     "FLXL_EQ",
-    "FMETL_EQ"
+    "FMETL_EQ",
+    "FNXL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EPICl_EQ",
-      "venue": "LSE",
-      "yahoo": "EPIC.L",
-      "isin": "GB00BNGMZB68",
-      "name": "EPIC",
-      "seconds": 84.88,
-      "outcome": "miss",
-      "at": "2026-12-01T13:21:52.986371+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.88
-      },
-      "screen_seconds": 84.88,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "EPPl_EQ",
       "venue": "LSE",
@@ -9031,6 +9013,25 @@
       },
       "screen_seconds": 0.609,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FNXl_EQ",
+      "venue": "LSE",
+      "yahoo": "FNX.L",
+      "isin": "GB00BN789668",
+      "name": "FNX",
+      "seconds": 0.817,
+      "outcome": "miss",
+      "at": "2026-12-01T13:45:07.013590+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.817
+      },
+      "screen_seconds": 0.817,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99224,43 +99225,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:42:43.212620+00:00"
+    },
+    {
+      "t212_ticker": "FNXl_EQ",
+      "yahoo": "FNX.L",
+      "name": "FNX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:45:07.013590+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FMETl_EQ",
+    "t212_ticker": "FNXl_EQ",
     "venue": "LSE",
-    "yahoo": "FMET.L",
-    "isin": "GB00BPCPPZ79",
-    "name": "FMET",
-    "seconds": 0.609,
+    "yahoo": "FNX.L",
+    "isin": "GB00BN789668",
+    "name": "FNX",
+    "seconds": 0.817,
     "outcome": "miss",
-    "at": "2026-12-01T13:44:57.358407+00:00",
+    "at": "2026-12-01T13:45:07.013590+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.609
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.817
     },
-    "screen_seconds": 0.609,
-    "signal": "avoid"
+    "screen_seconds": 0.817,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FNXl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:44:57.358407+00:00",
+  "updated_at": "2026-12-01T13:45:07.013590+00:00",
   "totals": {
-    "screened": 8268,
+    "screened": 8269,
     "signals": {
-      "buy": 2137,
+      "buy": 2138,
       "avoid": 1697,
       "hold": 1571,
       "insufficient_data": 2822,
       "strong_buy": 41
     },
-    "signals_n": 8268,
-    "screen_seconds_sum": 129425.67400000051,
-    "screen_seconds_n": 8268,
+    "signals_n": 8269,
+    "screen_seconds_sum": 129426.4910000005,
+    "screen_seconds_n": 8269,
     "outcomes": {
-      "miss": 4448,
+      "miss": 4449,
       "saved": 3820
     }
   },
