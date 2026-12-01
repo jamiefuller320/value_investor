@@ -8529,28 +8529,10 @@
     "MSLHL_EQ",
     "MSMNL_EQ",
     "MSYSL_EQ",
-    "MTCL_EQ"
+    "MTCL_EQ",
+    "MTECL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MEALl_EQ",
-      "venue": "LSE",
-      "yahoo": "MEAL.L",
-      "isin": "GB00BNK9TZ56",
-      "name": "MEAL",
-      "seconds": 4.872,
-      "outcome": "miss",
-      "at": "2026-12-01T18:26:03.993619+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.872
-      },
-      "screen_seconds": 4.872,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "MERCl_EQ",
       "venue": "LSE",
@@ -9291,6 +9273,25 @@
       },
       "screen_seconds": 1.06,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MTECl_EQ",
+      "venue": "LSE",
+      "yahoo": "MTEC.L",
+      "isin": "GB00BLGYDT21",
+      "name": "MTEC",
+      "seconds": 0.934,
+      "outcome": "miss",
+      "at": "2026-12-01T18:33:15.214698+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.934
+      },
+      "screen_seconds": 0.934,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101758,43 +101759,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:32:25.767910+00:00"
+    },
+    {
+      "t212_ticker": "MTECl_EQ",
+      "yahoo": "MTEC.L",
+      "name": "MTEC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:33:15.214698+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MTCl_EQ",
+    "t212_ticker": "MTECl_EQ",
     "venue": "LSE",
-    "yahoo": "MTC.L",
-    "isin": "GB0009067447",
-    "name": "MTC",
-    "seconds": 1.06,
+    "yahoo": "MTEC.L",
+    "isin": "GB00BLGYDT21",
+    "name": "MTEC",
+    "seconds": 0.934,
     "outcome": "miss",
-    "at": "2026-12-01T18:33:05.732775+00:00",
+    "at": "2026-12-01T18:33:15.214698+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.06
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.934
     },
-    "screen_seconds": 1.06,
-    "signal": "hold"
+    "screen_seconds": 0.934,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MTECl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:33:05.732775+00:00",
+  "updated_at": "2026-12-01T18:33:15.214698+00:00",
   "totals": {
-    "screened": 8528,
+    "screened": 8529,
     "signals": {
-      "buy": 2196,
+      "buy": 2197,
       "avoid": 1770,
       "hold": 1616,
       "insufficient_data": 2904,
       "strong_buy": 42
     },
-    "signals_n": 8528,
-    "screen_seconds_sum": 131459.39500000075,
-    "screen_seconds_n": 8528,
+    "signals_n": 8529,
+    "screen_seconds_sum": 131460.32900000075,
+    "screen_seconds_n": 8529,
     "outcomes": {
-      "miss": 4708,
+      "miss": 4709,
       "saved": 3820
     }
   },
