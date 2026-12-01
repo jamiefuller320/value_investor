@@ -8255,28 +8255,10 @@
     "FCML_EQ",
     "FCRML_EQ",
     "FCSSL_EQ",
-    "FDBKL_EQ"
+    "FDBKL_EQ",
+    "FDML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ELIXl_EQ",
-      "venue": "LSE",
-      "yahoo": "ELIX.L",
-      "isin": "GB00BLPHTX84",
-      "name": "ELIX",
-      "seconds": 0.709,
-      "outcome": "miss",
-      "at": "2026-12-01T13:13:13.083770+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.709
-      },
-      "screen_seconds": 0.709,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ELLAl_EQ",
       "venue": "LSE",
@@ -9017,6 +8999,25 @@
       },
       "screen_seconds": 0.781,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FDMl_EQ",
+      "venue": "LSE",
+      "yahoo": "FDM.L",
+      "isin": "GB00BLWDVP51",
+      "name": "FDM",
+      "seconds": 0.678,
+      "outcome": "miss",
+      "at": "2026-12-01T13:38:48.843904+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.678
+      },
+      "screen_seconds": 0.678,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99194,43 +99195,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:36:43.741415+00:00"
+    },
+    {
+      "t212_ticker": "FDMl_EQ",
+      "yahoo": "FDM.L",
+      "name": "FDM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:38:48.843904+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FDBKl_EQ",
+    "t212_ticker": "FDMl_EQ",
     "venue": "LSE",
-    "yahoo": "FDBK.L",
-    "isin": "GB00BJN59X09",
-    "name": "FDBK",
-    "seconds": 0.782,
+    "yahoo": "FDM.L",
+    "isin": "GB00BLWDVP51",
+    "name": "FDM",
+    "seconds": 0.678,
     "outcome": "miss",
-    "at": "2026-12-01T13:38:40.765937+00:00",
+    "at": "2026-12-01T13:38:48.843904+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.781
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.678
     },
-    "screen_seconds": 0.781,
-    "signal": "avoid"
+    "screen_seconds": 0.678,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FDMl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:38:40.765937+00:00",
+  "updated_at": "2026-12-01T13:38:48.843904+00:00",
   "totals": {
-    "screened": 8254,
+    "screened": 8255,
     "signals": {
-      "buy": 2135,
+      "buy": 2136,
       "avoid": 1692,
       "hold": 1568,
       "insufficient_data": 2818,
       "strong_buy": 41
     },
-    "signals_n": 8254,
-    "screen_seconds_sum": 129162.79900000052,
-    "screen_seconds_n": 8254,
+    "signals_n": 8255,
+    "screen_seconds_sum": 129163.47700000052,
+    "screen_seconds_n": 8255,
     "outcomes": {
-      "miss": 4434,
+      "miss": 4435,
       "saved": 3820
     }
   },
