@@ -8533,28 +8533,10 @@
     "MTECL_EQ",
     "MTEL_EQ",
     "MTLL_EQ",
-    "MTUL_EQ"
+    "MTUL_EQ",
+    "MTVWL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MEXl_EQ",
-      "venue": "LSE",
-      "yahoo": "MEX.L",
-      "isin": "GB00BNYDGZ21",
-      "name": "MEX",
-      "seconds": 1.061,
-      "outcome": "miss",
-      "at": "2026-12-01T18:26:48.545997+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 1.061
-      },
-      "screen_seconds": 1.061,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MFAIl_EQ",
       "venue": "LSE",
@@ -9295,6 +9277,25 @@
       },
       "screen_seconds": 0.944,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MTVWl_EQ",
+      "venue": "LSE",
+      "yahoo": "MTVW.L",
+      "isin": "GB0006081037",
+      "name": "MTVW",
+      "seconds": 1.045,
+      "outcome": "miss",
+      "at": "2026-12-01T18:33:55.559223+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.045
+      },
+      "screen_seconds": 1.045,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101786,43 +101787,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:33:38.279414+00:00"
+    },
+    {
+      "t212_ticker": "MTVWl_EQ",
+      "yahoo": "MTVW.L",
+      "name": "MTVW",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:33:55.559223+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MTUl_EQ",
+    "t212_ticker": "MTVWl_EQ",
     "venue": "LSE",
-    "yahoo": "MTU.L",
-    "isin": "GB00BZ1H9L86",
-    "name": "MTU",
-    "seconds": 0.945,
+    "yahoo": "MTVW.L",
+    "isin": "GB0006081037",
+    "name": "MTVW",
+    "seconds": 1.045,
     "outcome": "miss",
-    "at": "2026-12-01T18:33:47.016431+00:00",
+    "at": "2026-12-01T18:33:55.559223+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 0.944
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.045
     },
-    "screen_seconds": 0.944,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.045,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MTVWl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:33:47.016431+00:00",
+  "updated_at": "2026-12-01T18:33:55.559223+00:00",
   "totals": {
-    "screened": 8532,
+    "screened": 8533,
     "signals": {
-      "buy": 2199,
+      "buy": 2200,
       "avoid": 1770,
       "hold": 1616,
       "insufficient_data": 2905,
       "strong_buy": 42
     },
-    "signals_n": 8532,
-    "screen_seconds_sum": 131463.29000000076,
-    "screen_seconds_n": 8532,
+    "signals_n": 8533,
+    "screen_seconds_sum": 131464.33500000078,
+    "screen_seconds_n": 8533,
     "outcomes": {
-      "miss": 4712,
+      "miss": 4713,
       "saved": 3820
     }
   },
