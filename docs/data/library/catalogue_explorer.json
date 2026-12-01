@@ -8485,28 +8485,10 @@
     "MANOL_EQ",
     "MASTL_EQ",
     "MATDL_EQ",
-    "MAV4L_EQ"
+    "MAV4L_EQ",
+    "MBHL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "KODl_EQ",
-      "venue": "LSE",
-      "yahoo": "KOD.L",
-      "isin": "GB00BH3X7Y70",
-      "name": "KOD",
-      "seconds": 0.957,
-      "outcome": "miss",
-      "at": "2026-12-01T18:17:38.051490+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.957
-      },
-      "screen_seconds": 0.957,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "KOOl_EQ",
       "venue": "LSE",
@@ -9247,6 +9229,25 @@
       },
       "screen_seconds": 0.968,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MBHl_EQ",
+      "venue": "LSE",
+      "yahoo": "MBH.L",
+      "isin": "GB00B013H060",
+      "name": "MBH",
+      "seconds": 1.032,
+      "outcome": "miss",
+      "at": "2026-12-01T18:25:15.003024+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.032
+      },
+      "screen_seconds": 1.032,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101625,43 +101626,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:23:35.118672+00:00"
+    },
+    {
+      "t212_ticker": "MBHl_EQ",
+      "yahoo": "MBH.L",
+      "name": "MBH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:25:15.003024+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MAV4l_EQ",
+    "t212_ticker": "MBHl_EQ",
     "venue": "LSE",
-    "yahoo": "MAV4.L",
-    "isin": "GB00B043QW84",
-    "name": "MAV4",
-    "seconds": 0.968,
+    "yahoo": "MBH.L",
+    "isin": "GB00B013H060",
+    "name": "MBH",
+    "seconds": 1.032,
     "outcome": "miss",
-    "at": "2026-12-01T18:25:05.618779+00:00",
+    "at": "2026-12-01T18:25:15.003024+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 0.968
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.032
     },
-    "screen_seconds": 0.968,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.032,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MBHl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:25:05.618779+00:00",
+  "updated_at": "2026-12-01T18:25:15.003024+00:00",
   "totals": {
-    "screened": 8484,
+    "screened": 8485,
     "signals": {
-      "buy": 2185,
+      "buy": 2186,
       "avoid": 1762,
       "hold": 1605,
       "insufficient_data": 2890,
       "strong_buy": 42
     },
-    "signals_n": 8484,
-    "screen_seconds_sum": 131373.5790000007,
-    "screen_seconds_n": 8484,
+    "signals_n": 8485,
+    "screen_seconds_sum": 131374.6110000007,
+    "screen_seconds_n": 8485,
     "outcomes": {
-      "miss": 4664,
+      "miss": 4665,
       "saved": 3820
     }
   },
