@@ -8550,28 +8550,10 @@
     "NAVFL_EQ",
     "NBBL_EQ",
     "NBPEL_EQ",
-    "NCCLL_EQ"
+    "NCCLL_EQ",
+    "NCYFL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MMMl_EQ",
-      "venue": "LSE",
-      "yahoo": "MMM.L",
-      "isin": "GB00BSMN5L80",
-      "name": "GEX",
-      "seconds": 4.799,
-      "outcome": "miss",
-      "at": "2026-12-01T18:29:55.378608+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.799
-      },
-      "screen_seconds": 4.799,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "MNKSl_EQ",
       "venue": "LSE",
@@ -9312,6 +9294,25 @@
       },
       "screen_seconds": 4.645,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "NCYFl_EQ",
+      "venue": "LSE",
+      "yahoo": "NCYF.L",
+      "isin": "JE00B1LZS514",
+      "name": "NCYF",
+      "seconds": 0.973,
+      "outcome": "miss",
+      "at": "2026-12-01T18:36:58.545308+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.973
+      },
+      "screen_seconds": 0.973,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101875,43 +101876,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:36:36.534336+00:00"
+    },
+    {
+      "t212_ticker": "NCYFl_EQ",
+      "yahoo": "NCYF.L",
+      "name": "NCYF",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:36:58.545308+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "NCCLl_EQ",
+    "t212_ticker": "NCYFl_EQ",
     "venue": "LSE",
-    "yahoo": "NCCL.L",
-    "isin": "VGG640631039",
-    "name": "SGN",
-    "seconds": 4.645,
+    "yahoo": "NCYF.L",
+    "isin": "JE00B1LZS514",
+    "name": "NCYF",
+    "seconds": 0.973,
     "outcome": "miss",
-    "at": "2026-12-01T18:36:49.674686+00:00",
+    "at": "2026-12-01T18:36:58.545308+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.645
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.973
     },
-    "screen_seconds": 4.645,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.973,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NCYFl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:36:49.674686+00:00",
+  "updated_at": "2026-12-01T18:36:58.545308+00:00",
   "totals": {
-    "screened": 8549,
+    "screened": 8550,
     "signals": {
-      "buy": 2208,
+      "buy": 2209,
       "avoid": 1771,
       "hold": 1619,
       "insufficient_data": 2909,
       "strong_buy": 42
     },
-    "signals_n": 8549,
-    "screen_seconds_sum": 131492.62200000076,
-    "screen_seconds_n": 8549,
+    "signals_n": 8550,
+    "screen_seconds_sum": 131493.59500000076,
+    "screen_seconds_n": 8550,
     "outcomes": {
-      "miss": 4729,
+      "miss": 4730,
       "saved": 3820
     }
   },
