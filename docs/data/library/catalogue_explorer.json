@@ -8602,28 +8602,10 @@
     "PATL_EQ",
     "PAYL_EQ",
     "PBEEL_EQ",
-    "PBLTL_EQ"
+    "PBLTL_EQ",
+    "PCFTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NSCIl_EQ",
-      "venue": "LSE",
-      "yahoo": "NSCI.L",
-      "isin": "GB00BN4R5Q82",
-      "name": "EMVC",
-      "seconds": 85.417,
-      "outcome": "miss",
-      "at": "2026-12-01T18:42:23.373755+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.417
-      },
-      "screen_seconds": 85.417,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "NSIl_EQ",
       "venue": "LSE",
@@ -9364,6 +9346,25 @@
       },
       "screen_seconds": 85.596,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "PCFTl_EQ",
+      "venue": "LSE",
+      "yahoo": "PCFT.L",
+      "isin": "GB00B9XQT119",
+      "name": "PCFT",
+      "seconds": 0.936,
+      "outcome": "miss",
+      "at": "2026-12-01T19:05:20.474704+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.936
+      },
+      "screen_seconds": 0.936,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101999,43 +102000,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:03:35.928008+00:00"
+    },
+    {
+      "t212_ticker": "PCFTl_EQ",
+      "yahoo": "PCFT.L",
+      "name": "PCFT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:05:20.474704+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PBLTl_EQ",
+    "t212_ticker": "PCFTl_EQ",
     "venue": "LSE",
-    "yahoo": "PBLT.L",
-    "isin": "GB00BD0ND667",
-    "name": "DVNO",
-    "seconds": 85.596,
+    "yahoo": "PCFT.L",
+    "isin": "GB00B9XQT119",
+    "name": "PCFT",
+    "seconds": 0.936,
     "outcome": "miss",
-    "at": "2026-12-01T19:05:10.535904+00:00",
+    "at": "2026-12-01T19:05:20.474704+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.596
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.936
     },
-    "screen_seconds": 85.596,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.936,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PCFTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:05:10.535904+00:00",
+  "updated_at": "2026-12-01T19:05:20.474704+00:00",
   "totals": {
-    "screened": 8601,
+    "screened": 8602,
     "signals": {
-      "buy": 2217,
+      "buy": 2218,
       "avoid": 1787,
       "hold": 1627,
       "insufficient_data": 2928,
       "strong_buy": 42
     },
-    "signals_n": 8601,
-    "screen_seconds_sum": 132735.68800000075,
-    "screen_seconds_n": 8601,
+    "signals_n": 8602,
+    "screen_seconds_sum": 132736.62400000074,
+    "screen_seconds_n": 8602,
     "outcomes": {
-      "miss": 4781,
+      "miss": 4782,
       "saved": 3820
     }
   },
