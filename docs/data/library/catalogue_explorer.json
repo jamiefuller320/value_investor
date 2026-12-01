@@ -8086,28 +8086,10 @@
     "C4XDL_EQ",
     "CANL_EQ",
     "CAPCL_EQ",
-    "CARRL_EQ"
+    "CARRL_EQ",
+    "CARL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BOKUl_EQ",
-      "venue": "LSE",
-      "yahoo": "BOKU.L",
-      "isin": "USU7744C1063",
-      "name": "BOKU",
-      "seconds": 1.073,
-      "outcome": "miss",
-      "at": "2026-11-28T19:46:38.220535+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.073
-      },
-      "screen_seconds": 1.073,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BOOKl_EQ",
       "venue": "LSE",
@@ -8848,6 +8830,25 @@
       },
       "screen_seconds": 84.855,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "CARl_EQ",
+      "venue": "LSE",
+      "yahoo": "CAR.L",
+      "isin": "GB0001751915",
+      "name": "CAR",
+      "seconds": 0.704,
+      "outcome": "miss",
+      "at": "2026-12-01T12:08:23.083244+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.704
+      },
+      "screen_seconds": 0.704,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98745,43 +98746,56 @@
       },
       "filing_parity": true,
       "finished_at": "2026-11-30T01:30:47.393313+00:00"
+    },
+    {
+      "t212_ticker": "CARl_EQ",
+      "yahoo": "CAR.L",
+      "name": "CAR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:08:23.083244+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CARRl_EQ",
+    "t212_ticker": "CARl_EQ",
     "venue": "LSE",
-    "yahoo": "CARR.L",
-    "isin": "GB00BRK01058",
-    "name": "FVA",
-    "seconds": 84.855,
+    "yahoo": "CAR.L",
+    "isin": "GB0001751915",
+    "name": "CAR",
+    "seconds": 0.704,
     "outcome": "miss",
-    "at": "2026-12-01T12:08:15.223991+00:00",
+    "at": "2026-12-01T12:08:23.083244+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.855
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.704
     },
-    "screen_seconds": 84.855,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.704,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CARl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:08:15.223991+00:00",
+  "updated_at": "2026-12-01T12:08:23.083244+00:00",
   "totals": {
-    "screened": 8085,
+    "screened": 8086,
     "signals": {
-      "buy": 2100,
+      "buy": 2101,
       "avoid": 1634,
       "hold": 1540,
       "insufficient_data": 2770,
       "strong_buy": 41
     },
-    "signals_n": 8085,
-    "screen_seconds_sum": 125332.21100000048,
-    "screen_seconds_n": 8085,
+    "signals_n": 8086,
+    "screen_seconds_sum": 125332.91500000047,
+    "screen_seconds_n": 8086,
     "outcomes": {
-      "miss": 4265,
+      "miss": 4266,
       "saved": 3820
     }
   },
