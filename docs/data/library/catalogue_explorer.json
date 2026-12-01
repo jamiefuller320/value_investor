@@ -8690,28 +8690,10 @@
     "RGLL_EQ",
     "RGPL_EQ",
     "RICAL_EQ",
-    "RIGDL_EQ"
+    "RIGDL_EQ",
+    "RIIIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PWRl_EQ",
-      "venue": "LSE",
-      "yahoo": "PWR.L",
-      "isin": "GB00BSDYS558",
-      "name": "PWR",
-      "seconds": 1.148,
-      "outcome": "miss",
-      "at": "2026-12-01T19:25:24.718473+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.148
-      },
-      "screen_seconds": 1.148,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "PXCl_EQ",
       "venue": "LSE",
@@ -9452,6 +9434,25 @@
       },
       "screen_seconds": 0.946,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "RIIIl_EQ",
+      "venue": "LSE",
+      "yahoo": "RIII.L",
+      "isin": "GB0007392078",
+      "name": "RIII",
+      "seconds": 1.107,
+      "outcome": "miss",
+      "at": "2026-12-01T19:48:18.086892+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.107
+      },
+      "screen_seconds": 1.107,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102207,43 +102208,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:44:17.363050+00:00"
+    },
+    {
+      "t212_ticker": "RIIIl_EQ",
+      "yahoo": "RIII.L",
+      "name": "RIII",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:48:18.086892+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "RIGDl_EQ",
+    "t212_ticker": "RIIIl_EQ",
     "venue": "LSE",
-    "yahoo": "RIGD.L",
-    "isin": "US7594701077",
-    "name": "RIGD",
-    "seconds": 0.946,
+    "yahoo": "RIII.L",
+    "isin": "GB0007392078",
+    "name": "RIII",
+    "seconds": 1.107,
     "outcome": "miss",
-    "at": "2026-12-01T19:48:09.172423+00:00",
+    "at": "2026-12-01T19:48:18.086892+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.946
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.107
     },
-    "screen_seconds": 0.946,
-    "signal": "hold"
+    "screen_seconds": 1.107,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RIIIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:48:09.172423+00:00",
+  "updated_at": "2026-12-01T19:48:18.086892+00:00",
   "totals": {
-    "screened": 8689,
+    "screened": 8690,
     "signals": {
-      "buy": 2232,
+      "buy": 2233,
       "avoid": 1818,
       "hold": 1645,
       "insufficient_data": 2952,
       "strong_buy": 42
     },
-    "signals_n": 8689,
-    "screen_seconds_sum": 134601.20100000076,
-    "screen_seconds_n": 8689,
+    "signals_n": 8690,
+    "screen_seconds_sum": 134602.30800000075,
+    "screen_seconds_n": 8690,
     "outcomes": {
-      "miss": 4869,
+      "miss": 4870,
       "saved": 3820
     }
   },
