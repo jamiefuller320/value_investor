@@ -8703,28 +8703,10 @@
     "RNOL_EQ",
     "ROCKL_EQ",
     "ROQL_EQ",
-    "RRRL_EQ"
+    "RRRL_EQ",
+    "RTCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RBDl_EQ",
-      "venue": "LSE",
-      "yahoo": "RBD.L",
-      "isin": "GB00BVK55Z16",
-      "name": "RBD",
-      "seconds": 1.06,
-      "outcome": "miss",
-      "at": "2026-12-01T19:33:00.666513+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.06
-      },
-      "screen_seconds": 1.06,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "RBGPl_EQ",
       "venue": "LSE",
@@ -9465,6 +9447,25 @@
       },
       "screen_seconds": 1.115,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "RTCl_EQ",
+      "venue": "LSE",
+      "yahoo": "RTC.L",
+      "isin": "GB0002920121",
+      "name": "RTC",
+      "seconds": 1.004,
+      "outcome": "miss",
+      "at": "2026-12-01T19:57:17.098157+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.004
+      },
+      "screen_seconds": 1.004,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102228,43 +102229,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:48:18.086892+00:00"
+    },
+    {
+      "t212_ticker": "RTCl_EQ",
+      "yahoo": "RTC.L",
+      "name": "RTC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:57:17.098157+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "RRRl_EQ",
+    "t212_ticker": "RTCl_EQ",
     "venue": "LSE",
-    "yahoo": "RRR.L",
-    "isin": "GB00BYWKBV38",
-    "name": "RRR",
-    "seconds": 1.115,
+    "yahoo": "RTC.L",
+    "isin": "GB0002920121",
+    "name": "RTC",
+    "seconds": 1.004,
     "outcome": "miss",
-    "at": "2026-12-01T19:57:08.388443+00:00",
+    "at": "2026-12-01T19:57:17.098157+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.115
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.004
     },
-    "screen_seconds": 1.115,
-    "signal": "avoid"
+    "screen_seconds": 1.004,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RTCl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:57:08.388443+00:00",
+  "updated_at": "2026-12-01T19:57:17.098157+00:00",
   "totals": {
-    "screened": 8702,
+    "screened": 8703,
     "signals": {
-      "buy": 2233,
+      "buy": 2234,
       "avoid": 1821,
       "hold": 1648,
       "insufficient_data": 2958,
       "strong_buy": 42
     },
-    "signals_n": 8702,
-    "screen_seconds_sum": 135036.47300000075,
-    "screen_seconds_n": 8702,
+    "signals_n": 8703,
+    "screen_seconds_sum": 135037.47700000074,
+    "screen_seconds_n": 8703,
     "outcomes": {
-      "miss": 4882,
+      "miss": 4883,
       "saved": 3820
     }
   },
