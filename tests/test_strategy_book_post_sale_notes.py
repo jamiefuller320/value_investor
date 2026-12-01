@@ -272,11 +272,22 @@ def test_committed_notes_match_the_observe_store() -> None:
     committed = json.loads(
         (REPO / "docs/data/strategy_book_post_sale_notes.json").read_text(encoding="utf-8")
     )
+    # The forward job rewrites the observe store hours before ops-monitor rewrites the
+    # notes, so both stamps may trail the observe store, and closes after the notes'
+    # scoring date may be missing. Every close up to that date must match exactly.
+    notes_date = str(committed.get("scoring_date") or "")
+    if notes_date and notes_date < str(observe.get("scoring_date") or ""):
+        observe = {
+            **observe,
+            "episodes": [
+                row
+                for row in observe.get("episodes") or []
+                if not (isinstance(row, dict) and str(row.get("exit_session") or "") > notes_date)
+            ],
+        }
     expected = build_strategy_book_post_sale_notes(observe, now=NOW, observe_status="ok")
     committed = dict(committed)
     expected = dict(expected)
-    # The forward job rewrites the observe store hours before ops-monitor rewrites the
-    # notes, so both stamps may trail the observe store; the notes themselves may not.
     for stamp in ("generated_at", "scoring_date"):
         committed.pop(stamp, None)
         expected.pop(stamp, None)

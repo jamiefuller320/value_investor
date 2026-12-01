@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:36:47.327423+00:00",
-  "occasion_count": 433,
+  "updated_at": "2026-12-01T21:06:16.758956+00:00",
+  "occasion_count": 434,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -7871,6 +7871,25 @@
       ],
       "notes": "Hardcoded deleted_at 2026-12-01T10:00:00+00:00 is before first_used_at once CI runs after 10:00 UTC",
       "details": {}
+    },
+    {
+      "id": "prf-20261201-004",
+      "recorded_at": "2026-12-01T21:06:16.758956+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "Pre-existing data drift on main: forward job closed 5 ASX episodes in the observe store (scoring_date 2026-12-01) before ops-monitor rewrote post-sale notes (2026-11-30), so test_committed_notes_match_the_observe_store failed",
+      "pr_number": 1520,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (2)"
+      ],
+      "notes": "main fails the same test at 940c621a12f; test now compares a trailing notes file to episodes exited by its own scoring_date",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8119,7 +8138,7 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 228
+        "count": 229
       },
       {
         "kind": "merge_conflict",
@@ -8133,7 +8152,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 427
+        "count": 428
       },
       {
         "source": "traffic_controller",
