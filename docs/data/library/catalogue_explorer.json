@@ -8289,28 +8289,10 @@
     "GABIL_EQ",
     "GACAL_EQ",
     "GAIDL_EQ",
-    "GALL_EQ"
+    "GALL_EQ",
+    "GATCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FCAPl_EQ",
-      "venue": "LSE",
-      "yahoo": "FCAP.L",
-      "isin": "GB00BGKPX309",
-      "name": "CAV",
-      "seconds": 84.622,
-      "outcome": "miss",
-      "at": "2026-12-01T13:36:35.668163+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.622
-      },
-      "screen_seconds": 84.622,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "FCITl_EQ",
       "venue": "LSE",
@@ -9051,6 +9033,25 @@
       },
       "screen_seconds": 0.803,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "GATCl_EQ",
+      "venue": "LSE",
+      "yahoo": "GATC.L",
+      "isin": "GB00B1FMDQ43",
+      "name": "GATC",
+      "seconds": 0.837,
+      "outcome": "miss",
+      "at": "2026-12-01T13:50:56.313518+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.837
+      },
+      "screen_seconds": 0.837,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99292,43 +99293,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:48:30.115178+00:00"
+    },
+    {
+      "t212_ticker": "GATCl_EQ",
+      "yahoo": "GATC.L",
+      "name": "GATC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:50:56.313518+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "GALl_EQ",
+    "t212_ticker": "GATCl_EQ",
     "venue": "LSE",
-    "yahoo": "GAL.L",
-    "isin": "CA36315W3012",
-    "name": "GAL",
-    "seconds": 0.803,
+    "yahoo": "GATC.L",
+    "isin": "GB00B1FMDQ43",
+    "name": "GATC",
+    "seconds": 0.837,
     "outcome": "miss",
-    "at": "2026-12-01T13:50:46.903686+00:00",
+    "at": "2026-12-01T13:50:56.313518+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.803
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.837
     },
-    "screen_seconds": 0.803,
-    "signal": "avoid"
+    "screen_seconds": 0.837,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GATCl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:50:46.903686+00:00",
+  "updated_at": "2026-12-01T13:50:56.313518+00:00",
   "totals": {
-    "screened": 8288,
+    "screened": 8289,
     "signals": {
-      "buy": 2143,
+      "buy": 2144,
       "avoid": 1705,
       "hold": 1574,
       "insufficient_data": 2825,
       "strong_buy": 41
     },
-    "signals_n": 8288,
-    "screen_seconds_sum": 129609.37500000054,
-    "screen_seconds_n": 8288,
+    "signals_n": 8289,
+    "screen_seconds_sum": 129610.21200000054,
+    "screen_seconds_n": 8289,
     "outcomes": {
-      "miss": 4468,
+      "miss": 4469,
       "saved": 3820
     }
   },
