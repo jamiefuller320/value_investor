@@ -8205,28 +8205,10 @@
     "ECHOL_EQ",
     "ECOL_EQ",
     "ECRL_EQ",
-    "EDENL_EQ"
+    "EDENL_EQ",
+    "EDINL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CTLl_EQ",
-      "venue": "LSE",
-      "yahoo": "CTL.L",
-      "isin": "JE00BTJ01443",
-      "name": "CTL",
-      "seconds": 0.886,
-      "outcome": "miss",
-      "at": "2026-12-01T12:45:01.753576+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.886
-      },
-      "screen_seconds": 0.886,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CTYl_EQ",
       "venue": "LSE",
@@ -8967,6 +8949,25 @@
       },
       "screen_seconds": 0.718,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "EDINl_EQ",
+      "venue": "LSE",
+      "yahoo": "EDIN.L",
+      "isin": "GB0003052338",
+      "name": "EDIN",
+      "seconds": 0.688,
+      "outcome": "miss",
+      "at": "2026-12-01T13:10:02.400263+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.688
+      },
+      "screen_seconds": 0.688,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99064,43 +99065,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:07:37.483878+00:00"
+    },
+    {
+      "t212_ticker": "EDINl_EQ",
+      "yahoo": "EDIN.L",
+      "name": "EDIN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:10:02.400263+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "EDENl_EQ",
+    "t212_ticker": "EDINl_EQ",
     "venue": "LSE",
-    "yahoo": "EDEN.L",
-    "isin": "GB0001646941",
-    "name": "EDEN",
-    "seconds": 0.718,
+    "yahoo": "EDIN.L",
+    "isin": "GB0003052338",
+    "name": "EDIN",
+    "seconds": 0.688,
     "outcome": "miss",
-    "at": "2026-12-01T13:09:44.991662+00:00",
+    "at": "2026-12-01T13:10:02.400263+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.718
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.688
     },
-    "screen_seconds": 0.718,
-    "signal": "hold"
+    "screen_seconds": 0.688,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EDINl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:09:53.901012+00:00",
+  "updated_at": "2026-12-01T13:10:02.400263+00:00",
   "totals": {
-    "screened": 8204,
+    "screened": 8205,
     "signals": {
-      "buy": 2125,
+      "buy": 2126,
       "avoid": 1677,
       "hold": 1557,
       "insufficient_data": 2804,
       "strong_buy": 41
     },
-    "signals_n": 8204,
-    "screen_seconds_sum": 127950.30000000054,
-    "screen_seconds_n": 8204,
+    "signals_n": 8205,
+    "screen_seconds_sum": 127950.98800000054,
+    "screen_seconds_n": 8205,
     "outcomes": {
-      "miss": 4384,
+      "miss": 4385,
       "saved": 3820
     }
   },
