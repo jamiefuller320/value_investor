@@ -8318,28 +8318,10 @@
     "GMRL_EQ",
     "GNIPL_EQ",
     "GPLL_EQ",
-    "GPORL_EQ"
+    "GPORL_EQ",
+    "GRIDL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FSVl_EQ",
-      "venue": "LSE",
-      "yahoo": "FSV.L",
-      "isin": "GB00BWXC7Y93",
-      "name": "FSV",
-      "seconds": 0.729,
-      "outcome": "miss",
-      "at": "2026-12-01T13:47:54.681891+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 0.729
-      },
-      "screen_seconds": 0.729,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "FTCl_EQ",
       "venue": "LSE",
@@ -9080,6 +9062,25 @@
       },
       "screen_seconds": 84.634,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "GRIDl_EQ",
+      "venue": "LSE",
+      "yahoo": "GRID.L",
+      "isin": "GB00BFX3K770",
+      "name": "GRID",
+      "seconds": 0.964,
+      "outcome": "miss",
+      "at": "2026-12-01T14:07:43.689677+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.964
+      },
+      "screen_seconds": 0.964,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99361,43 +99362,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T14:04:20.773031+00:00"
+    },
+    {
+      "t212_ticker": "GRIDl_EQ",
+      "yahoo": "GRID.L",
+      "name": "GRID",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T14:07:43.689677+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "GPORl_EQ",
+    "t212_ticker": "GRIDl_EQ",
     "venue": "LSE",
-    "yahoo": "GPOR.L",
-    "isin": "GB00BF5H9P87",
-    "name": "GPE",
-    "seconds": 84.634,
+    "yahoo": "GRID.L",
+    "isin": "GB00BFX3K770",
+    "name": "GRID",
+    "seconds": 0.964,
     "outcome": "miss",
-    "at": "2026-12-01T14:07:35.132092+00:00",
+    "at": "2026-12-01T14:07:43.689677+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.634
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.964
     },
-    "screen_seconds": 84.634,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.964,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GRIDl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T14:07:35.132092+00:00",
+  "updated_at": "2026-12-01T14:07:43.689677+00:00",
   "totals": {
-    "screened": 8317,
+    "screened": 8318,
     "signals": {
-      "buy": 2148,
+      "buy": 2149,
       "avoid": 1717,
       "hold": 1577,
       "insufficient_data": 2834,
       "strong_buy": 41
     },
-    "signals_n": 8317,
-    "screen_seconds_sum": 130387.45900000057,
-    "screen_seconds_n": 8317,
+    "signals_n": 8318,
+    "screen_seconds_sum": 130388.42300000058,
+    "screen_seconds_n": 8318,
     "outcomes": {
-      "miss": 4497,
+      "miss": 4498,
       "saved": 3820
     }
   },
