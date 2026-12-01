@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T08:03:20+00:00",
+  "updated_at": "2026-12-01T20:39:44+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18297,7 +18297,8 @@
           }
         ]
       },
-      "updated_at": "2026-11-30T10:18:11+00:00"
+      "updated_at": "2026-12-01T20:39:44+00:00",
+      "status_note": "Trigger met 2026-12-01: sizing lab picked dyn5_25_tracker. Every eligible column was a _tracker column; the tracker added 1.5-3.7 pts/yr (dev) and 3.4-6.1 (conf) to every sizing rule, while dynamic sizing alone lost to slots20 in every half. slots20_tracker matched the pick (13.6%/9.2% vs 12.5%/9.2%) and failed only on a 0.6-pt wider random-order spread. Tracker columns took ~60% drawdowns in 2000-2012 (vs 39%, not like-for-like). Kept open for the first version review: the twin should be slots20_tracker vs dyn5_25_tracker with marked-to-market drawdown. Runbook 6g."
     },
     {
       "id": "L734",
@@ -18312,7 +18313,7 @@
         "screen",
         "observe"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "Strategy-book score lab (owner direction 2026-11-30)",
       "added_at": "2026-11-30T10:26:56+00:00",
       "trigger": {
@@ -18323,7 +18324,9 @@
             "op": "truthy"
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-01T20:39:44+00:00",
+      "status_note": "Score lab 2026-12-01: no pick. No score's rank correlation with outperformance per capital-year exceeded 0.05 out of the fit window; fitted scores decayed from ~+0.10 (fit) to ~+0.01 (check) and below zero (confirmation); fitted_top5 failed both confirmation halves, screen_composite failed all five checks; top-fifth screens starved the 20-slot book. Nothing worth recording forward. Runbook 6h."
     },
     {
       "id": "N281",
@@ -18344,6 +18347,32 @@
         "all": [
           {
             "on_or_after": "2026-12-08"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N282",
+      "category": "not_now",
+      "section": "learning",
+      "title": "Strategy book: dyn5_25 sizing with idle cash in a tracker (version-review candidate)",
+      "summary": "The sizing lab (2026-12-01) picked dyn5_25_tracker: each trade at most 5% of the book and 25% of free cash, skip below 1%, idle cash in an equal-weight tracker. Random-order median +0.4 pts/yr (2000-2012) and +3.4 (2013-2025) over the registered 20-slot book, positive in all four halves, with a narrower random-order spread (1.6/1.4 vs 2.5/2.2). The gain is the tracker: without it dyn5_25 lost 2.0/0.8 pts, and slots20_tracker (L733) matched it. One challenger at a version review, scored against slots20_tracker, with marked-to-market drawdown (tracker columns fell ~60% in 2008 vs 39%). Both windows were spent, so design input, not evidence.",
+      "revisit_when": "First strategy-book version review (forward thickness gate met), alongside L733",
+      "tags": [
+        "strategy-book",
+        "sizing",
+        "cash",
+        "version-review"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-12-01T20:39:44+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_forward_status.json",
+            "path": "thickness_ready",
+            "op": "truthy"
           }
         ]
       }
@@ -19202,6 +19231,31 @@
       "status": "open",
       "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
       "added_at": "2026-11-29T19:28:39+00:00"
+    },
+    {
+      "id": "frag-20261201-01",
+      "text": "Sizing lab 2026-12-01: the strategy book's lead over an equal-weight S&P 500/400 tracker flipped sign between windows (+5.2 pts/yr 2000-2012, -6.3 pts/yr 2013-2025) while median matched excess per trade stayed about 0 in both. A version review might report book minus equal-weight tracker beside fair-cost return, so a strong-market regime is not read as an edge.",
+      "tags": [
+        "strategy-book",
+        "benchmark",
+        "sizing-lab",
+        "version-review"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-12-01T20:39:44+00:00"
+    },
+    {
+      "id": "frag-20261201-02",
+      "text": "Score lab 2026-12-01: neither 'near short-term lows' (price_position) nor its opposite (fitted scores favouring names less fallen from the 52-week high and higher in their recent range) sorted outperformance per capital-year out of sample (|rho| < 0.05). The short-term-low entry leg may be neutral for selection; worth checking its contribution on forward strategy-book data.",
+      "tags": [
+        "strategy-book",
+        "entry-timing",
+        "score-lab"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-12-01T20:39:44+00:00"
     }
   ],
   "schema_version": 1
