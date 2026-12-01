@@ -8376,28 +8376,10 @@
     "IBTL_EQ",
     "ICGTL_EQ",
     "ICONL_EQ",
-    "IDEL_EQ"
+    "IDEL_EQ",
+    "IDHCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HANAl_EQ",
-      "venue": "LSE",
-      "yahoo": "HANA.L",
-      "isin": "BMG428941089",
-      "name": "HANA",
-      "seconds": 0.65,
-      "outcome": "miss",
-      "at": "2026-12-01T14:15:48.780421+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.65
-      },
-      "screen_seconds": 0.65,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "HANl_EQ",
       "venue": "LSE",
@@ -9138,6 +9120,25 @@
       },
       "screen_seconds": 4.7,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "IDHCl_EQ",
+      "venue": "LSE",
+      "yahoo": "IDHC.L",
+      "isin": "JE00BLKGSR75",
+      "name": "IDHC",
+      "seconds": 0.986,
+      "outcome": "miss",
+      "at": "2026-12-01T18:04:42.715984+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "strong_buy",
+        "fits": true,
+        "data_quality_score": 0.85,
+        "seconds": 0.986
+      },
+      "screen_seconds": 0.986,
+      "signal": "strong_buy"
     }
   ],
   "handoffs": [
@@ -101337,43 +101338,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:04:11.150932+00:00"
+    },
+    {
+      "t212_ticker": "IDHCl_EQ",
+      "yahoo": "IDHC.L",
+      "name": "IDHC",
+      "signal": "strong_buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:04:42.715984+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "IDEl_EQ",
+    "t212_ticker": "IDHCl_EQ",
     "venue": "LSE",
-    "yahoo": "IDE.L",
-    "isin": "GB00BN4M3M55",
-    "name": "TIA",
-    "seconds": 4.7,
+    "yahoo": "IDHC.L",
+    "isin": "JE00BLKGSR75",
+    "name": "IDHC",
+    "seconds": 0.986,
     "outcome": "miss",
-    "at": "2026-12-01T18:04:34.016872+00:00",
+    "at": "2026-12-01T18:04:42.715984+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.7
+      "signal": "strong_buy",
+      "fits": true,
+      "data_quality_score": 0.85,
+      "seconds": 0.986
     },
-    "screen_seconds": 4.7,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.986,
+    "signal": "strong_buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "strong_buy",
+      "t212_ticker": "IDHCl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:04:34.016872+00:00",
+  "updated_at": "2026-12-01T18:04:42.715984+00:00",
   "totals": {
-    "screened": 8375,
+    "screened": 8376,
     "signals": {
       "buy": 2164,
       "avoid": 1735,
       "hold": 1585,
       "insufficient_data": 2850,
-      "strong_buy": 41
+      "strong_buy": 42
     },
-    "signals_n": 8375,
-    "screen_seconds_sum": 131131.17800000057,
-    "screen_seconds_n": 8375,
+    "signals_n": 8376,
+    "screen_seconds_sum": 131132.16400000057,
+    "screen_seconds_n": 8376,
     "outcomes": {
-      "miss": 4555,
+      "miss": 4556,
       "saved": 3820
     }
   },
