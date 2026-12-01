@@ -8305,28 +8305,10 @@
     "GENLL_EQ",
     "GEOL_EQ",
     "GETBL_EQ",
-    "GFINL_EQ"
+    "GFINL_EQ",
+    "GFML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FLOl_EQ",
-      "venue": "LSE",
-      "yahoo": "FLO.L",
-      "isin": "GB00BM4NR742",
-      "name": "FLO",
-      "seconds": 0.827,
-      "outcome": "miss",
-      "at": "2026-12-01T13:43:00.179729+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.827
-      },
-      "screen_seconds": 0.827,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "FLTRl_EQ",
       "venue": "LSE",
@@ -9067,6 +9049,25 @@
       },
       "screen_seconds": 0.67,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "GFMl_EQ",
+      "venue": "LSE",
+      "yahoo": "GFM.L",
+      "isin": "BMG319201049",
+      "name": "GFM",
+      "seconds": 0.66,
+      "outcome": "miss",
+      "at": "2026-12-01T13:56:06.787477+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.66
+      },
+      "screen_seconds": 0.66,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99324,43 +99325,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:54:30.477982+00:00"
+    },
+    {
+      "t212_ticker": "GFMl_EQ",
+      "yahoo": "GFM.L",
+      "name": "GFM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:56:06.787477+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "GFINl_EQ",
+    "t212_ticker": "GFMl_EQ",
     "venue": "LSE",
-    "yahoo": "GFIN.L",
-    "isin": "GB00BT9QD572",
-    "name": "GFIN",
-    "seconds": 0.67,
+    "yahoo": "GFM.L",
+    "isin": "BMG319201049",
+    "name": "GFM",
+    "seconds": 0.66,
     "outcome": "miss",
-    "at": "2026-12-01T13:55:58.589036+00:00",
+    "at": "2026-12-01T13:56:06.787477+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.67
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.66
     },
-    "screen_seconds": 0.67,
-    "signal": "avoid"
+    "screen_seconds": 0.66,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GFMl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:55:58.589036+00:00",
+  "updated_at": "2026-12-01T13:56:06.787477+00:00",
   "totals": {
-    "screened": 8304,
+    "screened": 8305,
     "signals": {
-      "buy": 2145,
+      "buy": 2146,
       "avoid": 1715,
       "hold": 1576,
       "insufficient_data": 2827,
       "strong_buy": 41
     },
-    "signals_n": 8304,
-    "screen_seconds_sum": 129790.13600000055,
-    "screen_seconds_n": 8304,
+    "signals_n": 8305,
+    "screen_seconds_sum": 129790.79600000056,
+    "screen_seconds_n": 8305,
     "outcomes": {
-      "miss": 4484,
+      "miss": 4485,
       "saved": 3820
     }
   },
