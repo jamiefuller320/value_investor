@@ -8734,28 +8734,10 @@
     "SCPL_EQ",
     "SCRFL_EQ",
     "SDIL_EQ",
-    "SDPL_EQ"
+    "SDPL_EQ",
+    "SDVL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RMMCl_EQ",
-      "venue": "LSE",
-      "yahoo": "RMMC.L",
-      "isin": "GG00BNDMJP11",
-      "name": "RMMC",
-      "seconds": 1.052,
-      "outcome": "miss",
-      "at": "2026-12-01T19:51:42.789706+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 1.052
-      },
-      "screen_seconds": 1.052,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "RMRl_EQ",
       "venue": "LSE",
@@ -9496,6 +9478,25 @@
       },
       "screen_seconds": 1.032,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SDVl_EQ",
+      "venue": "LSE",
+      "yahoo": "SDV.L",
+      "isin": "GB0006615826",
+      "name": "SDV",
+      "seconds": 0.89,
+      "outcome": "miss",
+      "at": "2026-12-01T20:14:48.335198+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.889
+      },
+      "screen_seconds": 0.889,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102315,43 +102316,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T20:14:30.639013+00:00"
+    },
+    {
+      "t212_ticker": "SDVl_EQ",
+      "yahoo": "SDV.L",
+      "name": "SDV",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T20:14:48.335198+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SDPl_EQ",
+    "t212_ticker": "SDVl_EQ",
     "venue": "LSE",
-    "yahoo": "SDP.L",
-    "isin": "GB0007918872",
-    "name": "SDP",
-    "seconds": 1.032,
+    "yahoo": "SDV.L",
+    "isin": "GB0006615826",
+    "name": "SDV",
+    "seconds": 0.89,
     "outcome": "miss",
-    "at": "2026-12-01T20:14:39.437804+00:00",
+    "at": "2026-12-01T20:14:48.335198+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 1.032
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.889
     },
-    "screen_seconds": 1.032,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.889,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SDVl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T20:14:39.437804+00:00",
+  "updated_at": "2026-12-01T20:14:48.335198+00:00",
   "totals": {
-    "screened": 8733,
+    "screened": 8734,
     "signals": {
-      "buy": 2240,
+      "buy": 2241,
       "avoid": 1829,
       "hold": 1652,
       "insufficient_data": 2970,
       "strong_buy": 42
     },
-    "signals_n": 8733,
-    "screen_seconds_sum": 135829.84900000083,
-    "screen_seconds_n": 8733,
+    "signals_n": 8734,
+    "screen_seconds_sum": 135830.73800000083,
+    "screen_seconds_n": 8734,
     "outcomes": {
-      "miss": 4913,
+      "miss": 4914,
       "saved": 3820
     }
   },
