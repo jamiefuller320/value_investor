@@ -8474,28 +8474,10 @@
     "LPAL_EQ",
     "LSAIL_EQ",
     "LSCL_EQ",
-    "LSTL_EQ"
+    "LSTL_EQ",
+    "LTHML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "KAPl_EQ",
-      "venue": "LSE",
-      "yahoo": "KAP.L",
-      "isin": "US63253R2013",
-      "name": "KAP",
-      "seconds": 0.942,
-      "outcome": "miss",
-      "at": "2026-12-01T18:15:33.104582+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.942
-      },
-      "screen_seconds": 0.942,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "KATl_EQ",
       "venue": "LSE",
@@ -9236,6 +9218,25 @@
       },
       "screen_seconds": 1.045,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "LTHMl_EQ",
+      "venue": "LSE",
+      "yahoo": "LTHM.L",
+      "isin": "GB00B04NP100",
+      "name": "LTHM",
+      "seconds": 0.99,
+      "outcome": "miss",
+      "at": "2026-12-01T18:23:09.113154+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.99
+      },
+      "screen_seconds": 0.99,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101590,43 +101591,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:22:52.054445+00:00"
+    },
+    {
+      "t212_ticker": "LTHMl_EQ",
+      "yahoo": "LTHM.L",
+      "name": "LTHM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:23:09.113154+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "LSTl_EQ",
+    "t212_ticker": "LTHMl_EQ",
     "venue": "LSE",
-    "yahoo": "LST.L",
-    "isin": "GB00BNDQJN14",
-    "name": "LST",
-    "seconds": 1.045,
+    "yahoo": "LTHM.L",
+    "isin": "GB00B04NP100",
+    "name": "LTHM",
+    "seconds": 0.99,
     "outcome": "miss",
-    "at": "2026-12-01T18:23:00.581746+00:00",
+    "at": "2026-12-01T18:23:09.113154+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.045
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.99
     },
-    "screen_seconds": 1.045,
-    "signal": "avoid"
+    "screen_seconds": 0.99,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LTHMl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:23:07.179588+00:00",
+  "updated_at": "2026-12-01T18:23:09.113154+00:00",
   "totals": {
-    "screened": 8473,
+    "screened": 8474,
     "signals": {
-      "buy": 2182,
+      "buy": 2183,
       "avoid": 1760,
       "hold": 1602,
       "insufficient_data": 2887,
       "strong_buy": 42
     },
-    "signals_n": 8473,
-    "screen_seconds_sum": 131354.86000000066,
-    "screen_seconds_n": 8473,
+    "signals_n": 8474,
+    "screen_seconds_sum": 131355.85000000065,
+    "screen_seconds_n": 8474,
     "outcomes": {
-      "miss": 4653,
+      "miss": 4654,
       "saved": 3820
     }
   },
