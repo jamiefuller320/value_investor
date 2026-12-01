@@ -8625,28 +8625,10 @@
     "PINL_EQ",
     "PLSRL_EQ",
     "PMGL_EQ",
-    "PMPL_EQ"
+    "PMPL_EQ",
+    "PNLL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OPTIl_EQ",
-      "venue": "LSE",
-      "yahoo": "OPTI.L",
-      "isin": "GB00BP0RTP38",
-      "name": "OPTI",
-      "seconds": 0.888,
-      "outcome": "miss",
-      "at": "2026-12-01T18:57:11.113868+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.888
-      },
-      "screen_seconds": 0.888,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "OPTl_EQ",
       "venue": "LSE",
@@ -9387,6 +9369,25 @@
       },
       "screen_seconds": 1.086,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PNLl_EQ",
+      "venue": "LSE",
+      "yahoo": "PNL.L",
+      "isin": "GB00BM8B5H06",
+      "name": "PNL",
+      "seconds": 0.952,
+      "outcome": "miss",
+      "at": "2026-12-01T19:11:39.108899+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.952
+      },
+      "screen_seconds": 0.952,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102086,43 +102087,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:11:02.358310+00:00"
+    },
+    {
+      "t212_ticker": "PNLl_EQ",
+      "yahoo": "PNL.L",
+      "name": "PNL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:11:39.108899+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PMPl_EQ",
+    "t212_ticker": "PNLl_EQ",
     "venue": "LSE",
-    "yahoo": "PMP.L",
-    "isin": "GB0006957293",
-    "name": "PMP",
-    "seconds": 1.086,
+    "yahoo": "PNL.L",
+    "isin": "GB00BM8B5H06",
+    "name": "PNL",
+    "seconds": 0.952,
     "outcome": "miss",
-    "at": "2026-12-01T19:11:30.131195+00:00",
+    "at": "2026-12-01T19:11:39.108899+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.086
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.952
     },
-    "screen_seconds": 1.086,
-    "signal": "avoid"
+    "screen_seconds": 0.952,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PNLl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:11:30.131195+00:00",
+  "updated_at": "2026-12-01T19:11:39.108899+00:00",
   "totals": {
-    "screened": 8624,
+    "screened": 8625,
     "signals": {
-      "buy": 2225,
+      "buy": 2226,
       "avoid": 1794,
       "hold": 1631,
       "insufficient_data": 2932,
       "strong_buy": 42
     },
-    "signals_n": 8624,
-    "screen_seconds_sum": 132928.55300000077,
-    "screen_seconds_n": 8624,
+    "signals_n": 8625,
+    "screen_seconds_sum": 132929.50500000076,
+    "screen_seconds_n": 8625,
     "outcomes": {
-      "miss": 4804,
+      "miss": 4805,
       "saved": 3820
     }
   },
