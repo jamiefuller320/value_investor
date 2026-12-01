@@ -8361,28 +8361,10 @@
     "HRNL_EQ",
     "HSBKL_EQ",
     "HSDL_EQ",
-    "HSLL_EQ"
+    "HSLL_EQ",
+    "HSML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GRXl_EQ",
-      "venue": "LSE",
-      "yahoo": "GRX.L",
-      "isin": "AU0000198939",
-      "name": "GRX",
-      "seconds": 0.78,
-      "outcome": "miss",
-      "at": "2026-12-01T14:08:07.380367+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.78
-      },
-      "screen_seconds": 0.78,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GSCUl_EQ",
       "venue": "LSE",
@@ -9122,6 +9104,25 @@
         "seconds": 1.045
       },
       "screen_seconds": 1.045,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "HSMl_EQ",
+      "venue": "LSE",
+      "yahoo": "HSM.L",
+      "isin": "GB0004178710",
+      "name": "HSM",
+      "seconds": 0.903,
+      "outcome": "miss",
+      "at": "2026-12-01T18:01:51.589510+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.903
+      },
+      "screen_seconds": 0.903,
       "signal": "buy"
     }
   ],
@@ -101274,48 +101275,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:01:36.543585+00:00"
+    },
+    {
+      "t212_ticker": "HSMl_EQ",
+      "yahoo": "HSM.L",
+      "name": "HSM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:01:51.589510+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "HSLl_EQ",
+    "t212_ticker": "HSMl_EQ",
     "venue": "LSE",
-    "yahoo": "HSL.L",
-    "isin": "GB0009065060",
-    "name": "HSL",
-    "seconds": 1.045,
+    "yahoo": "HSM.L",
+    "isin": "GB0004178710",
+    "name": "HSM",
+    "seconds": 0.903,
     "outcome": "miss",
-    "at": "2026-12-01T18:01:36.543585+00:00",
+    "at": "2026-12-01T18:01:51.589510+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
-      "data_quality_score": 0.55,
-      "seconds": 1.045
+      "data_quality_score": 1.0,
+      "seconds": 0.903
     },
-    "screen_seconds": 1.045,
+    "screen_seconds": 0.903,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "HSLl_EQ"
+      "t212_ticker": "HSMl_EQ"
     }
   },
-  "updated_at": "2026-12-01T18:01:36.543585+00:00",
+  "updated_at": "2026-12-01T18:01:51.589510+00:00",
   "totals": {
-    "screened": 8360,
+    "screened": 8361,
     "signals": {
-      "buy": 2158,
+      "buy": 2159,
       "avoid": 1731,
       "hold": 1584,
       "insufficient_data": 2846,
       "strong_buy": 41
     },
-    "signals_n": 8360,
-    "screen_seconds_sum": 131100.51100000058,
-    "screen_seconds_n": 8360,
+    "signals_n": 8361,
+    "screen_seconds_sum": 131101.41400000057,
+    "screen_seconds_n": 8361,
     "outcomes": {
-      "miss": 4540,
+      "miss": 4541,
       "saved": 3820
     }
   },
