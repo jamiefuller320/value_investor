@@ -8282,28 +8282,10 @@
     "FSVL_EQ",
     "FTCL_EQ",
     "FTVL_EQ",
-    "FUML_EQ"
+    "FUML_EQ",
+    "FUTRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EWIl_EQ",
-      "venue": "LSE",
-      "yahoo": "EWI.L",
-      "isin": "GB00BHSRZC82",
-      "name": "EWI",
-      "seconds": 0.852,
-      "outcome": "miss",
-      "at": "2026-12-01T13:34:00.726718+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 0.851
-      },
-      "screen_seconds": 0.851,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "EYEl_EQ",
       "venue": "LSE",
@@ -9044,6 +9026,25 @@
       },
       "screen_seconds": 0.789,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FUTRl_EQ",
+      "venue": "LSE",
+      "yahoo": "FUTR.L",
+      "isin": "GB00BYZN9041",
+      "name": "FUTR",
+      "seconds": 0.759,
+      "outcome": "miss",
+      "at": "2026-12-01T13:48:30.115178+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.759
+      },
+      "screen_seconds": 0.759,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99277,43 +99278,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:47:54.681891+00:00"
+    },
+    {
+      "t212_ticker": "FUTRl_EQ",
+      "yahoo": "FUTR.L",
+      "name": "FUTR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:48:30.115178+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FUMl_EQ",
+    "t212_ticker": "FUTRl_EQ",
     "venue": "LSE",
-    "yahoo": "FUM.L",
-    "isin": "GB0033278473",
-    "name": "FUM",
-    "seconds": 0.789,
+    "yahoo": "FUTR.L",
+    "isin": "GB00BYZN9041",
+    "name": "FUTR",
+    "seconds": 0.759,
     "outcome": "miss",
-    "at": "2026-12-01T13:48:21.263878+00:00",
+    "at": "2026-12-01T13:48:30.115178+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.789
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.759
     },
-    "screen_seconds": 0.789,
-    "signal": "avoid"
+    "screen_seconds": 0.759,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FUTRl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:48:21.263878+00:00",
+  "updated_at": "2026-12-01T13:48:30.115178+00:00",
   "totals": {
-    "screened": 8281,
+    "screened": 8282,
     "signals": {
-      "buy": 2142,
+      "buy": 2143,
       "avoid": 1702,
       "hold": 1572,
       "insufficient_data": 2824,
       "strong_buy": 41
     },
-    "signals_n": 8281,
-    "screen_seconds_sum": 129519.97300000054,
-    "screen_seconds_n": 8281,
+    "signals_n": 8282,
+    "screen_seconds_sum": 129520.73200000054,
+    "screen_seconds_n": 8282,
     "outcomes": {
-      "miss": 4461,
+      "miss": 4462,
       "saved": 3820
     }
   },
