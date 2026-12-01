@@ -8647,28 +8647,10 @@
     "PRML_EQ",
     "PROCL_EQ",
     "PRSRL_EQ",
-    "PRTCL_EQ"
+    "PRTCL_EQ",
+    "PTALL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PEBl_EQ",
-      "venue": "LSE",
-      "yahoo": "PEB.L",
-      "isin": "GB0001482891",
-      "name": "PEB",
-      "seconds": 0.992,
-      "outcome": "miss",
-      "at": "2026-12-01T19:06:09.414443+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.992
-      },
-      "screen_seconds": 0.992,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PEELl_EQ",
       "venue": "LSE",
@@ -9409,6 +9391,25 @@
       },
       "screen_seconds": 1.037,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PTALl_EQ",
+      "venue": "LSE",
+      "yahoo": "PTAL.L",
+      "isin": "CA71677J1012",
+      "name": "PTAL",
+      "seconds": 1.161,
+      "outcome": "miss",
+      "at": "2026-12-01T19:23:33.553144+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.161
+      },
+      "screen_seconds": 1.161,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102116,43 +102117,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:11:39.108899+00:00"
+    },
+    {
+      "t212_ticker": "PTALl_EQ",
+      "yahoo": "PTAL.L",
+      "name": "PTAL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:23:33.553144+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PRTCl_EQ",
+    "t212_ticker": "PTALl_EQ",
     "venue": "LSE",
-    "yahoo": "PRTC.L",
-    "isin": "GB00BY2Z0H74",
-    "name": "PRTC",
-    "seconds": 1.037,
+    "yahoo": "PTAL.L",
+    "isin": "CA71677J1012",
+    "name": "PTAL",
+    "seconds": 1.161,
     "outcome": "miss",
-    "at": "2026-12-01T19:23:24.437837+00:00",
+    "at": "2026-12-01T19:23:33.553144+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.037
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.161
     },
-    "screen_seconds": 1.037,
-    "signal": "avoid"
+    "screen_seconds": 1.161,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PTALl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:23:24.437837+00:00",
+  "updated_at": "2026-12-01T19:23:33.553144+00:00",
   "totals": {
-    "screened": 8646,
+    "screened": 8647,
     "signals": {
-      "buy": 2226,
+      "buy": 2227,
       "avoid": 1805,
       "hold": 1635,
       "insufficient_data": 2938,
       "strong_buy": 42
     },
-    "signals_n": 8646,
-    "screen_seconds_sum": 133459.22800000073,
-    "screen_seconds_n": 8646,
+    "signals_n": 8647,
+    "screen_seconds_sum": 133460.38900000072,
+    "screen_seconds_n": 8647,
     "outcomes": {
-      "miss": 4826,
+      "miss": 4827,
       "saved": 3820
     }
   },
