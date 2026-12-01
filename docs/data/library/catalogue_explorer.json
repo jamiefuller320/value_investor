@@ -8671,28 +8671,10 @@
     "RCFXL_EQ",
     "RCGHL_EQ",
     "RCNL_EQ",
-    "RCOIL_EQ"
+    "RCOIL_EQ",
+    "RCPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "POLXl_EQ",
-      "venue": "LSE",
-      "yahoo": "POLX.L",
-      "isin": "GB00BF3DT583",
-      "name": "POLX",
-      "seconds": 85.703,
-      "outcome": "miss",
-      "at": "2026-12-01T19:16:53.404169+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.703
-      },
-      "screen_seconds": 85.703,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "POSl_EQ",
       "venue": "LSE",
@@ -9433,6 +9415,25 @@
       },
       "screen_seconds": 0.995,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "RCPl_EQ",
+      "venue": "LSE",
+      "yahoo": "RCP.L",
+      "isin": "GB0007366395",
+      "name": "RCP",
+      "seconds": 1.018,
+      "outcome": "miss",
+      "at": "2026-12-01T19:36:59.999854+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.018
+      },
+      "screen_seconds": 1.018,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102172,43 +102173,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:28:02.430591+00:00"
+    },
+    {
+      "t212_ticker": "RCPl_EQ",
+      "yahoo": "RCP.L",
+      "name": "RCP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:36:59.999854+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "RCOIl_EQ",
+    "t212_ticker": "RCPl_EQ",
     "venue": "LSE",
-    "yahoo": "RCOI.L",
-    "isin": "GB00BRBWLX34",
-    "name": "RCOI",
-    "seconds": 0.995,
+    "yahoo": "RCP.L",
+    "isin": "GB0007366395",
+    "name": "RCP",
+    "seconds": 1.018,
     "outcome": "miss",
-    "at": "2026-12-01T19:36:51.406453+00:00",
+    "at": "2026-12-01T19:36:59.999854+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.4,
-      "seconds": 0.995
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.018
     },
-    "screen_seconds": 0.995,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.018,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RCPl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:36:51.406453+00:00",
+  "updated_at": "2026-12-01T19:36:59.999854+00:00",
   "totals": {
-    "screened": 8670,
+    "screened": 8671,
     "signals": {
-      "buy": 2230,
+      "buy": 2231,
       "avoid": 1814,
       "hold": 1638,
       "insufficient_data": 2946,
       "strong_buy": 42
     },
-    "signals_n": 8670,
-    "screen_seconds_sum": 134075.4860000007,
-    "screen_seconds_n": 8670,
+    "signals_n": 8671,
+    "screen_seconds_sum": 134076.5040000007,
+    "screen_seconds_n": 8671,
     "outcomes": {
-      "miss": 4850,
+      "miss": 4851,
       "saved": 3820
     }
   },
