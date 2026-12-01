@@ -8200,28 +8200,10 @@
     "DXRXL_EQ",
     "EAASL_EQ",
     "EAHL_EQ",
-    "EBQL_EQ"
+    "EBQL_EQ",
+    "ECELL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CSFSl_EQ",
-      "venue": "LSE",
-      "yahoo": "CSFS.L",
-      "isin": "GB00BNG7CD28",
-      "name": "FIN",
-      "seconds": 84.715,
-      "outcome": "miss",
-      "at": "2026-12-01T12:44:03.371924+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.715
-      },
-      "screen_seconds": 84.715,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "CSSGl_EQ",
       "venue": "LSE",
@@ -8962,6 +8944,25 @@
       },
       "screen_seconds": 0.727,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ECELl_EQ",
+      "venue": "LSE",
+      "yahoo": "ECEL.L",
+      "isin": "GB00BVV2KN49",
+      "name": "ECEL",
+      "seconds": 0.691,
+      "outcome": "miss",
+      "at": "2026-12-01T13:07:37.483878+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.691
+      },
+      "screen_seconds": 0.691,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99051,43 +99052,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:07:09.468961+00:00"
+    },
+    {
+      "t212_ticker": "ECELl_EQ",
+      "yahoo": "ECEL.L",
+      "name": "ECEL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:07:37.483878+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "EBQl_EQ",
+    "t212_ticker": "ECELl_EQ",
     "venue": "LSE",
-    "yahoo": "EBQ.L",
-    "isin": "GB0004126057",
-    "name": "EBQ",
-    "seconds": 0.727,
+    "yahoo": "ECEL.L",
+    "isin": "GB00BVV2KN49",
+    "name": "ECEL",
+    "seconds": 0.691,
     "outcome": "miss",
-    "at": "2026-12-01T13:07:20.455639+00:00",
+    "at": "2026-12-01T13:07:37.483878+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.727
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.691
     },
-    "screen_seconds": 0.727,
-    "signal": "avoid"
+    "screen_seconds": 0.691,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ECELl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:07:34.987075+00:00",
+  "updated_at": "2026-12-01T13:07:37.483878+00:00",
   "totals": {
-    "screened": 8199,
+    "screened": 8200,
     "signals": {
-      "buy": 2124,
+      "buy": 2125,
       "avoid": 1675,
       "hold": 1556,
       "insufficient_data": 2803,
       "strong_buy": 41
     },
-    "signals_n": 8199,
-    "screen_seconds_sum": 127862.76100000054,
-    "screen_seconds_n": 8199,
+    "signals_n": 8200,
+    "screen_seconds_sum": 127863.45200000054,
+    "screen_seconds_n": 8200,
     "outcomes": {
-      "miss": 4379,
+      "miss": 4380,
       "saved": 3820
     }
   },
