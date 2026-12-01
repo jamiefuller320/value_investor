@@ -617,9 +617,7 @@ def test_maintenance_takes_a_buy_after_the_sample_is_idle(tmp_path: Path, monkey
     assert not (tmp_path / "catalogue_buy_tier_cursor.json").exists()
 
 
-def test_sprint_and_maintenance_do_not_overwrite_each_others_cursor(
-    tmp_path: Path, monkeypatch
-):
+def test_sprint_and_maintenance_do_not_overwrite_each_others_cursor(tmp_path: Path, monkeypatch):
     _buy_tier_library(tmp_path)
 
     def work(library_root: Path, ticker: str) -> dict:
