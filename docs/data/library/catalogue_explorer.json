@@ -8274,28 +8274,10 @@
     "FOGL_EQ",
     "FOXL_EQ",
     "FPOL_EQ",
-    "FPPL_EQ"
+    "FPPL_EQ",
+    "FRANL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ESOl_EQ",
-      "venue": "LSE",
-      "yahoo": "ESO.L",
-      "isin": "BMG3163K1053",
-      "name": "ESO",
-      "seconds": 0.672,
-      "outcome": "miss",
-      "at": "2026-12-01T13:25:38.252043+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.672
-      },
-      "screen_seconds": 0.672,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ESTl_EQ",
       "venue": "LSE",
@@ -9036,6 +9018,25 @@
       },
       "screen_seconds": 0.76,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FRANl_EQ",
+      "venue": "LSE",
+      "yahoo": "FRAN.L",
+      "isin": "GB00BD6P7Y24",
+      "name": "FRAN",
+      "seconds": 0.762,
+      "outcome": "miss",
+      "at": "2026-12-01T13:47:18.517345+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.762
+      },
+      "screen_seconds": 0.762,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99245,43 +99246,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:47:01.454105+00:00"
+    },
+    {
+      "t212_ticker": "FRANl_EQ",
+      "yahoo": "FRAN.L",
+      "name": "FRAN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:47:18.517345+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FPPl_EQ",
+    "t212_ticker": "FRANl_EQ",
     "venue": "LSE",
-    "yahoo": "FPP.L",
-    "isin": "VGG368811037",
-    "name": "FPP",
-    "seconds": 0.76,
+    "yahoo": "FRAN.L",
+    "isin": "GB00BD6P7Y24",
+    "name": "FRAN",
+    "seconds": 0.762,
     "outcome": "miss",
-    "at": "2026-12-01T13:47:09.861760+00:00",
+    "at": "2026-12-01T13:47:18.517345+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.76
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.762
     },
-    "screen_seconds": 0.76,
-    "signal": "avoid"
+    "screen_seconds": 0.762,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FRANl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:47:09.861760+00:00",
+  "updated_at": "2026-12-01T13:47:18.517345+00:00",
   "totals": {
-    "screened": 8273,
+    "screened": 8274,
     "signals": {
-      "buy": 2139,
+      "buy": 2140,
       "avoid": 1699,
       "hold": 1571,
       "insufficient_data": 2823,
       "strong_buy": 41
     },
-    "signals_n": 8273,
-    "screen_seconds_sum": 129513.55300000051,
-    "screen_seconds_n": 8273,
+    "signals_n": 8274,
+    "screen_seconds_sum": 129514.31500000051,
+    "screen_seconds_n": 8274,
     "outcomes": {
-      "miss": 4453,
+      "miss": 4454,
       "saved": 3820
     }
   },
