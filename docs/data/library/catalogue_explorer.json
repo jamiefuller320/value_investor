@@ -8524,28 +8524,10 @@
     "MPOL_EQ",
     "MRCHL_EQ",
     "MRCL_EQ",
-    "MRKL_EQ"
+    "MRKL_EQ",
+    "MSIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MAV4l_EQ",
-      "venue": "LSE",
-      "yahoo": "MAV4.L",
-      "isin": "GB00B043QW84",
-      "name": "MAV4",
-      "seconds": 0.968,
-      "outcome": "miss",
-      "at": "2026-12-01T18:25:05.618779+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 0.968
-      },
-      "screen_seconds": 0.968,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "MBHl_EQ",
       "venue": "LSE",
@@ -9286,6 +9268,25 @@
       },
       "screen_seconds": 0.895,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MSIl_EQ",
+      "venue": "LSE",
+      "yahoo": "MSI.L",
+      "isin": "GB0005957005",
+      "name": "MSI",
+      "seconds": 1.018,
+      "outcome": "miss",
+      "at": "2026-12-01T18:32:17.281847+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.018
+      },
+      "screen_seconds": 1.018,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101737,43 +101738,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:31:55.727378+00:00"
+    },
+    {
+      "t212_ticker": "MSIl_EQ",
+      "yahoo": "MSI.L",
+      "name": "MSI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:32:17.281847+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MRKl_EQ",
+    "t212_ticker": "MSIl_EQ",
     "venue": "LSE",
-    "yahoo": "MRK.L",
-    "isin": "GB00BM8Q5G47",
-    "name": "MRK",
-    "seconds": 0.895,
+    "yahoo": "MSI.L",
+    "isin": "GB0005957005",
+    "name": "MSI",
+    "seconds": 1.018,
     "outcome": "miss",
-    "at": "2026-12-01T18:32:08.732703+00:00",
+    "at": "2026-12-01T18:32:17.281847+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.895
+      "seconds": 1.018
     },
-    "screen_seconds": 0.895,
-    "signal": "hold"
+    "screen_seconds": 1.018,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MSIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:32:08.732703+00:00",
+  "updated_at": "2026-12-01T18:32:17.281847+00:00",
   "totals": {
-    "screened": 8523,
+    "screened": 8524,
     "signals": {
-      "buy": 2194,
+      "buy": 2195,
       "avoid": 1770,
       "hold": 1615,
       "insufficient_data": 2902,
       "strong_buy": 42
     },
-    "signals_n": 8523,
-    "screen_seconds_sum": 131446.80900000074,
-    "screen_seconds_n": 8523,
+    "signals_n": 8524,
+    "screen_seconds_sum": 131447.82700000075,
+    "screen_seconds_n": 8524,
     "outcomes": {
-      "miss": 4703,
+      "miss": 4704,
       "saved": 3820
     }
   },
