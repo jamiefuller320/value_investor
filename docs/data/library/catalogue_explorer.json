@@ -8658,28 +8658,10 @@
     "PYXL_EQ",
     "PZCL_EQ",
     "QBTL_EQ",
-    "QFIL_EQ"
+    "QFIL_EQ",
+    "QTXL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PHPl_EQ",
-      "venue": "LSE",
-      "yahoo": "PHP.L",
-      "isin": "GB00BYRJ5J14",
-      "name": "PHP",
-      "seconds": 1.009,
-      "outcome": "miss",
-      "at": "2026-12-01T19:09:12.100561+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.9,
-        "seconds": 1.009
-      },
-      "screen_seconds": 1.009,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "PIERl_EQ",
       "venue": "LSE",
@@ -9420,6 +9402,25 @@
       },
       "screen_seconds": 85.622,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "QTXl_EQ",
+      "venue": "LSE",
+      "yahoo": "QTX.L",
+      "isin": "GB00BLZH2C83",
+      "name": "QTX",
+      "seconds": 1.133,
+      "outcome": "miss",
+      "at": "2026-12-01T19:28:02.430591+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.133
+      },
+      "screen_seconds": 1.133,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102151,43 +102152,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:26:09.698481+00:00"
+    },
+    {
+      "t212_ticker": "QTXl_EQ",
+      "yahoo": "QTX.L",
+      "name": "QTX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:28:02.430591+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "QFIl_EQ",
+    "t212_ticker": "QTXl_EQ",
     "venue": "LSE",
-    "yahoo": "QFI.L",
-    "isin": "GB00B11DDB67",
-    "name": "QED",
-    "seconds": 85.622,
+    "yahoo": "QTX.L",
+    "isin": "GB00BLZH2C83",
+    "name": "QTX",
+    "seconds": 1.133,
     "outcome": "miss",
-    "at": "2026-12-01T19:27:53.207495+00:00",
+    "at": "2026-12-01T19:28:02.430591+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.622
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.133
     },
-    "screen_seconds": 85.622,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.133,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "QTXl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:27:53.207495+00:00",
+  "updated_at": "2026-12-01T19:28:02.430591+00:00",
   "totals": {
-    "screened": 8657,
+    "screened": 8658,
     "signals": {
-      "buy": 2229,
+      "buy": 2230,
       "avoid": 1810,
       "hold": 1636,
       "insufficient_data": 2940,
       "strong_buy": 42
     },
-    "signals_n": 8657,
-    "screen_seconds_sum": 133639.5600000007,
-    "screen_seconds_n": 8657,
+    "signals_n": 8658,
+    "screen_seconds_sum": 133640.6930000007,
+    "screen_seconds_n": 8658,
     "outcomes": {
-      "miss": 4837,
+      "miss": 4838,
       "saved": 3820
     }
   },
