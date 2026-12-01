@@ -8276,28 +8276,10 @@
     "FPOL_EQ",
     "FPPL_EQ",
     "FRANL_EQ",
-    "FRGL_EQ"
+    "FRGL_EQ",
+    "FRPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ETLNl_EQ",
-      "venue": "LSE",
-      "yahoo": "ETLN.L",
-      "isin": "US29760G1031",
-      "name": "ETLN",
-      "seconds": 84.876,
-      "outcome": "miss",
-      "at": "2026-12-01T13:27:24.761119+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.876
-      },
-      "screen_seconds": 84.876,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ETPl_EQ",
       "venue": "LSE",
@@ -9038,6 +9020,25 @@
       },
       "screen_seconds": 0.772,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FRPl_EQ",
+      "venue": "LSE",
+      "yahoo": "FRP.L",
+      "isin": "GB00BL9BW044",
+      "name": "FRP",
+      "seconds": 0.932,
+      "outcome": "miss",
+      "at": "2026-12-01T13:47:36.893405+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.932
+      },
+      "screen_seconds": 0.932,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99255,43 +99256,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:47:18.517345+00:00"
+    },
+    {
+      "t212_ticker": "FRPl_EQ",
+      "yahoo": "FRP.L",
+      "name": "FRP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:47:36.893405+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FRGl_EQ",
+    "t212_ticker": "FRPl_EQ",
     "venue": "LSE",
-    "yahoo": "FRG.L",
-    "isin": "CY0109692117",
-    "name": "FRG",
-    "seconds": 0.772,
+    "yahoo": "FRP.L",
+    "isin": "GB00BL9BW044",
+    "name": "FRP",
+    "seconds": 0.932,
     "outcome": "miss",
-    "at": "2026-12-01T13:47:28.091371+00:00",
+    "at": "2026-12-01T13:47:36.893405+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.772
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.932
     },
-    "screen_seconds": 0.772,
-    "signal": "avoid"
+    "screen_seconds": 0.932,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FRPl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:47:28.091371+00:00",
+  "updated_at": "2026-12-01T13:47:36.893405+00:00",
   "totals": {
-    "screened": 8275,
+    "screened": 8276,
     "signals": {
-      "buy": 2140,
+      "buy": 2141,
       "avoid": 1700,
       "hold": 1571,
       "insufficient_data": 2823,
       "strong_buy": 41
     },
-    "signals_n": 8275,
-    "screen_seconds_sum": 129515.08700000051,
-    "screen_seconds_n": 8275,
+    "signals_n": 8276,
+    "screen_seconds_sum": 129516.01900000051,
+    "screen_seconds_n": 8276,
     "outcomes": {
-      "miss": 4455,
+      "miss": 4456,
       "saved": 3820
     }
   },
