@@ -24,7 +24,11 @@ from value_investor.ingest_hunt import (
 )
 from value_investor.library_ingest_cascade import DEFAULT_SPARE_WAIT_SECONDS
 from value_investor.library_ingest_dispatch import FTSE_MAINTENANCE_MAX_RUNTIME_SECONDS
-from value_investor.library_ingest_scheduler import FULL_STREAM_RUNTIME, FULL_STREAM_TARGETS
+from value_investor.library_ingest_scheduler import (
+    FULL_STREAM_RUNTIME,
+    FULL_STREAM_TARGETS,
+    load_buy_tier_cursor,
+)
 from value_investor.library_maintenance_capacity import load_maintenance_capacity
 
 
@@ -75,6 +79,10 @@ def test_workflow_ceilings_and_timeouts_match_the_slot_clocks():
     assert "--catalogue screen" in sprint_1
     assert "--catalogue handoff" in sprint_2
     assert "Screen catalogue names" in sprint_1
+    screen_at = sprint_1.index("name: Screen catalogue names")
+    screen_block = sprint_1[screen_at : screen_at + 500]
+    assert "catalogue_explore" not in screen_block
+    assert "steps.wait_head.outputs.idle == 'true'" in screen_block
     assert "Ingest catalogue handoffs" in sprint_2
     assert "catalogue-handoff" not in sprint_1
     assert "catalogue-explore" not in sprint_2
@@ -605,6 +613,90 @@ def test_maintenance_takes_a_buy_after_the_sample_is_idle(tmp_path: Path, monkey
     assert payload["move_on"] == "nothing_improves"
     assert "AAA_US_EQ" in state["buy_tier_yielded"]
     assert seen == ["AAA_US_EQ"]
+    assert load_buy_tier_cursor(tmp_path, slot="maintenance")["resume"] == "BBB_US_EQ"
+    assert not (tmp_path / "catalogue_buy_tier_cursor.json").exists()
+
+
+def test_sprint_and_maintenance_do_not_overwrite_each_others_cursor(tmp_path: Path, monkeypatch):
+    _buy_tier_library(tmp_path)
+
+    def work(library_root: Path, ticker: str) -> dict:
+        del library_root
+        return {
+            "action": "ran",
+            "targets": 1,
+            "improved": 0,
+            "filing_parity": False,
+            "runtime_cutoff": False,
+            "seconds": 2,
+            "ticker": ticker,
+            "market": "catalogue_buy_tier",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.work_catalogue_buy_toward_parity",
+        work,
+    )
+
+    def planner_empty() -> dict:
+        return {
+            "action": "skip",
+            "code": "no_gaps",
+            "markets": [],
+            "max_targets": 24,
+            "max_runtime_seconds": 2100.0,
+        }
+
+    def maintenance_state() -> dict:
+        return {
+            "built": True,
+            "queue": [],
+            "sample": [],
+            "sample_i": 0,
+            "attempted": [],
+            "loops": [],
+            "results": [],
+            "errors": [],
+        }
+
+    sprint_slice(
+        {},
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        stream=1,
+        markets=None,
+        max_targets=24,
+        max_runtime_seconds=2100.0,
+        max_bodies=20,
+        head_idle=True,
+        deadline_epoch=None,
+        planner=planner_empty,
+    )
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "BBB_US_EQ"
+    maintenance_slice(
+        maintenance_state(),
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        data_dir=tmp_path,
+        markets=[],
+        max_bodies=20,
+        slot_runtime=3600.0,
+        deadline_epoch=None,
+    )
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "BBB_US_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="maintenance")["resume"] == "BBB_US_EQ"
+    maintenance_slice(
+        maintenance_state(),
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        data_dir=tmp_path,
+        markets=[],
+        max_bodies=20,
+        slot_runtime=3600.0,
+        deadline_epoch=None,
+    )
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "BBB_US_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="maintenance")["resume"] is None
 
 
 def test_head_cutoff_does_not_open_the_buy_tier(tmp_path: Path, monkeypatch):

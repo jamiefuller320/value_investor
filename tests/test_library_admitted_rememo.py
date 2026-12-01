@@ -198,3 +198,34 @@ def test_already_ran_today_gate(tmp_path: Path):
     assert already_ran_today(path, now=datetime(2026, 9, 9, 7, 30, tzinfo=UTC)) is False
     assert is_weekday(now) is True
     assert is_weekday(datetime(2026, 9, 6, 12, 0, tzinfo=UTC)) is False
+
+
+def test_same_day_skip_keeps_the_rememo_that_already_ran(tmp_path: Path):
+    path = tmp_path / "summary.json"
+    path.write_text(
+        json.dumps(
+            {
+                "run_at": "2026-09-08T07:40:00+00:00",
+                "dry_run": False,
+                "rememoed": ["asx200:WDS.AX", "tsx60:OTEX.TO"],
+                "selected": ["asx200:WDS.AX"],
+                "markets": {"asx200": {"selected": ["WDS.AX"], "effective_cap": 3}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    now = datetime(2026, 9, 8, 16, 30, tzinfo=UTC)
+    result = run_admitted_rememo_pass(
+        api_key=None,
+        library_root=tmp_path,
+        policy={"focus_market": "euro_depth"},
+        summary_path=path,
+        backlog_path=tmp_path / "backlog.json",
+        now=now,
+        record_spend=False,
+    )
+    assert result["skipped_reason"] == "already_ran_today"
+    assert result["rememoed"] == ["asx200:WDS.AX", "tsx60:OTEX.TO"]
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["markets"]["asx200"]["selected"] == ["WDS.AX"]
+    assert saved["prior_run_at"] == "2026-09-08T07:40:00+00:00"

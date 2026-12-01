@@ -15,11 +15,14 @@ module.
 
 After the seated books are idle, the same slice works Trading 212 catalogue
 names already screened buy or strong_buy toward filing parity, resuming from
-the last name rather than the alphabetical top. ``explore`` is set only when
-that buy tier is also idle. Hitting the clock or the 24-name ceiling leaves
-both for a later slot. While the head still needs the fat slot, an empty
-scheduler list claims that head with the head loop before any catalogue name.
-The buy tier does not open a book.
+that slot's own cursor rather than the alphabetical top. Sprint and
+maintenance do not write each other's cursor. ``explore`` is set only when
+that buy tier is also idle. The stream-1 screen still runs after this hunt
+on the same cron; a deepen does not skip it, and this module does not add a
+morning workflow. Hitting the clock or the 24-name ceiling leaves both for a
+later slot. While the head still needs the fat slot, an empty scheduler list
+claims that head with the head loop before any catalogue name. The buy tier
+does not open a book.
 """
 
 from __future__ import annotations
@@ -203,12 +206,24 @@ def _sample_move_on(outcome: dict[str, Any]) -> str | None:
 _BUY_TIER_IDLE_REASONS = frozenset({"backlog_idle", "maintenance_idle", "no_gaps", "empty_strand"})
 
 
+def _buy_tier_slot(lane: str, stream: int | None = None) -> str:
+    """Resume-file name for one existing slot. Does not add a workflow."""
+    if lane == "maintenance":
+        return "maintenance"
+    if lane == "head":
+        return "head"
+    if int(stream or 1) == 1:
+        return "sprint"
+    return f"sprint_{int(stream or 1)}"
+
+
 def _continue_catalogue_buy_tier(
     state: dict[str, Any],
     payload: dict[str, Any],
     *,
     library_root: Path,
     deadline_epoch: float | None,
+    slot: str,
     idle_reasons: frozenset[str] = _BUY_TIER_IDLE_REASONS,
 ) -> dict[str, Any]:
     """One buy or strong_buy name after the seated books are idle.
@@ -238,7 +253,7 @@ def _continue_catalogue_buy_tier(
     yielded_set = set(yielded)
     names = [str(row.get("t212_ticker") or "").strip() for row in rows]
     names = [ticker for ticker in names if ticker]
-    resume = str(load_buy_tier_cursor(library_root).get("resume") or "").strip() or None
+    resume = str(load_buy_tier_cursor(library_root, slot=slot).get("resume") or "").strip() or None
     for ticker in resume_name_order(names, resume):
         if ticker in yielded_set:
             continue
@@ -251,7 +266,9 @@ def _continue_catalogue_buy_tier(
             yielded.append(ticker)
             yielded_set.add(ticker)
             state["buy_tier_yielded"] = yielded
-            _remember_buy_tier_cursor(library_root, names, ticker, stay=False, reason="error")
+            _remember_buy_tier_cursor(
+                library_root, names, ticker, stay=False, reason="error", slot=slot
+            )
             continue
         parity = bool(outcome.get("filing_parity"))
         improved = int(outcome.get("improved") or 0)
@@ -276,6 +293,7 @@ def _continue_catalogue_buy_tier(
             ticker,
             stay=stay,
             reason=cursor_reason,
+            slot=slot,
         )
         if targets <= 0:
             continue
@@ -307,11 +325,17 @@ def _remember_buy_tier_cursor(
     *,
     stay: bool,
     reason: str,
+    slot: str,
 ) -> None:
-    """Keep the next slot on this name, or on the name after it."""
+    """Keep this slot on this name, or on the name after it."""
     resume = ticker if stay else next_open_name(names, ticker)
     try:
-        record_buy_tier_cursor(library_root, resume, reason=reason if stay else reason)
+        record_buy_tier_cursor(
+            library_root,
+            resume,
+            reason=reason if stay else reason,
+            slot=slot,
+        )
     except OSError as exc:
         logger.warning("Catalogue buy-tier cursor write failed: %s", exc)
 
@@ -881,6 +905,7 @@ def maintenance_slice(
         payload,
         library_root=library_root,
         deadline_epoch=deadline_epoch,
+        slot=_buy_tier_slot("maintenance"),
     )
 
 
@@ -1164,6 +1189,7 @@ def sprint_slice(
             payload,
             library_root=library_root,
             deadline_epoch=deadline_epoch,
+            slot=_buy_tier_slot("sprint", stream),
         )
 
     def runner(exclude: set[str]) -> dict[str, Any]:
@@ -1199,6 +1225,7 @@ def sprint_slice(
         payload,
         library_root=library_root,
         deadline_epoch=deadline_epoch,
+        slot=_buy_tier_slot("sprint", stream),
     )
 
 
@@ -1341,7 +1368,8 @@ def _catalogue_buy_tier_after_seated(
         }
     names = [str(row.get("t212_ticker") or "") for row in rows]
     names = [ticker for ticker in names if ticker]
-    resume = str(load_buy_tier_cursor(library_root).get("resume") or "").strip() or None
+    slot = _buy_tier_slot("head")
+    resume = str(load_buy_tier_cursor(library_root, slot=slot).get("resume") or "").strip() or None
     ordered = resume_name_order(names, resume)
 
     def run_name(ticker: str, seconds_left: float) -> dict[str, Any]:
@@ -1364,7 +1392,7 @@ def _catalogue_buy_tier_after_seated(
         run_name=run_name,
         budget_seconds=budget_seconds,
     )
-    _store_buy_tier_walk_cursor(library_root, names, walked)
+    _store_buy_tier_walk_cursor(library_root, names, walked, slot=slot)
     return walked
 
 
@@ -1372,8 +1400,10 @@ def _store_buy_tier_walk_cursor(
     library_root: Path,
     names: list[str],
     walked: dict[str, Any],
+    *,
+    slot: str,
 ) -> None:
-    """Persist the name a later slot should pick up."""
+    """Persist the name this slot should pick up. Does not write another slot."""
     visits = [row for row in (walked.get("visits") or []) if isinstance(row, dict)]
     reason = str(walked.get("reason") or "")
     if not visits:
@@ -1383,6 +1413,6 @@ def _store_buy_tier_walk_cursor(
     resume = last if stay else next_open_name(names, last)
     stored_reason = reason if stay else str(visits[-1].get("move_on") or reason)
     try:
-        record_buy_tier_cursor(library_root, resume, reason=stored_reason)
+        record_buy_tier_cursor(library_root, resume, reason=stored_reason, slot=slot)
     except OSError as exc:
         logger.warning("Catalogue buy-tier cursor write failed: %s", exc)

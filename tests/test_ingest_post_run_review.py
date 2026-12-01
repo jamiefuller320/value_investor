@@ -631,6 +631,57 @@ def test_standing_authorisation_accepts_a_batch_above_the_temporary_cap(
     assert "Authorisation items: 0." in findings[0]["summary"]
 
 
+def test_mixed_batch_above_the_temporary_cap_keeps_only_body_lag(tmp_path: Path) -> None:
+    """Above 10, body-lag names are covered and the others stay for a person."""
+    grades = {
+        "asx200:WDS.AX": ("strong_grade_large_body_lag_58", "163/163"),
+        "aex:RAND.AS": ("stale_missing_grade_memo_penetration_10_of_59", "4/4"),
+        "euro_depth:UNA.AS": ("stale_adequate_grade_memo_penetration_1_of_4", "2/5"),
+        "tsx60:OTEX.TO": ("stale_adequate_grade_zero_body_catchup_12", "12/12"),
+        "dax:HEI.DE": ("stale_missing_grade_memo_penetration_9_of_25", "3/3"),
+        "aim:POLR.L": ("stale_adequate_grade_memo_penetration_40_of_50", "53/53"),
+        "sti:A17U.SI": ("stale_adequate_grade_zero_body_catchup_7", "7/7"),
+    }
+    for index in range(4):
+        grades[f"m{index}:T{index}.XX"] = ("strong_grade_large_body_lag_12", "12/12")
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorised"][0]["apply"] == "already_rememoed"
+    assert report["authorised"][0]["names"] == [
+        "asx200:WDS.AX",
+        "tsx60:OTEX.TO",
+        "sti:A17U.SI",
+        "m0:T0.XX",
+        "m1:T1.XX",
+        "m2:T2.XX",
+        "m3:T3.XX",
+    ]
+    left = next(row for row in report["authorisation"] if "left unauthorised" in row["detail"])
+    assert "aex:RAND.AS" in left["detail"]
+    assert "euro_depth:UNA.AS" in left["detail"]
+    assert "dax:HEI.DE" in left["detail"]
+    assert "aim:POLR.L" in left["detail"]
+    assert "WDS.AX" not in left["detail"]
+    assert "above the cap of" not in left["detail"]
+
+
+def test_batch_outside_body_lag_stays_unauthorised(tmp_path: Path) -> None:
+    grades = {
+        f"m{index}:T{index}.XX": ("stale_adequate_grade_memo_penetration_1_of_4", "2/2")
+        for index in range(11)
+    }
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorised"] == []
+    assert any("above the cap of 10" in row["detail"] for row in report["authorisation"])
+
+
 def test_same_batch_still_asks_without_the_authorisation(tmp_path: Path) -> None:
     report = _review_admitted(
         tmp_path,
