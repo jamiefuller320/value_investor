@@ -195,13 +195,15 @@ def _generate(
     )
 
 
-def test_challenger_is_strongest_configured_grok() -> None:
+def test_frozen_challenger_stays_grok_46_while_strongest_is_grok_47() -> None:
     assert mmc.CHALLENGER_MODEL == "grok-4.6"
+    assert mmc.strongest_configured_grok() == "grok-4.7"
     assert (
         mmc.strongest_configured_grok({"grok-4.5": 1, "grok-4.10": 1, "grok-4.6": 1}) == "grok-4.10"
     )
     assert mmc.estimated_memo_usd(mmc.INCUMBENT_MODEL) == 0.40
     assert mmc.estimated_memo_usd("grok-4.6") == 1.04
+    assert mmc.estimated_memo_usd("grok-4.7") == 1.04
     assert mmc.estimated_total_usd(12, ("composer-2.5", "grok-4.6")) == 17.28 <= mmc.BUDGET_CAP_USD
 
 
@@ -437,9 +439,12 @@ def test_workflow_and_email_exclusion() -> None:
     assert "generate --apply --if-due" in wf and "decide --apply" in wf
     assert "judge --apply --if-due" in wf and "- judge" in wf
     assert "docs/data/memo_model_comparison/ratings.json" in wf
+    assert "decide_grok47" in wf
+    assert "docs/data/memo_model_comparison_grok47/ratings.json" in wf
     assert "strategy_book_memo" not in wf
     email = Path(".github/workflows/email-report.yml").read_text()
     assert "docs/data/memo_model_comparison/" in email
+    assert "docs/data/memo_model_comparison_grok47/" in email
 
 
 def _git(cwd: Path, *args: str) -> None:

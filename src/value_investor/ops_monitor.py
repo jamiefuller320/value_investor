@@ -2862,12 +2862,13 @@ def check_memo_model_comparison(
 ) -> list[OpsFinding]:
     """Observe-only memo model comparisons: generation, blind owner review, decision.
 
-    Reads ``docs/data/memo_model_comparison/`` and the shadow-pair comparison
-    ``docs/data/memo_model_comparison_shadow/`` (both written by
+    Reads ``docs/data/memo_model_comparison/``, the shadow-pair comparison
+    ``docs/data/memo_model_comparison_shadow/``, and the grok-4.7 comparison
+    ``docs/data/memo_model_comparison_grok47/`` (all written by
     ``memo-model-comparison.yml``); never writes them and never calls a model.
     See docs/ops/memo-model-comparison.md.
     """
-    from value_investor import memo_shadow_comparison
+    from value_investor import memo_grok47_comparison, memo_shadow_comparison
     from value_investor.memo_model_comparison import TITLE_FAILED, findings
 
     root = Path(repo_root) if repo_root is not None else Path()
@@ -2879,6 +2880,11 @@ def check_memo_model_comparison(
         rows += memo_shadow_comparison.findings(root, now)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         title = memo_shadow_comparison.TITLE_PREFIX + "memo model comparison failed"
+        rows.append({"severity": "warn", "title": title, "summary": str(exc)})
+    try:
+        rows += memo_grok47_comparison.findings(root, now)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        title = memo_grok47_comparison.TITLE_PREFIX + "memo model comparison failed"
         rows.append({"severity": "warn", "title": title, "summary": str(exc)})
     return [
         OpsFinding(

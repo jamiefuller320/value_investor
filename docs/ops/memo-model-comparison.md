@@ -16,7 +16,7 @@
 | Challenger | `grok-4.6`, the strongest `grok-*` with a rate in `agent_model_policy.MODEL_API_RATES` | 1.04 (0.40 scaled by list rates, `model_ab.estimate_model_memo_usd`) |
 | Judge (rule v2) | `gpt-5.6-luna` (OpenAI family) | 0.94 per judge call, same scaling |
 
-**Runtime check (2026-11-10).** `Cursor.models.list` with the `CURSOR_API_KEY_V2` key listed `composer-2.5`, `grok-4.5`, `grok-4.6` and a newer `grok-4.7`. `grok-4.7` has no rate in `agent_model_policy`, so it is not the challenger here (queued as L701). The legacy `CURSOR_API_KEY` in the agent VM was rejected ("Invalid User API Key"). The workflow uses `CURSOR_API_KEY_V2` first, as memo-backfill does. Each generation run re-lists the models and fails closed, with no model call, if either id is missing. The ids it saw are stored in `status.json` → `runtime_models`.
+**Runtime check (2026-11-10).** `Cursor.models.list` with the `CURSOR_API_KEY_V2` key listed `composer-2.5`, `grok-4.5`, `grok-4.6` and a newer `grok-4.7`. `grok-4.7` had no rate in `agent_model_policy` then, so it is not the challenger here. The rate was added on 2026-12-01 for the separate [grok-4.7 comparison](#grok-47-comparison-l701) (L701). This comparison's challenger stays `grok-4.6`, pinned in code so the new rate cannot retarget it. The legacy `CURSOR_API_KEY` in the agent VM was rejected ("Invalid User API Key"). The workflow uses `CURSOR_API_KEY_V2` first, as memo-backfill does. Each generation run re-lists the models and fails closed, with no model call, if either id is missing. The ids it saw are stored in `status.json` → `runtime_models`.
 
 ## Amendment: rule v2 (2026-11-10)
 
@@ -298,4 +298,24 @@ Memos written before 2026-11-29 have no stored text, so they are not eligible. A
 - The names are real strategy-book signals, not a selection rule, so gate-flagged contrast names appear only if the book signalled them.
 - No memo is generated or paid for here; the judge is the only spend.
 
-**Runs.** `memo-model-comparison.yml` runs `ftse-memo-shadow-comparison import --if-due` and then `judge --if-due` on its weekday slot. Both write only `docs/data/memo_model_comparison_shadow/`. The owner rates its `review.md` sample (human task `adhoc-memo-shadow-comparison-blind-review`), commits `ratings.json`, then runs `gh workflow run memo-model-comparison.yml -f action=decide_shadow`. A `switch` needs the same owner approval and registration row as the first comparison. Otherwise `composer-2.5` stays. L701 (a grok-4.7 challenger) waits for this decision.
+**Runs.** `memo-model-comparison.yml` runs `ftse-memo-shadow-comparison import --if-due` and then `judge --if-due` on its weekday slot. Both write only `docs/data/memo_model_comparison_shadow/`. The owner rates its `review.md` sample (human task `adhoc-memo-shadow-comparison-blind-review`), commits `ratings.json`, then runs `gh workflow run memo-model-comparison.yml -f action=decide_shadow`. A `switch` needs the same owner approval and registration row as the first comparison. Otherwise `composer-2.5` stays. This run stays on `grok-4.6`. The grok-4.7 comparison (L701) is separate and uses the same 12 names; see [Grok-4.7 comparison (L701)](#grok-47-comparison-l701).
+
+## Grok-4.7 comparison (L701)
+
+**Owner, 2026-12-01:** start the comparison L701 already specified. Do not start the wider comparison (L702). Do not change this comparison's challenger or the shadow run's challenger.
+
+`ftse-memo-grok47-comparison declare` writes `docs/data/memo_model_comparison_grok47/manifest.json` before any grok-4.7 memo exists. It copies the 12 names frozen on 2026-11-10. It does not re-select them and it does not scale the thresholds. The decision rule is rule v2, the same checks as the first comparison (at least 10 of 12 complete, challenger preferred on at least 8, incumbent on at most 3, calibration sample of at least 4). The first comparison's judge was not trusted (`judge_trusted: false`), so this run uses its own judge and its own calibration sample. It does not reuse those scores.
+
+| Role | Model | Estimated $ per memo |
+|------|-------|----------------------|
+| Incumbent | `composer-2.5` | 0.40 |
+| Challenger | `grok-4.7` | 1.04 (base list rate, same scaling as `grok-4.6`) |
+| Judge | `gpt-5.6-luna` | 0.94 per judge call |
+
+**Rate (owner, 2026-12-01).** $2 input, $0.50 cache read, $6 output per million tokens. Fast mode or a 500k-token context is double. Fast and a 500k context together is triple. The comparison calls the base id `grok-4.7` and prices the pre-call estimate from the base input and output ($2 and $6), the same way the first comparison priced `grok-4.6`. It does not request fast mode. A call whose context reaches 500k tokens, or that is served as fast, is charged at the multiplier; the $22 memo cap still stops the run when the estimate would cross it. Cache read is on the rate card (`grok_47_usd`). The pre-call estimate has no cache share, so it does not assume one.
+
+**Budget.** Same caps as the first comparison: memos $22 (estimate 12 × ($0.40 + $1.04) = $17.28), judge $28 (estimate $22.56), total cap $50. The same `weekly_ops` reserve applies. Observe-only. `influences_live` is false.
+
+**Runs.** The weekday slot of `memo-model-comparison.yml` runs `ftse-memo-grok47-comparison generate --apply --if-due` and then `judge --apply --if-due` after the grok-4.6 runs. Both write only `docs/data/memo_model_comparison_grok47/`. The owner rates its `review.md` sample (human task `adhoc-memo-grok47-comparison-blind-review`), commits `ratings.json`, then runs `gh workflow run memo-model-comparison.yml -f action=decide_grok47`. A switch needs the same owner approval and an `operational_switches` row. Otherwise `composer-2.5` stays.
+
+Ops-monitor reports this store through `check_memo_model_comparison` with the prefix **Grok-4.7** (for example **Grok-4.7 memo model comparison awaiting generation**). Every finding is `auto_fixable=false`.

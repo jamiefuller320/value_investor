@@ -30,10 +30,23 @@ MODEL_API_RATES: dict[str, tuple[float, float]] = {
     "glm-5.2": (1.40, 4.40),
     "grok-4.5": (2.00, 6.00),
     "grok-4.6": (2.00, 6.00),
+    # Base list price. Cache read and the fast / 500k multipliers are
+    # GROK_47_* below; this tuple is the input and output the memo estimate uses.
+    "grok-4.7": (2.00, 6.00),
 }
 
+# Owner rate for grok-4.7 (2026-12-01), US dollars per million tokens.
+# Fast mode or a 500k-token context is double; fast and 500k together is triple.
+GROK_47_MODEL_ID = "grok-4.7"
+GROK_47_INPUT_PER_M = 2.00
+GROK_47_CACHE_READ_PER_M = 0.50
+GROK_47_OUTPUT_PER_M = 6.00
+GROK_47_FAST_OR_LONG_MULTIPLIER = 2.0
+GROK_47_FAST_AND_LONG_MULTIPLIER = 3.0
+GROK_47_LONG_CONTEXT_TOKENS = 500_000
+
 # Draw from the generous first-party pool on individual plans (prefer for subscription budget).
-FIRST_PARTY_MODEL_IDS = frozenset({"default", "composer-2.5", "grok-4.5", "grok-4.6"})
+FIRST_PARTY_MODEL_IDS = frozenset({"default", "composer-2.5", "grok-4.5", "grok-4.6", "grok-4.7"})
 
 DEFAULT_POLICY_PATH = Path("docs/data/library/policy.json")
 DEFAULT_PLAN_MONTHLY_USD = 20.0  # Cursor Pro subscription (included pool metadata)
@@ -100,6 +113,38 @@ class ModelPick:
             "pool": self.pool,
             "reason": self.reason,
         }
+
+
+def grok_47_rate_multiplier(*, fast: bool = False, context_tokens: int = 0) -> float:
+    """1 on the base rate, 2 for fast or a 500k context, 3 when both apply."""
+    long_context = context_tokens >= GROK_47_LONG_CONTEXT_TOKENS
+    if fast and long_context:
+        return GROK_47_FAST_AND_LONG_MULTIPLIER
+    if fast or long_context:
+        return GROK_47_FAST_OR_LONG_MULTIPLIER
+    return 1.0
+
+
+def grok_47_usd(
+    *,
+    input_tokens: int = 0,
+    cache_read_tokens: int = 0,
+    output_tokens: int = 0,
+    fast: bool = False,
+    context_tokens: int = 0,
+) -> float:
+    """Price one grok-4.7 call from the owner rate card."""
+    multiplier = grok_47_rate_multiplier(fast=fast, context_tokens=context_tokens)
+    dollars = (
+        (
+            input_tokens * GROK_47_INPUT_PER_M
+            + cache_read_tokens * GROK_47_CACHE_READ_PER_M
+            + output_tokens * GROK_47_OUTPUT_PER_M
+        )
+        * multiplier
+        / 1_000_000
+    )
+    return round(dollars, 6)
 
 
 def _rate_score(input_per_m: float, output_per_m: float) -> float:

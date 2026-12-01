@@ -1,12 +1,16 @@
 """Side-by-side memo model comparison (owner, 2026-11-10). Observe-only.
 
-Incumbent ``composer-2.5`` against the strongest Grok configured in
-``agent_model_policy`` on a fixed set of names. Both memos for a name read one
-frozen copy of that name's research sources, the same production prompt (plus
-one comparison appendix asking for checkable evidence), and the same as-of
-date. Everything is written under ``docs/data/memo_model_comparison/``. Nothing
-here writes the research store, the memo log, the strategy book or any
-decision path, and the strategy-book memo job is not imported for its runner.
+Incumbent ``composer-2.5`` against ``grok-4.6`` on a fixed set of names.
+``grok-4.6`` is pinned: it was the strongest configured Grok when this
+comparison was declared. ``strongest_configured_grok()`` now returns
+``grok-4.7``, which the separate L701 comparison uses
+(``memo_grok47_comparison``). This constant must not follow that pick: the
+L702 shadow run stays on ``grok-4.6``. Both memos for a name read one frozen
+copy of that name's research sources, the same production prompt (plus one
+comparison appendix asking for checkable evidence), and the same as-of date.
+Everything is written under ``docs/data/memo_model_comparison/``. Nothing here
+writes the research store, the memo log, the strategy book or any decision
+path, and the strategy-book memo job is not imported for its runner.
 
 Rule v2 (owner, 2026-11-10, amended before any memo existed): a judge from a
 third model family scores every pair blind in both orders, and the owner rates
@@ -175,7 +179,11 @@ def strongest_configured_grok(rates: dict[str, Any] | None = None) -> str:
     return max(ids, key=_grok_version)
 
 
-CHALLENGER_MODEL = strongest_configured_grok()
+# Pinned to the decided 2026-11 comparison and the L702 shadow run.
+# Owner, 2026-11-29: grok-4.6 stays the challenger for that run.
+# grok-4.7 is the L701 comparison; strongest_configured_grok() picks it
+# once it has a rate, and must not retarget this constant.
+CHALLENGER_MODEL = "grok-4.6"
 
 
 def estimated_memo_usd(model_id: str) -> float:
@@ -191,6 +199,12 @@ def estimated_total_usd(names: int, models: tuple[str, str]) -> float:
 def estimated_judge_usd(names: int, judge: str = JUDGE_MODEL) -> float:
     """One judge call per order per pair, each priced like one memo on that model."""
     return round(names * len(JUDGE_ORDERS) * estimated_memo_usd(judge), 2)
+
+
+def memo_cap_usd(manifest: dict[str, Any]) -> float:
+    """The manifest's declared memo cap, else the first comparison's."""
+    declared = (manifest.get("budget") or {}).get("cap_usd")
+    return float(declared) if declared is not None else BUDGET_CAP_USD
 
 
 def model_family(model_id: str) -> str:
@@ -592,12 +606,17 @@ def snapshot_digest(dest: Path) -> dict[str, Any]:
     return {"sha256": digest.hexdigest(), "files": files, "filing_bodies": bodies}
 
 
-def blind_labels(comparison_id: str, slug: str) -> dict[str, str]:
-    """Deterministic, per-name coin flip for which model is memo A."""
+def blind_labels(
+    comparison_id: str, slug: str, models: tuple[str, str] | None = None
+) -> dict[str, str]:
+    """Deterministic, per-name coin flip for which model is memo A.
+
+    ``models`` is ``(incumbent, challenger)``. The first comparison passes its
+    frozen pair from the manifest so a later rate cannot relabel it.
+    """
+    incumbent, challenger = models or (INCUMBENT_MODEL, CHALLENGER_MODEL)
     flip = int(hashlib.sha256(f"{comparison_id}|{slug}".encode()).hexdigest(), 16) % 2
-    first, second = (
-        (INCUMBENT_MODEL, CHALLENGER_MODEL) if flip == 0 else (CHALLENGER_MODEL, INCUMBENT_MODEL)
-    )
+    first, second = (incumbent, challenger) if flip == 0 else (challenger, incumbent)
     return {"A": first, "B": second}
 
 
@@ -758,6 +777,7 @@ def default_runner(
     cwd: str,
     as_of_date: str,
     capture: dict[str, Any],
+    job: str = "memo_model_comparison",
 ) -> Any:
     from value_investor.research.agent import run_initial_research_agent
 
@@ -767,7 +787,7 @@ def default_runner(
         api_key=api_key,
         model=model,
         cwd=cwd,
-        job="memo_model_comparison",
+        job=job,
         pool=SPEND_POOL_WEEKLY_OPS,
         as_of_date=as_of_date,
         prompt_appendix=COMPARISON_APPENDIX,
@@ -848,15 +868,20 @@ def run_generation(
     list_models: Callable[[], list[str]] | None = None,
     budget_status: Callable[[], dict[str, Any]] | None = None,
     record_spend: Callable[[float], Any] | None = None,
+    store_rel: Path | None = None,
+    work_rel: Path | None = None,
+    job: str = "memo_model_comparison",
+    cap_usd: float | None = None,
 ) -> dict[str, Any]:
     """Generate the missing memos for every manifest name; idempotent on rerun."""
     root = Path(repo_root)
-    store = store_dir(root)
+    store = store_dir(root, store_rel)
     manifest = load_json(store / "manifest.json")
     if manifest is None:
         raise FileNotFoundError(f"{store / 'manifest.json'} missing; run select first")
     moment = now or datetime.now(UTC)
-    status = load_json(store / "status.json") or _initial_status(manifest, moment)
+    cap = BUDGET_CAP_USD if cap_usd is None else float(cap_usd)
+    status = load_json(store / "status.json") or _initial_status(manifest, moment, cap)
     status["generated_at"] = moment.isoformat()
     status["last_run_at"] = moment.isoformat()
     status["errors"] = []
@@ -885,7 +910,7 @@ def run_generation(
         status["errors"].append(f"model not available to this key: {', '.join(missing)}")
         return _persist_status(store, status)
 
-    call = runner or default_runner
+    call = runner or (lambda **kwargs: default_runner(job=job, **kwargs))
     budget = budget_status or (
         lambda: weekly_ops_budget_status(estimated_memo_usd=INCUMBENT_MEMO_USD)
     )
@@ -898,16 +923,22 @@ def run_generation(
         "names": {},
     }
     budget_stop: dict[str, str] | None = None
+    pair_models = (
+        str(manifest["models"]["incumbent"]),
+        str(manifest["models"]["challenger"]),
+    )
 
     for entry in manifest["names"]:
         slug = entry["slug"]
-        labels = key["names"].setdefault(slug, blind_labels(manifest["comparison_id"], slug))
+        labels = key["names"].setdefault(
+            slug, blind_labels(str(manifest["comparison_id"]), slug, pair_models)
+        )
         pair = status["pairs"].setdefault(slug, {"memos": {}, "attempts": {}})
         if _pair_done(pair) or _pair_exhausted(pair):
             continue
         if budget_stop:
             continue
-        snap_dir = work_dir(root) / slug / "sources"
+        snap_dir = work_dir(root, work_rel) / slug / "sources"
         source = _sources_for(entry, root)
         inputs = snapshot_sources(source, snap_dir)
         commit = sources_commit(root, source)
@@ -930,10 +961,10 @@ def run_generation(
             model = labels[label]
             estimate = estimated_memo_usd(model)
             spent = float(status["spend"]["estimated_usd"])
-            if spent + estimate > BUDGET_CAP_USD:
+            if spent + estimate > cap:
                 budget_stop = {
                     "kind": "cap",
-                    "detail": f"comparison cap ${BUDGET_CAP_USD:.2f} reached at ${spent:.2f}",
+                    "detail": f"comparison cap ${cap:.2f} reached at ${spent:.2f}",
                 }
                 break
             remaining = float((budget() or {}).get("remaining_weekly_ops_usd") or 0.0)
@@ -1037,7 +1068,9 @@ def _pair_exhausted(pair: dict[str, Any]) -> bool:
     )
 
 
-def _initial_status(manifest: dict[str, Any], moment: datetime) -> dict[str, Any]:
+def _initial_status(
+    manifest: dict[str, Any], moment: datetime, cap_usd: float | None = None
+) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "comparison_id": manifest["comparison_id"],
@@ -1046,7 +1079,11 @@ def _initial_status(manifest: dict[str, Any], moment: datetime) -> dict[str, Any
         "names": len(manifest["names"]),
         "pairs": {},
         "prompt_sha256": {},
-        "spend": {"estimated_usd": 0.0, "memos_called": 0, "cap_usd": BUDGET_CAP_USD},
+        "spend": {
+            "estimated_usd": 0.0,
+            "memos_called": 0,
+            "cap_usd": BUDGET_CAP_USD if cap_usd is None else cap_usd,
+        },
         "errors": [],
         "observe_only": True,
         "influences_live": False,
@@ -2229,9 +2266,9 @@ def json_dumps(payload: Any) -> str:
     return json.dumps(payload, indent=2, sort_keys=True, default=str)
 
 
-def due_for_generation(repo_root: Path) -> bool:
+def due_for_generation(repo_root: Path, store_rel: Path | None = None) -> bool:
     """True while some pair still has attempts left and no budget stop is recorded."""
-    store = store_dir(Path(repo_root))
+    store = store_dir(Path(repo_root), store_rel)
     manifest = load_json(store / "manifest.json")
     if manifest is None:
         return False
