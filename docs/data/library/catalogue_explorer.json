@@ -8163,28 +8163,10 @@
     "CRWCL_EQ",
     "CSFSL_EQ",
     "CSSGL_EQ",
-    "CTAIL_EQ"
+    "CTAIL_EQ",
+    "CTAL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CLAl_EQ",
-      "venue": "LSE",
-      "yahoo": "CLA.L",
-      "isin": "AU000000CLA6",
-      "name": "CLA",
-      "seconds": 0.839,
-      "outcome": "miss",
-      "at": "2026-12-01T12:24:42.591445+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.839
-      },
-      "screen_seconds": 0.839,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CLDNl_EQ",
       "venue": "LSE",
@@ -8925,6 +8907,25 @@
       },
       "screen_seconds": 0.649,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CTAl_EQ",
+      "venue": "LSE",
+      "yahoo": "CTA.L",
+      "isin": "GB00BMHYGR77",
+      "name": "CTA",
+      "seconds": 0.696,
+      "outcome": "miss",
+      "at": "2026-12-01T12:44:39.302308+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.696
+      },
+      "screen_seconds": 0.696,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98950,43 +98951,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:44:17.554298+00:00"
+    },
+    {
+      "t212_ticker": "CTAl_EQ",
+      "yahoo": "CTA.L",
+      "name": "CTA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:44:39.302308+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CTAIl_EQ",
+    "t212_ticker": "CTAl_EQ",
     "venue": "LSE",
-    "yahoo": "CTAI.L",
-    "isin": "GB00BN7DVG54",
-    "name": "CTAI",
-    "seconds": 0.649,
+    "yahoo": "CTA.L",
+    "isin": "GB00BMHYGR77",
+    "name": "CTA",
+    "seconds": 0.696,
     "outcome": "miss",
-    "at": "2026-12-01T12:44:31.490168+00:00",
+    "at": "2026-12-01T12:44:39.302308+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.649
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.696
     },
-    "screen_seconds": 0.649,
-    "signal": "avoid"
+    "screen_seconds": 0.696,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CTAl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:44:31.490168+00:00",
+  "updated_at": "2026-12-01T12:44:39.302308+00:00",
   "totals": {
-    "screened": 8162,
+    "screened": 8163,
     "signals": {
-      "buy": 2116,
+      "buy": 2117,
       "avoid": 1665,
       "hold": 1549,
       "insufficient_data": 2791,
       "strong_buy": 41
     },
-    "signals_n": 8162,
-    "screen_seconds_sum": 126904.46100000055,
-    "screen_seconds_n": 8162,
+    "signals_n": 8163,
+    "screen_seconds_sum": 126905.15700000054,
+    "screen_seconds_n": 8163,
     "outcomes": {
-      "miss": 4342,
+      "miss": 4343,
       "saved": 3820
     }
   },
