@@ -8076,28 +8076,10 @@
     "BVCL_EQ",
     "BVTL_EQ",
     "BVXPL_EQ",
-    "BVXL_EQ"
+    "BVXL_EQ",
+    "BSRT_US_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BLVNl_EQ",
-      "venue": "LSE",
-      "yahoo": "BLVN.L",
-      "isin": "GB00B04PYL99",
-      "name": "BLVN",
-      "seconds": 85.812,
-      "outcome": "miss",
-      "at": "2026-11-28T19:40:38.174875+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.812
-      },
-      "screen_seconds": 85.812,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BMDl_EQ",
       "venue": "LSE",
@@ -8838,6 +8820,25 @@
       },
       "screen_seconds": 85.275,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BSRT_US_EQ",
+      "venue": "US",
+      "yahoo": "BSRT",
+      "isin": "CA05585D1033",
+      "name": "BSRT",
+      "seconds": 2.958,
+      "outcome": "saved",
+      "at": "2026-12-01T11:59:59.249661+00:00",
+      "rows": 4,
+      "screen": {
+        "signal": "hold",
+        "fits": false,
+        "data_quality_score": 1.0,
+        "seconds": 0.825
+      },
+      "screen_seconds": 0.825,
+      "signal": "hold"
     }
   ],
   "handoffs": [
@@ -98738,43 +98739,68 @@
     }
   ],
   "last": {
-    "t212_ticker": "BVXl_EQ",
-    "venue": "LSE",
-    "yahoo": "BVX.L",
-    "isin": "GB00BNXH3K91",
-    "name": "BVX",
-    "seconds": 85.275,
-    "outcome": "miss",
-    "at": "2026-11-28T19:59:57.281647+00:00",
-    "rows": 0,
-    "filings": [],
+    "t212_ticker": "BSRT_US_EQ",
+    "venue": "US",
+    "yahoo": "BSRT",
+    "isin": "CA05585D1033",
+    "name": "BSRT",
+    "seconds": 2.958,
+    "outcome": "saved",
+    "at": "2026-12-01T11:59:59.249661+00:00",
+    "rows": 4,
+    "filings": [
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000012/form6-kxpressreleasexnovema.htm",
+        "has_body": false
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000009/a3q26-form6xk.htm",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000006/form6-kxnoticeofchangeofau.htm",
+        "has_body": false
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000004/form6k-pressreleasexoctobe.htm",
+        "has_body": false
+      }
+    ],
     "screen": {
-      "signal": "insufficient_data",
+      "signal": "hold",
       "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.275
+      "data_quality_score": 1.0,
+      "seconds": 0.825
     },
-    "screen_seconds": 85.275,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.825,
+    "signal": "hold"
   },
-  "updated_at": "2026-12-01T11:59:46.311894+00:00",
+  "updated_at": "2026-12-01T11:59:59.249661+00:00",
   "totals": {
-    "screened": 8075,
+    "screened": 8076,
     "signals": {
       "buy": 2100,
       "avoid": 1630,
-      "hold": 1539,
+      "hold": 1540,
       "insufficient_data": 2765,
       "strong_buy": 41
     },
-    "signals_n": 8075,
-    "screen_seconds_sum": 124905.86400000048,
-    "screen_seconds_n": 8075,
+    "signals_n": 8076,
+    "screen_seconds_sum": 124906.68900000048,
+    "screen_seconds_n": 8076,
     "outcomes": {
       "miss": 4258,
-      "saved": 3817
+      "saved": 3818
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
-  "skipped_held": 1636
+  "skipped_held": 1638
 }
