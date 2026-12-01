@@ -8373,28 +8373,10 @@
     "IATL_EQ",
     "IBSTL_EQ",
     "IBSUL_EQ",
-    "IBTL_EQ"
+    "IBTL_EQ",
+    "ICGTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GWMOl_EQ",
-      "venue": "LSE",
-      "yahoo": "GWMO.L",
-      "isin": "IE000T78CHJ8",
-      "name": "GWMO",
-      "seconds": 0.835,
-      "outcome": "miss",
-      "at": "2026-12-01T14:13:59.527092+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.835
-      },
-      "screen_seconds": 0.835,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GYGl_EQ",
       "venue": "LSE",
@@ -9134,6 +9116,25 @@
         "seconds": 1.067
       },
       "screen_seconds": 1.067,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "ICGTl_EQ",
+      "venue": "LSE",
+      "yahoo": "ICGT.L",
+      "isin": "GB0003292009",
+      "name": "ICGT",
+      "seconds": 1.12,
+      "outcome": "miss",
+      "at": "2026-12-01T18:04:11.150932+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.12
+      },
+      "screen_seconds": 1.12,
       "signal": "buy"
     }
   ],
@@ -101326,48 +101327,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:04:01.738453+00:00"
+    },
+    {
+      "t212_ticker": "ICGTl_EQ",
+      "yahoo": "ICGT.L",
+      "name": "ICGT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:04:11.150932+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "IBTl_EQ",
+    "t212_ticker": "ICGTl_EQ",
     "venue": "LSE",
-    "yahoo": "IBT.L",
-    "isin": "GB0004559349",
-    "name": "IBT",
-    "seconds": 1.067,
+    "yahoo": "ICGT.L",
+    "isin": "GB0003292009",
+    "name": "ICGT",
+    "seconds": 1.12,
     "outcome": "miss",
-    "at": "2026-12-01T18:04:01.738453+00:00",
+    "at": "2026-12-01T18:04:11.150932+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
-      "data_quality_score": 0.5,
-      "seconds": 1.067
+      "data_quality_score": 0.55,
+      "seconds": 1.12
     },
-    "screen_seconds": 1.067,
+    "screen_seconds": 1.12,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "IBTl_EQ"
+      "t212_ticker": "ICGTl_EQ"
     }
   },
-  "updated_at": "2026-12-01T18:04:01.738453+00:00",
+  "updated_at": "2026-12-01T18:04:11.150932+00:00",
   "totals": {
-    "screened": 8372,
+    "screened": 8373,
     "signals": {
-      "buy": 2163,
+      "buy": 2164,
       "avoid": 1734,
       "hold": 1585,
       "insufficient_data": 2849,
       "strong_buy": 41
     },
-    "signals_n": 8372,
-    "screen_seconds_sum": 131124.43700000056,
-    "screen_seconds_n": 8372,
+    "signals_n": 8373,
+    "screen_seconds_sum": 131125.55700000055,
+    "screen_seconds_n": 8373,
     "outcomes": {
-      "miss": 4552,
+      "miss": 4553,
       "saved": 3820
     }
   },
