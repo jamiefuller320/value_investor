@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T01:41:38.776273+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-01T17:54:00.512902+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Oct Q3 flows and Standard Life proceeds still support the buy screen on value and capital optionality; thin post-period news leaves group outflows and dividend/FCF cover unresolved.
-RiskTags: regulatory, cyclical, competitive, pension, leverage, other
+Rationale: Q3 flows and Standard Life proceeds still support the buy screen; 1 Dec Arriva DB sponsorship adds pension/AUM optionality but group outflows, surplus economics and dividend/FCF cover remain unresolved in filings.
+RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
 
@@ -38,3 +38,8 @@ Subsequent coverage is mostly syndicated Kalkine/Yahoo on flows and the placing�
 No interim, trading update or accounts since the 21 Oct 2026 Q3 AUMA & flows RNS; latest material indexed filing unchanged.  
 2 Nov RNS: routine share-plan issue and total voting rights; 26–30 Oct director/PDMR notices only.  
 Press (30 Oct) on Scottish Widows/IP Group venture LTAF mandate—no new primary disclosure on flows, leverage or dividend cover.
+
+### 2026-12-01T17:54:00.512902+00:00
+No trading update or accounts since the 21 Oct 2026 Q3 AUMA & flows RNS; substantive new RNS is 26 Nov chair/governance (Magnusson chair from 1 Dec) and 1 Dec Arriva DB sponsorship (~£0.7bn assets, c.14k members).  
+1 Dec share-plan and total voting rights; 24 Nov holdings notice only—routine beside the Arriva announcement.  
+Nov press is syndicated Kalkine/Yahoo on interactive investor momentum, cost focus and earnings-valuation debate; no fresh primary disclosure on flows, leverage or dividend cover.

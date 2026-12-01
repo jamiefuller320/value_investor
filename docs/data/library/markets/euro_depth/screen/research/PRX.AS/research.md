@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 27 · Updated 2026-11-30T22:01:13.566781+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-01T18:37:44.465614+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Research still weakens the buy: empty 30 Nov news batch; filings unchanged; 25 Nov H1 profit and cash-flow headlines persist; Yahoo quarterly cash flow empty, so screen TTM FCF stays unverified.
+Rationale: Research still weakens the buy: repurchase headline only; filings unchanged; 25 Nov H1 profit and cash-flow themes persist; Yahoo quarterly cash flow empty, so screen TTM FCF stays unverified.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -143,3 +143,8 @@ Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencen
 No new articles in the 30 Nov 22:01 incremental batch since the 18:18 refresh.  
 Filings index unchanged on re-fetch; no new filing bodies in the pack.  
 Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit, cash-flow and Tencent-disposal headlines remain the latest flow.
+
+### 2026-12-01T18:37:44.465614+00:00
+The 1 Dec batch adds a TipRanks headline on an updated open-ended share repurchase programme; terms and amounts are not in the pack.  
+One ASX Prodigy Gold piece matched the `PRX` query only; the filings index is unchanged on re-fetch.  
+Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 profit and cash-flow headlines remain the latest substantive flow.

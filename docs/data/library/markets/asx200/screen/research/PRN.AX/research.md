@@ -1,6 +1,6 @@
 # Perenti Limited (PRN.AX) — Research memo
 
-_Version 21 · Updated 2026-11-30T22:12:47.880777+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-01T18:51:45.752088+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.60
-Rationale: Research partly confirms buy: no new disclosures since last refresh; zero passed models and unverified TTM FCF still cap conviction.
-RiskTags: cyclical, customer_concentration, leverage, accounting, competitive, other
+Rationale: Research partly confirms buy: syndicated 1 Dec pieces cite CFO transition and cash flow vs price, but zero passed models and unverified TTM FCF still cap conviction.
+RiskTags: cyclical, customer_concentration, leverage, accounting, competitive, key_person, other
 
 ## Weekly updates
 
@@ -112,4 +112,9 @@ No new ASX filing bodies with accounts in this pack.
 ### 2026-11-30T22:12:47.880777+00:00
 No material change: the news batch since the prior refresh (after 18:31 UTC on 30 Nov) is empty.  
 Buy screen, Geita backlog narrative, zero passed models, and empty Yahoo quarterly cashflow are unchanged.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-01T18:51:45.752088+00:00
+Syndicated Yahoo (1 Dec) revisits valuation versus cash flow and cites an upcoming CFO transition; Kalkine (1 Dec) reframes the mining-services strategy—neither adds verified contract terms.  
+Buy screen unchanged with zero passed models; Yahoo quarterly cashflow still empty so screen TTM FCF remains unverified.  
 No new ASX filing bodies with accounts in this pack.

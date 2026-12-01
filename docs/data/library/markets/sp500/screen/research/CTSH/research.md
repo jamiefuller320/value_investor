@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 23 · Updated 2026-11-30T21:41:39.295064+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-01T18:02:31.755902+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 revenue about $5.66bn and quarter FCF $925m still support the strong buy screen; latest news is director dividend-equivalent flow only, with Capital IQ talks still unconfirmed in filings.
+Rationale: Q3 revenue near $5.7bn and quarter FCF $925m still support the strong buy screen; empty 01 Dec news adds nothing new and Capital IQ talks remain unconfirmed in filings.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -121,5 +121,10 @@ Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 
 ### 2026-11-30T21:41:39.295064+00:00
 The 30 Nov 21:41 batch since the 17:57 refresh adds six Stock Titan headlines on director dividend equivalents and unit vesting—routine governance flow, not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-01T18:02:31.755902+00:00
+The 01 Dec 18:02 news batch since the 30 Nov refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.

@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 21 · Updated 2026-11-30T22:11:48.446068+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-01T18:50:20.820154+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.57
-Rationale: Research partly confirms the strong-buy screen on furnished Q4 growth and buybacks, but absent a Q4 periodic filing and with margin, inventory and leverage still prominent, conviction stays below the screen.
+Rationale: Headlines add Nvidia partnerships and capital-return recaps, partly confirming the screen, but with no Q4 periodic filing and margin, inventory and leverage risks unchanged, conviction stays below strong buy.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -113,3 +113,8 @@ No new SEC items since the 23 November 8-K; periodic reports in the supplied set
 Since the afternoon refresh, the news batch adds only sector-wide AI-chip commentary (Huang testimony preview), with no HPE-specific headlines.
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
 The furnished post-Q4 debate—beat-and-raise and buybacks versus margin, inventory and working-capital worries—is unchanged.
+
+### 2026-12-01T18:50:20.820154+00:00
+1 December headlines mix post-Q4 trading recaps, Nvidia AI Factory and agentic-AI partnership items, and dividend or buyback pieces echoing the 23 November 8-K.  
+Coverage cites CEO neocloud commentary and December momentum lists; sector pieces note tighter Nvidia export controls affecting server supply chains.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).

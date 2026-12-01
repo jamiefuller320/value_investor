@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T01:48:49.707297+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-01T17:57:43.601051+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: H1 2026 still supports the screen buy on valuation and cash return; since 28 Oct only routine voting rights and third-party commentary appeared, so cyclical, leverage and CEO succession risks are unchanged.
+Confidence: 0.71
+Rationale: Nov trading update supports revenue momentum but guides FY26 underlying EBITDA to the consensus low end on H2 energy costs; research still confirms the screen buy on valuation and ~2.0x leverage, with cyclical risks unchanged.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ H1 2026 interim results remain the latest accounts; post–4 Oct news is third-p
 No indexed RNS since 28 Oct except 30 Oct routine total voting rights.  
 5 Nov news is third-party Yahoo valuation commentary only; no trading update or new accounts.  
 H1 2026 interim results remain the latest disclosure; thesis and risk tags unchanged.
+
+### 2026-12-01T17:57:43.601051+00:00
+19 Nov RNS trading update: ten-month revenue +7% (+5% like-for-like), but FY26 underlying EBITDA expected at the low end of company-compiled consensus (£272m–£286m) after energy-led H2 cost inflation proved hard to recover through pricing.  
+Also indexed since 10 Nov: holdings-in-company (17 Nov), PDMR dividend reinvestment (13 Nov), total voting rights (30 Nov); update notes UK CBAM from 1 Jan 2027.  
+Late-Nov news is third-party Kalkine/Yahoo commentary only.

@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 22 · Updated 2026-11-30T22:05:58.675052+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T18:44:19.103509+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.64
-Rationale: Thin evening batch adds sector AI-storage demand colour only; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; buy screen partly confirmed but customer and accounting risks stay unresolved.
+Confidence: 0.65
+Rationale: 1 Dec press adds memory rally and third-party HDD pricing outlook colour; on-file Q1 FY26 $4.38bn revenue and ~$4.29bn TTM FCF unchanged; buy partly confirmed but cyclical, customer and accounting risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -117,4 +117,9 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K; peer NAN
 ### 2026-11-30T22:05:58.675052+00:00
 The post-refresh batch is thin: one Yahoo sector piece on best data-storage stocks for 2027 and AI-driven demand, not new WDC fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-01T18:44:19.103509+00:00
+Monday’s batch pairs a memory/chip rebound with third-party HDD pricing and FY2027 margin commentary, plus planned insider sales and vesting tax withholdings; Seeking Alpha flags market scepticism versus growth narratives.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; much coverage is peer-led (Seagate, SanDisk).  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

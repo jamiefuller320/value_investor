@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 21 · Updated 2026-11-30T22:07:51.561558+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-01T18:47:00.356089+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: empty evening news batch; refreshed FY26 FCF ($155.5m) trails cash dividends ($159.6m) and screen TTM FCF stays unverified with empty quarterly cash flow.
+Rationale: Research still weakens the buy: 1 Dec news is Kalkine-only; FY26 FCF ($155.5m) trails cash dividends ($159.6m) and screen TTM FCF stays unverified with empty quarterly cash flow.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -111,5 +111,10 @@ No material change versus the prior structured verdict update.
 
 ### 2026-11-30T22:07:51.561558+00:00
 No indexed news in the 30 Nov 22:07 batch since the 18:25 refresh; Santos–Taroom and output-range press remains the latest coverage in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-01T18:47:00.356089+00:00
+The 1 Dec batch adds two Kalkine pieces on Taroom Trough and the share move; no new ASX disclosures in sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 No material change versus the prior structured verdict update.

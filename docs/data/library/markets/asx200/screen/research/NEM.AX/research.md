@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 15 · Updated 2026-11-30T21:57:59.648604+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-01T18:41:23.614796+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Sourced ~$7.3bn filing and ~$10.1bn TTM FCF unchanged; empty 30 Nov evening news and no new ASX bodies leave research neutral on the buy screen.
+Rationale: Steady ~$7.3bn filing and ~$10.1bn TTM FCF support the buy screen; thin 1 Dec press adds no filings, so research stays neutral on conviction.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -83,3 +83,8 @@ Filings index refreshed at 18:14 on 30 Nov with 20 items; no new company-specifi
 News batch since the 30 Nov 18:15 refresh is empty; no new articles in the supplied sources.  
 Buy screen and zero model passes are unchanged; filing ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
 Filings index refreshed at 21:57 on 30 Nov with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-01T18:41:23.614796+00:00
+Since the 30 Nov evening refresh, three items: Kalkine on NEM lagging, a Trefis “what could lift” piece with no usable summary, and generic S&P December-gains headlines (not NEM-specific).  
+Buy screen and zero model passes are unchanged; filing ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed on 1 Dec with 20 items; no new company-specific disclosure in the batch.

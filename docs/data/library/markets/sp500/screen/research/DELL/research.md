@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 27 · Updated 2026-11-30T21:44:06.713404+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-01T18:07:13.256647+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: On-file Q3 8-K still supports ~$132bn backlog, but Capitol Hill AI testimony and export-control headlines add regulatory noise, leaving research neutral on the hold screen.
+Confidence: 0.65
+Rationale: On-file Q3 8-K still backs ~$132bn backlog and raised guidance, but tighter Nvidia export controls and pre-testimony political headlines deepen regulatory noise, leaving research neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -143,3 +143,8 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 The 21:43 UTC batch largely repeats Monday’s ~5–6% rebound and dip-buy headlines citing ~$132bn backlog and raised FY guidance; Jensen Huang Congressional testimony preview adds sector regulatory overhang.  
 On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-01T18:07:13.256647+00:00
+The 01 Dec batch adds a Tuesday rally, AI Data Platform unveiling copy, and repeated dip-buy pieces citing raised FY guidance against a sharply lower share price.  
+Press highlights tighter Nvidia export controls and Trump’s Blackwell-for-China remarks ahead of Jensen Huang’s Congressional testimony, extending south-east Asia shipment-pause themes.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts; screen remains **hold**.

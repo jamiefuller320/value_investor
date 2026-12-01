@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 22 · Updated 2026-11-30T21:56:48.833507+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-01T18:33:39.720287+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: 27 Nov YTD crop/CPO growth and £5m buyback support the buy screen; no RNS since—cyclical CPO and pension/liquidity risks keep accumulate shy of full alignment.
+Rationale: 27 Nov YTD crop/CPO growth and £5m buyback still support the buy screen; only routine 1 Dec voting-rights RNS since—cyclical CPO and pension/liquidity risks keep accumulate shy of full alignment.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -117,4 +117,9 @@ Screen signal is buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumul
 ### 2026-11-30T21:56:48.833507+00:00
 News batch since the 18:13 refresh is empty; no new articles in the supplied sources.  
 Filings fetch at 21:55 UTC shows no RNS after the 27 Nov crop and production update; substantive disclosures are unchanged.  
+Screen signal buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-01T18:33:39.720287+00:00
+News batch since the 30 Nov evening refresh is empty; no new articles in the supplied sources.  
+Filings add 1 Dec “Total Voting Rights” only; last substantive disclosure remains 27 Nov crop and production update.  
 Screen signal buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

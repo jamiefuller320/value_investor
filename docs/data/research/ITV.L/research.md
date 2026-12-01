@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 7 · Updated 2026-12-01T02:37:09.004468+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-01T18:26:14.839537+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: 11 Nov Q3 update (indexed; body missing here) flags softer TV advertising and Q4 guidance via news; PIIN timetable and FCF/dividend gaps unchanged—research weakens near-term buy confirmation, not valuation alone.
+Rationale: Indexed 11 Nov Q3 and bundled news cite softer TV advertising and 5–10% Q4 guide; PIIN timetable and FCF/dividend gaps persist—research weakens near-term buy confirmation, not screen cheapness alone.
 RiskTags: regulatory, cyclical, pension, competitive, leverage, liquidity, governance
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Filing base and FCF/dividend gaps are unchanged; Sky proceeds timing now follows
 11 Nov Q3 trading update is indexed (filing body not in bundle); bundled news cites weaker Q3 TV advertising and a 5–10% Q4 decline guide plus £30m cost actions.  
 CMA colour (1 Dec fetch) unchanged since 4 Nov PIIN—CMA/Ofcom report due 27 Jan 2027.  
 24 Nov interim-dividend DPDMR only; 25–26 Nov news is valuation/ad-demand commentary.
+
+### 2026-12-01T18:26:14.839537+00:00
+No material change since the 1 Dec morning refresh.  
+18:20 news batch is empty; CMA re-fetch confirms PIIN and 27 Jan 2027 reporting deadline unchanged.  
+Q3 trading update remains indexed without a body in the bundle; ad-softness narrative unchanged.
