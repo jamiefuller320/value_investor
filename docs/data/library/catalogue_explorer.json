@@ -8522,28 +8522,10 @@
     "MPALL_EQ",
     "MPLL_EQ",
     "MPOL_EQ",
-    "MRCHL_EQ"
+    "MRCHL_EQ",
+    "MRCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MASTl_EQ",
-      "venue": "LSE",
-      "yahoo": "MAST.L",
-      "isin": "GB00BNG90H86",
-      "name": "QDE",
-      "seconds": 4.688,
-      "outcome": "miss",
-      "at": "2026-12-01T18:24:42.711879+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.687
-      },
-      "screen_seconds": 4.687,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "MATDl_EQ",
       "venue": "LSE",
@@ -9283,6 +9265,25 @@
         "seconds": 1.039
       },
       "screen_seconds": 1.039,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "MRCl_EQ",
+      "venue": "LSE",
+      "yahoo": "MRC.L",
+      "isin": "GB00BF4JDH58",
+      "name": "MRC",
+      "seconds": 0.963,
+      "outcome": "miss",
+      "at": "2026-12-01T18:31:55.727378+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.962
+      },
+      "screen_seconds": 0.962,
       "signal": "buy"
     }
   ],
@@ -101727,48 +101728,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:31:46.929889+00:00"
+    },
+    {
+      "t212_ticker": "MRCl_EQ",
+      "yahoo": "MRC.L",
+      "name": "MRC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:31:55.727378+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MRCHl_EQ",
+    "t212_ticker": "MRCl_EQ",
     "venue": "LSE",
-    "yahoo": "MRCH.L",
-    "isin": "GB0005800072",
-    "name": "MRCH",
-    "seconds": 1.039,
+    "yahoo": "MRC.L",
+    "isin": "GB00BF4JDH58",
+    "name": "MRC",
+    "seconds": 0.963,
     "outcome": "miss",
-    "at": "2026-12-01T18:31:46.929889+00:00",
+    "at": "2026-12-01T18:31:55.727378+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
       "data_quality_score": 0.55,
-      "seconds": 1.039
+      "seconds": 0.962
     },
-    "screen_seconds": 1.039,
+    "screen_seconds": 0.962,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "MRCHl_EQ"
+      "t212_ticker": "MRCl_EQ"
     }
   },
-  "updated_at": "2026-12-01T18:31:46.929889+00:00",
+  "updated_at": "2026-12-01T18:31:55.727378+00:00",
   "totals": {
-    "screened": 8521,
+    "screened": 8522,
     "signals": {
-      "buy": 2193,
+      "buy": 2194,
       "avoid": 1770,
       "hold": 1614,
       "insufficient_data": 2902,
       "strong_buy": 42
     },
-    "signals_n": 8521,
-    "screen_seconds_sum": 131444.95200000075,
-    "screen_seconds_n": 8521,
+    "signals_n": 8522,
+    "screen_seconds_sum": 131445.91400000075,
+    "screen_seconds_n": 8522,
     "outcomes": {
-      "miss": 4701,
+      "miss": 4702,
       "saved": 3820
     }
   },
