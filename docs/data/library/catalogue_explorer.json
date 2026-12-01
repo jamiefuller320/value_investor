@@ -8233,28 +8233,10 @@
     "EPICL_EQ",
     "EPPL_EQ",
     "EQTL_EQ",
-    "ESCL_EQ"
+    "ESCL_EQ",
+    "ESNTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "DSGl_EQ",
-      "venue": "LSE",
-      "yahoo": "DSG.L",
-      "isin": "GB00B13QQB40",
-      "name": "DSG",
-      "seconds": 0.88,
-      "outcome": "miss",
-      "at": "2026-12-01T13:05:57.783569+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.88
-      },
-      "screen_seconds": 0.88,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "DSWl_EQ",
       "venue": "LSE",
@@ -8995,6 +8977,25 @@
       },
       "screen_seconds": 84.593,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ESNTl_EQ",
+      "venue": "LSE",
+      "yahoo": "ESNT.L",
+      "isin": "GB00B0744359",
+      "name": "ESNT",
+      "seconds": 0.837,
+      "outcome": "miss",
+      "at": "2026-12-01T13:25:30.402044+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.837
+      },
+      "screen_seconds": 0.837,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99148,43 +99149,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:16:57.955619+00:00"
+    },
+    {
+      "t212_ticker": "ESNTl_EQ",
+      "yahoo": "ESNT.L",
+      "name": "ESNT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:25:30.402044+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "ESCl_EQ",
+    "t212_ticker": "ESNTl_EQ",
     "venue": "LSE",
-    "yahoo": "ESC.L",
-    "isin": "GB00BDB79J29",
-    "name": "XPF",
-    "seconds": 84.593,
+    "yahoo": "ESNT.L",
+    "isin": "GB00B0744359",
+    "name": "ESNT",
+    "seconds": 0.837,
     "outcome": "miss",
-    "at": "2026-12-01T13:25:15.655231+00:00",
+    "at": "2026-12-01T13:25:30.402044+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.593
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.837
     },
-    "screen_seconds": 84.593,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.837,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ESNTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:25:15.655231+00:00",
+  "updated_at": "2026-12-01T13:25:30.402044+00:00",
   "totals": {
-    "screened": 8232,
+    "screened": 8233,
     "signals": {
-      "buy": 2132,
+      "buy": 2133,
       "avoid": 1687,
       "hold": 1562,
       "insufficient_data": 2810,
       "strong_buy": 41
     },
-    "signals_n": 8232,
-    "screen_seconds_sum": 128558.75500000053,
-    "screen_seconds_n": 8232,
+    "signals_n": 8233,
+    "screen_seconds_sum": 128559.59200000053,
+    "screen_seconds_n": 8233,
     "outcomes": {
-      "miss": 4412,
+      "miss": 4413,
       "saved": 3820
     }
   },
