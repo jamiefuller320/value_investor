@@ -8114,28 +8114,10 @@
     "CGSL_EQ",
     "CGTL_EQ",
     "CHARL_EQ",
-    "CHFL_EQ"
+    "CHFL_EQ",
+    "CHIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BVXPl_EQ",
-      "venue": "LSE",
-      "yahoo": "BVXP.L",
-      "isin": "GB00B4QVDF07",
-      "name": "BVXP",
-      "seconds": 0.982,
-      "outcome": "miss",
-      "at": "2026-11-28T19:58:23.081087+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.982
-      },
-      "screen_seconds": 0.982,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BVXl_EQ",
       "venue": "LSE",
@@ -8876,6 +8858,25 @@
       },
       "screen_seconds": 0.738,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CHIl_EQ",
+      "venue": "LSE",
+      "yahoo": "CHI.L",
+      "isin": "GB00B1N4G299",
+      "name": "CHI",
+      "seconds": 0.671,
+      "outcome": "miss",
+      "at": "2026-12-01T12:20:40.038777+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.671
+      },
+      "screen_seconds": 0.671,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98853,43 +98854,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:20:15.409093+00:00"
+    },
+    {
+      "t212_ticker": "CHIl_EQ",
+      "yahoo": "CHI.L",
+      "name": "CHI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:20:40.038777+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CHFl_EQ",
+    "t212_ticker": "CHIl_EQ",
     "venue": "LSE",
-    "yahoo": "CHF.L",
-    "isin": "GB00BF2F1X78",
-    "name": "CHF",
-    "seconds": 0.739,
+    "yahoo": "CHI.L",
+    "isin": "GB00B1N4G299",
+    "name": "CHI",
+    "seconds": 0.671,
     "outcome": "miss",
-    "at": "2026-12-01T12:20:31.678580+00:00",
+    "at": "2026-12-01T12:20:40.038777+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.738
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.671
     },
-    "screen_seconds": 0.738,
-    "signal": "avoid"
+    "screen_seconds": 0.671,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CHIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:20:31.678580+00:00",
+  "updated_at": "2026-12-01T12:20:40.038777+00:00",
   "totals": {
-    "screened": 8113,
+    "screened": 8114,
     "signals": {
-      "buy": 2110,
+      "buy": 2111,
       "avoid": 1641,
       "hold": 1544,
       "insufficient_data": 2777,
       "strong_buy": 41
     },
-    "signals_n": 8113,
-    "screen_seconds_sum": 125856.75800000048,
-    "screen_seconds_n": 8113,
+    "signals_n": 8114,
+    "screen_seconds_sum": 125857.42900000048,
+    "screen_seconds_n": 8114,
     "outcomes": {
-      "miss": 4293,
+      "miss": 4294,
       "saved": 3820
     }
   },
