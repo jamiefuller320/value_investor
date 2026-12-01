@@ -8536,28 +8536,10 @@
     "MTUL_EQ",
     "MTVWL_EQ",
     "MULL_EQ",
-    "MUSTL_EQ"
+    "MUSTL_EQ",
+    "MUTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MGCIl_EQ",
-      "venue": "LSE",
-      "yahoo": "MGCI.L",
-      "isin": "GB00BFYYL325",
-      "name": "MGCI",
-      "seconds": 0.968,
-      "outcome": "miss",
-      "at": "2026-12-01T18:27:15.984299+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 0.968
-      },
-      "screen_seconds": 0.968,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "MHAl_EQ",
       "venue": "LSE",
@@ -9298,6 +9280,25 @@
       },
       "screen_seconds": 4.616,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MUTl_EQ",
+      "venue": "LSE",
+      "yahoo": "MUT.L",
+      "isin": "GB0006111123",
+      "name": "MUT",
+      "seconds": 1.066,
+      "outcome": "miss",
+      "at": "2026-12-01T18:34:26.055257+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.066
+      },
+      "screen_seconds": 1.066,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101797,43 +101798,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:33:55.559223+00:00"
+    },
+    {
+      "t212_ticker": "MUTl_EQ",
+      "yahoo": "MUT.L",
+      "name": "MUT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:34:26.055257+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MUSTl_EQ",
+    "t212_ticker": "MUTl_EQ",
     "venue": "LSE",
-    "yahoo": "MUST.L",
-    "isin": "GB00BQYLVW97",
-    "name": "CYKL",
-    "seconds": 4.616,
+    "yahoo": "MUT.L",
+    "isin": "GB0006111123",
+    "name": "MUT",
+    "seconds": 1.066,
     "outcome": "miss",
-    "at": "2026-12-01T18:34:16.773572+00:00",
+    "at": "2026-12-01T18:34:26.055257+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.616
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.066
     },
-    "screen_seconds": 4.616,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.066,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MUTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:34:16.773572+00:00",
+  "updated_at": "2026-12-01T18:34:26.055257+00:00",
   "totals": {
-    "screened": 8535,
+    "screened": 8536,
     "signals": {
-      "buy": 2200,
+      "buy": 2201,
       "avoid": 1770,
       "hold": 1617,
       "insufficient_data": 2906,
       "strong_buy": 42
     },
-    "signals_n": 8535,
-    "screen_seconds_sum": 131470.02800000078,
-    "screen_seconds_n": 8535,
+    "signals_n": 8536,
+    "screen_seconds_sum": 131471.09400000077,
+    "screen_seconds_n": 8536,
     "outcomes": {
-      "miss": 4715,
+      "miss": 4716,
       "saved": 3820
     }
   },
