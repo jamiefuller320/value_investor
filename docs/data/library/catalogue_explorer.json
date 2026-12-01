@@ -8716,28 +8716,10 @@
     "SAFEL_EQ",
     "SAGL_EQ",
     "SAINL_EQ",
-    "SALTL_EQ"
+    "SALTL_EQ",
+    "SALL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "REDCl_EQ",
-      "venue": "LSE",
-      "yahoo": "REDC.L",
-      "isin": "JE00BLB56J12",
-      "name": "VZLA",
-      "seconds": 85.653,
-      "outcome": "miss",
-      "at": "2026-12-01T19:40:33.759664+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.653
-      },
-      "screen_seconds": 85.653,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "REDXl_EQ",
       "venue": "LSE",
@@ -9478,6 +9460,25 @@
       },
       "screen_seconds": 1.181,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SALl_EQ",
+      "venue": "LSE",
+      "yahoo": "SAL.L",
+      "isin": "GB00BPQDJM21",
+      "name": "SAL",
+      "seconds": 0.909,
+      "outcome": "miss",
+      "at": "2026-12-01T20:03:42.909934+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.909
+      },
+      "screen_seconds": 0.909,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102273,43 +102274,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T20:03:25.149211+00:00"
+    },
+    {
+      "t212_ticker": "SALl_EQ",
+      "yahoo": "SAL.L",
+      "name": "SAL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T20:03:42.909934+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SALTl_EQ",
+    "t212_ticker": "SALl_EQ",
     "venue": "LSE",
-    "yahoo": "SALT.L",
-    "isin": "GB00BQB6FF85",
-    "name": "SALT",
-    "seconds": 1.181,
+    "yahoo": "SAL.L",
+    "isin": "GB00BPQDJM21",
+    "name": "SAL",
+    "seconds": 0.909,
     "outcome": "miss",
-    "at": "2026-12-01T20:03:34.333974+00:00",
+    "at": "2026-12-01T20:03:42.909934+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.181
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.909
     },
-    "screen_seconds": 1.181,
-    "signal": "hold"
+    "screen_seconds": 0.909,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SALl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T20:03:34.333974+00:00",
+  "updated_at": "2026-12-01T20:03:42.909934+00:00",
   "totals": {
-    "screened": 8715,
+    "screened": 8716,
     "signals": {
-      "buy": 2237,
+      "buy": 2238,
       "avoid": 1825,
       "hold": 1650,
       "insufficient_data": 2961,
       "strong_buy": 42
     },
-    "signals_n": 8715,
-    "screen_seconds_sum": 135304.10000000082,
-    "screen_seconds_n": 8715,
+    "signals_n": 8716,
+    "screen_seconds_sum": 135305.00900000083,
+    "screen_seconds_n": 8716,
     "outcomes": {
-      "miss": 4895,
+      "miss": 4896,
       "saved": 3820
     }
   },
