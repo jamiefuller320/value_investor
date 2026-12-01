@@ -8569,28 +8569,10 @@
     "NTEAL_EQ",
     "NTQL_EQ",
     "NTVL_EQ",
-    "NWFL_EQ"
+    "NWFL_EQ",
+    "NWTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MTECl_EQ",
-      "venue": "LSE",
-      "yahoo": "MTEC.L",
-      "isin": "GB00BLGYDT21",
-      "name": "MTEC",
-      "seconds": 0.934,
-      "outcome": "miss",
-      "at": "2026-12-01T18:33:15.214698+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.934
-      },
-      "screen_seconds": 0.934,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "MTEl_EQ",
       "venue": "LSE",
@@ -9331,6 +9313,25 @@
       },
       "screen_seconds": 1.032,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "NWTl_EQ",
+      "venue": "LSE",
+      "yahoo": "NWT.L",
+      "isin": "GB00BNYM9W73",
+      "name": "NWT",
+      "seconds": 0.927,
+      "outcome": "miss",
+      "at": "2026-12-01T18:46:18.596707+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.927
+      },
+      "screen_seconds": 0.927,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101926,43 +101927,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:42:44.361624+00:00"
+    },
+    {
+      "t212_ticker": "NWTl_EQ",
+      "yahoo": "NWT.L",
+      "name": "NWT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:46:18.596707+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "NWFl_EQ",
+    "t212_ticker": "NWTl_EQ",
     "venue": "LSE",
-    "yahoo": "NWF.L",
-    "isin": "GB0006523608",
-    "name": "NWF",
-    "seconds": 1.032,
+    "yahoo": "NWT.L",
+    "isin": "GB00BNYM9W73",
+    "name": "NWT",
+    "seconds": 0.927,
     "outcome": "miss",
-    "at": "2026-12-01T18:46:09.880838+00:00",
+    "at": "2026-12-01T18:46:18.596707+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.032
+      "seconds": 0.927
     },
-    "screen_seconds": 1.032,
-    "signal": "hold"
+    "screen_seconds": 0.927,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NWTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:46:09.880838+00:00",
+  "updated_at": "2026-12-01T18:46:18.596707+00:00",
   "totals": {
-    "screened": 8568,
+    "screened": 8569,
     "signals": {
-      "buy": 2212,
+      "buy": 2213,
       "avoid": 1775,
       "hold": 1622,
       "insufficient_data": 2917,
       "strong_buy": 42
     },
-    "signals_n": 8568,
-    "screen_seconds_sum": 131856.7610000008,
-    "screen_seconds_n": 8568,
+    "signals_n": 8569,
+    "screen_seconds_sum": 131857.6880000008,
+    "screen_seconds_n": 8569,
     "outcomes": {
-      "miss": 4748,
+      "miss": 4749,
       "saved": 3820
     }
   },
