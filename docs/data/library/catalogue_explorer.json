@@ -8104,28 +8104,10 @@
     "CEPSL_EQ",
     "CERL_EQ",
     "CFXL_EQ",
-    "CFYNL_EQ"
+    "CFYNL_EQ",
+    "CGEOL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BRWMl_EQ",
-      "venue": "LSE",
-      "yahoo": "BRWM.L",
-      "isin": "GB0005774855",
-      "name": "BRWM",
-      "seconds": 0.932,
-      "outcome": "miss",
-      "at": "2026-11-28T19:55:16.623203+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 0.932
-      },
-      "screen_seconds": 0.932,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BSCl_EQ",
       "venue": "LSE",
@@ -8866,6 +8848,25 @@
       },
       "screen_seconds": 0.742,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CGEOl_EQ",
+      "venue": "LSE",
+      "yahoo": "CGEO.L",
+      "isin": "GB00BF4HYV08",
+      "name": "CGEO",
+      "seconds": 0.833,
+      "outcome": "miss",
+      "at": "2026-12-01T12:17:55.296312+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.833
+      },
+      "screen_seconds": 0.833,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98811,43 +98812,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:17:37.344837+00:00"
+    },
+    {
+      "t212_ticker": "CGEOl_EQ",
+      "yahoo": "CGEO.L",
+      "name": "CGEO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:17:55.296312+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CFYNl_EQ",
+    "t212_ticker": "CGEOl_EQ",
     "venue": "LSE",
-    "yahoo": "CFYN.L",
-    "isin": "GB0001615219",
-    "name": "CFYN",
-    "seconds": 0.742,
+    "yahoo": "CGEO.L",
+    "isin": "GB00BF4HYV08",
+    "name": "CGEO",
+    "seconds": 0.833,
     "outcome": "miss",
-    "at": "2026-12-01T12:17:46.654354+00:00",
+    "at": "2026-12-01T12:17:55.296312+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.742
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.833
     },
-    "screen_seconds": 0.742,
-    "signal": "avoid"
+    "screen_seconds": 0.833,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CGEOl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:17:46.654354+00:00",
+  "updated_at": "2026-12-01T12:17:55.296312+00:00",
   "totals": {
-    "screened": 8103,
+    "screened": 8104,
     "signals": {
-      "buy": 2106,
+      "buy": 2107,
       "avoid": 1639,
       "hold": 1541,
       "insufficient_data": 2776,
       "strong_buy": 41
     },
-    "signals_n": 8103,
-    "screen_seconds_sum": 125765.33600000049,
-    "screen_seconds_n": 8103,
+    "signals_n": 8104,
+    "screen_seconds_sum": 125766.16900000049,
+    "screen_seconds_n": 8104,
     "outcomes": {
-      "miss": 4283,
+      "miss": 4284,
       "saved": 3820
     }
   },
