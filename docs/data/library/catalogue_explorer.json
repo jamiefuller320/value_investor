@@ -8307,28 +8307,10 @@
     "GETBL_EQ",
     "GFINL_EQ",
     "GFML_EQ",
-    "GILDL_EQ"
+    "GILDL_EQ",
+    "GKPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FLXl_EQ",
-      "venue": "LSE",
-      "yahoo": "FLX.L",
-      "isin": "VGG3338A1158",
-      "name": "CHL",
-      "seconds": 84.632,
-      "outcome": "miss",
-      "at": "2026-12-01T13:44:40.910089+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.632
-      },
-      "screen_seconds": 84.632,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "FMETl_EQ",
       "venue": "LSE",
@@ -9069,6 +9051,25 @@
       },
       "screen_seconds": 84.644,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "GKPl_EQ",
+      "venue": "LSE",
+      "yahoo": "GKP.L",
+      "isin": "BMG4209G2077",
+      "name": "GKP",
+      "seconds": 0.801,
+      "outcome": "miss",
+      "at": "2026-12-01T13:57:47.231679+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.801
+      },
+      "screen_seconds": 0.801,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99334,43 +99335,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:56:06.787477+00:00"
+    },
+    {
+      "t212_ticker": "GKPl_EQ",
+      "yahoo": "GKP.L",
+      "name": "GKP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:57:47.231679+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "GILDl_EQ",
+    "t212_ticker": "GKPl_EQ",
     "venue": "LSE",
-    "yahoo": "GILD.L",
-    "isin": "GB00BMWVF760",
-    "name": "ALRT",
-    "seconds": 84.644,
+    "yahoo": "GKP.L",
+    "isin": "BMG4209G2077",
+    "name": "GKP",
+    "seconds": 0.801,
     "outcome": "miss",
-    "at": "2026-12-01T13:57:39.235558+00:00",
+    "at": "2026-12-01T13:57:47.231679+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.644
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.801
     },
-    "screen_seconds": 84.644,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.801,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GKPl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:57:39.235558+00:00",
+  "updated_at": "2026-12-01T13:57:47.231679+00:00",
   "totals": {
-    "screened": 8306,
+    "screened": 8307,
     "signals": {
-      "buy": 2146,
+      "buy": 2147,
       "avoid": 1715,
       "hold": 1576,
       "insufficient_data": 2828,
       "strong_buy": 41
     },
-    "signals_n": 8306,
-    "screen_seconds_sum": 129875.44000000056,
-    "screen_seconds_n": 8306,
+    "signals_n": 8307,
+    "screen_seconds_sum": 129876.24100000056,
+    "screen_seconds_n": 8307,
     "outcomes": {
-      "miss": 4486,
+      "miss": 4487,
       "saved": 3820
     }
   },
