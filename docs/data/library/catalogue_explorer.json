@@ -8650,28 +8650,10 @@
     "PRTCL_EQ",
     "PTALL_EQ",
     "PTYL_EQ",
-    "PULSL_EQ"
+    "PULSL_EQ",
+    "PWRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PENl_EQ",
-      "venue": "LSE",
-      "yahoo": "PEN.L",
-      "isin": "GB0002570660",
-      "name": "PEN",
-      "seconds": 1.023,
-      "outcome": "miss",
-      "at": "2026-12-01T19:06:35.455715+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.023
-      },
-      "screen_seconds": 1.023,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "PETl_EQ",
       "venue": "LSE",
@@ -9412,6 +9394,25 @@
       },
       "screen_seconds": 0.993,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PWRl_EQ",
+      "venue": "LSE",
+      "yahoo": "PWR.L",
+      "isin": "GB00BSDYS558",
+      "name": "PWR",
+      "seconds": 1.148,
+      "outcome": "miss",
+      "at": "2026-12-01T19:25:24.718473+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.148
+      },
+      "screen_seconds": 1.148,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102127,43 +102128,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:23:33.553144+00:00"
+    },
+    {
+      "t212_ticker": "PWRl_EQ",
+      "yahoo": "PWR.L",
+      "name": "PWR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:25:24.718473+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PULSl_EQ",
+    "t212_ticker": "PWRl_EQ",
     "venue": "LSE",
-    "yahoo": "PULS.L",
-    "isin": "GB00BGQVB052",
-    "name": "PULS",
-    "seconds": 0.993,
+    "yahoo": "PWR.L",
+    "isin": "GB00BSDYS558",
+    "name": "PWR",
+    "seconds": 1.148,
     "outcome": "miss",
-    "at": "2026-12-01T19:25:15.558819+00:00",
+    "at": "2026-12-01T19:25:24.718473+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.993
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.148
     },
-    "screen_seconds": 0.993,
-    "signal": "avoid"
+    "screen_seconds": 1.148,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PWRl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:25:15.558819+00:00",
+  "updated_at": "2026-12-01T19:25:24.718473+00:00",
   "totals": {
-    "screened": 8649,
+    "screened": 8650,
     "signals": {
-      "buy": 2227,
+      "buy": 2228,
       "avoid": 1806,
       "hold": 1635,
       "insufficient_data": 2939,
       "strong_buy": 42
     },
-    "signals_n": 8649,
-    "screen_seconds_sum": 133546.8330000007,
-    "screen_seconds_n": 8649,
+    "signals_n": 8650,
+    "screen_seconds_sum": 133547.9810000007,
+    "screen_seconds_n": 8650,
     "outcomes": {
-      "miss": 4829,
+      "miss": 4830,
       "saved": 3820
     }
   },
