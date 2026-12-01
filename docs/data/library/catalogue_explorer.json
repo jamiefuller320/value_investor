@@ -8682,28 +8682,10 @@
     "RENEL_EQ",
     "RENXL1_EQ",
     "RESIL_EQ",
-    "REVBL_EQ"
+    "REVBL_EQ",
+    "REL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PRIMl_EQ",
-      "venue": "LSE",
-      "yahoo": "PRIM.L",
-      "isin": "GB00BKTCLJ25",
-      "name": "PRIM",
-      "seconds": 1.02,
-      "outcome": "miss",
-      "at": "2026-12-01T19:21:24.449355+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 1.02
-      },
-      "screen_seconds": 1.02,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PRMl_EQ",
       "venue": "LSE",
@@ -9444,6 +9426,25 @@
       },
       "screen_seconds": 0.986,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "REl_EQ",
+      "venue": "LSE",
+      "yahoo": "RE.L",
+      "isin": "GB0002349065",
+      "name": "RE",
+      "seconds": 0.947,
+      "outcome": "miss",
+      "at": "2026-12-01T19:44:17.363050+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.947
+      },
+      "screen_seconds": 0.947,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102191,43 +102192,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:36:59.999854+00:00"
+    },
+    {
+      "t212_ticker": "REl_EQ",
+      "yahoo": "RE.L",
+      "name": "RE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:44:17.363050+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "REVBl_EQ",
+    "t212_ticker": "REl_EQ",
     "venue": "LSE",
-    "yahoo": "REVB.L",
-    "isin": "GB00BP7L1T61",
-    "name": "REVB",
-    "seconds": 0.986,
+    "yahoo": "RE.L",
+    "isin": "GB0002349065",
+    "name": "RE",
+    "seconds": 0.947,
     "outcome": "miss",
-    "at": "2026-12-01T19:44:08.818291+00:00",
+    "at": "2026-12-01T19:44:17.363050+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.986
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.947
     },
-    "screen_seconds": 0.986,
-    "signal": "hold"
+    "screen_seconds": 0.947,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "REl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:44:08.818291+00:00",
+  "updated_at": "2026-12-01T19:44:17.363050+00:00",
   "totals": {
-    "screened": 8681,
+    "screened": 8682,
     "signals": {
-      "buy": 2231,
+      "buy": 2232,
       "avoid": 1815,
       "hold": 1643,
       "insufficient_data": 2950,
       "strong_buy": 42
     },
-    "signals_n": 8681,
-    "screen_seconds_sum": 134423.75600000078,
-    "screen_seconds_n": 8681,
+    "signals_n": 8682,
+    "screen_seconds_sum": 134424.70300000077,
+    "screen_seconds_n": 8682,
     "outcomes": {
-      "miss": 4861,
+      "miss": 4862,
       "saved": 3820
     }
   },
