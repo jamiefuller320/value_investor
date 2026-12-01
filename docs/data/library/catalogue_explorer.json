@@ -8152,28 +8152,10 @@
     "CPTL_EQ",
     "CPXL_EQ",
     "CRCLL_EQ",
-    "CRESL_EQ"
+    "CRESL_EQ",
+    "CREL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CHARl_EQ",
-      "venue": "LSE",
-      "yahoo": "CHAR.L",
-      "isin": "GG00B2R9PM06",
-      "name": "CHAR",
-      "seconds": 0.802,
-      "outcome": "miss",
-      "at": "2026-12-01T12:20:23.493761+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.802
-      },
-      "screen_seconds": 0.802,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "CHFl_EQ",
       "venue": "LSE",
@@ -8914,6 +8896,25 @@
       },
       "screen_seconds": 84.581,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "CREl_EQ",
+      "venue": "LSE",
+      "yahoo": "CRE.L",
+      "isin": "BMG243851091",
+      "name": "CRE",
+      "seconds": 0.77,
+      "outcome": "miss",
+      "at": "2026-12-01T12:38:37.103000+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.77
+      },
+      "screen_seconds": 0.77,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98923,43 +98924,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:32:25.753089+00:00"
+    },
+    {
+      "t212_ticker": "CREl_EQ",
+      "yahoo": "CRE.L",
+      "name": "CRE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:38:37.103000+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CRESl_EQ",
+    "t212_ticker": "CREl_EQ",
     "venue": "LSE",
-    "yahoo": "CRES.L",
-    "isin": "GB00BMGRFP88",
-    "name": "HREE",
-    "seconds": 84.581,
+    "yahoo": "CRE.L",
+    "isin": "BMG243851091",
+    "name": "CRE",
+    "seconds": 0.77,
     "outcome": "miss",
-    "at": "2026-12-01T12:38:22.558777+00:00",
+    "at": "2026-12-01T12:38:37.103000+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.581
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.77
     },
-    "screen_seconds": 84.581,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.77,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CREl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:38:22.558777+00:00",
+  "updated_at": "2026-12-01T12:38:37.103000+00:00",
   "totals": {
-    "screened": 8151,
+    "screened": 8152,
     "signals": {
-      "buy": 2114,
+      "buy": 2115,
       "avoid": 1660,
       "hold": 1549,
       "insufficient_data": 2787,
       "strong_buy": 41
     },
-    "signals_n": 8151,
-    "screen_seconds_sum": 126642.33000000053,
-    "screen_seconds_n": 8151,
+    "signals_n": 8152,
+    "screen_seconds_sum": 126643.10000000053,
+    "screen_seconds_n": 8152,
     "outcomes": {
-      "miss": 4331,
+      "miss": 4332,
       "saved": 3820
     }
   },
