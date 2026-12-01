@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 37 · Updated 2026-11-30T22:02:39.274723+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-01T07:49:02.816503+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Bullish Monday press and Citi’s NAND demand read lean on record on-file cash generation, but with no new SNDK disclosures cyclical 2027 oversupply fears still weaken the strong-buy case.
+Rationale: On-file cash generation and hedge-fund interest support the screen, but Morningstar’s long-cycle bust framing and absent new SNDK guidance still weaken the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -177,3 +177,8 @@ No new SNDK issuer filings in the batch; financials re-fetched 30 November still
 The 22:02 batch extends Monday’s memory rally (press cites SNDK ~+5% with Micron and SK Hynix) and adds bullish 2027 storage pieces; Citi reports no NAND demand slowdown for Micron.
 Coverage still labels SNDK a past-month laggard and flags Jensen Huang’s Congress week plus broader AI-bubble and Fed fears.
 No new SNDK issuer filings; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-01T07:49:02.816503+00:00
+The 1 December batch reports SNDK, Micron and SK Hynix ending November in the red; Morningstar favours SK Hynix and flags memory prices peaking in 2028 then falling more than 75% by 2031.
+New coverage adds hedge-fund popularity (rank #28) and post-split valuation debate; no new SNDK issuer filings in the batch.
+Financials re-fetched 1 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
