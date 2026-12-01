@@ -1,13 +1,13 @@
 # Unilever PLC (UNA.AS) — Research memo
 
-_Version 1 · Updated 2026-10-13T20:18:40.013368+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-01T01:38:40.335137+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: FY2025 Form 20-F continuing cash flow appears to cover ordinary dividends, but demerger-distorted EPS, lower turnover and a large Brazil indirect-tax exposure only partly support the screen buy.
-RiskTags: regulatory, leverage, litigation, pension, accounting, competitive
+Confidence: 0.52
+Rationale: FY2025 filing FCF (~€6.8bn) covers cash dividends (~€4.5bn), but the screen has no filing-aligned family metrics, H1 2025 turnover and operating profit declined, and Brazil indirect-tax contingencies remain material.
+RiskTags: regulatory, competitive, leverage, pension
