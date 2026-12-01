@@ -8608,28 +8608,10 @@
     "PCIPL_EQ",
     "PCTNL_EQ",
     "PCTL_EQ",
-    "PEBL_EQ"
+    "PEBL_EQ",
+    "PEELL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NWFl_EQ",
-      "venue": "LSE",
-      "yahoo": "NWF.L",
-      "isin": "GB0006523608",
-      "name": "NWF",
-      "seconds": 1.032,
-      "outcome": "miss",
-      "at": "2026-12-01T18:46:09.880838+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.032
-      },
-      "screen_seconds": 1.032,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "NWTl_EQ",
       "venue": "LSE",
@@ -9370,6 +9352,25 @@
       },
       "screen_seconds": 0.992,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PEELl_EQ",
+      "venue": "LSE",
+      "yahoo": "PEEL.L",
+      "isin": "GG00BLGZJW08",
+      "name": "PEEL",
+      "seconds": 1.086,
+      "outcome": "miss",
+      "at": "2026-12-01T19:06:18.371943+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.086
+      },
+      "screen_seconds": 1.086,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102021,43 +102022,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:06:00.561362+00:00"
+    },
+    {
+      "t212_ticker": "PEELl_EQ",
+      "yahoo": "PEEL.L",
+      "name": "PEEL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:06:18.371943+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PEBl_EQ",
+    "t212_ticker": "PEELl_EQ",
     "venue": "LSE",
-    "yahoo": "PEB.L",
-    "isin": "GB0001482891",
-    "name": "PEB",
-    "seconds": 0.992,
+    "yahoo": "PEEL.L",
+    "isin": "GG00BLGZJW08",
+    "name": "PEEL",
+    "seconds": 1.086,
     "outcome": "miss",
-    "at": "2026-12-01T19:06:09.414443+00:00",
+    "at": "2026-12-01T19:06:18.371943+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.992
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.086
     },
-    "screen_seconds": 0.992,
-    "signal": "hold"
+    "screen_seconds": 1.086,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PEELl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:06:09.414443+00:00",
+  "updated_at": "2026-12-01T19:06:18.371943+00:00",
   "totals": {
-    "screened": 8607,
+    "screened": 8608,
     "signals": {
-      "buy": 2219,
+      "buy": 2220,
       "avoid": 1787,
       "hold": 1630,
       "insufficient_data": 2929,
       "strong_buy": 42
     },
-    "signals_n": 8607,
-    "screen_seconds_sum": 132741.63800000073,
-    "screen_seconds_n": 8607,
+    "signals_n": 8608,
+    "screen_seconds_sum": 132742.72400000074,
+    "screen_seconds_n": 8608,
     "outcomes": {
-      "miss": 4787,
+      "miss": 4788,
       "saved": 3820
     }
   },
