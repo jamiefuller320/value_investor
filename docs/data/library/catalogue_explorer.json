@@ -8124,28 +8124,10 @@
     "CIZL_EQ",
     "CKIL_EQ",
     "CKTL_EQ",
-    "CLAL_EQ"
+    "CLAL_EQ",
+    "CLDNL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CAPCl_EQ",
-      "venue": "LSE",
-      "yahoo": "CAPC.L",
-      "isin": "GB00B62G9D36",
-      "name": "SHC",
-      "seconds": 84.726,
-      "outcome": "miss",
-      "at": "2026-12-01T12:06:43.271940+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.726
-      },
-      "screen_seconds": 84.726,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "CARRl_EQ",
       "venue": "LSE",
@@ -8886,6 +8868,25 @@
       },
       "screen_seconds": 0.839,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CLDNl_EQ",
+      "venue": "LSE",
+      "yahoo": "CLDN.L",
+      "isin": "GB00BTNQ8K38",
+      "name": "CLDN",
+      "seconds": 1.195,
+      "outcome": "miss",
+      "at": "2026-12-01T12:24:51.164711+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.195
+      },
+      "screen_seconds": 1.195,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98871,43 +98872,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:20:40.038777+00:00"
+    },
+    {
+      "t212_ticker": "CLDNl_EQ",
+      "yahoo": "CLDN.L",
+      "name": "CLDN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:24:51.164711+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CLAl_EQ",
+    "t212_ticker": "CLDNl_EQ",
     "venue": "LSE",
-    "yahoo": "CLA.L",
-    "isin": "AU000000CLA6",
-    "name": "CLA",
-    "seconds": 0.839,
+    "yahoo": "CLDN.L",
+    "isin": "GB00BTNQ8K38",
+    "name": "CLDN",
+    "seconds": 1.195,
     "outcome": "miss",
-    "at": "2026-12-01T12:24:42.591445+00:00",
+    "at": "2026-12-01T12:24:51.164711+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.839
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.195
     },
-    "screen_seconds": 0.839,
-    "signal": "avoid"
+    "screen_seconds": 1.195,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CLDNl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:24:42.591445+00:00",
+  "updated_at": "2026-12-01T12:24:51.164711+00:00",
   "totals": {
-    "screened": 8123,
+    "screened": 8124,
     "signals": {
-      "buy": 2111,
+      "buy": 2112,
       "avoid": 1647,
       "hold": 1545,
       "insufficient_data": 2779,
       "strong_buy": 41
     },
-    "signals_n": 8123,
-    "screen_seconds_sum": 126032.36700000051,
-    "screen_seconds_n": 8123,
+    "signals_n": 8124,
+    "screen_seconds_sum": 126033.56200000051,
+    "screen_seconds_n": 8124,
     "outcomes": {
-      "miss": 4303,
+      "miss": 4304,
       "saved": 3820
     }
   },
