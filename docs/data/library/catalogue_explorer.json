@@ -8110,28 +8110,10 @@
     "CGIL_EQ",
     "CGLL_EQ",
     "CGNRL_EQ",
-    "CGOL_EQ"
+    "CGOL_EQ",
+    "CGSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BUCl_EQ",
-      "venue": "LSE",
-      "yahoo": "BUC.L",
-      "isin": "GB0000617950",
-      "name": "BUC",
-      "seconds": 0.996,
-      "outcome": "miss",
-      "at": "2026-11-28T19:57:42.787653+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.996
-      },
-      "screen_seconds": 0.996,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BUTl_EQ",
       "venue": "LSE",
@@ -8872,6 +8854,25 @@
       },
       "screen_seconds": 0.888,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CGSl_EQ",
+      "venue": "LSE",
+      "yahoo": "CGS.L",
+      "isin": "GB0001795680",
+      "name": "CGS",
+      "seconds": 0.788,
+      "outcome": "miss",
+      "at": "2026-12-01T12:20:07.698160+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.788
+      },
+      "screen_seconds": 0.788,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98833,43 +98834,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:19:35.587490+00:00"
+    },
+    {
+      "t212_ticker": "CGSl_EQ",
+      "yahoo": "CGS.L",
+      "name": "CGS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:20:07.698160+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CGOl_EQ",
+    "t212_ticker": "CGSl_EQ",
     "venue": "LSE",
-    "yahoo": "CGO.L",
-    "isin": "GB00BF0F5X78",
-    "name": "CGO",
-    "seconds": 0.888,
+    "yahoo": "CGS.L",
+    "isin": "GB0001795680",
+    "name": "CGS",
+    "seconds": 0.788,
     "outcome": "miss",
-    "at": "2026-12-01T12:19:59.689725+00:00",
+    "at": "2026-12-01T12:20:07.698160+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.7,
-      "seconds": 0.888
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.788
     },
-    "screen_seconds": 0.888,
-    "signal": "hold"
+    "screen_seconds": 0.788,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CGSl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:19:59.689725+00:00",
+  "updated_at": "2026-12-01T12:20:07.698160+00:00",
   "totals": {
-    "screened": 8109,
+    "screened": 8110,
     "signals": {
-      "buy": 2108,
+      "buy": 2109,
       "avoid": 1640,
       "hold": 1543,
       "insufficient_data": 2777,
       "strong_buy": 41
     },
-    "signals_n": 8109,
-    "screen_seconds_sum": 125853.73700000049,
-    "screen_seconds_n": 8109,
+    "signals_n": 8110,
+    "screen_seconds_sum": 125854.52500000049,
+    "screen_seconds_n": 8110,
     "outcomes": {
-      "miss": 4289,
+      "miss": 4290,
       "saved": 3820
     }
   },
