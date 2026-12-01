@@ -8077,28 +8077,10 @@
     "BVTL_EQ",
     "BVXPL_EQ",
     "BVXL_EQ",
-    "BSRT_US_EQ"
+    "BSRT_US_EQ",
+    "CLYD_US_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BMDl_EQ",
-      "venue": "LSE",
-      "yahoo": "BMD.L",
-      "isin": "GB0030028103",
-      "name": "BMD",
-      "seconds": 1.069,
-      "outcome": "miss",
-      "at": "2026-11-28T19:40:49.502612+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 1.069
-      },
-      "screen_seconds": 1.069,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BMPGl_EQ",
       "venue": "LSE",
@@ -8839,6 +8821,25 @@
       },
       "screen_seconds": 0.825,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CLYD_US_EQ",
+      "venue": "US",
+      "yahoo": "CLYD",
+      "isin": "US18978T1060",
+      "name": "CLYD",
+      "seconds": 84.695,
+      "outcome": "saved",
+      "at": "2026-12-01T12:01:31.355197+00:00",
+      "rows": 7,
+      "screen": {
+        "signal": "insufficient_data",
+        "fits": false,
+        "data_quality_score": 0.45,
+        "seconds": 83.486
+      },
+      "screen_seconds": 83.486,
+      "signal": "insufficient_data"
     }
   ],
   "handoffs": [
@@ -98739,66 +98740,84 @@
     }
   ],
   "last": {
-    "t212_ticker": "BSRT_US_EQ",
+    "t212_ticker": "CLYD_US_EQ",
     "venue": "US",
-    "yahoo": "BSRT",
-    "isin": "CA05585D1033",
-    "name": "BSRT",
-    "seconds": 2.958,
+    "yahoo": "CLYD",
+    "isin": "US18978T1060",
+    "name": "CLYD",
+    "seconds": 84.695,
     "outcome": "saved",
-    "at": "2026-12-01T11:59:59.249661+00:00",
-    "rows": 4,
+    "at": "2026-12-01T12:01:31.355197+00:00",
+    "rows": 7,
     "filings": [
       {
         "title": null,
         "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000012/form6-kxpressreleasexnovema.htm",
-        "has_body": false
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000009/a3q26-form6xk.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926130837/tm2628797d6_8k.htm",
         "has_body": true
       },
       {
         "title": null,
         "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000006/form6-kxnoticeofchangeofau.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000209425626000007/clyd-20260930.htm",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926123339/tm2628797d3_8k.htm",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926110241/tm2625953d2_8k.htm",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926108353/tm2625583d1_8k.htm",
         "has_body": false
       },
       {
         "title": null,
         "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/1777917/000177791726000004/form6k-pressreleasexoctobe.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926083545/tmb-20260630x10q.htm",
+        "has_body": false
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926070999/tmb-20260331x10q.htm",
         "has_body": false
       }
     ],
     "screen": {
-      "signal": "hold",
+      "signal": "insufficient_data",
       "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.825
+      "data_quality_score": 0.45,
+      "seconds": 83.486
     },
-    "screen_seconds": 0.825,
-    "signal": "hold"
+    "screen_seconds": 83.486,
+    "signal": "insufficient_data"
   },
-  "updated_at": "2026-12-01T11:59:59.249661+00:00",
+  "updated_at": "2026-12-01T12:01:31.355197+00:00",
   "totals": {
-    "screened": 8076,
+    "screened": 8077,
     "signals": {
       "buy": 2100,
       "avoid": 1630,
       "hold": 1540,
-      "insufficient_data": 2765,
+      "insufficient_data": 2766,
       "strong_buy": 41
     },
-    "signals_n": 8076,
-    "screen_seconds_sum": 124906.68900000048,
-    "screen_seconds_n": 8076,
+    "signals_n": 8077,
+    "screen_seconds_sum": 124990.17500000048,
+    "screen_seconds_n": 8077,
     "outcomes": {
       "miss": 4258,
-      "saved": 3818
+      "saved": 3819
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
