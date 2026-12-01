@@ -8606,28 +8606,10 @@
     "PCFTL_EQ",
     "PCGHL_EQ",
     "PCIPL_EQ",
-    "PCTNL_EQ"
+    "PCTNL_EQ",
+    "PCTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NTQl_EQ",
-      "venue": "LSE",
-      "yahoo": "NTQ.L",
-      "isin": "GB00B41Q8Q68",
-      "name": "NTQ",
-      "seconds": 85.746,
-      "outcome": "miss",
-      "at": "2026-12-01T18:45:51.460252+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.746
-      },
-      "screen_seconds": 85.746,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "NTVl_EQ",
       "venue": "LSE",
@@ -9368,6 +9350,25 @@
       },
       "screen_seconds": 1.117,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PCTl_EQ",
+      "venue": "LSE",
+      "yahoo": "PCT.L",
+      "isin": "GB00BR3YV268",
+      "name": "PCT",
+      "seconds": 0.931,
+      "outcome": "miss",
+      "at": "2026-12-01T19:06:00.561362+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.931
+      },
+      "screen_seconds": 0.931,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102011,43 +102012,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:05:20.474704+00:00"
+    },
+    {
+      "t212_ticker": "PCTl_EQ",
+      "yahoo": "PCT.L",
+      "name": "PCT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:06:00.561362+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PCTNl_EQ",
+    "t212_ticker": "PCTl_EQ",
     "venue": "LSE",
-    "yahoo": "PCTN.L",
-    "isin": "GB00B0LCW208",
-    "name": "PCTN",
-    "seconds": 1.117,
+    "yahoo": "PCT.L",
+    "isin": "GB00BR3YV268",
+    "name": "PCT",
+    "seconds": 0.931,
     "outcome": "miss",
-    "at": "2026-12-01T19:05:50.998033+00:00",
+    "at": "2026-12-01T19:06:00.561362+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 1.117
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.931
     },
-    "screen_seconds": 1.117,
-    "signal": "hold"
+    "screen_seconds": 0.931,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PCTl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:05:50.998033+00:00",
+  "updated_at": "2026-12-01T19:06:00.561362+00:00",
   "totals": {
-    "screened": 8605,
+    "screened": 8606,
     "signals": {
-      "buy": 2218,
+      "buy": 2219,
       "avoid": 1787,
       "hold": 1629,
       "insufficient_data": 2929,
       "strong_buy": 42
     },
-    "signals_n": 8605,
-    "screen_seconds_sum": 132739.71500000072,
-    "screen_seconds_n": 8605,
+    "signals_n": 8606,
+    "screen_seconds_sum": 132740.64600000074,
+    "screen_seconds_n": 8606,
     "outcomes": {
-      "miss": 4785,
+      "miss": 4786,
       "saved": 3820
     }
   },
