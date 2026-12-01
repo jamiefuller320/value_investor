@@ -8368,28 +8368,10 @@
     "HUIL_EQ",
     "HUWL_EQ",
     "HVTAL_EQ",
-    "HWGL_EQ"
+    "HWGL_EQ",
+    "HYGL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GTCl_EQ",
-      "venue": "LSE",
-      "yahoo": "GTC.L",
-      "isin": "GB00B0HZVP95",
-      "name": "GTC",
-      "seconds": 0.808,
-      "outcome": "miss",
-      "at": "2026-12-01T14:11:54.845065+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.808
-      },
-      "screen_seconds": 0.808,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GTEl_EQ",
       "venue": "LSE",
@@ -9130,6 +9112,25 @@
       },
       "screen_seconds": 1.041,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "HYGl_EQ",
+      "venue": "LSE",
+      "yahoo": "HYG.L",
+      "isin": "GB0031256109",
+      "name": "HYG",
+      "seconds": 1.103,
+      "outcome": "miss",
+      "at": "2026-12-01T18:03:13.142665+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.103
+      },
+      "screen_seconds": 1.103,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101305,43 +101306,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:02:42.177306+00:00"
+    },
+    {
+      "t212_ticker": "HYGl_EQ",
+      "yahoo": "HYG.L",
+      "name": "HYG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:03:13.142665+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "HWGl_EQ",
+    "t212_ticker": "HYGl_EQ",
     "venue": "LSE",
-    "yahoo": "HWG.L",
-    "isin": "GB00BYZJ7G42",
-    "name": "HWG",
-    "seconds": 1.041,
+    "yahoo": "HYG.L",
+    "isin": "GB0031256109",
+    "name": "HYG",
+    "seconds": 1.103,
     "outcome": "miss",
-    "at": "2026-12-01T18:02:57.119009+00:00",
+    "at": "2026-12-01T18:03:13.142665+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.041
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.103
     },
-    "screen_seconds": 1.041,
-    "signal": "avoid"
+    "screen_seconds": 1.103,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "HYGl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:03:06.998616+00:00",
+  "updated_at": "2026-12-01T18:03:13.142665+00:00",
   "totals": {
-    "screened": 8367,
+    "screened": 8368,
     "signals": {
-      "buy": 2161,
+      "buy": 2162,
       "avoid": 1733,
       "hold": 1585,
       "insufficient_data": 2847,
       "strong_buy": 41
     },
-    "signals_n": 8367,
-    "screen_seconds_sum": 131112.00800000055,
-    "screen_seconds_n": 8367,
+    "signals_n": 8368,
+    "screen_seconds_sum": 131113.11100000056,
+    "screen_seconds_n": 8368,
     "outcomes": {
-      "miss": 4547,
+      "miss": 4548,
       "saved": 3820
     }
   },
