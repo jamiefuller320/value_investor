@@ -8545,28 +8545,10 @@
     "NAHL_EQ",
     "NAITL_EQ",
     "NANOL_EQ",
-    "NARL_EQ"
+    "NARL_EQ",
+    "NASL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MINDl_EQ",
-      "venue": "LSE",
-      "yahoo": "MIND.L",
-      "isin": "GB00BF3SQB83",
-      "name": "MIND",
-      "seconds": 1.023,
-      "outcome": "miss",
-      "at": "2026-12-01T18:28:49.828643+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 1.023
-      },
-      "screen_seconds": 1.023,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "MIRIl_EQ",
       "venue": "LSE",
@@ -9307,6 +9289,25 @@
       },
       "screen_seconds": 1.082,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "NASl_EQ",
+      "venue": "LSE",
+      "yahoo": "NAS.L",
+      "isin": "GB00BRDXZ870",
+      "name": "NAS",
+      "seconds": 1.062,
+      "outcome": "miss",
+      "at": "2026-12-01T18:36:07.241626+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 1.061
+      },
+      "screen_seconds": 1.061,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101854,43 +101855,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:35:49.175144+00:00"
+    },
+    {
+      "t212_ticker": "NASl_EQ",
+      "yahoo": "NAS.L",
+      "name": "NAS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:36:07.241626+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "NARl_EQ",
+    "t212_ticker": "NASl_EQ",
     "venue": "LSE",
-    "yahoo": "NAR.L",
-    "isin": "GB00B2Q99X01",
-    "name": "NAR",
-    "seconds": 1.082,
+    "yahoo": "NAS.L",
+    "isin": "GB00BRDXZ870",
+    "name": "NAS",
+    "seconds": 1.062,
     "outcome": "miss",
-    "at": "2026-12-01T18:35:58.261300+00:00",
+    "at": "2026-12-01T18:36:07.241626+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 1.082
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 1.061
     },
-    "screen_seconds": 1.082,
-    "signal": "hold"
+    "screen_seconds": 1.061,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NASl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:35:58.261300+00:00",
+  "updated_at": "2026-12-01T18:36:07.241626+00:00",
   "totals": {
-    "screened": 8544,
+    "screened": 8545,
     "signals": {
-      "buy": 2206,
+      "buy": 2207,
       "avoid": 1770,
       "hold": 1619,
       "insufficient_data": 2907,
       "strong_buy": 42
     },
-    "signals_n": 8544,
-    "screen_seconds_sum": 131483.37800000078,
-    "screen_seconds_n": 8544,
+    "signals_n": 8545,
+    "screen_seconds_sum": 131484.43900000077,
+    "screen_seconds_n": 8545,
     "outcomes": {
-      "miss": 4724,
+      "miss": 4725,
       "saved": 3820
     }
   },
