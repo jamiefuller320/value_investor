@@ -8179,28 +8179,10 @@
     "DDV1L_EQ",
     "DESTL_EQ",
     "DEVCL_EQ",
-    "DEVOL_EQ"
+    "DEVOL_EQ",
+    "DFCHL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "COBRl_EQ",
-      "venue": "LSE",
-      "yahoo": "COBR.L",
-      "isin": "GB00BGJW5255",
-      "name": "COBR",
-      "seconds": 0.807,
-      "outcome": "miss",
-      "at": "2026-12-01T12:32:33.610567+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.807
-      },
-      "screen_seconds": 0.807,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CODEl_EQ",
       "venue": "LSE",
@@ -8941,6 +8923,25 @@
       },
       "screen_seconds": 0.766,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "DFCHl_EQ",
+      "venue": "LSE",
+      "yahoo": "DFCH.L",
+      "isin": "GB00BJ7HMR72",
+      "name": "DFCH",
+      "seconds": 0.694,
+      "outcome": "miss",
+      "at": "2026-12-01T12:57:28.824626+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.8,
+        "seconds": 0.693
+      },
+      "screen_seconds": 0.693,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98990,43 +98991,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:50:12.513164+00:00"
+    },
+    {
+      "t212_ticker": "DFCHl_EQ",
+      "yahoo": "DFCH.L",
+      "name": "DFCH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:57:28.824626+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "DEVOl_EQ",
+    "t212_ticker": "DFCHl_EQ",
     "venue": "LSE",
-    "yahoo": "DEVO.L",
-    "isin": "USU0858L1036",
-    "name": "DEVO",
-    "seconds": 0.766,
+    "yahoo": "DFCH.L",
+    "isin": "GB00BJ7HMR72",
+    "name": "DFCH",
+    "seconds": 0.694,
     "outcome": "miss",
-    "at": "2026-12-01T12:57:14.586974+00:00",
+    "at": "2026-12-01T12:57:28.824626+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.766
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.8,
+      "seconds": 0.693
     },
-    "screen_seconds": 0.766,
-    "signal": "hold"
+    "screen_seconds": 0.693,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DFCHl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:57:23.335235+00:00",
+  "updated_at": "2026-12-01T12:57:28.824626+00:00",
   "totals": {
-    "screened": 8178,
+    "screened": 8179,
     "signals": {
-      "buy": 2119,
+      "buy": 2120,
       "avoid": 1667,
       "hold": 1552,
       "insufficient_data": 2799,
       "strong_buy": 41
     },
-    "signals_n": 8178,
-    "screen_seconds_sum": 127507.42300000055,
-    "screen_seconds_n": 8178,
+    "signals_n": 8179,
+    "screen_seconds_sum": 127508.11600000055,
+    "screen_seconds_n": 8179,
     "outcomes": {
-      "miss": 4358,
+      "miss": 4359,
       "saved": 3820
     }
   },
