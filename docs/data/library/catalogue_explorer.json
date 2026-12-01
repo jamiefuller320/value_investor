@@ -8078,28 +8078,10 @@
     "BVXPL_EQ",
     "BVXL_EQ",
     "BSRT_US_EQ",
-    "CLYD_US_EQ"
+    "CLYD_US_EQ",
+    "QSPC_US_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BMPGl_EQ",
-      "venue": "LSE",
-      "yahoo": "BMPG.L",
-      "isin": "GB00B2PP2527",
-      "name": "CMPG",
-      "seconds": 85.47,
-      "outcome": "miss",
-      "at": "2026-11-28T19:42:24.515066+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.469
-      },
-      "screen_seconds": 85.469,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "BMSl_EQ",
       "venue": "LSE",
@@ -8840,6 +8822,25 @@
       },
       "screen_seconds": 83.486,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "QSPC_US_EQ",
+      "venue": "US",
+      "yahoo": "QSPC",
+      "isin": "US74768U1007",
+      "name": "QSPC",
+      "seconds": 1.376,
+      "outcome": "saved",
+      "at": "2026-12-01T12:01:39.705984+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.6,
+        "seconds": 0.961
+      },
+      "screen_seconds": 0.961,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -98740,84 +98741,54 @@
     }
   ],
   "last": {
-    "t212_ticker": "CLYD_US_EQ",
+    "t212_ticker": "QSPC_US_EQ",
     "venue": "US",
-    "yahoo": "CLYD",
-    "isin": "US18978T1060",
-    "name": "CLYD",
-    "seconds": 84.695,
+    "yahoo": "QSPC",
+    "isin": "US74768U1007",
+    "name": "QSPC",
+    "seconds": 1.376,
     "outcome": "saved",
-    "at": "2026-12-01T12:01:31.355197+00:00",
-    "rows": 7,
+    "at": "2026-12-01T12:01:39.705984+00:00",
+    "rows": 2,
     "filings": [
       {
         "title": null,
         "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926130837/tm2628797d6_8k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026124660/ea0312588-8k_quantum.htm",
         "has_body": true
       },
       {
         "title": null,
         "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000209425626000007/clyd-20260930.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026123273/ea0313194-8k_quantum.htm",
         "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926123339/tm2628797d3_8k.htm",
-        "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926110241/tm2625953d2_8k.htm",
-        "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926108353/tm2625583d1_8k.htm",
-        "has_body": false
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926083545/tmb-20260630x10q.htm",
-        "has_body": false
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926070999/tmb-20260331x10q.htm",
-        "has_body": false
       }
     ],
     "screen": {
-      "signal": "insufficient_data",
+      "signal": "avoid",
       "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 83.486
+      "data_quality_score": 0.6,
+      "seconds": 0.961
     },
-    "screen_seconds": 83.486,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.961,
+    "signal": "avoid"
   },
-  "updated_at": "2026-12-01T12:01:31.355197+00:00",
+  "updated_at": "2026-12-01T12:01:39.705984+00:00",
   "totals": {
-    "screened": 8077,
+    "screened": 8078,
     "signals": {
       "buy": 2100,
-      "avoid": 1630,
+      "avoid": 1631,
       "hold": 1540,
       "insufficient_data": 2766,
       "strong_buy": 41
     },
-    "signals_n": 8077,
-    "screen_seconds_sum": 124990.17500000048,
-    "screen_seconds_n": 8077,
+    "signals_n": 8078,
+    "screen_seconds_sum": 124991.13600000048,
+    "screen_seconds_n": 8078,
     "outcomes": {
       "miss": 4258,
-      "saved": 3819
+      "saved": 3820
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
