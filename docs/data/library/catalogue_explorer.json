@@ -8614,28 +8614,10 @@
     "PENL_EQ",
     "PETL_EQ",
     "PEYL_EQ",
-    "PFCL_EQ"
+    "PFCL_EQ",
+    "PGHL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OHGl_EQ",
-      "venue": "LSE",
-      "yahoo": "OHG.L",
-      "isin": "GB00BLF79495",
-      "name": "ZNT",
-      "seconds": 85.617,
-      "outcome": "miss",
-      "at": "2026-12-01T18:48:28.466628+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.617
-      },
-      "screen_seconds": 85.617,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "OIGl_EQ",
       "venue": "LSE",
@@ -9376,6 +9358,25 @@
       },
       "screen_seconds": 85.833,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "PGHl_EQ",
+      "venue": "LSE",
+      "yahoo": "PGH.L",
+      "isin": "GB0002760279",
+      "name": "PGH",
+      "seconds": 1.069,
+      "outcome": "miss",
+      "at": "2026-12-01T19:08:35.836234+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 1.068
+      },
+      "screen_seconds": 1.068,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102035,43 +102036,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:06:18.371943+00:00"
+    },
+    {
+      "t212_ticker": "PGHl_EQ",
+      "yahoo": "PGH.L",
+      "name": "PGH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:08:35.836234+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PFCl_EQ",
+    "t212_ticker": "PGHl_EQ",
     "venue": "LSE",
-    "yahoo": "PFC.L",
-    "isin": "GB00B0H2K534",
-    "name": "PFC",
-    "seconds": 85.833,
+    "yahoo": "PGH.L",
+    "isin": "GB0002760279",
+    "name": "PGH",
+    "seconds": 1.069,
     "outcome": "miss",
-    "at": "2026-12-01T19:08:26.172964+00:00",
+    "at": "2026-12-01T19:08:35.836234+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.833
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 1.068
     },
-    "screen_seconds": 85.833,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.068,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PGHl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:08:26.172964+00:00",
+  "updated_at": "2026-12-01T19:08:35.836234+00:00",
   "totals": {
-    "screened": 8613,
+    "screened": 8614,
     "signals": {
-      "buy": 2220,
+      "buy": 2221,
       "avoid": 1791,
       "hold": 1630,
       "insufficient_data": 2930,
       "strong_buy": 42
     },
-    "signals_n": 8613,
-    "screen_seconds_sum": 132832.52400000076,
-    "screen_seconds_n": 8613,
+    "signals_n": 8614,
+    "screen_seconds_sum": 132833.59200000076,
+    "screen_seconds_n": 8614,
     "outcomes": {
-      "miss": 4793,
+      "miss": 4794,
       "saved": 3820
     }
   },
