@@ -8198,28 +8198,10 @@
     "DSWL_EQ",
     "DUKEL_EQ",
     "DXRXL_EQ",
-    "EAASL_EQ"
+    "EAASL_EQ",
+    "EAHL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CRVl_EQ",
-      "venue": "LSE",
-      "yahoo": "CRV.L",
-      "isin": "GB00BD4FQ360",
-      "name": "CRV",
-      "seconds": 84.72,
-      "outcome": "miss",
-      "at": "2026-12-01T12:42:17.182074+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.72
-      },
-      "screen_seconds": 84.72,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "CRWCl_EQ",
       "venue": "LSE",
@@ -8960,6 +8942,25 @@
       },
       "screen_seconds": 3.87,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "EAHl_EQ",
+      "venue": "LSE",
+      "yahoo": "EAH.L",
+      "isin": "GB0032036807",
+      "name": "EAH",
+      "seconds": 0.726,
+      "outcome": "miss",
+      "at": "2026-12-01T13:07:09.468961+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.726
+      },
+      "screen_seconds": 0.726,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99041,43 +99042,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:06:06.621728+00:00"
+    },
+    {
+      "t212_ticker": "EAHl_EQ",
+      "yahoo": "EAH.L",
+      "name": "EAH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:07:09.468961+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "EAASl_EQ",
+    "t212_ticker": "EAHl_EQ",
     "venue": "LSE",
-    "yahoo": "EAAS.L",
-    "isin": "GB00BJP1KD31",
-    "name": "EAAS",
-    "seconds": 3.871,
+    "yahoo": "EAH.L",
+    "isin": "GB0032036807",
+    "name": "EAH",
+    "seconds": 0.726,
     "outcome": "miss",
-    "at": "2026-12-01T13:06:53.759246+00:00",
+    "at": "2026-12-01T13:07:09.468961+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 3.87
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.726
     },
-    "screen_seconds": 3.87,
-    "signal": "hold"
+    "screen_seconds": 0.726,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EAHl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:06:53.759246+00:00",
+  "updated_at": "2026-12-01T13:07:09.468961+00:00",
   "totals": {
-    "screened": 8197,
+    "screened": 8198,
     "signals": {
-      "buy": 2123,
+      "buy": 2124,
       "avoid": 1674,
       "hold": 1556,
       "insufficient_data": 2803,
       "strong_buy": 41
     },
-    "signals_n": 8197,
-    "screen_seconds_sum": 127861.30800000054,
-    "screen_seconds_n": 8197,
+    "signals_n": 8198,
+    "screen_seconds_sum": 127862.03400000054,
+    "screen_seconds_n": 8198,
     "outcomes": {
-      "miss": 4377,
+      "miss": 4378,
       "saved": 3820
     }
   },
