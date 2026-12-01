@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-01T06:45:20+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-01T08:03:20+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -308,6 +308,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N278 | **Composer sift then Grok on would-buy names** | Daily observe memos stay on Composer. A second Grok memo runs only for names the strategy book would buy, as an observe shadow. It does not block a live buy. Judge it on fair-cost episode percent, same as the L694 memo ranking. Blind ratings are still 0/4. | After the 30 Nov 2026 L694 memo-ceiling review, and once the memo-model blind ratings exist _(machine-checked)_ |
 | N279 | **Do not sell a thesis break while in profit or still rising** | Version-review question: on a thesis-break signal, if the position is in profit or still rising, do not sell; keep the ratcheting floor. Tighten the floor only as a candidate, not as an immediate sale. It does not make sense to sell solely because an assessment changed (headwind, buy-tier, or similar) when the stock's own price path is still rising. Leaving the cheap set already does not sell. Observe-only candidate for the version review. Does not replace the sealed exit. Distinct from a weekend rerun failing to confirm a thesis break. | Strategy-book version review after 48 mature episodes _(machine-checked)_ |
 | N280 | **Generic buy-tier ingest pipeline** | One ingest pipeline over all Trading 212 buy and strong-buy names would jump P1 serve order and the single P2 head. Revisit only if a sealed book considers that catalogue beside the original lists. | A sealed strategy book admits the T212 catalogue walk beside the original book lists |
+| N281 | **Review the temporary admitted body-lag rememo cap of 10 on 8 Dec 2026** | On 2026-12-01 the admitted cross-market body-lag rememo cap was raised from 3 to 10 so an 8-name pass is within the cap. Each market stays weekday 3, catch-up at most 5. Thin memos without filing bodies, N138, and the observe-only FTSE holdings and buy-tier memo_recent gap stay refused. On 2026-12-08 keep 10 or restore 3. It does not stay raised by default. | 2026-12-08 strategy-book memo spend review (monthly-strategy-book-memo-spend-review): keep the temporary admitted cross-market body-lag rememo cap of 10 or restore the cap of 3 _(machine-checked)_ |
 
 ---
 

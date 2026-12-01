@@ -67,6 +67,8 @@ Registration section 12 asks for a warn when `memo_not_ready` exceeds a fifth of
 
 Generosity at switch-on is not a silent default. Every 4 weeks (first 2026-12-08; the date is `operational_switches[].review.next_review_on` on the seal) the owner reviews spend against use ([human task](human-tasks-checklist.md#monthly) `monthly-strategy-book-memo-spend-review`) and keeps, lowers or raises `budget.strategy_book_memo_raise`.
 
+On that same 2026-12-08 review, decide the temporary admitted body-lag rememo cap of 10. A cross-market total of 10 is within the cap until then; each market stays weekday 3, catch-up at most 5. It does not stay raised by default: keep 10 or restore the cap of 3. Ops-monitor flags deferred trigger N281 that day. The 1 Dec pass rememoed 8 names, above the previous cap of 3, and a cap of 10 lets that kind of pass proceed. This review does not rememo thin memos without filing bodies, N138, or the observe-only FTSE holdings∪buy-tier `memo_recent` gap.
+
 Input: the info finding **Strategy book memo spend this week** (`strategy_book_memo_spend.memo_spend_finding`, called from `check_strategy_book_memo_job`). It reports the latest ISO week's `requested` memos and their $0.40 estimate, budget skips, memo-needed count, the total since switch-on, the `weekly_ops` cap and remaining headroom, whether the review is due, and used/unused counts for that week and since switch-on. It is silent while spend is off.
 
 Each requested row in the memo log carries `fed`, written by the same ops-monitor pass (`strategy_book_memo_use.apply_strategy_book_memo_use`). The pass reads the forward book's stored events and does not walk it again.

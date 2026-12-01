@@ -519,12 +519,24 @@ def test_checklist_registers_the_authorisation_gate() -> None:
     assert "James Fuller" in row["summary"]
     assert "WDS.AX" in row["summary"]
     assert "memo_recent" in row["summary"]
+    assert "10" in row["summary"]
+    assert "2026-12-08" in row["summary"]
+    monthly = next(
+        task for task in tasks if task["id"] == "monthly-strategy-book-memo-spend-review"
+    )
+    assert "temporary admitted body-lag rememo cap of 10" in monthly["summary"]
+    assert "2026-12-08" in monthly["summary"]
+    assert "does not stay raised by default" in monthly["summary"]
+    assert "memo_recent" in monthly["summary"]
+    assert "N138" in monthly["summary"]
     markdown = Path("docs/ops/human-tasks-checklist.md").read_text(encoding="utf-8")
     assert "Authorise ingest review items outside the safe lanes" in markdown
     assert "ops-monitor.md#ingest-post-run-review" in markdown
     assert "James Fuller" in markdown
     assert "WDS.AX" in markdown
     assert "N138" in markdown
+    assert "temporary admitted body-lag rememo cap of 10" in markdown
+    assert "does not stay raised by default" in markdown
 
 
 _HISTORICAL_GRADES = {
@@ -580,44 +592,97 @@ def _review_admitted(tmp_path: Path, payload: dict, *, authorisations: Path | No
     )
 
 
-def test_standing_authorisation_accepts_the_five_name_batch(tmp_path: Path) -> None:
+def _grades_over_temporary_cap() -> dict[str, tuple[str, str]]:
+    """Eleven names: one above the temporary cross-market cap of 10."""
+    grades = dict(_HISTORICAL_GRADES)
+    for index in range(6):
+        grades[f"m{index}:T{index}.XX"] = ("strong_grade_large_body_lag_12", "12/12")
+    return grades
+
+
+def test_five_name_batch_is_within_the_temporary_cap(tmp_path: Path) -> None:
     report = _review_admitted(
         tmp_path,
         _admitted_payload(_HISTORICAL_GRADES),
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
     assert report["authorisation"] == []
+    assert report["authorised"] == []
+    findings = findings_for_review(report)
+    assert [row["title"] for row in findings] == [REVIEW_TITLE]
+    assert "Authorisation items: 0." in findings[0]["summary"]
+
+
+def test_standing_authorisation_accepts_a_batch_above_the_temporary_cap(
+    tmp_path: Path,
+) -> None:
+    grades = _grades_over_temporary_cap()
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorisation"] == []
     assert report["authorised"][0]["apply"] == "already_rememoed"
-    assert report["authorised"][0]["names"] == list(_HISTORICAL_GRADES)
+    assert report["authorised"][0]["names"] == list(grades)
     assert report["authorised"][0]["authorisation_id"] == "auth-20261130-admitted-rememo"
     findings = findings_for_review(report)
     assert [row["title"] for row in findings] == [REVIEW_TITLE]
-    assert "WDS.AX" in findings[0]["summary"]
     assert "Authorisation items: 0." in findings[0]["summary"]
 
 
 def test_same_batch_still_asks_without_the_authorisation(tmp_path: Path) -> None:
     report = _review_admitted(
         tmp_path,
-        _admitted_payload(_HISTORICAL_GRADES),
+        _admitted_payload(_grades_over_temporary_cap()),
         authorisations=tmp_path / "missing.json",
     )
     assert report["authorised"] == []
     assert any(
-        row["stream"] == "admitted_rememo" and "above the cap of 3" in row["detail"]
+        row["stream"] == "admitted_rememo" and "above the cap of 10" in row["detail"]
         for row in report["authorisation"]
     )
     titles = {row["title"] for row in findings_for_review(report)}
     assert AUTHORISATION_TITLE in titles
 
 
+def test_dec1_eight_name_pass_is_within_the_temporary_cap(tmp_path: Path) -> None:
+    """The 1 Dec pass was 8 names, above the old cap of 3, and left unapplied."""
+    payload = _admitted_payload(
+        {
+            "asx200:WDS.AX": ("strong_grade_large_body_lag_58", "163/163"),
+            "euro_depth:UNA.AS": ("stale_adequate_grade_memo_penetration_1_of_4", "2/5"),
+            "tsx60:OTEX.TO": ("stale_adequate_grade_zero_body_catchup_12", "12/12"),
+            "dax:HEI.DE": ("stale_missing_grade_memo_penetration_9_of_25", "3/3"),
+            "aim:POLR.L": ("stale_adequate_grade_memo_penetration_40_of_50", "53/53"),
+            "aex:RAND.AS": ("stale_missing_grade_memo_penetration_10_of_59", "4/4"),
+            "sti:A17U.SI": ("stale_adequate_grade_zero_body_catchup_7", "7/7"),
+            "euro_depth:RAND.AS": ("stale_missing_grade_memo_penetration_10_of_59", "4/4"),
+        }
+    )
+    payload["rememoed"] = [
+        "asx200:WDS.AX",
+        "aex:RAND.AS",
+        "euro_depth:UNA.AS",
+        "tsx60:OTEX.TO",
+        "dax:HEI.DE",
+        "aim:POLR.L",
+        "aex:RAND.AS",
+        "sti:A17U.SI",
+    ]
+    report = _review_admitted(
+        tmp_path,
+        payload,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorisation"] == []
+    assert report["authorised"] == []
+
+
 def test_later_body_lag_batch_of_the_same_kind_is_accepted(tmp_path: Path) -> None:
-    grades = {
-        "dax:AAA.DE": ("ingest_improved_bodies", "4/4"),
-        "dax:BBB.DE": ("missing_verdict", "1/1"),
-        "cac40:CCC.PA": ("stale_adequate_grade_body_lag_3", "3/3"),
-        "cac40:DDD.PA": ("strong_grade_large_body_lag_9", "9/9"),
-    }
+    grades = _grades_over_temporary_cap()
+    grades["dax:AAA.DE"] = ("ingest_improved_bodies", "4/4")
+    grades["cac40:CCC.PA"] = ("stale_adequate_grade_body_lag_3", "3/3")
     report = _review_admitted(
         tmp_path,
         _admitted_payload(grades),
@@ -638,7 +703,8 @@ def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
     assert thin_report["authorised"] == []
-    assert any("above the cap of 3" in row["detail"] for row in thin_report["authorisation"])
+    assert any("no filing bodies" in row["detail"] for row in thin_report["authorisation"])
+    assert not any("above the cap of" in row["detail"] for row in thin_report["authorisation"])
 
     bad = dict(_HISTORICAL_GRADES)
     bad["asx200:WDS.AX"] = ("widen_everything", "162/162")
@@ -661,7 +727,23 @@ def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
     assert over_report["authorised"] == []
-    assert any("above the cap of 3" in row["detail"] for row in over_report["authorisation"])
+    assert any(
+        "sti selected 4, above its effective cap of 3" in row["detail"]
+        for row in over_report["authorisation"]
+    )
+
+    catchup = _admitted_payload(_HISTORICAL_GRADES)
+    catchup["markets"]["sti"]["effective_cap"] = 6
+    catchup_report = _review_admitted(
+        tmp_path / "catchup",
+        catchup,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert catchup_report["authorised"] == []
+    assert any(
+        "sti effective cap 6 is above the catch-up cap of 5" in row["detail"]
+        for row in catchup_report["authorisation"]
+    )
 
 
 def test_n138_and_weekday_widening_are_not_covered_by_the_rememo_authorisation(
@@ -675,11 +757,11 @@ def test_n138_and_weekday_widening_are_not_covered_by_the_rememo_authorisation(
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
     assert [row["kind"] for row in report["authorisation"]] == ["n138_off_buy_tier"]
-    assert report["authorised"][0]["names"] == list(_HISTORICAL_GRADES)
+    assert report["authorised"] == []
     findings = findings_for_review(report)
     auth = next(row for row in findings if row["title"] == AUTHORISATION_TITLE)
     assert "n138" in auth["summary"]
-    assert "above the cap of 3" not in auth["summary"]
+    assert "above the cap of" not in auth["summary"]
 
     paths = _layout(tmp_path / "weekday")
     _write(
@@ -718,11 +800,11 @@ def test_closed_authorisation_does_not_cover_the_batch(tmp_path: Path) -> None:
     _write(path, closed)
     report = _review_admitted(
         tmp_path,
-        _admitted_payload(_HISTORICAL_GRADES),
+        _admitted_payload(_grades_over_temporary_cap()),
         authorisations=path,
     )
     assert report["authorised"] == []
-    assert any("above the cap of 3" in row["detail"] for row in report["authorisation"])
+    assert any("above the cap of 10" in row["detail"] for row in report["authorisation"])
 
 
 def test_check_omits_the_warn_for_the_authorised_batch(tmp_path: Path) -> None:
@@ -742,4 +824,4 @@ def test_check_omits_the_warn_for_the_authorised_batch(tmp_path: Path) -> None:
     assert AUTHORISATION_TITLE not in {row.title for row in findings}
     saved = json.loads(store.read_text(encoding="utf-8"))
     assert saved["authorisation"] == []
-    assert saved["authorised"][0]["apply"] == "already_rememoed"
+    assert saved["authorised"] == []

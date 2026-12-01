@@ -327,13 +327,19 @@ body-lag rememos. The record is
 It covers the 01:36 UTC batch — asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI,
 sti/5E2.SI, sti/A17U.SI — and later admitted passes of that kind: each name has
 an allowed body-lag reason and filing bodies, and each market stays inside its
-own effective cap (weekday 3, catch-up at most 5). A cross-market total above 3
-is this kind. The review records those names as already rememoed and does not
-raise this warn for that batch again. It does not run a new memo. Thin memos
-without filing bodies, N138, a reason outside body-lag, a market above its own
+own effective cap (weekday 3, catch-up at most 5). Until the 2026-12-08
+strategy-book memo spend review, a cross-market total of 10 is within the
+temporary cap and is not left for authorisation. A cross-market total above 10
+is this kind. The 1 Dec pass rememoed 8 names, which was above the cap of 3
+and was left unapplied; 10 lets that kind of pass proceed. The review records
+a total above 10 as already rememoed and does not raise this warn for that
+batch again. It does not run a new memo. Thin memos without filing bodies,
+N138, a reason outside body-lag on a total above 10, a market above its own
 cap, a new sprint, the generic buy-tier pipeline (N280), and the observe-only
 FTSE holdings ∪ buy-tier `memo_recent` gap stay unauthorised. The strategy-book
-signed exception is unchanged.
+signed exception is unchanged. The cap of 10 does not stay raised by default:
+the 2026-12-08 review keeps it or restores 3
+([human task](human-tasks-checklist.md#monthly) `monthly-strategy-book-memo-spend-review`).
 
 Store: `docs/data/ingest_post_run_review.json`. The authorisation record is not
 rewritten by this job.
