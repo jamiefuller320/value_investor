@@ -8732,28 +8732,10 @@
     "SCHOL_EQ",
     "SCLPL_EQ",
     "SCPL_EQ",
-    "SCRFL_EQ"
+    "SCRFL_EQ",
+    "SDIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RMDLl_EQ",
-      "venue": "LSE",
-      "yahoo": "RMDL.L",
-      "isin": "GB00BYMTBG55",
-      "name": "RMII",
-      "seconds": 85.484,
-      "outcome": "miss",
-      "at": "2026-12-01T19:49:59.747183+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.484
-      },
-      "screen_seconds": 85.484,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "RMGl_EQ",
       "venue": "LSE",
@@ -9494,6 +9476,25 @@
       },
       "screen_seconds": 85.77,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SDIl_EQ",
+      "venue": "LSE",
+      "yahoo": "SDI.L",
+      "isin": "GB00B3FBWW43",
+      "name": "SDI",
+      "seconds": 1.229,
+      "outcome": "miss",
+      "at": "2026-12-01T20:14:30.639013+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.229
+      },
+      "screen_seconds": 1.229,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102305,43 +102306,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T20:09:06.746222+00:00"
+    },
+    {
+      "t212_ticker": "SDIl_EQ",
+      "yahoo": "SDI.L",
+      "name": "SDI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T20:14:30.639013+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SCRFl_EQ",
+    "t212_ticker": "SDIl_EQ",
     "venue": "LSE",
-    "yahoo": "SCRF.L",
-    "isin": "GG00BKQN9M74",
-    "name": "SCRF",
-    "seconds": 85.77,
+    "yahoo": "SDI.L",
+    "isin": "GB00B3FBWW43",
+    "name": "SDI",
+    "seconds": 1.229,
     "outcome": "miss",
-    "at": "2026-12-01T20:14:21.714707+00:00",
+    "at": "2026-12-01T20:14:30.639013+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 85.77
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.229
     },
-    "screen_seconds": 85.77,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.229,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SDIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T20:14:21.714707+00:00",
+  "updated_at": "2026-12-01T20:14:30.639013+00:00",
   "totals": {
-    "screened": 8731,
+    "screened": 8732,
     "signals": {
-      "buy": 2239,
+      "buy": 2240,
       "avoid": 1829,
       "hold": 1652,
       "insufficient_data": 2969,
       "strong_buy": 42
     },
-    "signals_n": 8731,
-    "screen_seconds_sum": 135827.58800000083,
-    "screen_seconds_n": 8731,
+    "signals_n": 8732,
+    "screen_seconds_sum": 135828.81700000082,
+    "screen_seconds_n": 8732,
     "outcomes": {
-      "miss": 4911,
+      "miss": 4912,
       "saved": 3820
     }
   },
