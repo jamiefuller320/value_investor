@@ -8250,28 +8250,10 @@
     "FAIRL1_EQ",
     "FARNL_EQ",
     "FARL_EQ",
-    "FCAPL_EQ"
+    "FCAPL_EQ",
+    "FCITL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EGTl_EQ",
-      "venue": "LSE",
-      "yahoo": "EGT.L",
-      "isin": "GB00BPVG5407",
-      "name": "EGT",
-      "seconds": 0.714,
-      "outcome": "miss",
-      "at": "2026-12-01T13:12:22.597315+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.714
-      },
-      "screen_seconds": 0.714,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "EJFIl_EQ",
       "venue": "LSE",
@@ -9012,6 +8994,25 @@
       },
       "screen_seconds": 84.622,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "FCITl_EQ",
+      "venue": "LSE",
+      "yahoo": "FCIT.L",
+      "isin": "GB00BS88V647",
+      "name": "FCIT",
+      "seconds": 0.689,
+      "outcome": "miss",
+      "at": "2026-12-01T13:36:43.741415+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.689
+      },
+      "screen_seconds": 0.689,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99181,43 +99182,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:34:00.726718+00:00"
+    },
+    {
+      "t212_ticker": "FCITl_EQ",
+      "yahoo": "FCIT.L",
+      "name": "FCIT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T13:36:43.741415+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "FCAPl_EQ",
+    "t212_ticker": "FCITl_EQ",
     "venue": "LSE",
-    "yahoo": "FCAP.L",
-    "isin": "GB00BGKPX309",
-    "name": "CAV",
-    "seconds": 84.622,
+    "yahoo": "FCIT.L",
+    "isin": "GB00BS88V647",
+    "name": "FCIT",
+    "seconds": 0.689,
     "outcome": "miss",
-    "at": "2026-12-01T13:36:35.668163+00:00",
+    "at": "2026-12-01T13:36:43.741415+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.622
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.689
     },
-    "screen_seconds": 84.622,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.689,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FCITl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T13:36:35.668163+00:00",
+  "updated_at": "2026-12-01T13:36:43.741415+00:00",
   "totals": {
-    "screened": 8249,
+    "screened": 8250,
     "signals": {
-      "buy": 2134,
+      "buy": 2135,
       "avoid": 1690,
       "hold": 1568,
       "insufficient_data": 2816,
       "strong_buy": 41
     },
-    "signals_n": 8249,
-    "screen_seconds_sum": 129075.09700000052,
-    "screen_seconds_n": 8249,
+    "signals_n": 8250,
+    "screen_seconds_sum": 129075.78600000052,
+    "screen_seconds_n": 8250,
     "outcomes": {
-      "miss": 4429,
+      "miss": 4430,
       "saved": 3820
     }
   },
