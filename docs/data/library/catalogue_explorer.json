@@ -8127,28 +8127,10 @@
     "CLAL_EQ",
     "CLDNL_EQ",
     "CLONL_EQ",
-    "CLXL_EQ"
+    "CLXL_EQ",
+    "CMCLL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CAUl_EQ",
-      "venue": "LSE",
-      "yahoo": "CAU.L",
-      "isin": "GB0034291418",
-      "name": "CAU",
-      "seconds": 84.73,
-      "outcome": "miss",
-      "at": "2026-12-01T12:09:55.031021+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 84.73
-      },
-      "screen_seconds": 84.73,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "CBOXl_EQ",
       "venue": "LSE",
@@ -8889,6 +8871,25 @@
       },
       "screen_seconds": 0.793,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CMCLl_EQ",
+      "venue": "LSE",
+      "yahoo": "CMCL.L",
+      "isin": "JE00BF0XVB15",
+      "name": "CMCL",
+      "seconds": 0.834,
+      "outcome": "miss",
+      "at": "2026-12-01T12:25:14.520772+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.833
+      },
+      "screen_seconds": 0.833,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98882,43 +98883,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:24:51.164711+00:00"
+    },
+    {
+      "t212_ticker": "CMCLl_EQ",
+      "yahoo": "CMCL.L",
+      "name": "CMCL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:25:14.520772+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CLXl_EQ",
+    "t212_ticker": "CMCLl_EQ",
     "venue": "LSE",
-    "yahoo": "CLX.L",
-    "isin": "GB00BMBK7016",
-    "name": "CLX",
-    "seconds": 0.793,
+    "yahoo": "CMCL.L",
+    "isin": "JE00BF0XVB15",
+    "name": "CMCL",
+    "seconds": 0.834,
     "outcome": "miss",
-    "at": "2026-12-01T12:25:06.559987+00:00",
+    "at": "2026-12-01T12:25:14.520772+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.793
+      "seconds": 0.833
     },
-    "screen_seconds": 0.793,
-    "signal": "hold"
+    "screen_seconds": 0.833,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CMCLl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:25:06.559987+00:00",
+  "updated_at": "2026-12-01T12:25:14.520772+00:00",
   "totals": {
-    "screened": 8126,
+    "screened": 8127,
     "signals": {
-      "buy": 2112,
+      "buy": 2113,
       "avoid": 1648,
       "hold": 1546,
       "insufficient_data": 2779,
       "strong_buy": 41
     },
-    "signals_n": 8126,
-    "screen_seconds_sum": 126035.07600000052,
-    "screen_seconds_n": 8126,
+    "signals_n": 8127,
+    "screen_seconds_sum": 126035.90900000052,
+    "screen_seconds_n": 8127,
     "outcomes": {
-      "miss": 4306,
+      "miss": 4307,
       "saved": 3820
     }
   },
