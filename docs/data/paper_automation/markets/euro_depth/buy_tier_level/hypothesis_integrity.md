@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-30T07:43:03.823207+00:00
+Track: `buy_tier_level` · updated 2026-12-01T14:17:38.600869+00:00
 
 ## Portfolio loser feedback
 
@@ -214,12 +214,10 @@ Track: `buy_tier_level` · updated 2026-11-30T07:43:03.823207+00:00
 - still buy
 - data_quality 1.00
 
-### RAND.AS — intact / hold_tolerate (+10.7%)
+### RAND.AS — weakening / watch_review (+10.7%)
+- research verdict neutral
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 70%
 
 ### SAN.PA — intact / hold_tolerate (+13.6%)
 - still buy

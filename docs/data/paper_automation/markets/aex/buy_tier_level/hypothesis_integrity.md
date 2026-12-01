@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-30T07:40:25.556062+00:00
+Track: `buy_tier_level` · updated 2026-12-01T14:17:45.959588+00:00
 
 ## Portfolio loser feedback
 
@@ -47,17 +47,14 @@ Track: `buy_tier_level` · updated 2026-11-30T07:40:25.556062+00:00
 - conviction 53%
 
 ### ADYEN.AS — weakening / watch_review (+2.1%)
-- research verdict neutral
-- conviction 26% below intact floor
-- still buy
-- cheapness family still passes
-
-### RAND.AS — intact / hold_tolerate (+3.5%)
+- conviction 31% below intact floor
 - still buy
 - research accumulate
+
+### RAND.AS — weakening / watch_review (+3.5%)
+- research verdict neutral
+- still buy
 - cheapness family still passes
-- data_quality 1.00
-- conviction 68%
 
 ### AKZA.AS — intact / hold_tolerate (+4.8%)
 - still buy
