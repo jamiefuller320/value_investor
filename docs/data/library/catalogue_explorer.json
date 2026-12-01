@@ -8503,28 +8503,10 @@
     "MHPCL_EQ",
     "MICCL_EQ",
     "MIG1L_EQ",
-    "MIG3L_EQ"
+    "MIG3L_EQ",
+    "MIGOL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LMEl_EQ",
-      "venue": "LSE",
-      "yahoo": "LME.L",
-      "isin": "GB00BKXP5L71",
-      "name": "PCH",
-      "seconds": 4.877,
-      "outcome": "miss",
-      "at": "2026-12-01T18:21:13.089448+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.877
-      },
-      "screen_seconds": 4.877,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "LMPl_EQ",
       "venue": "LSE",
@@ -9265,6 +9247,25 @@
       },
       "screen_seconds": 1.023,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MIGOl_EQ",
+      "venue": "LSE",
+      "yahoo": "MIGO.L",
+      "isin": "GB0034365949",
+      "name": "MIGO",
+      "seconds": 1.187,
+      "outcome": "miss",
+      "at": "2026-12-01T18:28:28.137822+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.187
+      },
+      "screen_seconds": 1.187,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101668,43 +101669,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:27:25.188545+00:00"
+    },
+    {
+      "t212_ticker": "MIGOl_EQ",
+      "yahoo": "MIGO.L",
+      "name": "MIGO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:28:28.137822+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "MIG3l_EQ",
+    "t212_ticker": "MIGOl_EQ",
     "venue": "LSE",
-    "yahoo": "MIG3.L",
-    "isin": "GB0031153769",
-    "name": "MIG3",
-    "seconds": 1.023,
+    "yahoo": "MIGO.L",
+    "isin": "GB0034365949",
+    "name": "MIGO",
+    "seconds": 1.187,
     "outcome": "miss",
-    "at": "2026-12-01T18:28:13.251808+00:00",
+    "at": "2026-12-01T18:28:28.137822+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 1.023
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.187
     },
-    "screen_seconds": 1.023,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.187,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MIGOl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:28:13.251808+00:00",
+  "updated_at": "2026-12-01T18:28:28.137822+00:00",
   "totals": {
-    "screened": 8502,
+    "screened": 8503,
     "signals": {
-      "buy": 2188,
+      "buy": 2189,
       "avoid": 1765,
       "hold": 1611,
       "insufficient_data": 2896,
       "strong_buy": 42
     },
-    "signals_n": 8502,
-    "screen_seconds_sum": 131407.0100000007,
-    "screen_seconds_n": 8502,
+    "signals_n": 8503,
+    "screen_seconds_sum": 131408.1970000007,
+    "screen_seconds_n": 8503,
     "outcomes": {
-      "miss": 4682,
+      "miss": 4683,
       "saved": 3820
     }
   },
