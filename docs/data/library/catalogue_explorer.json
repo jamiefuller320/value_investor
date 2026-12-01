@@ -8314,28 +8314,10 @@
     "GLRL_EQ",
     "GLTRL_EQ",
     "GMAAL_EQ",
-    "GMETL_EQ"
+    "GMETL_EQ",
+    "GMRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FRANl_EQ",
-      "venue": "LSE",
-      "yahoo": "FRAN.L",
-      "isin": "GB00BD6P7Y24",
-      "name": "FRAN",
-      "seconds": 0.762,
-      "outcome": "miss",
-      "at": "2026-12-01T13:47:18.517345+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.762
-      },
-      "screen_seconds": 0.762,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "FRGl_EQ",
       "venue": "LSE",
@@ -9076,6 +9058,25 @@
       },
       "screen_seconds": 0.676,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "GMRl_EQ",
+      "venue": "LSE",
+      "yahoo": "GMR.L",
+      "isin": "GB00BBHXD542",
+      "name": "GMR",
+      "seconds": 0.806,
+      "outcome": "miss",
+      "at": "2026-12-01T14:04:20.773031+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.805
+      },
+      "screen_seconds": 0.805,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -99349,43 +99350,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T13:57:47.231679+00:00"
+    },
+    {
+      "t212_ticker": "GMRl_EQ",
+      "yahoo": "GMR.L",
+      "name": "GMR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T14:04:20.773031+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "GMETl_EQ",
+    "t212_ticker": "GMRl_EQ",
     "venue": "LSE",
-    "yahoo": "GMET.L",
-    "isin": "GB00BPQY8R36",
-    "name": "GMET",
-    "seconds": 0.676,
+    "yahoo": "GMR.L",
+    "isin": "GB00BBHXD542",
+    "name": "GMR",
+    "seconds": 0.806,
     "outcome": "miss",
-    "at": "2026-12-01T14:04:12.376906+00:00",
+    "at": "2026-12-01T14:04:20.773031+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.676
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.805
     },
-    "screen_seconds": 0.676,
-    "signal": "avoid"
+    "screen_seconds": 0.805,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GMRl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T14:04:12.376906+00:00",
+  "updated_at": "2026-12-01T14:04:20.773031+00:00",
   "totals": {
-    "screened": 8313,
+    "screened": 8314,
     "signals": {
-      "buy": 2147,
+      "buy": 2148,
       "avoid": 1717,
       "hold": 1576,
       "insufficient_data": 2832,
       "strong_buy": 41
     },
-    "signals_n": 8313,
-    "screen_seconds_sum": 130216.51300000057,
-    "screen_seconds_n": 8313,
+    "signals_n": 8314,
+    "screen_seconds_sum": 130217.31800000057,
+    "screen_seconds_n": 8314,
     "outcomes": {
-      "miss": 4493,
+      "miss": 4494,
       "saved": 3820
     }
   },
