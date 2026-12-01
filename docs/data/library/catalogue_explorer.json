@@ -8472,28 +8472,10 @@
     "LOOPL_EQ",
     "LORDL_EQ",
     "LPAL_EQ",
-    "LSAIL_EQ"
+    "LSAIL_EQ",
+    "LSCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "JUSCl_EQ",
-      "venue": "LSE",
-      "yahoo": "JUSC.L",
-      "isin": "GB00BJL5F346",
-      "name": "JUSC",
-      "seconds": 1.315,
-      "outcome": "miss",
-      "at": "2026-12-01T18:15:11.859415+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 1.315
-      },
-      "screen_seconds": 1.315,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "JUSl_EQ",
       "venue": "LSE",
@@ -9234,6 +9216,25 @@
       },
       "screen_seconds": 4.657,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "LSCl_EQ",
+      "venue": "LSE",
+      "yahoo": "LSC.L",
+      "isin": "GB0005314363",
+      "name": "LSC",
+      "seconds": 1.097,
+      "outcome": "miss",
+      "at": "2026-12-01T18:22:52.054445+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.097
+      },
+      "screen_seconds": 1.097,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101580,43 +101581,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:19:34.767696+00:00"
+    },
+    {
+      "t212_ticker": "LSCl_EQ",
+      "yahoo": "LSC.L",
+      "name": "LSC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:22:52.054445+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "LSAIl_EQ",
+    "t212_ticker": "LSCl_EQ",
     "venue": "LSE",
-    "yahoo": "LSAI.L",
-    "isin": "GB00BPDX2041",
-    "name": "SORT",
-    "seconds": 4.657,
+    "yahoo": "LSC.L",
+    "isin": "GB0005314363",
+    "name": "LSC",
+    "seconds": 1.097,
     "outcome": "miss",
-    "at": "2026-12-01T18:22:42.685456+00:00",
+    "at": "2026-12-01T18:22:52.054445+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.657
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.097
     },
-    "screen_seconds": 4.657,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.097,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LSCl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:22:42.685456+00:00",
+  "updated_at": "2026-12-01T18:22:52.054445+00:00",
   "totals": {
-    "screened": 8471,
+    "screened": 8472,
     "signals": {
-      "buy": 2181,
+      "buy": 2182,
       "avoid": 1759,
       "hold": 1602,
       "insufficient_data": 2887,
       "strong_buy": 42
     },
-    "signals_n": 8471,
-    "screen_seconds_sum": 131352.71800000063,
-    "screen_seconds_n": 8471,
+    "signals_n": 8472,
+    "screen_seconds_sum": 131353.81500000064,
+    "screen_seconds_n": 8472,
     "outcomes": {
-      "miss": 4651,
+      "miss": 4652,
       "saved": 3820
     }
   },
