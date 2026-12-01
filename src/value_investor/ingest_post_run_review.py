@@ -13,9 +13,11 @@ not open a second backlog.
 A standing authorisation (``docs/data/ingest_review_authorisations.json``)
 accepts further admitted body-lag rememos that already ran, when each name has
 filing bodies and an allowed body-lag reason and each market stayed inside its
-own cap. A cross-market total above 3 is that kind. Those names are recorded
-as already rememoed and are not asked again. The authorisation does not run a
-new memo, and it does not cover thin memos, N138, a new sprint, or N280.
+own cap. A cross-market total above 3 is that kind. A mixed batch accepts only
+the names that qualify. The others stay for a person. Accepted names are
+recorded as already rememoed and are not asked again. The authorisation does
+not run a new memo, and it does not cover thin memos, N138, a new sprint, or
+N280.
 """
 
 from __future__ import annotations
@@ -467,74 +469,95 @@ def load_open_rememo_authorisations(path: Path | None = None) -> list[dict[str, 
     return open_rows
 
 
-def admitted_body_lag_batch(payload: dict[str, Any] | None) -> list[str] | None:
-    """Names the standing authorisation covers, or None when the batch is not that kind.
+def _market_within_cap(row: dict[str, Any]) -> bool:
+    selected = row.get("selected")
+    if not isinstance(selected, list) or not selected:
+        return False
+    try:
+        cap = int(row.get("effective_cap"))
+    except (TypeError, ValueError):
+        return False
+    return 1 <= cap <= int(DEFAULT_CATCHUP_REMEMO_CAP) and len(selected) <= cap
 
-    Covered: admitted rememos above the aggregate weekday cap, each with an
-    allowed body-lag reason and filing bodies, each market inside its own
-    effective cap (at most the catch-up cap). A market over its cap, a thin
-    memo, or a reason outside body-lag is not this kind.
+
+def _name_authorised(payload: dict[str, Any], name: str, blocked: set[str]) -> bool:
+    """True when this one name is inside the standing body-lag authorisation."""
+    parsed = _split_market_ticker(name)
+    if parsed is None:
+        return False
+    market_id, ticker = parsed
+    if ticker in blocked:
+        return False
+    markets = payload.get("markets")
+    if not isinstance(markets, dict):
+        return False
+    row = markets.get(market_id)
+    if not isinstance(row, dict) or not _market_within_cap(row):
+        return False
+    selected = row.get("selected")
+    if not isinstance(selected, list) or ticker not in selected:
+        return False
+    grades = row.get("grades_after")
+    if not isinstance(grades, dict):
+        return False
+    grade = grades.get(ticker)
+    if not isinstance(grade, dict):
+        return False
+    if not _authorised_body_lag_reason(str(grade.get("reason") or "")):
+        return False
+    return _bodies_positive(grade)
+
+
+def split_admitted_body_lag(payload: dict[str, Any] | None) -> tuple[list[str], list[str]] | None:
+    """Covered names and the names still left, or None when this is not that batch.
+
+    The batch is an admitted rememo above the aggregate weekday cap. A name is
+    covered when its reason is body-lag, filing bodies are present, and its
+    market stayed inside its own cap (weekday 3, catch-up at most 5). A thin
+    memo, a reason outside body-lag, a duplicate, or a market over its cap
+    stays in the left list and does not pull the covered names back out.
     """
     if not isinstance(payload, dict):
         return None
     rememoed = payload.get("rememoed")
     if not isinstance(rememoed, list) or len(rememoed) <= _rememo_cap(payload):
         return None
-    markets = payload.get("markets")
-    if not isinstance(markets, dict):
-        return None
     names: list[str] = []
+    seen: set[str] = set()
     for item in rememoed:
         if not isinstance(item, str):
             return None
         parsed = _split_market_ticker(item)
         if parsed is None:
             return None
-        names.append(f"{parsed[0]}:{parsed[1]}")
-    if len(names) != len(set(names)):
-        return None
-    for name in names:
-        market_id, ticker = name.split(":", 1)
-        row = markets.get(market_id)
-        if not isinstance(row, dict):
-            return None
-        selected = row.get("selected")
-        if not isinstance(selected, list) or ticker not in selected:
-            return None
-        try:
-            cap = int(row.get("effective_cap"))
-        except (TypeError, ValueError):
-            return None
-        if cap < 1 or cap > int(DEFAULT_CATCHUP_REMEMO_CAP) or len(selected) > cap:
-            return None
-        grades = row.get("grades_after")
-        if not isinstance(grades, dict):
-            return None
-        grade = grades.get(ticker)
-        if not isinstance(grade, dict):
-            return None
-        if not _authorised_body_lag_reason(str(grade.get("reason") or "")):
-            return None
-        if not _bodies_positive(grade):
-            return None
-    for row in markets.values():
-        if not isinstance(row, dict):
+        name = f"{parsed[0]}:{parsed[1]}"
+        if name in seen:
             continue
-        selected = row.get("selected") or []
-        if not isinstance(selected, list) or not selected:
-            continue
-        try:
-            cap = int(row.get("effective_cap"))
-        except (TypeError, ValueError):
-            return None
-        if cap < 1 or cap > int(DEFAULT_CATCHUP_REMEMO_CAP) or len(selected) > cap:
-            return None
+        seen.add(name)
+        names.append(name)
+    blocked: set[str] = set()
     top_reasons = payload.get("reasons")
     if isinstance(top_reasons, dict):
-        for _ticker, reason in top_reasons.items():
+        for ticker, reason in top_reasons.items():
             if not _authorised_body_lag_reason(str(reason or "")):
-                return None
-    return names
+                blocked.add(str(ticker))
+    covered = [name for name in names if _name_authorised(payload, name, blocked)]
+    left = [name for name in names if name not in set(covered)]
+    return covered, left
+
+
+def admitted_body_lag_batch(payload: dict[str, Any] | None) -> list[str] | None:
+    """Names the standing authorisation covers, or None when none do.
+
+    Admitted rememos above the aggregate weekday cap. Each covered name has an
+    allowed body-lag reason and filing bodies, and its market stayed inside its
+    own effective cap (at most the catch-up cap). Names that miss that bar are
+    omitted here; they do not reject the names that meet it.
+    """
+    split = split_admitted_body_lag(payload)
+    if split is None or not split[0]:
+        return None
+    return split[0]
 
 
 def _count_widening_notice(notice: dict[str, str]) -> bool:
@@ -552,20 +575,23 @@ def accept_authorised_rememos(
     admitted_payload: dict[str, Any] | None,
     authorisations: list[dict[str, Any]],
 ) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
-    """Move a covered admitted over-cap notice out of the ask-again list.
+    """Record the names the standing authorisation already covers.
 
     The memos already ran. Accepting them does not start another rememo.
+    Names outside the authorisation stay on the ask-again list.
     """
     if not authorisations:
         return list(notices), []
-    names = admitted_body_lag_batch(admitted_payload)
-    if not names:
+    split = split_admitted_body_lag(admitted_payload)
+    if split is None or not split[0]:
         return list(notices), []
+    covered, left = split
     auth = authorisations[0]
     remaining: list[dict[str, str]] = []
     accepted: list[dict[str, Any]] = []
+    consumed = False
     for notice in notices:
-        if _count_widening_notice(notice):
+        if _count_widening_notice(notice) and not consumed:
             accepted.append(
                 {
                     "kind": notice["kind"],
@@ -573,10 +599,19 @@ def accept_authorised_rememos(
                     "detail": notice["detail"],
                     "authorisation_id": str(auth.get("id") or ""),
                     "authorised_by": str(auth.get("authorised_by") or ""),
-                    "names": list(names),
+                    "names": list(covered),
                     "apply": "already_rememoed",
                 }
             )
+            consumed = True
+            if left:
+                remaining.append(
+                    _notice(
+                        KIND_REMEMO,
+                        "admitted_rememo",
+                        "left unauthorised: " + ", ".join(left),
+                    )
+                )
             continue
         remaining.append(notice)
     return remaining, accepted
@@ -998,6 +1033,7 @@ __all__ = [
     "STREAM_IDS",
     "accept_authorised_rememos",
     "admitted_body_lag_batch",
+    "split_admitted_body_lag",
     "apply_pending_safe_heals",
     "findings_for_review",
     "health_log_is_corrupt",

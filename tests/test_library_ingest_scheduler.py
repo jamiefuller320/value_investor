@@ -11,6 +11,7 @@ from value_investor.library_ingest_cascade import (
 )
 from value_investor.library_ingest_scheduler import (
     book_move_on,
+    buy_tier_cursor_filename,
     claim_leftover,
     evaluate_scheduler,
     fill_down_markets,
@@ -496,3 +497,23 @@ def test_buy_tier_cursor_round_trip(tmp_path: Path):
     assert load_buy_tier_cursor(tmp_path)["resume"] == "096d_EQ"
     cleared = record_buy_tier_cursor(tmp_path, None, reason="buy_tier_done")
     assert cleared["resume"] is None
+
+
+def test_each_slot_keeps_its_own_buy_tier_cursor(tmp_path: Path):
+    record_buy_tier_cursor(tmp_path, "HE8d_EQ", reason="nothing_improves")
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "HE8d_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="maintenance")["resume"] == "HE8d_EQ"
+    record_buy_tier_cursor(tmp_path, "HF1d_EQ", reason="nothing_improves", slot="sprint")
+    record_buy_tier_cursor(tmp_path, "AAA_US_EQ", reason="runtime_cutoff", slot="maintenance")
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "HF1d_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="maintenance")["resume"] == "AAA_US_EQ"
+    record_buy_tier_cursor(tmp_path, "S2_EQ", reason="nothing_improves", slot="sprint_2")
+    record_buy_tier_cursor(tmp_path, "HEAD_EQ", reason="list_done", slot="head")
+    assert load_buy_tier_cursor(tmp_path, slot="sprint_2")["resume"] == "S2_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="head")["resume"] == "HEAD_EQ"
+    assert load_buy_tier_cursor(tmp_path, slot="sprint")["resume"] == "HF1d_EQ"
+    assert load_buy_tier_cursor(tmp_path)["resume"] == "HE8d_EQ"
+    assert buy_tier_cursor_filename("sprint") == "catalogue_buy_tier_cursor_sprint.json"
+    assert buy_tier_cursor_filename("maintenance") != buy_tier_cursor_filename("sprint")
+    assert (tmp_path / "catalogue_buy_tier_cursor_sprint.json").is_file()
+    assert (tmp_path / "catalogue_buy_tier_cursor_maintenance.json").is_file()

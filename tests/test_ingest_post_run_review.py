@@ -596,6 +596,71 @@ def test_standing_authorisation_accepts_the_five_name_batch(tmp_path: Path) -> N
     assert "Authorisation items: 0." in findings[0]["summary"]
 
 
+def test_dec1_batch_accepts_only_the_body_lag_names(tmp_path: Path) -> None:
+    """The 01:36 UTC pass rememoed 8 names. Only the body-lag ones are covered."""
+    grades = {
+        "asx200:WDS.AX": ("strong_grade_large_body_lag_58", "163/163"),
+        "aex:RAND.AS": ("stale_missing_grade_memo_penetration_10_of_59", "4/4"),
+        "euro_depth:UNA.AS": ("stale_adequate_grade_memo_penetration_1_of_4", "2/5"),
+        "tsx60:OTEX.TO": ("stale_adequate_grade_zero_body_catchup_12", "12/12"),
+        "dax:HEI.DE": ("stale_missing_grade_memo_penetration_9_of_25", "3/3"),
+        "aim:POLR.L": ("stale_adequate_grade_memo_penetration_40_of_50", "53/53"),
+        "sti:A17U.SI": ("stale_adequate_grade_zero_body_catchup_7", "7/7"),
+    }
+    payload = _admitted_payload(grades)
+    payload["rememoed"] = [
+        "asx200:WDS.AX",
+        "aex:RAND.AS",
+        "euro_depth:UNA.AS",
+        "tsx60:OTEX.TO",
+        "dax:HEI.DE",
+        "aim:POLR.L",
+        "aex:RAND.AS",
+        "sti:A17U.SI",
+    ]
+    payload["markets"]["euro_depth"]["selected"] = ["RAND.AS", "UNA.AS"]
+    payload["markets"]["euro_depth"]["grades_after"]["RAND.AS"] = {
+        "grade": "strong",
+        "bodies": "4/4",
+        "reason": "stale_missing_grade_memo_penetration_10_of_59",
+        "action": "created",
+    }
+    report = _review_admitted(
+        tmp_path,
+        payload,
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorised"][0]["apply"] == "already_rememoed"
+    assert report["authorised"][0]["names"] == [
+        "asx200:WDS.AX",
+        "tsx60:OTEX.TO",
+        "sti:A17U.SI",
+    ]
+    left = next(row for row in report["authorisation"] if row["stream"] == "admitted_rememo")
+    assert "aex:RAND.AS" in left["detail"]
+    assert "euro_depth:UNA.AS" in left["detail"]
+    assert "dax:HEI.DE" in left["detail"]
+    assert "aim:POLR.L" in left["detail"]
+    assert "WDS.AX" not in left["detail"]
+    assert "above the cap of 3" not in left["detail"]
+
+
+def test_batch_outside_body_lag_stays_unauthorised(tmp_path: Path) -> None:
+    grades = {
+        "dax:AAA.DE": ("stale_adequate_grade_memo_penetration_1_of_4", "2/2"),
+        "dax:BBB.DE": ("stale_missing_grade_memo_penetration_1_of_2", "1/1"),
+        "cac40:CCC.PA": ("widen_everything", "3/3"),
+        "cac40:DDD.PA": ("stale_adequate_grade_source_quality_0.100", "4/4"),
+    }
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorised"] == []
+    assert any("above the cap of 3" in row["detail"] for row in report["authorisation"])
+
+
 def test_same_batch_still_asks_without_the_authorisation(tmp_path: Path) -> None:
     report = _review_admitted(
         tmp_path,
@@ -637,8 +702,11 @@ def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
         _admitted_payload(thin),
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
-    assert thin_report["authorised"] == []
-    assert any("above the cap of 3" in row["detail"] for row in thin_report["authorisation"])
+    assert thin_report["authorised"][0]["names"] == [
+        name for name in _HISTORICAL_GRADES if name != "sti:5E2.SI"
+    ]
+    assert any("5E2.SI" in row["detail"] for row in thin_report["authorisation"])
+    assert not any("above the cap of 3" in row["detail"] for row in thin_report["authorisation"])
 
     bad = dict(_HISTORICAL_GRADES)
     bad["asx200:WDS.AX"] = ("widen_everything", "162/162")
@@ -649,7 +717,8 @@ def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
         bad_payload,
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
-    assert bad_report["authorised"] == []
+    assert "asx200:WDS.AX" not in bad_report["authorised"][0]["names"]
+    assert "tsx60:OTEX.TO" in bad_report["authorised"][0]["names"]
     assert any("widen_everything" in row["detail"] for row in bad_report["authorisation"])
 
     over = _admitted_payload(_HISTORICAL_GRADES)
@@ -660,8 +729,10 @@ def test_thin_memo_and_bad_reason_and_market_over_cap_stay_unauthorised(
         over,
         authorisations=DEFAULT_AUTHORISATIONS_PATH,
     )
-    assert over_report["authorised"] == []
-    assert any("above the cap of 3" in row["detail"] for row in over_report["authorisation"])
+    assert "sti:5E2.SI" not in over_report["authorised"][0]["names"]
+    assert "sti:A17U.SI" not in over_report["authorised"][0]["names"]
+    assert "asx200:WDS.AX" in over_report["authorised"][0]["names"]
+    assert any("A17U.SI" in row["detail"] for row in over_report["authorisation"])
 
 
 def test_n138_and_weekday_widening_are_not_covered_by_the_rememo_authorisation(
