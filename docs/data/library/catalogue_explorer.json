@@ -8410,28 +8410,10 @@
     "IVPGL_EQ",
     "IX1L_EQ",
     "IXIL_EQ",
-    "JADEL1_EQ"
+    "JADEL1_EQ",
+    "JAGIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IBSTl_EQ",
-      "venue": "LSE",
-      "yahoo": "IBST.L",
-      "isin": "GB00BYXJC278",
-      "name": "IBST",
-      "seconds": 1.112,
-      "outcome": "miss",
-      "at": "2026-12-01T18:03:40.368238+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.112
-      },
-      "screen_seconds": 1.112,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "IBSUl_EQ",
       "venue": "LSE",
@@ -9172,6 +9154,25 @@
       },
       "screen_seconds": 5.047,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "JAGIl_EQ",
+      "venue": "LSE",
+      "yahoo": "JAGI.L",
+      "isin": "GB0001320778",
+      "name": "JAGI",
+      "seconds": 1.137,
+      "outcome": "miss",
+      "at": "2026-12-01T18:11:11.141672+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.136
+      },
+      "screen_seconds": 1.136,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101412,43 +101413,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:08:28.267999+00:00"
+    },
+    {
+      "t212_ticker": "JAGIl_EQ",
+      "yahoo": "JAGI.L",
+      "name": "JAGI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:11:11.141672+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "JADEl1_EQ",
+    "t212_ticker": "JAGIl_EQ",
     "venue": "LSE",
-    "yahoo": "JADE.L",
-    "isin": "VGG4S09E1392",
-    "name": "SHR",
-    "seconds": 5.047,
+    "yahoo": "JAGI.L",
+    "isin": "GB0001320778",
+    "name": "JAGI",
+    "seconds": 1.137,
     "outcome": "miss",
-    "at": "2026-12-01T18:11:02.367832+00:00",
+    "at": "2026-12-01T18:11:11.141672+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 5.047
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.136
     },
-    "screen_seconds": 5.047,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.136,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "JAGIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:11:02.367832+00:00",
+  "updated_at": "2026-12-01T18:11:11.141672+00:00",
   "totals": {
-    "screened": 8409,
+    "screened": 8410,
     "signals": {
-      "buy": 2168,
+      "buy": 2169,
       "avoid": 1743,
       "hold": 1590,
       "insufficient_data": 2866,
       "strong_buy": 42
     },
-    "signals_n": 8409,
-    "screen_seconds_sum": 131227.74000000054,
-    "screen_seconds_n": 8409,
+    "signals_n": 8410,
+    "screen_seconds_sum": 131228.87600000054,
+    "screen_seconds_n": 8410,
     "outcomes": {
-      "miss": 4589,
+      "miss": 4590,
       "saved": 3820
     }
   },
