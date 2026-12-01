@@ -1,14 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-11-30T07:38:28.704432+00:00
+Track: `buy_tier_level` · updated 2026-12-01T00:47:25.023769+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **7** / 31 (23% count, 21% NAV)
+- Losers: **7** / 30 (23% count, 21% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 - Selection feedback:
-  - dividend fails more often among losers (71% vs 29%)
+  - dividend fails more often among losers (71% vs 30%)
 
 ## Holding reviews
 
@@ -126,13 +126,6 @@ Track: `buy_tier_level` · updated 2026-11-30T07:38:28.704432+00:00
 - still buy
 - cheapness family still passes
 
-### CQR.AX — intact / hold_tolerate (-0.5%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.90
-- conviction 80%
-
 ### YAL.AX — weakening / watch_review (-0.4%)
 - research verdict caution
 - conviction 19% below intact floor
@@ -157,10 +150,12 @@ Track: `buy_tier_level` · updated 2026-11-30T07:38:28.704432+00:00
 - data_quality 0.95
 - conviction 49%
 
-### CDA.AX — weakening / watch_review (+2.6%)
-- research verdict neutral
+### CDA.AX — intact / hold_tolerate (+2.6%)
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 0.95
+- conviction 60%
 
 ### NEM.AX — intact / hold_tolerate (+2.6%)
 - still buy
