@@ -8617,28 +8617,10 @@
     "PFCL_EQ",
     "PGHL_EQ",
     "PGOOL_EQ",
-    "PHEL_EQ"
+    "PHEL_EQ",
+    "PHIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OKEYl_EQ",
-      "venue": "LSE",
-      "yahoo": "OKEY.L",
-      "isin": "US6708662019",
-      "name": "OKEY",
-      "seconds": 85.469,
-      "outcome": "miss",
-      "at": "2026-12-01T18:50:20.843305+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.469
-      },
-      "screen_seconds": 85.469,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "OKYOl_EQ",
       "venue": "LSE",
@@ -9379,6 +9361,25 @@
       },
       "screen_seconds": 0.907,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PHIl_EQ",
+      "venue": "LSE",
+      "yahoo": "PHI.L",
+      "isin": "GB0006667470",
+      "name": "PHI",
+      "seconds": 1.428,
+      "outcome": "miss",
+      "at": "2026-12-01T19:09:03.509105+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 1.428
+      },
+      "screen_seconds": 1.428,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102046,43 +102047,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:08:35.836234+00:00"
+    },
+    {
+      "t212_ticker": "PHIl_EQ",
+      "yahoo": "PHI.L",
+      "name": "PHI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:09:03.509105+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PHEl_EQ",
+    "t212_ticker": "PHIl_EQ",
     "venue": "LSE",
-    "yahoo": "PHE.L",
-    "isin": "GB00B4WQVY43",
-    "name": "PHE",
-    "seconds": 0.907,
+    "yahoo": "PHI.L",
+    "isin": "GB0006667470",
+    "name": "PHI",
+    "seconds": 1.428,
     "outcome": "miss",
-    "at": "2026-12-01T19:08:53.555849+00:00",
+    "at": "2026-12-01T19:09:03.509105+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.907
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 1.428
     },
-    "screen_seconds": 0.907,
-    "signal": "avoid"
+    "screen_seconds": 1.428,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PHIl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:08:53.555849+00:00",
+  "updated_at": "2026-12-01T19:09:03.509105+00:00",
   "totals": {
-    "screened": 8616,
+    "screened": 8617,
     "signals": {
-      "buy": 2221,
+      "buy": 2222,
       "avoid": 1792,
       "hold": 1630,
       "insufficient_data": 2931,
       "strong_buy": 42
     },
-    "signals_n": 8616,
-    "screen_seconds_sum": 132835.41400000078,
-    "screen_seconds_n": 8616,
+    "signals_n": 8617,
+    "screen_seconds_sum": 132836.8420000008,
+    "screen_seconds_n": 8617,
     "outcomes": {
-      "miss": 4796,
+      "miss": 4797,
       "saved": 3820
     }
   },
