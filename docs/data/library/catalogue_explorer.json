@@ -8411,28 +8411,10 @@
     "IX1L_EQ",
     "IXIL_EQ",
     "JADEL1_EQ",
-    "JAGIL_EQ"
+    "JAGIL_EQ",
+    "JAML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IBSUl_EQ",
-      "venue": "LSE",
-      "yahoo": "IBSU.L",
-      "isin": "GB00BK1VJS23",
-      "name": "KLSO",
-      "seconds": 4.489,
-      "outcome": "miss",
-      "at": "2026-12-01T18:03:52.842096+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.489
-      },
-      "screen_seconds": 4.489,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "IBTl_EQ",
       "venue": "LSE",
@@ -9172,6 +9154,25 @@
         "seconds": 1.136
       },
       "screen_seconds": 1.136,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "JAMl_EQ",
+      "venue": "LSE",
+      "yahoo": "JAM.L",
+      "isin": "GB00BKZGVH64",
+      "name": "JAM",
+      "seconds": 0.83,
+      "outcome": "miss",
+      "at": "2026-12-01T18:11:19.634593+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.83
+      },
+      "screen_seconds": 0.83,
       "signal": "buy"
     }
   ],
@@ -101421,48 +101422,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:11:11.141672+00:00"
+    },
+    {
+      "t212_ticker": "JAMl_EQ",
+      "yahoo": "JAM.L",
+      "name": "JAM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:11:19.634593+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "JAGIl_EQ",
+    "t212_ticker": "JAMl_EQ",
     "venue": "LSE",
-    "yahoo": "JAGI.L",
-    "isin": "GB0001320778",
-    "name": "JAGI",
-    "seconds": 1.137,
+    "yahoo": "JAM.L",
+    "isin": "GB00BKZGVH64",
+    "name": "JAM",
+    "seconds": 0.83,
     "outcome": "miss",
-    "at": "2026-12-01T18:11:11.141672+00:00",
+    "at": "2026-12-01T18:11:19.634593+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
-      "data_quality_score": 0.5,
-      "seconds": 1.136
+      "data_quality_score": 0.55,
+      "seconds": 0.83
     },
-    "screen_seconds": 1.136,
+    "screen_seconds": 0.83,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "JAGIl_EQ"
+      "t212_ticker": "JAMl_EQ"
     }
   },
-  "updated_at": "2026-12-01T18:11:17.731641+00:00",
+  "updated_at": "2026-12-01T18:11:19.634593+00:00",
   "totals": {
-    "screened": 8410,
+    "screened": 8411,
     "signals": {
-      "buy": 2169,
+      "buy": 2170,
       "avoid": 1743,
       "hold": 1590,
       "insufficient_data": 2866,
       "strong_buy": 42
     },
-    "signals_n": 8410,
-    "screen_seconds_sum": 131228.87600000054,
-    "screen_seconds_n": 8410,
+    "signals_n": 8411,
+    "screen_seconds_sum": 131229.70600000053,
+    "screen_seconds_n": 8411,
     "outcomes": {
-      "miss": 4590,
+      "miss": 4591,
       "saved": 3820
     }
   },
