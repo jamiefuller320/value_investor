@@ -8655,28 +8655,10 @@
     "PXCL_EQ",
     "PXENL_EQ",
     "PXSL_EQ",
-    "PYXL_EQ"
+    "PYXL_EQ",
+    "PZCL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PGOOl_EQ",
-      "venue": "LSE",
-      "yahoo": "PGOO.L",
-      "isin": "GB00B5B7YS03",
-      "name": "PGOO",
-      "seconds": 0.915,
-      "outcome": "miss",
-      "at": "2026-12-01T19:08:44.862287+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.45,
-        "seconds": 0.915
-      },
-      "screen_seconds": 0.915,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "PHEl_EQ",
       "venue": "LSE",
@@ -9417,6 +9399,25 @@
       },
       "screen_seconds": 0.999,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PZCl_EQ",
+      "venue": "LSE",
+      "yahoo": "PZC.L",
+      "isin": "GB00B19Z1432",
+      "name": "PZC",
+      "seconds": 0.884,
+      "outcome": "miss",
+      "at": "2026-12-01T19:26:09.698481+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.884
+      },
+      "screen_seconds": 0.884,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102140,43 +102141,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T19:25:24.718473+00:00"
+    },
+    {
+      "t212_ticker": "PZCl_EQ",
+      "yahoo": "PZC.L",
+      "name": "PZC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T19:26:09.698481+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "PYXl_EQ",
+    "t212_ticker": "PZCl_EQ",
     "venue": "LSE",
-    "yahoo": "PYX.L",
-    "isin": "AU0000078487",
-    "name": "PYX",
-    "seconds": 0.999,
+    "yahoo": "PZC.L",
+    "isin": "GB00B19Z1432",
+    "name": "PZC",
+    "seconds": 0.884,
     "outcome": "miss",
-    "at": "2026-12-01T19:26:00.913397+00:00",
+    "at": "2026-12-01T19:26:09.698481+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.999
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.884
     },
-    "screen_seconds": 0.999,
-    "signal": "avoid"
+    "screen_seconds": 0.884,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PZCl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T19:26:00.913397+00:00",
+  "updated_at": "2026-12-01T19:26:09.698481+00:00",
   "totals": {
-    "screened": 8654,
+    "screened": 8655,
     "signals": {
-      "buy": 2228,
+      "buy": 2229,
       "avoid": 1810,
       "hold": 1635,
       "insufficient_data": 2939,
       "strong_buy": 42
     },
-    "signals_n": 8654,
-    "screen_seconds_sum": 133552.0020000007,
-    "screen_seconds_n": 8654,
+    "signals_n": 8655,
+    "screen_seconds_sum": 133552.8860000007,
+    "screen_seconds_n": 8655,
     "outcomes": {
-      "miss": 4834,
+      "miss": 4835,
       "saved": 3820
     }
   },
