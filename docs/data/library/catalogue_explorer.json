@@ -8455,28 +8455,10 @@
     "KRPZL_EQ",
     "KRSL_EQ",
     "KZGL_EQ",
-    "LANDL_EQ"
+    "LANDL_EQ",
+    "LBGL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "JCHl_EQ",
-      "venue": "LSE",
-      "yahoo": "JCH.L",
-      "isin": "GB0003422184",
-      "name": "JCH",
-      "seconds": 1.378,
-      "outcome": "miss",
-      "at": "2026-12-01T18:12:06.140621+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.55,
-        "seconds": 1.378
-      },
-      "screen_seconds": 1.378,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "JEGIl_EQ",
       "venue": "LSE",
@@ -9217,6 +9199,25 @@
       },
       "screen_seconds": 1.028,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "LBGl_EQ",
+      "venue": "LSE",
+      "yahoo": "LBG.L",
+      "isin": "GB00BKPH9R58",
+      "name": "LBG",
+      "seconds": 0.994,
+      "outcome": "miss",
+      "at": "2026-12-01T18:19:34.767696+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.994
+      },
+      "screen_seconds": 0.994,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -101554,43 +101555,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T18:17:53.702710+00:00"
+    },
+    {
+      "t212_ticker": "LBGl_EQ",
+      "yahoo": "LBG.L",
+      "name": "LBG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T18:19:34.767696+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "LANDl_EQ",
+    "t212_ticker": "LBGl_EQ",
     "venue": "LSE",
-    "yahoo": "LAND.L",
-    "isin": "GB00BYW0PQ60",
-    "name": "LAND",
-    "seconds": 1.028,
+    "yahoo": "LBG.L",
+    "isin": "GB00BKPH9R58",
+    "name": "LBG",
+    "seconds": 0.994,
     "outcome": "miss",
-    "at": "2026-12-01T18:19:26.153860+00:00",
+    "at": "2026-12-01T18:19:34.767696+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.028
+      "seconds": 0.994
     },
-    "screen_seconds": 1.028,
-    "signal": "hold"
+    "screen_seconds": 0.994,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LBGl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T18:19:26.153860+00:00",
+  "updated_at": "2026-12-01T18:19:34.767696+00:00",
   "totals": {
-    "screened": 8454,
+    "screened": 8455,
     "signals": {
-      "buy": 2180,
+      "buy": 2181,
       "avoid": 1755,
       "hold": 1597,
       "insufficient_data": 2880,
       "strong_buy": 42
     },
-    "signals_n": 8454,
-    "screen_seconds_sum": 131316.55600000062,
-    "screen_seconds_n": 8454,
+    "signals_n": 8455,
+    "screen_seconds_sum": 131317.55000000063,
+    "screen_seconds_n": 8455,
     "outcomes": {
-      "miss": 4634,
+      "miss": 4635,
       "saved": 3820
     }
   },
