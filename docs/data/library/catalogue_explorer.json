@@ -8138,28 +8138,10 @@
     "CMXL_EQ",
     "CNCL_EQ",
     "CNGL_EQ",
-    "CNICL_EQ"
+    "CNICL_EQ",
+    "CNSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CDGPl_EQ",
-      "venue": "LSE",
-      "yahoo": "CDGP.L",
-      "isin": "GB0032706284",
-      "name": "CDGP",
-      "seconds": 0.821,
-      "outcome": "miss",
-      "at": "2026-12-01T12:17:02.492068+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.821
-      },
-      "screen_seconds": 0.821,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CDLl_EQ",
       "venue": "LSE",
@@ -8900,6 +8882,25 @@
       },
       "screen_seconds": 84.569,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "CNSl_EQ",
+      "venue": "LSE",
+      "yahoo": "CNS.L",
+      "isin": "GB00B54X0432",
+      "name": "CNS",
+      "seconds": 0.796,
+      "outcome": "miss",
+      "at": "2026-12-01T12:32:25.753089+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.796
+      },
+      "screen_seconds": 0.796,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -98901,43 +98902,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T12:25:14.520772+00:00"
+    },
+    {
+      "t212_ticker": "CNSl_EQ",
+      "yahoo": "CNS.L",
+      "name": "CNS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-01T12:32:25.753089+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "CNICl_EQ",
+    "t212_ticker": "CNSl_EQ",
     "venue": "LSE",
-    "yahoo": "CNIC.L",
-    "isin": "GB00BCCW4X83",
-    "name": "TIG",
-    "seconds": 84.569,
+    "yahoo": "CNS.L",
+    "isin": "GB00B54X0432",
+    "name": "CNS",
+    "seconds": 0.796,
     "outcome": "miss",
-    "at": "2026-12-01T12:32:18.008641+00:00",
+    "at": "2026-12-01T12:32:25.753089+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 84.569
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.796
     },
-    "screen_seconds": 84.569,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.796,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CNSl_EQ"
+    }
   },
-  "updated_at": "2026-12-01T12:32:18.008641+00:00",
+  "updated_at": "2026-12-01T12:32:25.753089+00:00",
   "totals": {
-    "screened": 8137,
+    "screened": 8138,
     "signals": {
-      "buy": 2113,
+      "buy": 2114,
       "avoid": 1651,
       "hold": 1548,
       "insufficient_data": 2784,
       "strong_buy": 41
     },
-    "signals_n": 8137,
-    "screen_seconds_sum": 126379.53000000051,
-    "screen_seconds_n": 8137,
+    "signals_n": 8138,
+    "screen_seconds_sum": 126380.32600000051,
+    "screen_seconds_n": 8138,
     "outcomes": {
-      "miss": 4317,
+      "miss": 4318,
       "saved": 3820
     }
   },
