@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T12:03:55.511871+00:00",
+  "generated_at": "2026-12-01T02:41:47.311889+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-11-29",
   "counts": {
     "new_info": 6,
-    "unacked": 29,
+    "unacked": 31,
     "acked": 36,
     "automated": 21,
-    "human": 71
+    "human": 73
   },
   "tasks": [
     {
@@ -28,17 +28,18 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "2 attention-parked eng tasks",
-        "updated_at": "2026-11-30T12:02:21.901914+00:00",
-        "fingerprint": "cac01b86e105f2fc",
+        "headline": "4 attention-parked eng tasks",
+        "updated_at": "2026-12-01T02:39:44.247163+00:00",
+        "fingerprint": "b982fc30f3763cf3",
         "bullets": [
-          "Parked tasks: 4 (attention ~2)",
-          "Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00",
-          "Traffic pause active: True",
+          "Parked tasks: 5 (attention ~4)",
+          "Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00",
+          "Traffic pause active: False",
           "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
           "eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.",
-          "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)"
+          "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
+          "eng-20261130-02: Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -73,7 +74,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-11-30T12:01:55.617829+00:00",
+        "updated_at": "2026-12-01T02:39:27.349294+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -114,10 +115,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-11-30T08:33:05.168720+00:00",
-        "fingerprint": "e4802d4c61c7055d",
+        "updated_at": "2026-11-30T20:08:09.589214+00:00",
+        "fingerprint": "7346cc6b9e2af31b",
         "bullets": [
-          "Occasions logged: 427",
+          "Occasions logged: 430",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -662,6 +663,68 @@
       "ack_sufficient": false
     },
     {
+      "id": "adhoc-strategy-score-lab",
+      "title": "Run the score lab on the US data before it is deleted",
+      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal score-lab (runbook section 6h), then commit docs/data/strategy_book_score_lab.json on a branch and open a PR. Owner direction (2026-11-30): look for a screen that reliably finds trades that beat the market and turn over quickly, not the best historical trades. It scores a few signal scores (price position, two scores fitted on the development first half only, and the screen's composite as a contrast) against outperformance per capital-year, with hit rate, days held and capital-days excess per fifth and decile, and top-half and top-fifth screens against all signals, on the check window and both confirmation halves. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
+      "doc_anchor": "6h-score-lab-exploratory-before-deletion",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6h-score-lab-exploratory-before-deletion",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "e857e38160b1de6e",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-strategy-sizing-lab",
+      "title": "Run the sizing lab on the US data before it is deleted",
+      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
+      "doc_anchor": "6g-sizing-lab-exploratory-before-deletion",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6g-sizing-lab-exploratory-before-deletion",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "ac6ac03133b5f6a4",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "adhoc-strategy-slot-count-lab",
       "title": "Run the slot-count lab on the US data before it is deleted",
       "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal slot-count-lab (runbook section 6f), then commit docs/data/strategy_book_slot_count_lab.json on a branch and open a PR. It replays the slot book at 20, 40, 60, 100 and 150 slots on both windows, and reports each count's return and how much it depends on which signals happened to get a slot (spread across random orders). The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
@@ -1129,7 +1192,7 @@
     {
       "id": "weekday-ingest-post-run-authorise",
       "title": "Authorise ingest review items outside the safe lanes",
-      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. Do not treat the finding as permission to widen rememo, start a new market sprint, build the generic buy-tier pipeline (N280), rememo thin memos without new filing bodies, or unpark N138 off-buy-tier zero-filing memos. Leave those parked unless you explicitly authorise them.",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap). Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
       "automated": false,
       "cadence": "weekday",
       "section_id": "weekday",
@@ -1486,7 +1549,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-11-30T09:35:43.156194+00:00",
+        "updated_at": "2026-12-01T01:36:49.355476+00:00",
         "fingerprint": "445acb0f9a3f9032",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=33",

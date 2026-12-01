@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-30",
+  "local_date": "2026-12-01",
   "timezone": "Europe/London",
-  "generated_at": "2026-11-30T12:03:55.796165Z",
+  "generated_at": "2026-12-01T02:41:47.516116Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -146,15 +146,9 @@
   ],
   "status_report": {
     "schema_version": 1,
-    "local_date": "2026-11-30",
+    "local_date": "2026-12-01",
     "ops_overall": "warn",
     "ops_findings": [
-      {
-        "severity": "warn",
-        "title": "Ingest loop hit runtime cutoff",
-        "auto_fixable": false,
-        "category": "ingest"
-      },
       {
         "severity": "warn",
         "title": "New buy-tier not yet usable",
@@ -164,6 +158,12 @@
       {
         "severity": "warn",
         "title": "FTSE decision-input utilization gap",
+        "auto_fixable": false,
+        "category": "ingest"
+      },
+      {
+        "severity": "warn",
+        "title": "Ingest review needs authorisation",
         "auto_fixable": false,
         "category": "ingest"
       },
@@ -193,12 +193,6 @@
       },
       {
         "severity": "warn",
-        "title": "Strategy book demo reconciliation mismatch",
-        "auto_fixable": false,
-        "category": "research"
-      },
-      {
-        "severity": "warn",
         "title": "Strategy book demo FX order rejected",
         "auto_fixable": false,
         "category": "research"
@@ -218,6 +212,12 @@
       {
         "severity": "warn",
         "title": "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier",
+        "auto_fixable": false,
+        "category": "research"
+      },
+      {
+        "severity": "warn",
+        "title": "Chart highs and lows incomplete",
         "auto_fixable": false,
         "category": "research"
       }
@@ -251,8 +251,13 @@
         "title": "Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)"
       },
       {
-        "id": "eng-20261130-02",
+        "id": "eng-20261201-01",
         "status": "open",
+        "title": "Close library ingest gaps for euro_depth / IFX.DE (chain 1/3: 0/0 improved, run igc-20261126-01)"
+      },
+      {
+        "id": "eng-20261130-02",
+        "status": "parked",
         "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)"
       },
       {
@@ -261,7 +266,7 @@
         "title": "Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)"
       }
     ],
-    "queue_health_headline": "Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation",
+    "queue_health_headline": "Agent lane active.",
     "post_run_clearance": {
       "evaluated_at": "2026-11-29T11:18:20.400001+00:00",
       "trigger": "post_run_review_email",
@@ -301,7 +306,7 @@
                 "on_or_after": "2026-11-30"
               },
               "state": "met",
-              "actual": "2026-11-30"
+              "actual": "2026-12-01"
             }
           ]
         },
@@ -316,17 +321,17 @@
                 "on_or_after": "2026-11-30"
               },
               "state": "met",
-              "actual": "2026-11-30"
+              "actual": "2026-12-01"
             }
           ]
         }
       ],
-      "generated_at": "2026-11-30T12:01:55.654207+00:00"
+      "generated_at": "2026-12-01T02:39:27.375791+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-11-30T11:59:01.819886+00:00",
+      "generated_at": "2026-12-01T02:33:19.455581+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -339,7 +344,7 @@
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=warn; warn:Ingest loop hit runtime cutoff; warn:New buy-tier not yet usable; warn:FTSE decision-input utilization gap; warn:Price-only excess misstates track performance; warn:Longer holds beat live exit buffer in replay"
+        "value": "overall=warn; warn:New buy-tier not yet usable; warn:FTSE decision-input utilization gap; warn:Ingest review needs authorisation; warn:Price-only excess misstates track performance; warn:Longer holds beat live exit buffer in replay"
       },
       {
         "id": "scoreboard",
@@ -400,6 +405,23 @@
         "leverage": "Human judgment on existing gate — not a new strand"
       },
       {
+        "id": "push:d73d0a473c24",
+        "lane": "push",
+        "priority": 1,
+        "title": "Authorise ingest review items outside the safe lanes",
+        "why_now": "ops finding (warn): Ingest review needs authorisation",
+        "cite": {
+          "kind": "ops_finding",
+          "ref": "Ingest review needs authorisation",
+          "severity": "warn",
+          "category": "ingest"
+        },
+        "checklist_task_id": "weekday-ingest-post-run-authorise",
+        "href": "#automation/human",
+        "doc_path": "docs/ops/ops-monitor.md#ingest-post-run-review",
+        "leverage": "Human judgment on existing gate — not a new strand"
+      },
+      {
         "id": "push:e99c1bad3ee9",
         "lane": "push",
         "priority": 1,
@@ -419,6 +441,7 @@
     ],
     "mapped_warns_open": [
       "Parked engineering tasks need manual review",
+      "Ingest review needs authorisation",
       "Deferred idea triggers met"
     ],
     "push_empty_while_mapped_warns": false,
@@ -504,15 +527,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-11-29T14:17:46.822354+00:00",
-          "days_in_stage": 1,
-          "stage_duration": "1 day in stage",
+          "days_in_stage": 2,
+          "stage_duration": "2 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -548,8 +571,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-11-29T14:17:46.822354+00:00",
-        "days_in_stage": 1,
-        "stage_duration": "1 day in stage",
+        "days_in_stage": 2,
+        "stage_duration": "2 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -627,15 +650,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-27T10:46:58.731148+00:00",
-          "days_in_stage": 34,
-          "stage_duration": "34 days in stage",
+          "days_in_stage": 35,
+          "stage_duration": "35 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -671,8 +694,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-27T10:46:58.731148+00:00",
-        "days_in_stage": 34,
-        "stage_duration": "34 days in stage",
+        "days_in_stage": 35,
+        "stage_duration": "35 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -750,15 +773,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-06T21:33:21.615298+00:00",
-          "days_in_stage": 55,
-          "stage_duration": "55 days in stage",
+          "days_in_stage": 56,
+          "stage_duration": "56 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -794,8 +817,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-06T21:33:21.615298+00:00",
-        "days_in_stage": 55,
-        "stage_duration": "55 days in stage",
+        "days_in_stage": 56,
+        "stage_duration": "56 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -840,125 +863,6 @@
       }
     },
     {
-      "task_ref": "gha:workflow-ci-failures",
-      "source": "gha_failure_triage",
-      "work_class": "surface",
-      "task_family": "workflow-ci-failures",
-      "priority": 8,
-      "title": "Workflow/CI failures needing a proposed fix",
-      "summary": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
-      "sort_bucket": "gha_triage",
-      "closeable": true,
-      "close_action": "daily-focus-ack",
-      "close_payload": {
-        "focus_id": "gha:workflow-ci-failures",
-        "decision": "accept"
-      },
-      "href": "#automation/daily",
-      "recommendation_id": "rec-e3f0668a22fa",
-      "status": {
-        "state": "waiting",
-        "label": "Discuss or observe-ack this failure bundle",
-        "next_steps": [
-          "Review proposed solutions in the card",
-          "Discuss if the fix is unclear"
-        ],
-        "waiting_on": [
-          {
-            "kind": "human",
-            "ref": "gha-triage",
-            "detail": "one Daily-hub bundle until acked for local_date"
-          }
-        ],
-        "ready": false,
-        "ready_reason": null,
-        "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-11-30T12:03:55.796165Z",
-        "updated_by": "morning_builder",
-        "assessment": {
-          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (1 type(s): unmatched:ingest-loop.yml). Not on the ci-fix allowlist.",
-          "stage_label": "gha:triage_bundle",
-          "stage_state": "waiting",
-          "stage_since": null,
-          "days_in_stage": null,
-          "stage_duration": "duration unknown",
-          "waiting_for": "one Daily-hub bundle until acked for local_date",
-          "how_achieved": "Review proposed solutions in the card",
-          "provenance": [
-            "status:waiting_on",
-            "status:next_steps",
-            "observe:where",
-            "observe:stage_label"
-          ],
-          "incomplete_fields": [
-            "stage_duration"
-          ],
-          "observe_only": true
-        }
-      },
-      "closed": false,
-      "prefer_discuss": true,
-      "gha_failure": {
-        "local_date": "2026-11-30",
-        "failure_count": 1,
-        "kinds": [
-          "unmatched:ingest-loop.yml"
-        ],
-        "failures": [
-          {
-            "kind": "unmatched:ingest-loop.yml",
-            "workflow": "ingest-loop.yml",
-            "run_id": "46396678340",
-            "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/46396678340",
-            "proposed_solution": "Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
-            "first_seen_at": "2026-11-30T11:10:50.706931Z"
-          }
-        ]
-      },
-      "assessment": {
-        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (1 type(s): unmatched:ingest-loop.yml). Not on the ci-fix allowlist.",
-        "stage_label": "gha:triage_bundle",
-        "stage_state": "waiting",
-        "stage_since": null,
-        "days_in_stage": null,
-        "stage_duration": "duration unknown",
-        "waiting_for": "one Daily-hub bundle until acked for local_date",
-        "how_achieved": "Review proposed solutions in the card",
-        "provenance": [
-          "status:waiting_on",
-          "status:next_steps",
-          "observe:where",
-          "observe:stage_label"
-        ],
-        "incomplete_fields": [
-          "stage_duration"
-        ],
-        "observe_only": true
-      },
-      "recommendation": {
-        "id": "rec-e3f0668a22fa",
-        "task_id": "gha:workflow-ci-failures",
-        "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-        "rationale": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
-        "accept_action": {
-          "kind": "focus-ack",
-          "payload": {
-            "focus_id": "gha:workflow-ci-failures",
-            "decision": "accept"
-          }
-        },
-        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
-        "priority": 8,
-        "options": [
-          "Accept — observe-ack this bundle for today (does not patch CI)",
-          "Discuss — proposed solution looks wrong or needs a signature",
-          "Do not open a second Daily-hub rec for the same local date"
-        ],
-        "work_class": "surface",
-        "task_family": "workflow-ci-failures"
-      }
-    },
-    {
       "task_ref": "human:weekday-engineering-parked-backlog-clear",
       "source": "human_tasks",
       "work_class": "ops_gate",
@@ -972,10 +876,10 @@
       "close_payload": {
         "task_id": "weekday-engineering-parked-backlog-clear",
         "decision": "ack_observe",
-        "finding_fingerprint": "cac01b86e105f2fc"
+        "finding_fingerprint": "b982fc30f3763cf3"
       },
       "href": "#automation/human",
-      "recommendation_id": "rec-e89a23168270",
+      "recommendation_id": "rec-e6531a7809d8",
       "status": {
         "state": "ready",
         "label": "Proposed",
@@ -992,10 +896,10 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
-          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 2 attention-parked eng tasks",
+          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 4 attention-parked eng tasks",
           "stage_label": "ops_gate:new_info",
           "stage_state": "ready",
           "stage_since": null,
@@ -1019,17 +923,18 @@
         "id": "weekday-engineering-parked-backlog-clear",
         "sort_bucket": "new_info",
         "analysis": {
-          "headline": "2 attention-parked eng tasks",
-          "updated_at": "2026-11-30T12:02:21.901914+00:00",
-          "fingerprint": "cac01b86e105f2fc",
+          "headline": "4 attention-parked eng tasks",
+          "updated_at": "2026-12-01T02:39:44.247163+00:00",
+          "fingerprint": "b982fc30f3763cf3",
           "bullets": [
-            "Parked tasks: 4 (attention ~2)",
-            "Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00",
-            "Traffic pause active: True",
+            "Parked tasks: 5 (attention ~4)",
+            "Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00",
+            "Traffic pause active: False",
             "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
             "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
             "eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.",
-            "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)"
+            "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
+            "eng-20261130-02: Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)"
           ],
           "source_keys": [
             "engineering_tasks"
@@ -1051,17 +956,18 @@
       },
       "closed": false,
       "review_detail": {
-        "headline": "2 attention-parked eng tasks",
-        "updated_at": "2026-11-30T12:02:21.901914+00:00",
-        "fingerprint": "cac01b86e105f2fc",
+        "headline": "4 attention-parked eng tasks",
+        "updated_at": "2026-12-01T02:39:44.247163+00:00",
+        "fingerprint": "b982fc30f3763cf3",
         "bullets": [
-          "Parked tasks: 4 (attention ~2)",
-          "Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00",
-          "Traffic pause active: True",
+          "Parked tasks: 5 (attention ~4)",
+          "Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00",
+          "Traffic pause active: False",
           "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
           "eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.",
-          "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)"
+          "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
+          "eng-20261130-02: Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)"
         ],
         "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
         "cadence": "weekday",
@@ -1071,7 +977,7 @@
         "observe_only": true
       },
       "assessment": {
-        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 2 attention-parked eng tasks",
+        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 4 attention-parked eng tasks",
         "stage_label": "ops_gate:new_info",
         "stage_state": "ready",
         "stage_since": null,
@@ -1091,19 +997,19 @@
         "observe_only": true
       },
       "recommendation": {
-        "id": "rec-e89a23168270",
+        "id": "rec-e6531a7809d8",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 4 (attention ~2); Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00; Traffic pause active: True; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 4 attention-parked eng tasks detail: Parked tasks: 5 (attention ~4); Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00; Traffic pause active: False; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
             "task_id": "weekday-engineering-parked-backlog-clear",
             "decision": "ack_observe",
-            "finding_fingerprint": "cac01b86e105f2fc"
+            "finding_fingerprint": "b982fc30f3763cf3"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e89a23168270` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 4 (attention ~2); Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00; Traffic pause active: True; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\nReview detail:\n- Parked tasks: 4 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00\n- Traffic pause active: True\n- eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\n- eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi\n- eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e89a23168270` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-e6531a7809d8` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 4 attention-parked eng tasks detail: Parked tasks: 5 (attention ~4); Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00; Traffic pause active: False; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\nReview detail:\n- Parked tasks: 5 (attention ~4)\n- Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00\n- Traffic pause active: False\n- eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\n- eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi\n- eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e6531a7809d8` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1114,7 +1020,7 @@
               "payload": {
                 "task_id": "weekday-engineering-parked-backlog-clear",
                 "decision": "ack_observe",
-                "finding_fingerprint": "cac01b86e105f2fc"
+                "finding_fingerprint": "b982fc30f3763cf3"
               }
             }
           },
@@ -1126,7 +1032,7 @@
               "payload": {
                 "task_id": "weekday-engineering-parked-backlog-clear",
                 "decision": "defer",
-                "finding_fingerprint": "cac01b86e105f2fc"
+                "finding_fingerprint": "b982fc30f3763cf3"
               }
             }
           },
@@ -1185,7 +1091,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1213,7 +1119,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-11-30T12:01:55.617829+00:00",
+          "updated_at": "2026-12-01T02:39:27.349294+00:00",
           "fingerprint": "653b9f9ca8ea3ac7",
           "bullets": [
             "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1242,7 +1148,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-11-30T12:01:55.617829+00:00",
+        "updated_at": "2026-12-01T02:39:27.349294+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1367,10 +1273,10 @@
       "close_payload": {
         "task_id": "monthly-pr-fix-common-issues",
         "decision": "ack_observe",
-        "finding_fingerprint": "e4802d4c61c7055d"
+        "finding_fingerprint": "7346cc6b9e2af31b"
       },
       "href": "#automation/human",
-      "recommendation_id": "rec-8965d40547aa",
+      "recommendation_id": "rec-a780872c223e",
       "status": {
         "state": "ready",
         "label": "Proposed",
@@ -1387,7 +1293,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: PR fix common issues",
@@ -1415,10 +1321,10 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "PR fix common issues",
-          "updated_at": "2026-11-30T08:33:05.168720+00:00",
-          "fingerprint": "e4802d4c61c7055d",
+          "updated_at": "2026-11-30T20:08:09.589214+00:00",
+          "fingerprint": "7346cc6b9e2af31b",
           "bullets": [
-            "Occasions logged: 427",
+            "Occasions logged: 430",
             "validate failed: 12",
             "PR mergeable=CONFLICTING against main: 7",
             "validate check failed: 7",
@@ -1444,10 +1350,10 @@
       "closed": false,
       "review_detail": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-11-30T08:33:05.168720+00:00",
-        "fingerprint": "e4802d4c61c7055d",
+        "updated_at": "2026-11-30T20:08:09.589214+00:00",
+        "fingerprint": "7346cc6b9e2af31b",
         "bullets": [
-          "Occasions logged: 427",
+          "Occasions logged: 430",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -1483,19 +1389,19 @@
         "observe_only": true
       },
       "recommendation": {
-        "id": "rec-8965d40547aa",
+        "id": "rec-a780872c223e",
         "task_id": "human:monthly-pr-fix-common-issues",
         "summary": "Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 427; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 430; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
             "task_id": "monthly-pr-fix-common-issues",
             "decision": "ack_observe",
-            "finding_fingerprint": "e4802d4c61c7055d"
+            "finding_fingerprint": "7346cc6b9e2af31b"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-8965d40547aa` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 427; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 427\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8965d40547aa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-a780872c223e` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 430; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 430\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-a780872c223e` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 15,
         "options": [
           {
@@ -1506,7 +1412,7 @@
               "payload": {
                 "task_id": "monthly-pr-fix-common-issues",
                 "decision": "ack_observe",
-                "finding_fingerprint": "e4802d4c61c7055d"
+                "finding_fingerprint": "7346cc6b9e2af31b"
               }
             }
           },
@@ -1518,7 +1424,7 @@
               "payload": {
                 "task_id": "monthly-pr-fix-common-issues",
                 "decision": "defer",
-                "finding_fingerprint": "e4802d4c61c7055d"
+                "finding_fingerprint": "7346cc6b9e2af31b"
               }
             }
           },
@@ -1577,7 +1483,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1761,7 +1667,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 22 open",
@@ -1949,7 +1855,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 9 open",
@@ -2137,7 +2043,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2307,7 +2213,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2477,7 +2383,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2647,7 +2553,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2817,7 +2723,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2987,7 +2893,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3157,7 +3063,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3327,7 +3233,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3497,7 +3403,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3667,7 +3573,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3837,7 +3743,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4007,7 +3913,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4177,7 +4083,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4314,11 +4220,351 @@
       }
     },
     {
+      "task_ref": "human:adhoc-strategy-score-lab",
+      "source": "human_tasks",
+      "work_class": "ops_gate",
+      "task_family": "adhoc-strategy-score-lab",
+      "priority": 32,
+      "title": "Run the score lab on the US data before it is deleted",
+      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal score-lab (runbook section 6h), then commit docs/data/strategy_book_score_lab.json on a branch and open a PR. Owner direction (2026-11-30): look for a screen that reliably finds trades that beat the market and turn over quickly, not the best historical trades. It scores a few signal scores (price position, two scores fitted on the development first half only, and the screen's composite as a contrast) against outperformance per capital-year, with hit rate, days held and capital-days excess per fifth and decile, and top-half and top-fifth screens against all signals, on the check window and both confirmation halves. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "sort_bucket": "unacked",
+      "closeable": true,
+      "close_action": "human-task-ack",
+      "close_payload": {
+        "task_id": "adhoc-strategy-score-lab",
+        "decision": "ack_observe",
+        "finding_fingerprint": "e857e38160b1de6e"
+      },
+      "href": "#automation/human",
+      "recommendation_id": "rec-c4e786df4595",
+      "status": {
+        "state": "ready",
+        "label": "Proposed",
+        "next_steps": [
+          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
+        ],
+        "waiting_on": [
+          {
+            "kind": "external",
+            "ref": null,
+            "detail": "operator Acknowledge (observe-only) or Discuss"
+          }
+        ],
+        "ready": true,
+        "ready_reason": "proposal present · no blockers",
+        "blocked_reason": null,
+        "updated_at": "2026-12-01T02:41:47.516116Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+          "stage_label": "ops_gate:unacked",
+          "stage_state": "ready",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+          "provenance": [
+            "observe:where",
+            "observe:stage_label",
+            "observe:waiting_for",
+            "observe:how"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "human_task": {
+        "id": "adhoc-strategy-score-lab",
+        "sort_bucket": "unacked",
+        "analysis": {
+          "headline": "See runbook for analysis inputs",
+          "updated_at": null,
+          "fingerprint": "e857e38160b1de6e",
+          "bullets": [],
+          "source_keys": []
+        },
+        "ack": {
+          "acked": false,
+          "stale": false,
+          "acked_at": null,
+          "decision": null,
+          "finding_fingerprint": null
+        },
+        "approval_gate": false,
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6h-score-lab-exploratory-before-deletion",
+        "cadence": "ad_hoc"
+      },
+      "closed": false,
+      "review_detail": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "e857e38160b1de6e",
+        "bullets": [],
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6h-score-lab-exploratory-before-deletion",
+        "cadence": "ad_hoc",
+        "source_keys": [],
+        "observe_only": true
+      },
+      "assessment": {
+        "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+        "stage_label": "ops_gate:unacked",
+        "stage_state": "ready",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+        "provenance": [
+          "observe:where",
+          "observe:stage_label",
+          "observe:waiting_for",
+          "observe:how"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-c4e786df4595",
+        "task_id": "human:adhoc-strategy-score-lab",
+        "summary": "Open human gate “Run the score lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.",
+        "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+        "accept_action": {
+          "kind": "human-task-ack",
+          "payload": {
+            "task_id": "adhoc-strategy-score-lab",
+            "decision": "ack_observe",
+            "finding_fingerprint": "e857e38160b1de6e"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-c4e786df4595` (human task `adhoc-strategy-score-lab`):\nTitle: Run the score lab on the US data before it is deleted\nSummary: Open human gate “Run the score lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-c4e786df4595` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "priority": 32,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept → Acknowledge (observe-only)",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-strategy-score-lab",
+                "decision": "ack_observe",
+                "finding_fingerprint": "e857e38160b1de6e"
+              }
+            }
+          },
+          {
+            "id": "defer",
+            "label": "Defer / rewrite runbook expectation",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-strategy-score-lab",
+                "decision": "defer",
+                "finding_fingerprint": "e857e38160b1de6e"
+              }
+            }
+          },
+          {
+            "id": "runbook",
+            "label": "Open runbook",
+            "action": {
+              "kind": "link_only",
+              "payload": {
+                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6h-score-lab-exploratory-before-deletion"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss in Project chat",
+            "action": {
+              "kind": "discuss",
+              "payload": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_ref": "human:adhoc-strategy-sizing-lab",
+      "source": "human_tasks",
+      "work_class": "ops_gate",
+      "task_family": "adhoc-strategy-sizing-lab",
+      "priority": 33,
+      "title": "Run the sizing lab on the US data before it is deleted",
+      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "sort_bucket": "unacked",
+      "closeable": true,
+      "close_action": "human-task-ack",
+      "close_payload": {
+        "task_id": "adhoc-strategy-sizing-lab",
+        "decision": "ack_observe",
+        "finding_fingerprint": "ac6ac03133b5f6a4"
+      },
+      "href": "#automation/human",
+      "recommendation_id": "rec-87ed06479a62",
+      "status": {
+        "state": "ready",
+        "label": "Proposed",
+        "next_steps": [
+          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
+        ],
+        "waiting_on": [
+          {
+            "kind": "external",
+            "ref": null,
+            "detail": "operator Acknowledge (observe-only) or Discuss"
+          }
+        ],
+        "ready": true,
+        "ready_reason": "proposal present · no blockers",
+        "blocked_reason": null,
+        "updated_at": "2026-12-01T02:41:47.516116Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+          "stage_label": "ops_gate:unacked",
+          "stage_state": "ready",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+          "provenance": [
+            "observe:where",
+            "observe:stage_label",
+            "observe:waiting_for",
+            "observe:how"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "human_task": {
+        "id": "adhoc-strategy-sizing-lab",
+        "sort_bucket": "unacked",
+        "analysis": {
+          "headline": "See runbook for analysis inputs",
+          "updated_at": null,
+          "fingerprint": "ac6ac03133b5f6a4",
+          "bullets": [],
+          "source_keys": []
+        },
+        "ack": {
+          "acked": false,
+          "stale": false,
+          "acked_at": null,
+          "decision": null,
+          "finding_fingerprint": null
+        },
+        "approval_gate": false,
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6g-sizing-lab-exploratory-before-deletion",
+        "cadence": "ad_hoc"
+      },
+      "closed": false,
+      "review_detail": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "ac6ac03133b5f6a4",
+        "bullets": [],
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6g-sizing-lab-exploratory-before-deletion",
+        "cadence": "ad_hoc",
+        "source_keys": [],
+        "observe_only": true
+      },
+      "assessment": {
+        "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+        "stage_label": "ops_gate:unacked",
+        "stage_state": "ready",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+        "provenance": [
+          "observe:where",
+          "observe:stage_label",
+          "observe:waiting_for",
+          "observe:how"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-87ed06479a62",
+        "task_id": "human:adhoc-strategy-sizing-lab",
+        "summary": "Open human gate “Run the sizing lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.",
+        "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+        "accept_action": {
+          "kind": "human-task-ack",
+          "payload": {
+            "task_id": "adhoc-strategy-sizing-lab",
+            "decision": "ack_observe",
+            "finding_fingerprint": "ac6ac03133b5f6a4"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-87ed06479a62` (human task `adhoc-strategy-sizing-lab`):\nTitle: Run the sizing lab on the US data before it is deleted\nSummary: Open human gate “Run the sizing lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-87ed06479a62` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "priority": 33,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept → Acknowledge (observe-only)",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-strategy-sizing-lab",
+                "decision": "ack_observe",
+                "finding_fingerprint": "ac6ac03133b5f6a4"
+              }
+            }
+          },
+          {
+            "id": "defer",
+            "label": "Defer / rewrite runbook expectation",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-strategy-sizing-lab",
+                "decision": "defer",
+                "finding_fingerprint": "ac6ac03133b5f6a4"
+              }
+            }
+          },
+          {
+            "id": "runbook",
+            "label": "Open runbook",
+            "action": {
+              "kind": "link_only",
+              "payload": {
+                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6g-sizing-lab-exploratory-before-deletion"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss in Project chat",
+            "action": {
+              "kind": "discuss",
+              "payload": {}
+            }
+          }
+        ]
+      }
+    },
+    {
       "task_ref": "human:adhoc-strategy-slot-count-lab",
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-slot-count-lab",
-      "priority": 32,
+      "priority": 34,
       "title": "Run the slot-count lab on the US data before it is deleted",
       "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal slot-count-lab (runbook section 6f), then commit docs/data/strategy_book_slot_count_lab.json on a branch and open a PR. It replays the slot book at 20, 40, 60, 100 and 150 slots on both windows, and reports each count's return and how much it depends on which signals happened to get a slot (spread across random orders). The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
       "sort_bucket": "unacked",
@@ -4347,7 +4593,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4436,7 +4682,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f6ed9b5befaa` (human task `adhoc-strategy-slot-count-lab`):\nTitle: Run the slot-count lab on the US data before it is deleted\nSummary: Open human gate “Run the slot-count lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f6ed9b5befaa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 32,
+        "priority": 34,
         "options": [
           {
             "id": "accept",
@@ -4488,7 +4734,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-slot-ranking-lab",
-      "priority": 33,
+      "priority": 35,
       "title": "Run the slot-ranking lab on the US data before it is deleted",
       "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal ranking-lab (runbook section 6d), then commit docs/data/strategy_book_ranking_lab.json on a branch and open a PR. It re-runs the 20-slot book on the primary's own episodes with eight ranking and skip rules fixed before the first run, on both windows (2000-2012 and 2013-2025). Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L691). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
       "sort_bucket": "unacked",
@@ -4517,7 +4763,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4606,7 +4852,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-a878987b2c35` (human task `adhoc-strategy-slot-ranking-lab`):\nTitle: Run the slot-ranking lab on the US data before it is deleted\nSummary: Open human gate “Run the slot-ranking lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-a878987b2c35` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 33,
+        "priority": 35,
         "options": [
           {
             "id": "accept",
@@ -4658,7 +4904,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-confirm-deleted",
-      "priority": 34,
+      "priority": 36,
       "title": "Confirm the UK replay licensed data is deleted by 2026-12-10",
       "summary": "Plan step 3.3, still open, due 2026-12-10, after the caches are deleted. Stamp licensed_data.deleted_at on both stores with ftse-strategy-book-uk-replay confirm-deleted and ftse-strategy-book-uk-replay --registration v1 confirm-deleted, and commit the two store files. Aggregate stores stay committed; no licensed numbers are in git. deleted_at stays unset until that command is run. The 2026-11-18 subscription cancellation does not stamp it.",
       "sort_bucket": "unacked",
@@ -4687,7 +4933,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4776,7 +5022,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f3e2e5f05e02` (human task `adhoc-strategy-uk-replay-confirm-deleted`):\nTitle: Confirm the UK replay licensed data is deleted by 2026-12-10\nSummary: Open human gate “Confirm the UK replay licensed data is deleted by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f3e2e5f05e02` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 34,
+        "priority": 36,
         "options": [
           {
             "id": "accept",
@@ -4828,7 +5074,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-delete-caches",
-      "priority": 35,
+      "priority": 37,
       "title": "Delete the UK replay's licensed EODHD caches by 2026-12-10",
       "summary": "Plan step 3.3, still open, due 2026-12-10. The EODHD subscription was cancelled 2026-11-18 (Europe/London, James Fuller); that does not delete these caches. The reveal removed the raw prices and statements from the working cache, but older encrypted GitHub Actions caches (keys strategy-book-uk-replay-*, about 560 MB each) still hold them until evicted. Delete every strategy-book-uk-replay-* cache under Actions > Caches (or gh cache delete <key> for each). Also remove the GitHub secret EODHD_API_TOKEN if it is still set. Do not stamp deleted_at (that is adhoc-strategy-uk-replay-confirm-deleted). Do not commit licensed numbers.",
       "sort_bucket": "unacked",
@@ -4857,7 +5103,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4946,7 +5192,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-588ada493065` (human task `adhoc-strategy-uk-replay-delete-caches`):\nTitle: Delete the UK replay's licensed EODHD caches by 2026-12-10\nSummary: Open human gate “Delete the UK replay's licensed EODHD caches by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-588ada493065` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 35,
+        "priority": 37,
         "options": [
           {
             "id": "accept",
@@ -4998,7 +5244,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-reveal",
-      "priority": 36,
+      "priority": 38,
       "title": "Run the UK/Europe replay and stamp the reveal",
       "summary": "DONE 2026-11-15 (owner): revealed under v1 (single holdout write; v0 is never revealed). Result: primary inconclusive, recorded in plan step 3.3. Remaining human steps: adhoc-strategy-uk-replay-delete-caches and adhoc-strategy-uk-replay-confirm-deleted. EODHD subscription cancellation is adhoc-eodhd-subscription-cancel, done 2026-11-18 (Europe/London). Plan step 3.3. The registration was sealed on 2026-11-12 (owner accepted the defaults). The fetch completed on 2026-11-13; development was committed the same day but is superseded by change marker prior-year-visible-v1: after that fix merges, dispatch the strategy-book-uk-replay workflow with phase=development-amendment, and read the amended block, not the first one. The encrypted cache is evicted after 7 days unused: if neither development nor reveal is dispatched for 6 days, re-dispatch phase=fetch (no EODHD calls once complete) to keep it. Do not give the v0 reveal stamp while the v1 draft (Companies House shares for the cap, N273) is pending: once v1 is sealed, the reveal happens under v1 and v0 is never revealed. Otherwise, after the development aggregates are committed, read them and give the second stamp (stamp-reveal) that authorises the single holdout reveal (target 2026-12-03). The stamp changes no sealed number. Last EODHD call day is 2026-12-10.",
       "sort_bucket": "unacked",
@@ -5027,7 +5273,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5116,7 +5362,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-66cc17b94749` (human task `adhoc-strategy-uk-replay-reveal`):\nTitle: Run the UK/Europe replay and stamp the reveal\nSummary: Open human gate “Run the UK/Europe replay and stamp the reveal” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-66cc17b94749` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 36,
+        "priority": 38,
         "options": [
           {
             "id": "accept",
@@ -5168,7 +5414,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-v1-seal",
-      "priority": 37,
+      "priority": 39,
       "title": "Seal the UK replay v1 registration (Companies House shares for the cap)",
       "summary": "DONE 2026-11-15 (owner accepted the defaults; reveal stamp the same day). Deferred idea N273. v1 is v0 with one rule changed: a FTSE 350 leaver with no EODHD share count takes its share count from the Companies House store, so failures such as Carillion, Thomas Cook and Debenhams can be ranked (Intu is not in the store; question 5). Seal only when the share fields are merged with a hand check of at least 18 of 20 and coverage is published. Accept or change the section 6 defaults and run `ftse-strategy-book-uk-replay --registration v1 seal --owner <name>`, then dispatch the strategy-book-uk-replay workflow with registration=v1, phase=development (no new EODHD calls while the cache is alive) and the reveal (target 2026-12-03) happens under v1. Last EODHD call day is 2026-12-10.",
       "sort_bucket": "unacked",
@@ -5197,7 +5443,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5286,7 +5532,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-e1d7dac297fa` (human task `adhoc-strategy-uk-replay-v1-seal`):\nTitle: Seal the UK replay v1 registration (Companies House shares for the cap)\nSummary: Open human gate “Seal the UK replay v1 registration (Companies House shares for the cap)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e1d7dac297fa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 37,
+        "priority": 39,
         "options": [
           {
             "id": "accept",
@@ -5338,7 +5584,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-us-pit-rehearsal",
-      "priority": 38,
+      "priority": 40,
       "title": "Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion",
       "summary": "Plan step 2.5. Access already held ends 2026-11-09. Before that date, bulk-download every sharadar.com direct Bundle table (years=full) to ~/sharadar: fundamentals, stocks, tickers, actions, sp500, daily, metrics, events, descriptions, funds, insiders, holdings, holdings_ticker, holdings_investor. Key in a local environment variable only. Personal-use licence. After the download, and inside the 30-day deletion window if access has already ended: build both screen panels and the hsr-v2 and hsr-mid-v2 baseline signal caches without revealing those holdouts, run development, review it, reveal the rehearsal confirmation once, then the delisting sensitivity. Commit aggregate stores only. Do not reveal hsr-v2, hsr-mid-v2, hrs-v2, or hms-v2. Delete raw and derived files within 30 days of 2026-11-09 (by 2026-12-09 if that is the cancel date), then ftse-historical-replay confirm-deleted, and stamp the rehearsal store with ftse-strategy-book-rehearsal confirm-deleted. Copy-paste commands for each step (develop, review, reveal, delete, confirm) are in the runbook; the rules stay in registration section 8. Scoring waits on the strategy-book signature; the download does not.",
       "sort_bucket": "unacked",
@@ -5367,7 +5613,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5456,7 +5702,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-3b5aba0cae67` (human task `adhoc-strategy-us-pit-rehearsal`):\nTitle: Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion\nSummary: Open human gate “Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3b5aba0cae67` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 38,
+        "priority": 40,
         "options": [
           {
             "id": "accept",
@@ -5508,7 +5754,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-version-review",
-      "priority": 39,
+      "priority": 41,
       "title": "Strategy book version review",
       "summary": "At the strategy book's thickness gate, then at most every 26 weeks: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) into a new registration_id, or none; retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
       "sort_bucket": "unacked",
@@ -5537,7 +5783,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5626,7 +5872,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-46d45bc5652f` (human task `adhoc-strategy-version-review`):\nTitle: Strategy book version review\nSummary: Open human gate “Strategy book version review” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-46d45bc5652f` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 39,
+        "priority": 41,
         "options": [
           {
             "id": "accept",
@@ -5678,7 +5924,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-t212-catalogue-secrets",
-      "priority": 40,
+      "priority": 42,
       "title": "Add Trading 212 API secrets for the catalogue refresh",
       "summary": "Add TRADING212_API_KEY and TRADING212_API_SECRET (live-environment read key) as GitHub Actions repository secrets so the scheduled catalogue refresh can run. Read-only instrument endpoints only; no order permissions are needed.",
       "sort_bucket": "unacked",
@@ -5707,7 +5953,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5796,7 +6042,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-8fb907bd53bb` (human task `adhoc-t212-catalogue-secrets`):\nTitle: Add Trading 212 API secrets for the catalogue refresh\nSummary: Open human gate “Add Trading 212 API secrets for the catalogue refresh” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8fb907bd53bb` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 40,
+        "priority": 42,
         "options": [
           {
             "id": "accept",
@@ -5848,7 +6094,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-t212-demo-mirror-secrets",
-      "priority": 41,
+      "priority": 43,
       "title": "Create a Trading 212 practice-account API key and add the demo secrets",
       "summary": "Create an API key on a Trading 212 PRACTICE account (not the live catalogue key) with orders and portfolio scopes, and add GitHub Actions secrets TRADING212_DEMO_API_KEY and TRADING212_DEMO_API_SECRET. The strategy-book forward job then places primary limit orders on the demo host only. Until the secrets exist the job plans rows and sends nothing.",
       "sort_bucket": "unacked",
@@ -5877,7 +6123,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5966,7 +6212,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f8f963d6e6fd` (human task `adhoc-t212-demo-mirror-secrets`):\nTitle: Create a Trading 212 practice-account API key and add the demo secrets\nSummary: Open human gate “Create a Trading 212 practice-account API key and add the demo secrets” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f8f963d6e6fd` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 41,
+        "priority": 43,
         "options": [
           {
             "id": "accept",
@@ -6018,7 +6264,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "monthly-calibrate-token-usage",
-      "priority": 42,
+      "priority": 44,
       "title": "Calibrate token-usage warning",
       "summary": "After 2–3 weeks of measuring, compare week raw cost in docs/data/agent_usage_weekly.json with the Cursor usage page each plan cycle and set budget.token_usage_weekly_warning_raw_usd. Leave it null until then. The estimated-USD weekly_ops_cap_usd gate stays in force.",
       "sort_bucket": "unacked",
@@ -6047,7 +6293,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6136,7 +6382,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-d0f17ab71af9` (human task `monthly-calibrate-token-usage`):\nTitle: Calibrate token-usage warning\nSummary: Open human gate “Calibrate token-usage warning” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d0f17ab71af9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 42,
+        "priority": 44,
         "options": [
           {
             "id": "accept",
@@ -6188,7 +6434,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "monthly-strategy-book-memo-spend-review",
-      "priority": 43,
+      "priority": 45,
       "title": "Review strategy-book memo spend vs use (every 4 weeks)",
       "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
       "sort_bucket": "unacked",
@@ -6217,7 +6463,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6306,7 +6552,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-d6fe559773d6` (human task `monthly-strategy-book-memo-spend-review`):\nTitle: Review strategy-book memo spend vs use (every 4 weeks)\nSummary: Open human gate “Review strategy-book memo spend vs use (every 4 weeks)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d6fe559773d6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 43,
+        "priority": 45,
         "options": [
           {
             "id": "accept",
@@ -6358,7 +6604,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "sunday-entry-blind-reviews",
-      "priority": 44,
+      "priority": 46,
       "title": "Work entry-blind review queue (lab/interesting buys; PIT only)",
       "summary": "Sunday nest beside post-sale reviews (Package M v0): open Lifecycle → Entry blind (docs/data/entry_blind_review_queue.json). Critique recent lab / interesting buys with PIT chart through buy day + buy decision reasons only — no post-fill path / realized % / exit chrome. Accept/Comment/Duplicate; actioned clear from active; history in entry_blind_review_labels.json. influences_live=false — never knobs/fills. Ops finding Entry-blind review queue (observe). Nest neighbor: sunday-entry-revisit-reviews. Exit stages + missed-opp stay parked.",
       "sort_bucket": "unacked",
@@ -6387,7 +6633,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6476,7 +6722,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-68a344bc34ed` (human task `sunday-entry-blind-reviews`):\nTitle: Work entry-blind review queue (lab/interesting buys; PIT only)\nSummary: Open human gate “Work entry-blind review queue (lab/interesting buys; PIT only)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-68a344bc34ed` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 44,
+        "priority": 46,
         "options": [
           {
             "id": "accept",
@@ -6528,7 +6774,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "sunday-entry-revisit-reviews",
-      "priority": 45,
+      "priority": 47,
       "title": "Work entry-revisit queue (fixed buy+28d after entry_blind)",
       "summary": "Sunday nest beside entry-blind (Package M): open Lifecycle → Entry +28d (docs/data/entry_revisit_review_queue.json). Only cards with entry_blind Accept/Comment and asof ≥ buy_day+28. Frozen blind summary + path through +28d (still_open / already_exited). Accept/Comment/Duplicate; never rewrite blind labels; influences_live=false — never knobs/fills / never Package L. Ops finding Entry-revisit review queue (observe).",
       "sort_bucket": "unacked",
@@ -6557,7 +6803,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6646,7 +6892,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-8346b15e22a7` (human task `sunday-entry-revisit-reviews`):\nTitle: Work entry-revisit queue (fixed buy+28d after entry_blind)\nSummary: Open human gate “Work entry-revisit queue (fixed buy+28d after entry_blind)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8346b15e22a7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 45,
+        "priority": 47,
         "options": [
           {
             "id": "accept",
@@ -6698,7 +6944,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "sunday-post-sale-reviews",
-      "priority": 46,
+      "priority": 48,
       "title": "Work post-sale review queue (sealed + control; Accept/Comment alignment)",
       "summary": "Sunday nest beside post-sell cues (Package M): open Lifecycle → Post-sale reviews (docs/data/post_sale_review_queue.json). Coverage = all sealed books (N200/N201/N206/N210+) + FTSE control buy_tier_level (tagged). Verify dual-horizon charts (episode + wider TF). Accept = framing matches; Comment = missed pattern (spawns factory reply stub — respond to reply tags too). Actioned items clear from active queue; durable history in post_sale_review_labels.json. influences_live=false — never knobs/fills / never Package L auto-tune. Ops finding Post-sale review queue (observe); warn on pending replies / unreplied Comments. Nest neighbor: sunday-entry-blind-reviews.",
       "sort_bucket": "unacked",
@@ -6727,7 +6973,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6816,7 +7062,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-fde3f5d91071` (human task `sunday-post-sale-reviews`):\nTitle: Work post-sale review queue (sealed + control; Accept/Comment alignment)\nSummary: Open human gate “Work post-sale review queue (sealed + control; Accept/Comment alignment)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-fde3f5d91071` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 46,
+        "priority": 48,
         "options": [
           {
             "id": "accept",
@@ -6868,9 +7114,9 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "weekday-ingest-post-run-authorise",
-      "priority": 47,
+      "priority": 49,
       "title": "Authorise ingest review items outside the safe lanes",
-      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. Do not treat the finding as permission to widen rememo, start a new market sprint, build the generic buy-tier pipeline (N280), rememo thin memos without new filing bodies, or unpark N138 off-buy-tier zero-filing memos. Leave those parked unless you explicitly authorise them.",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap). Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
       "sort_bucket": "unacked",
       "closeable": true,
       "close_action": "human-task-ack",
@@ -6897,7 +7143,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6986,7 +7232,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-9cbfc4912bd6` (human task `weekday-ingest-post-run-authorise`):\nTitle: Authorise ingest review items outside the safe lanes\nSummary: Open human gate “Authorise ingest review items outside the safe lanes” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-9cbfc4912bd6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 47,
+        "priority": 49,
         "options": [
           {
             "id": "accept",
@@ -7038,7 +7284,7 @@
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 48,
+      "priority": 50,
       "title": "Act on met deferred triggers",
       "summary": "ops finding (warn): Deferred idea triggers met",
       "sort_bucket": "push",
@@ -7067,7 +7313,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -7140,7 +7386,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 48,
+        "priority": 50,
         "options": [
           {
             "id": "accept",
@@ -7170,11 +7416,147 @@
       }
     },
     {
+      "task_ref": "push:d73d0a473c24",
+      "source": "daily_push",
+      "work_class": "ops_gate",
+      "task_family": "daily-push",
+      "priority": 51,
+      "title": "Authorise ingest review items outside the safe lanes",
+      "summary": "ops finding (warn): Ingest review needs authorisation",
+      "sort_bucket": "push",
+      "lane": "push",
+      "closeable": true,
+      "close_action": "daily-focus-ack",
+      "close_payload": {
+        "focus_id": "push:d73d0a473c24",
+        "decision": "accept"
+      },
+      "href": "#automation/human",
+      "recommendation_id": "rec-b56af217eccb",
+      "status": {
+        "state": "ready",
+        "label": "Push",
+        "next_steps": [
+          "Discuss or observe-ack after acting"
+        ],
+        "waiting_on": [
+          {
+            "kind": "external",
+            "ref": null,
+            "detail": "operator Discuss or observe-ack (Explore = park/defer only)"
+          }
+        ],
+        "ready": true,
+        "ready_reason": "cited push suggestion",
+        "blocked_reason": null,
+        "updated_at": "2026-12-01T02:41:47.516116Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "ops finding (warn): Ingest review needs authorisation",
+          "stage_label": "ready",
+          "stage_state": "ready",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "operator Discuss or observe-ack (Explore = park/defer only)",
+          "how_achieved": "Discuss or observe-ack after acting",
+          "provenance": [
+            "status:next_steps",
+            "observe:where",
+            "observe:waiting_for"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "closed": false,
+      "push": {
+        "id": "push:d73d0a473c24",
+        "lane": "push",
+        "priority": 1,
+        "title": "Authorise ingest review items outside the safe lanes",
+        "why_now": "ops finding (warn): Ingest review needs authorisation",
+        "cite": {
+          "kind": "ops_finding",
+          "ref": "Ingest review needs authorisation",
+          "severity": "warn",
+          "category": "ingest"
+        },
+        "checklist_task_id": "weekday-ingest-post-run-authorise",
+        "href": "#automation/human",
+        "doc_path": "docs/ops/ops-monitor.md#ingest-post-run-review",
+        "leverage": "Human judgment on existing gate — not a new strand"
+      },
+      "assessment": {
+        "where_we_are": "ops finding (warn): Ingest review needs authorisation",
+        "stage_label": "ready",
+        "stage_state": "ready",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "operator Discuss or observe-ack (Explore = park/defer only)",
+        "how_achieved": "Discuss or observe-ack after acting",
+        "provenance": [
+          "status:next_steps",
+          "observe:where",
+          "observe:waiting_for"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-b56af217eccb",
+        "task_id": "push:d73d0a473c24",
+        "summary": "Authorise ingest review items outside the safe lanes",
+        "rationale": "ops finding (warn): Ingest review needs authorisation",
+        "accept_action": {
+          "kind": "focus-ack",
+          "payload": {
+            "focus_id": "push:d73d0a473c24",
+            "decision": "accept",
+            "lane": "push"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-b56af217eccb` (push `push:d73d0a473c24`):\nAuthorise ingest review items outside the safe lanes\nWhy now: ops finding (warn): Ingest review needs authorisation\nCite: ops_finding Ingest review needs authorisation\nPush is execution — do not invent a new strand from chat alone.",
+        "priority": 51,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept — reviewed for today (observe-only)",
+            "action": {
+              "kind": "focus-ack",
+              "payload": {
+                "focus_id": "push:d73d0a473c24",
+                "decision": "accept"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss in Project chat",
+            "action": {
+              "kind": "discuss",
+              "payload": {
+                "recommendation_id": "rec-b56af217eccb"
+              }
+            }
+          }
+        ],
+        "lane": "push",
+        "work_class": "ops_gate",
+        "task_family": "daily-push"
+      }
+    },
+    {
       "task_ref": "push:e99c1bad3ee9",
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 49,
+      "priority": 52,
       "title": "Clear engineering parked backlog when pause still fires",
       "summary": "ops finding (warn): Parked engineering tasks need manual review",
       "sort_bucket": "push",
@@ -7203,7 +7585,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -7276,7 +7658,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 49,
+        "priority": 52,
         "options": [
           {
             "id": "accept",
@@ -7310,7 +7692,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 50,
+      "priority": 53,
       "title": "Explore · N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)",
       "summary": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
       "sort_bucket": "explore",
@@ -7340,7 +7722,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -7409,7 +7791,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 50,
+        "priority": 53,
         "options": [
           {
             "id": "accept",
@@ -7444,7 +7826,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 51,
+      "priority": 54,
       "title": "Explore · FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)",
       "summary": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
       "sort_bucket": "explore",
@@ -7474,7 +7856,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-11-30T12:03:55.796165Z",
+        "updated_at": "2026-12-01T02:41:47.516116Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -7543,7 +7925,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 51,
+        "priority": 54,
         "options": [
           {
             "id": "accept",
@@ -7574,7 +7956,7 @@
       }
     }
   ],
-  "open_task_count": 43,
+  "open_task_count": 45,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -7667,41 +8049,19 @@
       "task_family": "market-warning-triage"
     },
     {
-      "id": "rec-e3f0668a22fa",
-      "task_id": "gha:workflow-ci-failures",
-      "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-      "rationale": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
-      "accept_action": {
-        "kind": "focus-ack",
-        "payload": {
-          "focus_id": "gha:workflow-ci-failures",
-          "decision": "accept"
-        }
-      },
-      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
-      "priority": 8,
-      "options": [
-        "Accept — observe-ack this bundle for today (does not patch CI)",
-        "Discuss — proposed solution looks wrong or needs a signature",
-        "Do not open a second Daily-hub rec for the same local date"
-      ],
-      "work_class": "surface",
-      "task_family": "workflow-ci-failures"
-    },
-    {
-      "id": "rec-e89a23168270",
+      "id": "rec-e6531a7809d8",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 4 (attention ~2); Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00; Traffic pause active: True; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 4 attention-parked eng tasks detail: Parked tasks: 5 (attention ~4); Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00; Traffic pause active: False; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
           "task_id": "weekday-engineering-parked-backlog-clear",
           "decision": "ack_observe",
-          "finding_fingerprint": "cac01b86e105f2fc"
+          "finding_fingerprint": "b982fc30f3763cf3"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e89a23168270` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 4 (attention ~2); Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00; Traffic pause active: True; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\nReview detail:\n- Parked tasks: 4 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-11-30T12:02:21.901914+00:00\n- Traffic pause active: True\n- eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\n- eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi\n- eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e89a23168270` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-e6531a7809d8` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 4 attention-parked eng tasks detail: Parked tasks: 5 (attention ~4); Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00; Traffic pause active: False; eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\nReview detail:\n- Parked tasks: 5 (attention ~4)\n- Queue-clearing pause active: False — evaluated 2026-12-01T02:39:44.247163+00:00\n- Traffic pause active: False\n- eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)\n- eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi\n- eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e6531a7809d8` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -7712,7 +8072,7 @@
             "payload": {
               "task_id": "weekday-engineering-parked-backlog-clear",
               "decision": "ack_observe",
-              "finding_fingerprint": "cac01b86e105f2fc"
+              "finding_fingerprint": "b982fc30f3763cf3"
             }
           }
         },
@@ -7724,7 +8084,7 @@
             "payload": {
               "task_id": "weekday-engineering-parked-backlog-clear",
               "decision": "defer",
-              "finding_fingerprint": "cac01b86e105f2fc"
+              "finding_fingerprint": "b982fc30f3763cf3"
             }
           }
         },
@@ -7821,19 +8181,19 @@
       ]
     },
     {
-      "id": "rec-8965d40547aa",
+      "id": "rec-a780872c223e",
       "task_id": "human:monthly-pr-fix-common-issues",
       "summary": "Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 427; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 430; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
           "task_id": "monthly-pr-fix-common-issues",
           "decision": "ack_observe",
-          "finding_fingerprint": "e4802d4c61c7055d"
+          "finding_fingerprint": "7346cc6b9e2af31b"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-8965d40547aa` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 427; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 427\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8965d40547aa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-a780872c223e` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 430; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 430\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-a780872c223e` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 15,
       "options": [
         {
@@ -7844,7 +8204,7 @@
             "payload": {
               "task_id": "monthly-pr-fix-common-issues",
               "decision": "ack_observe",
-              "finding_fingerprint": "e4802d4c61c7055d"
+              "finding_fingerprint": "7346cc6b9e2af31b"
             }
           }
         },
@@ -7856,7 +8216,7 @@
             "payload": {
               "task_id": "monthly-pr-fix-common-issues",
               "decision": "defer",
-              "finding_fingerprint": "e4802d4c61c7055d"
+              "finding_fingerprint": "7346cc6b9e2af31b"
             }
           }
         },
@@ -8841,6 +9201,126 @@
       ]
     },
     {
+      "id": "rec-c4e786df4595",
+      "task_id": "human:adhoc-strategy-score-lab",
+      "summary": "Open human gate “Run the score lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.",
+      "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+      "accept_action": {
+        "kind": "human-task-ack",
+        "payload": {
+          "task_id": "adhoc-strategy-score-lab",
+          "decision": "ack_observe",
+          "finding_fingerprint": "e857e38160b1de6e"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-c4e786df4595` (human task `adhoc-strategy-score-lab`):\nTitle: Run the score lab on the US data before it is deleted\nSummary: Open human gate “Run the score lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-c4e786df4595` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "priority": 32,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept → Acknowledge (observe-only)",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-strategy-score-lab",
+              "decision": "ack_observe",
+              "finding_fingerprint": "e857e38160b1de6e"
+            }
+          }
+        },
+        {
+          "id": "defer",
+          "label": "Defer / rewrite runbook expectation",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-strategy-score-lab",
+              "decision": "defer",
+              "finding_fingerprint": "e857e38160b1de6e"
+            }
+          }
+        },
+        {
+          "id": "runbook",
+          "label": "Open runbook",
+          "action": {
+            "kind": "link_only",
+            "payload": {
+              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6h-score-lab-exploratory-before-deletion"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss in Project chat",
+          "action": {
+            "kind": "discuss",
+            "payload": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec-87ed06479a62",
+      "task_id": "human:adhoc-strategy-sizing-lab",
+      "summary": "Open human gate “Run the sizing lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.",
+      "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+      "accept_action": {
+        "kind": "human-task-ack",
+        "payload": {
+          "task_id": "adhoc-strategy-sizing-lab",
+          "decision": "ack_observe",
+          "finding_fingerprint": "ac6ac03133b5f6a4"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-87ed06479a62` (human task `adhoc-strategy-sizing-lab`):\nTitle: Run the sizing lab on the US data before it is deleted\nSummary: Open human gate “Run the sizing lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-87ed06479a62` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "priority": 33,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept → Acknowledge (observe-only)",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-strategy-sizing-lab",
+              "decision": "ack_observe",
+              "finding_fingerprint": "ac6ac03133b5f6a4"
+            }
+          }
+        },
+        {
+          "id": "defer",
+          "label": "Defer / rewrite runbook expectation",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-strategy-sizing-lab",
+              "decision": "defer",
+              "finding_fingerprint": "ac6ac03133b5f6a4"
+            }
+          }
+        },
+        {
+          "id": "runbook",
+          "label": "Open runbook",
+          "action": {
+            "kind": "link_only",
+            "payload": {
+              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-us-rehearsal-runbook.md#6g-sizing-lab-exploratory-before-deletion"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss in Project chat",
+          "action": {
+            "kind": "discuss",
+            "payload": {}
+          }
+        }
+      ]
+    },
+    {
       "id": "rec-f6ed9b5befaa",
       "task_id": "human:adhoc-strategy-slot-count-lab",
       "summary": "Open human gate “Run the slot-count lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.",
@@ -8854,7 +9334,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f6ed9b5befaa` (human task `adhoc-strategy-slot-count-lab`):\nTitle: Run the slot-count lab on the US data before it is deleted\nSummary: Open human gate “Run the slot-count lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f6ed9b5befaa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 32,
+      "priority": 34,
       "options": [
         {
           "id": "accept",
@@ -8914,7 +9394,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-a878987b2c35` (human task `adhoc-strategy-slot-ranking-lab`):\nTitle: Run the slot-ranking lab on the US data before it is deleted\nSummary: Open human gate “Run the slot-ranking lab on the US data before it is deleted” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-a878987b2c35` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 33,
+      "priority": 35,
       "options": [
         {
           "id": "accept",
@@ -8974,7 +9454,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f3e2e5f05e02` (human task `adhoc-strategy-uk-replay-confirm-deleted`):\nTitle: Confirm the UK replay licensed data is deleted by 2026-12-10\nSummary: Open human gate “Confirm the UK replay licensed data is deleted by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f3e2e5f05e02` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 34,
+      "priority": 36,
       "options": [
         {
           "id": "accept",
@@ -9034,7 +9514,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-588ada493065` (human task `adhoc-strategy-uk-replay-delete-caches`):\nTitle: Delete the UK replay's licensed EODHD caches by 2026-12-10\nSummary: Open human gate “Delete the UK replay's licensed EODHD caches by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-588ada493065` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 35,
+      "priority": 37,
       "options": [
         {
           "id": "accept",
@@ -9094,7 +9574,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-66cc17b94749` (human task `adhoc-strategy-uk-replay-reveal`):\nTitle: Run the UK/Europe replay and stamp the reveal\nSummary: Open human gate “Run the UK/Europe replay and stamp the reveal” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-66cc17b94749` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 36,
+      "priority": 38,
       "options": [
         {
           "id": "accept",
@@ -9154,7 +9634,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-e1d7dac297fa` (human task `adhoc-strategy-uk-replay-v1-seal`):\nTitle: Seal the UK replay v1 registration (Companies House shares for the cap)\nSummary: Open human gate “Seal the UK replay v1 registration (Companies House shares for the cap)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e1d7dac297fa` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 37,
+      "priority": 39,
       "options": [
         {
           "id": "accept",
@@ -9214,7 +9694,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-3b5aba0cae67` (human task `adhoc-strategy-us-pit-rehearsal`):\nTitle: Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion\nSummary: Open human gate “Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3b5aba0cae67` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 38,
+      "priority": 40,
       "options": [
         {
           "id": "accept",
@@ -9274,7 +9754,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-46d45bc5652f` (human task `adhoc-strategy-version-review`):\nTitle: Strategy book version review\nSummary: Open human gate “Strategy book version review” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-46d45bc5652f` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 39,
+      "priority": 41,
       "options": [
         {
           "id": "accept",
@@ -9334,7 +9814,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-8fb907bd53bb` (human task `adhoc-t212-catalogue-secrets`):\nTitle: Add Trading 212 API secrets for the catalogue refresh\nSummary: Open human gate “Add Trading 212 API secrets for the catalogue refresh” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8fb907bd53bb` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 40,
+      "priority": 42,
       "options": [
         {
           "id": "accept",
@@ -9394,7 +9874,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f8f963d6e6fd` (human task `adhoc-t212-demo-mirror-secrets`):\nTitle: Create a Trading 212 practice-account API key and add the demo secrets\nSummary: Open human gate “Create a Trading 212 practice-account API key and add the demo secrets” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f8f963d6e6fd` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 41,
+      "priority": 43,
       "options": [
         {
           "id": "accept",
@@ -9454,7 +9934,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-d0f17ab71af9` (human task `monthly-calibrate-token-usage`):\nTitle: Calibrate token-usage warning\nSummary: Open human gate “Calibrate token-usage warning” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d0f17ab71af9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 42,
+      "priority": 44,
       "options": [
         {
           "id": "accept",
@@ -9514,7 +9994,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-d6fe559773d6` (human task `monthly-strategy-book-memo-spend-review`):\nTitle: Review strategy-book memo spend vs use (every 4 weeks)\nSummary: Open human gate “Review strategy-book memo spend vs use (every 4 weeks)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d6fe559773d6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 43,
+      "priority": 45,
       "options": [
         {
           "id": "accept",
@@ -9574,7 +10054,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-68a344bc34ed` (human task `sunday-entry-blind-reviews`):\nTitle: Work entry-blind review queue (lab/interesting buys; PIT only)\nSummary: Open human gate “Work entry-blind review queue (lab/interesting buys; PIT only)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-68a344bc34ed` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 44,
+      "priority": 46,
       "options": [
         {
           "id": "accept",
@@ -9634,7 +10114,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-8346b15e22a7` (human task `sunday-entry-revisit-reviews`):\nTitle: Work entry-revisit queue (fixed buy+28d after entry_blind)\nSummary: Open human gate “Work entry-revisit queue (fixed buy+28d after entry_blind)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-8346b15e22a7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 45,
+      "priority": 47,
       "options": [
         {
           "id": "accept",
@@ -9694,7 +10174,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-fde3f5d91071` (human task `sunday-post-sale-reviews`):\nTitle: Work post-sale review queue (sealed + control; Accept/Comment alignment)\nSummary: Open human gate “Work post-sale review queue (sealed + control; Accept/Comment alignment)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-fde3f5d91071` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 46,
+      "priority": 48,
       "options": [
         {
           "id": "accept",
@@ -9754,7 +10234,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-9cbfc4912bd6` (human task `weekday-ingest-post-run-authorise`):\nTitle: Authorise ingest review items outside the safe lanes\nSummary: Open human gate “Authorise ingest review items outside the safe lanes” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-9cbfc4912bd6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 47,
+      "priority": 49,
       "options": [
         {
           "id": "accept",
@@ -9814,7 +10294,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 48,
+      "priority": 50,
       "options": [
         {
           "id": "accept",
@@ -9843,6 +10323,48 @@
       "task_family": "daily-push"
     },
     {
+      "id": "rec-b56af217eccb",
+      "task_id": "push:d73d0a473c24",
+      "summary": "Authorise ingest review items outside the safe lanes",
+      "rationale": "ops finding (warn): Ingest review needs authorisation",
+      "accept_action": {
+        "kind": "focus-ack",
+        "payload": {
+          "focus_id": "push:d73d0a473c24",
+          "decision": "accept",
+          "lane": "push"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-b56af217eccb` (push `push:d73d0a473c24`):\nAuthorise ingest review items outside the safe lanes\nWhy now: ops finding (warn): Ingest review needs authorisation\nCite: ops_finding Ingest review needs authorisation\nPush is execution — do not invent a new strand from chat alone.",
+      "priority": 51,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept — reviewed for today (observe-only)",
+          "action": {
+            "kind": "focus-ack",
+            "payload": {
+              "focus_id": "push:d73d0a473c24",
+              "decision": "accept"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss in Project chat",
+          "action": {
+            "kind": "discuss",
+            "payload": {
+              "recommendation_id": "rec-b56af217eccb"
+            }
+          }
+        }
+      ],
+      "lane": "push",
+      "work_class": "ops_gate",
+      "task_family": "daily-push"
+    },
+    {
       "id": "rec-bad3b31b1bcc",
       "task_id": "push:e99c1bad3ee9",
       "summary": "Clear engineering parked backlog when pause still fires",
@@ -9856,7 +10378,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 49,
+      "priority": 52,
       "options": [
         {
           "id": "accept",
@@ -9898,7 +10420,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 50,
+      "priority": 53,
       "options": [
         {
           "id": "accept",
@@ -9941,7 +10463,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 51,
+      "priority": 54,
       "options": [
         {
           "id": "accept",
@@ -9975,18 +10497,18 @@
   "counts": {
     "focus": 0,
     "market_warnings": 3,
-    "gha_failures": 1,
+    "gha_failures": 0,
     "human_new_info": 6,
-    "human_unacked": 29,
+    "human_unacked": 31,
     "progress": 0,
     "reconcile": 0,
-    "push": 2,
+    "push": 3,
     "explore": 2,
     "later": 0
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-11-30T12:03:55.796165Z",
+    "synced_at": "2026-12-01T02:41:47.516116Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
@@ -9994,7 +10516,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=43"
+        "open_tasks=45"
       ]
     },
     "automation.human": {
@@ -10002,7 +10524,7 @@
       "new_info": true,
       "reasons": [
         "human_tasks.new_info=6",
-        "human_tasks.unacked=29"
+        "human_tasks.unacked=31"
       ]
     },
     "automation.tracks": {
@@ -10014,7 +10536,7 @@
       "attention": true,
       "new_info": false,
       "reasons": [
-        "observe.surface_freshness=lagging"
+        "observe.surface_freshness=stale"
       ]
     }
   }

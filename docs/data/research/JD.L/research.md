@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 9 · Updated 2026-11-10T01:40:36.590426+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-01T02:37:42.703155+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Buy-screen cheapness holds, but Deutsche hold despite a higher target, unchanged FCF definition divergence and no fresh RNS leave research supportive yet capped at accumulate.
+Confidence: 0.69
+Rationale: Q3 trading via press narrows profit guidance and broker Holds flag prolonged weakness; Strong Buy cheapness and unchanged FCF divergence persist—research weakens near-term confirmation of the screen.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -53,3 +53,8 @@ Strong Buy screen holds (4 weeks; P/E ~8.1, neutral timing); FCF basis overlay u
 Since 25 Oct: Deutsche raised target to 105p but kept Hold (earnings caution, 28 Oct); valuation press and a 414-store stock-tracking rollout (6 Nov)—no new RNS in the batch.  
 Screen is Buy (1 week; neutral timing; P/E ~8.8); FCF definition/coverage divergence overlay unchanged.  
 Filings index adds nothing material versus the prior interim/H1 tagging gap.
+
+### 2026-12-01T02:37:42.703155+00:00
+19 Nov press on Q3: organic sales −1.1% (nine months £8.8bn); FY adjusted PBT guidance narrowed to £700–750m amid footwear weakness and France civil unrest.  
+Brokers (Peel Hunt, UBS, Deutsche) stayed cautious; Deutsche cut target to 100p (Hold, 23 Nov); Meta Muse UK partnership (24 Nov).  
+Strong Buy screen (3 weeks; neutral timing); filings index still lacks a tagged Q3 trading RNS; FCF basis overlay unchanged.

@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T02:02:58.444792+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-01T02:37:09.004468+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Formal PIIN (4 Nov) and Jan 2027 CMA/Ofcom deadline extend proceeds uncertainty; cheap metrics and catalyst remain, but FCF/dividend gaps keep research neutral on fully confirming buy.
+Confidence: 0.65
+Rationale: 11 Nov Q3 update (indexed; body missing here) flags softer TV advertising and Q4 guidance via news; PIIN timetable and FCF/dividend gaps unchanged—research weakens near-term buy confirmation, not valuation alone.
 RiskTags: regulatory, cyclical, pension, competitive, leverage, liquidity, governance
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Filing base and FCF/dividend gaps are unchanged; regulatory timing on Sky procee
 On 4 Nov the Culture Secretary issued a formal PIIN on the Sky M&E deal; the CMA case page (updated 4 Nov) requires CMA and Ofcom to report by 27 Jan 2027.  
 No new issuer RNS since 28 Oct; the 5 Nov news item is commentary on the regulatory review.  
 Filing base and FCF/dividend gaps are unchanged; Sky proceeds timing now follows the PIIN statutory timetable.
+
+### 2026-12-01T02:37:09.004468+00:00
+11 Nov Q3 trading update is indexed (filing body not in bundle); bundled news cites weaker Q3 TV advertising and a 5–10% Q4 decline guide plus £30m cost actions.  
+CMA colour (1 Dec fetch) unchanged since 4 Nov PIIN—CMA/Ofcom report due 27 Jan 2027.  
+24 Nov interim-dividend DPDMR only; 25–26 Nov news is valuation/ad-demand commentary.
