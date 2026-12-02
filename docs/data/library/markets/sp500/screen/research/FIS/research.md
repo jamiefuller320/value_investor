@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 38 · Updated 2026-12-02T17:14:16.884154+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-02T18:11:55.344060+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -193,7 +193,7 @@ No new SEC filings after the 4 Nov Q3 8-K/10-Q.
 Incremental news is a Palantir drug-manufacturing headline (query misfire on another issuer) and GuruFocus undervaluation commentary after a share drop—no new issuer-specific disclosure.  
 No material change versus the 1 Dec refresh; Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
 
-### 2026-12-02T17:14:16.884154+00:00
-No new SEC filings after the 4 Nov Q3 8-K/10-Q; the incremental news batch since the prior refresh has no articles.  
-No material change versus the 14:54 UTC refresh.  
+### 2026-12-02T18:11:55.344060+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 14:54 UTC refresh has no articles.  
+No material change versus the prior update.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

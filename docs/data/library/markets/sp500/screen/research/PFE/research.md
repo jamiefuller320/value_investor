@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 26 · Updated 2026-12-02T17:32:56.209620+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T18:34:59.929380+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Press-only LITFULO acceptance is a distant regulatory positive, but filed Q3 impairments, LNP litigation and dividend–FCF stress still weaken the screen buy case.
+Rationale: FDA acceptance of LITFULO and Vaxcyte’s Prevnar miss are press-only offsets; Q3 impairments, LNP litigation and dividend–FCF strain still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -130,7 +130,7 @@ The 2 Dec batch adds press that Vaxcyte’s infant pneumococcal candidate did no
 Commentary repeats Litfulo vitiligo FDA review timing (decision 2H 2027, press only) and Pfizer dividend yield versus prior-year FCF shortfall.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and earlier patent-cliff themes are unchanged in the file set.
 
-### 2026-12-02T17:32:56.209620+00:00
-The 17:32 batch adds press that FDA accepted the LITFULO application with a decision expected in 2027; it is not in new SEC filings.  
-Pfizer–Vertex 2027 comparison and Summit–Keytruda lung-cancer headlines are commentary or rival-sector context only.  
-No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+### 2026-12-02T18:34:59.929380+00:00
+The 18:34 batch adds press that FDA accepted Pfizer’s LITFULO application (decision expected 2027); not corroborated in new SEC filings.  
+A Pfizer–Vertex comparison piece and Summit–Keytruda oncology trial news are commentary or sector context only.  
+No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged.

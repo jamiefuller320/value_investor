@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 25 · Updated 2026-12-02T17:38:53.652847+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T18:41:31.467444+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.64
-Rationale: Research weakens the buy case: thin 2 Dec batch is dividend commentary only; on-file Aug 10-Q weakness, Belgian duty/VAT headlines and frozen dividend still outweigh the screen ahead of Q2 FY27.
+Rationale: Research weakens the buy case: one dividend-yield commentary piece only; no new filings; Aug-10-Q, Belgian duty/VAT and frozen-dividend themes unchanged before 17 Dec Q2.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation
 
 ## Weekly updates
@@ -129,7 +129,7 @@ Since the 01 Dec evening refresh, the batch is commentary only; no new SEC filin
 Headlines cite Dec tariff rhetoric (new duties may not apply before February), a bearish piece on failed turnaround assumptions, and peripheral sportswear competition noise.  
 Aug-2026 10-Q pressure, Belgian duty/VAT themes, and Q2 FY27 on 17 Dec remain unchanged or outside sources.
 
-### 2026-12-02T17:38:53.652847+00:00
-Since the 15:21 refresh, the batch is thin: one passive-income dividend piece naming Nike; no new SEC filings.  
-Aug-2026 10-Q pressure, Belgian duty/VAT reporting and dividend-pause themes are unchanged in the file set.  
+### 2026-12-02T18:41:31.467444+00:00
+Since the 15:21 refresh, the batch is thin: one passive-income/dividend commentary piece naming Nike among yield names—no new SEC filings.  
+Aug-2026 10-Q pressure, Belgian duty/VAT reporting and prior reset themes are unchanged in the file set.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.

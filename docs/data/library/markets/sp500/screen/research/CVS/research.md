@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 27 · Updated 2026-12-02T17:12:09.911648+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T18:09:00.338490+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -139,7 +139,7 @@ Since 1 Dec 21:43 UTC, headlines rehash split scrutiny (Forbes CEO agility, sena
 Simply Wall St undervaluation commentary adds no filing-backed separation economics.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 1 Dec refresh.
 
-### 2026-12-02T17:12:09.911648+00:00
-Since 14:52 UTC the batch is one youth-soccer sponsorship release; no new split, Medicare Advantage or earnings headlines in the supplied pack.  
+### 2026-12-02T18:09:00.338490+00:00
+Since 14:52 UTC the batch adds youth-soccer sponsorship, a former CVS CMO joining Fluent, and women’s-health thought leadership (operational PR only).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q.  
 No material change to the accumulate overlay versus the 14:52 refresh.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 7 · Updated 2026-12-02T17:39:20.872218+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T18:41:54.024886+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.61
-Rationale: Thin post-15:21 news only extends Nvidia-probe sector spillover without filings; zero quant passes and unchanged on-file cash flows leave research neutral on the hold screen.
+Confidence: 0.60
+Rationale: Thin post-15:21 flow adds record-margin sustainability noise and repeats Nvidia–China probe spillover; no new filings and zero quant passes leave research neutral on hold.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -38,7 +38,7 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 Other pieces echo a cited ~14% one-month drawdown and sector AI volatility, partly offset by Newman “top pick” and Morgan Stanley data-centre demand lists; no new company filings.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.
 
-### 2026-12-02T17:39:20.872218+00:00
-Post-15:21 batch is a single headline: Sandisk cited down ~8% on Nvidia China-probe spillover; STX is mentioned as falling less, with no new STX-specific allegation in the piece.  
-That repeats the 2-Dec DOJ/sector-pressure theme already in the memo; no new company filings in this batch.  
-Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+### 2026-12-02T18:41:54.024886+00:00
+Post-15:21 batch adds a Yahoo piece on whether cited record gross margins (~57%) can persist, noting prior margin peaks often preceded pullbacks.  
+Nvidia–China probe headlines repeat sector pressure (STX cited down less than Sandisk); no new company filings.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.

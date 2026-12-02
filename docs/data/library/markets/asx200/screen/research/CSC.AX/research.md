@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 32 · Updated 2026-12-02T17:11:07.975829+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-02T18:07:52.400089+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.57
-Rationale: No new articles since the 14:51 refresh; Q3 EBITDA, low-end 2026 guidance and unsubstantiated Cozamin close unchanged, so research stays neutral on hold.
+Rationale: No new articles since the 2 Dec afternoon refresh; Q3 EBITDA, low-end 2026 guidance and unsubstantiated Cozamin close unchanged, so research stays neutral on hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, litigation, other
 
 ## Weekly updates
@@ -164,7 +164,7 @@ No new articles in the 2 Dec incremental news batch since the 1 Dec 21:42 refres
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and an unsubstantiated Cozamin close in indexed filing bodies remain the active narrative.  
 No material change; primary interim financial disclosure gaps in the pack persist.
 
-### 2026-12-02T17:11:07.975829+00:00
-No new articles in the 2 Dec 17:10 incremental news batch since the 14:51 refresh.  
+### 2026-12-02T18:07:52.400089+00:00
+No new articles in the 2 Dec 18:07 incremental news batch since the 14:51 refresh.  
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and an unsubstantiated Cozamin close in indexed filing bodies remain the active narrative.  
 No material change; primary interim financial disclosure gaps in the pack persist.

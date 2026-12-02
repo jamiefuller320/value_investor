@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 43 · Updated 2026-12-02T17:35:56.341306+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-02T18:38:26.891960+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.57
-Rationale: Evening press amplifies Nvidia China-probe selling (~8% vs peers); strong on-file FCF and bounce narratives do not resolve 2027 NAND or regulatory risks, weakening the strong-buy screen.
+Confidence: 0.58
+Rationale: Capitol Hill scrutiny of Nvidia China chip diversion deepened SNDK’s outsized memory selloff; strong on-file FCF does not offset cyclical and regulatory risk versus the strong-buy screen.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -202,7 +202,7 @@ On-file financials (fetched 2 December) still show very strong free cash flow (~
 Seeking Alpha and Zacks add bullish supply-deal and AI-demand rebound notes beside November-laggard and “not the 2027 winner” commentary.  
 No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
 
-### 2026-12-02T17:35:56.341306+00:00
-Evening batch extends Nvidia China smuggling-probe press with an ~8% SNDK drop and lawmakers’ comments on Jensen Huang; coverage still frames Sandisk as the hardest-hit memory name versus Micron and Seagate.  
-Yahoo adds wild-year and down-35%-in-a-month pieces debating oversold bounce versus what changed in the business after the 29 October report.  
-No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow.
+### 2026-12-02T18:38:26.891960+00:00
+Evening press cites an ~8% SNDK fall tied to lawmakers’ Nvidia China-diversion hearing, still framing Sandisk as the hardest-hit memory name versus Micron and Seagate.  
+Barron’s and Yahoo link the move to a wider AI-chip selloff; coverage notes a ~35% one-month fall and 29 October sales growth without new issuer guidance.  
+No new SNDK filings in the batch; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

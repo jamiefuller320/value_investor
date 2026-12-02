@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 27 · Updated 2026-12-02T17:40:25.781425+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T18:43:47.203276+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Research partly confirms strong_buy: improving screen trend and favourable accumulate timing on file, but the unresolved three-way FCF gap and empty quarterly_income extract keep conviction below full quant alignment.
+Confidence: 0.68
+Rationale: Research partly confirms strong_buy: improving screen and accumulate timing on file, but the unresolved three-way FCF gap and empty quarterly_income extract keep conviction below full quant alignment.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -139,7 +139,7 @@ No material change since the 1 Dec 22:09 UTC refresh: **buy** screen with **stab
 The 2 Dec 15:22 news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 2 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
 
-### 2026-12-02T17:40:25.781425+00:00
-Quant screen is **strong_buy** again (**improving** trend); the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
-The 2 Dec 17:39 news batch has **no articles** since the 15:23 UTC run—no new RNS or headlines.  
+### 2026-12-02T18:43:47.203276+00:00
+Quant screen is **strong_buy** again (improving trend) with **accumulate** timing on file; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 18:42 news batch has **no articles** since the 15:23 run—no new RNS or headlines.  
 Sources refreshed 2 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
