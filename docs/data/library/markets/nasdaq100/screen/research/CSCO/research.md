@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 25 · Updated 2026-12-02T18:08:15.693302+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T21:53:31.307208+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Thin 2 Dec dividend and sector headlines are neutral; unchanged Q1 revenue snapshot and earlier AI-networking coverage still confirm accumulate on the buy screen amid margin, governance and competitive risks.
+Confidence: 0.71
+Rationale: A thin layoffs headline lacks SEC corroboration; unchanged Q1 EPS $1.14 on ~$18.5bn revenue still confirms accumulate on the buy screen amid margin, governance and competitive risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -133,3 +133,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 14:51 UTC pass, headlines add a Yahoo CSCO-vs-IBM dividend and YTD piece (AI networking cited) and a Barron’s broad tech-rally item without new company specifics.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 ~$18.5bn revenue; margin, insider-sale and governance narratives are unchanged.
+
+### 2026-12-02T21:53:31.307208+00:00
+Since the 18:08 UTC pass, one Barchart headline cites a fresh wave of Cisco layoffs; scale and timing are not corroborated in supplied SEC bodies.  
+The rest of the batch is a generic Buffett video and a Yahoo options quote; no new filing bodies.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes are unchanged.

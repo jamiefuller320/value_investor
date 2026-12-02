@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 25 · Updated 2026-12-02T18:41:31.467444+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T22:21:31.449055+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.64
-Rationale: Research weakens the buy case: one dividend-yield commentary piece only; no new filings; Aug-10-Q, Belgian duty/VAT and frozen-dividend themes unchanged before 17 Dec Q2.
+Rationale: Research still weakens the buy: empty 2 Dec evening batch and no new filings; Aug-10-Q, Belgian duty/VAT and frozen-dividend pressures are unchanged ahead of 17 Dec Q2.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation
 
 ## Weekly updates
@@ -132,4 +132,9 @@ Aug-2026 10-Q pressure, Belgian duty/VAT themes, and Q2 FY27 on 17 Dec remain un
 ### 2026-12-02T18:41:31.467444+00:00
 Since the 15:21 refresh, the batch is thin: one passive-income/dividend commentary piece naming Nike among yield names—no new SEC filings.  
 Aug-2026 10-Q pressure, Belgian duty/VAT reporting and prior reset themes are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-02T22:21:31.449055+00:00
+News batch since the 18:41 refresh is empty; no new company filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT and frozen-dividend themes, are unchanged.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.

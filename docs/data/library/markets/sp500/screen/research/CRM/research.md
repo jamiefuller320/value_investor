@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 38 · Updated 2026-12-02T18:07:17.641484+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-02T21:52:37.852151+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: Post-earnings commentary mildly confirms cheapness and AI momentum, but absent issuer filings the Strong Buy screen still outruns research conviction on leverage and competitive risk.
+Confidence: 0.72
+Rationale: The Q3 8-K confirms record revenue, margins and a raised FY27 midpoint, but a sub-consensus Q4 revenue guide and post-earnings weakness leave the Strong Buy screen ahead of research on leverage and AI competition.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -193,3 +193,8 @@ Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; lever
 Post-earnings Yahoo cites CEO commentary on strong results and accelerating AI as bull-case catalysts; duplicate syndication and a sector-only Buffett/Nvidia video add no issuer disclosure.  
 No new primary filings or audited earnings figures appear in the supplied pack; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Leverage and competitive AI themes are unchanged.
+
+### 2026-12-02T21:52:37.852151+00:00
+The 2 Dec 8-K (Exhibit 99.1) reports record Q3 FY27 revenue ($11.6bn), a raised FY27 revenue midpoint, and Q4 guidance of $12.14–12.29bn; coverage puts that band below consensus (~$12.34bn).  
+After-hours headlines cite a beat on the quarter but sharp share falls (~10–12%) on a lighter Q4 outlook and AI/M&A concerns.  
+Screen inputs and filing-backed FY26 FCF (~$14.4bn) are unchanged; leverage and competitive themes persist.

@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 10 · Updated 2026-12-02T18:39:00.768082+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-02T22:19:07.502985+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -57,4 +57,9 @@ No filing-verified change; prior unverified Autumn-demand press themes stand.
 ### 2026-12-02T18:39:00.768082+00:00
 Since the 15:18 refresh, the incremental news batch is empty and the 2 Dec filings index remains annual-only (no interim or trading-update RNS).  
 Buy screen persists at 20 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged; price ~16% below the 200-day MA.  
+No filing-verified change; prior unverified Autumn-demand press themes stand.
+
+### 2026-12-02T22:19:07.502985+00:00
+Since the 18:39 refresh, the incremental news batch is empty and the 2 Dec filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen persists at 20 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged; price ~15% below the 200-day MA.  
 No filing-verified change; prior unverified Autumn-demand press themes stand.

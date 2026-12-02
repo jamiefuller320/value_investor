@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 26 · Updated 2026-12-02T18:21:15.922061+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T22:04:08.833863+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Headlines contrast Cisco outperformance with IBM’s reported YTD decline; no new filings, so research stays neutral on the buy case with prior leverage, pension and competitive risks unchanged.
+Rationale: Headlines cite Dow-led gains and third-party quantum/Hyperledger themes; no new filings, so research stays neutral on the buy case with prior leverage, pension and competitive risks unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -136,5 +136,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-02T18:21:15.922061+00:00
 Since the 15:03 run, headlines contrast Cisco’s YTD gain with IBM’s reported ~14% decline and dividend appeal; a generic Buffett-on-tech piece adds no issuer fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-02T22:04:08.833863+00:00
+Since the 18:21 run, headlines cite Dow-led gains with IBM among leaders, BMO quantum-utility work on IBM hardware and institutional Hyperledger commentary; none add filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

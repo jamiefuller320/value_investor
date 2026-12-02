@@ -6,7 +6,7 @@
   "influences_live": false,
   "feeds_strategy_book": false,
   "rememo_live": false,
-  "generated_at": "2026-12-02T18:54:00.020518+00:00",
+  "generated_at": "2026-12-02T22:33:32.590855+00:00",
   "scoring_date": "2026-12-02",
   "models": {
     "incumbent": "composer-2.5",
@@ -46,7 +46,7 @@
       "exit_session": "2026-12-02",
       "status": "closed",
       "source": "primary_episode",
-      "outcome_63": 0.01362568306010942,
+      "outcome_63": 0.061895264116575595,
       "outcome_63_basis": "realized_exit",
       "outcome_sessions": 63,
       "early_marks": {
@@ -1216,9 +1216,9 @@
           "available": true,
           "sessions_after_fill": 10,
           "session": "2026-12-02",
-          "return_from_fill": 0.04731369150779896,
+          "return_from_fill": 0.04575389948006925,
           "max_drawdown": -0.04211438474870022,
-          "launch_progress": 0.4731369150779896,
+          "launch_progress": 0.4575389948006925,
           "launched": false,
           "channel_direction_at_fill": "falling",
           "channel_direction_at_mark": "falling",
@@ -1236,7 +1236,7 @@
         "source": "strategy_book_memo_free_shadow.early_marks_for_series",
         "s10_available": true,
         "s20_available": false,
-        "s10_return": 0.04731369150779896,
+        "s10_return": 0.04575389948006925,
         "s20_return": null
       },
       "models": {
@@ -2226,6 +2226,58 @@
     },
     {
       "market": "nasdaq100",
+      "ticker": "MSFT",
+      "signal_session": "2026-12-01",
+      "fill_session": "2026-12-02",
+      "exit_session": null,
+      "status": "open",
+      "source": "primary_episode",
+      "outcome_63": null,
+      "outcome_63_basis": "not_yet",
+      "outcome_sessions": 63,
+      "early_marks": {
+        "s10": {
+          "available": false,
+          "reason": "not_yet",
+          "sessions_after_fill": 10
+        },
+        "s20": {
+          "available": false,
+          "reason": "not_yet",
+          "sessions_after_fill": 20
+        }
+      },
+      "early_indicator": {
+        "source": "strategy_book_memo_free_shadow.early_marks_for_series",
+        "s10_available": false,
+        "s20_available": false,
+        "s10_return": null,
+        "s20_return": null
+      },
+      "models": {
+        "composer-2.5": {
+          "effect": null,
+          "hit": null,
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
+          "live_influence_authorized": false,
+          "feeds_strategy_book": false
+        },
+        "grok-4.6": {
+          "effect": null,
+          "hit": null,
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
+          "live_influence_authorized": false,
+          "feeds_strategy_book": false
+        }
+      },
+      "feeds_strategy_book": false
+    },
+    {
+      "market": "nasdaq100",
       "ticker": "MU",
       "signal_session": "2026-11-20",
       "fill_session": "2026-11-23",
@@ -2610,9 +2662,18 @@
       "outcome_sessions": 63,
       "early_marks": {
         "s10": {
-          "available": false,
-          "reason": "not_yet",
-          "sessions_after_fill": 10
+          "available": true,
+          "sessions_after_fill": 10,
+          "session": "2026-12-02",
+          "return_from_fill": 0.0405837387074357,
+          "max_drawdown": -0.06506833449154503,
+          "launch_progress": 0.405837387074357,
+          "launched": false,
+          "channel_direction_at_fill": "falling",
+          "channel_direction_at_mark": "falling",
+          "channel_direction_change": false,
+          "channel_window": "ch126",
+          "channel_status_at_mark": "ok"
         },
         "s20": {
           "available": false,
@@ -2622,9 +2683,9 @@
       },
       "early_indicator": {
         "source": "strategy_book_memo_free_shadow.early_marks_for_series",
-        "s10_available": false,
+        "s10_available": true,
         "s20_available": false,
-        "s10_return": null,
+        "s10_return": 0.0405837387074357,
         "s20_return": null
       },
       "models": {
@@ -5001,6 +5062,58 @@
       "feeds_strategy_book": false
     },
     {
+      "market": "ftse350",
+      "ticker": "TW.L",
+      "signal_session": "2026-12-02",
+      "fill_session": null,
+      "exit_session": null,
+      "status": "filled",
+      "source": "forward_status",
+      "outcome_63": null,
+      "outcome_63_basis": "no_fill",
+      "outcome_sessions": 63,
+      "early_marks": {
+        "s10": {
+          "available": false,
+          "reason": "no_fill",
+          "sessions_after_fill": 10
+        },
+        "s20": {
+          "available": false,
+          "reason": "no_fill",
+          "sessions_after_fill": 20
+        }
+      },
+      "early_indicator": {
+        "source": "strategy_book_memo_free_shadow.early_marks_for_series",
+        "s10_available": false,
+        "s20_available": false,
+        "s10_return": null,
+        "s20_return": null
+      },
+      "models": {
+        "composer-2.5": {
+          "effect": null,
+          "hit": null,
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
+          "live_influence_authorized": false,
+          "feeds_strategy_book": false
+        },
+        "grok-4.6": {
+          "effect": null,
+          "hit": null,
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
+          "live_influence_authorized": false,
+          "feeds_strategy_book": false
+        }
+      },
+      "feeds_strategy_book": false
+    },
+    {
       "market": "ftse_mib",
       "ticker": "MONC.MI",
       "signal_session": "2026-12-02",
@@ -5055,7 +5168,7 @@
     {
       "market": "nasdaq100",
       "ticker": "BKNG",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5107,7 +5220,7 @@
     {
       "market": "nasdaq100",
       "ticker": "CSCO",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5159,7 +5272,7 @@
     {
       "market": "nasdaq100",
       "ticker": "INTU",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "memo_not_ready",
@@ -5211,7 +5324,7 @@
     {
       "market": "nasdaq100",
       "ticker": "MCHP",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5263,10 +5376,10 @@
     {
       "market": "nasdaq100",
       "ticker": "MSFT",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
-      "status": "pending_fill",
+      "status": "filled",
       "source": "forward_status",
       "outcome_63": null,
       "outcome_63_basis": "no_fill",
@@ -5315,7 +5428,7 @@
     {
       "market": "nasdaq100",
       "ticker": "MU",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5367,7 +5480,7 @@
     {
       "market": "nasdaq100",
       "ticker": "PYPL",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "memo_not_ready",
@@ -5419,7 +5532,7 @@
     {
       "market": "nasdaq100",
       "ticker": "STX",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5471,7 +5584,7 @@
     {
       "market": "nasdaq100",
       "ticker": "TER",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5502,18 +5615,18 @@
         "composer-2.5": {
           "effect": null,
           "hit": null,
-          "score_status": "no_fill_close",
-          "verdict": "accumulate",
-          "finished_at": "2026-12-01T22:22:56.297027+00:00",
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         },
         "grok-4.6": {
           "effect": null,
           "hit": null,
-          "score_status": "no_fill_close",
-          "verdict": "caution",
-          "finished_at": "2026-12-01T22:24:35.864514+00:00",
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         }
@@ -5523,7 +5636,7 @@
     {
       "market": "nasdaq100",
       "ticker": "WDC",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5556,16 +5669,16 @@
           "hit": null,
           "score_status": "no_fill_close",
           "verdict": "accumulate",
-          "finished_at": "2026-12-01T22:18:52.229589+00:00",
+          "finished_at": "2026-12-02T22:34:11.568255+00:00",
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         },
         "grok-4.6": {
           "effect": null,
           "hit": null,
-          "score_status": "no_fill_close",
-          "verdict": "accumulate",
-          "finished_at": "2026-12-01T22:20:15.442473+00:00",
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         }
@@ -5575,7 +5688,7 @@
     {
       "market": "sp500",
       "ticker": "CTSH",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5627,7 +5740,7 @@
     {
       "market": "sp500",
       "ticker": "CVS",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5679,7 +5792,7 @@
     {
       "market": "sp500",
       "ticker": "GEV",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5731,7 +5844,7 @@
     {
       "market": "sp500",
       "ticker": "IBM",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5783,7 +5896,7 @@
     {
       "market": "sp500",
       "ticker": "IT",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5835,7 +5948,7 @@
     {
       "market": "sp500",
       "ticker": "JBL",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5887,7 +6000,7 @@
     {
       "market": "sp500",
       "ticker": "LDOS",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5939,7 +6052,7 @@
     {
       "market": "sp500",
       "ticker": "NKE",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -5991,7 +6104,7 @@
     {
       "market": "sp500",
       "ticker": "URI",
-      "signal_session": "2026-12-01",
+      "signal_session": "2026-12-02",
       "fill_session": null,
       "exit_session": null,
       "status": "filled",
@@ -6022,18 +6135,18 @@
         "composer-2.5": {
           "effect": null,
           "hit": null,
-          "score_status": "no_fill_close",
-          "verdict": "caution",
-          "finished_at": "2026-12-01T22:20:44.450035+00:00",
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         },
         "grok-4.6": {
           "effect": null,
           "hit": null,
-          "score_status": "no_fill_close",
-          "verdict": "caution",
-          "finished_at": "2026-12-01T22:22:12.914032+00:00",
+          "score_status": "no_memo",
+          "verdict": null,
+          "finished_at": null,
           "live_influence_authorized": false,
           "feeds_strategy_book": false
         }
@@ -7464,249 +7577,101 @@
     }
   },
   "score_status_counts": {
-    "no_fill_close": 15,
-    "no_memo": 261,
+    "no_fill_close": 10,
+    "no_memo": 270,
     "outcome_not_yet": 4
   },
   "early_indicator": {
     "source": "strategy_book_memo_free_shadow.early_marks_for_series",
-    "signals_with_s10": 14,
+    "signals_with_s10": 15,
     "signals_with_outcome_63": 11,
     "observe_store": "strategy_book_observe.json"
   },
   "memo_run": {
-    "requested": 3,
-    "estimated_spend_usd": 1.84,
-    "spent_before_usd": 21.6,
+    "requested": 1,
+    "estimated_spend_usd": 0.4,
+    "spent_before_usd": 23.44,
     "weekly_cap_usd": 24.0,
     "skipped_reason": null,
     "names": [
       {
-        "market": "ftse350",
-        "ticker": "PFD.L",
+        "market": "nasdaq100",
+        "ticker": "WDC",
         "session": "2026-12-02",
         "model": "composer-2.5",
         "role": "incumbent",
         "action": "requested",
         "skip_reason": null,
         "estimated_spend_usd": 0.4,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
         "verdict": "accumulate",
-        "rationale": "FY25/26 filings back branded growth, 0.4× leverage and pension relief, but screen FCF (£134.1m filing vs £115.7m Yahoo TTM) and dual dividend-cover definitions leave the strong_buy→buy downgrade unresolved.",
+        "rationale": "Screen OCF/FCF match SEC FY2026 10-K ($3.93bn/$3.51bn); Yahoo TTM FCF ($4.29bn) is higher. Filings support cash and dividends but flag cloud concentration, cyclicality and tariff risk versus a clean earnings picture.",
         "evidence": [
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/1d52b0cadd9c1a13.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/1d52b0cadd9c1a13.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/1d52b0cadd9c1a13.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/1d52b0cadd9c1a13.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/1d52b0cadd9c1a13.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
+            "source": "filings/bodies/7ed76bac280df843.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           },
           {
-            "source": "filings/bodies/085d5f3e8590b9aa.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/085d5f3e8590b9aa.txt",
+            "source": "filings/bodies/f20950d3f47fa788.txt",
             "kind": "memo_quote",
             "detail": "quote_found",
             "quote_found": true
           }
         ],
-        "finished_at": "2026-12-02T18:54:34.037616+00:00",
+        "finished_at": "2026-12-02T22:34:11.568255+00:00",
         "influences_live": false,
         "live_research_written": false,
         "feeds_strategy_book": false,
-        "raw_sha256": "b10451922d08d26adf64602f59be438ed505c4ac5772e98dc2e8ac90d591602d",
-        "memo_path": "docs/data/strategy_book_memo_model_shadow_memos/ftse350/PFD.L/2026-12-02/composer-2.5.json",
+        "raw_sha256": "dadc1d951fcfcd845de4605785b3c51aaf7ffcdf13a9a6e4f104ad60ef1e48a1",
+        "memo_path": "docs/data/strategy_book_memo_model_shadow_memos/nasdaq100/WDC/2026-12-02/composer-2.5.json",
         "inputs": {
-          "sha256": "a0003e4a05a39b30fd434f8be0754ddfbdb947fb332d57fcaf3fa70460fdd765",
-          "files": 129,
-          "filing_bodies": 62
+          "sha256": "0c919cdf34f66792fe309e083a6429d1cc02c26025ec0b700a62cd2cc00d6265",
+          "files": 45,
+          "filing_bodies": 26
         }
       },
       {
-        "market": "ftse350",
-        "ticker": "PFD.L",
-        "session": "2026-12-02",
-        "model": "grok-4.6",
-        "role": "challenger",
-        "action": "requested",
-        "skip_reason": null,
-        "estimated_spend_usd": 1.04,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
-        "verdict": "accumulate",
-        "rationale": "Research confirms FY statutory 5.54× OCF−CapEx cover and low leverage, but is only partly confirmatory of the strong buy: H1 cover of cash dividends paid is below 1.0× and screen TTM/adj FCF plus 35.7% core growth still diverge.",
-        "evidence": [
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/085d5f3e8590b9aa.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/085d5f3e8590b9aa.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/b42d620489ba2bfc.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          }
-        ],
-        "finished_at": "2026-12-02T18:56:35.112932+00:00",
-        "influences_live": false,
-        "live_research_written": false,
-        "feeds_strategy_book": false,
-        "raw_sha256": "b35793210ed795680efd3bf15d892943875a8c00d51c96f544184b3fc62f471f",
-        "memo_path": "docs/data/strategy_book_memo_model_shadow_memos/ftse350/PFD.L/2026-12-02/grok-4.6.json",
-        "inputs": {
-          "sha256": "a0003e4a05a39b30fd434f8be0754ddfbdb947fb332d57fcaf3fa70460fdd765",
-          "files": 129,
-          "filing_bodies": 62
-        }
-      },
-      {
-        "market": "asx200",
-        "ticker": "NEM.AX",
-        "session": "2026-12-02",
-        "model": "composer-2.5",
-        "role": "incumbent",
-        "action": "requested",
-        "skip_reason": null,
-        "estimated_spend_usd": 0.4,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
-        "verdict": "accumulate",
-        "rationale": "Filings support the buy case via 2026 net-cash balance sheet, strong quarterly FCF and sustained dividends; screen FCF ($7.3bn) matches FY2025 Yahoo figures, not 2026 interim cash generation—cyclical gold and cost volatility temper convi...",
-        "evidence": [
-          {
-            "source": "filings/bodies/9cb6fa09df434d3c.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/9cb6fa09df434d3c.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/9cb6fa09df434d3c.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/9cb6fa09df434d3c.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/9cb6fa09df434d3c.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/bc8239425b79d06e.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          },
-          {
-            "source": "filings/bodies/2534b4adf1c1622b.txt",
-            "kind": "memo_quote",
-            "detail": "quote_found",
-            "quote_found": true
-          }
-        ],
-        "finished_at": "2026-12-02T18:57:05.987196+00:00",
-        "influences_live": false,
-        "live_research_written": false,
-        "feeds_strategy_book": false,
-        "raw_sha256": "d924f2dd2be41e12b5e284089342cc83aec3a4298153cfde378b336abbcf5e08",
-        "memo_path": "docs/data/strategy_book_memo_model_shadow_memos/asx200/NEM.AX/2026-12-02/composer-2.5.json",
-        "inputs": {
-          "sha256": "eba1336bb05c3a10dd0cd4621ad955948ef401b7c5fd33c441c161d03dd44a0d",
-          "files": 42,
-          "filing_bodies": 20
-        }
-      },
-      {
-        "market": "asx200",
-        "ticker": "NEM.AX",
+        "market": "nasdaq100",
+        "ticker": "WDC",
         "session": "2026-12-02",
         "model": "grok-4.6",
         "role": "challenger",
         "action": "skipped",
         "skip_reason": "weekly_cap",
         "estimated_spend_usd": 0.0,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
         "verdict": null,
         "rationale": null,
         "evidence": [],
@@ -7716,15 +7681,15 @@
         "feeds_strategy_book": false
       },
       {
-        "market": "ftse_mib",
-        "ticker": "MONC.MI",
+        "market": "sp500",
+        "ticker": "URI",
         "session": "2026-12-02",
         "model": "composer-2.5",
         "role": "incumbent",
         "action": "skipped",
-        "skip_reason": "runner_error: Structured research for MONC.MI missing parseable research_verdict",
+        "skip_reason": "weekly_cap",
         "estimated_spend_usd": 0.0,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
         "verdict": null,
         "rationale": null,
         "evidence": [],
@@ -7734,15 +7699,51 @@
         "feeds_strategy_book": false
       },
       {
-        "market": "ftse_mib",
-        "ticker": "MONC.MI",
+        "market": "sp500",
+        "ticker": "URI",
         "session": "2026-12-02",
         "model": "grok-4.6",
         "role": "challenger",
         "action": "skipped",
         "skip_reason": "weekly_cap",
         "estimated_spend_usd": 0.0,
-        "requested_at": "2026-12-02T18:54:00.020518+00:00",
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
+        "verdict": null,
+        "rationale": null,
+        "evidence": [],
+        "finished_at": null,
+        "influences_live": false,
+        "live_research_written": false,
+        "feeds_strategy_book": false
+      },
+      {
+        "market": "ftse350",
+        "ticker": "TW.L",
+        "session": "2026-12-02",
+        "model": "composer-2.5",
+        "role": "incumbent",
+        "action": "skipped",
+        "skip_reason": "weekly_cap",
+        "estimated_spend_usd": 0.0,
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
+        "verdict": null,
+        "rationale": null,
+        "evidence": [],
+        "finished_at": null,
+        "influences_live": false,
+        "live_research_written": false,
+        "feeds_strategy_book": false
+      },
+      {
+        "market": "ftse350",
+        "ticker": "TW.L",
+        "session": "2026-12-02",
+        "model": "grok-4.6",
+        "role": "challenger",
+        "action": "skipped",
+        "skip_reason": "weekly_cap",
+        "estimated_spend_usd": 0.0,
+        "requested_at": "2026-12-02T22:33:32.590855+00:00",
         "verdict": null,
         "rationale": null,
         "evidence": [],
@@ -7753,6 +7754,6 @@
       }
     ]
   },
-  "observe_memo_spend_usd": 1.84,
+  "observe_memo_spend_usd": 0.4,
   "errors": []
 }

@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 10 · Updated 2026-12-02T18:20:50.536741+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-02T22:03:44.460996+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Buyback completion is already on file; no new evening RNS or news—research still modestly confirms buy on unchanged FY27 outlook, with prior regulatory, cyclical, ABS and accounting risks unchanged.
+Rationale: No new evening disclosure since buyback completion; research modestly confirms the buy screen on unchanged FY27 consensus guidance, with prior regulatory, cyclical, accounting and litigation risks intact.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -55,6 +55,11 @@ Google News adds TipRanks buyback coverage and Kalkine commentary on the 18 Nove
 FY27 adjusted PBT guidance and prior ABS/currency caveats are unchanged in supplied sources.
 
 ### 2026-12-02T18:20:50.536741+00:00
+No company-specific articles in the 2 December evening news batch since the earlier same-day refresh.  
+Supplied filings add no RNS after completion of the £60m share buyback programme already reflected in the prior verdict.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-02T22:03:44.460996+00:00
 No company-specific articles in the 2 December evening news batch since the earlier same-day refresh.  
 Supplied filings add no RNS after completion of the £60m share buyback programme already reflected in the prior verdict.  
 No material change to FY27 outlook or screen inputs in the supplied sources.

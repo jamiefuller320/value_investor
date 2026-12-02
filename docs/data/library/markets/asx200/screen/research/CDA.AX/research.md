@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 11 · Updated 2026-12-02T18:06:03.641491+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-02T21:51:17.344499+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: The 30 Nov H1 FY27 trading update supports the buy screen on earnings; the evening refresh adds no new disclosures, and unverified TTM FCF with cyclical order dependence keeps accumulate rather than full buy alignment.
+Rationale: The 30 Nov H1 FY27 trading update supports the buy screen on earnings; no new evening disclosures, and unverified TTM FCF with cyclical order dependence keeps accumulate rather than full buy alignment.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -61,4 +61,9 @@ No material change to research conviction versus the 1 Dec accumulate verdict.
 ### 2026-12-02T18:06:03.641491+00:00
 The 18:05 UTC news batch adds no articles since the 14:49 refresh; the 30 Nov H1 FY27 trading update remains the latest ASX disclosure.
 Financials and filings were re-fetched on 2 Dec; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.
+No material change to research conviction versus the prior accumulate verdict.
+
+### 2026-12-02T21:51:17.344499+00:00
+The 21:50 UTC news batch adds no articles since the 18:06 refresh; the 30 Nov H1 FY27 trading update remains the latest ASX disclosure.  
+Financials and filings were re-fetched on 2 Dec; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.  
 No material change to research conviction versus the prior accumulate verdict.

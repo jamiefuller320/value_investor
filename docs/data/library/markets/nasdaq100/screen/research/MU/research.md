@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 26 · Updated 2026-12-02T18:40:37.844283+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T22:20:45.384296+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; probe- and cycle-fear headlines add no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
+Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; fresh valuation bull–bear headlines add no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -136,3 +136,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Follow-on headlines extend Nvidia–China probe sector pressure (MU fell less than Sandisk) and November weakness / dip-buy debate ahead of mid-December results.  
 Pieces repeat tight supply through 2028 and buyback restart from 9 Dec—editorial only.  
 No new filings or sourced financials; screen remains **strong buy** with ~$59bn TTM FCF and zero models passed; filing-based risks unchanged.
+
+### 2026-12-02T22:20:45.384296+00:00
+Evening batch adds Seeking Alpha strong-buy-on-low-P/E colour, Yahoo buy-now-versus-wait and post-rally bull–bear pieces, plus SK Hynix bonus coverage as competitive context; much of the feed is options-chain noise.  
+No new filings or sourced financials.  
+Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.

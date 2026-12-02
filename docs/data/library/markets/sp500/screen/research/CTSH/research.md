@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 27 · Updated 2026-12-02T18:08:34.301816+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-02T21:53:50.270465+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new headlines in the incremental batch; Q3 revenue near $5.66bn and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
+Rationale: One incremental peer-AI headline only; Q3 revenue near $5.66bn and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -143,3 +143,8 @@ Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 The 02 Dec 18:08 news batch since the 14:52 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Insurance M&A, green-card regulatory, and unconfirmed Capital IQ talk themes are unchanged.
+
+### 2026-12-02T21:53:50.270465+00:00
+The 02 Dec 21:53 batch adds one Yahoo headline on corporate AI adoption citing Accenture—not CTSH-specific.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ talks, green-card regulatory coverage, and mixed sell-side themes are otherwise unchanged.

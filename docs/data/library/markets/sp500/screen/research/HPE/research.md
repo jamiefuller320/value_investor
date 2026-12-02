@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 25 · Updated 2026-12-02T18:51:01.195961+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T22:30:37.174456+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -133,3 +133,8 @@ Post-Q4 margin, inventory and leverage worries are unchanged; product news does 
 The evening batch largely echoes AMD Helios rack coverage and adds an explicit Seeking Alpha fair-value downgrade; a Supermicro peer headline is sector-only.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
 No material change to post-Q4 margin, inventory and leverage worries versus the strong buy screen.
+
+### 2026-12-02T22:30:37.174456+00:00
+The late batch adds only sector-wide Nvidia export-control and Supermicro headlines; nothing HPE-specific.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
+No material change to furnished beat-and-raise versus margin, inventory and leverage worries.

@@ -1,6 +1,6 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 27 · Updated 2026-12-02T18:45:24.918445+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-02T22:24:45.346742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: Research partly confirms buy via on-file FY2025 revenue, EPS and positive FCF; JPM sector risk colour, unverified TTM FCF and the planned co-CEO handover cap conviction.
+Rationale: Empty post-18:45 news; on-file FY2025 revenue, EPS and positive FCF partly confirm buy, while unverified TTM FCF and the co-CEO handover cap conviction.
 RiskTags: competitive, regulatory, accounting, key_person
 
 ## Weekly updates
@@ -141,5 +141,10 @@ On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash
 
 ### 2026-12-02T18:45:24.918445+00:00
 No indexed news since the 2 Dec 15:24 UTC refresh (`news_batch_20261202_184450.json` is empty).  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-02T22:24:45.346742+00:00
+No indexed news since the 18:45 UTC refresh (`news_batch_20261202_222402.json` is empty).  
 On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
 **Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.

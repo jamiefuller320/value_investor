@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 7 · Updated 2026-12-02T18:41:54.024886+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-02T22:21:53.786025+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.60
-Rationale: Thin post-15:21 flow adds record-margin sustainability noise and repeats Nvidia–China probe spillover; no new filings and zero quant passes leave research neutral on hold.
+Rationale: Post-18:41 flow adds a small vested-share officer sale and peer cyclical listicles only; no filings and zero quant passes leave research neutral on hold.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -42,3 +42,7 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 Post-15:21 batch adds a Yahoo piece on whether cited record gross margins (~57%) can persist, noting prior margin peaks often preceded pullbacks.  
 Nvidia–China probe headlines repeat sector pressure (STX cited down less than Sandisk); no new company filings.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-02T22:21:53.786025+00:00
+Post-18:41 batch adds a cited 450-share officer sale (~$267k) after vesting, echoing earlier insider-sale headlines; Micron cyclical debate and AI listicles are peer/sector colour only.  
+No new company filings; screening snapshot still **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

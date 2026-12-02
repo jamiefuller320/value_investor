@@ -1,6 +1,6 @@
 # Archer-Daniels-Midland Company (ADM) — Research memo
 
-_Version 7 · Updated 2026-12-02T18:44:49.683466+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-02T22:24:00.609715+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Post-15:24 news is ADM Endeavors ticker noise only; unchanged FY2025 versus TTM FCF gap and zero quant passes leave research partly confirming, not strengthening, the buy screen.
+Rationale: Post-18:44 news batch is empty; unchanged FY2025 versus TTM FCF gap and zero quant passes leave research partly confirming, not strengthening, the buy screen.
 RiskTags: cyclical, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -41,5 +41,10 @@ The screen stays buy with zero quant models passed; no new ADM SEC filing in thi
 
 ### 2026-12-02T18:44:49.683466+00:00
 Since the 15:24 refresh, indexed news is only ADM Endeavours (ADMQ) insider-buy coverage, not Archer-Daniels-Midland; no material ADM operating headline in this batch.  
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
+The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.
+
+### 2026-12-02T22:24:00.609715+00:00
+Since the 18:44 refresh, the indexed news batch has no ADM articles.  
 On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
 The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.

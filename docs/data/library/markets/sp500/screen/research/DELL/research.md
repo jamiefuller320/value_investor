@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 31 · Updated 2026-12-02T18:11:15.428666+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-02T21:55:38.417914+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: On-file Q3 8-K still supports ~$132bn backlog and raised guidance; the 18:10 UTC batch adds sector-rally copy and Burry chip-rent warnings only—research stays neutral on the hold screen.
+Rationale: On-file Q3 8-K and raised guidance still back growth; the 21:55 UTC batch adds only sentiment and Nvidia–peer regulatory spillover—research is neutral versus the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -162,4 +162,9 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 ### 2026-12-02T18:11:15.428666+00:00
 The 18:10 UTC batch adds Burry-linked Nvidia chip-rent deflation copy, Supermicro peer context, and explainers on the 1 Dec sector hardware rally; no new Dell SEC filing.  
 On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged.  
+Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-02T21:55:38.417914+00:00
+The 21:55 UTC batch adds Wednesday outperformance copy, a Yahoo recap of lifted Q4/FY guidance, and Nvidia–Supermicro diversion headlines aimed at AI-server peers, not new Dell disclosures.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

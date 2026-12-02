@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 43 · Updated 2026-12-02T18:38:26.891960+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-02T22:18:38.829386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: Capitol Hill scrutiny of Nvidia China chip diversion deepened SNDK’s outsized memory selloff; strong on-file FCF does not offset cyclical and regulatory risk versus the strong-buy screen.
+Rationale: Capitol Hill China-diversion scrutiny and outsized memory selloff still weaken the strong-buy case despite on-file cash generation and one bullish valuation note; cycle risk is unresolved.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -206,3 +206,8 @@ No new SNDK issuer filings in the batch; on-file financials still show very stro
 Evening press cites an ~8% SNDK fall tied to lawmakers’ Nvidia China-diversion hearing, still framing Sandisk as the hardest-hit memory name versus Micron and Seagate.  
 Barron’s and Yahoo link the move to a wider AI-chip selloff; coverage notes a ~35% one-month fall and 29 October sales growth without new issuer guidance.  
 No new SNDK filings in the batch; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-02T22:18:38.829386+00:00
+Evening batch adds a bullish Seeking Alpha valuation piece and Micron/SK Hynix peer articles only.  
+No new SNDK issuer filings; lawmakers’ Nvidia China-diversion hearing and hardest-hit memory framing are unchanged since the prior refresh.  
+On-file financials (fetched 2 December) still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 25 · Updated 2026-12-02T18:16:24.948545+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T22:00:04.977174+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Permitting and valuation headlines are commentary-only; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
+Rationale: Incremental batch is empty; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
 
 ## Weekly updates
@@ -133,3 +133,8 @@ Wind execution and the FCF-basis gap noted in prior updates remain unresolved.
 Late batch adds Yahoo commentary on federal permitting progress and GEV’s lifted-guidance narrative, plus a full-valuation debate; Quanta/Bloom headlines are peer noise only.  
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged in supplied sources.  
 Sourced TTM FCF (~$17.1bn) still far exceeds annual filed FCF; Wind execution and the FCF-basis gap remain unresolved.
+
+### 2026-12-02T22:00:04.977174+00:00
+No material change: the incremental news batch since the prior run is empty.
+The source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.
+Wind execution and the FCF-basis gap from prior updates remain unresolved.

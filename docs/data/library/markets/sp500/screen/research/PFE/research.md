@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 26 · Updated 2026-12-02T18:34:59.929380+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T22:15:48.797805+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: FDA acceptance of LITFULO and Vaxcyte’s Prevnar miss are press-only offsets; Q3 impairments, LNP litigation and dividend–FCF strain still weaken the screen buy case.
+Rationale: Latest news is dividend–FCF commentary only; without new filings, Q3 impairments, LNP litigation and payout strain still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -134,3 +134,8 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and ea
 The 18:34 batch adds press that FDA accepted Pfizer’s LITFULO application (decision expected 2027); not corroborated in new SEC filings.  
 A Pfizer–Vertex comparison piece and Summit–Keytruda oncology trial news are commentary or sector context only.  
 No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged.
+
+### 2026-12-02T22:15:48.797805+00:00
+The 22:15 batch adds only generic dividend pieces (FCF versus payout on one name, hypothetical Verizon–Pfizer–Healthpeak income); no Pfizer-specific fundamentals.  
+No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation, LITFULO/HYMPAVZI press-only items and patent-cliff themes are unchanged in the file set.
