@@ -1,6 +1,6 @@
 # Shawbrook Group PLC (SHAW.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T10:55:42.037746+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T11:44:56.774164+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: No new filings since Q3; the buy screen’s cheapness still matches the RNS, but statutory vs underlying EPS and banking FCF screen limits are unchanged.
+Rationale: 26 Nov RMBS is routine funding; buy-screen cheapness still fits the Q3 RNS, but statutory vs underlying EPS and banking leverage/FCF screen limits are unchanged.
 RiskTags: regulatory, cyclical, leverage, competitive
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Press on guidance, growth and maiden dividend aligns with the RNS; two Google hi
 No new Shawbrook RNS or filings since the 12 Nov Q3 2026 trading update; the latest disclosure is unchanged.  
 Buy screen still stable (tenth week at buy); P/E ~7.4, composite ~69%, timing neutral—slightly better on price metrics vs 15 Nov.  
 News since 15 Nov is mostly unrelated “Shaw” hits plus a third-party SHAW quote page; nothing that changes the filing-based view.
+
+### 2026-12-02T11:44:56.774164+00:00
+26 Nov RMBS (Ealbrook 2026-1, c.£360m notes) is routine originate-to-distribute funding; latest operating disclosure remains the 12 Nov Q3 2026 trading update.  
+Buy screen still stable (twelfth week at buy); P/E ~7.4, composite ~69%, timing neutral—unchanged vs 25 Nov.  
+News since 25 Nov is the RMBS RNS syndication only; it does not alter the filing-based growth or capital view.

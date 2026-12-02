@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 7 · Updated 2026-11-25T11:23:30.670391+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-02T12:14:33.489870+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Strong-buy cheapness and filing-aligned FCF persist, but statutory EPS decline, Piotroski 3/9, and banking leverage still cap research below the screen signal.
+Rationale: Screen cheapness and filing-aligned FCF support the strong buy, but statutory EPS decline, Piotroski 3/9, and banking leverage still keep research at accumulate.
 RiskTags: regulatory, leverage, cyclical, other
 
 ## Weekly updates
@@ -42,4 +42,9 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 ### 2026-11-25T11:23:30.670391+00:00
 Since 15 Nov, supplied news is third-party Yahoo coverage (Q3 earnings-call highlights, fair-value commentary) and quote pages; no new RNS or company filings in the batch.
 Strong buy screen is week ten (8/22 models, stable); filing-aligned FY2025 FCF yield and net dividend cover are unchanged.
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-02T12:14:33.489870+00:00
+Since 25 Nov, supplied news is third-party Yahoo quote/headlines and a Kalkine dividend-watch piece; no new RNS or company filings in the batch.  
+Strong buy screen is week twelve (8/22 models, stable); filing-aligned FY2025 FCF yield and net dividend cover are unchanged.  
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.

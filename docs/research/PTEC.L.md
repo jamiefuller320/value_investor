@@ -1,6 +1,6 @@
 # Playtech plc (PTEC.L) — Research memo
 
-_Version 5 · Updated 2026-11-08T09:17:19.176963+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T13:52:01.576272+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly weakens the avoid case on H1 momentum, but unchanged FY25 filing FCF, a 19-week avoid screen, and unresolved litigation, governance and leverage cap conviction.
+Rationale: Trading update partly weakens avoid on Americas and >€300m FY26 adjusted EBITDA, but the 24-week screen still rests on FY25 statutory FCF and unresolved litigation, governance and leverage.
 RiskTags: regulatory, litigation, governance, customer_concentration, accounting, competitive, leverage
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Litigation, governance and Spectrum/Evolution overhang unchanged in the filings 
 No Playtech RNS or news items in the batch since 25 Oct; filings pull still ends at the 22 Sep €350m bond close.  
 Quantitative screen remains **avoid** (19w, 2/22, composite ~18%) on FY25 filing-aligned FCF −£52.9m; H1 company-defined cash metrics are still outside screen inputs.  
 Litigation, governance and Spectrum/Evolution overhang unchanged in supplied sources.
+
+### 2026-12-02T13:52:01.576272+00:00
+10 Nov RNS trading update: Jul–Oct trading ahead of expectations; FY26 adjusted EBITDA now expected above €300m (H1 guidance was ≥€270m).  
+RNS cites Brazil regulatory disruption, 2027 UK Remote Gaming Duty and US PMR competition; 26 Nov PDMR only—no Evolution litigation filing in the batch.  
+Screen still **avoid** (24w, 2/22, composite 16%) on FY25 filing-aligned FCF −£52.9m; trading-update figures are not screen inputs.

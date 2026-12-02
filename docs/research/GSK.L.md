@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 9 · Updated 2026-11-25T10:52:31.410528+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-02T11:41:28.046509+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Nelkarmi FDA approval and Bexsero EMA backing modestly confirm specialty growth, but Q3 vaccine weakness, earnings-basis gaps, and unresolved vaccine IP litigation still limit conviction.
+Confidence: 0.72
+Rationale: Jideytro review and Exdensur wins modestly support specialty growth, but BofA's growth downgrade and unchanged Q3 vaccine weakness, earnings-basis gaps and litigation leave the buy case only partly confirmed.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -53,3 +53,8 @@ The buy screen stays persistent (21 weeks) with FCF bridge resolved; Q3 vaccine 
 FDA accelerated approval for Nelkarmi in ALK-positive NSCLC and CHMP backing for a Bexsero booster from age 10 modestly strengthen oncology/vaccine pipeline headlines since 15 November.  
 Conference commentary on the £40bn sales ambition, the HIV cliff, and Nigeria counterfeit Augmentin packaging is not new company guidance.  
 Buy screen remains persistent (22 weeks) with FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged.
+
+### 2026-12-02T11:41:28.046509+00:00
+FDA accepted Jideytro for first-line ROS1 NSCLC review (decision July 2027); Exdensur met EGPA phase III and gained positive Canadian reimbursement—incremental specialty headlines since 25 November.  
+BofA downgraded to Underperform and cut its price target, citing weak growth and few catalysts through 2028; sell-side only, not new company guidance.  
+Buy screen stays persistent (24 weeks) with FCF bridge resolved; Q3 vaccine weakness, earnings-basis divergence and litigation are unchanged.

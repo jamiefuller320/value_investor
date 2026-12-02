@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T07:56:57.359811+00:00",
+  "generated_at": "2026-12-02T14:24:13.325107+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -28,12 +28,12 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "4 attention-parked eng tasks",
-        "updated_at": "2026-12-02T07:53:06.393546+00:00",
-        "fingerprint": "4e2a4ea47667d474",
+        "headline": "6 attention-parked eng tasks",
+        "updated_at": "2026-12-02T11:20:21.458213+00:00",
+        "fingerprint": "72841ad6aaf466c1",
         "bullets": [
-          "Parked tasks: 6 (attention ~4)",
-          "Queue-clearing pause active: False — evaluated 2026-12-02T07:53:06.393546+00:00",
+          "Parked tasks: 7 (attention ~6)",
+          "Queue-clearing pause active: False — evaluated 2026-12-02T11:20:21.458213+00:00",
           "Traffic pause active: True",
           "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
@@ -115,10 +115,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-01T10:36:47.327423+00:00",
-        "fingerprint": "c88e495066aee9eb",
+        "updated_at": "2026-12-01T21:06:16.758956+00:00",
+        "fingerprint": "64672488206e8676",
         "bullets": [
-          "Occasions logged: 433",
+          "Occasions logged: 434",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -696,7 +696,7 @@
     {
       "id": "adhoc-strategy-score-lab",
       "title": "Run the score lab on the US data before it is deleted",
-      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal score-lab (runbook section 6h), then commit docs/data/strategy_book_score_lab.json on a branch and open a PR. Owner direction (2026-11-30): look for a screen that reliably finds trades that beat the market and turn over quickly, not the best historical trades. It scores a few signal scores (price position, two scores fitted on the development first half only, and the screen's composite as a contrast) against outperformance per capital-year, with hit rate, days held and capital-days excess per fifth and decile, and top-half and top-fifth screens against all signals, on the check window and both confirmation halves. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "summary": "DONE 2026-12-01 (owner): run on both windows; no pick, because no score sorted trades out of sample and fitted_top5 failed both confirmation halves (results in runbook section 6h; L734 dropped). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal score-lab (runbook section 6h), then commit docs/data/strategy_book_score_lab.json on a branch and open a PR. Owner direction (2026-11-30): look for a screen that reliably finds trades that beat the market and turn over quickly, not the best historical trades. It scores a few signal scores (price position, two scores fitted on the development first half only, and the screen's composite as a contrast) against outperformance per capital-year, with hit rate, days held and capital-days excess per fifth and decile, and top-half and top-fifth screens against all signals, on the check window and both confirmation halves. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
@@ -727,7 +727,7 @@
     {
       "id": "adhoc-strategy-sizing-lab",
       "title": "Run the sizing lab on the US data before it is deleted",
-      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "summary": "DONE 2026-12-01 (owner): run on both windows; choice-rule pick dyn5_25_tracker, a gain that comes from idle cash in the tracker rather than from dynamic sizing (results in runbook section 6g; L733 trigger met, the pick is queued as version-review candidate N282). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
@@ -1580,7 +1580,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-02T06:55:53.061094+00:00",
+        "updated_at": "2026-12-02T09:36:13.738760+00:00",
         "fingerprint": "445acb0f9a3f9032",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=33",
@@ -3364,5 +3364,6 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ]
+  ],
+  "path": "docs/data/human_tasks_board.json"
 }

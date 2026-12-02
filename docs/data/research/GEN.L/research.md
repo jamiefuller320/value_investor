@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 14 · Updated 2026-11-25T11:24:17.622758+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-02T12:15:45.830232+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: No new RNS since Oct; FCF, yield and leverage still support the screen, but the ~£84m profit guide on soft Heating keeps research shy of full strong-buy alignment.
+Rationale: No post-Oct trading RNS; FCF, yield and P/B still support the screen, but the ~£84m underlying profit guide on soft Heating keeps research below full strong-buy alignment.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -78,3 +78,8 @@ Screen stays **strong buy** (9/22, ~77% composite, ~43% conviction, 8w stable); 
 No trading or results RNS since the 20 Oct update; filings are limited to routine Director/PDMR (23 Nov).
 The 25 Nov news batch is Gen Z/Next-Gen noise and third-party Kalkine commentary—no new company guidance.
 Screen remains **strong buy** (9/22, ~77% composite, ~43% conviction, 9w stable); Deep Value on at P/B ~1.0; RSI ~47, price still slightly below the 200-day MA—the Oct ~£84m guide is unchanged.
+
+### 2026-12-02T12:15:45.830232+00:00
+No trading or results RNS since the 20 Oct update; filings since 25 Nov add nothing material beyond routine Director/PDMR (23 Nov).  
+The 2 Dec news batch is third-party Kalkine commentary plus Gen Digital and Next Gen ticker noise—no new company guidance.  
+Screen remains **strong buy** (10/22, ~79% composite, ~45% conviction, 11w stable); Deep Value on at P/B ~0.9; RSI ~36, price still below the 200-day MA—the Oct ~£84m guide is unchanged.

@@ -1,6 +1,6 @@
 # The Rank Group Plc (RNK.L) — Research memo
 
-_Version 6 · Updated 2026-11-08T09:15:45.841805+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T13:49:52.830276+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Autumn Budget MGD rise costs ~£9m pa, but current-year LFL operating profit is still guided in line; quantified duty weakens the buy case while FCF, leverage and liquidity overlays are unchanged.
+Rationale: Research is neutral on the buy signal—no new filings since October, while quantified MGD headwinds and FCF-basis/liquidity overlays still cap conviction.
 RiskTags: regulatory, cyclical, governance, competitive, leverage, accounting, liquidity
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Budget/MGD speculation still weighs on sentiment; screen FCF-basis and liquidity
 29 Oct RNS: MGD rises 20%→25% from Apr 2027; ~£9m pa and ~£2m in FY2027 before mitigation; current-year LFL operating profit still guided in line.  
 Press tied a ~3% share fall to the Budget disclosure; quant screen remains **buy** with neutral timing and unchanged FCF-basis overlay.  
 No trading RNS since 15 Oct Q1; interim Budget commentary due 28 Jan 2027.
+
+### 2026-12-02T13:49:52.830276+00:00
+No new articles in the 2 Dec news batch since the 8 Nov refresh; latest RNS in the filing set remains the 29 Oct Autumn Budget MGD impact.  
+Quant screen is **buy** (2 Dec) with neutral timing; FCF-basis mismatch and weak-liquidity overlays are unchanged.  
+No trading or results RNS after the 15 Oct Q1 update in supplied sources.

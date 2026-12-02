@@ -1,6 +1,6 @@
 # Galliford Try Holdings plc (GFRD.L) — Research memo
 
-_Version 10 · Updated 2026-11-08T09:16:34.698066+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-02T13:51:02.868721+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: Research confirms the buy screen on FY26 net cash, backlog and ongoing buybacks; no new operational RNS since Pagabo, while statutory versus screen FCF divergence keeps accounting on the overlay.
+Confidence: 0.77
+Rationale: RNS framework and contract wins plus AGM trading ahead of expectations reinforce backlog and cash returns; the buy screen holds, with statutory versus screen FCF divergence unchanged on the overlay.
 RiskTags: cyclical, regulatory, litigation, accounting, competitive
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Quantitative **buy** unchanged (10/22 models, stable); timing **neutral** (RSI ~
 No new operational RNS since 20 Oct Pagabo Major Works; only routine buyback transactions (27 Oct, 3 Nov) and 2 Nov total voting rights.  
 News since 25 Oct is thin (Simply Wall St stock analysis only); no fresh contract or accounts disclosure.  
 Quantitative **buy** unchanged (8/22 models, stable); screen flags FCF definition divergence; timing **neutral** (RSI ~54).
+
+### 2026-12-02T13:51:02.868721+00:00
+12 Nov AGM: trading slightly ahead of Board expectations; LHCPG public-buildings framework (all 10 lots); 26 Nov–2 Dec contract RNS for M5 Junction 10 (£210m), Thames Water major projects and EGL4 (civil works >£95m).  
+Buyback and 1 Dec total voting rights RNS only otherwise; no new accounts or governance headlines in the batch.  
+Quantitative **buy** unchanged (9/22, stable); timing **neutral** (RSI ~45); screen still flags FCF definition divergence.

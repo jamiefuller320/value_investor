@@ -1,15 +1,15 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 6 · Updated 2026-11-08T09:28:47.007628+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T14:23:02.417452+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
-Risk: medium
-Confidence: 0.72
-Rationale: H1 interim results still underpin the screen’s quality-and-yield case; since 25 Oct, indexed news is empty and RNS is routine only—research stays neutral on buy, not full alignment with the signal.
+Verdict: caution
+Risk: high
+Confidence: 0.60
+Rationale: The 2 December trading update guides FY27 profit materially below consensus and flags site-closure consultation, weakening the screen’s buy case despite the ongoing buyback and FY26 margin floor.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -38,3 +38,8 @@ No trading update or results release; the case is unchanged versus the 8 Septemb
 News batch since 25 Oct returned zero articles; no secondary commentary in indexed sources.  
 Indexed RNS is routine only: 26 Oct director declaration (SID external NED appointment), buyback transactions, 2 Nov total voting rights—no trading update.  
 No material change versus the 8 September interim results.
+
+### 2026-12-02T14:23:02.417452+00:00
+2 December RNS: FY26 adjusted operating profit expected at the lower end of consensus; FY27 guided ~10% below market consensus (~£79.3m).  
+Weaker volumes, pricing and renewals, higher churn and cost inflation; consultation on closing two sites amid hospitality pressure.  
+Indexed secondary coverage links the announcement to a sharp share-price fall; otherwise routine holder notices (FIL to 14.72%, 30 November voting rights).

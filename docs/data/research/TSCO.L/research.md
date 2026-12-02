@@ -1,6 +1,6 @@
 # Tesco PLC (TSCO.L) — Research memo
 
-_Version 5 · Updated 2026-11-08T09:21:42.813747+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T14:05:55.461902+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.73
-Rationale: 30 Oct RNS crystallises the Central Europe exit and buyback intent, but leverage, litigation and extended timing (RSI ~68) keep research neutral on the hold case.
+Confidence: 0.74
+Rationale: 2 Dec buyback continuation RNS and neutral screen timing (RSI ~50) align with hold, but FY guidance is unchanged since the October interim and leverage or litigation risks remain unresolved.
 RiskTags: competitive, regulatory, cyclical, pension, litigation, leverage
 
 ## Weekly updates
@@ -33,3 +33,8 @@ News flow is price/commentary-led; screen remains hold with RSI ~72 (overbought 
 30 Oct RNS: agreed sale of Czech and Slovak businesses to Ahold Delhaize (€1.7bn EV, ~£1.0bn net cash); majority of proceeds earmarked for an incremental buyback after completion (expected H2 2027).  
 Since late October, flow is mostly commentary (momentum, analyst targets, household energy squeeze); FY profit guidance is unchanged vs the 8 Oct interim.  
 Screen remains hold; RSI ~68 with neutral timing (still extended above the 200-day MA).
+
+### 2026-12-02T14:05:55.461902+00:00
+2 Dec RNS: fourth £200m buyback tranche after ~£750m repurchased to 27 Nov, within the £950m programme cap; no new trading or profit guidance.  
+News since 8 Nov is commentary-led (energy-cost squeeze, OpenClimat supplier data, buyback execution); Czech/Slovak sale terms unchanged.  
+Screen hold with neutral timing: RSI ~50 vs ~68 last update; price still modestly above the 200-day MA (~12%).
