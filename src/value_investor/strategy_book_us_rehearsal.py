@@ -39,6 +39,7 @@ from value_investor import strategy_book_ranking_lab as ranking
 from value_investor import strategy_book_score_lab as scoring
 from value_investor import strategy_book_sizing_lab as sizing
 from value_investor import strategy_book_slot_count_lab as slot_lab
+from value_investor import strategy_book_spike_lab as spike
 from value_investor.strategy_book_rules import (
     COLUMN_ALTERNATIVE,
     COLUMN_BUY_ON_SIGNAL,
@@ -146,6 +147,18 @@ SCORE_LAB_PURPOSE = (
     "top-fifth screens against all signals. Both windows were already read, so this is "
     "design input for the strategy book version review, not evidence. It seals nothing."
 )
+SPIKE_LAB_PATH = Path("docs/data") / spike.LAB_STORE_NAME
+SPIKE_LAB_PURPOSE = (
+    "Can a fast rise in a held name be sold into and bought back lower (owner, 2026-12-02: "
+    "whether a high rate of change in price can be acted on if a short-term spike tends to "
+    "revert quickly to the trend)? Variants fixed before the first run replay the primary's "
+    "own closed episodes on daily closes: sell the session after a spike, buy back after a "
+    "close at or below the pre-spike reference or after a fixed wait, and stay out if the "
+    "registered exit comes first. Scored against the registered episode at the rehearsal's "
+    "costs and at a stress cost with stamp duty on each buy-back. Serves the exit and hold "
+    "rules. Both windows were already read, so a pick is design input for the strategy book "
+    "version review, not evidence. It seals nothing."
+)
 PARENT_SEAL = Path("docs/data") / REGISTRATION_STORE_NAME
 SCRATCH_DIRNAME = "strategy_book_rehearsal"
 DELETION_DAYS = 30
@@ -174,6 +187,7 @@ TITLE_RANKING_LAB = "Strategy-book slot-ranking lab: scores committed"
 TITLE_SLOT_COUNT_LAB = "Strategy-book slot-count lab: scores committed"
 TITLE_SIZING_LAB = "Strategy-book sizing lab: scores committed"
 TITLE_SCORE_LAB = "Strategy-book score lab: scores committed"
+TITLE_SPIKE_LAB = "Strategy-book spike lab: scores committed"
 
 
 class RehearsalRefused(RuntimeError):
@@ -1660,12 +1674,15 @@ def _both_window_primary(
     repo_root: Path,
     batch_size: int,
     index: dict[str, Any] | None = None,
+    batch_hook: Callable[[list[Any], list[dict[str, Any]]], None] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[str, str]], list[dict[str, Any]], Any]:
     """The primary's mature episodes over both windows, for the labs that read both.
 
     Needs the committed development block and the reveal, and refuses once the licensed
     data is recorded as deleted. When ``index`` is given, ``index["accumulator"]`` gets
-    an equal-weight index of the walked names (the sizing lab's tracker).
+    an equal-weight index of the walked names (the sizing lab's tracker). ``batch_hook``
+    gets each batch's specs and its primary mature episodes while the batch's daily
+    bars are still loaded.
     """
     scratch_dir = _scratch_dir(scratch, build)
     registration = preflight(repo_root, build, mid_build, sharadar_dir, scratch_dir)
@@ -1704,12 +1721,15 @@ def _both_window_primary(
             result = sbo.walk_book(
                 with_variant(specs, source.haircuts, BASELINE), options=options, cross=source.cross
             )
-            rows.extend(
+            batch_rows = [
                 _compact(episode)
                 for episode in result["episodes"]
                 if episode["column"] == COLUMN_PRIMARY and episode.get("mature")
-            )
-            del result, specs
+            ]
+            if batch_hook is not None:
+                batch_hook(specs, batch_rows)
+            rows.extend(batch_rows)
+            del result, specs, batch_rows
         tickers = source.tickers
     finally:
         source.remove()
@@ -2031,6 +2051,157 @@ def score_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+def spike_lab(
+    build: Path,
+    mid_build: Path,
+    sharadar_dir: Path,
+    *,
+    scratch: Path | None = None,
+    repo_root: Path = REPO_ROOT,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    rules: tuple[spike.SpikeRule, ...] = spike.SPIKE_RULES,
+) -> dict[str, Any]:
+    """Score spike sell-and-buy-back variants on both windows' primary episodes (exploratory).
+
+    Writes ``docs/data/strategy_book_spike_lab.json`` only, with the same
+    preconditions as the ranking lab. Each batch's episodes are replayed on that
+    batch's closes while they are loaded; only aggregates are committed.
+    """
+    replayer = spike.SpikeReplay(rules)
+    registration, store, named, rows, tickers = _both_window_primary(
+        build,
+        mid_build,
+        sharadar_dir,
+        scratch=scratch,
+        repo_root=repo_root,
+        batch_size=batch_size,
+        batch_hook=replayer.add,
+    )
+    boards = spike.lab_boards(replayer.rows, named, rules)
+    all_signals = {
+        name: ranking._set_stats(
+            [row for row in rows if first <= str(row.get("signal_session"))[:10] <= last]
+        )
+        for name, (first, last) in named.items()
+    }
+    for name, stats in all_signals.items():
+        boards[name]["all_signals"] = stats
+    payload = {
+        "lab_id": spike.LAB_ID,
+        "registration_id": registration.get("registration_id"),
+        "parent_registration_id": registration.get("parent_registration_id"),
+        "observe_only": True,
+        "influences_live": False,
+        "exploratory": True,
+        "evidence": False,
+        "purpose": SPIKE_LAB_PURPOSE,
+        "computed_at": _now(),
+        "windows_reproduced": _reproduced(store, named, all_signals),
+        "replay": {
+            "replayed": len(replayer.rows),
+            "not_replayed": dict(sorted(replayer.skipped.items())),
+            "registered_return_mismatches": replayer.registered_mismatch,
+        },
+        "rule": {
+            "episode_set": "primary mature episodes closed by the walk, held fill to registered exit",
+            "trigger": (
+                "at a close while held: rise over k sessions divided by the standard "
+                "deviation of the 60 daily returns ending k sessions earlier, scaled by the "
+                "square root of k, at least the variant's units; or a plain rise share"
+            ),
+            "volatility_window": spike.VOL_WINDOW,
+            "trigger_after_buy": "strictly after the close of the fill or of the latest buy-back",
+            "sale": "close of the session after the trigger",
+            "buy_back": (
+                "close of the session after the first close at or below the reference, or "
+                "the close the wait after the sale, whichever is first"
+            ),
+            "references": {
+                spike.REFERENCE_PRE_SPIKE: "the close k sessions before the trigger close",
+                spike.REFERENCE_SMA: (
+                    f"the {spike.SMA_WINDOW}-session average of closes ending at the trigger"
+                ),
+            },
+            "cap": (
+                "the registered exit session; a sale on or after it is not made, and a buy-back "
+                "due on or after it is not made (the variant stays out)"
+            ),
+            "costs": {
+                "fill_and_final_sell": "the episode's fair buy and sell costs, as registered",
+                "round_trip": "fair sell and buy costs plus the extra round-trip cost",
+                "extra_round_trip_cost": spike.EXTRA_ROUND_TRIP_COST,
+                "stamp_on_rebuy": dict(spike.COST_BASES),
+                "compounding": "each round trip's costs scale the wealth at the time of the trade",
+            },
+            "matched_excess": (
+                "registered matched excess plus the variant's gross return less the "
+                "registered gross return; days sold earn nothing"
+            ),
+            "reverted": "bought back, or the registered exit, below the sale price",
+            "missed_runner": (
+                "bought back after the wait above the sale price, or stayed out and the "
+                "registered exit is above the sale price"
+            ),
+            "gain_per_trigger": (
+                "sale over buy-back price after the round trip's costs, less one; when the "
+                "variant stayed out, sale over the registered exit price less one"
+            ),
+            "capital_days": (
+                "idle_cash counts the registered calendar days; invested_days removes the "
+                "held share of sessions sold"
+            ),
+            "choice_basis": spike.CHOICE_BASIS,
+            "reverted_share_above": spike.REVERTED_SHARE_ABOVE,
+        },
+        "variants": [rule.describe() for rule in rules],
+        "boards": suppress_small(boards),
+    }
+    payload["choice"] = spike.apply_choice_rule(payload["boards"])
+    write_store(Path(repo_root) / SPIKE_LAB_PATH, payload, tickers)
+    return {"store": payload}
+
+
+def spike_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """One row per window and variant: the numbers the owner compares."""
+    out = []
+    for name, block in (payload.get("boards") or {}).items():
+        whole = block.get("whole") or {}
+        base = whole.get("registered") or {}
+        for column, board in (whole.get("variants") or {}).items():
+            triggers = board.get("triggers") or {}
+            stress = board.get("stress_cost") or {}
+            plain = board.get("rehearsal_cost") or {}
+            out.append(
+                {
+                    "window": name,
+                    "column": column,
+                    "triggers": triggers.get("count"),
+                    "reverted_share": triggers.get("reverted_share"),
+                    "missed_runner_share": triggers.get("missed_runner_share"),
+                    "share_of_held_sessions_out": triggers.get("share_of_held_sessions_out"),
+                    "gain_per_trigger_median": (plain.get("gain_per_trigger") or {}).get("median"),
+                    "paired_mean": (plain.get("paired") or {}).get("mean_difference"),
+                    "stress_paired_mean": (stress.get("paired") or {}).get("mean_difference"),
+                    "stress_paired_mean_halves": [
+                        (
+                            (
+                                (
+                                    (((block.get(half) or {}).get("variants") or {}).get(column))
+                                    or {}
+                                ).get("stress_cost")
+                                or {}
+                            ).get("paired")
+                            or {}
+                        ).get("mean_difference")
+                        for half in ("first_half", "second_half")
+                    ],
+                    "registered_fair_cost_mean": base.get("fair_cost_mean"),
+                    "stress_fair_cost_mean": stress.get("fair_cost_mean"),
+                }
+            )
+    return out
+
+
 def slot_count_lab_table(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
     """One row per window and slot count: what the owner compares."""
     out = []
@@ -2240,6 +2411,30 @@ def findings(repo_root: Path = REPO_ROOT, now: datetime | None = None) -> list[d
                 ),
             }
         )
+    spike_store = _load_json(Path(repo_root) / SPIKE_LAB_PATH)
+    if spike_store:
+        choice = spike_store.get("choice") or {}
+        pick = choice.get("pick")
+        parts = []
+        for name in ("development", "confirmation"):
+            whole = (spike_store.get("boards") or {}).get(name) or {}
+            cell = ((whole.get("whole") or {}).get("variants") or {}).get(pick) or {}
+            mean = ((cell.get(spike.CHOICE_BASIS) or {}).get("paired") or {}).get("mean_difference")
+            parts.append(f"{name} {mean}")
+        out.append(
+            {
+                "severity": "info",
+                "title": TITLE_SPIKE_LAB,
+                "summary": (
+                    f"Spike lab computed {spike_store.get('computed_at')} "
+                    f"({len(spike_store.get('variants') or [])} variants; choice-rule eligible: "
+                    f"{choice.get('eligible')}; pick: {pick}"
+                    + (f"; pick's stress-cost paired mean {'; '.join(parts)}" if pick else "")
+                    + "). Exploratory, not evidence: input to the strategy book version "
+                    "review (exit and hold rules). It seals nothing."
+                ),
+            }
+        )
     slot_store = _load_json(Path(repo_root) / SLOT_COUNT_LAB_PATH)
     if slot_store:
         boards = slot_store.get("boards") or {}
@@ -2411,6 +2606,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Score signal scores and screens for outperformance per capital-year (exploratory)",
     )
     _paths(score_p)
+    spike_p = sub.add_parser(
+        "spike-lab",
+        help="Score selling a held name into a price spike and buying it back (exploratory)",
+    )
+    _paths(spike_p)
     sub.add_parser("status", help="Print the store status (reads the committed store only)")
     del_p = sub.add_parser("confirm-deleted", help="Stamp licensed_data.deleted_at after deletion")
     del_p.add_argument("--at", help="Deletion timestamp (default: the screen replay's deleted_at)")
@@ -2466,6 +2666,18 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(score_lab_table(score_out["store"]), indent=2))
             print(json.dumps({"choice": score_out["store"]["choice"]}, indent=2))
             print(f"wrote {SCORE_LAB_PATH}", file=sys.stderr)
+            return 0
+        if args.command == "spike-lab":
+            spike_out = spike_lab(
+                args.build,
+                args.mid_build,
+                args.sharadar_dir,
+                scratch=args.scratch,
+                batch_size=args.batch_size,
+            )
+            print(json.dumps(spike_lab_table(spike_out["store"]), indent=2))
+            print(json.dumps({"choice": spike_out["store"]["choice"]}, indent=2))
+            print(f"wrote {SPIKE_LAB_PATH}", file=sys.stderr)
             return 0
         if args.command == "slot-count-lab":
             slot_out = slot_count_lab(
