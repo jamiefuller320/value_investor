@@ -22,12 +22,14 @@ import time
 from collections import Counter
 from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
+from datetime import time as clock_time
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
+from value_investor import strategy_book_demo_periods as periods
 from value_investor.market_trading_costs import costs_for_market
 from value_investor.strategy_book_rules import (
     STAKE_UNITS,
@@ -119,6 +121,9 @@ TITLE_SLIPPAGE = "Strategy book demo slippage"
 TITLE_STUCK = "Strategy book demo position stuck"
 TITLE_FX_REJECTED = "Strategy book demo FX order rejected"
 TITLE_CATCHUP_WAITING = "Strategy book demo catch-up waiting"
+TITLE_RESET_SUSPECTED = "Strategy book demo account looks reset"
+TITLE_PERIOD = "Strategy book demo period"
+RESET_RUNBOOK = "docs/ops/strategy-book-demo-mirror.md#practice-account-reset-and-new-period"
 
 _LIMIT_PATH = "/api/v0/equity/orders/limit"
 _MARKET_PATH = "/api/v0/equity/orders/market"
@@ -577,7 +582,7 @@ def slippage_dashboard_strip(ledger: Mapping[str, Any] | None) -> dict[str, Any]
     if raw is None or "measured_count" not in raw:
         fills = [row for row in (payload.get("fills") or []) if isinstance(row, dict)]
         raw = slippage_summary(fills)
-    return {
+    strip = {
         "schema_version": SCHEMA_VERSION,
         "instrument": "strategy-book-demo-slippage-strip-v0",
         "observe_only": True,
@@ -599,6 +604,10 @@ def slippage_dashboard_strip(ledger: Mapping[str, Any] | None) -> dict[str, Any]
         "fx_fee_median_pct": _pct_field(raw, "fx_fee_median_pct"),
         "note": SLIPPAGE_STRIP_NOTE,
     }
+    if isinstance(payload.get("period"), dict) or payload.get("prior_periods"):
+        strip["period"] = _period_brief(payload)
+        strip["prior_periods"] = _prior_brief(payload)
+    return strip
 
 
 def _persist_ledger(root: Path, payload: dict[str, Any]) -> None:
@@ -1524,6 +1533,322 @@ def merge_prior_plans(
     return fresh
 
 
+def entry_fill_close(episode_id: str, episodes: Mapping[str, Mapping[str, Any]]) -> datetime | None:
+    """Cash close of the episode's entry fill session (the book's fill), as UTC.
+
+    Falls back to the weekday after the signal in the episode id
+    (``market:ticker:column:signal``) when the book has not filled it yet.
+    """
+    episode = episodes.get(episode_id) or {}
+    parts = str(episode_id or "").split(":")
+    market = str(episode.get("market") or (parts[0] if len(parts) >= 4 else ""))
+    fill_day = _parse_day(episode.get("fill_session"))
+    if fill_day is None:
+        signal = _parse_day(episode.get("signal_session") or (parts[-1] if len(parts) >= 4 else ""))
+        if signal is None:
+            return None
+        fill_day = next_weekday(signal)
+    try:
+        return session_close(market, fill_day)
+    except UnknownMarketClose:
+        return datetime.combine(fill_day, clock_time(23, 59), tzinfo=UTC)
+
+
+def episode_in_period(
+    episode_id: str, episodes: Mapping[str, Mapping[str, Any]], start: datetime | None
+) -> bool:
+    """True when the episode's entry fills at or after the period start.
+
+    An episode the book filled before a practice-account reset is not the new
+    account's. An unreadable episode id is treated as before the start.
+    """
+    if start is None:
+        return True
+    close = entry_fill_close(episode_id, episodes)
+    return close is not None and close >= start
+
+
+def apply_period_start(
+    plans: list[dict[str, Any]],
+    episodes: Mapping[str, Mapping[str, Any]],
+    start: datetime | None,
+) -> int:
+    """Mark primary rows whose entry filled before the period start ``not_mirrored``.
+
+    No entry, exit or catch-up is sent for them. Returns how many rows changed.
+    """
+    if start is None:
+        return 0
+    changed = 0
+    for plan in plans:
+        if str(plan.get("column") or PRIMARY) != PRIMARY:
+            continue
+        if episode_in_period(str(plan.get("episode_id") or ""), episodes, start):
+            continue
+        if (
+            plan.get("action") == "not_mirrored"
+            and plan.get("reason") == periods.BEFORE_PERIOD_START
+        ):
+            continue
+        plan["action"] = "not_mirrored"
+        plan["reason"] = periods.BEFORE_PERIOD_START
+        plan["period_started_at"] = start.isoformat()
+        changed += 1
+    return changed
+
+
+def _open_tickers(events: list[dict[str, Any]]) -> int:
+    return sum(1 for qty in ledger_quantities(events).values() if qty > QTY_TOLERANCE)
+
+
+def closed_period_summary(
+    archive: Mapping[str, Any],
+    episodes: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Frozen stats of an archived period, computed from its own rows only."""
+    period = archive.get("period") if isinstance(archive.get("period"), dict) else {}
+    ended = periods.parse_instant(period.get("ended_at"))
+    orders = [row for row in archive.get("orders") or [] if isinstance(row, dict)]
+    events = [row for row in archive.get("ledger") or [] if isinstance(row, dict)]
+    fills = [row for row in archive.get("fills") or [] if isinstance(row, dict)]
+    recon = archive.get("reconciliation") if isinstance(archive.get("reconciliation"), dict) else {}
+    transactions: dict[str, float] = {}
+    for event in events:
+        if event.get("type") != "transaction":
+            continue
+        kind = str(event.get("transaction_type") or "UNKNOWN")
+        try:
+            transactions[kind] = transactions.get(kind, 0.0) + float(event.get("cash") or 0)
+        except (TypeError, ValueError):
+            transactions.setdefault(kind, 0.0)
+    return {
+        "period_id": period.get("period_id"),
+        "started_at": period.get("started_at"),
+        "ended_at": period.get("ended_at"),
+        "end_reason": period.get("end_reason"),
+        "archive": period.get("archive"),
+        "orders": len(orders),
+        "fills": len(fills),
+        "ledger_events": len(events),
+        "open_positions_at_end": _open_tickers(events),
+        "transactions_by_type": transactions,
+        "opening_cash": period.get("opening_cash"),
+        "slippage": slippage_summary(fills),
+        "execution": execution_summary(orders, events, episodes, ended or datetime.now(UTC)),
+        "reconciliation": {
+            "status": recon.get("status"),
+            "as_of": recon.get("as_of"),
+            "diffs": len(recon.get("diffs") or []),
+        },
+    }
+
+
+def _first_time(rows: list[dict[str, Any]]) -> str | None:
+    stamps = [
+        stamp
+        for row in rows
+        for stamp in (periods.event_time(row), periods.parse_instant(row.get("submitted_at")))
+        if stamp is not None
+    ]
+    return min(stamps).isoformat() if stamps else None
+
+
+def _build_archive(
+    prior: Mapping[str, Any],
+    rows: Mapping[str, list[dict[str, Any]]],
+    *,
+    period_id: int,
+    started_at: Any,
+    ended_at: datetime,
+    end_reason: str,
+    now: datetime,
+    episodes: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    archive = {
+        key: value
+        for key, value in prior.items()
+        if key not in {"plans", "orders", "fills", "ledger", "summary", "prior_periods"}
+    }
+    reconciliation = dict(prior.get("reconciliation") or {})
+    generated = periods.parse_instant(prior.get("generated_at"))
+    if generated is not None and generated < ended_at:
+        reconciliation["as_of"] = prior.get("generated_at")
+    else:
+        reconciliation = {
+            "status": "not_recorded_before_end",
+            "as_of": None,
+            "diffs": [],
+            "last_seen": reconciliation,
+        }
+    archive.update(
+        {
+            "archived": True,
+            "influences_live": False,
+            "archived_at": _aware(now).isoformat(),
+            "source_generated_at": prior.get("generated_at"),
+            "plans": list(rows.get("plans") or []),
+            "orders": list(rows.get("orders") or []),
+            "fills": list(rows.get("fills") or []),
+            "ledger": list(rows.get("ledger") or []),
+            "reconciliation": reconciliation,
+        }
+    )
+    period = dict(prior.get("period") or {})
+    period.update(
+        {
+            "period_id": period_id,
+            "started_at": started_at or _first_time([*archive["ledger"], *archive["orders"]]),
+            "ended_at": ended_at.isoformat(),
+            "end_reason": end_reason,
+            "archive": periods.archive_relpath(period_id),
+        }
+    )
+    archive["period"] = period
+    archive["slippage"] = slippage_summary(archive["fills"])
+    archive["execution"] = execution_summary(
+        archive["orders"], archive["ledger"], episodes, ended_at
+    )
+    archive["summary"] = summarize(archive)
+    archive["closed_summary"] = closed_period_summary(archive, episodes)
+    archive.setdefault("after_end", {"ledger": [], "fills": [], "orders": []})
+    return archive
+
+
+def enter_current_period(
+    root: Path,
+    prior: Mapping[str, Any],
+    registry: Mapping[str, Any] | None,
+    episodes: Mapping[str, Mapping[str, Any]],
+    now: datetime,
+    *,
+    apply: bool,
+    configured: bool,
+) -> tuple[dict[str, Any], bool]:
+    """Archive the ledger's period when the registry has a newer start. Returns (ledger, split).
+
+    The new ledger holds only rows dated at or after the start for episodes the
+    new period mirrors. An archive already on disk is kept as written; rows the
+    old period gained after its end are appended to its ``after_end`` block.
+    With ``apply`` the archive and the new ledger are written at once, so even
+    an idle near-close run records the split.
+    """
+    current = periods.current_period(registry)
+    ledger_id = periods.ledger_period_id(prior)
+    if current is None or int(current["period_id"]) <= ledger_id:
+        return dict(prior), False
+    start = periods.parse_instant(current["started_at"])
+    assert start is not None
+    reason = str(current.get("start_reason") or "account_reset")
+    old_row = next(
+        (
+            row
+            for row in (registry or {}).get("periods") or []
+            if isinstance(row, dict) and str(row.get("period_id")) == str(ledger_id)
+        ),
+        {},
+    )
+    existing = periods.read_archive(root, ledger_id)
+    parts = periods.split_ledger(
+        prior,
+        start=start,
+        in_period=lambda episode_id: episode_in_period(episode_id, episodes, start),
+        existing_archive=existing,
+    )
+    has_rows = any(prior.get(name) for name in ("orders", "fills", "ledger"))
+    write_archive = False
+    if existing is None:
+        archive = _build_archive(
+            prior,
+            parts["archive"],
+            period_id=ledger_id,
+            started_at=(prior.get("period") or {}).get("started_at") or old_row.get("started_at"),
+            ended_at=start,
+            end_reason=str(old_row.get("end_reason") or reason),
+            now=now,
+            episodes=episodes,
+        )
+        write_archive = has_rows
+    else:
+        archive = dict(existing)
+    if periods.merge_after_end(archive, parts["after_end"], noted_at=_aware(now).isoformat()):
+        write_archive = True
+    closed = archive.get("closed_summary") or closed_period_summary(archive, episodes)
+    prior_periods = [
+        row
+        for row in prior.get("prior_periods") or []
+        if isinstance(row, dict) and row.get("period_id") != ledger_id
+    ]
+    if has_rows or existing is not None:
+        prior_periods.append(dict(closed))
+    seed = _empty_store(now, placement="period_started", configured=configured, error=None)
+    seed.update(
+        {
+            "registration_id": prior.get("registration_id"),
+            "observe_data_commit": prior.get("observe_data_commit"),
+            "observe_generated_at": prior.get("observe_generated_at"),
+            "orders": parts["carried"]["orders"],
+            "fills": parts["carried"]["fills"],
+            "ledger": parts["carried"]["ledger"],
+            "reconciliation": {"status": "skipped", "reason": "period_started", "diffs": []},
+            "period": {
+                "period_id": int(current["period_id"]),
+                "started_at": start.isoformat(),
+                "start_reason": reason,
+                "recorded_at": current.get("recorded_at"),
+                "opening_cash": None,
+            },
+            "prior_periods": prior_periods,
+        }
+    )
+    seed["slippage"] = slippage_summary(seed["fills"])
+    seed["execution"] = execution_summary(seed["orders"], seed["ledger"], episodes, now)
+    seed["summary"] = summarize(seed)
+    if apply:
+        if write_archive:
+            periods.write_json(periods.archive_path(root, ledger_id), archive)
+        _persist_ledger(root, seed)
+    return seed, True
+
+
+def start_period(
+    repo_root: Path,
+    *,
+    reset_at: datetime,
+    reason: str,
+    now: datetime,
+    apply: bool,
+    note: str | None = None,
+) -> dict[str, Any]:
+    """Record a period start and split the ledger now. No Trading 212 call."""
+    root = Path(repo_root)
+    registry, changed = periods.record_period_start(
+        periods.load_registry(root), reset_at=reset_at, reason=reason, now=now, note=note
+    )
+    observe = _read_json(root / "docs" / "data" / "strategy_book_observe.json")
+    episodes = _episodes_by_id(observe) if isinstance(observe, dict) else {}
+    if apply and changed:
+        periods.write_registry(root, registry)
+    prior = load_ledger(root) or {}
+    ledger, split = enter_current_period(
+        root,
+        prior,
+        registry,
+        episodes,
+        now,
+        apply=apply,
+        configured=bool(prior.get("demo_credentials_present")),
+    )
+    return {
+        "influences_live": False,
+        "applied": bool(apply),
+        "registry_changed": changed,
+        "ledger_split": split,
+        "registry": str(periods.registry_path(root).relative_to(root)),
+        "period": ledger.get("period"),
+        "prior_periods": ledger.get("prior_periods") or [],
+    }
+
+
 def _book_price(episode: Mapping[str, Any] | None, leg: str) -> float | None:
     if not episode:
         return None
@@ -1821,7 +2146,11 @@ def ingest_statement(
     return gaps
 
 
-def note_delistings(events: list[dict[str, Any]], positions: list[dict[str, Any]]) -> None:
+def note_delistings(
+    events: list[dict[str, Any]],
+    positions: list[dict[str, Any]],
+    now: datetime | None = None,
+) -> None:
     """Record a delisting when shares we ledger are absent from the account.
 
     Does not zero the quantity and does not invent a cash value.
@@ -1845,6 +2174,7 @@ def note_delistings(events: list[dict[str, Any]], positions: list[dict[str, Any]
                 "ledger_quantity": quantity,
                 "reason": "delisted",
                 "cash": None,
+                "noted_at": _aware(now).isoformat() if now is not None else None,
                 "influences_live": False,
             }
         )
@@ -2184,9 +2514,53 @@ def summarize(payload: Mapping[str, Any]) -> dict[str, Any]:
         "fx_fee_median_pct": slip["fx_fee_median_pct"],
         "waiting": counts.get("waiting", 0),
         "execution": payload.get("execution"),
+        "period": _period_brief(payload),
+        "prior_periods": _prior_brief(payload),
+        "reset_signature": payload.get("reset_signature"),
         "names": names,
         "errors": list(payload.get("errors") or []),
     }
+
+
+def _period_brief(payload: Mapping[str, Any]) -> dict[str, Any]:
+    period = payload.get("period") if isinstance(payload.get("period"), dict) else {}
+    return {
+        "period_id": periods.ledger_period_id(payload),
+        "started_at": period.get("started_at"),
+        "start_reason": period.get("start_reason"),
+        "ended_at": period.get("ended_at"),
+        "end_reason": period.get("end_reason"),
+        "opening_cash": period.get("opening_cash"),
+    }
+
+
+def _prior_brief(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for row in payload.get("prior_periods") or []:
+        if not isinstance(row, dict):
+            continue
+        slip = row.get("slippage") if isinstance(row.get("slippage"), dict) else {}
+        execution = row.get("execution") if isinstance(row.get("execution"), dict) else {}
+        recon = row.get("reconciliation") if isinstance(row.get("reconciliation"), dict) else {}
+        rows.append(
+            {
+                "period_id": row.get("period_id"),
+                "started_at": row.get("started_at"),
+                "ended_at": row.get("ended_at"),
+                "end_reason": row.get("end_reason"),
+                "archive": row.get("archive"),
+                "fills": row.get("fills"),
+                "orders": row.get("orders"),
+                "measured_count": slip.get("measured_count"),
+                "median_pct": slip.get("median_pct"),
+                "entry_on_time_median_pct": slip.get("entry_on_time_median_pct"),
+                "on_time_median_pct": slip.get("on_time_median_pct"),
+                "entry_fill_rate": execution.get("entry_fill_rate"),
+                "reconciliation": recon.get("status"),
+                "reconciliation_as_of": recon.get("as_of"),
+            }
+        )
+    return rows
 
 
 def findings_from_ledger(ledger: Mapping[str, Any] | None) -> list[dict[str, Any]]:
@@ -2238,6 +2612,7 @@ def findings_from_ledger(ledger: Mapping[str, Any] | None) -> list[dict[str, Any
                 "auto_fixable": False,
             }
         )
+    rows.extend(_period_findings(ledger))
     reconciliation = (
         ledger.get("reconciliation") if isinstance(ledger.get("reconciliation"), dict) else {}
     )
@@ -2364,6 +2739,77 @@ def findings_from_ledger(ledger: Mapping[str, Any] | None) -> list[dict[str, Any
                 "auto_fixable": False,
             }
         )
+    return rows
+
+
+def _pct_or_na(value: Any) -> str:
+    return "n/a" if value is None else f"{float(value):.2%}"
+
+
+def _period_findings(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Reset warning, and an info row naming the current period and the last closed one."""
+    rows: list[dict[str, Any]] = []
+    signature = ledger.get("reset_signature")
+    if isinstance(signature, dict):
+        before = signature.get("cash_before")
+        after = signature.get("cash_now")
+        currency = signature.get("cash_currency") or ""
+        cash_text = (
+            f"Cash moved from {before} to {after} {currency}."
+            if before is not None
+            else f"Cash now {after} {currency}; no earlier reading."
+        )
+        rows.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": TITLE_RESET_SUSPECTED,
+                "summary": (
+                    f"All {signature.get('expected_positions')} position(s) the demo ledger "
+                    f"expects are missing from the practice account. {cash_text} "
+                    "No order was sent. If the practice account was reset, start a new demo "
+                    "period: ftse-strategy-book-demo --start-period --reset-at <UTC time> "
+                    "--reason account_reset --apply, then commit "
+                    f"docs/data/{periods.REGISTRY_NAME} and docs/data/{periods.ARCHIVE_DIR}/ "
+                    f"(human task adhoc-t212-demo-new-period). See {RESET_RUNBOOK}."
+                ),
+                "auto_fixable": False,
+            }
+        )
+    period = ledger.get("period") if isinstance(ledger.get("period"), dict) else None
+    prior = _prior_brief(ledger)
+    if period is None and not prior:
+        return rows
+    opening = (period or {}).get("opening_cash") or {}
+    opening_text = (
+        f"opening cash {opening.get('cash')} {opening.get('currency') or ''}".strip()
+        if opening
+        else "opening cash not read yet"
+    )
+    text = (
+        f"Period {periods.ledger_period_id(ledger)} since {(period or {}).get('started_at')} "
+        f"({(period or {}).get('start_reason') or 'start'}), {opening_text}. "
+    )
+    if prior:
+        last = prior[-1]
+        text += (
+            f"Period {last['period_id']} ({last.get('started_at') or '?'} to "
+            f"{last.get('ended_at')}, {last.get('end_reason')}): {last.get('fills') or 0} fill(s), "
+            f"median slippage {_pct_or_na(last.get('median_pct'))}, on-time entry fill rate "
+            f"{_pct_or_na(last.get('entry_fill_rate'))}, last reconciliation "
+            f"{last.get('reconciliation')} at {last.get('reconciliation_as_of')}. "
+            f"Archive {last.get('archive')}. "
+        )
+    rows.append(
+        {
+            "severity": "info",
+            "category": "research",
+            "title": TITLE_PERIOD,
+            "summary": text + "Stats above are per period and do not mix. "
+            "See docs/ops/strategy-book-demo-mirror.md.",
+            "auto_fixable": False,
+        }
+    )
     return rows
 
 
@@ -2863,6 +3309,8 @@ def _execute(
     cap: int,
     checkpoint: Any,
     errors: list[str],
+    period: dict[str, Any] | None = None,
+    prior_cash: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], int]:
     _require_demo_transport(transport)
     try:
@@ -2879,6 +3327,30 @@ def _execute(
                 plan["action"] = "insufficient_data"
                 plan["reason"] = "account_currency_missing"
         return {"incomplete": True, "gaps": ["account currency missing"], "positions": None}, 0
+    cash_now = periods.account_cash(summary, account_ccy, now)
+    start = periods.parse_instant((period or {}).get("started_at"))
+    if period is not None and start is not None and not period.get("opening_cash"):
+        period["opening_cash"] = periods.opening_cash(cash_now, events, now)
+    signature = None
+    expected = {
+        ticker: qty for ticker, qty in ledger_quantities(events).items() if qty > QTY_TOLERANCE
+    }
+    if expected:
+        try:
+            held_now = [
+                row for row in (normalize_position(item) for item in transport.positions()) if row
+            ]
+        except (DemoAuthError, DemoTransportError, OSError) as exc:
+            errors.append(f"positions unavailable before placement: {type(exc).__name__}")
+        else:
+            signature = periods.reset_signature(expected, held_now, prior_cash, cash_now)
+    if signature is not None:
+        signature["detected_at"] = _aware(now).isoformat()
+        for plan in plans:
+            if plan.get("action") == "would_place":
+                plan["action"] = "not_mirrored"
+                plan["reason"] = periods.RESET_SUSPECTED
+        errors.append("demo account looks reset; no order sent until a new period is recorded")
     pending_ok = True
     try:
         pending = list(transport.pending_orders())
@@ -2912,6 +3384,8 @@ def _execute(
     if unknown_catchup or unknown_other:
         try:
             history_rows = list(transport.history_orders())
+            if start is not None:
+                history_rows = periods.history_in_period(history_rows, start)
         except (DemoAuthError, DemoTransportError, DemoMirrorSafetyError, OSError) as exc:
             errors.append(f"history unavailable for unknown-submit adopt: {type(exc).__name__}")
             history_ok = False
@@ -3062,10 +3536,14 @@ def _execute(
         checkpoint()
     statement = _fetch_statement(transport, errors)
     statement["account_currency"] = account_ccy
+    statement["account_cash"] = cash_now
+    statement["reset_signature"] = signature
+    if start is not None:
+        periods.scope_statement(statement, start)
     gaps = ingest_statement(events, fills, statement, orders, episodes)
     statement.setdefault("gaps", []).extend(gaps)
-    if isinstance(statement.get("positions"), list):
-        note_delistings(events, list(statement["positions"]))
+    if isinstance(statement.get("positions"), list) and signature is None:
+        note_delistings(events, list(statement["positions"]), now)
     _cancel_expired(
         plans,
         orders,
@@ -3178,6 +3656,20 @@ def _empty_store(
     return payload
 
 
+def _cash_before_reset(prior: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Cash to compare against: the pre-reset reading while a reset is still suspected.
+
+    Otherwise the second run after a reset would compare the new balance with
+    itself and send exits for positions the reset removed.
+    """
+    signature = prior.get("reset_signature")
+    if isinstance(signature, dict):
+        before = signature.get("cash_before")
+        return None if before is None else {"available_to_trade": before}
+    cash = prior.get("account_cash")
+    return cash if isinstance(cash, dict) else None
+
+
 def run_mirror(
     *,
     repo_root: Path | None = None,
@@ -3232,13 +3724,25 @@ def run_mirror(
     else:
         prior_error = None
     prior = prior or {}
+    episodes = _episodes_by_id(observe)
+    try:
+        registry: dict[str, Any] | None = periods.load_registry(root)
+    except (OSError, ValueError, TypeError) as exc:
+        registry = None
+        prior_error = "; ".join(
+            text for text in (prior_error, f"period registry unreadable: {exc}") if text
+        )
+    prior, _ = enter_current_period(
+        root, prior, registry, episodes, moment, apply=apply, configured=configured
+    )
+    period = dict(prior["period"]) if isinstance(prior.get("period"), dict) else None
+    period_start = periods.parse_instant((period or {}).get("started_at"))
     overlay = _overlay_index(root)
     plans = build_plans(root, observe, moment, overlay=overlay)
     prior_orders = [row for row in (prior.get("orders") or []) if isinstance(row, dict)]
     prior_plans = [row for row in (prior.get("plans") or []) if isinstance(row, dict)]
     events = [dict(row) for row in (prior.get("ledger") or []) if isinstance(row, dict)]
     fills = [dict(row) for row in (prior.get("fills") or []) if isinstance(row, dict)]
-    episodes = _episodes_by_id(observe)
     attach_exit_quantities(plans, events)
     plan_exit_catchups(
         plans,
@@ -3260,6 +3764,7 @@ def run_mirror(
         overlay=overlay,
     )
     plans = merge_prior_plans(plans, prior_plans, prior_orders, moment)
+    apply_period_start(plans, episodes, period_start)
     apply_send_window(plans, moment)
     stamp_waiting_since(plans, prior_plans, moment)
     orders = {
@@ -3284,6 +3789,8 @@ def run_mirror(
             moment, placement="skipped_nothing_due", configured=configured, error=None
         )
         idle["plans"] = plans
+        if period is not None:
+            idle["period"] = period
         idle["summary"] = summarize(idle)
         return idle
     cap = apply_order_cap(plans, order_cap)
@@ -3322,6 +3829,12 @@ def run_mirror(
         "orders_sent": 0,
         "errors": errors,
     }
+    if period is not None:
+        payload["period"] = period
+    if prior.get("prior_periods"):
+        payload["prior_periods"] = list(prior["prior_periods"])
+    if isinstance(prior.get("account_cash"), dict):
+        payload["account_cash"] = prior["account_cash"]
 
     def checkpoint() -> None:
         payload["orders"] = list(orders.values())
@@ -3347,15 +3860,24 @@ def run_mirror(
             events=events,
             fills=fills,
             transport=active,
-            episodes=_episodes_by_id(observe),
+            episodes=episodes,
             now=moment,
             cap=cap,
             checkpoint=checkpoint,
             errors=errors,
+            period=period,
+            prior_cash=_cash_before_reset(prior),
         )
         payload["errors"] = errors
         if statement is not None:
             payload["reconciliation"] = reconcile(events, statement)
+            payload["reconciliation"]["as_of"] = moment.isoformat()
+            if statement.get("period_scope"):
+                payload["reconciliation"]["period_scope"] = statement["period_scope"]
+            if statement.get("account_cash"):
+                payload["account_cash"] = statement["account_cash"]
+            if statement.get("reset_signature"):
+                payload["reset_signature"] = statement["reset_signature"]
     else:
         payload["reconciliation"] = {
             "status": "skipped",
@@ -3408,12 +3930,47 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit before any API call or write when no order is inside its send window.",
     )
     parser.add_argument("--as-of", help="Planning time (ISO-8601). Default: now UTC.")
+    parser.add_argument(
+        "--start-period",
+        action="store_true",
+        help=(
+            "Record a new demo period after a practice-account reset and archive the "
+            f"current ledger period. Writes docs/data/{periods.REGISTRY_NAME} and "
+            f"docs/data/{periods.ARCHIVE_DIR}/ with --apply. No Trading 212 call."
+        ),
+    )
+    parser.add_argument("--reset-at", help="Period start (ISO-8601 UTC), e.g. the reset time.")
+    parser.add_argument(
+        "--reason",
+        default="account_reset",
+        choices=sorted(periods.END_REASONS),
+        help="Why the previous period ended. Default: account_reset.",
+    )
+    parser.add_argument("--note", help="Optional note stored on the period row.")
     args = parser.parse_args(argv)
     moment = None
     if args.as_of:
         moment = datetime.fromisoformat(args.as_of.replace("Z", "+00:00"))
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=UTC)
+    if args.start_period:
+        reset_at = periods.parse_instant(args.reset_at)
+        if reset_at is None:
+            parser.error("--start-period needs --reset-at as an ISO-8601 instant")
+        try:
+            result = start_period(
+                args.repo_root,
+                reset_at=reset_at,
+                reason=args.reason,
+                now=moment or datetime.now(UTC),
+                apply=args.apply,
+                note=args.note,
+            )
+        except ValueError as exc:
+            print(json.dumps({"influences_live": False, "errors": [str(exc)]}, indent=2))
+            return 1
+        print(json.dumps(result, indent=2))
+        return 0
     try:
         store = run_mirror(
             repo_root=args.repo_root,
