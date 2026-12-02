@@ -785,6 +785,28 @@ def chart_last_close_date(payload: dict[str, Any] | None) -> dt.date | None:
         return None
 
 
+def chart_as_of(payload: dict[str, Any] | None) -> dt.datetime | None:
+    """When the chart was built (aware, UTC when unzoned), or None when unreadable."""
+    raw = (payload or {}).get("as_of") if isinstance(payload, dict) else None
+    if not raw:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo is not None else stamp.replace(tzinfo=dt.UTC)
+
+
+def chart_has_partial_bar(
+    payload: dict[str, Any] | None, session: dt.date, closed_at: dt.datetime
+) -> bool:
+    """True when the last bar is ``session`` but the chart was built before its close."""
+    if chart_last_close_date(payload) != session:
+        return False
+    built = chart_as_of(payload)
+    return built is not None and built < closed_at
+
+
 def _through_session(frame: pd.DataFrame, last_session: dt.date) -> pd.DataFrame:
     stamps = pd.DatetimeIndex(pd.to_datetime(frame.index))
     if stamps.tz is not None:
@@ -803,6 +825,7 @@ def ensure_price_charts(
     refresh_stale: bool = True,
     closes_through: dt.date | None = None,
     last_session: dt.date | None = None,
+    closed_at: dt.datetime | None = None,
 ) -> list[Path]:
     """
     Ensure chart JSON exists for the requested tickers.
@@ -819,6 +842,10 @@ def ensure_price_charts(
 
     ``last_session`` drops fetched bars dated after it, so a fetch during a
     later session does not write that session's partial intraday bar.
+
+    ``closed_at`` (the cash close of ``closes_through``) also rebuilds a chart
+    whose last bar is ``closes_through`` but was built before that close: the
+    bar is an intraday print, not the close.
     """
     chart_dir.mkdir(parents=True, exist_ok=True)
     if tickers is None:
@@ -838,6 +865,8 @@ def ensure_price_charts(
         existing = _existing_chart(chart_dir, str(report["ticker"]))
         last_close = chart_last_close_date(existing)
         behind = closes_through is not None and (last_close is None or last_close < closes_through)
+        if not behind and closes_through is not None and closed_at is not None:
+            behind = chart_has_partial_bar(existing, closes_through, closed_at)
         needs = (
             not path.exists()
             or behind

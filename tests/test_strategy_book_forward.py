@@ -93,6 +93,56 @@ def test_close_refresh_rebuilds_a_stale_chart_and_leaves_a_current_one(
     assert stored["markets"]["ftse350"]["stale"] is False
 
 
+def test_close_refresh_rebuilds_a_bar_written_before_the_close(tmp_path: Path, monkeypatch) -> None:
+    repo = _repo(tmp_path)
+    data = repo / "docs" / "data"
+    _screen(data, date(2026, 11, 4), ["PARTIAL", "CLOSED"])
+    partial = data / "charts" / "PARTIAL.json"
+    closed = data / "charts" / "CLOSED.json"
+    # A mid-session dashboard rebuild (2026-11-25 13:39 UTC wrote 10:31 prints
+    # for 1,134 charts) leaves a bar dated today that is not the close.
+    _write(
+        partial,
+        {
+            "dates": ["2026-11-04", "2026-11-05"],
+            "closes": [10.0, 10.4],
+            "as_of": "2026-11-05T10:31:00Z",
+        },
+    )
+    _write(
+        closed,
+        {
+            "dates": ["2026-11-04", "2026-11-05"],
+            "closes": [10.0, 11.0],
+            "as_of": "2026-11-05T17:46:00+00:00",
+        },
+    )
+    before = closed.read_bytes()
+    called: list[str] = []
+
+    def fake_fetch(tickers, period="2y", market=None):
+        called.extend(tickers)
+        index = pd.to_datetime(["2026-11-04", "2026-11-05"])
+        frame = pd.DataFrame(
+            {"Close": [10.0, 9.9], "High": [11.0, 12.0], "Low": [9.0, 9.5], "Volume": [1, 1]},
+            index=index,
+        )
+        return {ticker: frame for ticker in tickers}
+
+    monkeypatch.setattr("value_investor.technical_analysis.fetch_price_history", fake_fetch)
+    result = run_close_refresh(repo_root=repo, now=NOW, apply=True, pause_seconds=0)
+    row = result["markets"]["ftse350"]
+    assert row["refresh_tickers"] == ["PARTIAL"]
+    assert row["partial_bar"] == 1
+    assert called == ["PARTIAL"]
+    assert closed.read_bytes() == before
+    rebuilt = json.loads(partial.read_text(encoding="utf-8"))
+    assert rebuilt["closes"][-1] == 9.9
+
+    again = run_close_refresh(repo_root=repo, now=NOW, apply=False, pause_seconds=0)
+    assert again["markets"]["ftse350"]["partial_bar"] == 0
+
+
 def test_close_refresh_keeps_a_name_inside_the_budget(tmp_path: Path, monkeypatch) -> None:
     repo = _repo(tmp_path)
     data = repo / "docs" / "data"
