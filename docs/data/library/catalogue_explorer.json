@@ -8909,28 +8909,10 @@
     "VELL_EQ",
     "VICL_EQ",
     "VINOL_EQ",
-    "VINL_EQ"
+    "VINL_EQ",
+    "VLEL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TRDl_EQ",
-      "venue": "LSE",
-      "yahoo": "TRD.L",
-      "isin": "GB0009035741",
-      "name": "TRD",
-      "seconds": 0.822,
-      "outcome": "miss",
-      "at": "2026-12-02T06:41:16.718656+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.822
-      },
-      "screen_seconds": 0.822,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TRGl_EQ",
       "venue": "LSE",
@@ -9671,6 +9653,25 @@
       },
       "screen_seconds": 3.978,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VLEl_EQ",
+      "venue": "LSE",
+      "yahoo": "VLE.L",
+      "isin": "GB0032302688",
+      "name": "VLE",
+      "seconds": 0.861,
+      "outcome": "miss",
+      "at": "2026-12-02T06:50:36.508615+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.861
+      },
+      "screen_seconds": 0.861,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102841,43 +102842,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:48:13.112331+00:00"
+    },
+    {
+      "t212_ticker": "VLEl_EQ",
+      "yahoo": "VLE.L",
+      "name": "VLE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:50:36.508615+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VINl_EQ",
+    "t212_ticker": "VLEl_EQ",
     "venue": "LSE",
-    "yahoo": "VIN.L",
-    "isin": "GB0008484718",
-    "name": "VIP",
-    "seconds": 3.979,
+    "yahoo": "VLE.L",
+    "isin": "GB0032302688",
+    "name": "VLE",
+    "seconds": 0.861,
     "outcome": "miss",
-    "at": "2026-12-02T06:50:25.863994+00:00",
+    "at": "2026-12-02T06:50:36.508615+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.978
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.861
     },
-    "screen_seconds": 3.978,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.861,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VLEl_EQ"
+    }
   },
   "updated_at": "2026-12-02T06:50:36.726027+00:00",
   "totals": {
-    "screened": 8908,
+    "screened": 8909,
     "signals": {
-      "buy": 2282,
+      "buy": 2283,
       "avoid": 1883,
       "hold": 1688,
       "insufficient_data": 3013,
       "strong_buy": 42
     },
-    "signals_n": 8908,
-    "screen_seconds_sum": 136494.13500000085,
-    "screen_seconds_n": 8908,
+    "signals_n": 8909,
+    "screen_seconds_sum": 136494.99600000086,
+    "screen_seconds_n": 8909,
     "outcomes": {
-      "miss": 5088,
+      "miss": 5089,
       "saved": 3820
     }
   },
