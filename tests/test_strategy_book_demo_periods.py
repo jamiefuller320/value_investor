@@ -271,11 +271,16 @@ def _period_one_ledger() -> dict:
 def test_strategy_book_demo_period_split_archives_and_carries(tmp_path: Path) -> None:
     _world(tmp_path)
     _registry(tmp_path)
-    _write(tmp_path / "docs/data/strategy_book_demo_ledger.json", _period_one_ledger())
+    prior = _period_one_ledger()
+    prior["quantity_precision"] = {"FOURl_EQ": {"decimals": 3}}
+    prior["account_cash"] = {"currency": "GBP", "available_to_trade": 12.5}
+    _write(tmp_path / "docs/data/strategy_book_demo_ledger.json", prior)
 
     store = run_mirror(
         repo_root=tmp_path, now=datetime(2026, 12, 3, 17, 45, tzinfo=UTC), apply=True
     )
+    assert store["quantity_precision"] == {"FOURl_EQ": {"decimals": 3}}
+    assert "account_cash" not in store
 
     archive = json.loads(
         (tmp_path / "docs/data/strategy_book_demo_periods/period_1.json").read_text("utf-8")

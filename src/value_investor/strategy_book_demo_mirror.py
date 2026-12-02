@@ -124,6 +124,8 @@ TITLE_CATCHUP_WAITING = "Strategy book demo catch-up waiting"
 TITLE_RESET_SUSPECTED = "Strategy book demo account looks reset"
 TITLE_PERIOD = "Strategy book demo period"
 RESET_RUNBOOK = "docs/ops/strategy-book-demo-mirror.md#practice-account-reset-and-new-period"
+# Facts about instruments, not the account, survive a practice-account reset.
+CARRY_ACROSS_PERIODS = ("quantity_precision",)
 
 _LIMIT_PATH = "/api/v0/equity/orders/limit"
 _MARKET_PATH = "/api/v0/equity/orders/market"
@@ -1800,6 +1802,9 @@ def enter_current_period(
             "prior_periods": prior_periods,
         }
     )
+    for key in CARRY_ACROSS_PERIODS:
+        if key in prior:
+            seed[key] = prior[key]
     seed["slippage"] = slippage_summary(seed["fills"])
     seed["execution"] = execution_summary(seed["orders"], seed["ledger"], episodes, now)
     seed["summary"] = summarize(seed)
