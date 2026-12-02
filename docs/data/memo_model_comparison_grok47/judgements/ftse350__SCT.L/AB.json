@@ -1,0 +1,268 @@
+{
+  "slug": "ftse350__SCT.L",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "1116e379f6f39addff588e0fde032c22308307e2ba2f2219ad21241b570f2bb1",
+    "files": 103,
+    "filing_bodies": 72
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Strong filing-based evidence and accurate cash-flow reconciliation, but it incorrectly says the FY2026 special dividend was not repeated.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/1ab161025358253f.txt\",\n            \"quote\": \"Net cash generated from operating activities 157.5 140.7\"\n          },\n          {\n            \"source\": \"filings/bodies/1ab161025358253f.txt\",\n            \"quote\": \"Declared and paid during the year: Special dividend on ordinary shares (16.1p per share (2025: 20.9p)) 32.2\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"It gives several concrete do-not-own conditions covering leverage, cash-flow cover, operating growth, margin, and GDT losses, though some are speculative future tests.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A completion disclosure with net debt leverage above 1.3× at closing, or leverage still above 1.0× at July 2028\"\n          },\n          {\n            \"source\": \"filings/bodies/02c6f791c8e4abad.txt\",\n            \"quote\": \"Estimated net debt leverage of 1.3x at closing and forecast leverage to be below 1.0x by July 2028\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is consistent with the buy signal, strong cash generation and dividend cover, while the memo appropriately withholds a stronger endorsement because of valuation and acquisition leverage.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Adjusted_signal remains buy, equal to the raw signal\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"a full multiple and unclosed GDT leverage leave the endorsement at accumulate\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"It cites relevant filings accurately and adds customer concentration and valuation risks, but it conflates filing cash conversion with FCF and overstates the connection between Q1 momentum and the TTM screen input.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/1ab161025358253f.txt\",\n            \"quote\": \"During the year there was one direct customer that individually accounted for greater than 10% of the Group’s total revenue\"\n          },\n          {\n            \"source\": \"filings/bodies/02c6f791c8e4abad.txt\",\n            \"quote\": \"For the year ended 31 December 2025, GDT reported attributable net income of $(58.4)m\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It identifies useful break conditions, but incorrectly refers to an FY2027 85%–95% cash-conversion guide; the supplied 85%–95% range was the FY2026 guide.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"FY2027 preliminary results showing underlying cash conversion materially below the guided 85%–95% range\"\n          },\n          {\n            \"source\": \"filings/bodies/02c6f791c8e4abad.txt\",\n            \"quote\": \"FY2026 cash conversion expected to be towards the top end of our guided range of 85%-95%\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The accumulate verdict and medium confidence fit the buy signal and strong FY2026 cash generation, while recognizing GDT leverage, customer concentration and valuation failures; the incorrect cash-conversion thesis condition prevents a top score.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Raw and `adjusted_signal` are both **buy** (no quantitative downgrade).\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"GDT leverage/integration, customer concentration, and valuation models failing\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"Memo A is more rigorous in reconciling screen metrics to filing figures and provides sharper leverage, cash-cover and operating-break conditions. Its special-dividend error is material but narrower than Memo B’s incorrect FY2027 cash-conversion guide.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 operating cash flow was £157.5m.\",\n      \"path\": \"filings/bodies/1ab161025358253f.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 filing-aligned FCF was £150.9m.\",\n      \"path\": \"filings/bodies/1ab161025358253f.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Cash dividends of £92.5m imply approximately 1.63x FCF cover.\",\n      \"path\": \"filings/bodies/1ab161025358253f.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The FY2026 special dividend was not repeated.\",\n      \"path\": \"filings/bodies/1ab161025358253f.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"GDT leverage was estimated at 1.3x at closing and below 1.0x by July 2028.\",\n      \"path\": \"filings/bodies/02c6f791c8e4abad.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"One customer accounted for more than 10% of FY2026 revenue.\",\n      \"path\": \"filings/bodies/1ab161025358253f.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"GDT reported attributable net income of $(58.4)m for 2025.\",\n      \"path\": \"filings/bodies/02c6f791c8e4abad.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The 85%–95% cash-conversion guide applies to FY2027.\",\n      \"path\": \"filings/bodies/02c6f791c8e4abad.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q1 FY2027 showed strong double-digit growth and the outlook was unchanged.\",\n      \"path\": \"filings/bodies/dac0ea4492376eaf.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen's raw and adjusted signals were both buy.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Strong filing-based evidence and accurate cash-flow reconciliation, but it incorrectly says the FY2026 special dividend was not repeated.",
+          "quotes": [
+            {
+              "source": "filings/bodies/1ab161025358253f.txt",
+              "quote": "Net cash generated from operating activities 157.5 140.7"
+            },
+            {
+              "source": "filings/bodies/1ab161025358253f.txt",
+              "quote": "Declared and paid during the year: Special dividend on ordinary shares (16.1p per share (2025: 20.9p)) 32.2"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It gives several concrete do-not-own conditions covering leverage, cash-flow cover, operating growth, margin, and GDT losses, though some are speculative future tests.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "A completion disclosure with net debt leverage above 1.3× at closing, or leverage still above 1.0× at July 2028"
+            },
+            {
+              "source": "filings/bodies/02c6f791c8e4abad.txt",
+              "quote": "Estimated net debt leverage of 1.3x at closing and forecast leverage to be below 1.0x by July 2028"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is consistent with the buy signal, strong cash generation and dividend cover, while the memo appropriately withholds a stronger endorsement because of valuation and acquisition leverage.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Adjusted_signal remains buy, equal to the raw signal"
+            },
+            {
+              "source": "memo",
+              "quote": "a full multiple and unclosed GDT leverage leave the endorsement at accumulate"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "It cites relevant filings accurately and adds customer concentration and valuation risks, but it conflates filing cash conversion with FCF and overstates the connection between Q1 momentum and the TTM screen input.",
+          "quotes": [
+            {
+              "source": "filings/bodies/1ab161025358253f.txt",
+              "quote": "During the year there was one direct customer that individually accounted for greater than 10% of the Group’s total revenue"
+            },
+            {
+              "source": "filings/bodies/02c6f791c8e4abad.txt",
+              "quote": "For the year ended 31 December 2025, GDT reported attributable net income of $(58.4)m"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies useful break conditions, but incorrectly refers to an FY2027 85%–95% cash-conversion guide; the supplied 85%–95% range was the FY2026 guide.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY2027 preliminary results showing underlying cash conversion materially below the guided 85%–95% range"
+            },
+            {
+              "source": "filings/bodies/02c6f791c8e4abad.txt",
+              "quote": "FY2026 cash conversion expected to be towards the top end of our guided range of 85%-95%"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The accumulate verdict and medium confidence fit the buy signal and strong FY2026 cash generation, while recognizing GDT leverage, customer concentration and valuation failures; the incorrect cash-conversion thesis condition prevents a top score.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Raw and `adjusted_signal` are both **buy** (no quantitative downgrade)."
+            },
+            {
+              "source": "memo",
+              "quote": "GDT leverage/integration, customer concentration, and valuation models failing"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "Memo A is more rigorous in reconciling screen metrics to filing figures and provides sharper leverage, cash-cover and operating-break conditions. Its special-dividend error is material but narrower than Memo B’s incorrect FY2027 cash-conversion guide.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2026 operating cash flow was £157.5m.",
+        "path": "filings/bodies/1ab161025358253f.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2026 filing-aligned FCF was £150.9m.",
+        "path": "filings/bodies/1ab161025358253f.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Cash dividends of £92.5m imply approximately 1.63x FCF cover.",
+        "path": "filings/bodies/1ab161025358253f.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The FY2026 special dividend was not repeated.",
+        "path": "filings/bodies/1ab161025358253f.txt",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "GDT leverage was estimated at 1.3x at closing and below 1.0x by July 2028.",
+        "path": "filings/bodies/02c6f791c8e4abad.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "One customer accounted for more than 10% of FY2026 revenue.",
+        "path": "filings/bodies/1ab161025358253f.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "GDT reported attributable net income of $(58.4)m for 2025.",
+        "path": "filings/bodies/02c6f791c8e4abad.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The 85%–95% cash-conversion guide applies to FY2027.",
+        "path": "filings/bodies/02c6f791c8e4abad.txt",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 FY2027 showed strong double-digit growth and the outlook was unchanged.",
+        "path": "filings/bodies/dac0ea4492376eaf.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen's raw and adjusted signals were both buy.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/1ab161025358253f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/1ab161025358253f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/02c6f791c8e4abad.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/1ab161025358253f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/02c6f791c8e4abad.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/02c6f791c8e4abad.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "627cbdca8e19d75a259a265d4e5f5f8858bb7913f764456d40970d8933092dce"
+}

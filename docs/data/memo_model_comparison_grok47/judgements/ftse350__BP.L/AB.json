@@ -1,0 +1,274 @@
+{
+  "slug": "ftse350__BP.L",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "329cce727ec908eb08ec88bc0b230d07286f46ead9ebd6c78e386c60d38b4b0d",
+    "files": 105,
+    "filing_bodies": 30
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most material claims are tied to supplied filings and the screening snapshot, with accurate figures and useful reconciliation of statutory versus adjusted metrics.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n            \"quote\": \"$0.1bn\\n\\nprofit for the year attributable\\nto bp shareholders\"\n          },\n          {\n            \"source\": \"screening_snapshot.json\",\n            \"quote\": \"\\\"filing_aligned\\\":11272000000.0,\\\"screen_ttm\\\":17024000000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"It identifies several concrete ownership-breaking conditions, including persistent statutory weakness, failed deleveraging, excessive impairments and governance failures, though some conditions are broad rather than quantitatively defined.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Castrol (~$6bn) and broader divestment proceeds miss plan and net debt remains above the $14–18bn 2027 target\"\n          },\n          {\n            \"source\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n            \"quote\": \"$14-18bn\\nby end 2027\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"The cautious rationale is supported, but accumulate is a relatively positive verdict despite near-zero FY2025 statutory profit, an FCF-definition mismatch, governance disruption and large expected impairments.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"not a clean confirm\"\n          },\n          {\n            \"source\": \"filings/bodies/9e846a677d72f46e.txt\",\n            \"quote\": \"post-tax adjusting items relating to impairments in the range of $3.0 to 4.5 billion\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Evidence is exceptionally well grounded, distinguishes statutory, underlying and screening metrics, cites the relevant filings, and explicitly qualifies guidance as guidance rather than reported results.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n            \"quote\": \"profit* of $7.5 billion*, despite a weaker price\"\n          },\n          {\n            \"source\": \"filings/bodies/acc5f13b25ec0afb.txt\",\n            \"quote\": \"Shareholder returns : 2Q 2026 dividend per ordinary share of 8.66 cents, 4% increase.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 5,\n        \"reason\": \"The break conditions are specific and testable: dividend coverage below 1.0x, net debt failing to decline, withdrawal of the 2027 target, rising finance debt, further leadership removals or a restatement.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A reported ordinary-dividend cut, or free cash flow after total cash capital expenditure covering the dividend at below 1.0×.\"\n          },\n          {\n            \"source\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n            \"quote\": \"$58.0bn\\n\\nfinance debt at the end of 2025\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution and 0.70 confidence fit the mixed evidence: strong interim earnings, dividend increase and deleveraging coexist with statutory earnings weakness, FCF-basis divergence, governance disruption and substantial impairment guidance.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Research weakens the buy\"\n          },\n          {\n            \"source\": \"filings/bodies/9e846a677d72f46e.txt\",\n            \"quote\": \"Net debt at the end of the third quarter is expected to be in the range of $13.5 to 14.5 billion\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"Memo B is more precise about definitions, separates reported results from forward guidance, and gives clearer measurable conditions that would block ownership.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 profit attributable to bp shareholders was approximately $0.1bn.\",\n      \"path\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 operating cash flow was $24.5bn and net debt was reduced to $22.2bn.\",\n      \"path\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Castrol net proceeds were approximately $6bn and intended for net debt reduction.\",\n      \"path\": \"filings/bodies/68220e3a16d9d65c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The FCF screen figure was £17.024bn versus filing-aligned FCF of £11.272bn.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Third-quarter impairment guidance was $3.0bn to $4.5bn.\",\n      \"path\": \"filings/bodies/9e846a677d72f46e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2025 underlying RC profit was $7.5bn versus statutory profit of $0.1bn.\",\n      \"path\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2025 operating cash flow was $24.5bn and total cash capital expenditure was $14.5bn.\",\n      \"path\": \"filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The second-quarter 2026 dividend increased 4% to 8.66 cents per ordinary share.\",\n      \"path\": \"filings/bodies/acc5f13b25ec0afb.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Albert Manifold was removed as chair and director over governance concerns.\",\n      \"path\": \"filings/bodies/df6a1cd88bf86224.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Third-quarter net debt guidance was $13.5bn to $14.5bn, not a reported result.\",\n      \"path\": \"filings/bodies/9e846a677d72f46e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen showed filing-aligned FCF of £11.272bn and TTM FCF of £17.024bn.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most material claims are tied to supplied filings and the screening snapshot, with accurate figures and useful reconciliation of statutory versus adjusted metrics.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+              "quote": "$0.1bn\n\nprofit for the year attributable\nto bp shareholders"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"filing_aligned\":11272000000.0,\"screen_ttm\":17024000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It identifies several concrete ownership-breaking conditions, including persistent statutory weakness, failed deleveraging, excessive impairments and governance failures, though some conditions are broad rather than quantitatively defined.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Castrol (~$6bn) and broader divestment proceeds miss plan and net debt remains above the $14–18bn 2027 target"
+            },
+            {
+              "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+              "quote": "$14-18bn\nby end 2027"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "The cautious rationale is supported, but accumulate is a relatively positive verdict despite near-zero FY2025 statutory profit, an FCF-definition mismatch, governance disruption and large expected impairments.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "not a clean confirm"
+            },
+            {
+              "source": "filings/bodies/9e846a677d72f46e.txt",
+              "quote": "post-tax adjusting items relating to impairments in the range of $3.0 to 4.5 billion"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "Evidence is exceptionally well grounded, distinguishes statutory, underlying and screening metrics, cites the relevant filings, and explicitly qualifies guidance as guidance rather than reported results.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+              "quote": "profit* of $7.5 billion*, despite a weaker price"
+            },
+            {
+              "source": "filings/bodies/acc5f13b25ec0afb.txt",
+              "quote": "Shareholder returns : 2Q 2026 dividend per ordinary share of 8.66 cents, 4% increase."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 5,
+          "reason": "The break conditions are specific and testable: dividend coverage below 1.0x, net debt failing to decline, withdrawal of the 2027 target, rising finance debt, further leadership removals or a restatement.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "A reported ordinary-dividend cut, or free cash flow after total cash capital expenditure covering the dividend at below 1.0×."
+            },
+            {
+              "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+              "quote": "$58.0bn\n\nfinance debt at the end of 2025"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution and 0.70 confidence fit the mixed evidence: strong interim earnings, dividend increase and deleveraging coexist with statutory earnings weakness, FCF-basis divergence, governance disruption and substantial impairment guidance.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Research weakens the buy"
+            },
+            {
+              "source": "filings/bodies/9e846a677d72f46e.txt",
+              "quote": "Net debt at the end of the third quarter is expected to be in the range of $13.5 to 14.5 billion"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "Memo B is more precise about definitions, separates reported results from forward guidance, and gives clearer measurable conditions that would block ownership.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 profit attributable to bp shareholders was approximately $0.1bn.",
+        "path": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 operating cash flow was $24.5bn and net debt was reduced to $22.2bn.",
+        "path": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Castrol net proceeds were approximately $6bn and intended for net debt reduction.",
+        "path": "filings/bodies/68220e3a16d9d65c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The FCF screen figure was £17.024bn versus filing-aligned FCF of £11.272bn.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Third-quarter impairment guidance was $3.0bn to $4.5bn.",
+        "path": "filings/bodies/9e846a677d72f46e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 underlying RC profit was $7.5bn versus statutory profit of $0.1bn.",
+        "path": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 operating cash flow was $24.5bn and total cash capital expenditure was $14.5bn.",
+        "path": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The second-quarter 2026 dividend increased 4% to 8.66 cents per ordinary share.",
+        "path": "filings/bodies/acc5f13b25ec0afb.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Albert Manifold was removed as chair and director over governance concerns.",
+        "path": "filings/bodies/df6a1cd88bf86224.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Third-quarter net debt guidance was $13.5bn to $14.5bn, not a reported result.",
+        "path": "filings/bodies/9e846a677d72f46e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen showed filing-aligned FCF of £11.272bn and TTM FCF of £17.024bn.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 11,
+    "found_rate": 0.917,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/9e846a677d72f46e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/acc5f13b25ec0afb.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/ch_00102498_MzUyMjUzNDU3OWFkaXF6a2N4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/9e846a677d72f46e.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "4f733124227da2c46e6ed9463d5e13bb42ac3d3d45812a988de7b41748479086"
+}

@@ -1,0 +1,140 @@
+{
+  "label": "A",
+  "slug": "nasdaq100__STX",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "a7eced1a623626d6a7a46039cc117b416647d12476248a192fe87ecada8d11f4",
+    "files": 86,
+    "filing_bodies": 69,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.72,
+  "rationale": "Screen OCF/FCF match SEC FY2026 ($3.67bn/$3.11bn), with ~4.9× FCF/dividend cover; Yahoo TTM FCF ($4.16bn) exceeds the annual filing—strong but cyclical HDD risks, leverage and customer concentration remain.",
+  "risk_tags": [
+    "cyclical",
+    "customer_concentration",
+    "leverage",
+    "regulatory",
+    "litigation",
+    "competitive"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.72  \nRationale: Screen OCF/FCF match SEC FY2026 ($3.67bn/$3.11bn), with ~4.9× FCF/dividend cover; Yahoo TTM FCF ($4.16bn) exceeds the annual filing—strong but cyclical HDD risks, leverage and customer concentration remain.  \nRiskTags: cyclical, customer_concentration, leverage, regulatory, litigation, competitive\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/0e21ebab31a84200.txt] \"In fiscal year 2026, one customer accounted for approximately 14% of our consolidated revenue.\" — customer concentration risk  \n- [filings/bodies/0e21ebab31a84200.txt] \"We may not be able to generate sufficient cash flows from operations and our investments to meet our liquidity requirements, including servicing our indebtedness and continuing to declare\" — dividend and leverage stress case  \n- [filings/bodies/0e21ebab31a84200.txt] \"Demand for our products varies across our Data Center and Edge IoT end markets based on customer investment cycles, technology transitions, macroeconomic conditions\" — cyclical demand exposure  \n- [filings/bodies/550fe7f57dd99afc.txt] \"Our operating cash flow was $1.7 billion\" — near-term cash generation after FY2026 recovery (September 2026 quarter)  \n- [filings/bodies/550fe7f57dd99afc.txt] \"Seagate has agreed to pay $ 300 million to BIS in quarterly installments of $ 15 million over the course of five years\" — ongoing regulatory cash obligation  \n- [filings/bodies/550fe7f57dd99afc.txt] \"we expect capital expenditures to be within our target range of 4-6% of revenue\" — capex intensity guide for FCF sensitivity  \n- [filings/bodies/550fe7f57dd99afc.txt] \"net leverage ratio of less than or equal to 6.75 to 1.00\" — revolving credit covenant headroom reference  \n\nNote: `filings_index.json` mixes Investegate RNS items for a different UK-listed issuer with the same ticker; conviction is grounded in SEC bodies for CIK 1137789 (Seagate) only.\n\n### NUMBERS\n\n- Operating cash flow | 3674000000.0 USD | FY2026 (period end 2026-07-03) | [sec_companyfacts.json]  \n- Free cash flow (OCF − PP&E capex) | 3105000000.0 USD | FY2026 (period end 2026-07-03) | [sec_companyfacts.json]  \n- Dividends paid | 634000000.0 USD | FY2026 (period end 2026-07-03) | [sec_companyfacts.json]  \n- Free cash flow (prior year) | 818000000.0 USD | FY2025 (period end 2025-06-27) | [sec_companyfacts.json]  \n- Net cash provided by operating activities | 1,690 | Q1 FY2027 (three months ended 2026-10-02) | [filings/bodies/550fe7f57dd99afc.txt]  \n- Free cash flow TTM (screen/Yahoo) | 4157000000.0 | TTM per screening snapshot | [screening_snapshot.json] — exceeds filing FY2026 FCF; period mismatch vs 10-K  \n\n### THESIS BREAKS\n\n- Filed annual FCF materially below dividends paid for a sustained year (FY2025 cover was thinner at $818m FCF vs $600m dividends).  \n- Loss or sharp cutback from a hyperscale/CSP customer matching the ~14% FY2026 concentration disclosure during a demand down-cycle.  \n- Public filing stating inability to meet liquidity needs, service indebtedness, or continue the quarterly dividend (as flagged in 10-K risk factors).  \n- Documented covenant breach or forced curtailment of dividends/repurchases under credit agreement leverage limits.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "Filed annual FCF materially below dividends paid for a sustained year (FY2025 cover was thinner at $818m FCF vs $600m dividends).",
+      "Loss or sharp cutback from a hyperscale/CSP customer matching the ~14% FY2026 concentration disclosure during a demand down-cycle.",
+      "Public filing stating inability to meet liquidity needs, service indebtedness, or continue the quarterly dividend (as flagged in 10-K risk factors).",
+      "Documented covenant breach or forced curtailment of dividends/repurchases under credit agreement leverage limits."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 3250,
+    "words": 437,
+    "evidence": [
+      {
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Operating cash flow",
+        "value": "3674000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (OCF − PP&E capex)",
+        "value": "3105000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Dividends paid",
+        "value": "634000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (prior year)",
+        "value": "818000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Net cash provided by operating activities",
+        "value": "1690",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow TTM (screen/Yahoo)",
+        "value": "4157000000.0",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}

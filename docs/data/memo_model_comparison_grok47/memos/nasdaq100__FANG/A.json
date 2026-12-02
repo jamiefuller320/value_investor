@@ -1,0 +1,142 @@
+{
+  "label": "A",
+  "slug": "nasdaq100__FANG",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "eefe3a5b986fd9486647066df93001c0c09df207e0b47ee84140d113d63eb694",
+    "files": 40,
+    "filing_bodies": 24,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "caution",
+  "risk": "medium",
+  "confidence": 0.68,
+  "rationale": "Filings support strong operating cash and a $4.20 base dividend, but FY2025 XBRL FCF (~$2.8bn) and Yahoo FY FCF (−$703m) diverge from the screen’s ~$5.0bn TTM FCF used for yield, tempering the strong buy.",
+  "risk_tags": [
+    "cyclical",
+    "leverage",
+    "liquidity"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: caution  \nRisk: medium  \nConfidence: 0.68  \nRationale: Filings support strong operating cash and a $4.20 base dividend, but FY2025 XBRL FCF (~$2.8bn) and Yahoo FY FCF (−$703m) diverge from the screen’s ~$5.0bn TTM FCF used for yield, tempering the strong buy.  \nRiskTags: cyclical, leverage, liquidity  \n\n`adjusted_signal` in `snapshots/20260816T122826Z.json` remains `strong_buy` (same as raw); open tensions are TTM vs filing FCF for the FCF Yield pass, Yahoo FY negative FCF vs positive XBRL cover (~2.4×), weak liquidity (current ratio 0.42, Financial Health fail), and cyclical price/impairment risk despite dividend-family passes.\n\n---\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/e026418c5b6907bc.txt] \"y approved an increase in the Company’s annual base dividend to $ 4.20 per share of common stock and declared a base cash dividend for the fourth quarter of 2025 of $ 1.05 per share of commo\" — Board commitment to base cash return at filed rate.\n- [filings/bodies/6f8e05db39d5decf.txt] \"including the first quarter 2026 base cash dividend and an increase in the annual base dividend and production guidance (the “earnings release”).\" — 8-K confirms dividend increase alongside Q1 2026 results.\n- [filings/bodies/6da99cf3c8b75d6a.txt] \"Net cash provided by (used in) operating activities 8,016 6,415 Cash flows from investing activities: Additions to oil and natural gas propertie\" — Nine-month filed operating cash vs prior-year comparable period (Q3 2026 10-Q).\n- [filings/bodies/a8c832f758c7b1f4.txt] \"Net cash provided by (used in) operating activities 5,417 4,032 Cash flows from investing activities: Additions to oil and natural gas propertie\" — Six-month operating cash improvement vs prior year (Q2 2026 10-Q).\n- [filings/bodies/504d6aa99feee779.txt] \" resulting from volatility in oil and natural gas prices. For instance, geopolitical conflicts, elevated interest rates, effects of tariffs, actions taken by OPEC and its allies, global supply chain d\" — Cyclical/macro commodity risk disclosed in interim filing.\n- [filings/bodies/504d6aa99feee779.txt] \" could require recognition of significant impairment charges; • conditions in the capital, financial and credit markets, including the availability and pricing of capital for acquisitions, exploration\" — Earnings/capex sensitivity and capital-markets access risk.\n- [filings/bodies/e026418c5b6907bc.txt] \"The Company’s effective income tax rates were 17.4 %, 17.8 % and 21.5 % for the years ended December 31, 2025, 2024 and 2023, respectively.\" — Filed tax profile for earnings-quality context.\n\n### NUMBERS\n\n- Operating cash flow | 8758000000.0 | FY2025 (period end 2025-12-31) | [sec_companyfacts.json]\n- Capital expenditure (oil & gas property) | 5938000000.0 | FY2025 | [sec_companyfacts.json]\n- Free cash flow (OCF − PP&E capex) | 2820000000.0 | FY2025 | [sec_companyfacts.json]\n- Dividends paid (common) | 1156000000.0 | FY2025 | [sec_companyfacts.json]\n- Net cash from operating activities | 8,016 | Nine months ended 2026-09-30 (millions, as filed) | [filings/bodies/6da99cf3c8b75d6a.txt]\n- Screen canonical FCF | 5035500032.0 | screen TTM (`source`: screen_ttm) | [snapshots/20260816T122826Z.json]\n\n*(Yahoo fallback: `screening_snapshot.json` / `financials_annual.json` show FY free cash flow **−703000000.0** vs XBRL **2820000000.0** above; TTM free cash flow **4025000000.0** in `screening_snapshot.json`.)*\n\n### THESIS BREAKS\n\n- A filed annual statutory OCF−PP&E capex FCF below **1156000000.0** USD (FY2025 dividends paid) for any fiscal year while the base dividend is maintained or increased.\n- An 8-K or 10-Q stating a cut or suspension of the annual base dividend below the **$ 4.20** per-share level set in the FY2025 10-K.\n- Nine-month filed net cash from operating activities falling below the prior-year comparable with no offsetting reduction in additions to oil and natural gas properties (cash strain).\n- A 10-Q or 10-K requiring material impairment charges alongside declining operating cash, similar to the impairment risk language in interim risk factors.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 7,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "A filed annual statutory OCF−PP&E capex FCF below **1156000000.0** USD (FY2025 dividends paid) for any fiscal year while the base dividend is maintained or increased.",
+      "An 8-K or 10-Q stating a cut or suspension of the annual base dividend below the **$ 4.20** per-share level set in the FY2025 10-K.",
+      "Nine-month filed net cash from operating activities falling below the prior-year comparable with no offsetting reduction in additions to oil and natural gas properties (cash strain).",
+      "A 10-Q or 10-K requiring material impairment charges alongside declining operating cash, similar to the impairment risk language in interim risk factors."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 1
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 4099,
+    "words": 572,
+    "evidence": [
+      {
+        "path": "filings/bodies/e026418c5b6907bc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/6f8e05db39d5decf.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/6da99cf3c8b75d6a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a8c832f758c7b1f4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/504d6aa99feee779.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/504d6aa99feee779.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/e026418c5b6907bc.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Operating cash flow",
+        "value": "8758000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Capital expenditure (oil & gas property)",
+        "value": "5938000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (OCF − PP&E capex)",
+        "value": "2820000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Dividends paid (common)",
+        "value": "1156000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Net cash from operating activities",
+        "value": "8016",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Screen canonical FCF",
+        "value": "5035500032.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "line": "*(Yahoo fallback: `screening_snapshot.json` / `financials_annual.json` show FY free cash flow **−703000000.0** vs XBRL **2820000000.0** above; TTM free cash flow **4025000000.0** in `screening_snapshot.json`.)*",
+        "checkable": false,
+        "found": false
+      }
+    ]
+  }
+}

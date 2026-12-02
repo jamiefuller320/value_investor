@@ -1,0 +1,145 @@
+{
+  "label": "A",
+  "slug": "sp500__SNDK",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "6d4226e230679532b4dc78d09e8a7c0a68898d3a4838ec207b71901b11648a27",
+    "files": 35,
+    "filing_bodies": 22,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.58,
+  "rationale": "FY26 SEC cash flows align with the quality buy screen, but screen FCF (~$7.7B) understates filing/XBRL ~$11.5B; NAND cyclicality, WDC separation and rich multiples cap overlay conviction.",
+  "risk_tags": [
+    "cyclical",
+    "competitive",
+    "leverage",
+    "other"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.58  \nRationale: FY26 SEC cash flows align with the quality buy screen, but screen FCF (~$7.7B) understates filing/XBRL ~$11.5B; NAND cyclicality, WDC separation and rich multiples cap overlay conviction.  \nRiskTags: cyclical, competitive, leverage, other  \n\n**Screen reconciliation (vs filings):** Raw and `adjusted_signal` are both **buy** (no post-overlay downgrade). Passes lean on cheapness/quality/risk; dividend and FCF-yield models fail (no dividend; policy FCF ~$7.72B vs Yahoo/10-K TTM FCF ~$11.49B per `sec_companyfacts.json` / snapshot TTM). Conviction remains low (0.20, new signal).\n\n---\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/123a23a80ce2b531.txt] \"is the parent company of our NAND flash data storage business\" — defines standalone NAND focus post-spin.  \n- [filings/bodies/123a23a80ce2b531.txt] \"Western Digital Corporation Prior to February 21, 2025, we were wholly owned by Western Digital Corporation (“WDC”). As of February 21, 2025, we separated from WDC (the “separation”) and became a\" — recent corporate separation history.  \n- [filings/bodies/123a23a80ce2b531.txt] \"also be impacted by cyclicality in the industry and macroeconomic conditions.\" — cyclical earnings/cash risk in 10-K framing.  \n- [filings/bodies/123a23a80ce2b531.txt] \"exposure to industry cyclicality. Our strategy provides the following benefits, which distinguish us in the dynamic and \" — strategy tied to cyclical NAND sector.  \n- [filings/bodies/bf54f97e35967870.txt] \"sales cyclicality and our ability to accurately forecast demand; • our level of debt; • fl\" — interim risk-factor emphasis on demand cyclicality and debt.  \n- [filings/bodies/f8854f1dddbdc4f5.txt] \"Amendment No. 1 provides for a revolving credit facility (the “Revolving Credit Facility”) comprising an aggregate principal amount of $1,500.0 million in revolving commitments\" — material liquidity/leverage facility.  \n- [filings/bodies/0626420ac2aa3962.txt] \"also be impacted by cyclicality in the industry and macroeconomic conditions.\" — prior annual filing echoes cyclicality risk.  \n- [filings/bodies/f8854f1dddbdc4f5.txt] \"The Loan Agreement also includes a financial covenant that prohibits the Company from exceeding a maximum Leverage Ratio (as defined in the Loan Agreement).\" — covenant constraint on leverage.\n\n### NUMBERS\n\n- Operating cash flow (XBRL) | 11671000000.0 | FY2026 (period_end 2026-07-03) | [sec_companyfacts.json]  \n- Capital expenditure (PP&E, XBRL) | 177000000.0 | FY2026 (period_end 2026-07-03) | [sec_companyfacts.json]  \n- Free cash flow (OCF − CapEx, computed in file) | 11494000000.0 | FY2026 (period_end 2026-07-03) | [sec_companyfacts.json]  \n- Prior-year free cash flow (XBRL) | -120000000.0 | FY2025 (period_end 2025-06-27) | [sec_companyfacts.json]  \n- Screen policy FCF | 7720875008.0 | snapshot 2026-09-16 | [snapshots/20260916T071544Z.json]  \n- TTM free cash flow (Yahoo in snapshot) | 11494000000.0 | TTM to 2026-06-30 quarters | [snapshots/20260916T071544Z.json]  \n\n### THESIS BREAKS\n\n- FY2027+ filed operating cash flow returns to negative after the FY2026 step-up, breaking the quality/cash narrative the screen rewards.  \n- Disclosed material goodwill or intangible impairment with sustained operating losses (prior filings flag impairment risk).  \n- Leverage Ratio covenant breach or inability to refinance the $1,500.0 million revolving facility on disclosed terms.  \n- NAND down-cycle with sharply lower revenues/margins while inventory and receivable working-capital drains persist (large FY26 receivable build in Yahoo cash-flow bridge; filing detail not fully extracted in bodies).",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "FY2027+ filed operating cash flow returns to negative after the FY2026 step-up, breaking the quality/cash narrative the screen rewards.",
+      "Disclosed material goodwill or intangible impairment with sustained operating losses (prior filings flag impairment risk).",
+      "Leverage Ratio covenant breach or inability to refinance the $1,500.0 million revolving facility on disclosed terms.",
+      "NAND down-cycle with sharply lower revenues/margins while inventory and receivable working-capital drains persist (large FY26 receivable build in Yahoo cash-flow bridge; filing detail not fully extracted in bodies)."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 3688,
+    "words": 476,
+    "evidence": [
+      {
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/bf54f97e35967870.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/f8854f1dddbdc4f5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0626420ac2aa3962.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/f8854f1dddbdc4f5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Operating cash flow (XBRL)",
+        "value": "11671000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Capital expenditure (PP&E, XBRL)",
+        "value": "177000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (OCF − CapEx, computed in file)",
+        "value": "11494000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Prior-year free cash flow (XBRL)",
+        "value": "120000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Screen policy FCF",
+        "value": "7720875008.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "TTM free cash flow (Yahoo in snapshot)",
+        "value": "11494000000.0",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "slug": "ftse350__VLX.L",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "ca1e358c0a0e6ca72c41bd2ce7b2b7456a209856481e89b0090e941f2c268b29",
+    "files": 93,
+    "filing_bodies": 60
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are tightly tied to the supplied filings and snapshot, with useful distinctions between statutory, management and underlying cash measures.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/85f5b7d712418cd4.txt\",\n            \"quote\": \"Net cash generated from operating activities 7 69.8 77.3\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"It identifies concrete leverage, coverage, dividend, guidance and audit failure triggers. The customer-concentration trigger is sensible but the filing does not quantify the proposed dominant profit share.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n            \"quote\": \"Under the terms of the facility covenant, leverage must remain below 3.0x and interest cover must be in excess of 3.0x.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is consistent with strong earnings, cash coverage, leverage and unchanged expectations, while the reduced confidence appropriately acknowledges the unresolved cash-flow mismatch.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n            \"quote\": \"The Board’s expectations for the full year, as upgraded at the October trading update, are unchanged.\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"It is well grounded and adds relevant H1 detail on leverage, FCF, KST tax exposure and Data Centre concentration. The screening snapshot supports its filing-aligned versus TTM FCF distinction.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/85f5b7d712418cd4.txt\",\n            \"quote\": \"Free cash flow represents net cash flow before financing activities excluding the net outflow from the acquisition of subsidiaries and associates and the interest element of lease payments and was $38.8 million (FY2025: $36.8 million).\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"The break conditions are specific and actionable, especially the covenant threshold, sustained Data Centre deterioration, dividend coverage failure and KST tax impact. The approximately 2x leverage threshold is an analyst overlay rather than a filing-defined limit.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n            \"quote\": \"These volumes did not repeat as supply conditions normalised, although underlying demand remains strong.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate with 0.70 confidence is supported by strong growth, progressive dividends, low leverage and unchanged guidance, though the confidence is somewhat high given the cash-flow-definition divergence, acquisition-related tax uncertainty and concentration exposure.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n            \"quote\": \"Covenant leverage of 1.1x (FY2026: 0.8x) following the Kepler SignalTek Limited (“KST”) acquisition\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B gives the strategy the more current and decision-useful memo: it incorporates H1 KST effects, the non-repeat of some Data Centre pull-forward volumes, and the specific tax exposure, while preserving the FCF-definition caveat. Its thesis-break conditions are also more operationally precise.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 statutory basic EPS growth was 35.9%.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 underlying basic EPS growth was 19.8%.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 statutory operating cash flow was $69.8m and net capex was $34.7m.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"H1 FY2027 statutory operating cash flow was $8.9m.\",\n      \"path\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Customer concentration is a stated principal risk but is not quantified.\",\n      \"path\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2026 covenant leverage was 0.8x and H1 FY2027 leverage was 1.1x.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2026 statutory free cash flow was $38.8m.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filing-aligned screen FCF was £35m while screen TTM FCF was about £6m.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The FY2026 full-year dividend was 4.8 pence per share.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Data Centre revenues approximately doubled year-on-year in FY2026.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Underlying H1 FY2027 free cash flow was $22.3m.\",\n      \"path\": \"filings/bodies/eda0c9ef524bb2b2.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The KST tax, interest and penalties estimate was $8.7m in FY2026.\",\n      \"path\": \"filings/bodies/85f5b7d712418cd4.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are tightly tied to the supplied filings and snapshot, with useful distinctions between statutory, management and underlying cash measures.",
+          "quotes": [
+            {
+              "source": "filings/bodies/85f5b7d712418cd4.txt",
+              "quote": "Net cash generated from operating activities 7 69.8 77.3"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It identifies concrete leverage, coverage, dividend, guidance and audit failure triggers. The customer-concentration trigger is sensible but the filing does not quantify the proposed dominant profit share.",
+          "quotes": [
+            {
+              "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+              "quote": "Under the terms of the facility covenant, leverage must remain below 3.0x and interest cover must be in excess of 3.0x."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is consistent with strong earnings, cash coverage, leverage and unchanged expectations, while the reduced confidence appropriately acknowledges the unresolved cash-flow mismatch.",
+          "quotes": [
+            {
+              "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+              "quote": "The Board’s expectations for the full year, as upgraded at the October trading update, are unchanged."
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "It is well grounded and adds relevant H1 detail on leverage, FCF, KST tax exposure and Data Centre concentration. The screening snapshot supports its filing-aligned versus TTM FCF distinction.",
+          "quotes": [
+            {
+              "source": "filings/bodies/85f5b7d712418cd4.txt",
+              "quote": "Free cash flow represents net cash flow before financing activities excluding the net outflow from the acquisition of subsidiaries and associates and the interest element of lease payments and was $38.8 million (FY2025: $36.8 million)."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The break conditions are specific and actionable, especially the covenant threshold, sustained Data Centre deterioration, dividend coverage failure and KST tax impact. The approximately 2x leverage threshold is an analyst overlay rather than a filing-defined limit.",
+          "quotes": [
+            {
+              "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+              "quote": "These volumes did not repeat as supply conditions normalised, although underlying demand remains strong."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate with 0.70 confidence is supported by strong growth, progressive dividends, low leverage and unchanged guidance, though the confidence is somewhat high given the cash-flow-definition divergence, acquisition-related tax uncertainty and concentration exposure.",
+          "quotes": [
+            {
+              "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+              "quote": "Covenant leverage of 1.1x (FY2026: 0.8x) following the Kepler SignalTek Limited (“KST”) acquisition"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B gives the strategy the more current and decision-useful memo: it incorporates H1 KST effects, the non-repeat of some Data Centre pull-forward volumes, and the specific tax exposure, while preserving the FCF-definition caveat. Its thesis-break conditions are also more operationally precise.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2026 statutory basic EPS growth was 35.9%.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2026 underlying basic EPS growth was 19.8%.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2026 statutory operating cash flow was $69.8m and net capex was $34.7m.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 FY2027 statutory operating cash flow was $8.9m.",
+        "path": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Customer concentration is a stated principal risk but is not quantified.",
+        "path": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2026 covenant leverage was 0.8x and H1 FY2027 leverage was 1.1x.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2026 statutory free cash flow was $38.8m.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filing-aligned screen FCF was £35m while screen TTM FCF was about £6m.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The FY2026 full-year dividend was 4.8 pence per share.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Data Centre revenues approximately doubled year-on-year in FY2026.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Underlying H1 FY2027 free cash flow was $22.3m.",
+        "path": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The KST tax, interest and penalties estimate was $8.7m in FY2026.",
+        "path": "filings/bodies/85f5b7d712418cd4.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 6,
+    "found": 5,
+    "found_rate": 0.833,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/85f5b7d712418cd4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/85f5b7d712418cd4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/eda0c9ef524bb2b2.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "3f32d59b256e4d2234ab53727faae0f51eea085c3905fee602a9c0083fd16b34"
+}
