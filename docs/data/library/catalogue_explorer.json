@@ -8922,28 +8922,10 @@
     "VRSL_EQ",
     "VSLL_EQ",
     "VTUL_EQ",
-    "VULL_EQ"
+    "VULL_EQ",
+    "W7LL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TWDl_EQ",
-      "venue": "LSE",
-      "yahoo": "TWD.L",
-      "isin": "GB00BFYT9999",
-      "name": "TWD",
-      "seconds": 4.347,
-      "outcome": "miss",
-      "at": "2026-12-02T06:44:27.282313+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.347
-      },
-      "screen_seconds": 4.347,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "TXPl_EQ",
       "venue": "LSE",
@@ -9684,6 +9666,25 @@
       },
       "screen_seconds": 0.858,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "W7Ll_EQ",
+      "venue": "LSE",
+      "yahoo": "W7L.L",
+      "isin": "GB00BYMF3676",
+      "name": "W7L",
+      "seconds": 0.739,
+      "outcome": "miss",
+      "at": "2026-12-02T06:53:52.049438+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.738
+      },
+      "screen_seconds": 0.738,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102878,43 +102879,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:53:19.659652+00:00"
+    },
+    {
+      "t212_ticker": "W7Ll_EQ",
+      "yahoo": "W7L.L",
+      "name": "W7L",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:53:52.049438+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VULl_EQ",
+    "t212_ticker": "W7Ll_EQ",
     "venue": "LSE",
-    "yahoo": "VUL.L",
-    "isin": "GB00BTQLZH16",
-    "name": "MOL",
-    "seconds": 0.858,
+    "yahoo": "W7L.L",
+    "isin": "GB00BYMF3676",
+    "name": "W7L",
+    "seconds": 0.739,
     "outcome": "miss",
-    "at": "2026-12-02T06:53:36.456681+00:00",
+    "at": "2026-12-02T06:53:52.049438+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.858
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.738
     },
-    "screen_seconds": 0.858,
-    "signal": "avoid"
+    "screen_seconds": 0.738,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "W7Ll_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:53:36.456681+00:00",
+  "updated_at": "2026-12-02T06:53:52.049438+00:00",
   "totals": {
-    "screened": 8921,
+    "screened": 8922,
     "signals": {
-      "buy": 2285,
+      "buy": 2286,
       "avoid": 1886,
       "hold": 1691,
       "insufficient_data": 3017,
       "strong_buy": 42
     },
-    "signals_n": 8921,
-    "screen_seconds_sum": 136513.69100000086,
-    "screen_seconds_n": 8921,
+    "signals_n": 8922,
+    "screen_seconds_sum": 136514.42900000088,
+    "screen_seconds_n": 8922,
     "outcomes": {
-      "miss": 5101,
+      "miss": 5102,
       "saved": 3820
     }
   },
