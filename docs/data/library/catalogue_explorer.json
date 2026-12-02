@@ -8775,28 +8775,10 @@
     "SNTL_EQ",
     "SNXL_EQ",
     "SO4L_EQ",
-    "SOHOL_EQ"
+    "SOHOL_EQ",
+    "SOIL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SDXl_EQ",
-      "venue": "LSE",
-      "yahoo": "SDX.L",
-      "isin": "GB00BJ5JNL69",
-      "name": "SDX",
-      "seconds": 85.837,
-      "outcome": "miss",
-      "at": "2026-12-01T20:16:22.502868+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.837
-      },
-      "screen_seconds": 85.837,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SEAl_EQ",
       "venue": "LSE",
@@ -9537,6 +9519,25 @@
       },
       "screen_seconds": 4.09,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SOIl_EQ",
+      "venue": "LSE",
+      "yahoo": "SOI.L",
+      "isin": "GB00B0CRWN59",
+      "name": "SOI",
+      "seconds": 0.858,
+      "outcome": "miss",
+      "at": "2026-12-02T06:19:42.101311+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.858
+      },
+      "screen_seconds": 0.858,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102443,43 +102444,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:18:55.082626+00:00"
+    },
+    {
+      "t212_ticker": "SOIl_EQ",
+      "yahoo": "SOI.L",
+      "name": "SOI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:19:42.101311+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SOHOl_EQ",
+    "t212_ticker": "SOIl_EQ",
     "venue": "LSE",
-    "yahoo": "SOHO.L",
-    "isin": "GB00BF0P7H59",
-    "name": "LIVE",
-    "seconds": 4.09,
+    "yahoo": "SOI.L",
+    "isin": "GB00B0CRWN59",
+    "name": "SOI",
+    "seconds": 0.858,
     "outcome": "miss",
-    "at": "2026-12-02T06:19:26.915441+00:00",
+    "at": "2026-12-02T06:19:42.101311+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.09
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.858
     },
-    "screen_seconds": 4.09,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.858,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SOIl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:19:26.915441+00:00",
+  "updated_at": "2026-12-02T06:19:42.101311+00:00",
   "totals": {
-    "screened": 8774,
+    "screened": 8775,
     "signals": {
-      "buy": 2249,
+      "buy": 2250,
       "avoid": 1839,
       "hold": 1657,
       "insufficient_data": 2987,
       "strong_buy": 42
     },
-    "signals_n": 8774,
-    "screen_seconds_sum": 136322.1550000008,
-    "screen_seconds_n": 8774,
+    "signals_n": 8775,
+    "screen_seconds_sum": 136323.01300000082,
+    "screen_seconds_n": 8775,
     "outcomes": {
-      "miss": 4954,
+      "miss": 4955,
       "saved": 3820
     }
   },
