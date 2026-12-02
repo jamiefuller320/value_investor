@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T09:04:15+00:00",
+  "updated_at": "2026-12-02T18:39:36+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18419,6 +18419,23 @@
           }
         ]
       }
+    },
+    {
+      "id": "L737",
+      "category": "later",
+      "section": "ops",
+      "title": "Re-seed the strategy book's open positions into a new demo period",
+      "summary": "After a practice-account reset the new demo period mirrors only entries filled after the reset, so the demo account holds a subset of the book until old episodes close. A one-off seeded buy of the open primary positions (tagged timing seed, kept out of on-time and catch-up slippage) would make the demo hold what the book holds sooner. Not done in v0 because seeded buys are not book fills and would blur the execution measurement.",
+      "revisit_when": "Period 2 has at least 20 closed on-time entries and the owner wants the demo account to hold the full book again",
+      "tags": [
+        "strategy-book",
+        "demo-mirror",
+        "t212",
+        "period"
+      ],
+      "status": "open",
+      "source": "cursor/demo-mirror-epoch-reset-5ced (2026-12-02 practice-account reset)",
+      "added_at": "2026-12-02T18:39:36+00:00"
     }
   ],
   "fragments": [
