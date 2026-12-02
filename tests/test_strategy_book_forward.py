@@ -93,6 +93,56 @@ def test_close_refresh_rebuilds_a_stale_chart_and_leaves_a_current_one(
     assert stored["markets"]["ftse350"]["stale"] is False
 
 
+def test_close_refresh_rebuilds_a_bar_written_before_the_close(tmp_path: Path, monkeypatch) -> None:
+    repo = _repo(tmp_path)
+    data = repo / "docs" / "data"
+    _screen(data, date(2026, 11, 4), ["PARTIAL", "CLOSED"])
+    partial = data / "charts" / "PARTIAL.json"
+    closed = data / "charts" / "CLOSED.json"
+    # A mid-session dashboard rebuild (2026-11-25 13:39 UTC wrote 10:31 prints
+    # for 1,134 charts) leaves a bar dated today that is not the close.
+    _write(
+        partial,
+        {
+            "dates": ["2026-11-04", "2026-11-05"],
+            "closes": [10.0, 10.4],
+            "as_of": "2026-11-05T10:31:00Z",
+        },
+    )
+    _write(
+        closed,
+        {
+            "dates": ["2026-11-04", "2026-11-05"],
+            "closes": [10.0, 11.0],
+            "as_of": "2026-11-05T17:46:00+00:00",
+        },
+    )
+    before = closed.read_bytes()
+    called: list[str] = []
+
+    def fake_fetch(tickers, period="2y", market=None):
+        called.extend(tickers)
+        index = pd.to_datetime(["2026-11-04", "2026-11-05"])
+        frame = pd.DataFrame(
+            {"Close": [10.0, 9.9], "High": [11.0, 12.0], "Low": [9.0, 9.5], "Volume": [1, 1]},
+            index=index,
+        )
+        return {ticker: frame for ticker in tickers}
+
+    monkeypatch.setattr("value_investor.technical_analysis.fetch_price_history", fake_fetch)
+    result = run_close_refresh(repo_root=repo, now=NOW, apply=True, pause_seconds=0)
+    row = result["markets"]["ftse350"]
+    assert row["refresh_tickers"] == ["PARTIAL"]
+    assert row["partial_bar"] == 1
+    assert called == ["PARTIAL"]
+    assert closed.read_bytes() == before
+    rebuilt = json.loads(partial.read_text(encoding="utf-8"))
+    assert rebuilt["closes"][-1] == 9.9
+
+    again = run_close_refresh(repo_root=repo, now=NOW, apply=False, pause_seconds=0)
+    assert again["markets"]["ftse350"]["partial_bar"] == 0
+
+
 def test_close_refresh_keeps_a_name_inside_the_budget(tmp_path: Path, monkeypatch) -> None:
     repo = _repo(tmp_path)
     data = repo / "docs" / "data"
@@ -398,6 +448,36 @@ def test_filled_primary_episode_survives_later_runs_and_a_rememo(tmp_path: Path)
     assert later["filled"] == 1
     episodes = _primary_episodes(data, "SIGNAL")
     assert [(row["status"], row["fill_session"]) for row in episodes] == [("open", "2026-11-06")]
+
+
+def test_logged_session_keeps_its_f9_verdict_until_the_next_close(tmp_path: Path) -> None:
+    repo = _candidate_tree(tmp_path)
+    data = repo / "docs" / "data"
+    _go_live(data)
+    first = run_forward_job(repo_root=repo, now=NOW, apply=True, data_commit="abc")
+    assert first["pending_fill"] == 1
+
+    # Next morning, before that session's close: a store dated after the
+    # signal session no longer binds. The logged verdict still holds, so the
+    # pending fill stays visible to the near-close demo order.
+    (data / "research" / "SIGNAL" / "sources" / "filings" / "filings_index.json").unlink()
+    morning = run_forward_job(
+        repo_root=repo, now=datetime(2026, 11, 6, 12, tzinfo=UTC), apply=True, data_commit="abc"
+    )
+    assert morning["pending_fill"] == 1
+    store = json.loads((data / "strategy_book_observe.json").read_text(encoding="utf-8"))
+    assert [
+        (row["ticker"], row["session"])
+        for row in store["events"]
+        if row.get("kind") == "pending_fill" and row.get("column") == COLUMN_PRIMARY
+    ] == [("SIGNAL", "2026-11-05")]
+
+    _extend_chart(data / "charts" / "SIGNAL.json", ["2026-11-06"], [80.5])
+    fill = run_forward_job(
+        repo_root=repo, now=datetime(2026, 11, 6, 22, tzinfo=UTC), apply=True, data_commit="abc"
+    )
+    assert fill["filled"] == 1
+    assert [row["fill_session"] for row in _primary_episodes(data, "SIGNAL")] == ["2026-11-06"]
 
 
 def test_unlogged_earlier_session_has_no_f9_fact(tmp_path: Path) -> None:

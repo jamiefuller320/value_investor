@@ -124,8 +124,9 @@ TITLE_CATCHUP_WAITING = "Strategy book demo catch-up waiting"
 TITLE_RESET_SUSPECTED = "Strategy book demo account looks reset"
 TITLE_PERIOD = "Strategy book demo period"
 RESET_RUNBOOK = "docs/ops/strategy-book-demo-mirror.md#practice-account-reset-and-new-period"
-# Facts about instruments, not the account, survive a practice-account reset.
-CARRY_ACROSS_PERIODS = ("quantity_precision",)
+TITLE_PRECISION = "Strategy book demo quantity precision rejected"
+TITLE_CASH_SHORT = "Strategy book demo cash short"
+TITLE_MISSED_ENTRY = "Strategy book demo entry missed its fill session"
 
 _LIMIT_PATH = "/api/v0/equity/orders/limit"
 _MARKET_PATH = "/api/v0/equity/orders/market"
@@ -153,6 +154,21 @@ RATE_LIMIT_DEFAULT_WAIT_S = 5.0
 RATE_LIMIT_MAX_WAIT_S = 30.0
 QTY_PRECISION_ERROR = "quantity-precision-mismatch"
 _PRECISION_RE = re.compile(r"precision\s+(\d+)")
+# Trading 212 publishes no quantity precision (the instrument metadata has only
+# maxOpenQuantity). Every rejection in the ledger to 2026-12-01 (35 of them,
+# GBX, USD, EUR and CAD) allowed floor(log10(price in major units)) + 2 decimals,
+# so the smallest step is worth 0.01 to 0.1 of a pound, dollar or euro. The
+# margin keeps a price just above a power of ten on the lower count, because
+# the broker checks its own live price (NEM at 100.05 USD allowed 3, not 4).
+QTY_MAX_DECIMALS = 4
+PRECISION_PRICE_MARGIN = Decimal("0.9")
+PRECISION_RETRY_LIMIT = 3
+INSUFFICIENT_FUNDS = "insufficient funds"
+RECENT_REJECTION_DAYS = 7
+# Fill sessions from this day on run with the forward walk that keeps the
+# logged F9 verdict for the latest completed session and refreshes partial
+# bars. A missed entry order after it is a new cause.
+MISSED_ENTRY_CHECK_FROM = date(2026, 12, 3)
 
 
 class DemoMirrorSafetyError(RuntimeError):
@@ -166,6 +182,14 @@ class DemoOrderRejected(RuntimeError):
         super().__init__(detail)
         self.status = status
         self.detail = detail
+
+
+class QuantityBelowPrecision(DemoOrderRejected):
+    """The decimals Trading 212 allows floor the quantity to zero. No order exists."""
+
+    def __init__(self, status: int, detail: str, decimals: int) -> None:
+        super().__init__(status, detail)
+        self.decimals = decimals
 
 
 class DemoAuthError(DemoMirrorSafetyError):
@@ -1802,9 +1826,9 @@ def enter_current_period(
             "prior_periods": prior_periods,
         }
     )
-    for key in CARRY_ACROSS_PERIODS:
-        if key in prior:
-            seed[key] = prior[key]
+    precision = learned_precision(prior)
+    if precision:
+        seed["quantity_precision"] = precision
     seed["slippage"] = slippage_summary(seed["fills"])
     seed["execution"] = execution_summary(seed["orders"], seed["ledger"], episodes, now)
     seed["summary"] = summarize(seed)
@@ -2744,6 +2768,9 @@ def findings_from_ledger(ledger: Mapping[str, Any] | None) -> list[dict[str, Any
                 "auto_fixable": False,
             }
         )
+    rows.extend(_precision_findings(order_rows, plan_rows, ledger))
+    rows.extend(_cash_findings(order_rows, ledger))
+    rows.extend(_missed_entry_findings(order_rows, plan_rows))
     return rows
 
 
@@ -2823,6 +2850,136 @@ def _period_findings(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def _recent(row: Mapping[str, Any], ledger: Mapping[str, Any]) -> bool:
+    sent = _instant(row.get("submitted_at"))
+    generated = _instant(ledger.get("generated_at"))
+    if sent is None or generated is None:
+        return False
+    return generated - sent <= timedelta(days=RECENT_REJECTION_DAYS)
+
+
+def _names(rows: list[Mapping[str, Any]]) -> str:
+    return ", ".join(
+        sorted({str(row.get("ticker") or row.get("t212_ticker") or "") for row in rows})
+    )
+
+
+def _precision_findings(
+    order_rows: list[Any], plan_rows: list[Any], ledger: Mapping[str, Any]
+) -> list[dict[str, Any]]:
+    """Warn when a buy sized by the precision rule was still refused for precision."""
+    recurred = [
+        row
+        for row in order_rows
+        if isinstance(row, dict)
+        and row.get("quantity_decimals") is not None
+        and int(row.get("precision_rejections") or 0) > 0
+        and _recent(row, ledger)
+    ]
+    below = [
+        row
+        for row in [*order_rows, *plan_rows]
+        if isinstance(row, dict)
+        and "quantity_below_precision" in {row.get("reason"), row.get("rejection_reason")}
+    ]
+    if not recurred and not below:
+        return []
+    parts = []
+    if recurred:
+        parts.append(
+            f"{len(recurred)} order(s) sized to the expected decimals were still refused for "
+            f"quantity precision in the last {RECENT_REJECTION_DAYS} days ({_names(recurred)}); "
+            "the decimals the broker allowed are now stored per instrument."
+        )
+    if below:
+        parts.append(
+            f"{len(below)} order(s) were not sent because the allowed decimals floor the "
+            f"quantity to zero ({_names(below)})."
+        )
+    return [
+        {
+            "severity": "warn",
+            "category": "research",
+            "title": TITLE_PRECISION,
+            "summary": " ".join(parts) + " See docs/ops/strategy-book-demo-mirror.md.",
+            "auto_fixable": False,
+        }
+    ]
+
+
+def _cash_findings(order_rows: list[Any], ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
+    short = [
+        row
+        for row in order_rows
+        if isinstance(row, dict)
+        and str(row.get("status") or "") == "rejected"
+        and (
+            row.get("rejection_reason") == "insufficient_funds"
+            or rejection_reason(row.get("detail")) == "insufficient_funds"
+        )
+        and _recent(row, ledger)
+    ]
+    if not short:
+        return []
+    cash = ledger.get("account_cash") if isinstance(ledger.get("account_cash"), dict) else {}
+    available = cash.get("available_to_trade")
+    cash_text = (
+        f"Available to trade at the last read: {float(available):.2f} {cash.get('currency') or ''}. "
+        if _number(available)
+        else ""
+    )
+    return [
+        {
+            "severity": "warn",
+            "category": "research",
+            "title": TITLE_CASH_SHORT,
+            "summary": (
+                f"The practice account refused {len(short)} order(s) for insufficient funds "
+                f"in the last {RECENT_REJECTION_DAYS} days ({_names(short)}). {cash_text}"
+                "The demo account cannot hold what the book holds until it has more cash. "
+                "Owner: top up the Trading 212 practice account "
+                "(human task adhoc-t212-demo-cash-top-up). A top-up is a reset, so then "
+                "start a new demo period (adhoc-t212-demo-new-period). "
+                "See docs/ops/strategy-book-demo-mirror.md."
+            ),
+            "auto_fixable": False,
+        }
+    ]
+
+
+def _missed_entry_findings(order_rows: list[Any], plan_rows: list[Any]) -> list[dict[str, Any]]:
+    """Warn when the book filled an entry the mirror never had a plan for (new fill sessions only)."""
+    missed: dict[str, Mapping[str, Any]] = {}
+    for row in [*order_rows, *plan_rows]:
+        if not isinstance(row, dict):
+            continue
+        reason = row.get("catchup_reason") or row.get("reason")
+        if str(row.get("leg") or "") != ENTRY_CATCHUP_LEG or reason != "missed_entry_order":
+            continue
+        fill_day = _parse_day(row.get("fill_session"))
+        if fill_day is None or fill_day < MISSED_ENTRY_CHECK_FROM:
+            continue
+        missed.setdefault(str(row.get("client_order_ref") or row.get("ticker")), row)
+    if not missed:
+        return []
+    rows = list(missed.values())
+    return [
+        {
+            "severity": "warn",
+            "category": "research",
+            "title": TITLE_MISSED_ENTRY,
+            "summary": (
+                f"{len(rows)} primary entr(y/ies) filled in the book with no entry order on the "
+                f"fill session ({_names(rows)}). The near-close run had no pending_fill row to "
+                "send, so the signal reached the observe store after its fill close or left it "
+                "before. The catch-up buys it a session late. "
+                "See docs/ops/strategy-book-demo-mirror.md#late-entries."
+            ),
+            "auto_fixable": False,
+        }
+    ]
+
+
 def _execution_text(execution: Any) -> str:
     if not isinstance(execution, dict) or not execution.get("entries_due"):
         return ""
@@ -2881,6 +3038,122 @@ def precision_quantity(quantity: Any, detail: Any) -> float | None:
     if floored <= 0 or floored == current:
         return None
     return float(floored)
+
+
+def precision_detail_decimals(detail: Any) -> int | None:
+    """N from ``invalid quantity precision N``, or None for any other rejection."""
+    text = str(detail or "")
+    if QTY_PRECISION_ERROR not in text:
+        return None
+    match = _PRECISION_RE.search(text)
+    return int(match.group(1)) if match else None
+
+
+def quantity_decimals(quantity: Any) -> int:
+    """Decimal places in ``quantity`` as sent (``2.0`` has none)."""
+    number = _positive(abs(float(quantity))) if _number(quantity) else None
+    if number is None:
+        return 0
+    exponent = Decimal(str(number)).normalize().as_tuple().exponent
+    return max(0, -int(exponent)) if isinstance(exponent, int) else 0
+
+
+def floor_to_decimals(quantity: Any, decimals: int) -> float | None:
+    """``quantity`` floored to ``decimals`` places, or None when that is zero."""
+    number = _positive(quantity)
+    if number is None or decimals < 0:
+        return None
+    floored = Decimal(str(number)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_DOWN)
+    if floored <= 0:
+        return None
+    return float(floored)
+
+
+def predicted_quantity_decimals(price: Any, currency: Any) -> int | None:
+    """Decimals Trading 212 is expected to accept at ``price``, or None without a price."""
+    level = _positive(price)
+    if level is None:
+        return None
+    major = Decimal(str(level))
+    if _currency_code(currency) == "GBX":
+        major /= Decimal("100")
+    scaled = major * PRECISION_PRICE_MARGIN
+    if scaled <= 0:
+        return None
+    digits = math.floor(scaled.log10())
+    return max(0, min(QTY_MAX_DECIMALS, digits + 2))
+
+
+def learned_precision(prior: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """Per-instrument decimal cap from the stored map and every precision rejection on record."""
+    book: dict[str, dict[str, Any]] = {}
+    stored = prior.get("quantity_precision")
+    if isinstance(stored, dict):
+        for ticker, row in stored.items():
+            if isinstance(row, dict) and isinstance(row.get("decimals"), int):
+                book[str(ticker)] = dict(row)
+    for order in prior.get("orders") or []:
+        if not isinstance(order, dict):
+            continue
+        allowed = precision_detail_decimals(order.get("precision_detail"))
+        if allowed is None:
+            allowed = precision_detail_decimals(order.get("detail"))
+        ticker = str(order.get("t212_ticker") or "")
+        if allowed is None or not ticker:
+            continue
+        _learn_precision(
+            book,
+            ticker,
+            allowed,
+            detail=order.get("precision_detail") or order.get("detail"),
+            price=order.get("sizing_close") or order.get("signal_close"),
+            ref=order.get("client_order_ref"),
+            at=order.get("submitted_at"),
+        )
+    return book
+
+
+def _learn_precision(
+    book: dict[str, dict[str, Any]],
+    ticker: str,
+    decimals: int,
+    *,
+    detail: Any,
+    price: Any,
+    ref: Any,
+    at: Any,
+) -> None:
+    current = book.get(ticker)
+    if current is not None and int(current.get("decimals", QTY_MAX_DECIMALS)) <= decimals:
+        return
+    book[ticker] = {
+        "decimals": int(decimals),
+        "price": price,
+        "client_order_ref": ref,
+        "learned_at": str(at) if at else None,
+        "detail": str(detail or "")[:200] or None,
+    }
+
+
+def sizing_decimals(plan: Mapping[str, Any], book: Mapping[str, Mapping[str, Any]]) -> int | None:
+    """Decimals a buy is floored to before it is sent: the price rule, capped by what was learned."""
+    price = plan.get("sizing_close") or plan.get("chart_close") or plan.get("limit_price")
+    predicted = predicted_quantity_decimals(
+        price, plan.get("limit_currency") or plan.get("instrument_currency")
+    )
+    learned_row = book.get(str(plan.get("t212_ticker") or ""))
+    learned = learned_row.get("decimals") if isinstance(learned_row, Mapping) else None
+    choices = [value for value in (predicted, learned) if isinstance(value, int)]
+    return min(choices) if choices else None
+
+
+def rejection_reason(detail: Any) -> str | None:
+    text = str(detail or "")
+    if QTY_PRECISION_ERROR in text:
+        return "quantity_precision"
+    if INSUFFICIENT_FUNDS in text.lower():
+        return "insufficient_funds"
+    return None
 
 
 class DemoTransport:
@@ -3073,7 +3346,9 @@ class DemoTransport:
 
 
 def _order_body(plan: Mapping[str, Any]) -> dict[str, Any]:
-    quantity = float(plan["quantity"])
+    quantity: float | int = float(plan["quantity"])
+    if float(quantity).is_integer():
+        quantity = int(quantity)
     if str(plan.get("side") or "").upper() == "SELL":
         quantity = -abs(quantity)
     else:
@@ -3285,26 +3560,62 @@ def _settle_unknowns(
 
 
 def _submit(
-    transport: Any, plan: dict[str, Any], record: dict[str, Any], *, market: bool
+    transport: Any,
+    plan: dict[str, Any],
+    record: dict[str, Any],
+    *,
+    market: bool,
+    precision: dict[str, dict[str, Any]] | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
-    """POST the order. A quantity-precision rejection is retried once, floored."""
+    """POST the order, stepping the decimals down after each quantity-precision rejection.
+
+    Each step floors to the broker's N, or one fewer decimal than was sent when N
+    is missing or not lower. At most ``PRECISION_RETRY_LIMIT`` resends; the
+    transport paces every POST. A step that floors to zero raises
+    ``QuantityBelowPrecision``. The lowest decimals seen are stored per instrument.
+    """
+    book = precision if precision is not None else {}
+    ticker = str(plan.get("t212_ticker") or "")
 
     def post() -> dict[str, Any]:
         body = _order_body(plan)
         return transport.place_market(body) if market else transport.place_limit(body)
 
-    try:
-        return post()
-    except DemoOrderRejected as exc:
-        smaller = precision_quantity(plan.get("quantity"), exc.detail)
-        if smaller is None:
-            raise
-        record["precision_retried"] = True
-        record["quantity_requested"] = plan.get("quantity")
-        record["precision_detail"] = exc.detail
-        plan["quantity"] = smaller
-        record["quantity"] = smaller
-        return post()
+    rejections = 0
+    while True:
+        try:
+            return post()
+        except DemoOrderRejected as exc:
+            allowed = precision_detail_decimals(exc.detail)
+            if QTY_PRECISION_ERROR not in str(exc.detail or ""):
+                raise
+            rejections += 1
+            sent = quantity_decimals(plan.get("quantity"))
+            target = sent - 1 if allowed is None else min(allowed, sent - 1)
+            if rejections == 1:
+                record["quantity_requested"] = plan.get("quantity")
+            record["precision_retried"] = True
+            record["precision_detail"] = exc.detail
+            record["precision_rejections"] = int(record.get("precision_rejections") or 0) + 1
+            if target >= 0 and ticker:
+                _learn_precision(
+                    book,
+                    ticker,
+                    target,
+                    detail=exc.detail,
+                    price=plan.get("sizing_close") or plan.get("chart_close"),
+                    ref=plan.get("client_order_ref"),
+                    at=_aware(now).isoformat() if now else None,
+                )
+            if rejections > PRECISION_RETRY_LIMIT or target < 0:
+                raise
+            smaller = floor_to_decimals(plan.get("quantity"), target)
+            if smaller is None:
+                raise QuantityBelowPrecision(exc.status, exc.detail, target) from exc
+            plan["quantity"] = smaller
+            record["quantity"] = smaller
+            record["quantity_decimals"] = target
 
 
 def _execute(
@@ -3321,8 +3632,10 @@ def _execute(
     errors: list[str],
     period: dict[str, Any] | None = None,
     prior_cash: Mapping[str, Any] | None = None,
+    precision: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], int]:
     _require_demo_transport(transport)
+    book = precision if precision is not None else {}
     try:
         summary = transport.account_summary()
     except DemoMirrorSafetyError:
@@ -3331,13 +3644,13 @@ def _execute(
         errors.append(f"account summary unavailable: {type(exc).__name__}")
         return {"incomplete": True, "gaps": ["account summary unavailable"], "positions": None}, 0
     account_ccy = str(summary.get("currency") or "").upper()
+    cash_now = periods.account_cash(summary, account_ccy, now)
     if not account_ccy:
         for plan in plans:
             if plan.get("action") == "would_place":
                 plan["action"] = "insufficient_data"
                 plan["reason"] = "account_currency_missing"
         return {"incomplete": True, "gaps": ["account currency missing"], "positions": None}, 0
-    cash_now = periods.account_cash(summary, account_ccy, now)
     start = periods.parse_instant((period or {}).get("started_at"))
     if period is not None and start is not None and not period.get("opening_cash"):
         period["opening_cash"] = periods.opening_cash(cash_now, events, now)
@@ -3441,6 +3754,19 @@ def _execute(
                 plan["action"] = "already_working"
                 plan["broker_order_id"] = prior.get("broker_order_id")
             continue
+        decimals = None
+        if str(plan.get("side") or "").upper() == "BUY":
+            decimals = sizing_decimals(plan, book)
+            if decimals is not None:
+                plan["quantity_decimals"] = decimals
+                sized = floor_to_decimals(plan.get("quantity"), decimals)
+                if sized is None:
+                    plan["action"] = "not_mirrored"
+                    plan["reason"] = "quantity_below_precision"
+                    continue
+                if sized != plan.get("quantity"):
+                    plan["quantity_sized"] = plan.get("quantity")
+                    plan["quantity"] = sized
         market = str(plan.get("order_type") or "") == "MARKET"
         retrying = (
             prior is not None
@@ -3455,6 +3781,10 @@ def _execute(
             assert record is not None
             record["status"] = "submitting"
             record["quantity"] = plan.get("quantity")
+            record["quantity_sized"] = plan.get("quantity_sized")
+            record["quantity_decimals"] = decimals
+            record["precision_rejections"] = 0
+            record["rejection_reason"] = None
             record["sessions_late"] = plan.get("sessions_late")
             record["send_session"] = plan.get("send_session")
             record["submitted_at"] = _aware(now).isoformat()
@@ -3476,6 +3806,8 @@ def _execute(
                 "t212_ticker": plan.get("t212_ticker"),
                 "side": plan.get("side"),
                 "quantity": plan.get("quantity"),
+                "quantity_sized": plan.get("quantity_sized"),
+                "quantity_decimals": decimals,
                 "limit_price": plan.get("limit_price"),
                 "limit_currency": plan.get("limit_currency") or plan.get("instrument_currency"),
                 "instrument_currency": plan.get("instrument_currency"),
@@ -3499,12 +3831,19 @@ def _execute(
         checkpoint()
         attempts += 1
         try:
-            response = _submit(transport, plan, record, market=market)
+            response = _submit(transport, plan, record, market=market, precision=book, now=now)
         except DemoOrderRejected as exc:
+            why = (
+                "quantity_below_precision"
+                if isinstance(exc, QuantityBelowPrecision)
+                else rejection_reason(exc.detail)
+            )
             record["status"] = "rejected"
             record["broker_status"] = exc.status
             record["detail"] = exc.detail
+            record["rejection_reason"] = why
             plan["action"] = "rejected"
+            plan["rejection_reason"] = why
             if plan.get("leg") not in CATCHUP_LEGS:
                 plan["reason"] = "rejected"
             checkpoint()
@@ -3751,6 +4090,7 @@ def run_mirror(
     plans = build_plans(root, observe, moment, overlay=overlay)
     prior_orders = [row for row in (prior.get("orders") or []) if isinstance(row, dict)]
     prior_plans = [row for row in (prior.get("plans") or []) if isinstance(row, dict)]
+    precision = learned_precision(prior)
     events = [dict(row) for row in (prior.get("ledger") or []) if isinstance(row, dict)]
     fills = [dict(row) for row in (prior.get("fills") or []) if isinstance(row, dict)]
     attach_exit_quantities(plans, events)
@@ -3838,18 +4178,16 @@ def run_mirror(
         "reconciliation": {"status": "skipped", "reason": placement, "diffs": []},
         "orders_sent": 0,
         "errors": errors,
+        "quantity_precision": precision,
+        "account_cash": prior.get("account_cash"),
     }
     if period is not None:
         payload["period"] = period
     if prior.get("prior_periods"):
         payload["prior_periods"] = list(prior["prior_periods"])
-    if isinstance(prior.get("account_cash"), dict):
-        payload["account_cash"] = prior["account_cash"]
-    for key in CARRY_ACROSS_PERIODS:
-        if key in prior:
-            payload[key] = prior[key]
 
     def checkpoint() -> None:
+        payload["quantity_precision"] = precision
         payload["orders"] = list(orders.values())
         payload["plans"] = plans
         payload["fills"] = fills
@@ -3880,6 +4218,7 @@ def run_mirror(
             errors=errors,
             period=period,
             prior_cash=_cash_before_reset(prior),
+            precision=precision,
         )
         payload["errors"] = errors
         if statement is not None:

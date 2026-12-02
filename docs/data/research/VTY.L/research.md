@@ -1,6 +1,6 @@
 # Vistry Group PLC (VTY.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T13:07:37.809316+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T16:46:05.438613+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.52
-Rationale: The 30 Nov funding RNS worsens FY26 losses and debt and plans c.£500m dilution in Q1 2027, weakening the new Buy screen despite deep P/B cheapness.
+Confidence: 0.64
+Rationale: 30 Nov RNS plans c.£500m Q1 2027 equity, worse FY26 losses and higher H2 debt; the quant buy on extreme P/B is weakened by dilution, liquidity and execution risk despite reset progress.
 RiskTags: cyclical, governance, leverage, key_person, competitive, accounting, regulatory, liquidity
 
 ## Weekly updates
@@ -34,7 +34,7 @@ The quant screen remains **Hold** (6/22 models, three weeks at signal); cheapnes
 27 Oct RNS: Helen Miles appointed CFO (joining 2027); Robert Allen interim CFO with immediate Board effect.
 Quant screen unchanged **Hold** (6/22 models, eight weeks at signal); other news is syndicated commentary on the CFO move and valuation.
 
-### 2026-12-02T13:07:37.809316+00:00
-30 Nov RNS: FY26 loss before tax now expected above £345m; H2 average daily net debt slightly above c.£800m; Board intends c.£500m equity raise in Q1 2027.
-Reset progress continues (SAHP grant signed, regions 25→12) but Open Market and partner deal timing have weakened; lender refinancing talks ongoing; NED Usman Nabi resigned same day.
-Quant screen flipped to Buy (8/22 models, week 1) on extreme P/B and oversold RSI; sources still flag FCF basis mismatch between filing and screen TTM.
+### 2026-12-02T16:46:05.438613+00:00
+30 Nov RNS: Board targets c.£500m equity in Q1 2027; FY26 loss before tax now expected above £345m guidance; H2 average daily net debt slightly above c.£800m.  
+12 Nov AGM remuneration faced ~37% opposition; 30 Nov NED Usman Nabi resigned; voting rights 318,405,003.  
+Quant screen now **Buy** (8/22, week 1); other headlines are syndicated commentary on the equity plan and share fall.

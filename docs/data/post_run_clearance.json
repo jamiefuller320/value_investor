@@ -3,9 +3,9 @@
   "last_run": {
     "schema_version": 1,
     "trigger": "post_run_review_email",
-    "evaluated_at": "2026-12-02T14:33:45.736067+00:00",
+    "evaluated_at": "2026-12-02T18:41:10.215519+00:00",
     "review_source": "output/post_run_review.md",
-    "fingerprint": "42fd4ffa5749c6ecb863",
+    "fingerprint": "dee39b6ee5af8bc4106f",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -13,40 +13,34 @@
       "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
     },
     "should_dispatch_engineering": false,
-    "lane_c_recommended": true,
-    "actions": [
-      {
-        "kind": "lane_c_note",
-        "detail": "Post-run plan lines lack open queue matches — after eng merges idle, run accelerated email_only (Lane C); do not re-compile verbatim plan"
-      }
-    ],
+    "lane_c_recommended": false,
+    "actions": [],
     "queue_before": {
-      "open_count": 0,
+      "open_count": 1,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
-      "candidate_count": 3,
+      "candidate_count": 4,
       "truncated_count": 0,
       "post_run_plan_beyond_cap": []
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Implement Investegate/LSE direct HTML+PDF body fetch for indexed RNS items, rejecting Google News redirect URLs and mis-attributed headlines before indexing",
-        "Wire Companies House document-api PDF download + text extraction when `filings_index` lists CH accounts but `filings_with_body` is zero",
-        "Add allowlisted company IR results-presentation PDF pipeline (post-results URLs from gap_fill_source_map / IR pages) into `filings/bodies/`",
-        "Backfill `CompanyMetrics.operating_cashflow` (and related cash-flow fields) from Yahoo cash-flow statements when annual JSON already contains OCF",
-        "Reconcile dedupe “fresh_memo” skips with rememo eligibility when ingest adds new bodies or filing_screen_mismatch is true (`rememo_eligible_count` was 0 while dedupe_skipped_count 394)"
+        "Shared Investegate/LSE direct fetch for indexed RNS items (replace Google News redirect URLs) with PDF/HTML body persistence into `filings/bodies/`",
+        "Companies House filed-accounts PDF download + text extract when `filings_index` has document-api URLs but body count is zero",
+        "Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF",
+        "Sector override map for non-screen GICS cases (e.g. plantation/agriculture off Consumer Defensive)"
       ],
       "terminal_only_titles": [
-        "Implement Investegate/LSE direct HTML+PDF body fetch for indexed RNS items, rejecting Google News redirect URLs and mis-attributed headlines before indexing",
-        "Add allowlisted company IR results-presentation PDF pipeline (post-results URLs from gap_fill_source_map / IR pages) into `filings/bodies/`",
-        "Reconcile dedupe “fresh_memo” skips with rememo eligibility when ingest adds new bodies or filing_screen_mismatch is true (`rememo_eligible_count` was 0 while dedupe_skipped_count 394)"
+        "Shared Investegate/LSE direct fetch for indexed RNS items (replace Google News redirect URLs) with PDF/HTML body persistence into `filings/bodies/`",
+        "Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF",
+        "Sector override map for non-screen GICS cases (e.g. plantation/agriculture off Consumer Defensive)"
       ]
     },
-    "compile_cap_drain_skipped": "no compile-cap / role-coherence backlog candidates remaining",
+    "compile_cap_drain_skipped": "priority engineering queue not empty",
     "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 0,
+      "open_count": 1,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
@@ -917,9 +911,9 @@
     {
       "schema_version": 1,
       "trigger": "post_run_review_email",
-      "evaluated_at": "2026-12-02T14:33:45.736067+00:00",
+      "evaluated_at": "2026-12-02T18:41:10.215519+00:00",
       "review_source": "output/post_run_review.md",
-      "fingerprint": "42fd4ffa5749c6ecb863",
+      "fingerprint": "dee39b6ee5af8bc4106f",
       "skipped": false,
       "skip_reason": null,
       "applied": true,
@@ -927,40 +921,34 @@
         "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
       },
       "should_dispatch_engineering": false,
-      "lane_c_recommended": true,
-      "actions": [
-        {
-          "kind": "lane_c_note",
-          "detail": "Post-run plan lines lack open queue matches — after eng merges idle, run accelerated email_only (Lane C); do not re-compile verbatim plan"
-        }
-      ],
+      "lane_c_recommended": false,
+      "actions": [],
       "queue_before": {
-        "open_count": 0,
+        "open_count": 1,
         "pr_open_count": 0
       },
       "compile_cap_audit": {
-        "candidate_count": 3,
+        "candidate_count": 4,
         "truncated_count": 0,
         "post_run_plan_beyond_cap": []
       },
       "plan_alignment": {
         "unlinked_plan_titles": [
-          "Implement Investegate/LSE direct HTML+PDF body fetch for indexed RNS items, rejecting Google News redirect URLs and mis-attributed headlines before indexing",
-          "Wire Companies House document-api PDF download + text extraction when `filings_index` lists CH accounts but `filings_with_body` is zero",
-          "Add allowlisted company IR results-presentation PDF pipeline (post-results URLs from gap_fill_source_map / IR pages) into `filings/bodies/`",
-          "Backfill `CompanyMetrics.operating_cashflow` (and related cash-flow fields) from Yahoo cash-flow statements when annual JSON already contains OCF",
-          "Reconcile dedupe “fresh_memo” skips with rememo eligibility when ingest adds new bodies or filing_screen_mismatch is true (`rememo_eligible_count` was 0 while dedupe_skipped_count 394)"
+          "Shared Investegate/LSE direct fetch for indexed RNS items (replace Google News redirect URLs) with PDF/HTML body persistence into `filings/bodies/`",
+          "Companies House filed-accounts PDF download + text extract when `filings_index` has document-api URLs but body count is zero",
+          "Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF",
+          "Sector override map for non-screen GICS cases (e.g. plantation/agriculture off Consumer Defensive)"
         ],
         "terminal_only_titles": [
-          "Implement Investegate/LSE direct HTML+PDF body fetch for indexed RNS items, rejecting Google News redirect URLs and mis-attributed headlines before indexing",
-          "Add allowlisted company IR results-presentation PDF pipeline (post-results URLs from gap_fill_source_map / IR pages) into `filings/bodies/`",
-          "Reconcile dedupe “fresh_memo” skips with rememo eligibility when ingest adds new bodies or filing_screen_mismatch is true (`rememo_eligible_count` was 0 while dedupe_skipped_count 394)"
+          "Shared Investegate/LSE direct fetch for indexed RNS items (replace Google News redirect URLs) with PDF/HTML body persistence into `filings/bodies/`",
+          "Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF",
+          "Sector override map for non-screen GICS cases (e.g. plantation/agriculture off Consumer Defensive)"
         ]
       },
-      "compile_cap_drain_skipped": "no compile-cap / role-coherence backlog candidates remaining",
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
       "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
       "queue_after": {
-        "open_count": 0,
+        "open_count": 1,
         "pr_open_count": 0
       },
       "tasks_added_estimate": 0,

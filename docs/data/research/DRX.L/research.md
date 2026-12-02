@@ -1,6 +1,6 @@
 # Drax Group plc (DRX.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T13:08:40.592280+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T16:47:09.510064+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: pass
 Risk: medium
-Confidence: 0.63
-Rationale: Research still confirms avoid: screen FCF/liquidity mismatch persists despite Nov CMD EBITDA uplift, BSIF bridge repayment and €1bn refinancing; higher 2.5× leverage target adds growth debt optionality only.
+Confidence: 0.59
+Rationale: CMD trading upgrades soften near-term earnings risk but research still confirms avoid: persistent FCF/dividend-cover mismatch, weak liquidity and elevated leverage limits outweigh optionality.
 RiskTags: regulatory, cyclical, leverage, competitive, accounting, liquidity
 
 ## Weekly updates
@@ -34,7 +34,7 @@ Quant screen is back to **avoid** (deteriorating); FCF mismatch, weak liquidity 
 3 Nov RNS: Brookfield/Radiant GW-scale AI data centre at Drax Power Station—Phase 1 up to 100MW targets Q1 2028, conditional on planning, regulatory consents, tenant and FID.  
 Oct–Nov routine BSIF Rule 19.6(b), voting rights and share issues only; no new results.
 
-### 2026-12-02T13:08:40.592280+00:00
-23 Nov RNS: trading update and CMD guide FY2026 Adj. EBITDA well above consensus; €1bn bond and term loan repaid BSIF bridge; medium-term targets raised; leverage target ~2.5×; buybacks paused.  
-20 Nov Bluefield Services acquisition; quant screen still **avoid** with unchanged FCF mismatch and weak liquidity.  
-Dec routine voting-rights and equity issues only.
+### 2026-12-02T16:47:09.510064+00:00
+23 Nov RNS: trading update and CMD lift 2026 Adj. EBITDA well above consensus; €1bn notes and £0.3bn term loan repaid BSIF bridge; long-term leverage target moves to ~2.5x net debt/EBITDA.  
+20 Nov: Bluefield Services acquisition (£9.15m); FID on c.130MW solar under 15-year CfDs.  
+Quant screen still **avoid**; FCF/dividend-cover mismatch and weak liquidity unchanged on the snapshot; Dec routine equity and PDMR only.

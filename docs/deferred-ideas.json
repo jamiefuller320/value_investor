@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T18:39:36+00:00",
+  "updated_at": "2026-12-02T18:55:33+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -17581,9 +17581,11 @@
         "t212",
         "demo"
       ],
-      "status": "open",
+      "status": "done",
       "source": "plan step 5.1 strategy-book demo mirror",
-      "added_at": "2026-11-11T10:46:07+00:00"
+      "added_at": "2026-11-11T10:46:07+00:00",
+      "updated_at": "2026-12-02T09:13:35+00:00",
+      "status_note": "Shipped on cursor/demo-mirror-precision-late-entries-5ced: buys are sized to the expected decimals first, and a precision rejection steps down (to 0 decimals, i.e. whole shares) within the same run, up to 3 resends, with a learned per-instrument cap. A quantity that floors to zero is not sent (quantity_below_precision)."
     },
     {
       "id": "L711",
@@ -18424,6 +18426,23 @@
       "id": "L737",
       "category": "later",
       "section": "ops",
+      "title": "Skip demo orders the practice-account cash cannot cover",
+      "summary": "The demo mirror now stores account_cash (availableToTrade) before sending and warns 'Strategy book demo cash short' after insufficient-funds rejections. It still POSTs orders it cannot afford. A pre-send check could mark them not_mirrored/insufficient_funds without a POST and keep exits first.",
+      "revisit_when": "If 'Strategy book demo cash short' fires again within 4 weeks after the owner tops up the practice account",
+      "tags": [
+        "strategy-book",
+        "t212",
+        "demo",
+        "cash"
+      ],
+      "status": "open",
+      "source": "demo mirror precision / late-entry investigation 2026-12-02",
+      "added_at": "2026-12-02T09:13:35+00:00"
+    },
+    {
+      "id": "L738",
+      "category": "later",
+      "section": "ops",
       "title": "Re-seed the strategy book's open positions into a new demo period",
       "summary": "After a practice-account reset the new demo period mirrors only entries filled after the reset, so the demo account holds a subset of the book until old episodes close. A one-off seeded buy of the open primary positions (tagged timing seed, kept out of on-time and catch-up slippage) would make the demo hold what the book holds sooner. Not done in v0 because seeded buys are not book fills and would blur the execution measurement.",
       "revisit_when": "Period 2 has at least 20 closed on-time entries and the owner wants the demo account to hold the full book again",
@@ -18435,7 +18454,7 @@
       ],
       "status": "open",
       "source": "cursor/demo-mirror-epoch-reset-5ced (2026-12-02 practice-account reset)",
-      "added_at": "2026-12-02T18:39:36+00:00"
+      "added_at": "2026-12-02T18:55:33+00:00"
     }
   ],
   "fragments": [

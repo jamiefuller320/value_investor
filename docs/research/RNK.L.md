@@ -1,6 +1,6 @@
 # The Rank Group Plc (RNK.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T13:49:52.830276+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T17:39:16.559094+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research is neutral on the buy signal—no new filings since October, while quantified MGD headwinds and FCF-basis/liquidity overlays still cap conviction.
+Rationale: Screen buy fits valuation and filing-aligned FCF, but ~£9m pa MGD, weak liquidity and unresolved management vs statutory FCF weaken full confirmation of the signal.
 RiskTags: regulatory, cyclical, governance, competitive, leverage, accounting, liquidity
 
 ## Weekly updates
@@ -39,7 +39,7 @@ Budget/MGD speculation still weighs on sentiment; screen FCF-basis and liquidity
 Press tied a ~3% share fall to the Budget disclosure; quant screen remains **buy** with neutral timing and unchanged FCF-basis overlay.  
 No trading RNS since 15 Oct Q1; interim Budget commentary due 28 Jan 2027.
 
-### 2026-12-02T13:49:52.830276+00:00
-No new articles in the 2 Dec news batch since the 8 Nov refresh; latest RNS in the filing set remains the 29 Oct Autumn Budget MGD impact.  
-Quant screen is **buy** (2 Dec) with neutral timing; FCF-basis mismatch and weak-liquidity overlays are unchanged.  
-No trading or results RNS after the 15 Oct Q1 update in supplied sources.
+### 2026-12-02T17:39:16.559094+00:00
+Since 8 Nov the news batch is empty; no new RNS, press or filings in scope.  
+Quant screen **buy** (7/22, new 1w, deteriorating); neutral timing; FCF filing vs company-adjusted divergence unchanged.  
+Oct MGD guidance (~£9m pa) and in-line current-year LFL operating profit view unchanged.

@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 17 · Updated 2026-12-02T12:33:53.482278+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-02T16:07:50.745518+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Filing-aligned FCF still supports the strong buy screen, but no new filings and thin post-AGM news leave governance dissent as the cap on full confirmation.
+Rationale: Filing-aligned FCF still supports the strong buy screen; no new filings since 19 Nov AGM dissent, so research confirms metrics but holds accumulate on governance overlay.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -89,7 +89,7 @@ Quantitative screen is **strong buy** again (18/22 models, 2 weeks, stable), up 
 19 Nov RNS (AGM): FY26 final dividend and ordinary resolutions approved; special resolution 18 failed; material dissent on several items (consultation promised).  
 News since 15 Nov is thin (Yahoo stubs, third-party Kalkine only); no trading RNS since 16 Sep audited FY26 beyond the AGM filing.
 
-### 2026-12-02T12:33:53.482278+00:00
-Strong buy screen unchanged (18/22 models, three weeks, stable); filing-aligned FCF ~£341m is unchanged.  
-No company RNS since the 19 Nov AGM; news since 29 Nov is third-party Kalkine only (dividend/output commentary).  
-19 Nov AGM dissent, failed special resolution 18 and promised consultation remain the live governance overlay.
+### 2026-12-02T16:07:50.745518+00:00
+Strong buy screen stable (18/22 models, 3 weeks, stable); filing-aligned FCF ~£341m unchanged.  
+No company RNS since the 19 Nov AGM; news since 29 Nov is one third-party Simply Wall St piece (30 Nov) only.  
+19 Nov governance overlay (failed special resolution 18, material dissent) is unchanged context.

@@ -1,6 +1,6 @@
 # Inchcape plc (INCH.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T13:06:21.804346+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T16:42:55.379167+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Buy screen still fits cheap P/E and yield, but Q3 Australia margin guide and unresolved statutory vs adjusted EPS/FCF gaps stop research fully confirming the screen.
+Confidence: 0.69
+Rationale: Buy still reflects cheapness, but weaker screen momentum and unchanged post-Q3 guidance leave statutory/adjusted EPS and FCF gaps unresolved, so research stays accumulate not a full buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, accounting, regulatory
 
 ## Weekly updates
@@ -34,7 +34,7 @@ No trading update or guidance change; H1 2026, £250m buyback and FY26 >10% adju
 Quant screen remains **strong buy** (10/22, stable 2w); statutory vs adjusted EPS and FCF-basis overlays unchanged.  
 Since 7 Oct: routine buyback RNS; latest news batch is LSE/Yahoo quote pages only (no material company news).
 
-### 2026-12-02T13:06:21.804346+00:00
-Since 25 Oct: no trading update or guidance change; RNS is buyback transactions, voting-rights notices, a 19 Nov “In the Driving Seat” webinar, and routine PDMR/holdings disclosures.  
-Quant screen is **buy** (10/22, composite ~69%), down from strong buy, with deteriorating trend and unchanged statutory vs adjusted EPS and FCF-basis overlays (adjusted signal **hold**).  
-Oct Q3 (Australia margin ~5.5%, ~c.10% adjusted EPS, buyback progress) remains the research anchor; news is largely syndicated commentary.
+### 2026-12-02T16:42:55.379167+00:00
+Quant screen is **buy** (10/22), down from strong buy with deteriorating trend; statutory vs adjusted EPS and FCF-basis hold overlays are unchanged.  
+Since 25 Oct there has been no trading update—only routine buyback and voting-rights RNS, a 19 Nov investor webinar, and syndicated press.  
+Q3 FY26 ~5.5% margin / Australia headwinds and £250m buyback execution remain the operating anchor.

@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 9 · Updated 2026-12-02T12:33:04.090841+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-02T16:07:04.034909+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Filing-backed FCF and yield still support the buy screen; since 29 Nov only routine voting-rights RNS—EPS basis divergence and governance/leverage watches persist.
+Rationale: Filing-backed FCF and yield still underpin the buy screen; since redomiciliation the filing set is quiet but statutory vs adjusted EPS divergence and Jersey governance remain on watch.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -49,7 +49,7 @@ Buy screen unchanged on filing-backed FCF and yield (11 weeks, accumulate timing
 Press (25 Nov) cites indicative FTSE 100 removal at the quarterly review; that is not corroborated in the supplied filing bodies.  
 Buy screen unchanged on filing-backed FCF and yield (13 weeks, neutral timing); statutory vs adjusted EPS divergence warnings persist.
 
-### 2026-12-02T12:33:04.090841+00:00
-No new trading statements, accounts, or material RNS since the 29 Nov refresh—only routine Total Voting Rights (1 Dec).
-Post-29 Nov news is a Yahoo quote page only; no corroborated new headlines in the supplied set.
+### 2026-12-02T16:07:04.034909+00:00
+No new trading statements, accounts, or material RNS since the 29 Nov refresh—only routine Total Voting Rights (1 Dec) in the filing set.  
+News since 29 Nov is a Yahoo Finance UK quote page only; no corroborated new headlines in the supplied sources.  
 Buy screen unchanged on filing-backed FCF and yield (14 weeks, neutral timing); statutory vs adjusted EPS divergence warnings persist.

@@ -1,6 +1,6 @@
 # Tesco PLC (TSCO.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T14:05:55.461902+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T18:01:25.313218+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.74
-Rationale: 2 Dec buyback continuation RNS and neutral screen timing (RSI ~50) align with hold, but FY guidance is unchanged since the October interim and leverage or litigation risks remain unresolved.
+Confidence: 0.71
+Rationale: Thin post-8 Nov flow leaves the Oct CE exit and buyback narrative intact, but leverage, litigation and absent new filings keep research neutral on the persistent hold screen.
 RiskTags: competitive, regulatory, cyclical, pension, litigation, leverage
 
 ## Weekly updates
@@ -34,7 +34,7 @@ News flow is price/commentary-led; screen remains hold with RSI ~72 (overbought 
 Since late October, flow is mostly commentary (momentum, analyst targets, household energy squeeze); FY profit guidance is unchanged vs the 8 Oct interim.  
 Screen remains hold; RSI ~68 with neutral timing (still extended above the 200-day MA).
 
-### 2026-12-02T14:05:55.461902+00:00
-2 Dec RNS: fourth £200m buyback tranche after ~£750m repurchased to 27 Nov, within the £950m programme cap; no new trading or profit guidance.  
-News since 8 Nov is commentary-led (energy-cost squeeze, OpenClimat supplier data, buyback execution); Czech/Slovak sale terms unchanged.  
-Screen hold with neutral timing: RSI ~50 vs ~68 last update; price still modestly above the 200-day MA (~12%).
+### 2026-12-02T18:01:25.313218+00:00
+Since the 8 Nov memo there is no new Tesco RNS; FY profit guidance is unchanged versus the 8 Oct interim.
+Third-party items report continued £950m buyback purchases (~545p); otherwise flow is share-price and analyst commentary.
+13 Nov OpenClimat supplier-emissions coverage and energy-bill commentary lack P&L quantification in the supplied pack.

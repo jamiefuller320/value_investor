@@ -1,6 +1,6 @@
 # Shawbrook Group PLC (SHAW.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T11:44:56.774164+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T14:59:44.202559+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: 26 Nov RMBS is routine funding; buy-screen cheapness still fits the Q3 RNS, but statutory vs underlying EPS and banking leverage/FCF screen limits are unchanged.
+Rationale: Q3 RNS remains latest trading view; buy cheapness intact at P/E ~7.4, while statutory vs adjusted EPS and banking FCF/health screen limits still cap conviction versus the screen signal.
 RiskTags: regulatory, cyclical, leverage, competitive
 
 ## Weekly updates
@@ -39,7 +39,7 @@ No new Shawbrook RNS or filings since the 12 Nov Q3 2026 trading update; the lat
 Buy screen still stable (tenth week at buy); P/E ~7.4, composite ~69%, timing neutral—slightly better on price metrics vs 15 Nov.  
 News since 15 Nov is mostly unrelated “Shaw” hits plus a third-party SHAW quote page; nothing that changes the filing-based view.
 
-### 2026-12-02T11:44:56.774164+00:00
-26 Nov RMBS (Ealbrook 2026-1, c.£360m notes) is routine originate-to-distribute funding; latest operating disclosure remains the 12 Nov Q3 2026 trading update.  
-Buy screen still stable (twelfth week at buy); P/E ~7.4, composite ~69%, timing neutral—unchanged vs 25 Nov.  
-News since 25 Nov is the RMBS RNS syndication only; it does not alter the filing-based growth or capital view.
+### 2026-12-02T14:59:44.202559+00:00
+No trading RNS since 12 Nov Q3; new 26 Nov Ealbrook RMBS (~£360m) is routine securitisation for capital release, not a guidance change.  
+Buy screen stable (twelfth week at buy); P/E ~7.4, composite ~70%, timing neutral—modest composite lift vs 25 Nov.  
+News since 25 Nov is one REG RMBS headline aligned with that filing; nothing that alters the Q3 filing view.
