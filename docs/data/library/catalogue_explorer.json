@@ -8911,28 +8911,10 @@
     "VINOL_EQ",
     "VINL_EQ",
     "VLEL_EQ",
-    "VLGL_EQ"
+    "VLGL_EQ",
+    "VNETL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TRIGl_EQ",
-      "venue": "LSE",
-      "yahoo": "TRIG.L",
-      "isin": "GG00BBHX2H91",
-      "name": "TRIG",
-      "seconds": 0.669,
-      "outcome": "miss",
-      "at": "2026-12-02T06:41:45.462232+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.75,
-        "seconds": 0.669
-      },
-      "screen_seconds": 0.669,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "TRLSl_EQ",
       "venue": "LSE",
@@ -9673,6 +9655,25 @@
       },
       "screen_seconds": 0.689,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VNETl_EQ",
+      "venue": "LSE",
+      "yahoo": "VNET.L",
+      "isin": "GB00B13YVN56",
+      "name": "VNET",
+      "seconds": 0.818,
+      "outcome": "miss",
+      "at": "2026-12-02T06:51:09.220878+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.818
+      },
+      "screen_seconds": 0.818,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102851,43 +102852,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:50:36.508615+00:00"
+    },
+    {
+      "t212_ticker": "VNETl_EQ",
+      "yahoo": "VNET.L",
+      "name": "VNET",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:51:09.220878+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VLGl_EQ",
+    "t212_ticker": "VNETl_EQ",
     "venue": "LSE",
-    "yahoo": "VLG.L",
-    "isin": "GB00BFPM8908",
-    "name": "VLG",
-    "seconds": 0.689,
+    "yahoo": "VNET.L",
+    "isin": "GB00B13YVN56",
+    "name": "VNET",
+    "seconds": 0.818,
     "outcome": "miss",
-    "at": "2026-12-02T06:50:53.420106+00:00",
+    "at": "2026-12-02T06:51:09.220878+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.689
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.818
     },
-    "screen_seconds": 0.689,
-    "signal": "hold"
+    "screen_seconds": 0.818,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VNETl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:51:01.772797+00:00",
+  "updated_at": "2026-12-02T06:51:09.220878+00:00",
   "totals": {
-    "screened": 8910,
+    "screened": 8911,
     "signals": {
-      "buy": 2283,
+      "buy": 2284,
       "avoid": 1883,
       "hold": 1689,
       "insufficient_data": 3013,
       "strong_buy": 42
     },
-    "signals_n": 8910,
-    "screen_seconds_sum": 136495.68500000087,
-    "screen_seconds_n": 8910,
+    "signals_n": 8911,
+    "screen_seconds_sum": 136496.50300000087,
+    "screen_seconds_n": 8911,
     "outcomes": {
-      "miss": 5090,
+      "miss": 5091,
       "saved": 3820
     }
   },
