@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T07:53:34.026347+00:00",
+  "generated_at": "2026-12-02T02:42:16.779921+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-11-29",
   "counts": {
     "new_info": 6,
-    "unacked": 31,
+    "unacked": 32,
     "acked": 36,
     "automated": 21,
-    "human": 73
+    "human": 74
   },
   "tasks": [
     {
@@ -29,11 +29,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "4 attention-parked eng tasks",
-        "updated_at": "2026-12-01T07:51:30.316132+00:00",
+        "updated_at": "2026-12-02T02:38:37.612503+00:00",
         "fingerprint": "b982fc30f3763cf3",
         "bullets": [
           "Parked tasks: 5 (attention ~4)",
-          "Queue-clearing pause active: False — evaluated 2026-12-01T07:51:30.316132+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-02T02:38:37.612503+00:00",
           "Traffic pause active: False",
           "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
@@ -74,7 +74,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-01T07:51:09.986671+00:00",
+        "updated_at": "2026-12-02T02:38:23.672832+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -115,10 +115,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-11-30T20:08:09.589214+00:00",
-        "fingerprint": "7346cc6b9e2af31b",
+        "updated_at": "2026-12-01T10:36:47.327423+00:00",
+        "fingerprint": "c88e495066aee9eb",
         "bullets": [
-          "Occasions logged: 430",
+          "Occasions logged: 433",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -400,6 +400,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "4c00cc22dcbdd251",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-memo-grok47-comparison-blind-review",
+      "title": "Rate the grok-4.7 memo comparison calibration sample",
+      "summary": "L701 (owner, 2026-12-01): composer-2.5 against grok-4.7 on the same 12 names frozen on 2026-11-10, rule v2 unchanged (at least 10 of 12 complete, grok-4.7 preferred on at least 8 and composer-2.5 on at most 3, calibration sample of at least 4). The grok-4.6 runs are separate. When ops shows 'Grok-4.7 memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_grok47/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_grok47. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/memo-model-comparison.md",
+      "doc_anchor": "grok-47-comparison-l701",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#grok-47-comparison-l701",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "5e9d47fd06a8004f",
         "bullets": [],
         "source_keys": []
       },
@@ -1068,7 +1099,7 @@
     {
       "id": "monthly-strategy-book-memo-spend-review",
       "title": "Review strategy-book memo spend vs use (every 4 weeks)",
-      "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
+      "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). On this same 2026-12-08 review, decide the temporary admitted body-lag rememo cap of 10 (a cross-market total; each market stays weekday 3, catch-up at most 5). It does not stay raised by default: keep 10 or restore the cap of 3. Ops-monitor flags deferred trigger N281 that day. This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
       "automated": false,
       "cadence": "monthly",
       "section_id": "monthly",
@@ -1192,7 +1223,7 @@
     {
       "id": "weekday-ingest-post-run-authorise",
       "title": "Authorise ingest review items outside the safe lanes",
-      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap). Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). Until the 2026-12-08 review, a cross-market total of 10 is within the temporary cap and is not left for authorisation; a total above 10 is still this kind. That review keeps 10 or restores 3. It does not stay raised by default. Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
       "automated": false,
       "cadence": "weekday",
       "section_id": "weekday",
@@ -1549,7 +1580,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-01T06:10:42.966215+00:00",
+        "updated_at": "2026-12-01T18:37:14.848107+00:00",
         "fingerprint": "445acb0f9a3f9032",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=33",
