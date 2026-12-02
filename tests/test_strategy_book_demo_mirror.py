@@ -6,7 +6,7 @@ HTTP is mocked. No test opens a network connection.
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -15,14 +15,19 @@ from value_investor.strategy_book_demo_mirror import (
     CATCHUP_ATTEMPT_LIMIT,
     DEMO_KEY_ENV,
     DEMO_SECRET_ENV,
+    MISSED_ENTRY_CHECK_FROM,
     NEAR_CLOSE_SLOTS_UTC,
     NEAR_CLOSE_UNSLOTTED_MARKETS,
     ORDER_CAP,
+    PRECISION_RETRY_LIMIT,
+    TITLE_CASH_SHORT,
     TITLE_CATCHUP_WAITING,
     TITLE_FX_REJECTED,
     TITLE_MISMATCH,
+    TITLE_MISSED_ENTRY,
     TITLE_NOT_CONFIGURED,
     TITLE_ORDERS_PLACED,
+    TITLE_PRECISION,
     TITLE_SLIPPAGE,
     TITLE_STUCK,
     DemoMirrorSafetyError,
@@ -43,8 +48,10 @@ from value_investor.strategy_book_demo_mirror import (
     fx_conversion,
     fx_fee,
     ingest_statement,
+    learned_precision,
     main,
     note_delistings,
+    predicted_quantity_decimals,
     reconcile,
     run_mirror,
     send_window,
@@ -456,7 +463,7 @@ def test_strategy_book_demo_idempotent_rerun_and_submitting_checkpoint(tmp_path:
     sell = next(row for row in fake.placed if row["quantity"] < 0)
     assert buy["timeValidity"] == "GOOD_TILL_CANCEL"
     assert buy["ticker"] == "FOURl_EQ"
-    assert buy["quantity"] == 2.4594
+    assert buy["quantity"] == 2.459
     assert buy["limitPrice"] == 4187.98
     assert sell["limitPrice"] == 100.3
     assert sell["quantity"] == -2.5
@@ -546,7 +553,7 @@ def test_strategy_book_demo_submit_unknown_is_resent_only_without_any_trace(
     assert fake.calls == 3
     orders = {row["t212_ticker"]: row for row in store["orders"]}
     assert orders["FOURl_EQ"]["status"] == "placed"
-    assert orders["FOURl_EQ"]["quantity"] == 2.4594
+    assert orders["FOURl_EQ"]["quantity"] == 2.459
     assert orders["PHTMl_EQ"]["status"] == "submit_unknown"
     assert fake.placed[-1]["ticker"] == "FOURl_EQ"
 
@@ -563,7 +570,7 @@ def test_strategy_book_demo_submit_unknown_adopts_a_pending_order(tmp_path: Path
             "id": 501,
             "ticker": "FOURl_EQ",
             "side": "BUY",
-            "quantity": 2.4594,
+            "quantity": 2.459,
             "limitPrice": 4187.98,
             "status": "NEW",
         }
@@ -583,11 +590,18 @@ def test_strategy_book_demo_submit_unknown_adopts_a_pending_order(tmp_path: Path
     assert orders["PHTMl_EQ"]["broker_order_id"] == 502
 
 
-def _precision_gate(allowed: int):
+def _sent_decimals(quantity: object) -> int:
+    number = abs(float(quantity))  # type: ignore[arg-type]
+    if number.is_integer():
+        return 0
+    return len(repr(number).split(".", 1)[1])
+
+
+def _precision_gate(allowed: int, reported: int | None = None):
+    """Refuse more than ``allowed`` decimals, quoting ``reported`` (default ``allowed``)."""
+
     def on_place(body: dict) -> None:
-        text = repr(abs(float(body["quantity"])))
-        decimals = len(text.split(".", 1)[1]) if "." in text else 0
-        if decimals > allowed:
+        if _sent_decimals(body["quantity"]) > allowed:
             raise DemoOrderRejected(
                 400,
                 json.dumps(
@@ -595,7 +609,7 @@ def _precision_gate(allowed: int):
                         "type": "/api-errors/quantity-precision-mismatch",
                         "title": "Error while placing the order",
                         "status": 400,
-                        "detail": f"invalid quantity precision {allowed}",
+                        "detail": f"invalid quantity precision {allowed if reported is None else reported}",
                     }
                 ),
             )
@@ -603,32 +617,297 @@ def _precision_gate(allowed: int):
     return on_place
 
 
-def test_strategy_book_demo_precision_rejection_retries_once_floored(tmp_path: Path) -> None:
+class _CountingTransport(FakeTransport):
+    """Counts every POST, including the ones the precision gate refuses."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.posted: list[dict] = []
+
+    def place_limit(self, body: dict) -> dict:
+        self.posted.append(dict(body))
+        return super().place_limit(body)
+
+    def place_market(self, body: dict) -> dict:
+        self.posted.append(dict(body))
+        return super().place_market(body)
+
+
+def _four_posts(fake: _CountingTransport) -> list[float]:
+    return [row["quantity"] for row in fake.posted if row["ticker"] == "FOURl_EQ"]
+
+
+@pytest.mark.parametrize(
+    ("price", "currency", "allowed"),
+    [
+        (4066.0, "GBX", 3),  # FOUR.L, broker said 3
+        (100.39, "GBX", 2),  # MEGP.L, broker said 2
+        (99.05, "GBX", 1),  # PAF.L, broker said 1
+        (62.4, "GBX", 1),  # ITV.L, broker said 1
+        (26.27, "USD", 3),  # NWSA, broker said 3
+        (100.05, "USD", 3),  # NEM, broker said 3 at its live price
+        (434.0, "USD", 4),  # CMI, 4 decimals accepted
+        (17.21, "EUR", 3),  # UMI.BR, broker said 3
+        (12010.0, "GBX", 4),  # BGEO.L, 4 decimals accepted
+    ],
+)
+def test_strategy_book_demo_predicted_decimals_never_exceed_the_broker(
+    price: float, currency: str, allowed: int
+) -> None:
+    predicted = predicted_quantity_decimals(price, currency)
+    assert predicted is not None
+    assert allowed - 1 <= predicted <= allowed
+    assert predicted_quantity_decimals(None, "GBX") is None
+
+
+def test_strategy_book_demo_buy_is_sized_to_the_expected_decimals_first_time(
+    tmp_path: Path,
+) -> None:
     _world(tmp_path)
     _seed_exit_shares(tmp_path)
-    fake = FakeTransport()
+    fake = _CountingTransport()
     fake.on_place = _precision_gate(3)
     store = _run(tmp_path, fake)
-    orders = {row["t212_ticker"]: row for row in store["orders"]}
-    four = orders["FOURl_EQ"]
+    four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
     assert four["status"] == "placed"
+    assert _four_posts(fake) == [2.459]
     assert four["quantity"] == 2.459
-    assert four["quantity_requested"] == 2.4594
-    assert four["precision_retried"] is True
-    assert [row["quantity"] for row in fake.placed if row["ticker"] == "FOURl_EQ"] == [2.459]
+    assert four["quantity_sized"] == 2.4594
+    assert four["quantity_decimals"] == 3
+    assert "precision_retried" not in four
     assert _by_ticker(store["plans"])["FOUR.L"]["quantity"] == 2.459
-    assert orders["PHTMl_EQ"]["status"] == "placed"
+    sell = next(row for row in fake.posted if row["ticker"] == "PHTMl_EQ")
+    assert sell["quantity"] == -2.5
 
+
+def test_strategy_book_demo_precision_steps_down_until_accepted_and_learns(
+    tmp_path: Path,
+) -> None:
+    _world(tmp_path)
+    fake = _CountingTransport()
+    # The broker quotes 3 but only takes 1 decimal: each resend drops one more.
+    fake.on_place = _precision_gate(1, reported=3)
+    store = _run(tmp_path, fake)
+    four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
+    assert _four_posts(fake) == [2.459, 2.45, 2.4]
+    assert four["status"] == "placed"
+    assert four["quantity"] == 2.4
+    assert four["quantity_requested"] == 2.459
+    assert four["precision_retried"] is True
+    assert four["precision_rejections"] == 2
+    assert four["quantity_decimals"] == 1
+    assert store["quantity_precision"]["FOURl_EQ"]["decimals"] == 1
+    saved = json.loads(
+        (tmp_path / "docs/data/strategy_book_demo_ledger.json").read_text(encoding="utf-8")
+    )
+    assert saved["quantity_precision"]["FOURl_EQ"]["decimals"] == 1
+    rows = [row for row in findings_from_ledger(store) if row["title"] == TITLE_PRECISION]
+    assert len(rows) == 1 and rows[0]["severity"] == "warn"
+    assert rows[0]["auto_fixable"] is False and "FOUR.L" in rows[0]["summary"]
+
+    whole = tmp_path / "whole"
+    _world(whole)
+    fake = _CountingTransport()
     fake.on_place = _precision_gate(0)
-    tight = tmp_path / "tight"
-    _world(tight)
-    store = _run(tight, fake)
+    store = _run(whole, fake)
+    four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
+    assert _four_posts(fake) == [2.459, 2]
+    assert four["status"] == "placed"
+    assert four["quantity"] == 2.0
+
+
+def test_strategy_book_demo_precision_step_down_is_bounded(tmp_path: Path) -> None:
+    _world(tmp_path)
+    fake = _CountingTransport()
+    fake.on_place = _precision_gate(-1, reported=4)
+    store = _run(tmp_path, fake)
+    four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
+    assert _four_posts(fake) == [2.459, 2.45, 2.4, 2]
+    assert len(_four_posts(fake)) == PRECISION_RETRY_LIMIT + 1
+    assert four["status"] == "rejected"
+    assert four["rejection_reason"] == "quantity_precision"
+    assert four["precision_rejections"] == PRECISION_RETRY_LIMIT + 1
+    posts = len(fake.posted)
+    _run(tmp_path, fake)
+    assert len(fake.posted) == posts
+
+
+def test_strategy_book_demo_learned_precision_sizes_the_next_order(tmp_path: Path) -> None:
+    _world(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        {
+            "orders": [],
+            "plans": [],
+            "fills": [],
+            "ledger": [],
+            "quantity_precision": {"FOURl_EQ": {"decimals": 1}},
+        },
+    )
+    fake = _CountingTransport()
+    fake.on_place = _precision_gate(1)
+    store = _run(tmp_path, fake)
+    assert _four_posts(fake) == [2.4]
+    four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
+    assert four["quantity_decimals"] == 1
+    assert "precision_retried" not in four
+
+
+def test_strategy_book_demo_catchup_uses_learned_precision(tmp_path: Path) -> None:
+    _overlay(tmp_path, [_hit("FOUR.L")])
+    _chart(tmp_path, "FOUR.L", 4100.0, last="2026-11-11")
+    _observe(tmp_path, [], [_open_episode()])
+    detail = json.dumps(
+        {
+            "type": "/api-errors/quantity-precision-mismatch",
+            "detail": "invalid quantity precision 2",
+        }
+    )
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        {
+            "orders": [
+                {
+                    "client_order_ref": "sbdemo:ftse350:FOUR.L:primary:2026-11-03:entry",
+                    "leg": "entry",
+                    "ticker": "FOUR.L",
+                    "t212_ticker": "FOURl_EQ",
+                    "status": "placed",
+                    "precision_detail": detail,
+                }
+            ],
+            "plans": [],
+            "fills": [],
+            "ledger": [],
+        },
+    )
+    fake = _CountingTransport()
+    fake.on_place = _precision_gate(2)
+    store = _run(tmp_path, fake, CATCH_NOW)
+    assert fake.market_orders == [{"ticker": "FOURl_EQ", "quantity": 2.43}]
+    order = next(row for row in store["orders"] if row["leg"] == "entry_catchup")
+    assert order["quantity_decimals"] == 2
+    assert order["quantity_sized"] == 2.439
+    assert store["quantity_precision"]["FOURl_EQ"]["decimals"] == 2
+
+
+def _big_world(root: Path) -> None:
+    _overlay(root, [_hit("BIG.L", "BIGl_EQ")])
+    _chart(root, "BIG.L", 30000.0)
+    _observe(root, [_pending("BIG.L")])
+
+
+def test_strategy_book_demo_quantity_that_floors_to_zero_is_not_sent(tmp_path: Path) -> None:
+    _big_world(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        {
+            "orders": [],
+            "plans": [],
+            "fills": [],
+            "ledger": [],
+            "quantity_precision": {"BIGl_EQ": {"decimals": 0}},
+        },
+    )
+    fake = _CountingTransport()
+    store = _run(tmp_path, fake)
+    assert fake.posted == []
+    plan = _by_ticker(store["plans"])["BIG.L"]
+    assert plan["action"] == "not_mirrored"
+    assert plan["reason"] == "quantity_below_precision"
+    assert plan["quantity_decimals"] == 0
+    rows = [row for row in findings_from_ledger(store) if row["title"] == TITLE_PRECISION]
+    assert len(rows) == 1 and "BIG.L" in rows[0]["summary"]
+    assert "floor the quantity to zero" in rows[0]["summary"]
+
+
+def test_strategy_book_demo_step_down_to_zero_is_a_named_rejection(tmp_path: Path) -> None:
+    _big_world(tmp_path)
+    fake = _CountingTransport()
+    fake.on_place = _precision_gate(0)
+    store = _run(tmp_path, fake)
+    assert [row["quantity"] for row in fake.posted] == [0.3333]
+    order = {row["t212_ticker"]: row for row in store["orders"]}["BIGl_EQ"]
+    assert order["status"] == "rejected"
+    assert order["rejection_reason"] == "quantity_below_precision"
+    assert store["quantity_precision"]["BIGl_EQ"]["decimals"] == 0
+    plan = _by_ticker(store["plans"])["BIG.L"]
+    assert plan["action"] == "rejected"
+    assert plan["rejection_reason"] == "quantity_below_precision"
+
+
+def test_strategy_book_demo_learned_precision_reads_past_rejections() -> None:
+    detail = (
+        '{"type":"/api-errors/quantity-precision-mismatch","detail":"invalid quantity precision 2"}'
+    )
+    book = learned_precision(
+        {
+            "orders": [
+                {"t212_ticker": "MABl_EQ", "precision_detail": detail, "status": "rejected"},
+                {
+                    "t212_ticker": "FOURl_EQ",
+                    "detail": detail.replace("2", "3"),
+                    "status": "rejected",
+                },
+                {"t212_ticker": "XYZl_EQ", "detail": "Insufficient funds", "status": "rejected"},
+            ],
+            "quantity_precision": {"MABl_EQ": {"decimals": 3}, "ABCl_EQ": {"decimals": 1}},
+        }
+    )
+    assert {ticker: row["decimals"] for ticker, row in book.items()} == {
+        "MABl_EQ": 2,
+        "FOURl_EQ": 3,
+        "ABCl_EQ": 1,
+    }
+
+
+def test_strategy_book_demo_insufficient_funds_is_named_and_warns(tmp_path: Path) -> None:
+    _world(tmp_path)
+    fake = FakeTransport()
+    fake.summary = {
+        "currency": "GBP",
+        "id": 1,
+        "cash": {"availableToTrade": 12.5, "reservedForOrders": 0, "inPies": 0},
+    }
+    fake.fail = DemoOrderRejected(
+        400,
+        json.dumps({"title": "Error while placing the order", "detail": "Insufficient funds"}),
+    )
+    store = _run(tmp_path, fake)
     four = {row["t212_ticker"]: row for row in store["orders"]}["FOURl_EQ"]
     assert four["status"] == "rejected"
-    assert four["precision_retried"] is True
-    calls = fake.calls
-    _run(tight, fake)
-    assert fake.calls == calls
+    assert four["rejection_reason"] == "insufficient_funds"
+    assert _by_ticker(store["plans"])["FOUR.L"]["rejection_reason"] == "insufficient_funds"
+    assert store["account_cash"]["available_to_trade"] == 12.5
+    rows = [row for row in findings_from_ledger(store) if row["title"] == TITLE_CASH_SHORT]
+    assert len(rows) == 1
+    assert rows[0]["severity"] == "warn" and rows[0]["auto_fixable"] is False
+    assert "FOUR.L" in rows[0]["summary"] and "12.50 GBP" in rows[0]["summary"]
+    later = {**store, "generated_at": "2026-11-25T17:45:00+00:00"}
+    assert not [row for row in findings_from_ledger(later) if row["title"] == TITLE_CASH_SHORT]
+
+
+def test_strategy_book_demo_warns_on_a_missed_entry_after_the_fix() -> None:
+    def catchup(fill_session: str, ticker: str) -> dict:
+        return {
+            "leg": "entry_catchup",
+            "reason": "missed_entry_order",
+            "action": "placed",
+            "fill_session": fill_session,
+            "ticker": ticker,
+            "client_order_ref": f"sbdemo:sp500:{ticker}:primary:x:entry_catchup",
+        }
+
+    before = (MISSED_ENTRY_CHECK_FROM - timedelta(days=1)).isoformat()
+    ledger = {
+        "demo_credentials_present": True,
+        "generated_at": "2026-12-04T21:30:00+00:00",
+        "plans": [catchup(before, "DELL"), catchup(MISSED_ENTRY_CHECK_FROM.isoformat(), "GEV")],
+    }
+    rows = [row for row in findings_from_ledger(ledger) if row["title"] == TITLE_MISSED_ENTRY]
+    assert len(rows) == 1
+    assert rows[0]["severity"] == "warn" and rows[0]["auto_fixable"] is False
+    assert "GEV" in rows[0]["summary"] and "DELL" not in rows[0]["summary"]
 
 
 def test_strategy_book_demo_precision_rejected_before_the_fix_is_resent(tmp_path: Path) -> None:

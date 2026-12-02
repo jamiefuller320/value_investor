@@ -112,6 +112,17 @@ the measurement. A move of more than 3% from the signal close before the
 send still leaves the order unfilled; the catch-up then buys or sells at
 market on the next session, with `sessions_late` recorded.
 
+Review to 2026-12-01 (no rule change): 8 on-time entries were cancelled
+unfilled at `fill_window_ended`. Two came before the band existed (FOUR.L on
+2026-11-11 and NWSA on 2026-11-13, limits at the signal close). The other six
+(ABDN.L, ACS.MC, BARC.L, FRES.L, GEN.L and VLX.L) were all Friday 2026-11-20
+signals filled on Monday 2026-11-23. The book's Monday close was 2.7% to 7.1%
+above the signal close, so this was one correlated weekend gap. In five of
+the six the close was above the 3% limit. ABDN.L closed 0.3% under its limit,
+but the price was above it at the 16:12 send. The median move past the
+missed limits is +3.8% (`missed_book_move_median_pct`). The band stays at 3%;
+the open owner decision below still applies.
+
 **Holiday.** The next weekday is not an exchange holiday calendar. A bank
 holiday can be treated as the fill session and the remainder cancelled that
 evening. That case is queued ("Use an exchange holiday calendar for the
@@ -137,15 +148,70 @@ units ever diverge, the order is wrong in a way this job will not silently
 
 Trading 212 accepts fractional quantity (their limit-order example is `0.1`).
 We send the floored fraction so the cash outlay stays at or under the stake.
-A zero after flooring is `quantity_below_minimum`. Trading 212 limits the
-decimals per instrument and answers too many with
-`/api-errors/quantity-precision-mismatch` ("invalid quantity precision 3" for
-4imprint on 2026-11-11). The mirror floors to that many decimals and sends
-once more in the same run. The row keeps `quantity_requested`,
-`precision_retried` and `precision_detail`. A row rejected for precision before
-this retry existed is sent once more while its fill window is open. Any
-other rejection is final for that reference (whole-share resizing is queued
-as "Resize a rejected strategy-book demo order to whole shares"). The observe
+A zero after flooring is `quantity_below_minimum`.
+
+### Quantity decimals
+
+Trading 212 limits the decimals per instrument and answers too many with
+`/api-errors/quantity-precision-mismatch` ("invalid quantity precision N").
+N is the number of decimals allowed. The public instrument metadata
+(`GET /api/v0/equity/metadata/instruments`, `TradableInstrument`) has no
+precision or minimum-quantity field, only `maxOpenQuantity`.
+
+All 35 precision rejections in the ledger up to 2026-12-01 (GBX, USD, EUR and
+CAD) fit one rule: N = floor(log10(price in pounds, dollars or euros)) + 2.
+So the smallest quantity step is worth 0.01 to 0.1 of the currency unit, for
+example 3 decimals for 4imprint at 4,066p, 1 for ITV at 62p and 3 for NWSA
+at 26 USD. Every resend at the broker's N was accepted. The four orders whose
+resend was refused (MAB.L, JD.L, BKG.L and the GL9.IR catch-up) were refused
+for insufficient funds, not precision. See [Practice-account cash](#practice-account-cash).
+
+- **Before the first send.** A buy, on time or catch-up, is floored to the
+  lower of (a) the rule at the sizing price × 0.9 and (b) the per-instrument
+  cap learned in the ledger. The 0.9 margin keeps a price just above a power
+  of ten on the lower count, because the broker checks its own live price
+  (NEM at 100.05 USD allowed 3). On the ledger's rejections the rule gives
+  exactly N 34 times and one fewer once (MEGP.L at 100.4p). One fewer
+  decimal costs at most 0.1 of the currency unit, so the stake stays at or
+  just under 100 units. The row keeps `quantity_sized` (the four-decimal
+  amount) and `quantity_decimals`. Sells send the shares held and are not
+  floored first.
+- **After a precision rejection.** The mirror floors to min(N, one fewer
+  than sent) and sends again in the same run. It does this at most 3 times
+  (`PRECISION_RETRY_LIMIT`), and the transport paces each POST. The row keeps
+  `quantity_requested`, `precision_retried`, `precision_rejections` and the
+  last `precision_detail`. The lowest decimals seen are stored per Trading 212
+  ticker in the ledger's `quantity_precision` map, also read back from older
+  rows' details. Later entries and catch-ups on that name are sized from it.
+- **Zero.** If the allowed decimals floor the quantity to zero (a whole-share
+  name priced above the stake), nothing is sent. The plan is `not_mirrored`
+  with reason `quantity_below_precision`. If that happens partway through
+  the resends, the order is `rejected` with `rejection_reason`
+  `quantity_below_precision`. Ops-monitor warns
+  **Strategy book demo quantity precision rejected**. This is also the warn
+  when a buy already sized by the rule is still refused for precision
+  (last 7 days).
+
+A row rejected for precision before the resend existed is sent once more
+while its fill window is open. Any other rejection is final for that reference
+(whole-share resizing is queued as "Resize a rejected strategy-book demo order
+to whole shares"). Rejections carry `rejection_reason` (`quantity_precision`,
+`quantity_below_precision`, `insufficient_funds`, or none).
+
+### Practice-account cash
+
+Each placing run stores the account summary's `cash` block before any order
+as `account_cash` (`available_to_trade`, `reserved_for_orders`). The
+practice account had one 5,000 GBP deposit (2026-11-11). Buys of about
+5,030 GBP and sells of 135 GBP had used it up by 2026-11-30, with about 50
+primary names held at 100 units each. From then on, entries were refused with
+"Insufficient funds". Ops-monitor warns **Strategy book demo cash short**
+when an order was refused for insufficient funds in the last 7 days. The
+mirror does not resize, skip or top up. Refused entries are bought by the
+entry catch-up on later near-close runs, up to 5 attempts. Owner: top up or
+reset the practice account (human task `adhoc-t212-demo-cash-top-up`).
+
+The observe
 dashboard (Analysis → Observe → Strategy book, and the compact Automation
 queue strip) shows median practice-account slippage versus the book's
 adjusted close from `strategy_book_demo_slippage.json`. The strip is
@@ -182,7 +248,7 @@ live quote and we do not invent one.
 | Broker result | Ledger |
 |---|---|
 | `PARTIALLY_FILLED` | One fill per history `fill.id`. Remainder stays working until the fill session closes, then `DELETE /api/v0/equity/orders/{id}` cancels it. Slippage uses the filled quantity only. |
-| `REJECTED`, or HTTP 400 | `rejected`. The same client reference is not sent again, except one floored resend after a quantity-precision rejection. |
+| `REJECTED`, or HTTP 400 | `rejected`, with `rejection_reason` when known. The same client reference is not sent again, except the in-run floored resends after a quantity-precision rejection (see [Quantity decimals](#quantity-decimals)). |
 | `CANCELLED`, or our post-close cancel | `cancelled`. No fill is invented. A partial keeps the shares already filled. An exit remainder is then flattened by a market catch-up on the next run. |
 | HTTP 401 / 403 | Stop the run. The row is `auth_blocked` and may be tried on a later run (the order was not accepted). |
 | HTTP 429 | The request was refused before it ran. The transport waits for `x-ratelimit-reset` (5 s when absent, at most 30 s) and retries up to 3 times. Still refused: `rate_limited`, plan `would_place` with reason `rate_limited`, sent again on the next run. |
@@ -327,6 +393,27 @@ post-close cancel can make the next entry catch-up overbuy. The
 reconciliation then shows a quantity mismatch, and the next exit sells
 everything the ledger holds.
 
+## Late entries
+
+A `missed_entry_order` catch-up means the book filled an entry that never had
+a `pending_fill` row while its near-close window was open, so nothing was
+sent on the fill session. Up to 2026-12-01 there were 22 such rows, and 30
+entry catch-ups in all (the other 8 followed cancelled limits). The
+near-close job fired on time at every slot on those fill days. cron-job.org
+dispatched each one, every run succeeded, and the US slot on 2026-11-19 logged
+`skipped_nothing_due`. The slots, the crons and daylight-saving handling were
+not the cause. There were three causes:
+
+| Rows | Cause | Fix |
+|---|---|---|
+| 20: US and Toronto, fill sessions 2026-11-17, 11-19 and 11-23 | The 21:30 UTC walk on the signal day logged F9 pass and wrote `pending_fill`. The 17:45 UTC walk the next day ran before the New York close, so the signal session was still the latest completed one. It re-judged F9 against stores dated after that session: the library ladder had already written the next `latest_summary.json` (06:53 UTC for sp500, 13:51 UTC for tsx60 on 2026-11-19), so the FCF bind became `screen_fcf_after_session`. The pending fill disappeared, the 20:40 slot had nothing to send, and the 21:30 walk then filled the book from the logged pass. | `strategy_book_forward._f9_facts`: when the gate log already covers the latest completed session, the logged verdict is used, as every later walk already does. Replaying the 2026-11-19 17:45 state keeps DELL and ABX.TO pending. |
+| 2: BGEO.L and CURY.L, fill session 2026-11-26 | The 13:39 UTC dashboard commit on 2026-11-25 rebuilt 1,134 charts mid-session (`as_of` 10:31). The 18:17 forward refresh saw a bar dated 2026-11-25 and left them alone, so the walk judged the price rule on intraday prints (BGEO 11,860 against the real close of 11,530). The next evening's real closes passed the rule, and the book back-filled the 11-25 signal. | `strategy_book_prices.plan_close_refresh`: a chart whose last bar is the completed session but was built before that session's close is due (`partial_bar`), and `ensure_price_charts(closed_at=…)` rebuilds it. |
+| CRM and FIS, fill session 2026-11-11 (3 sessions late) | Before the near-close job and catch-ups existed (2026-11-16). | Historical. |
+
+Ops-monitor warns **Strategy book demo entry missed its fill session** for
+any `missed_entry_order` catch-up whose fill session is on or after
+2026-12-03 (`MISSED_ENTRY_CHECK_FROM`). Anything it flags is a new cause.
+
 ## Reconciliation
 
 When placement runs, the job reads positions, pending orders, historical
@@ -392,6 +479,9 @@ place orders. All findings are `auto_fixable` false:
 | Strategy book demo position stuck | warn | A catch-up is still unfilled after 5 attempts |
 | Strategy book demo catch-up waiting | warn | A catch-up has been `waiting` through a full weekday of near-close slots without a send |
 | Strategy book demo FX order rejected | warn | Trading 212 rejected an order that converts from the account currency |
+| Strategy book demo quantity precision rejected | warn | A buy sized to the expected decimals was still refused for quantity precision (last 7 days), or an order was not sent because the allowed decimals floor it to zero |
+| Strategy book demo cash short | warn | The practice account refused an order for insufficient funds in the last 7 days. Owner tops up the account |
+| Strategy book demo entry missed its fill session | warn | A `missed_entry_order` entry catch-up with a fill session on or after 2026-12-03 |
 
 ## Owner setup
 

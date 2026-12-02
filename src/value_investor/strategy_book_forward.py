@@ -726,10 +726,14 @@ def _load_forward_specs(
                         row["memos"],
                         _logged_memos(log_rows, memo_rows, market=market, ticker=ticker),
                     ),
-                    f9=_logged_f9(
-                        log_rows, market=market, ticker=ticker, start=start, completed=completed
-                    )
-                    + ([row["f9"]] if row["f9"] is not None else []),
+                    f9=_f9_facts(
+                        log_rows,
+                        row["f9"],
+                        market=market,
+                        ticker=ticker,
+                        start=start,
+                        completed=completed,
+                    ),
                     signal_seen_at=seen,
                     graduated=True,
                     library=market != "ftse350",
@@ -1072,14 +1076,52 @@ def _logged_seen(
 _F9_BINDS = ("key_filing_bodies", "fcf_basis_bound", "overlay_bound", "memo_recent")
 
 
+def _f9_facts(
+    rows: list[dict[str, Any]],
+    fresh: F9Fact | None,
+    *,
+    market: str,
+    ticker: str,
+    start: date,
+    completed: date,
+) -> list[F9Fact]:
+    """Logged facts, then today's evaluation only if the log has not covered ``completed``.
+
+    The first run after a close logs that session. A later run before the next
+    close must not re-judge it against stores dated after the session (the
+    library ladder's next ``latest_summary.json`` makes the FCF bind
+    ``screen_fcf_after_session``): the walk after the next close uses the logged
+    verdict, so a re-judged miss would drop the pending fill only until then,
+    and the near-close order for it would never be sent.
+    """
+    facts = _logged_f9(
+        rows,
+        market=market,
+        ticker=ticker,
+        start=start,
+        completed=completed,
+        include_completed=True,
+    )
+    if fresh is not None and not any(fact.as_of == completed for fact in facts):
+        facts.append(fresh)
+    return facts
+
+
 def _logged_f9(
-    rows: list[dict[str, Any]], *, market: str, ticker: str, start: date, completed: date
+    rows: list[dict[str, Any]],
+    *,
+    market: str,
+    ticker: str,
+    start: date,
+    completed: date,
+    include_completed: bool = False,
 ) -> list[F9Fact]:
     """F9 facts as each earlier session was logged.
 
     The store is rebuilt every run, so an earlier session must keep the binds
     the job saw that day; today's stores are dated today and are not in force
     on an earlier session. A session the log never covered has no fact.
+    ``include_completed`` also returns the ``completed`` session when logged.
     """
     facts: dict[date, F9Fact] = {}
     for row in rows:
@@ -1088,7 +1130,9 @@ def _logged_f9(
         if row.get("market") != market or row.get("ticker") != ticker:
             continue
         day = _day(row.get("as_of"))
-        if day is None or day < start or day >= completed or day in facts:
+        if day is None or day < start or day in facts:
+            continue
+        if day > completed or (day == completed and not include_completed):
             continue
         verdict = row.get("f9")
         if verdict == "pass":

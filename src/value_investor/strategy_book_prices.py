@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 from value_investor.price_charts import (
     chart_filename,
+    chart_has_partial_bar,
     chart_last_close_date,
     ensure_price_charts,
 )
@@ -84,16 +85,26 @@ def _aware(now: datetime) -> datetime:
     return now if now.tzinfo is not None else now.replace(tzinfo=UTC)
 
 
-def _last_close(path: Path) -> date | None:
+def _chart_payload(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     try:
         payload = read_json(path)
     except (OSError, ValueError, TypeError):
         return None
-    if not isinstance(payload, dict):
+    return payload if isinstance(payload, dict) else None
+
+
+def _last_close(path: Path) -> date | None:
+    payload = _chart_payload(path)
+    return chart_last_close_date(payload) if payload is not None else None
+
+
+def _completed_close(market: str, completed: date) -> datetime | None:
+    try:
+        return session_close(market, completed)
+    except UnknownMarketClose:
         return None
-    return chart_last_close_date(payload)
 
 
 def _buy_rows(history: Path, session: date) -> dict[str, dict[str, Any]]:
@@ -150,7 +161,9 @@ def plan_close_refresh(
     """Which charts would refresh. Does not download or write.
 
     A name is due when its last close is missing or earlier than that
-    market's latest completed session. Current charts are left alone.
+    market's latest completed session, or when its last bar is that session
+    but the chart was built before the session's close (an intraday bar
+    written by a mid-session job). Current charts are left alone.
     """
     moment = _aware(now or datetime.now(UTC))
     paths = repo_paths(repo_root)
@@ -170,13 +183,19 @@ def plan_close_refresh(
         for ticker in sorted(extras.get(market) or ()):
             if ticker not in rows:
                 wanted.append(ticker)
+        closed_at = _completed_close(market, completed)
         due: list[str] = []
         current: list[str] = []
         behind_session: list[str] = []
+        partial: list[str] = []
         for ticker in wanted:
-            last = _last_close(paths.charts / chart_filename(ticker))
+            payload = _chart_payload(paths.charts / chart_filename(ticker))
+            last = chart_last_close_date(payload) if payload is not None else None
             if last is None or last < completed:
                 due.append(ticker)
+            elif closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
+                due.append(ticker)
+                partial.append(ticker)
             else:
                 current.append(ticker)
             if ticker in rows and (last is None or last < prior):
@@ -191,6 +210,8 @@ def plan_close_refresh(
             "buy_tier": buy_count,
             "covered": len(wanted),
             "would_refresh": len(due),
+            "partial_bar": len(partial),
+            "closed_at": closed_at.isoformat() if closed_at is not None else None,
             "left_alone": len(current),
             "budget_take": len(take),
             "refresh_tickers": take,
@@ -255,6 +276,11 @@ def run_close_refresh(
                     refresh_stale=False,
                     closes_through=date.fromisoformat(str(row["closes_through"])),
                     last_session=date.fromisoformat(str(row["closes_through"])),
+                    closed_at=(
+                        datetime.fromisoformat(str(row["closed_at"]))
+                        if row.get("closed_at")
+                        else None
+                    ),
                 )
             except (OSError, ValueError, TypeError) as exc:
                 plan["errors"].append(f"{market}: {exc}")
