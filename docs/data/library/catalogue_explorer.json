@@ -8832,28 +8832,10 @@
     "TBTGL_EQ",
     "TCSL_EQ",
     "TEAML_EQ",
-    "TEK4L_EQ"
+    "TEK4L_EQ",
+    "TEKL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SREIl_EQ",
-      "venue": "LSE",
-      "yahoo": "SREI.L",
-      "isin": "GB00B01HM147",
-      "name": "SREI",
-      "seconds": 0.792,
-      "outcome": "miss",
-      "at": "2026-12-02T06:23:21.269173+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.792
-      },
-      "screen_seconds": 0.792,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SRESl_EQ",
       "venue": "LSE",
@@ -9594,6 +9576,25 @@
       },
       "screen_seconds": 0.829,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TEKl_EQ",
+      "venue": "LSE",
+      "yahoo": "TEK.L",
+      "isin": "GB00BKXGY798",
+      "name": "TEK",
+      "seconds": 0.776,
+      "outcome": "miss",
+      "at": "2026-12-02T06:32:27.543839+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.776
+      },
+      "screen_seconds": 0.776,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102620,43 +102621,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:31:24.449625+00:00"
+    },
+    {
+      "t212_ticker": "TEKl_EQ",
+      "yahoo": "TEK.L",
+      "name": "TEK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:32:27.543839+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TEK4l_EQ",
+    "t212_ticker": "TEKl_EQ",
     "venue": "LSE",
-    "yahoo": "TEK4.L",
-    "isin": "GB00C089J669",
-    "name": "TEK4",
-    "seconds": 0.829,
+    "yahoo": "TEK.L",
+    "isin": "GB00BKXGY798",
+    "name": "TEK",
+    "seconds": 0.776,
     "outcome": "miss",
-    "at": "2026-12-02T06:32:11.728821+00:00",
+    "at": "2026-12-02T06:32:27.543839+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.65,
-      "seconds": 0.829
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.776
     },
-    "screen_seconds": 0.829,
-    "signal": "hold"
+    "screen_seconds": 0.776,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TEKl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:32:19.298943+00:00",
+  "updated_at": "2026-12-02T06:32:27.543839+00:00",
   "totals": {
-    "screened": 8831,
+    "screened": 8832,
     "signals": {
-      "buy": 2264,
+      "buy": 2265,
       "avoid": 1857,
       "hold": 1671,
       "insufficient_data": 2997,
       "strong_buy": 42
     },
-    "signals_n": 8831,
-    "screen_seconds_sum": 136388.96200000084,
-    "screen_seconds_n": 8831,
+    "signals_n": 8832,
+    "screen_seconds_sum": 136389.73800000086,
+    "screen_seconds_n": 8832,
     "outcomes": {
-      "miss": 5011,
+      "miss": 5012,
       "saved": 3820
     }
   },
