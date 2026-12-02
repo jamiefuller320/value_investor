@@ -8822,28 +8822,10 @@
     "SYNL_EQ",
     "SYS1L_EQ",
     "SYSL_EQ",
-    "TAML_EQ"
+    "TAML_EQ",
+    "TANDL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SPDIl_EQ",
-      "venue": "LSE",
-      "yahoo": "SPDI.L",
-      "isin": "CY0102102213",
-      "name": "SPDI",
-      "seconds": 0.839,
-      "outcome": "miss",
-      "at": "2026-12-02T06:21:21.570671+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.839
-      },
-      "screen_seconds": 0.839,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SPECl_EQ",
       "venue": "LSE",
@@ -9584,6 +9566,25 @@
       },
       "screen_seconds": 0.766,
       "signal": "buy"
+    },
+    {
+      "t212_ticker": "TANDl_EQ",
+      "venue": "LSE",
+      "yahoo": "TAND.L",
+      "isin": "GB00BMV2DK99",
+      "name": "TAND",
+      "seconds": 0.774,
+      "outcome": "miss",
+      "at": "2026-12-02T06:30:10.639163+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.95,
+        "seconds": 0.774
+      },
+      "screen_seconds": 0.774,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -102605,45 +102606,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "TAMl_EQ",
+    "t212_ticker": "TANDl_EQ",
     "venue": "LSE",
-    "yahoo": "TAM.L",
-    "isin": "GB00BYX1P358",
-    "name": "TAM",
-    "seconds": 0.766,
+    "yahoo": "TAND.L",
+    "isin": "GB00BMV2DK99",
+    "name": "TAND",
+    "seconds": 0.774,
     "outcome": "miss",
-    "at": "2026-12-02T06:30:00.995012+00:00",
+    "at": "2026-12-02T06:30:10.639163+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "buy",
-      "fits": true,
-      "data_quality_score": 1.0,
-      "seconds": 0.766
+      "signal": "avoid",
+      "fits": false,
+      "data_quality_score": 0.95,
+      "seconds": 0.774
     },
-    "screen_seconds": 0.766,
-    "signal": "buy",
-    "handoff": {
-      "status": "pending",
-      "signal": "buy",
-      "t212_ticker": "TAMl_EQ"
-    }
+    "screen_seconds": 0.774,
+    "signal": "avoid"
   },
-  "updated_at": "2026-12-02T06:30:00.995012+00:00",
+  "updated_at": "2026-12-02T06:30:10.639163+00:00",
   "totals": {
-    "screened": 8821,
+    "screened": 8822,
     "signals": {
       "buy": 2263,
-      "avoid": 1851,
+      "avoid": 1852,
       "hold": 1669,
       "insufficient_data": 2996,
       "strong_buy": 42
     },
-    "signals_n": 8821,
-    "screen_seconds_sum": 136378.23400000084,
-    "screen_seconds_n": 8821,
+    "signals_n": 8822,
+    "screen_seconds_sum": 136379.00800000085,
+    "screen_seconds_n": 8822,
     "outcomes": {
-      "miss": 5001,
+      "miss": 5002,
       "saved": 3820
     }
   },
