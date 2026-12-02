@@ -345,6 +345,81 @@ key) stores `skipped` and does not call the API. Missing broker fields are
 and a status that is not filled (a cancelled or rejected limit) is not a fill
 and is skipped; a filled order without a `fill.id` is still a gap.
 
+## Practice-account reset and new period
+
+A Trading 212 practice account cannot take a deposit. Adding funds means a
+reset: Trading 212 sets a new balance and removes every position and pending
+order. After a reset the ledger no longer describes the account, so the
+mirror starts a new **period**. The forward book
+(`strategy_book_observe.json`) is the scored instrument and is not touched.
+
+**Owner step after each reset** (human task `adhoc-t212-demo-new-period`):
+
+```bash
+ftse-strategy-book-demo --repo-root . --start-period \
+  --reset-at 2026-12-02T18:00:00Z --reason account_reset --apply
+git add docs/data/strategy_book_demo_periods.json docs/data/strategy_book_demo_periods/
+```
+
+Commit both to main. Without `--apply` the command prints what it would do
+and writes nothing. It makes no Trading 212 call. Recording the same start
+again is a no-op. A start at or before the current period's start, or in the
+future, is refused.
+
+**Files.**
+
+| File | Contents |
+|---|---|
+| `docs/data/strategy_book_demo_periods.json` | The registry. One row per period: `period_id`, `started_at`, `start_reason`, `recorded_at`; a closed period also has `ended_at`, `end_reason` and `archive`. Written only by `--start-period`. |
+| `docs/data/strategy_book_demo_periods/period_{N}.json` | The closed period's ledger: its plans, orders, fills, raw-price events, its last reconciliation before the reset (with `as_of`), and `closed_summary` (fills, orders, slippage, execution, transactions by type, open positions at the end). `after_end` keeps rows a run wrote for that period after the reset (for example an exit sent to an account that no longer held the name, or a delisting noted because the positions vanished). Those rows count in neither period. |
+| `docs/data/strategy_book_demo_ledger.json` | The current period. `period` holds its id, `started_at` and `opening_cash`; `prior_periods` holds each closed period's `closed_summary`. |
+
+**The split.** On the first run after the registry has a newer period than the
+ledger, the mirror archives the ledger (keeping an archive already on disk as
+written) and starts the new one. The new ledger keeps only rows dated at or
+after the start for episodes the new period mirrors, so an entry sent between
+the reset and the split is not bought twice. With `--apply` (every scheduled
+run) the split is written at once, even on an idle near-close slot. Both
+workflows commit `docs/data/strategy_book_demo_periods/`.
+
+**In the new period:**
+
+- An episode is in the period when its entry **fill session's cash close** is
+  at or after the start. A London entry filled at 16:30 UTC on the reset day is
+  before an 18:00 UTC reset; a US entry filling at 21:00 UTC that day is in it.
+- Episodes filled before the start are `not_mirrored` / `before_period_start`
+  on every leg: no entry catch-up buys them, and no exit or exit catch-up is
+  sent for them. Only entries whose fill session closes after the start are
+  sent, and then their exits.
+- History fills, dividends and transactions dated before the start are dropped
+  before ingest and reconciliation (`reconciliation.period_scope` counts
+  them). Positions and pending orders are read as they are. The period starts
+  expecting no positions.
+- Opening cash is read from the first account summary after the start
+  (`period.opening_cash`: cash, total value, currency, `observed_at`). `exact`
+  is false if the period already had fills by then. A reset or deposit row in
+  the transaction history is copied with its broker type, whatever it is; an
+  unknown type is not an error, a row with no reference or amount is a gap.
+- Slippage, execution and reconciliation count this period only. The closed
+  period's numbers stay in its archive and in `prior_periods`, and the
+  dashboard strip and the **Strategy book demo period** finding show both.
+
+**Unrecorded reset (safety net).** Before sending anything, a placing run reads
+positions. If every name the ledger holds is missing from the account and the
+account cash differs from the last reading (with no earlier reading: at least
+3 held names all missing), the run sends **no order at all**, stores
+`reset_signature`, does not write delisting events, and ops-monitor warns
+**Strategy book demo account looks reset** (`auto_fixable` false). The hold
+stays on every later run until the owner records the period start above.
+
+**2026-12-02 reset.** The owner reset the practice account at about 18:00 UTC
+to add funds. Period 1 ran from the 5,000 GBP deposit on 2026-11-11 to
+2026-12-02T18:00:00Z; its archive was written from the 17:53 UTC ledger, whose
+reconciliation was `match`. Period 2 starts at 2026-12-02T18:00:00Z. Runs
+between the reset and the merge of the period code still used the period 1
+ledger: their exits for the removed names are rejected by Trading 212 and
+reconciliation shows a mismatch. The split moves those rows to `after_end`.
+
 ## Safety
 
 - Order HTTP goes to `https://demo.trading212.com` only. Any other host,
@@ -392,6 +467,8 @@ place orders. All findings are `auto_fixable` false:
 | Strategy book demo position stuck | warn | A catch-up is still unfilled after 5 attempts |
 | Strategy book demo catch-up waiting | warn | A catch-up has been `waiting` through a full weekday of near-close slots without a send |
 | Strategy book demo FX order rejected | warn | Trading 212 rejected an order that converts from the account currency |
+| Strategy book demo account looks reset | warn | Every held name is missing from the practice account and its cash moved, with no new period recorded; nothing was sent. See [Practice-account reset and new period](#practice-account-reset-and-new-period) |
+| Strategy book demo period | info | The ledger is in period 2 or later: the current period's start and opening cash, and the last closed period's summary |
 
 ## Owner setup
 
