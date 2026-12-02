@@ -397,7 +397,8 @@ workflows commit `docs/data/strategy_book_demo_periods/`.
   expecting no positions.
 - Opening cash is read from the first account summary after the start
   (`period.opening_cash`: cash, total value, currency, `observed_at`). `exact`
-  is false if the period already had fills by then. A reset or deposit row in
+  is false if the period already had fills by then; `estimated_cash` then adds
+  back what those fills spent and takes off what they raised. A reset or deposit row in
   the transaction history is copied with its broker type, whatever it is; an
   unknown type is not an error, a row with no reference or amount is a gap.
 - Slippage, execution and reconciliation count this period only. The closed

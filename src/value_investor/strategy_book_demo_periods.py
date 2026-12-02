@@ -415,17 +415,34 @@ def opening_cash(
 ) -> dict[str, Any]:
     """Opening balance of a period, read from the first account summary after its start.
 
-    ``exact`` is false when the period already had fills before that read.
+    ``exact`` is false when the period already had fills before that read. Then
+    ``estimated_cash`` adds back what those fills spent and takes off what they
+    raised (fill cash is read by side, since the broker's sign is not relied on);
+    it is None when a fill's cash is missing or in another currency.
     """
-    fills = sum(1 for row in events if isinstance(row, dict) and row.get("type") == "fill")
+    rows = [row for row in events if isinstance(row, dict) and row.get("type") == "fill"]
+    cash = cash_total(snapshot)
+    estimate = cash
+    for row in rows:
+        amount = _number(row.get("cash"))
+        if (
+            estimate is None
+            or amount is None
+            or row.get("cash_currency") != snapshot.get("currency")
+        ):
+            estimate = None
+            break
+        side = str(row.get("side") or "").upper()
+        estimate += abs(amount) if side == "BUY" else -abs(amount)
     return {
         "currency": snapshot.get("currency"),
-        "cash": cash_total(snapshot),
+        "cash": cash,
         "total_value": snapshot.get("total_value"),
         "source": "account_summary",
         "observed_at": _iso(parse_instant(now)),  # type: ignore[arg-type]
-        "fills_before_observation": fills,
-        "exact": fills == 0,
+        "fills_before_observation": len(rows),
+        "exact": not rows,
+        "estimated_cash": round(estimate, 2) if rows and estimate is not None else None,
     }
 
 

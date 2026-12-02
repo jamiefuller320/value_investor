@@ -502,6 +502,23 @@ def test_strategy_book_demo_opening_cash_is_read_once(tmp_path: Path) -> None:
     assert finding["auto_fixable"] is False
 
 
+def test_strategy_book_demo_opening_cash_estimate_backs_out_earlier_fills() -> None:
+    snapshot = {"currency": "GBP", "available_to_trade": 9800.0, "reserved_for_orders": 0.0}
+    events = [
+        {"type": "fill", "side": "BUY", "cash": 250.0, "cash_currency": "GBP"},
+        {"type": "fill", "side": "SELL", "cash": -50.0, "cash_currency": "GBP"},
+        {"type": "transaction", "cash": 10000.0, "currency": "GBP"},
+    ]
+    opening = periods.opening_cash(snapshot, events, RESET)
+    assert opening["exact"] is False
+    assert opening["fills_before_observation"] == 2
+    assert opening["cash"] == 9800.0
+    assert opening["estimated_cash"] == 10000.0
+    foreign = [{"type": "fill", "side": "BUY", "cash": 10.0, "cash_currency": "USD"}]
+    assert periods.opening_cash(snapshot, foreign, RESET)["estimated_cash"] is None
+    assert periods.opening_cash(snapshot, [], RESET)["estimated_cash"] is None
+
+
 def _held_ledger(cash: float | None) -> dict:
     ledger = {
         "schema_version": 1,

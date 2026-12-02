@@ -2786,6 +2786,11 @@ def _period_findings(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
         if opening
         else "opening cash not read yet"
     )
+    if opening and not opening.get("exact") and opening.get("estimated_cash") is not None:
+        opening_text = (
+            f"opening cash about {opening['estimated_cash']} {opening.get('currency') or ''} "
+            f"(first read {opening.get('cash')} after {opening.get('fills_before_observation')} fill(s))"
+        )
     text = (
         f"Period {periods.ledger_period_id(ledger)} since {(period or {}).get('started_at')} "
         f"({(period or {}).get('start_reason') or 'start'}), {opening_text}. "
