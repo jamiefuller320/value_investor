@@ -8951,28 +8951,10 @@
     "XLML_EQ",
     "XSGL_EQ",
     "XTRL_EQ",
-    "YCAL_EQ"
+    "YCAL_EQ",
+    "YUL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "VNETl_EQ",
-      "venue": "LSE",
-      "yahoo": "VNET.L",
-      "isin": "GB00B13YVN56",
-      "name": "VNET",
-      "seconds": 0.818,
-      "outcome": "miss",
-      "at": "2026-12-02T06:51:09.220878+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.818
-      },
-      "screen_seconds": 0.818,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "VNHl_EQ",
       "venue": "LSE",
@@ -9713,6 +9695,25 @@
       },
       "screen_seconds": 0.678,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "YUl_EQ",
+      "venue": "LSE",
+      "yahoo": "YU.L",
+      "isin": "GB00BYQDPD80",
+      "name": "YU",
+      "seconds": 0.943,
+      "outcome": "miss",
+      "at": "2026-12-02T06:59:14.401530+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.942
+      },
+      "screen_seconds": 0.942,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102955,43 +102956,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:58:25.450002+00:00"
+    },
+    {
+      "t212_ticker": "YUl_EQ",
+      "yahoo": "YU.L",
+      "name": "YU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:59:14.401530+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "YCAl_EQ",
+    "t212_ticker": "YUl_EQ",
     "venue": "LSE",
-    "yahoo": "YCA.L",
-    "isin": "JE00BF50RG45",
-    "name": "YCA",
-    "seconds": 0.678,
+    "yahoo": "YU.L",
+    "isin": "GB00BYQDPD80",
+    "name": "YU",
+    "seconds": 0.943,
     "outcome": "miss",
-    "at": "2026-12-02T06:59:04.457526+00:00",
+    "at": "2026-12-02T06:59:14.401530+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.678
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.942
     },
-    "screen_seconds": 0.678,
-    "signal": "hold"
+    "screen_seconds": 0.942,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "YUl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:59:04.457526+00:00",
+  "updated_at": "2026-12-02T06:59:14.401530+00:00",
   "totals": {
-    "screened": 8950,
+    "screened": 8951,
     "signals": {
-      "buy": 2291,
+      "buy": 2292,
       "avoid": 1896,
       "hold": 1698,
       "insufficient_data": 3023,
       "strong_buy": 42
     },
-    "signals_n": 8950,
-    "screen_seconds_sum": 136556.0550000009,
-    "screen_seconds_n": 8950,
+    "signals_n": 8951,
+    "screen_seconds_sum": 136556.9970000009,
+    "screen_seconds_n": 8951,
     "outcomes": {
-      "miss": 5130,
+      "miss": 5131,
       "saved": 3820
     }
   },
