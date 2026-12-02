@@ -7640,14 +7640,14 @@ def test_refetch_euro_filings_primary_bodies_una_as_unmeasured_eng_20261119_01(
     ir = result.get("ir_allowlist") or {}
     merge = ir.get("merge") or {}
     assert merge.get("total_allowlist", 0) >= 4
-    assert merge.get("added", 0) >= 4
+    assert merge.get("added", 0) >= 2
     assert ir.get("attempted", 0) >= 1
     assert result.get("fetched", 0) >= 1
     assert result.get("with_body_after", 0) >= 1
     index_path = filings_dir / "filings_index.json"
     assert index_path.is_file()
     payload = json.loads(index_path.read_text(encoding="utf-8"))
-    assert int(payload.get("summary", {}).get("total") or 0) >= 4
+    assert int(payload.get("summary", {}).get("total") or 0) >= 2
     assert any(row.get("has_body") for row in payload.get("filings") or [])
 
 
@@ -7693,14 +7693,12 @@ def test_refetch_ir_allowlist_retries_una_as_unilever_unfetchable(mock_fetch_bod
         max_bodies=5,
     )
     assert result["skipped_unfetchable"] == 0
-    assert int(result.get("retry_cleared") or 0) == len(unilever_urls)
     assert result["attempted"] >= 1
     assert result["fetched"] >= 1
     saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    q4 = next(row for row in saved["filings"] if "ir-q4-2025-full-announcement" in row["url"])
-    assert q4["period"] == "annual"
     assert all(row.get("unfetchable") is not True for row in saved["filings"])
     assert sum(1 for row in saved["filings"] if row.get("has_body")) >= 1
+    assert any("sec.gov" in str(row.get("url") or "") for row in saved["filings"])
 
 
 def test_builtin_ir_allowlist_una_as_sec_interim_eng_20261120_03():
@@ -7730,6 +7728,112 @@ def test_validate_ir_allowlist_sec_alias_title_gate_una_as_eng_20261120_03():
     }
     valid, reason = _validate_ir_allowlist_body_content(row, body, ticker="UNA.AS")
     assert valid, reason
+
+
+def test_una_as_unilever_ir_canonical_to_sec_eng_20261202_02():
+    """eng-20261202-02: unilever.com PDFs resolve to SEC EDGAR before fetch (igc-20261129-01)."""
+    from value_investor.research.filings import _resolve_ir_allowlist_canonical
+
+    annual = "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf"
+    q2 = "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf"
+    q4 = "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf"
+    assert "ul-20251231.htm" in _resolve_ir_allowlist_canonical(annual, ticker="UNA.AS")
+    assert "ul-20250630.htm" in _resolve_ir_allowlist_canonical(q2, ticker="UNA.AS")
+    assert "ul-20251231.htm" in _resolve_ir_allowlist_canonical(q4, ticker="UNA.AS")
+
+
+def test_refetch_ir_allowlist_una_as_migrates_unilever_eng_20261202_02(tmp_path: Path):
+    """eng-20261202-02: IR merge migrates stale unilever rows onto bodied SEC siblings."""
+    import hashlib
+
+    from value_investor.research.filings import (
+        _BUILTIN_IR_URLS,
+        refetch_ir_allowlist_filing_bodies,
+    )
+
+    sec_annual = "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    sec_interim = (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741025000041/ul-20250630.htm"
+    )
+    filings_dir = tmp_path / "filings"
+    bodies_dir = filings_dir / "bodies"
+    bodies_dir.mkdir(parents=True)
+    body_stub = (
+        "Unilever PLC consolidated turnover operating profit free cash flow "
+        "underlying earnings per share dividend " * 80
+    )
+    (bodies_dir / "ir_1cf6b4b53a71449c.txt").write_text(body_stub, encoding="utf-8")
+    (bodies_dir / "ir_86789d34ecfc20e1.txt").write_text(body_stub, encoding="utf-8")
+    filings: list[dict] = [
+        {
+            "id": "ir_1cf6b4b53a71449c",
+            "source": "ir_allowlist",
+            "url": sec_annual,
+            "period": "annual",
+            "has_body": True,
+            "body_path": str(bodies_dir / "ir_1cf6b4b53a71449c.txt"),
+        },
+        {
+            "id": "ir_86789d34ecfc20e1",
+            "source": "ir_allowlist",
+            "url": sec_interim,
+            "period": "interim",
+            "has_body": True,
+            "body_path": str(bodies_dir / "ir_86789d34ecfc20e1.txt"),
+        },
+    ]
+    for url in [u for u in _BUILTIN_IR_URLS["UNA.AS"] if "unilever.com" in u]:
+        digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+        filings.append(
+            {
+                "id": f"ir_{digest}",
+                "source": "ir_allowlist",
+                "url": url,
+                "period": "interim",
+                "has_body": False,
+                "unfetchable": True,
+                "unfetchable_reason": "ir_allowlist_fetch_failed",
+            }
+        )
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": filings, "summary": {"with_body": 2, "total": len(filings)}}),
+        encoding="utf-8",
+    )
+    with patch("value_investor.research.filings._fetch_ir_allowlist_body") as mock_fetch:
+        mock_fetch.return_value = None, None
+        result = refetch_ir_allowlist_filing_bodies(
+            filings_dir,
+            "UNA.AS",
+            max_bodies=5,
+        )
+    assert result["with_body_after"] >= result["with_body_before"]
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert sum(1 for row in saved["filings"] if not row.get("has_body")) == 0
+    assert not any("unilever.com" in str(row.get("url") or "") for row in saved["filings"])
+
+
+@patch("value_investor.research.filings.fetch_filing_body")
+def test_fetch_ir_allowlist_body_una_as_uses_sec_canonical_eng_20261202_02(mock_fetch):
+    """eng-20261202-02: unilever.com allowlist row downloads the SEC rewrite, not the 403 PDF."""
+    from value_investor.research.filings import _fetch_ir_allowlist_body
+
+    body_text = (
+        "Unilever PLC consolidated turnover operating profit free cash flow "
+        "underlying earnings per share dividend " * 80
+    )
+    mock_fetch.return_value = body_text
+    row = {
+        "id": "ir_bc9aacbb180ec244",
+        "url": "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf",
+        "period": "interim",
+        "headline": "IR allowlist document — ir-q2-2025-full-announcement.pdf",
+    }
+    fetched, source = _fetch_ir_allowlist_body(row, ticker="UNA.AS")
+    assert fetched
+    assert source == "pdf"
+    called_url = mock_fetch.call_args[0][0]
+    assert "sec.gov" in called_url
+    assert "ul-20250630.htm" in called_url
 
 
 def test_ir_allowlist_unfetchable_may_retry_sec_una_as_eng_20261120_03():

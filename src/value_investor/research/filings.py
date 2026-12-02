@@ -399,6 +399,7 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     ],
     # euro_depth unmeasured stuck — UNA.AS (Unilever N.V.): unilever.com PDFs 403 from datacenter
     # ingest (igc-20261005-02); SEC 20-F / half-year 6-K fetch like SHELL.AS (eng-20261120-03).
+    # eng-20261202-02: ir refetch resolves unilever.com rows to SEC via _IR_ALLOWLIST_URL_CANONICAL.
     "UNA.AS": [
         "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf",
         "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf",
@@ -6126,6 +6127,16 @@ _IR_ALLOWLIST_URL_CANONICAL: dict[str, str] = {
     "https://www.asml.com/en/investors/annual-report": (
         "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"
     ),
+    # eng-20261202-02: UNA.AS unilever.com/files PDFs 403 from datacenter (igc-20261129-01 0/3).
+    "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    ),
+    "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741025000041/ul-20250630.htm"
+    ),
+    "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    ),
 }
 
 # Per-ticker dead URL overrides when a global canonical target would hit the wrong issuer.
@@ -6165,9 +6176,10 @@ def _canonicalize_ir_url_list(urls: list[str], *, ticker: str = "") -> list[str]
         if not cleaned:
             continue
         canon = _resolve_ir_allowlist_canonical(cleaned, ticker)
-        if canon not in seen:
-            out.append(canon)
-            seen.add(canon)
+        for candidate in (cleaned, canon):
+            if candidate not in seen:
+                out.append(candidate)
+                seen.add(candidate)
     return out
 
 
@@ -7109,8 +7121,9 @@ def _fetch_ir_allowlist_body(
     url = str(row.get("url") or "")
     if not url:
         return None, None
+    fetch_url = _resolve_ir_allowlist_fetch_url(_resolve_ir_allowlist_canonical(url, ticker=ticker))
 
-    body = fetch_filing_body(url)
+    body = fetch_filing_body(fetch_url)
     if body:
         valid, reason = _validate_ir_allowlist_body_content(row, body, ticker=ticker)
         if valid:
@@ -7121,17 +7134,18 @@ def _fetch_ir_allowlist_body(
             reason,
         )
 
-    for alt_body, parser in _fetch_ir_pdf_alternate_candidates(url):
-        valid, reason = _validate_ir_allowlist_body_content(row, alt_body, ticker=ticker)
-        if valid:
-            source = "pdf" if parser == "pypdf" else f"pdf_{parser}"
-            return alt_body, source
-        logger.debug(
-            "IR allowlist alternate PDF body rejected for %s via %s: %s",
-            row.get("id"),
-            parser,
-            reason,
-        )
+    if _url_path_endswith(fetch_url, ".pdf"):
+        for alt_body, parser in _fetch_ir_pdf_alternate_candidates(fetch_url):
+            valid, reason = _validate_ir_allowlist_body_content(row, alt_body, ticker=ticker)
+            if valid:
+                source = "pdf" if parser == "pypdf" else f"pdf_{parser}"
+                return alt_body, source
+            logger.debug(
+                "IR allowlist alternate PDF body rejected for %s via %s: %s",
+                row.get("id"),
+                parser,
+                reason,
+            )
 
     if not str(ticker or "").upper().endswith(".L"):
         return None, None
@@ -7192,12 +7206,18 @@ def merge_ir_allowlist_filings(
     known_urls = {str(row.get("url") or "").strip() for row in filings if row.get("url")}
     added = 0
     for row in allowlist_rows:
-        url = str(row.get("url") or "").strip()
-        if row.get("id") in known_ids or url in known_urls:
+        raw_url = str(row.get("url") or "").strip()
+        item, migrated = _migrate_ir_allowlist_row_url(dict(row), ticker)
+        if migrated:
+            migrated_urls += 1
+        url = str(item.get("url") or "").strip()
+        row_id = str(item.get("id") or "")
+        canon = _resolve_ir_allowlist_canonical(raw_url, ticker)
+        if row_id in known_ids or url in known_urls or raw_url in known_urls or canon in known_urls:
             continue
-        filings.append(row)
-        known_ids.add(row.get("id"))
-        known_urls.add(url)
+        filings.append(item)
+        known_ids.add(row_id)
+        known_urls.update({url, raw_url, canon})
         added += 1
 
     filings, shared_body_propagated = _propagate_bodies_across_shared_filing_ids(filings)
