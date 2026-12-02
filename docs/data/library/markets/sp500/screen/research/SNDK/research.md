@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 40 · Updated 2026-12-01T22:05:55.836535+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-02T05:00:52.051802+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Micron’s tighter-supply-through-2028 press and on-file cash generation modestly support the screen, but no new SNDK disclosures and enduring NAND cycle or margin debate still weaken the strong-buy case.
+Rationale: Micron-led December sector firming and long-dated supply commentary modestly support the screen, but no new SNDK disclosures and enduring NAND cycle debate still weaken the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -191,3 +191,8 @@ No new SNDK issuer filings; on-file financials still show very strong free cash 
 ### 2026-12-01T22:05:55.836535+00:00
 Evening batch cites Micron’s CEO on tighter memory supply into 2027–2028, lifting peers; Yahoo attributes SNDK’s move to sector momentum, not issuer news.  
 Commentary still hinges on whether very high margins hold, with cyclical exit warnings; no new SNDK issuer filings in the batch.
+
+### 2026-12-02T05:00:52.051802+00:00
+Early December press lifts SNDK with Micron and SK Hynix; Micron cites supply deals past 2031 and a $35bn buyback programme starting 9 December.
+Morgan Stanley’s 2027 memory/data-centre list and a Yahoo forecasts item add no new SNDK issuer filings.
+On-file financials (fetched 2 December) still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
