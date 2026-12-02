@@ -8932,28 +8932,10 @@
     "WILL_EQ",
     "WINEL_EQ",
     "WINKL_EQ",
-    "WINVL_EQ"
+    "WINVL_EQ",
+    "WISEL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UPLl_EQ",
-      "venue": "LSE",
-      "yahoo": "UPL.L",
-      "isin": "JE00BJXN4P16",
-      "name": "UPL",
-      "seconds": 0.779,
-      "outcome": "miss",
-      "at": "2026-12-02T06:46:40.589193+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.779
-      },
-      "screen_seconds": 0.779,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "URUl_EQ",
       "venue": "LSE",
@@ -9694,6 +9676,25 @@
       },
       "screen_seconds": 0.674,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "WISEl_EQ",
+      "venue": "LSE",
+      "yahoo": "WISE.L",
+      "isin": "JE00BQKY0816",
+      "name": "WISE",
+      "seconds": 0.781,
+      "outcome": "miss",
+      "at": "2026-12-02T06:55:56.473058+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.781
+      },
+      "screen_seconds": 0.781,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102920,43 +102921,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:55:36.009932+00:00"
+    },
+    {
+      "t212_ticker": "WISEl_EQ",
+      "yahoo": "WISE.L",
+      "name": "WISE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:55:56.473058+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "WINVl_EQ",
+    "t212_ticker": "WISEl_EQ",
     "venue": "LSE",
-    "yahoo": "WINV.L",
-    "isin": "GG00BHXH0C87",
-    "name": "WINV",
-    "seconds": 0.674,
+    "yahoo": "WISE.L",
+    "isin": "JE00BQKY0816",
+    "name": "WISE",
+    "seconds": 0.781,
     "outcome": "miss",
-    "at": "2026-12-02T06:55:46.309599+00:00",
+    "at": "2026-12-02T06:55:56.473058+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.674
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.781
     },
-    "screen_seconds": 0.674,
-    "signal": "hold"
+    "screen_seconds": 0.781,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WISEl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:55:46.309599+00:00",
+  "updated_at": "2026-12-02T06:55:56.473058+00:00",
   "totals": {
-    "screened": 8931,
+    "screened": 8932,
     "signals": {
-      "buy": 2289,
+      "buy": 2290,
       "avoid": 1888,
       "hold": 1692,
       "insufficient_data": 3020,
       "strong_buy": 42
     },
-    "signals_n": 8931,
-    "screen_seconds_sum": 136531.21900000086,
-    "screen_seconds_n": 8931,
+    "signals_n": 8932,
+    "screen_seconds_sum": 136532.00000000084,
+    "screen_seconds_n": 8932,
     "outcomes": {
-      "miss": 5111,
+      "miss": 5112,
       "saved": 3820
     }
   },
