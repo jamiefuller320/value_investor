@@ -8876,28 +8876,10 @@
     "TRLSL_EQ",
     "TRPL_EQ",
     "TRTL_EQ",
-    "TRUEL_EQ"
+    "TRUEL_EQ",
+    "TRUL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TFGSl_EQ",
-      "venue": "LSE",
-      "yahoo": "TFGS.L",
-      "isin": "GG00B1RMC548",
-      "name": "TFGS",
-      "seconds": 2.724,
-      "outcome": "miss",
-      "at": "2026-12-02T06:33:30.996717+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.65,
-        "seconds": 2.724
-      },
-      "screen_seconds": 2.724,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TFIFl_EQ",
       "venue": "LSE",
@@ -9638,6 +9620,25 @@
       },
       "screen_seconds": 0.679,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TRUl_EQ",
+      "venue": "LSE",
+      "yahoo": "TRU.L",
+      "isin": "JE00BYVWJZ03",
+      "name": "TRU",
+      "seconds": 0.81,
+      "outcome": "miss",
+      "at": "2026-12-02T06:42:58.351663+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.81
+      },
+      "screen_seconds": 0.81,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102768,43 +102769,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:41:16.718656+00:00"
+    },
+    {
+      "t212_ticker": "TRUl_EQ",
+      "yahoo": "TRU.L",
+      "name": "TRU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:42:58.351663+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TRUEl_EQ",
+    "t212_ticker": "TRUl_EQ",
     "venue": "LSE",
-    "yahoo": "TRUE.L",
-    "isin": "GB00B13XV322",
-    "name": "TRUE",
-    "seconds": 0.679,
+    "yahoo": "TRU.L",
+    "isin": "JE00BYVWJZ03",
+    "name": "TRU",
+    "seconds": 0.81,
     "outcome": "miss",
-    "at": "2026-12-02T06:42:42.568398+00:00",
+    "at": "2026-12-02T06:42:58.351663+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.679
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.81
     },
-    "screen_seconds": 0.679,
-    "signal": "avoid"
+    "screen_seconds": 0.81,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TRUl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:42:50.397209+00:00",
+  "updated_at": "2026-12-02T06:42:58.351663+00:00",
   "totals": {
-    "screened": 8875,
+    "screened": 8876,
     "signals": {
-      "buy": 2277,
+      "buy": 2278,
       "avoid": 1872,
       "hold": 1682,
       "insufficient_data": 3002,
       "strong_buy": 42
     },
-    "signals_n": 8875,
-    "screen_seconds_sum": 136440.19400000086,
-    "screen_seconds_n": 8875,
+    "signals_n": 8876,
+    "screen_seconds_sum": 136441.00400000086,
+    "screen_seconds_n": 8876,
     "outcomes": {
-      "miss": 5055,
+      "miss": 5056,
       "saved": 3820
     }
   },
