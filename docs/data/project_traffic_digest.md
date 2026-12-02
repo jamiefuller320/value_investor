@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-02T14:35:18.236693+00:00`
+Generated: `2026-12-02T17:34:09.452256+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -30,7 +30,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- _(none)_
+- `stop_automation_waste` — cleared automation-waste hold — no remediable signal (applied)
+- `resume_dispatch` — resumed — no stuck monitored PRs and idle window elapsed (applied)
 
 ## Merges today (monitor independent verify)
 - _(none merged today)_
