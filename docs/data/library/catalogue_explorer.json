@@ -8930,28 +8930,10 @@
     "WCHL_EQ",
     "WGBL_EQ",
     "WILL_EQ",
-    "WINEL_EQ"
+    "WINEL_EQ",
+    "WINKL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UKWl_EQ",
-      "venue": "LSE",
-      "yahoo": "UKW.L",
-      "isin": "GB00B8SC6K54",
-      "name": "UKW",
-      "seconds": 0.623,
-      "outcome": "miss",
-      "at": "2026-12-02T06:46:07.573867+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.623
-      },
-      "screen_seconds": 0.623,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "UOGl_EQ",
       "venue": "LSE",
@@ -9692,6 +9674,25 @@
       },
       "screen_seconds": 0.744,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "WINKl_EQ",
+      "venue": "LSE",
+      "yahoo": "WINK.L",
+      "isin": "GB00B4TT7L53",
+      "name": "WINK",
+      "seconds": 0.948,
+      "outcome": "miss",
+      "at": "2026-12-02T06:55:36.009932+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.948
+      },
+      "screen_seconds": 0.948,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102910,43 +102911,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:55:15.036701+00:00"
+    },
+    {
+      "t212_ticker": "WINKl_EQ",
+      "yahoo": "WINK.L",
+      "name": "WINK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:55:36.009932+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "WINEl_EQ",
+    "t212_ticker": "WINKl_EQ",
     "venue": "LSE",
-    "yahoo": "WINE.L",
-    "isin": "GB00B021F836",
-    "name": "WINE",
-    "seconds": 0.744,
+    "yahoo": "WINK.L",
+    "isin": "GB00B4TT7L53",
+    "name": "WINK",
+    "seconds": 0.948,
     "outcome": "miss",
-    "at": "2026-12-02T06:55:25.563649+00:00",
+    "at": "2026-12-02T06:55:36.009932+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.744
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.948
     },
-    "screen_seconds": 0.744,
-    "signal": "avoid"
+    "screen_seconds": 0.948,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WINKl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:55:25.563649+00:00",
+  "updated_at": "2026-12-02T06:55:36.009932+00:00",
   "totals": {
-    "screened": 8929,
+    "screened": 8930,
     "signals": {
-      "buy": 2288,
+      "buy": 2289,
       "avoid": 1888,
       "hold": 1691,
       "insufficient_data": 3020,
       "strong_buy": 42
     },
-    "signals_n": 8929,
-    "screen_seconds_sum": 136529.59700000085,
-    "screen_seconds_n": 8929,
+    "signals_n": 8930,
+    "screen_seconds_sum": 136530.54500000086,
+    "screen_seconds_n": 8930,
     "outcomes": {
-      "miss": 5109,
+      "miss": 5110,
       "saved": 3820
     }
   },
