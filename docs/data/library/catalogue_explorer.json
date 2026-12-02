@@ -8847,28 +8847,10 @@
     "THRL_EQ",
     "THSL_EQ",
     "THXL_EQ",
-    "TIDEL_EQ"
+    "TIDEL_EQ",
+    "TIMEL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SUNl_EQ",
-      "venue": "LSE",
-      "yahoo": "SUN.L",
-      "isin": "GB0004016704",
-      "name": "SUN",
-      "seconds": 0.705,
-      "outcome": "miss",
-      "at": "2026-12-02T06:26:32.323172+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.705
-      },
-      "screen_seconds": 0.705,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SUPRl_EQ",
       "venue": "LSE",
@@ -9609,6 +9591,25 @@
       },
       "screen_seconds": 0.927,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TIMEl_EQ",
+      "venue": "LSE",
+      "yahoo": "TIME.L",
+      "isin": "GB00BCDBXK43",
+      "name": "TIME",
+      "seconds": 0.837,
+      "outcome": "miss",
+      "at": "2026-12-02T06:35:52.329053+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.837
+      },
+      "screen_seconds": 0.837,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102691,43 +102692,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:35:31.064132+00:00"
+    },
+    {
+      "t212_ticker": "TIMEl_EQ",
+      "yahoo": "TIME.L",
+      "name": "TIME",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:35:52.329053+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TIDEl_EQ",
+    "t212_ticker": "TIMEl_EQ",
     "venue": "LSE",
-    "yahoo": "TIDE.L",
-    "isin": "GB00BRJRV969",
-    "name": "TIDE",
-    "seconds": 0.927,
+    "yahoo": "TIME.L",
+    "isin": "GB00BCDBXK43",
+    "name": "TIME",
+    "seconds": 0.837,
     "outcome": "miss",
-    "at": "2026-12-02T06:35:41.730613+00:00",
+    "at": "2026-12-02T06:35:52.329053+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.927
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.837
     },
-    "screen_seconds": 0.927,
-    "signal": "hold"
+    "screen_seconds": 0.837,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TIMEl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:35:46.638786+00:00",
+  "updated_at": "2026-12-02T06:35:52.329053+00:00",
   "totals": {
-    "screened": 8846,
+    "screened": 8847,
     "signals": {
-      "buy": 2271,
+      "buy": 2272,
       "avoid": 1863,
       "hold": 1673,
       "insufficient_data": 2997,
       "strong_buy": 42
     },
-    "signals_n": 8846,
-    "screen_seconds_sum": 136402.55100000085,
-    "screen_seconds_n": 8846,
+    "signals_n": 8847,
+    "screen_seconds_sum": 136403.38800000085,
+    "screen_seconds_n": 8847,
     "outcomes": {
-      "miss": 5026,
+      "miss": 5027,
       "saved": 3820
     }
   },
