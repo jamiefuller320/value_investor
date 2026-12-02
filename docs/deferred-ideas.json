@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T08:03:20+00:00",
+  "updated_at": "2026-12-02T09:04:15+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18344,6 +18344,33 @@
         "all": [
           {
             "on_or_after": "2026-12-08"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L735",
+      "category": "later",
+      "section": "learning",
+      "title": "Spike sell and re-enter on held strategy-book names (version-review candidate)",
+      "summary": "If the spike lab (docs/data/strategy_book_spike_lab.json) picks a variant, bring that one sell-into-the-spike and buy-back rule to the strategy book version review as a sealed exit/hold challenger (at most one challenger at a time). Both rehearsal windows were already read, so the lab pick is design input only; evidence must come from forward marks.",
+      "revisit_when": "The spike lab store is committed with choice.pick set (a variant passed the fixed choice rule at the stress cost in every half of both windows), and the strategy book's next version review has a challenger slot free.",
+      "tags": [
+        "strategy-book",
+        "exit-hold",
+        "spike-lab",
+        "version-review",
+        "us-rehearsal"
+      ],
+      "status": "open",
+      "source": "owner 2026-12-02: spike sell and re-enter lab (cursor/strategy-book-spike-lab-5ced)",
+      "added_at": "2026-12-02T09:04:15+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_spike_lab.json",
+            "path": "choice.pick",
+            "op": "truthy"
           }
         ]
       }
