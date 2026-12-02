@@ -8878,28 +8878,10 @@
     "TRTL_EQ",
     "TRUEL_EQ",
     "TRUL_EQ",
-    "TRXL_EQ"
+    "TRXL_EQ",
+    "TRYL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TGAl_EQ",
-      "venue": "LSE",
-      "yahoo": "TGA.L",
-      "isin": "ZAE000296554",
-      "name": "TGA",
-      "seconds": 0.67,
-      "outcome": "miss",
-      "at": "2026-12-02T06:34:00.507571+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.67
-      },
-      "screen_seconds": 0.67,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "TGPl_EQ",
       "venue": "LSE",
@@ -9640,6 +9622,25 @@
       },
       "screen_seconds": 4.175,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "TRYl_EQ",
+      "venue": "LSE",
+      "yahoo": "TRY.L",
+      "isin": "GB0009064097",
+      "name": "TRY",
+      "seconds": 0.775,
+      "outcome": "miss",
+      "at": "2026-12-02T06:43:28.390869+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.775
+      },
+      "screen_seconds": 0.775,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102778,43 +102779,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:42:58.351663+00:00"
+    },
+    {
+      "t212_ticker": "TRYl_EQ",
+      "yahoo": "TRY.L",
+      "name": "TRY",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:43:28.390869+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TRXl_EQ",
+    "t212_ticker": "TRYl_EQ",
     "venue": "LSE",
-    "yahoo": "TRX.L",
-    "isin": "GB00BNTXR104",
-    "name": "TRX",
-    "seconds": 4.175,
+    "yahoo": "TRY.L",
+    "isin": "GB0009064097",
+    "name": "TRY",
+    "seconds": 0.775,
     "outcome": "miss",
-    "at": "2026-12-02T06:43:17.776679+00:00",
+    "at": "2026-12-02T06:43:28.390869+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.175
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.775
     },
-    "screen_seconds": 4.175,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.775,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TRYl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:43:17.776679+00:00",
+  "updated_at": "2026-12-02T06:43:28.390869+00:00",
   "totals": {
-    "screened": 8877,
+    "screened": 8878,
     "signals": {
-      "buy": 2278,
+      "buy": 2279,
       "avoid": 1872,
       "hold": 1682,
       "insufficient_data": 3003,
       "strong_buy": 42
     },
-    "signals_n": 8877,
-    "screen_seconds_sum": 136445.17900000085,
-    "screen_seconds_n": 8877,
+    "signals_n": 8878,
+    "screen_seconds_sum": 136445.95400000084,
+    "screen_seconds_n": 8878,
     "outcomes": {
-      "miss": 5057,
+      "miss": 5058,
       "saved": 3820
     }
   },
