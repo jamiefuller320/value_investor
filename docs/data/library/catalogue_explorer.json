@@ -8809,28 +8809,10 @@
     "STXL_EQ",
     "SUHL_EQ",
     "SUNL_EQ",
-    "SUPRL_EQ"
+    "SUPRL_EQ",
+    "SUPL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SNDl_EQ",
-      "venue": "LSE",
-      "yahoo": "SND.L",
-      "isin": "GB00BJN54579",
-      "name": "SND",
-      "seconds": 4.081,
-      "outcome": "miss",
-      "at": "2026-12-02T06:18:14.571570+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.081
-      },
-      "screen_seconds": 4.081,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SNRl_EQ",
       "venue": "LSE",
@@ -9571,6 +9553,25 @@
       },
       "screen_seconds": 0.771,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SUPl_EQ",
+      "venue": "LSE",
+      "yahoo": "SUP.L",
+      "isin": "GB00BDT89C08",
+      "name": "SUP",
+      "seconds": 0.808,
+      "outcome": "miss",
+      "at": "2026-12-02T06:27:03.466708+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.808
+      },
+      "screen_seconds": 0.808,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102573,43 +102574,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:25:54.090209+00:00"
+    },
+    {
+      "t212_ticker": "SUPl_EQ",
+      "yahoo": "SUP.L",
+      "name": "SUP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:27:03.466708+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SUPRl_EQ",
+    "t212_ticker": "SUPl_EQ",
     "venue": "LSE",
-    "yahoo": "SUPR.L",
-    "isin": "GB00BF345X11",
-    "name": "SUPR",
-    "seconds": 0.771,
+    "yahoo": "SUP.L",
+    "isin": "GB00BDT89C08",
+    "name": "SUP",
+    "seconds": 0.808,
     "outcome": "miss",
-    "at": "2026-12-02T06:26:47.034885+00:00",
+    "at": "2026-12-02T06:27:03.466708+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.771
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.808
     },
-    "screen_seconds": 0.771,
-    "signal": "hold"
+    "screen_seconds": 0.808,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SUPl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:26:55.986160+00:00",
+  "updated_at": "2026-12-02T06:27:03.466708+00:00",
   "totals": {
-    "screened": 8808,
+    "screened": 8809,
     "signals": {
-      "buy": 2261,
+      "buy": 2262,
       "avoid": 1845,
       "hold": 1665,
       "insufficient_data": 2995,
       "strong_buy": 42
     },
-    "signals_n": 8808,
-    "screen_seconds_sum": 136368.14500000083,
-    "screen_seconds_n": 8808,
+    "signals_n": 8809,
+    "screen_seconds_sum": 136368.95300000082,
+    "screen_seconds_n": 8809,
     "outcomes": {
-      "miss": 4988,
+      "miss": 4989,
       "saved": 3820
     }
   },
