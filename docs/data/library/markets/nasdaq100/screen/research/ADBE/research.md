@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 29 · Updated 2026-12-02T17:04:59.068708+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-02T18:02:18.762429+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 FY2026 10-Q still anchors fundamentals; added pre–9 Dec commentary on Document Cloud versus AI fears is not filing-backed, so research confirms accumulate versus the buy screen.
+Rationale: Q3 FY2026 10-Q still anchors fundamentals; new headlines are pre–9 Dec commentary only, so research confirms accumulate versus the buy screen.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -149,7 +149,7 @@ Since the 1 Dec 21:38 UTC refresh, the 2 Dec batch adds pre–9 Dec report-day h
 A 1 Dec 8-K/A amends September CEO-succession disclosure with compensation and severance-plan detail; Q3 FY2026 10-Q remains the latest interim fundamentals.  
 Quantitative screen signal remains **buy**; filing-backed revenue, ARR and cash flow are unchanged.
 
-### 2026-12-02T17:04:59.068708+00:00
-Since the 14:46 UTC refresh, the 17:04 news batch adds one Yahoo Finance piece on Document Cloud growth versus Creative AI-disruption narrative; no new SEC filings.  
-Q3 FY2026 10-Q (Aug 2026) remains the latest interim disclosure; filing-backed revenue, ARR and cash flow are unchanged.  
-Quantitative screen signal remains **buy**.
+### 2026-12-02T18:02:18.762429+00:00
+Since the 14:46 UTC refresh, the 18:01 news batch adds bullish Acrobat-versus-AI commentary and a third-party US$255 target; one Shopify retail headline is unrelated.  
+No new SEC filings; Q3 FY2026 10-Q (Aug 2026) remains the latest interim disclosure.  
+Quantitative screen signal remains buy; filing-backed revenue, ARR and cash flow are unchanged.

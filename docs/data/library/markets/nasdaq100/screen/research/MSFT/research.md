@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 4 · Updated 2026-12-02T17:30:56.088429+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-02T18:32:06.317652+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Headlines since the prior refresh add AI-winter and Anthropic rivalry noise, partly offset by capacity-demand bull takes; no new filings—research still modestly confirms accumulate on the buy screen.
-RiskTags: regulatory, competitive, customer_concentration, litigation, leverage, cyclical
+Rationale: Afternoon headlines add AI-winter sell calls and Anthropic rivalry noise; an IREN-linked DC delay note is peripheral—no new filings, so research still modestly confirms accumulate on the buy screen.
+RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
 
@@ -24,7 +24,7 @@ OpenAI-linked coverage cites higher 2026 cash-burn projections and a strained fu
 EU–AWS rivalry, large capex/debt commentary and a cited Outlook outage cost repeat near-term risk themes; no new SEC filings or sourced financials in this batch.  
 Layoff-eligibility and YTD share-performance headlines are thin on detail—the September filing-based picture is unchanged.
 
-### 2026-12-02T17:30:56.088429+00:00
-Coverage mixes bearish AI-winter and Anthropic rivalry angles with undervaluation and backlog-demand bull narratives; an IREN data-centre delay headline is peripheral.  
-Industry AI capex-peak debate adds cyclical noise; no new MSFT SEC filings in this batch.  
-The September filing-based picture is unchanged.
+### 2026-12-02T18:32:06.317652+00:00
+Coverage since mid-afternoon adds AI-winter and Anthropic rivalry sell narratives plus a thin Benzinga directional piece; an IREN analyst note cites Microsoft data-centre project delays.  
+Sector AI capex-peak debate and Buffett-market pieces are not MSFT-specific; no new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged—competitive and capex overhang themes persist without fresh fundamentals.

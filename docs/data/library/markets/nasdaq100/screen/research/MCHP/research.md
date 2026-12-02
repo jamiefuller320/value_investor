@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 7 · Updated 2026-12-02T17:37:07.659592+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T18:40:17.940006+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -37,7 +37,7 @@ Headlines since the prior refresh add third-party commentary on the PMC spin-off
 Refreshed annual and quarterly files are unchanged on FY2026 FCF versus common dividends and cash versus net debt.  
 No material change.
 
-### 2026-12-02T17:37:07.659592+00:00
-Since the 15:19 UTC refresh, one headline reiterates investor debate on the DCS spin-off details and mixed conference takeaways.  
-Refreshed annual and quarterly files still show FY2026 FCF below common dividends and cash far below net debt.  
+### 2026-12-02T18:40:17.940006+00:00
+Incremental news is one third-party piece on DCS spin-off detail and mixed post-conference reaction; no new company filings in the batch.  
+Refreshed financials still show heavy net debt, thin cash, and the same FCF-versus-dividend tension.  
 No material change.

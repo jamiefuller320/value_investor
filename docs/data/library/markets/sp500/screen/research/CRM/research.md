@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 38 · Updated 2026-12-02T17:10:31.968209+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-02T18:07:17.641484+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Bullish post-results commentary citing CEO praise and AI momentum mildly confirms filing-backed ~$14.4bn FCF, but no issuer earnings filing in the pack and leverage/competitive splits still temper versus Strong Buy.
+Rationale: Post-earnings commentary mildly confirms cheapness and AI momentum, but absent issuer filings the Strong Buy screen still outruns research conviction on leverage and competitive risk.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -189,7 +189,7 @@ Leverage and competitive pre-earnings themes are unchanged.
 Pre-bell sector tech weakness (Nvidia testimony) and bellwether framing persist; no issuer filing or earnings numbers appear in the supplied pack.  
 Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes are unchanged.
 
-### 2026-12-02T17:10:31.968209+00:00
-Yahoo/24-7 Wall St add bullish post-earnings pieces citing the CEO and accelerating AI; a Buffett/Nvidia video is sector-only.  
-No new primary filings or issuer-reported earnings figures appear in the supplied pack.  
-Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes persist.
+### 2026-12-02T18:07:17.641484+00:00
+Post-earnings Yahoo cites CEO commentary on strong results and accelerating AI as bull-case catalysts; duplicate syndication and a sector-only Buffett/Nvidia video add no issuer disclosure.  
+No new primary filings or audited earnings figures appear in the supplied pack; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Leverage and competitive AI themes are unchanged.

@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 42 · Updated 2026-12-02T17:01:42.178221+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-02T17:58:08.846514+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.72
-Rationale: Filed Q3 operating loss and higher Kling spend still weaken the buy screen; the 17:01 UTC refresh adds no news and empty quarterly cash flow leaves TTM FCF unverified.
+Rationale: Filed Q3 operating loss and higher Kling spend still weaken the buy screen; no new 2 Dec news and Yahoo stops at Jun 2026, so quarterly cash flow and TTM FCF stay unverified.
 RiskTags: regulatory, competitive, leverage, key_person, other
 
 ## Weekly updates
@@ -214,7 +214,7 @@ No material change: the 2 Dec news batch since the 1 Dec refresh returned only u
 Yahoo pack refreshed at 14:41 UTC—quarterly income still through Jun 2026; quarterly cash flow remains empty (TTM suppressed).  
 HKEX index refreshed; Q3/nine-month results to 30 Sep 2026 unchanged; no new in-window filings.
 
-### 2026-12-02T17:01:42.178221+00:00
-No material change: the 2 Dec 17:01 UTC news batch since the 14:42 refresh returned zero Kuaishou articles.  
-Yahoo pack refreshed at 17:01 UTC—quarterly income still ends Jun 2026; quarterly cash flow remains empty (TTM suppressed).  
-HKEX index refreshed at 17:01 UTC; Q3/nine-month results to 30 Sep 2026 unchanged; no new in-window filings.
+### 2026-12-02T17:58:08.846514+00:00
+No material change: the 17:57 UTC news batch since the 14:42 refresh returned zero Kuaishou articles.  
+Yahoo pack refreshed at 17:57 UTC—quarterly income still ends Jun 2026 (HKEX Q3 not yet reflected); quarterly cash flow remains empty (TTM suppressed).  
+HKEX index refreshed; Q3/nine-month results to 30 Sep 2026 unchanged; no new in-window filings.

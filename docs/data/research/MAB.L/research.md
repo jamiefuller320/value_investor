@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 12 · Updated 2026-12-02T17:28:29.759992+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-02T18:28:55.460065+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -64,7 +64,7 @@ No material change to FY26 trading, leverage or post-amortisation cash-flow in s
 Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in snapshot.  
 No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.
 
-### 2026-12-02T17:28:29.759992+00:00
-2 Dec 17:27 UTC news pull returned no articles since the 15:10 structured refresh.  
+### 2026-12-02T18:28:55.460065+00:00
+2 Dec 18:28 UTC news pull returned no articles since the 15:10 structured refresh.  
 Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in snapshot.  
 No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.

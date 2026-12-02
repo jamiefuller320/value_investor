@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 26 · Updated 2026-12-02T17:37:37.928110+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T18:40:37.844283+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still supports the strong-buy screen; post-15:20 headlines add worst-Nov-since-2008 cyclical fear and Nvidia-probe spillover only—no filings; zero model passes keep accumulate.
+Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; probe- and cycle-fear headlines add no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -132,7 +132,7 @@ On 2 Dec MU slipped roughly 2% with peers as Capitol Hill scrutiny and DOJ–Nvi
 Coverage repeats CEO tight supply through 2028, long-dated customer deals and ~$35bn buyback from 9 Dec plus BofA buyback support—editorial only, not new filings.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero models passed; filing-based risks unchanged.
 
-### 2026-12-02T17:37:37.928110+00:00
-Follow-on 2 Dec headlines add worst-November-since-2008 dip-buy debate, rival share and customer cost-limit narratives, and Nvidia China-probe spillover on memory names; no new filings or sourced financials.  
-Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
-Filing-based cyclical, leverage, competitive, customer-concentration and regulatory risks are unchanged.
+### 2026-12-02T18:40:37.844283+00:00
+Follow-on headlines extend Nvidia–China probe sector pressure (MU fell less than Sandisk) and November weakness / dip-buy debate ahead of mid-December results.  
+Pieces repeat tight supply through 2028 and buyback restart from 9 Dec—editorial only.  
+No new filings or sourced financials; screen remains **strong buy** with ~$59bn TTM FCF and zero models passed; filing-based risks unchanged.

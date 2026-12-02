@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 31 · Updated 2026-12-02T17:34:29.683089+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-02T18:36:37.683472+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: The 2 Dec evening news batch adds no articles; 25 Nov H1 profit and cash-flow themes persist; Yahoo quarterly cash flow is empty, so the buy screen's TTM FCF stays unverified.
+Rationale: No new news or filings since the earlier 2 Dec refresh; 25 Nov H1 profit and cash-flow themes persist; empty Yahoo quarterly cash flow leaves the buy screen's TTM FCF unverified.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -159,7 +159,7 @@ The 2 Dec batch adds a TipRanks director Edwards securities-holdings headline; d
 Filings index is unchanged on re-fetch; no new filing bodies in the pack.  
 Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 themes and the 1 Dec repurchase headline remain the latest substantive flow.
 
-### 2026-12-02T17:34:29.683089+00:00
+### 2026-12-02T18:36:37.683472+00:00
 No new articles in the 2 Dec evening incremental batch since the 15:16 refresh.  
-Filings index unchanged on re-fetch; no new filing bodies in the pack.  
-Yahoo `quarterly_cashflow` remains empty; 25 Nov H1 themes and the 1 Dec repurchase headline remain the latest substantive flow.
+Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 18:35 financials pull.  
+25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.

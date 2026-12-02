@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 10 · Updated 2026-12-02T17:04:02.834184+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-02T18:01:21.938419+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -54,7 +54,7 @@ No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS.
 2 Dec RNS: up to £200m share buyback (Standard Life proceeds), from 3 Dec; £210m AT1 redemption on 14 Dec; pro forma total capital coverage c.225%.  
 2 Dec Form 8.3 and syndicated press on purchase of 1,434,362 Gresham House shares—fund dealing only; no new disclosure on flows, leverage or dividend cover.
 
-### 2026-12-02T17:04:02.834184+00:00
-No material change since the 2 Dec RNS (up to £200m buyback, £210m AT1 redemption on 14 Dec, pro forma capital coverage c.225%).
-The news batch since the prior memo refresh is empty; no incremental press or filings on flows, leverage or dividend cover.
-No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS.
+### 2026-12-02T18:01:21.938419+00:00
+No material change since the 2 Dec £200m buyback and AT1 redemption RNS already reflected in the prior refresh.  
+News batch since 14:45 UTC is empty.  
+Flows, leverage and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.

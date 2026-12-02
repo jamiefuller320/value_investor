@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 31 · Updated 2026-12-02T17:13:38.073133+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-02T18:11:15.428666+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.62
-Rationale: On-file Q3 8-K still backs ~$132bn backlog; the 17:13 UTC batch adds rally copy but Burry chip-rent pressure, leaving research neutral on the hold screen.
+Confidence: 0.63
+Rationale: On-file Q3 8-K still supports ~$132bn backlog and raised guidance; the 18:10 UTC batch adds sector-rally copy and Burry chip-rent warnings only—research stays neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -159,7 +159,7 @@ The 14:53 UTC batch adds Seeking Alpha neocloud/enterprise server growth optimis
 On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 
-### 2026-12-02T17:13:38.073133+00:00
-The 17:13 UTC batch adds Trefis rally copy, Michael Burry press linking falling Nvidia chip rents to Dell order trends, and Supermicro peer earnings context only.  
-On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
+### 2026-12-02T18:11:15.428666+00:00
+The 18:10 UTC batch adds Burry-linked Nvidia chip-rent deflation copy, Supermicro peer context, and explainers on the 1 Dec sector hardware rally; no new Dell SEC filing.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

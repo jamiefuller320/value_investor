@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 33 · Updated 2026-12-02T17:04:33.094560+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-02T18:01:41.595071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the 17:04 pull adds only thin FCF-dividend commentary, with Q3 earnings and filings unchanged.
+Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the 18:01 batch adds only Nevada and FCF-dividend commentary, with Q3 EPS and filings unchanged.
 RiskTags: cyclical, governance
 
 ## Weekly updates
@@ -169,7 +169,7 @@ The 2 Dec batch adds Simply Wall St JV-restructuring commentary and a Newmont se
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.
 
-### 2026-12-02T17:04:33.094560+00:00
-The 17:04 batch adds one Kalkine item (2 Dec) on linking the dividend to free cash flow; the summary discloses no new operating or financial data.  
+### 2026-12-02T18:01:41.595071+00:00
+The 18:01 UTC batch adds two Kalkine pieces (Nevada restructuring, FCF-linked dividend); summaries disclose no new fundamentals.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.

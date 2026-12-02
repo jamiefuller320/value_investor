@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 27 · Updated 2026-12-02T17:11:54.429835+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T18:08:34.301816+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 revenue near $5.7bn and quarter FCF $925m still support the strong buy screen; October green-card bar and insurance M&A headlines are unconfirmed in filings and Capital IQ talks remain unsettled.
+Rationale: No new headlines in the incremental batch; Q3 revenue near $5.66bn and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -139,7 +139,7 @@ The 02 Dec batch adds a Stock Titan insurance-operations headline and Yahoo cove
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 
-### 2026-12-02T17:11:54.429835+00:00
-The 02 Dec 17:11 news batch since the 14:52 refresh contains no articles.  
+### 2026-12-02T18:08:34.301816+00:00
+The 02 Dec 18:08 news batch since the 14:52 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
-No material change to fundamentals, guidance, or sell-side themes in the supplied pack.
+Insurance M&A, green-card regulatory, and unconfirmed Capital IQ talk themes are unchanged.

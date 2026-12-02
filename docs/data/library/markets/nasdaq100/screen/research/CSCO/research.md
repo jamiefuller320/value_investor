@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 25 · Updated 2026-12-02T17:11:24.777543+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T18:08:15.693302+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new headlines since the afternoon pass; Q1 FY27 EPS $1.14 on ~$18.5bn revenue still confirms the buy case whilst margin, governance and competitive risks are unchanged.
+Rationale: Thin 2 Dec dividend and sector headlines are neutral; unchanged Q1 revenue snapshot and earlier AI-networking coverage still confirm accumulate on the buy screen amid margin, governance and competitive risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -129,7 +129,7 @@ Since the 1 Dec evening pass, coverage adds a Thales Alenia Space orbit-AI partn
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes are unchanged.
 
-### 2026-12-02T17:11:24.777543+00:00
-The 17:11 UTC news batch has no CSCO articles since the 14:51 pass; no new SEC filing bodies in supplied sources.  
-**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the screening snapshot.  
-Post-earnings margin, insider-sale and governance narratives from earlier passes are unchanged.
+### 2026-12-02T18:08:15.693302+00:00
+Since the 14:51 UTC pass, headlines add a Yahoo CSCO-vs-IBM dividend and YTD piece (AI networking cited) and a Barron’s broad tech-rally item without new company specifics.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 ~$18.5bn revenue; margin, insider-sale and governance narratives are unchanged.
