@@ -8828,28 +8828,10 @@
     "TAPHL_EQ",
     "TAPL_EQ",
     "TAVIL_EQ",
-    "TBLDL_EQ"
+    "TBLDL_EQ",
+    "TBTGL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SPTl_EQ",
-      "venue": "LSE",
-      "yahoo": "SPT.L",
-      "isin": "GB0004726096",
-      "name": "SPT",
-      "seconds": 3.998,
-      "outcome": "miss",
-      "at": "2026-12-02T06:22:42.071699+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.998
-      },
-      "screen_seconds": 3.998,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SRADl_EQ",
       "venue": "LSE",
@@ -9590,6 +9572,25 @@
       },
       "screen_seconds": 0.742,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TBTGl_EQ",
+      "venue": "LSE",
+      "yahoo": "TBTG.L",
+      "isin": "GB00BTWSXB68",
+      "name": "TBTG",
+      "seconds": 0.788,
+      "outcome": "miss",
+      "at": "2026-12-02T06:31:24.449625+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.788
+      },
+      "screen_seconds": 0.788,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102608,43 +102609,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:30:00.995012+00:00"
+    },
+    {
+      "t212_ticker": "TBTGl_EQ",
+      "yahoo": "TBTG.L",
+      "name": "TBTG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:31:24.449625+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TBLDl_EQ",
+    "t212_ticker": "TBTGl_EQ",
     "venue": "LSE",
-    "yahoo": "TBLD.L",
-    "isin": "USU8884H1033",
-    "name": "TBLD",
-    "seconds": 0.742,
+    "yahoo": "TBTG.L",
+    "isin": "GB00BTWSXB68",
+    "name": "TBTG",
+    "seconds": 0.788,
     "outcome": "miss",
-    "at": "2026-12-02T06:31:01.741394+00:00",
+    "at": "2026-12-02T06:31:24.449625+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.742
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.788
     },
-    "screen_seconds": 0.742,
-    "signal": "avoid"
+    "screen_seconds": 0.788,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TBTGl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:31:01.741394+00:00",
+  "updated_at": "2026-12-02T06:31:24.449625+00:00",
   "totals": {
-    "screened": 8827,
+    "screened": 8828,
     "signals": {
-      "buy": 2263,
+      "buy": 2264,
       "avoid": 1856,
       "hold": 1670,
       "insufficient_data": 2996,
       "strong_buy": 42
     },
-    "signals_n": 8827,
-    "screen_seconds_sum": 136382.50800000085,
-    "screen_seconds_n": 8827,
+    "signals_n": 8828,
+    "screen_seconds_sum": 136383.29600000085,
+    "screen_seconds_n": 8828,
     "outcomes": {
-      "miss": 5007,
+      "miss": 5008,
       "saved": 3820
     }
   },
