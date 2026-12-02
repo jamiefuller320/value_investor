@@ -404,6 +404,30 @@ git push -u origin cursor/sizing-lab-results
 
 It walks both windows once, like the ranking and slot-count labs (similar run time and memory; `--batch-size` works the same way). It prints one row per window and column plus the tracker held alone, then the choice rule's result, and writes `docs/data/strategy_book_sizing_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
 
+**Result (run 2026-12-01, both windows reproduced): pick `dyn5_25_tracker`.** Four columns were eligible, all of them `_tracker` columns: `dyn5_25_tracker`, `dyn3_25_tracker`, `dyn5_10_tracker` and `slots60_tracker`. `dyn5_25_tracker` had the largest smaller-of-the-two gains: +0.4 points a year in 2000–2012 and +3.4 in 2013–2025 over `slots20`'s random-order median. Its gain was positive in all four halves: +3.1 and +1.4 in development, +1.1 and +5.3 in confirmation. No column without the tracker was eligible. Returns are random-order medians, which the rule uses.
+
+| Column | Return a year, 2000–2012 / 2013–2025 | vs `slots20` | Random-order spread | Mean cash or tracker | Per pound invested | Max drawdown, 2000–2012 | Rule |
+|---|---|---|---|---|---|---|---|
+| `slots20` (registered) | 12.1% / 5.8% | — | 2.5 / 2.2 points | 10% / 9% | 12.4% / 6.0% | −39% | base |
+| `slots20_tracker` | 13.6% / 9.2% | +1.5 / +3.4 | 3.1 / 2.8 | 17% / 16% | 13.9% / 8.7% | −60% | spread wider |
+| `slots60` | 7.6% / 3.6% | −4.5 / −2.2 | 0.9 / 0.8 | 24% / 21% | 10.2% / 4.6% | −33% | fails 3 halves |
+| `slots60_tracker` | 11.3% / 9.7% | −0.8 / +3.9 | 0.9 / 0.9 | 32% / 29% | 13.5% / 8.5% | −60% | eligible |
+| `dyn5_25` | 10.1% / 5.0% | −2.0 / −0.8 | 1.8 / 1.5 | 13% / 12% | 11.7% / 5.3% | −41% | fails 4 halves |
+| `dyn5_25_tracker` | 12.5% / 9.2% | +0.4 / +3.4 | 1.6 / 1.4 | 20% / 18% | 13.7% / 8.4% | −61% | **pick** |
+| `dyn5_10` | 8.7% / 4.2% | −3.4 / −1.6 | 1.1 / 0.8 | 21% / 19% | 10.9% / 5.1% | −36% | fails 4 halves |
+| `dyn5_10_tracker` | 11.8% / 9.1% | −0.3 / +3.3 | 1.0 / 0.7 | 28% / 25% | 13.5% / 8.0% | −60% | eligible |
+| `dyn3_25` | 8.9% / 3.6% | −3.1 / −2.2 | 1.3 / 1.2 | 17% / 15% | 10.7% / 4.2% | −38% | fails 4 halves |
+| `dyn3_25_tracker` | 11.9% / 9.0% | −0.1 / +3.2 | 1.1 / 1.1 | 25% / 22% | 13.4% / 8.2% | −61% | eligible |
+| Tracker held alone | 6.9% / 12.1% | | | | | −57% | |
+
+"Per pound invested" is the return less what the cash or tracker earned, divided by the share invested in trades. It is a rough figure from means, not a per-trade test.
+
+- **The gain is the tracker, not the dynamic sizing.** Without the tracker, every dynamic rule earned less than the registered book in every half, and less per pound invested, so capping trades by free cash did not pick better trades out of the bursts. Adding the tracker lifted every rule by 1.5 to 3.7 points a year in development and by 3.4 to 6.1 in confirmation. Against `slots20_tracker`, the plain registered book with idle cash in the tracker, the pick earned 1.1 points a year less in development and the same in confirmation. `slots20_tracker` failed only because its random-order spread was 0.6 points wider than `slots20`'s. What dynamic sizing does buy is a narrower spread: the result depends less on which signals happened to get a slot.
+- **In the confirmation window the tracker held alone beat every column.** The tracker returned 12.1% a year against the registered book's 5.8%. In development the book led, 12.1% against 6.9%. The primary's trades roughly matched the market (median matched excess about 0 in both windows), so tracker columns did best when the market was strong. The tracker's 2013–2025 figure carries some survivorship lift, since delisted names stop at their last bar.
+- **The tracker adds market drawdown.** Tracker columns fell 60–61% from peak in 2000–2012, against 39% for the registered book, because the tracker share took the full 2008 fall. The two figures are not like for like: the lab carries each position at its final return from the fill, so book drawdowns are understated, while tracker cash is marked daily. A version review must compare marked-to-market drawdowns before relying on this.
+- The slot-count lab put about a third of the wider books' loss on idle cash, with cash earning nothing. Earning the market on that cash, `slots60_tracker` closed 3.7 of `slots60`'s 4.5-point development gap and beat `slots20` in confirmation. Its trades still earned less per pound invested (10.2% against 12.4%, and 4.6% against 6.0%), so the burst trades remain weaker. The cash simply earned the market instead of nothing.
+- Both windows were already read, so the pick is design input for the version review, not evidence. It meets L733's trigger: that idea stays open with this result. The pick is queued as one version-review candidate (N282), alongside `slots20_tracker` as the simpler comparator. Nothing is sealed, and the book and the bench are unchanged.
+
 ## 6h. Score lab (exploratory, before deletion)
 
 **Question (owner, 2026-11-30).** "We might as well maximise the use of the data whilst we have it. We don't need to target the best historical trades — a screen that seems to reliably find trades that offer good market outperformance and ideally turn over relatively quickly to benefit from a multiplier effect would be good enough." So the lab looks for a screen, not the best trades.
@@ -449,6 +473,87 @@ git push -u origin cursor/score-lab-results
 ```
 
 It walks both windows once, like the other labs (similar run time and memory; `--batch-size` works the same way); the scoring itself takes seconds. It prints one row per section and score (rank correlation and the top-fifth screen against all signals), then the choice rule's result, and writes `docs/data/strategy_book_score_lab.json` with aggregates only; the privacy guard runs before the write. It needs the committed development block and the reveal, and refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
+**Result (run 2026-12-01, both windows reproduced): no pick.** No score passed all five checks. `fitted_top5` came closest: it passed all three check-window tests, then its top-fifth screen fell below all signals in both confirmation halves. `screen_composite` failed all five checks.
+
+All primary signals, for reference:
+
+| Window | Signals | Hit rate | Capital-days excess | Median days held | 20-slot book (registered / random median) |
+|---|---|---|---|---|---|
+| Check (2006–2012) | 1,881 | 48.7% | +0.1% | 76 | 7.1% / 7.8% |
+| Confirmation first half (2013–2019) | 2,151 | 49.0% | +0.1% | 91 | 3.8% / 5.3% |
+| Confirmation second half (2019–2025) | 1,962 | 49.8% | +0.3% | 66 | 7.0% / 6.8% |
+
+Each score's top-fifth screen, against those figures:
+
+| Score | Rank correlation: fit / check / confirmation | Capital-days excess: check / conf. 1st half / conf. 2nd half | Hit rate, check | Median days held, check / confirmation | 20-slot book vs registered, check / confirmation | Checks failed |
+|---|---|---|---|---|---|---|
+| `price_position` | −0.01 / −0.04 / +0.01 | −4.4% / +1.8% / +0.3% | 46.4% | 81 / 91 | −7.8 / −0.5 points | 4 of 5 |
+| `fitted_top5` | +0.10 / +0.01 / −0.02 | +0.9% / −5.3% / −3.0% | 49.0% | 60 / 64 | −3.0 / −6.3 | 2 (both confirmation halves) |
+| `fitted_top10` | +0.11 / +0.01 / −0.02 | −0.2% / +4.5% / −2.9% | 47.6% | 61 / 61 | −3.8 / −4.7 | 3 of 5 |
+| `screen_composite` | −0.00 / −0.02 / −0.03 | −3.7% / −1.5% / −2.4% | 45.3% | 71 / 70 | −7.6 / −3.0 | 5 of 5 |
+
+Capital-days excess is summed outperformance over summed years held, for the trades kept.
+
+- **The signals beat the market about half the time.** Across every window, about 49–50% of primary trades beat the market, and outperformance per capital-year is close to zero: +1.2% in development, +0.2% in confirmation. The book's return comes from holding fair-cost-positive trades while the market rises, not from picking market-beating names.
+- **No score sorted the trades out of sample.** Outside the fit window, every rank correlation was within ±0.05. The fitted scores reached about +0.10 on the half they were fitted on, then fell to about +0.01 on the check window and below zero on confirmation, which is the usual sign of overfitting. Their top features favoured names that had fallen less from their 52-week high and sat higher in their recent range. That is the opposite of the strategy's short-term-low entry, and it did not hold up either.
+- **Faster turnover came without better trades.** The fitted screens held trades for about 60 days at the median, against 76–83 for all signals, so they would turn capital over about a quarter faster. Their outperformance per capital-year was no better, though, so there is no edge to multiply.
+- **Screening starved the 20-slot book.** A top-fifth screen gave the book fewer signals to choose from, so it held more cash. The screened book trailed the registered book in every section outside the fit, except `price_position` in the first confirmation half (+2.1 points). Ranking same-day signals by any score, instead of screening them out, moved the book by no more than 1.6 points against the random-order median in either direction. The top-fifth cut also kept between 13% and 27% of signals depending on the window, because the score's percentile among earlier signals drifts.
+- Both windows were already read, so this is design input, not evidence. With no pick, L734 (a forward fixed score beside the ticker order) is dropped. Nothing is sealed, and the book and the bench are unchanged.
+
+## 6i. Spike lab (exploratory, before deletion)
+
+**Question (owner, 2026-12-02).** "See if it is possible to take advantage of volatility: whether a high rate of change in price can be acted on if, on average, a short-term spike tends to quickly revert to the trend, for a sell and re-enter move." It serves the exit and hold rules. The book buys cheap names at short-term lows and lets rises run behind a ratcheting floor. The lab asks whether a fast spike inside a held trade is better sold and bought back.
+
+**Episodes.** The primary's own mature episodes in both windows that the walk closed, held from the fill to the registered exit. Each episode is replayed on its daily adjusted closes. The registered fill, exit session and exit price do not change. A variant only adds sell-and-buy-back round trips inside the episode. Episodes still open at the end of the data are counted under `replay.not_replayed` and are not replayed. As a self-check, `replay.registered_return_mismatches` counts replayed episodes whose rebuilt fair-cost return differs from the walk's. It should be 0.
+
+**Rule (fixed before the first run in `src/value_investor/strategy_book_spike_lab.py`).**
+
+- **Trigger**, read at a close while held, strictly after the close of the fill or of the latest buy-back. Take the rise over `k` sessions, `close[t] / close[t-k] - 1`. Divide it by the standard deviation of the 60 daily returns ending at `t-k`, scaled by the square root of `k`. The trigger fires when the result reaches the variant's threshold. The yardstick ends before the rise, so the spike does not inflate its own volatility. The plain variant needs a 10% rise instead. Only closes up to `t` are read.
+- **Sale** at the next session's close, the same way the walk fills its exits.
+- **Buy-back** at the close after the first close at or below the reference, or at the close 10 sessions after the sale, whichever comes first. The reference is either the close `k` sessions before the trigger (the pre-spike close) or the 20-session average at the trigger.
+- **Cap.** No sale is made on or after the registered exit session. If the buy-back would fall on or after that session, the variant stays out, so a thesis break or floor exit while the name is sold leaves it sold.
+- **Costs.** The fill's buy and the final sell are the registered fair costs. Each completed round trip also pays the fair sell and buy costs plus an extra 0.1% (`EXTRA_ROUND_TRIP_COST`). These costs scale the wealth at the time of the trade. The **stress** basis adds 0.5% stamp duty on each buy-back, as a UK book would pay. With no trigger, a variant's return equals the registered return.
+
+| Column | Trigger | Buy-back reference |
+|---|---|---|
+| `spike_k1_z2` | 1-session rise of 2 volatility units or more | Pre-spike close |
+| `spike_k1_z3` | 1-session rise of 3 units or more | Pre-spike close |
+| `spike_k3_z2` | 3-session rise of 2 units or more | Pre-spike close |
+| `spike_k3_z3` | 3-session rise of 3 units or more | Pre-spike close |
+| `spike_k5_z2` | 5-session rise of 2 units or more | Pre-spike close |
+| `spike_k5_z3` | 5-session rise of 3 units or more | Pre-spike close |
+| `spike_k5_pct10` | 5-session rise of 10% or more | Pre-spike close |
+| `spike_k3_z3_sma20` | 3-session rise of 3 units or more | 20-session average at the trigger |
+
+The lab reports the following for each variant, window and half, at the rehearsal cost and at the stress cost:
+
+- **Triggers:** count, episodes triggered, and the share that reverted. A trigger reverted when the buy-back, or the registered exit if the variant stayed out, came below the sale price. The lab also splits the triggers by how they ended (bought back on reversion, after the wait, or stayed out), and gives the sessions out and the share of held sessions spent out.
+- **Gain per trigger:** median and mean, measured as sale price over buy-back price after the round trip's costs.
+- **Missed runners:** triggers bought back after the wait above the sale price, or where the variant stayed out and the exit was higher. The lab gives their count and cost.
+- **Episodes:** fair-cost and matched-excess median and mean. The paired difference against the registered episode is given as mean, median, entry-week standard error and the shares better and worse, over all episodes and over triggered episodes only.
+- **Capital-days return,** on two bases: with the sold days counted as idle cash, and over the invested days only.
+
+**Choice rule (fixed before the first run).** The rule reads the stress cost. A variant is eligible when all of these hold:
+
+- in all four halves (development first and second, confirmation first and second), its paired mean gain over the registered episode is above zero;
+- in all four halves, its paired median is not below zero;
+- in both whole windows, more than half of its triggers reverted.
+
+The pick is the eligible variant with the largest smaller-of-the-two whole-window paired means. A cell suppressed for size counts as a failure. No eligible variant means no pick. Most episodes have no trigger, so the all-episode median is usually zero and the mean carries the test; the triggered-only median is reported beside it. Both windows are spent, so a pick is a candidate for the version review, not evidence. It seals nothing and does not change the book or the bench.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal spike-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/spike-lab-results
+git add docs/data/strategy_book_spike_lab.json
+git commit -m "Strategy-book spike lab: both-window scores"
+git push -u origin cursor/spike-lab-results
+```
+
+It walks both windows once, like the other labs, with similar run time and memory, and `--batch-size` works the same way. Each batch's episodes are replayed while that batch's closes are loaded, which adds seconds: about 11,000 synthetic episodes took 6 seconds. It prints one row per window and variant, then the choice rule's result. It writes `docs/data/strategy_book_spike_lab.json` with aggregates only, and the privacy guard runs before the write. It needs the committed development block and the reveal, and it refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
 
 ## 7. Delete (by 2026-12-09 at the latest)
 
@@ -501,6 +606,7 @@ writes them. Both are excluded from GHA artifact commits.
 | Strategy-book sizing lab: scores committed | info | `strategy_book_sizing_lab.json` exists (names the registered book and the tracker alone per window, and the choice-rule pick; seals nothing) |
 | Strategy-book slot-count lab: scores committed | info | `strategy_book_slot_count_lab.json` exists (names each count's random-order spread per window and the choice-rule pick; seals nothing) |
 | Strategy-book score lab: scores committed | info | `strategy_book_score_lab.json` exists (names the check window's all-signal capital-days excess and hit rate, the eligible scores, the pick and its top-fifth screen gain; seals nothing) |
+| Strategy-book spike lab: scores committed | info | `strategy_book_spike_lab.json` exists (names the eligible variants, the pick and its stress-cost paired mean per window; seals nothing) |
 
 All are `auto_fixable=false`. None triggers rememo, ingest or engineering work.
 

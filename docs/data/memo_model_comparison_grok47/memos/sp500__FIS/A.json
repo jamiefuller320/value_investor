@@ -1,0 +1,144 @@
+{
+  "label": "A",
+  "slug": "sp500__FIS",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "285a83c73e87b4a25573dee59432ea93691592dd4b22f0db828e7f38bc61dc8e",
+    "files": 48,
+    "filing_bodies": 21,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "caution",
+  "risk": "medium",
+  "confidence": 0.72,
+  "rationale": "Statutory FY2025 free cash flow covers the dividend, but gain-inflated GAAP earnings, $20.8bn of debt with buybacks paused, and Banking goodwill headroom of only about 7% weaken the strong buy while the adjusted signal is still strong_buy.",
+  "risk_tags": [
+    "leverage",
+    "accounting",
+    "competitive"
+  ],
+  "book_effect": "allows",
+  "raw_text": "RESEARCH VERDICT\nVerdict: caution\nRisk: medium\nConfidence: 0.72\nRationale: Statutory FY2025 free cash flow covers the dividend, but gain-inflated GAAP earnings, $20.8bn of debt with buybacks paused, and Banking goodwill headroom of only about 7% weaken the strong buy while the adjusted signal is still strong_buy.\nRiskTags: leverage, accounting, competitive\n\nEVIDENCE\n- [filings/bodies/c08a7e1183c9815a.txt] \"As of September 30, 2026, debt outstanding totaled $20.8 billion.\" — Debt after the Issuer Solutions acquisition. The same exhibit shows interest expense, net of (596) versus (279) for the nine months ($ millions). snapshots/20260725T101234Z.json adjusted_signal remains strong_buy, equal to the raw signal, so this leverage tension is still open.\n- [filings/bodies/c08a7e1183c9815a.txt] \"The Company expects to resume meaningful share repurchases once it has achieved its target gross leverage of approximately 2.8x.\" — Buybacks and M&A are paused to delever. The prior sentence in that release says the quarterly dividend continues, with per-share growth targeted in line with adjusted EPS growth, guided at 1.2–2.4%.\n- [filings/bodies/45ecdd60b95ea64e.txt] \"Based on these tests, we concluded that the estimated fair value of the Banking reporting unit exceeded its carrying amount by approximately 7 %\" — No goodwill charge was recognised at 30 September 2026, but Banking goodwill in that 10-Q rollforward is $19,917 million of $25,002 million total. Headroom this thin weakens the screen quality and P/B case.\n- [filings/bodies/c08a7e1183c9815a.txt] \"excludes the gain on sale, net of tax, which is recorded within Equity method investment earnings (loss), net of tax.\" — The Worldpay sale gain (closed 9 January 2026) sits in nine-month equity-method earnings of 2,214 ($ millions). GAAP diluted EPS is $5.71 versus $(0.24); excluding equity-method earnings the result is 740 versus 564. screening_snapshot.json Yahoo diluted EPS is 4.58 for Q1 2026 against 0.45 for Q2 2026. The 25 July screen P/E of 7.8 and the GARP passes are not confirmed as run-rate earning power. Pro forma revenue growth outlook in the same release is 3.1–3.6%.\n- [filings/bodies/c08a7e1183c9815a.txt] \"Free cash flow reflects net cash provided by operating activities less capital expenditures (additions to property and equipment and additions to software from the statement of cash flows).\" — Company free cash flow deducts software as well as PP&E. Nine months to 30 September 2026: operating cash flow 2,183, free cash flow 1,384, dividends paid (687), cover above 1.0×. FY2025 statutory free cash flow of 2454000000.0 (continuing-operations operating cash flow 2608000000.0 minus PP&E capex 154000000.0) versus dividends_paid 847000000.0 is also above 1.0×, and matches the 25 July screen FCF of 2446874880.0. It diverges from screening_snapshot.json free_cashflow 1827000000.0 and Yahoo TTM free cash flow 1921000000.0 through 30 June 2026 (TTM capex -1055000000.0). Dividend-family passes are not in tension with cover below 1.0×.\n- [filings/bodies/45ecdd60b95ea64e.txt] \"Cash dividends declared ($ 0.44 per share per quarter)\" — The 2026 declaration is above the $0.40 per share per quarter comparative in the same 10-Q, which fits the dividend-growth pass. The screen yield of 4.2% is not re-derived; these extracts do not state a share price.\n- [filings/bodies/0b24b28f0619f894.txt] \"Larger clients may use their negotiating leverage to seek price reductions from us when they renew a contract\" — Filing competitive risk, consistent with low-single-digit pro forma growth rather than a GARP growth story.\n- [filings/bodies/0b24b28f0619f894.txt] \"We funded the Issuer Solutions Acquisition through a combination of approximately $7.7 billion of new debt and the 2026 Worldpay Minority Interest Sale.\" — Source of the 2026 debt step-up. The transaction closed on 9 January 2026.\n\nNUMBERS\n- free_cashflow | 2454000000.0 | year ended 2025-12-31 | [sec_companyfacts.json]\n- operating_cashflow | 2608000000.0 | year ended 2025-12-31 | [sec_companyfacts.json]\n- capital_expenditure | 154000000.0 | year ended 2025-12-31 | [sec_companyfacts.json]\n- dividends_paid | 847000000.0 | year ended 2025-12-31 | [sec_companyfacts.json]\n- debt outstanding | $20.8 billion | as of 30 September 2026 | [filings/bodies/c08a7e1183c9815a.txt]\n- Banking fair-value headroom | approximately 7 % | as of 30 September 2026 | [filings/bodies/45ecdd60b95ea64e.txt]\n\nTHESIS BREAKS\n- A Banking goodwill impairment, which the 30 September 2026 test says could be material if the roughly 7% fair-value headroom is lost.\n- Company-defined free cash flow, after software as well as PP&E, covering dividends by less than 1.0×, or a cut from the $0.44 quarterly dividend.\n- Gross leverage failing to move toward the stated 2.8× target, with debt rising further from $20.8 billion or interest absorbing the free-cash-flow surplus.\n- An uninsured litigation loss that is material to results. The Merchant Solutions securities settlement, granted final approval on 9 July 2026, is described as largely insured and not material; derivative claims were only partially stayed.",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "A Banking goodwill impairment, which the 30 September 2026 test says could be material if the roughly 7% fair-value headroom is lost.",
+      "Company-defined free cash flow, after software as well as PP&E, covering dividends by less than 1.0×, or a cut from the $0.44 quarterly dividend.",
+      "Gross leverage failing to move toward the stated 2.8× target, with debt rising further from $20.8 billion or interest absorbing the free-cash-flow surplus.",
+      "An uninsured litigation loss that is material to results. The Merchant Solutions securities settlement, granted final approval on 9 July 2026, is described as largely insured and not material; derivative claims were only partially stayed."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 5137,
+    "words": 743,
+    "evidence": [
+      {
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0b24b28f0619f894.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0b24b28f0619f894.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "free_cashflow",
+        "value": "2454000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "operating_cashflow",
+        "value": "2608000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "capital_expenditure",
+        "value": "154000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "dividends_paid",
+        "value": "847000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "debt outstanding",
+        "value": "20.8",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Banking fair-value headroom",
+        "value": "7",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}

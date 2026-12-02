@@ -24,6 +24,17 @@ from value_investor.ops_monitor import check_memo_model_comparison
 NOW = datetime(2026, 12, 1, 6, 36, tzinfo=UTC)
 
 
+@pytest.fixture
+def source_root(tmp_path: Path) -> Path:
+    """A repo root holding only the frozen source manifest, so declaring never sees the
+    committed grok-4.7 store (its generation output makes the rule-v2 amend refuse)."""
+    root = tmp_path / "declare_root"
+    target = root / g47.SOURCE_MANIFEST
+    target.parent.mkdir(parents=True)
+    target.write_bytes(Path(g47.SOURCE_MANIFEST).read_bytes())
+    return root
+
+
 def test_owner_rate_card() -> None:
     assert MODEL_API_RATES["grok-4.7"] == (GROK_47_INPUT_PER_M, GROK_47_OUTPUT_PER_M)
     assert (GROK_47_INPUT_PER_M, GROK_47_CACHE_READ_PER_M, GROK_47_OUTPUT_PER_M) == (2.0, 0.5, 6.0)
@@ -40,8 +51,8 @@ def test_owner_rate_card() -> None:
     assert grok_47_usd(input_tokens=1_000_000, fast=True, context_tokens=500_000) == 6.0
 
 
-def test_declare_copies_frozen_names_and_leaves_grok_46(tmp_path: Path) -> None:
-    manifest = g47.declare_manifest(Path("."), NOW)
+def test_declare_copies_frozen_names_and_leaves_grok_46(tmp_path: Path, source_root: Path) -> None:
+    manifest = g47.declare_manifest(source_root, NOW)
     assert manifest["comparison_id"] == g47.COMPARISON_ID
     assert manifest["decision_rule_version"] == "v2"
     assert manifest["models"] == {"incumbent": "composer-2.5", "challenger": "grok-4.7"}
@@ -60,18 +71,24 @@ def test_declare_copies_frozen_names_and_leaves_grok_46(tmp_path: Path) -> None:
     assert not (tmp_path / "manifest.json").exists()
 
 
-def test_committed_manifest_matches_declaration() -> None:
+def test_committed_manifest_matches_declaration(source_root: Path) -> None:
     committed = json.loads(Path("docs/data/memo_model_comparison_grok47/manifest.json").read_text())
-    fresh = g47.declare_manifest(Path("."), datetime.fromisoformat(committed["generated_at"]))
+    fresh = g47.declare_manifest(source_root, datetime.fromisoformat(committed["generated_at"]))
     assert committed == fresh
+
+
+def test_declare_refuses_once_generation_output_exists(source_root: Path) -> None:
+    (g47.store_dir(source_root) / "memos").mkdir(parents=True)
+    with pytest.raises(ValueError, match="cannot amend"):
+        g47.declare_manifest(source_root, NOW)
 
 
 def test_missing_store_adds_no_finding(tmp_path: Path) -> None:
     assert g47.findings(tmp_path, NOW) == []
 
 
-def test_awaiting_generation_is_prefixed(tmp_path: Path) -> None:
-    manifest = g47.declare_manifest(Path("."), NOW)
+def test_awaiting_generation_is_prefixed(tmp_path: Path, source_root: Path) -> None:
+    manifest = g47.declare_manifest(source_root, NOW)
     store = g47.store_dir(tmp_path)
     store.mkdir(parents=True)
     (store / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -83,9 +100,9 @@ def test_awaiting_generation_is_prefixed(tmp_path: Path) -> None:
 
 
 def test_generation_writes_only_the_grok47_store(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, source_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    manifest = g47.declare_manifest(Path("."), NOW)
+    manifest = g47.declare_manifest(source_root, NOW)
     manifest["names"] = manifest["names"][:1]
     root = tmp_path / "repo"
     store = g47.store_dir(root)

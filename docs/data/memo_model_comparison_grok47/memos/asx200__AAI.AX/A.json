@@ -1,0 +1,137 @@
+{
+  "label": "A",
+  "slug": "asx200__AAI.AX",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "84f6453c03eb22d97917931239d6fe36d213849744d439fee18198e239e26b38",
+    "files": 96,
+    "filing_bodies": 63,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.72,
+  "rationale": "SEC/ASX Alcoa filings align Yahoo FCF and 9M earnings strength with the strong-buy screen, but AliGroup leverage, commodity cyclicality, and a polluted filing index (UK AAI) limit conviction.",
+  "risk_tags": [
+    "cyclical",
+    "leverage",
+    "regulatory"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.72  \nRationale: SEC/ASX Alcoa filings align Yahoo FCF and 9M earnings strength with the strong-buy screen, but AliGroup leverage, commodity cyclicality, and a polluted filing index (UK AAI) limit conviction.  \nRiskTags: cyclical, leverage, regulatory  \n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/45617e6299b6acec.txt] \"Generated $643 million in cash from operations; free cash flow was $472 million\" — 3Q26 cash generation matches screening_snapshot quarterly FCF (Yahoo-sourced, not re-stated in 10-Q text).  \n- [filings/bodies/ead52807c049bfbe.txt] \"CASH PROVIDED FROM OPERATIONS\" / \"1,072\" (nine months ended 30 September 2026) — 9M operating cash exceeds FY2025 screen OCF of $1,185m only in part of the year; TTM screen metrics are Yahoo-blended.  \n- [filings/bodies/ead52807c049bfbe.txt] \"Capital expenditures\" / \"(476)\" (nine months ended 30 September 2026) — 9M capex; with $1,072m OCF implies ~$596m FCF (9M), above FY2025 filing-consistent FCF $567m in financials_annual.json (Yahoo).  \n- [filings/bodies/ead52807c049bfbe.txt] \"Net income\" / \"$1,308\" (nine months ended 30 September 2026) — filing-backed earnings growth vs prior 9M $917m supports quality/GARP-style screen passes.  \n- [filings/bodies/f0141768272fa670.txt] \"Distribution Amount\" / \"USD 0.10000000\" — quarterly dividend policy; 9M common dividends $80m in 10-Q versus $1,072m OCF implies strong cover (dividend-family passes not tied to implausible ~85% yields in older snapshots).  \n- [filings/bodies/ead52807c049bfbe.txt] \"The net proceeds of these issuances were $2,592, reflecting certain issuance costs.\" — AliGroup funding adds leverage risk after strong-buy signal.  \n- [filings/bodies/ead52807c049bfbe.txt] \"On October 15, 2026, South32 shareholders approved the Transaction.\" — deal progress supports strategic thesis but closure/regulatory risk remains open to H1 2027.  \n\n### NUMBERS\n\n- Free cash flow (3Q26) | $472 million | Q3 2026 | [filings/bodies/45617e6299b6acec.txt]  \n- Cash from operations (9M) | $1,072 | Nine months ended 30 Sep 2026 | [filings/bodies/ead52807c049bfbe.txt]  \n- Capital expenditures (9M) | $(476) | Nine months ended 30 Sep 2026 | [filings/bodies/ead52807c049bfbe.txt]  \n- Net income (9M) | $1,308 | Nine months ended 30 Sep 2026 | [filings/bodies/ead52807c049bfbe.txt]  \n- Quarterly dividend (CDI) | USD 0.10000000 | Period ending 30/9/2026 | [filings/bodies/f0141768272fa670.txt]  \n- Free cash flow (FY, Yahoo) | 567000000.0 | FY 2025 | [financials_annual.json] — used only to reconcile screen `free_cashflow` 567m; quarterly filing totals drive TTM.  \n\n### THESIS BREAKS\n\n- Government or other condition blocks AliGroup closing after South32 shareholder approval, leaving ~$2.6bn acquisition debt without the intended asset base.  \n- Sustained quarterly free cash flow at or below the 1Q 2026 pattern (screen/Yahoo: -$298m for period ended 31 Mar 2026) without offsetting quarters.  \n- Filing-reported 9M net income falls sharply while cap-ex and acquisition cash needs remain elevated, eroding dividend cover from current levels.  \n- Material impairment or litigation disclosure in subsequent 10-Q/10-K risk-factor updates beyond what is in the supplied 30 Sep 2026 10-Q.  \n\n**Reconciliation note:** `screening_snapshot.json` shows `signal` strong_buy, FCF $567m (FY2025/Yahoo) and TTM FCF $890m; 3Q26 press release FCF $472m and 9M OCF $1,072m in the 10-Q are consistent with Yahoo quarters but are not a single annual filing line. No `adjusted_signal` field appears in the supplied snapshot. The filings index includes many unrelated UK “Amazing AI” RNS items; this verdict uses Alcoa SEC/ASX bodies only.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 4,
+    "quotes_found": 3,
+    "quote_resolution_rate": 0.429,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "Government or other condition blocks AliGroup closing after South32 shareholder approval, leaving ~$2.6bn acquisition debt without the intended asset base.",
+      "Sustained quarterly free cash flow at or below the 1Q 2026 pattern (screen/Yahoo: -$298m for period ended 31 Mar 2026) without offsetting quarters.",
+      "Filing-reported 9M net income falls sharply while cap-ex and acquisition cash needs remain elevated, eroding dividend cover from current levels.",
+      "Material impairment or litigation disclosure in subsequent 10-Q/10-K risk-factor updates beyond what is in the supplied 30 Sep 2026 10-Q.",
+      "Reconciliation note:** `screening_snapshot.json` shows `signal` strong_buy, FCF $567m (FY2025/Yahoo) and TTM FCF $890m; 3Q26 press release FCF $472m and 9M OCF $1,072m in the 10-Q are consistent with Yahoo quarters but are not a single annual filing line. No `adjusted_signal` field appears in the supplied snapshot. The filings index includes many unrelated UK “Amazing AI” RNS items; this verdict uses Alcoa SEC/ASX bodies only."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 3,
+      "unresolved_path": 0,
+      "quote_not_found": 1,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 1,
+    "future_year_mentions": [
+      2027
+    ],
+    "chars": 3711,
+    "words": 501,
+    "evidence": [
+      {
+        "path": "filings/bodies/45617e6299b6acec.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "line": "- [filings/bodies/ead52807c049bfbe.txt] \"CASH PROVIDED FROM OPERATIONS\" / \"1,072\" (nine months ended 30 September 2026) — 9M operating cash exceeds FY2025 screen OCF of $1,185m only in part of the year; TTM screen metrics are Yahoo-blended.",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      },
+      {
+        "line": "- [filings/bodies/ead52807c049bfbe.txt] \"Capital expenditures\" / \"(476)\" (nine months ended 30 September 2026) — 9M capex; with $1,072m OCF implies ~$596m FCF (9M), above FY2025 filing-consistent FCF $567m in financials_annual.json (Yahoo).",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      },
+      {
+        "line": "- [filings/bodies/ead52807c049bfbe.txt] \"Net income\" / \"$1,308\" (nine months ended 30 September 2026) — filing-backed earnings growth vs prior 9M $917m supports quality/GARP-style screen passes.",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      },
+      {
+        "path": "filings/bodies/f0141768272fa670.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": false
+      },
+      {
+        "path": "filings/bodies/ead52807c049bfbe.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ead52807c049bfbe.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Free cash flow (3Q26)",
+        "value": "472",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Cash from operations (9M)",
+        "value": "1072",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Capital expenditures (9M)",
+        "value": "476",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Net income (9M)",
+        "value": "1308",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Quarterly dividend (CDI)",
+        "value": "0.10000000",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (FY, Yahoo)",
+        "value": "567000000.0",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "asx200__PLS.AX",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most figures and filing references are accurate, and A explicitly distinguishes statutory cash margin from adjusted FCF. However, the bullish screen interpretation relies on unverified Yahoo cash-flow data.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Cash margin from operations $M 1,357 192 608\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"A identifies concrete operating, liquidity, dividend and financing conditions that would invalidate ownership, though some thresholds are broad rather than precisely quantified.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Material covenant, refinancing or equity dilution stress tied to the US$600M notes or growth funding\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is supported by the FY26 recovery and balance sheet, but confidence is somewhat aggressive given unverified TTM FCF, failed earnings-quality and Piotroski screens, cyclicality, and substantial committed growth capex.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"empty Yahoo quarterly cash flow keeps TTM FCF unverified and lithium cyclicality caps conviction\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"B is strongly grounded in the supplied filings and snapshots, cross-checking FY26 results, the September quarter, FCF limitations, balance-sheet figures and P2000 spending. Its cited numbers and quotations are supported.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Revenue of $563M was 24% lower, reflecting a lower average estimated realised price and sales volumes affected by shipment timing, partly offset by favourable FX movements.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 5,\n        \"reason\": \"B provides specific, observable ownership-break conditions covering lithium prices, cash-to-debt migration, dividend coverage, capex funding and unit costs.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution matches the documented quarter-on-quarter deterioration, unverified FCF and large investment program while recognizing strong net cash and FY26 profitability. The 0.70 confidence is reasonable but still somewhat high because TTM cash flow remains unresolved.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Net Cash/(Net Debt)7 A$M 1,277 1,339 (5)\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more useful for action because it preserves the positive evidence while giving greater weight to the weaker September quarter, unverified cash flow and committed P2000 funding requirements. Its thesis-break conditions are also more operational and testable.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 cash margin from operations was A$1,357M and FY25 was A$192M.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 NPAT was A$526M versus a FY25 loss of A$196M.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 final dividend was 5 cents per share and approximately A$161M.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY25 had no final dividend.\",\n      \"path\": \"filings/bodies/928ce56ce0b52368.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"No interim dividend was declared in H1 FY26.\",\n      \"path\": \"filings/bodies/c664bba741782680.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"P2000 requires approximately A$1.9B of investment.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Yahoo quarterly cash flow is empty and TTM FCF is unverified.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screening snapshot signal and adjusted signal are buy, with free cash flow of approximately A$1.02B.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 revenue was A$1,934M and realised price was US$1,488/t.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Yahoo FY26 net income was 525761000 and aligns with filing NPAT of A$526M.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The FY26 dividend payout ratio was approximately 22% of adjusted FCF and the distribution was approximately A$161M.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Adjusted FCF is operating cash flow less tax paid or payable and sustaining capital.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"September-quarter revenue was A$563M, down 24% versus the prior quarter.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Estimated realised price had reduced to US$1,754/t by 26 October 2026.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"P2000 capex is approximately A$1.9B and first production is expected in the September quarter of CY29.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY27 capex guidance is A$1,130M–A$1,195M.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Net cash was A$1,277M at 30 September 2026 and cash was A$2,217M.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screening snapshot reports free cash flow of 1020354000 and an adjusted buy signal.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most figures and filing references are accurate, and A explicitly distinguishes statutory cash margin from adjusted FCF. However, the bullish screen interpretation relies on unverified Yahoo cash-flow data.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Cash margin from operations $M 1,357 192 608"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "A identifies concrete operating, liquidity, dividend and financing conditions that would invalidate ownership, though some thresholds are broad rather than precisely quantified.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Material covenant, refinancing or equity dilution stress tied to the US$600M notes or growth funding"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by the FY26 recovery and balance sheet, but confidence is somewhat aggressive given unverified TTM FCF, failed earnings-quality and Piotroski screens, cyclicality, and substantial committed growth capex.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "empty Yahoo quarterly cash flow keeps TTM FCF unverified and lithium cyclicality caps conviction"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "B is strongly grounded in the supplied filings and snapshots, cross-checking FY26 results, the September quarter, FCF limitations, balance-sheet figures and P2000 spending. Its cited numbers and quotations are supported.",
+          "quotes": [
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Revenue of $563M was 24% lower, reflecting a lower average estimated realised price and sales volumes affected by shipment timing, partly offset by favourable FX movements."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 5,
+          "reason": "B provides specific, observable ownership-break conditions covering lithium prices, cash-to-debt migration, dividend coverage, capex funding and unit costs.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution matches the documented quarter-on-quarter deterioration, unverified FCF and large investment program while recognizing strong net cash and FY26 profitability. The 0.70 confidence is reasonable but still somewhat high because TTM cash flow remains unresolved.",
+          "quotes": [
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Net Cash/(Net Debt)7 A$M 1,277 1,339 (5)"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more useful for action because it preserves the positive evidence while giving greater weight to the weaker September quarter, unverified cash flow and committed P2000 funding requirements. Its thesis-break conditions are also more operational and testable.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 cash margin from operations was A$1,357M and FY25 was A$192M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 NPAT was A$526M versus a FY25 loss of A$196M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 final dividend was 5 cents per share and approximately A$161M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY25 had no final dividend.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "No interim dividend was declared in H1 FY26.",
+        "path": "filings/bodies/c664bba741782680.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "P2000 requires approximately A$1.9B of investment.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo quarterly cash flow is empty and TTM FCF is unverified.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screening snapshot signal and adjusted signal are buy, with free cash flow of approximately A$1.02B.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 revenue was A$1,934M and realised price was US$1,488/t.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Yahoo FY26 net income was 525761000 and aligns with filing NPAT of A$526M.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The FY26 dividend payout ratio was approximately 22% of adjusted FCF and the distribution was approximately A$161M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Adjusted FCF is operating cash flow less tax paid or payable and sustaining capital.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "September-quarter revenue was A$563M, down 24% versus the prior quarter.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Estimated realised price had reduced to US$1,754/t by 26 October 2026.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "P2000 capex is approximately A$1.9B and first production is expected in the September quarter of CY29.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY27 capex guidance is A$1,130M–A$1,195M.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Net cash was A$1,277M at 30 September 2026 and cash was A$2,217M.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screening snapshot reports free cash flow of 1020354000 and an adjusted buy signal.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 6,
+    "found": 6,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "f01adf0b56c3a970047d178a39b0dfe782768a27d9c1b95c9ee9794f052bfd73"
+}

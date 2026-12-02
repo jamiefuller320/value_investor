@@ -1,0 +1,137 @@
+{
+  "label": "A",
+  "slug": "asx200__PLS.AX",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "caution",
+  "risk": "high",
+  "confidence": 0.7,
+  "rationale": "FY26 profit and net cash support quality, but unverified Yahoo FCF, a weaker September quarter and committed A$1.9bn P2000 capex weaken the buy.",
+  "risk_tags": [
+    "cyclical"
+  ],
+  "book_effect": "allows",
+  "raw_text": "RESEARCH VERDICT\nVerdict: caution\nRisk: high\nConfidence: 0.70\nRationale: FY26 profit and net cash support quality, but unverified Yahoo FCF, a weaker September quarter and committed A$1.9bn P2000 capex weaken the buy.\nRiskTags: cyclical\n\nCOMPARISON EVIDENCE\n\nEVIDENCE\n- [filings/bodies/b830a4c9aebe5908.txt] \"Group revenue increased 152% to $1,934M, driven by a 121% increase in average realised price to US$1,488/t (SC5.2 basis), and record sales volume of 891.6kt.\" — FY26 profit is price-led. Yahoo FY2026 revenue in financials_annual.json is 1539710000; filing revenue is $1,934M. Yahoo net income 525761000 aligns with filing NPAT of $526M.\n- [filings/bodies/b830a4c9aebe5908.txt] \"this represents a dividend pay out ratio of ~2 2% of FY26 adjusted free cash flow14. This represents a distribution of ~$161M to shareholders.\" — FY26 dividend cover on the company’s adjusted free cash flow is above 1.0× (~$161M). Dividend-family models in snapshots/20261030T074031Z.json failed, and interim_dividend_cut_flagged is false. No cover-below-1.0× tension.\n- [filings/bodies/b830a4c9aebe5908.txt] \"Adjusted free cash flow is defined as statutory cashflow from operating activities less tax paid / payable less sustaining capital\" — Filing adjusted FCF deducts tax and sustaining capital. screening_snapshot.json free_cashflow of 1020354000.0 matches Yahoo FY2026 annual FCF; quarterly cash flow is empty, so TTM is unverified. The 30 October snapshot’s adjusted_signal stays buy, equal to the raw signal. Its separate screen TTM of 800153600.0 (labelled USD) is also unverified and is not a filing figure.\n- [filings/bodies/c09f130d76138950.txt] \"Revenue of $563M was 24% lower, reflecting a lower average estimated realised price and sales volumes affected by shipment timing, partly offset by favourable FX movements.\" — September quarter FY27 revenue and realised price are already below the June quarter, so FY26 earnings are not a run-rate for the buy.\n- [filings/bodies/c09f130d76138950.txt] \"As at 26 October 2026 the average estimated realised price for ~5.2% Li2O grade sales in the quarter had reduced to US$1,754/t.\" — Estimated realised price was marked down again after the quarter end.\n- [filings/bodies/ea1b43c0732c2a00.txt] \"The P2000 FID project capital expenditure of A$1.9B includes the previously announced pre-FID expenditure approved in June 2026.\" — Growth capex of A$1.9B is committed, with first production expected in the September quarter of calendar 2029. FY27 capex guidance is A$1,130–1,195M, against FY26 capex of $328M.\n- [filings/bodies/c09f130d76138950.txt] \"Net Cash/(Net Debt)7 A$M 1,277 1,339 (5)\" — Net cash at 30 September 2026 (leases excluded) is why this is a caution rather than a pass. Cash was A$2,217M.\n\nNUMBERS\n- Revenue | $M 1,934 | FY26 | [filings/bodies/b830a4c9aebe5908.txt]\n- Net profit/(loss) after tax | $M 526 | FY26 | [filings/bodies/b830a4c9aebe5908.txt]\n- Cash margin from operations | $M 1,357 | FY26 | [filings/bodies/b830a4c9aebe5908.txt]\n- Revenue | A$M 563 | September quarter FY27 | [filings/bodies/c09f130d76138950.txt]\n- Capex | A$M 1,130 – 1,195 | FY27 guidance | [filings/bodies/c09f130d76138950.txt]\n- free_cashflow | 1020354000.0 | Yahoo FY2026 annual; TTM suppressed | [screening_snapshot.json]\n\nTHESIS BREAKS\n- A later filing showing realised prices back at the FY25 level of US$672/t, with cash margin from operations no longer covering sustaining capital.\n- Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed.\n- Adjusted free cash flow, once stated in dollars, covering the dividend by less than 1.0×, or the dividend being suspended, with FY27 capex still guided at A$1,130–1,195M.\n- Unit operating cost (FOB) sustained above the FY27 guide of A$575–625/t.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "A later filing showing realised prices back at the FY25 level of US$672/t, with cash margin from operations no longer covering sustaining capital.",
+      "Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed.",
+      "Adjusted free cash flow, once stated in dollars, covering the dividend by less than 1.0×, or the dividend being suspended, with FY27 capex still guided at A$1,130–1,195M.",
+      "Unit operating cost (FOB) sustained above the FY27 guide of A$575–625/t."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [
+      2029
+    ],
+    "chars": 3810,
+    "words": 546,
+    "evidence": [
+      {
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Revenue",
+        "value": "1934",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Net profit/(loss) after tax",
+        "value": "526",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Cash margin from operations",
+        "value": "1357",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Revenue",
+        "value": "563",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Capex",
+        "value": "1130",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "free_cashflow",
+        "value": "1020354000.0",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}
