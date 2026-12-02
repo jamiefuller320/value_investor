@@ -668,6 +668,14 @@
           "doc_anchor": "owner-setup"
         },
         {
+          "id": "adhoc-t212-demo-cash-top-up",
+          "title": "Top up the Trading 212 practice account when the demo mirror is cash short",
+          "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to (or reset) the Trading 212 practice account the demo key belongs to. The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-book-demo-mirror.md",
+          "doc_anchor": "practice-account-cash"
+        },
+        {
           "id": "adhoc-strategy-version-review",
           "title": "Strategy book version review",
           "summary": "At the strategy book's thickness gate, then at most every 26 weeks: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) into a new registration_id, or none; retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
