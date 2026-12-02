@@ -8928,28 +8928,10 @@
     "WBIL_EQ",
     "WCATL_EQ",
     "WCHL_EQ",
-    "WGBL_EQ"
+    "WGBL_EQ",
+    "WILL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UKOGl_EQ",
-      "venue": "LSE",
-      "yahoo": "UKOG.L",
-      "isin": "GB00BS3D4G58",
-      "name": "UKEN",
-      "seconds": 3.878,
-      "outcome": "miss",
-      "at": "2026-12-02T06:45:41.530183+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.878
-      },
-      "screen_seconds": 3.878,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "UKRl_EQ",
       "venue": "LSE",
@@ -9690,6 +9672,25 @@
       },
       "screen_seconds": 4.044,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "WILl_EQ",
+      "venue": "LSE",
+      "yahoo": "WIL.L",
+      "isin": "GB0009692319",
+      "name": "WIL",
+      "seconds": 0.71,
+      "outcome": "miss",
+      "at": "2026-12-02T06:55:15.036701+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.71
+      },
+      "screen_seconds": 0.71,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102900,43 +102901,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:54:02.678173+00:00"
+    },
+    {
+      "t212_ticker": "WILl_EQ",
+      "yahoo": "WIL.L",
+      "name": "WIL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:55:15.036701+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "WGBl_EQ",
+    "t212_ticker": "WILl_EQ",
     "venue": "LSE",
-    "yahoo": "WGB.L",
-    "isin": "GB0003061511",
-    "name": "SDG",
-    "seconds": 4.045,
+    "yahoo": "WIL.L",
+    "isin": "GB0009692319",
+    "name": "WIL",
+    "seconds": 0.71,
     "outcome": "miss",
-    "at": "2026-12-02T06:55:05.019800+00:00",
+    "at": "2026-12-02T06:55:15.036701+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.044
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.71
     },
-    "screen_seconds": 4.044,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.71,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WILl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:55:05.019800+00:00",
+  "updated_at": "2026-12-02T06:55:15.036701+00:00",
   "totals": {
-    "screened": 8927,
+    "screened": 8928,
     "signals": {
-      "buy": 2287,
+      "buy": 2288,
       "avoid": 1887,
       "hold": 1691,
       "insufficient_data": 3020,
       "strong_buy": 42
     },
-    "signals_n": 8927,
-    "screen_seconds_sum": 136528.14300000085,
-    "screen_seconds_n": 8927,
+    "signals_n": 8928,
+    "screen_seconds_sum": 136528.85300000085,
+    "screen_seconds_n": 8928,
     "outcomes": {
-      "miss": 5107,
+      "miss": 5108,
       "saved": 3820
     }
   },
