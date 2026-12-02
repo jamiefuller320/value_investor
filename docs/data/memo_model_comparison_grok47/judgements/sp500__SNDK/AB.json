@@ -1,0 +1,268 @@
+{
+  "slug": "sp500__SNDK",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "6d4226e230679532b4dc78d09e8a7c0a68898d3a4838ec207b71901b11648a27",
+    "files": 35,
+    "filing_bodies": 22
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most core claims and cash-flow figures reconcile to the supplied filings and snapshot, but the FCF-definition discrepancy and some conclusions are not fully developed.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/123a23a80ce2b531.txt\",\n            \"quote\": \"is the parent company of our NAND flash data storage business\"\n          },\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"free_cashflow\\\":11494000000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It identifies several concrete do-not-own triggers, but the FY2027 negative-cash-flow condition is speculative and the receivable-drain claim is acknowledged as not fully supported by filing extraction.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Leverage Ratio covenant breach or inability to refinance the $1,500.0 million revolving facility\"\n          },\n          {\n            \"source\": \"filings/bodies/f8854f1dddbdc4f5.txt\",\n            \"quote\": \"The Loan Agreement also includes a financial covenant that prohibits the Company from exceeding a maximum Leverage Ratio (as defined in the Loan Agreement).\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is permitted under the stated strategy rule, while the low conviction and medium risk appropriately reflect cyclicality, leverage, valuation, and the FCF mismatch.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Conviction remains low (0.20, new signal).\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Its principal claims are well tied to the supplied annual and interim filings, including historical negative FCF, Q1 FY2027 cash flow, customer concentration, and Flash Ventures obligations.\",\n        \"quotes\": [\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"free_cashflow\\\":-932000000.0\"\n          },\n          {\n            \"source\": \"filings/bodies/748208a9e41a745a.txt\",\n            \"quote\": \"Net cash provided by operating activities 6,363 488\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"The memo gives multiple observable failure conditions tied to cash flow, manufacturing obligations, customer demand, and leverage. Some are forward-looking conditions rather than currently evidenced breaks.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A later filing showing a full year of negative operating cash flow, as in fiscal 2023–2025, while the repurchase programme continues.\"\n          },\n          {\n            \"source\": \"filings/bodies/123a23a80ce2b531.txt\",\n            \"quote\": \"we are contractually obligated to pay for 50% of the fixed costs of Flash Ventures regardless of whether we order any memory\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 5,\n        \"reason\": \"Caution with high risk and 0.67 confidence matches the documented cyclicality, three prior negative-FCF years, customer concentration, and uncertainty about durability of the FY2026 cash surge; it does not overstate the conclusion as a block.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"three prior years of negative free cash flow and stated NAND cyclicality weaken treating that cash as a durable buy.\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more useful for action because it is more consistently reconciled to the supplied filings, distinguishes current evidence from forward-looking risks, and gives clearer operational and financial conditions that would invalidate ownership.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2026 operating cash flow was $11.671 billion, PP&E capital expenditure was $177 million, and computed FCF was $11.494 billion.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screening-policy FCF was approximately $7.72 billion while the filing-aligned FCF was approximately $11.49 billion.\",\n      \"path\": \"snapshots/20260916T071544Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Sandisk is the parent company of the NAND flash data-storage business and separated from WDC in February 2025.\",\n      \"path\": \"filings/bodies/123a23a80ce2b531.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The company faces NAND cyclicality and a $1.5 billion revolving credit facility with a leverage covenant.\",\n      \"path\": \"filings/bodies/f8854f1dddbdc4f5.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2027+ filed operating cash flow returns to negative.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2023, FY2024, and FY2025 free cash flow were negative.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q1 FY2027 operating cash flow was $6.363 billion.\",\n      \"path\": \"filings/bodies/748208a9e41a745a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Two customers each accounted for 12% of Q1 FY2027 revenue.\",\n      \"path\": \"filings/bodies/748208a9e41a745a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The company is obligated to pay 50% of Flash Ventures' fixed costs regardless of orders.\",\n      \"path\": \"filings/bodies/123a23a80ce2b531.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The New Business Model has $88.9 billion of mostly unbilled remaining performance obligations.\",\n      \"path\": \"filings/bodies/123a23a80ce2b531.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most core claims and cash-flow figures reconcile to the supplied filings and snapshot, but the FCF-definition discrepancy and some conclusions are not fully developed.",
+          "quotes": [
+            {
+              "source": "filings/bodies/123a23a80ce2b531.txt",
+              "quote": "is the parent company of our NAND flash data storage business"
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":11494000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies several concrete do-not-own triggers, but the FY2027 negative-cash-flow condition is speculative and the receivable-drain claim is acknowledged as not fully supported by filing extraction.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Leverage Ratio covenant breach or inability to refinance the $1,500.0 million revolving facility"
+            },
+            {
+              "source": "filings/bodies/f8854f1dddbdc4f5.txt",
+              "quote": "The Loan Agreement also includes a financial covenant that prohibits the Company from exceeding a maximum Leverage Ratio (as defined in the Loan Agreement)."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is permitted under the stated strategy rule, while the low conviction and medium risk appropriately reflect cyclicality, leverage, valuation, and the FCF mismatch.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "memo",
+              "quote": "Conviction remains low (0.20, new signal)."
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "Its principal claims are well tied to the supplied annual and interim filings, including historical negative FCF, Q1 FY2027 cash flow, customer concentration, and Flash Ventures obligations.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":-932000000.0"
+            },
+            {
+              "source": "filings/bodies/748208a9e41a745a.txt",
+              "quote": "Net cash provided by operating activities 6,363 488"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The memo gives multiple observable failure conditions tied to cash flow, manufacturing obligations, customer demand, and leverage. Some are forward-looking conditions rather than currently evidenced breaks.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "A later filing showing a full year of negative operating cash flow, as in fiscal 2023–2025, while the repurchase programme continues."
+            },
+            {
+              "source": "filings/bodies/123a23a80ce2b531.txt",
+              "quote": "we are contractually obligated to pay for 50% of the fixed costs of Flash Ventures regardless of whether we order any memory"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "Caution with high risk and 0.67 confidence matches the documented cyclicality, three prior negative-FCF years, customer concentration, and uncertainty about durability of the FY2026 cash surge; it does not overstate the conclusion as a block.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "memo",
+              "quote": "three prior years of negative free cash flow and stated NAND cyclicality weaken treating that cash as a durable buy."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more useful for action because it is more consistently reconciled to the supplied filings, distinguishes current evidence from forward-looking risks, and gives clearer operational and financial conditions that would invalidate ownership.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2026 operating cash flow was $11.671 billion, PP&E capital expenditure was $177 million, and computed FCF was $11.494 billion.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screening-policy FCF was approximately $7.72 billion while the filing-aligned FCF was approximately $11.49 billion.",
+        "path": "snapshots/20260916T071544Z.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Sandisk is the parent company of the NAND flash data-storage business and separated from WDC in February 2025.",
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The company faces NAND cyclicality and a $1.5 billion revolving credit facility with a leverage covenant.",
+        "path": "filings/bodies/f8854f1dddbdc4f5.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2027+ filed operating cash flow returns to negative.",
+        "path": "sec_companyfacts.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "FY2023, FY2024, and FY2025 free cash flow were negative.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 FY2027 operating cash flow was $6.363 billion.",
+        "path": "filings/bodies/748208a9e41a745a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Two customers each accounted for 12% of Q1 FY2027 revenue.",
+        "path": "filings/bodies/748208a9e41a745a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company is obligated to pay 50% of Flash Ventures' fixed costs regardless of orders.",
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The New Business Model has $88.9 billion of mostly unbilled remaining performance obligations.",
+        "path": "filings/bodies/123a23a80ce2b531.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/123a23a80ce2b531.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/f8854f1dddbdc4f5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/748208a9e41a745a.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/123a23a80ce2b531.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "4a8ae6fd2b2bf984b3c346550b8f46824b61099754a247b3b1d87f82473e96ad"
+}

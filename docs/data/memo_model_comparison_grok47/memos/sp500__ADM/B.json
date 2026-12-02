@@ -1,0 +1,152 @@
+{
+  "label": "B",
+  "slug": "sp500__ADM",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "8695b4562b3fded6e8c39a76550527610ec3ee76d87a6d1eef094408bcfca274",
+    "files": 65,
+    "filing_bodies": 51,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.64,
+  "rationale": "FY2025 SEC free cash flow amply covers dividends and aligns with screen cash metrics, but Yahoo TTM free cash flow is far weaker and FY earnings fell sharply amid tariff, biofuel and legal overhangs.",
+  "risk_tags": [
+    "cyclical",
+    "regulatory",
+    "litigation",
+    "governance",
+    "leverage"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.64  \nRationale: FY2025 SEC free cash flow amply covers dividends and aligns with screen cash metrics, but Yahoo TTM free cash flow is far weaker and FY earnings fell sharply amid tariff, biofuel and legal overhangs.  \nRiskTags: cyclical, regulatory, litigation, governance, leverage\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/adb01c0e0ac93bc6.txt] \"• Cash flows provided by operating activities of $5.5 billion, with cash flows from operations before working capital 1,3 of $2.7 billion\" — FY2025 statutory operating cash generation cited in results release (reconciles to SEC XBRL).\n- [filings/bodies/adb01c0e0ac93bc6.txt] \"Net cash provided by operating activities (1) 5,452 2,790\" — 10-K cash-flow table in earnings materials; supports screen `operating_cashflow` / FCF basis.\n- [filings/bodies/adb01c0e0ac93bc6.txt] \"Announces increase in quarterly dividend, marking 53 consecutive years of dividend growth\" — Dividend raised despite weak GAAP EPS; no interim cut in screen flag.\n- [filings/bodies/adb01c0e0ac93bc6.txt] \"Percent change vs. FY 2024 (44)% (39)%\" — Full-year GAAP earnings compression versus prior year (Yahoo-adjusted EPS growth not filing-primary).\n- [filings/bodies/19af0fa0680ee358.txt] \"the three major credit rating agencies maintained the Company’s credit ratings at investment grade levels with a negative outlook\" — Leverage/refinancing risk if outlook worsens.\n- [filings/bodies/19af0fa0680ee358.txt] \"The Company is involved in a number of legal proceedings that may result in adverse outcomes\" — Litigation tail risk.\n- [filings/bodies/19af0fa0680ee358.txt] \"the Company’s results of operations were impacted by changes in and uncertainty relating to global trade and tariffs in 2025\" — Cyclical/policy headwinds to earnings and crush margins.\n- [filings/bodies/adb01c0e0ac93bc6.txt] \"including the settlement of the SEC investigation\" — Governance/regulatory matter embedded in FY2025 restructuring charges (footnote (b)).\n\n**Screen reconciliation:** `screening_snapshot.json` shows `signal: buy` with `cashflow_metrics` OCF $5.452bn and FCF $4.204bn (FY2025, filing-aligned via `sec_companyfacts.json`), but Yahoo `ttm_cashflow` OCF $1.475bn and FCF $0.346bn (four quarters to 2026-09-30) diverge—near-term cover is not 1.0× on a TTM basis if dividends run ~$1.0bn p.a. `models_passed` / `families_passed` are 0; `adjusted_signal` is null; `interim_dividend_cut_flagged` is false.\n\n### NUMBERS\n\n- Operating cash flow | 5452000000.0 | FY ended 2025-12-31 (10-K filed 2026-02-17) | [sec_companyfacts.json]\n- PP&E capital expenditure | 1248000000.0 | FY ended 2025-12-31 | [sec_companyfacts.json]\n- Free cash flow (OCF − CapEx) | 4204000000.0 | FY ended 2025-12-31 | [sec_companyfacts.json]\n- Dividends paid | 987000000.0 | FY ended 2025-12-31 | [sec_companyfacts.json]\n- Diluted EPS | $2.23 | FY 2025 | [filings/bodies/adb01c0e0ac93bc6.txt]\n- Free cash flow (TTM) | 346000000.0 | Yahoo quarters to 2026-09-30 (fallback) | [screening_snapshot.json]\n\n### THESIS BREAKS\n\n- FY2025 filing-style free cash flow falls below cash dividends paid for two consecutive years (SEC XBRL OCF − CapEx vs `dividends_paid`).\n- Any public commitment to reduce or suspend the quarterly dividend after the stated 53-year growth streak.\n- Credit ratings move below investment grade on all three major agencies (10-K discloses negative outlook today).\n- Material new adverse legal or regulatory outcome beyond amounts already reflected in FY2025 impairment/settlement disclosures.",
+  "checks": {
+    "evidence_count": 9,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 0.889,
+    "numbers_count": 6,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "FY2025 filing-style free cash flow falls below cash dividends paid for two consecutive years (SEC XBRL OCF − CapEx vs `dividends_paid`).",
+      "Any public commitment to reduce or suspend the quarterly dividend after the stated 53-year growth streak.",
+      "Credit ratings move below investment grade on all three major agencies (10-K discloses negative outlook today).",
+      "Material new adverse legal or regulatory outcome beyond amounts already reflected in FY2025 impairment/settlement disclosures."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 1,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 3573,
+    "words": 473,
+    "evidence": [
+      {
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "line": "**Screen reconciliation:** `screening_snapshot.json` shows `signal: buy` with `cashflow_metrics` OCF $5.452bn and FCF $4.204bn (FY2025, filing-aligned via `sec_companyfacts.json`), but Yahoo `ttm_cashflow` OCF $1.475bn and FCF $0.346bn (four quarters to 2026-09-30) diverge—near-term cover is not 1.0× on a TTM basis if dividends run ~$1.0bn p.a. `models_passed` / `families_passed` are 0; `adjusted_signal` is null; `interim_dividend_cut_flagged` is false.",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Operating cash flow",
+        "value": "5452000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "PP&E capital expenditure",
+        "value": "1248000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (OCF − CapEx)",
+        "value": "4204000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Dividends paid",
+        "value": "987000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Diluted EPS",
+        "value": "2.23",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (TTM)",
+        "value": "346000000.0",
+        "checkable": true,
+        "found": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "slug": "nasdaq100__FANG",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "eefe3a5b986fd9486647066df93001c0c09df207e0b47ee84140d113d63eb694",
+    "files": 40,
+    "filing_bodies": 24
+  },
+  "at": "2026-12-02T09:05:16.818135+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most material figures and quoted filing language are accurate and tied to supplied sources, though the Yahoo-versus-XBRL FCF discrepancy is noted more than fully reconciled.\",\n        \"quotes\": [\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"free_cashflow\\\":2820000000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"It gives concrete ownership-blocking conditions involving dividend coverage, acquisition-funded leverage, impairment, and operating cash flow; the acquisition trigger is partly speculative.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A commodity-price decline that produces further significant impairment charges and negative operating cash flow.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution is supported by conflicting FCF measures, a reported impairment, debt, and a pending cash-funded acquisition. The 0.68 confidence is plausible but not quantitatively demonstrated.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Screen FY2025 FCF is -$703m (Yahoo) versus statutory FCF that covers dividends\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"It is broad, numerically consistent, and uses the supplied screen and filings, but it overstates the dividend as a commitment even though future dividends remain discretionary and includes some less relevant evidence.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/e026418c5b6907bc.txt\",\n            \"quote\": \"Future base and variable dividends are at the discretion of the Company’s board of directors.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"The annual FCF threshold, dividend-cut trigger, cash-flow deterioration test, and impairment condition are actionable; the impairment condition is less precisely defined than the other triggers.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A filed annual statutory OCF−PP&E capex FCF below 1156000000.0 USD (FY2025 dividends paid) for any fiscal year while the base dividend is maintained or increased.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution is well supported by FCF-measure divergence, weak liquidity, the failed Financial Health model, and cyclical impairment exposure. Medium risk and 0.68 confidence somewhat understate the documented downside signals.\",\n        \"quotes\": [\n          {\n            \"source\": \"snapshots/20260816T122826Z.json\",\n            \"quote\": \"\\\"current_ratio\\\":0.41630434782608694\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B gives the strategy a more complete decision picture by reconciling statutory, Yahoo, and screen-TTM FCF while explicitly identifying weak liquidity and the failed Financial Health model. A is stronger on the pending acquisition and actual impairment, but B is more useful for the entry decision.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 statutory operating cash flow was $8.758 billion, capital expenditure was $5.938 billion, and resulting FCF was $2.820 billion.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Yahoo FY2025 FCF was negative $703 million.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 operating cash flow was $8.016 billion against $2.955 billion of oil and gas additions.\",\n      \"path\": \"filings/bodies/6da99cf3c8b75d6a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Year-end 2025 debt was $14.489 billion.\",\n      \"path\": \"filings/bodies/e026418c5b6907bc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The pending acquisition involves approximately $2.15 billion of cash consideration funded partly through borrowing.\",\n      \"path\": \"filings/bodies/7db1c1151f42d63c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The nine-month 2026 filing reported a $1.4 billion impairment.\",\n      \"path\": \"filings/bodies/6da99cf3c8b75d6a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen's canonical TTM FCF was approximately $5.036 billion.\",\n      \"path\": \"snapshots/20260816T122826Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Yahoo TTM FCF was $4.025 billion.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Current ratio was approximately 0.42 and Financial Health failed.\",\n      \"path\": \"snapshots/20260816T122826Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The raw and adjusted screen signals were both strong_buy.\",\n      \"path\": \"snapshots/20260816T122826Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The annual base dividend was increased to $4.20 per share.\",\n      \"path\": \"filings/bodies/e026418c5b6907bc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month 2026 operating cash flow was $8.016 billion.\",\n      \"path\": \"filings/bodies/6da99cf3c8b75d6a.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most material figures and quoted filing language are accurate and tied to supplied sources, though the Yahoo-versus-XBRL FCF discrepancy is noted more than fully reconciled.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":2820000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It gives concrete ownership-blocking conditions involving dividend coverage, acquisition-funded leverage, impairment, and operating cash flow; the acquisition trigger is partly speculative.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "A commodity-price decline that produces further significant impairment charges and negative operating cash flow."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is supported by conflicting FCF measures, a reported impairment, debt, and a pending cash-funded acquisition. The 0.68 confidence is plausible but not quantitatively demonstrated.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Screen FY2025 FCF is -$703m (Yahoo) versus statutory FCF that covers dividends"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "It is broad, numerically consistent, and uses the supplied screen and filings, but it overstates the dividend as a commitment even though future dividends remain discretionary and includes some less relevant evidence.",
+          "quotes": [
+            {
+              "source": "filings/bodies/e026418c5b6907bc.txt",
+              "quote": "Future base and variable dividends are at the discretion of the Company’s board of directors."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The annual FCF threshold, dividend-cut trigger, cash-flow deterioration test, and impairment condition are actionable; the impairment condition is less precisely defined than the other triggers.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "A filed annual statutory OCF−PP&E capex FCF below 1156000000.0 USD (FY2025 dividends paid) for any fiscal year while the base dividend is maintained or increased."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is well supported by FCF-measure divergence, weak liquidity, the failed Financial Health model, and cyclical impairment exposure. Medium risk and 0.68 confidence somewhat understate the documented downside signals.",
+          "quotes": [
+            {
+              "source": "snapshots/20260816T122826Z.json",
+              "quote": "\"current_ratio\":0.41630434782608694"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B gives the strategy a more complete decision picture by reconciling statutory, Yahoo, and screen-TTM FCF while explicitly identifying weak liquidity and the failed Financial Health model. A is stronger on the pending acquisition and actual impairment, but B is more useful for the entry decision.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 statutory operating cash flow was $8.758 billion, capital expenditure was $5.938 billion, and resulting FCF was $2.820 billion.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo FY2025 FCF was negative $703 million.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 operating cash flow was $8.016 billion against $2.955 billion of oil and gas additions.",
+        "path": "filings/bodies/6da99cf3c8b75d6a.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Year-end 2025 debt was $14.489 billion.",
+        "path": "filings/bodies/e026418c5b6907bc.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The pending acquisition involves approximately $2.15 billion of cash consideration funded partly through borrowing.",
+        "path": "filings/bodies/7db1c1151f42d63c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The nine-month 2026 filing reported a $1.4 billion impairment.",
+        "path": "filings/bodies/6da99cf3c8b75d6a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen's canonical TTM FCF was approximately $5.036 billion.",
+        "path": "snapshots/20260816T122826Z.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Yahoo TTM FCF was $4.025 billion.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Current ratio was approximately 0.42 and Financial Health failed.",
+        "path": "snapshots/20260816T122826Z.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The raw and adjusted screen signals were both strong_buy.",
+        "path": "snapshots/20260816T122826Z.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The annual base dividend was increased to $4.20 per share.",
+        "path": "filings/bodies/e026418c5b6907bc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 operating cash flow was $8.016 billion.",
+        "path": "filings/bodies/6da99cf3c8b75d6a.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 6,
+    "found": 5,
+    "found_rate": 0.833,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/e026418c5b6907bc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "snapshots/20260816T122826Z.json",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "a96bcc4c9cfc9ebb02ffebcd414e083fea66c80f805adef16d1ceb4a15b176b5"
+}

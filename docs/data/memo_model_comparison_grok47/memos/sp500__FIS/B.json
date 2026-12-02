@@ -1,0 +1,143 @@
+{
+  "label": "B",
+  "slug": "sp500__FIS",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "285a83c73e87b4a25573dee59432ea93691592dd4b22f0db828e7f38bc61dc8e",
+    "files": 48,
+    "filing_bodies": 21,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.68,
+  "rationale": "FY2025 SEC continuing FCF (~$2.45bn) covers dividends (~$847m), supporting cheapness/dividend screens, but Yahoo FCF is lower and post-acquisition debt (~$16.9bn at Sep-2026) moderates the strong-buy signal.",
+  "risk_tags": [
+    "leverage",
+    "regulatory",
+    "competitive",
+    "accounting"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.68  \nRationale: FY2025 SEC continuing FCF (~$2.45bn) covers dividends (~$847m), supporting cheapness/dividend screens, but Yahoo FCF is lower and post-acquisition debt (~$16.9bn at Sep-2026) moderates the strong-buy signal.  \nRiskTags: leverage, regulatory, competitive, accounting\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/c08a7e1183c9815a.txt] \"Net cash provided by operating activities was $976 million and Free cash flow 1 was $862 million\" — Q3 2026 operating cash generation and management-defined FCF  \n- [filings/bodies/45ecdd60b95ea64e.txt] \"Total debt, including current portion 16,865 10,353\" — leverage step-up after FY2025 year-end (Sep-2026 vs Dec-2025)  \n- [filings/bodies/45ecdd60b95ea64e.txt] \"Goodwill 25,002 17,762\" — goodwill inflation tied to scale of recent portfolio change  \n- [filings/bodies/9b87e85d0ba289d6.txt] \"aggregate principal amount of $8 billion of senior secured term loans to fund the acquisition\" — committed financing for Issuer Solutions acquisition  \n- [filings/bodies/0b24b28f0619f894.txt] \"2024 Worldpay Sale\") of a 55% equity interest in our Worldpay Merchant Solutions business\" — structural portfolio reshape and residual Worldpay exposure  \n- [filings/bodies/0b24b28f0619f894.txt] \"Any of the risks described herein, as well as risks currently unknown or immaterial, could result in a significant adverse effect\" — broad risk-factor framing  \n- [filings/bodies/0b24b28f0619f894.txt] \"Security breaches, privacy breaches, cyberattacks, unintentional disclosures of confidential information\" — core operational/regulatory risk for a financial-technology vendor  \n\n### NUMBERS\n\n- Continuing operating cash flow | 2608000000.0 | FY2025 (period end 2025-12-31) | [sec_companyfacts.json]  \n- PP&E capital expenditure | 154000000.0 | FY2025 | [sec_companyfacts.json]  \n- Filing-derived FCF (OCF − PP&E capex) | 2454000000.0 | FY2025 | [sec_companyfacts.json]  \n- Common dividends paid | 847000000.0 | FY2025 | [sec_companyfacts.json]  \n- Total debt, including current portion | 16,865 | Sep-2026 (in millions) | [filings/bodies/45ecdd60b95ea64e.txt]  \n- Free cash flow (Yahoo) | 1827000000.0 | FY2025 | [financials_annual.json] — used only to note divergence from SEC PP&E-based FCF; screen `screening_snapshot.json` also shows `free_cashflow` 1,827,000,000 vs SEC 2,454,000,000  \n\n**Screen reconciliation:** Raw signal `strong_buy` (`screening_snapshot.json`, `snapshots/20260725T101234Z.json`); `adjusted_signal` is also `strong_buy` (no quantitative overlay downgrade in supplied snapshots). Dividend-family passes align with FY2025 filing cover (~2.9× on SEC FCF/dividends). Cheapness/FCF-yield inputs partly reflect Yahoo/TTM FCF (~$1.92bn TTM in `screening_snapshot.json`) or composite FCF (~$2.45bn in snapshot `key_metrics`), not identical to statutory continuing OCF minus PP&E capex alone.\n\n### THESIS BREAKS\n\n- Filed annual common dividends exceeding continuing free cash flow (OCF less PP&E capex) for two consecutive years without a disclosed, durable restructuring of capex or working capital  \n- Reported total debt rising further with net cash materially below year-end 2025 ($599m at 31 Dec 2025 per interim balance sheet) and no credible deleveraging path in subsequent filings  \n- Material goodwill impairment or failed integration evidence explicitly linking Issuer Solutions to covenant pressure or liquidity strain  \n- A disclosed loss of a major banking or capital-markets client contract that management states will materially reduce recurring revenue in the core FIS segments",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 7,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "Filed annual common dividends exceeding continuing free cash flow (OCF less PP&E capex) for two consecutive years without a disclosed, durable restructuring of capex or working capital",
+      "Reported total debt rising further with net cash materially below year-end 2025 ($599m at 31 Dec 2025 per interim balance sheet) and no credible deleveraging path in subsequent filings",
+      "Material goodwill impairment or failed integration evidence explicitly linking Issuer Solutions to covenant pressure or liquidity strain",
+      "A disclosed loss of a major banking or capital-markets client contract that management states will materially reduce recurring revenue in the core FIS segments"
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 1
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 3627,
+    "words": 455,
+    "evidence": [
+      {
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/9b87e85d0ba289d6.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0b24b28f0619f894.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0b24b28f0619f894.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/0b24b28f0619f894.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Continuing operating cash flow",
+        "value": "2608000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "PP&E capital expenditure",
+        "value": "154000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Filing-derived FCF (OCF − PP&E capex)",
+        "value": "2454000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Common dividends paid",
+        "value": "847000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Total debt, including current portion",
+        "value": "16865",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (Yahoo)",
+        "value": "1827000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "line": "**Screen reconciliation:** Raw signal `strong_buy` (`screening_snapshot.json`, `snapshots/20260725T101234Z.json`); `adjusted_signal` is also `strong_buy` (no quantitative overlay downgrade in supplied snapshots). Dividend-family passes align with FY2025 filing cover (~2.9× on SEC FCF/dividends). Cheapness/FCF-yield inputs partly reflect Yahoo/TTM FCF (~$1.92bn TTM in `screening_snapshot.json`) or composite FCF (~$2.45bn in snapshot `key_metrics`), not identical to statutory continuing OCF minus PP&E capex alone.",
+        "checkable": false,
+        "found": false
+      }
+    ]
+  }
+}

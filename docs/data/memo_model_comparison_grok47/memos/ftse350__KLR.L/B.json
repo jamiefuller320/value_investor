@@ -1,0 +1,142 @@
+{
+  "label": "B",
+  "slug": "ftse350__KLR.L",
+  "as_of": "2026-12-02",
+  "inputs": {
+    "sha256": "a0590b7d9e331f48a0674880a4100a462b98c5585e64eb7d2c6cbbefc3a3a971",
+    "files": 208,
+    "filing_bodies": 87,
+    "git_commit": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": "medium",
+  "confidence": 0.74,
+  "rationale": "Filings back FCF, dividend cover and leverage for the buy screen, but statutory EPS growth (~2.5% FY25) lags screen TTM growth overlays; cyclical/UK/US residential/Moretrench risks keep overlay below strong buy.",
+  "risk_tags": [
+    "cyclical",
+    "competitive",
+    "other"
+  ],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.74  \nRationale: Filings back FCF, dividend cover and leverage for the buy screen, but statutory EPS growth (~2.5% FY25) lags screen TTM growth overlays; cyclical/UK/US residential/Moretrench risks keep overlay below strong buy.  \nRiskTags: cyclical, competitive, other\n\n---\n\n## COMPARISON EVIDENCE\n\n### EVIDENCE\n\n- [filings/bodies/90e9681af6b11be4.txt] \"The order book remains at a record level of approximately £2.5 billion.\" — Record backlog supports revenue visibility cited by the screen’s quality/risk families.\n- [filings/bodies/90e9681af6b11be4.txt] \"leverage remaining well below the Group's target range of 0.5x to 1.5x net debt to EBITDA.\" — Confirms balance-sheet strength behind Financial Health / risk-family passes.\n- [filings/bodies/90e9681af6b11be4.txt] \"continued weakness in the US residential market, deferred environmental remediation work at Moretrench and weakness in the UK business.\" — Offsets part of the bullish narrative; supports medium cyclical risk.\n- [filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt] \"Free cash flow £175.9m -9%\" — FY2025 filing FCF; screen canonical FCF is £168m (Yahoo `financials_annual.json`), same year, modest gap.\n- [filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt] \"Diluted underlying earnings per share' 211.3p +6%\" — Filing-aligned underlying growth; below screen `earnings_growth_screen_ttm_pct` (23.7%).\n- [filings/bodies/5a239384189d0666.txt] \"interim dividend of 28.7p per share, a 56.8% increase.\" — Dividend rebasing under new policy; not a cut; aligns with dividend-family passes and high FCF cover.\n- [filings/bodies/5a239384189d0666.txt] \"Free cash flow before interest and tax 43.0 51.6 -16.7%\" — H1 cash conversion weakness; tension with TTM FCF yield screens until H2 weighting materialises.\n\n### NUMBERS\n\n- Free cash flow | £175.9m | FY ended 31 Dec 2025 | [filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt]\n- Free cash flow (screen canonical) | 168000000.0 | FY 2025 | [screening_snapshot.json] (sourced via `financials_annual.json` Yahoo fallback)\n- Diluted underlying EPS growth | 211.3p +6% | FY 2025 vs 2024 | [filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt]\n- Statutory basic EPS growth (screen) | 0.025329280648429608 | filing_basic_eps basis | [screening_snapshot.json]\n- Dividend per share | 70.4p +42% | FY 2025 | [filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt]\n- Order book | approximately £2.5 billion | period ended 31 Oct 2026 | [filings/bodies/90e9681af6b11be4.txt]\n\n**Screen reconciliation:** FCF yield metrics align with FY25 filing cash (~£176m) vs policy FCF £168m (Yahoo). Dividend-family passes are consistent with FY25 FCF and interim 28.7p (no `interim_dividend_cut_flagged`). Lynch/PEG-style models fail on ~2.5% statutory basic EPS growth, not on 23.7% TTM/adjusted screen growth. `adjusted_signal` equals raw `strong_buy`; open overlay tension is accumulate vs strong buy on cyclical execution, not a quantitative signal downgrade.\n\n### THESIS BREAKS\n\n- FY results materially below November 2026 consensus (revenue/operating profit/EPS) despite “in line with market expectations” framing.\n- Order book falls sharply without replacement multi-year work, reversing the £2.5bn record cited in the trading statement.\n- Covenant-basis leverage rises above 1.5× net debt/EBITDA or year-end net debt stays meaningfully positive after projected “broadly neutral” year-end guidance.\n- H2 free cash flow fails to recover after H1 working-capital drag, pushing underlying FCF/dividend cover below the stated 2.5×–3.5× policy range on a full-year basis.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 6,
+    "quote_resolution_rate": 0.857,
+    "numbers_count": 7,
+    "numbers_found": 6,
+    "thesis_breaks": [
+      "FY results materially below November 2026 consensus (revenue/operating profit/EPS) despite “in line with market expectations” framing.",
+      "Order book falls sharply without replacement multi-year work, reversing the £2.5bn record cited in the trading statement.",
+      "Covenant-basis leverage rises above 1.5× net debt/EBITDA or year-end net debt stays meaningfully positive after projected “broadly neutral” year-end guidance.",
+      "H2 free cash flow fails to recover after H1 working-capital drag, pushing underlying FCF/dividend cover below the stated 2.5×–3.5× policy range on a full-year basis."
+    ],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 1,
+      "number_not_found": 0,
+      "uncheckable_number": 1
+    },
+    "hallucination_flag_total": 1,
+    "future_year_mentions": [],
+    "chars": 3652,
+    "words": 467,
+    "evidence": [
+      {
+        "path": "filings/bodies/90e9681af6b11be4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/90e9681af6b11be4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/90e9681af6b11be4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ch_02442580_MzUyMzYyMjA2OWFkaXF6a2N4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/5a239384189d0666.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/5a239384189d0666.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": false
+      }
+    ],
+    "numbers": [
+      {
+        "metric": "Free cash flow",
+        "value": "175.9",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Free cash flow (screen canonical)",
+        "value": "168000000.0",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Diluted underlying EPS growth",
+        "value": "211.3",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Statutory basic EPS growth (screen)",
+        "value": "0.025329280648429608",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Dividend per share",
+        "value": "70.4",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "metric": "Order book",
+        "value": "2.5",
+        "checkable": true,
+        "found": true
+      },
+      {
+        "line": "**Screen reconciliation:** FCF yield metrics align with FY25 filing cash (~£176m) vs policy FCF £168m (Yahoo). Dividend-family passes are consistent with FY25 FCF and interim 28.7p (no `interim_dividend_cut_flagged`). Lynch/PEG-style models fail on ~2.5% statutory basic EPS growth, not on 23.7% TTM/adjusted screen growth. `adjusted_signal` equals raw `strong_buy`; open overlay tension is accumulate vs strong buy on cyclical execution, not a quantitative signal downgrade.",
+        "checkable": false,
+        "found": false
+      }
+    ]
+  }
+}
