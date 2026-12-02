@@ -8758,28 +8758,10 @@
     "SHRSL_EQ",
     "SIHLL_EQ",
     "SIXHL_EQ",
-    "SJGL_EQ"
+    "SJGL_EQ",
+    "SKLL1_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SAVEl_EQ",
-      "venue": "LSE",
-      "yahoo": "SAVE.L",
-      "isin": "GB00BP41S218",
-      "name": "SAVE",
-      "seconds": 1.194,
-      "outcome": "miss",
-      "at": "2026-12-01T20:04:00.555452+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.193
-      },
-      "screen_seconds": 1.193,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SAVl_EQ",
       "venue": "LSE",
@@ -9520,6 +9502,25 @@
       },
       "screen_seconds": 0.719,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SKLl1_EQ",
+      "venue": "LSE",
+      "yahoo": "SKL.L",
+      "isin": "GB00BNLXS042",
+      "name": "SKL",
+      "seconds": 0.719,
+      "outcome": "miss",
+      "at": "2026-12-02T06:15:32.682197+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.719
+      },
+      "screen_seconds": 0.719,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102378,43 +102379,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-01T20:20:50.775707+00:00"
+    },
+    {
+      "t212_ticker": "SKLl1_EQ",
+      "yahoo": "SKL.L",
+      "name": "SKL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:15:32.682197+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SJGl_EQ",
+    "t212_ticker": "SKLl1_EQ",
     "venue": "LSE",
-    "yahoo": "SJG.L",
-    "isin": "GB0008022849",
-    "name": "SJG",
+    "yahoo": "SKL.L",
+    "isin": "GB00BNLXS042",
+    "name": "SKL",
     "seconds": 0.719,
     "outcome": "miss",
-    "at": "2026-12-02T06:15:21.886145+00:00",
+    "at": "2026-12-02T06:15:32.682197+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
       "seconds": 0.719
     },
     "screen_seconds": 0.719,
-    "signal": "insufficient_data"
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SKLl1_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:15:21.886145+00:00",
+  "updated_at": "2026-12-02T06:15:32.682197+00:00",
   "totals": {
-    "screened": 8757,
+    "screened": 8758,
     "signals": {
-      "buy": 2243,
+      "buy": 2244,
       "avoid": 1838,
       "hold": 1655,
       "insufficient_data": 2979,
       "strong_buy": 42
     },
-    "signals_n": 8757,
-    "screen_seconds_sum": 136282.8530000008,
-    "screen_seconds_n": 8757,
+    "signals_n": 8758,
+    "screen_seconds_sum": 136283.5720000008,
+    "screen_seconds_n": 8758,
     "outcomes": {
-      "miss": 4937,
+      "miss": 4938,
       "saved": 3820
     }
   },
