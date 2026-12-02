@@ -8764,28 +8764,10 @@
     "SLPEL_EQ",
     "SLPLL_EQ",
     "SLSL_EQ",
-    "SMIFL_EQ"
+    "SMIFL_EQ",
+    "SMJL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SBSIl_EQ",
-      "venue": "LSE",
-      "yahoo": "SBSI.L",
-      "isin": "GB00BF781319",
-      "name": "SBSI",
-      "seconds": 1.052,
-      "outcome": "miss",
-      "at": "2026-12-01T20:09:06.746222+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 1.052
-      },
-      "screen_seconds": 1.052,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SBTXl_EQ",
       "venue": "LSE",
@@ -9526,6 +9508,25 @@
       },
       "screen_seconds": 0.605,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SMJl_EQ",
+      "venue": "LSE",
+      "yahoo": "SMJ.L",
+      "isin": "GB00B76BK617",
+      "name": "SMJ",
+      "seconds": 0.695,
+      "outcome": "miss",
+      "at": "2026-12-02T06:16:54.510918+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.695
+      },
+      "screen_seconds": 0.695,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102392,43 +102393,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:15:32.682197+00:00"
+    },
+    {
+      "t212_ticker": "SMJl_EQ",
+      "yahoo": "SMJ.L",
+      "name": "SMJ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:16:54.510918+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SMIFl_EQ",
+    "t212_ticker": "SMJl_EQ",
     "venue": "LSE",
-    "yahoo": "SMIF.L",
-    "isin": "GG00BJVDZ946",
-    "name": "SMIF",
-    "seconds": 0.605,
+    "yahoo": "SMJ.L",
+    "isin": "GB00B76BK617",
+    "name": "SMJ",
+    "seconds": 0.695,
     "outcome": "miss",
-    "at": "2026-12-02T06:16:39.233602+00:00",
+    "at": "2026-12-02T06:16:54.510918+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.5,
-      "seconds": 0.605
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.695
     },
-    "screen_seconds": 0.605,
-    "signal": "hold"
+    "screen_seconds": 0.695,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SMJl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:16:46.663154+00:00",
+  "updated_at": "2026-12-02T06:16:54.510918+00:00",
   "totals": {
-    "screened": 8763,
+    "screened": 8764,
     "signals": {
-      "buy": 2244,
+      "buy": 2245,
       "avoid": 1838,
       "hold": 1656,
       "insufficient_data": 2983,
       "strong_buy": 42
     },
-    "signals_n": 8763,
-    "screen_seconds_sum": 136300.43700000082,
-    "screen_seconds_n": 8763,
+    "signals_n": 8764,
+    "screen_seconds_sum": 136301.13200000083,
+    "screen_seconds_n": 8764,
     "outcomes": {
-      "miss": 4943,
+      "miss": 4944,
       "saved": 3820
     }
   },
