@@ -8789,28 +8789,10 @@
     "SPRL_EQ",
     "SPSCL_EQ",
     "SPSYL_EQ",
-    "SPTL_EQ"
+    "SPTL_EQ",
+    "SRADL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SFTl_EQ",
-      "venue": "LSE",
-      "yahoo": "SFT.L",
-      "isin": "GB0009638130",
-      "name": "SFT",
-      "seconds": 1.11,
-      "outcome": "miss",
-      "at": "2026-12-01T20:22:41.978081+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.11
-      },
-      "screen_seconds": 1.11,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SGPl_EQ",
       "venue": "LSE",
@@ -9551,6 +9533,25 @@
       },
       "screen_seconds": 3.998,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SRADl_EQ",
+      "venue": "LSE",
+      "yahoo": "SRAD.L",
+      "isin": "GB00BMHRMV23",
+      "name": "SRAD",
+      "seconds": 0.796,
+      "outcome": "miss",
+      "at": "2026-12-02T06:22:51.797728+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.796
+      },
+      "screen_seconds": 0.796,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102505,43 +102506,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:22:24.396795+00:00"
+    },
+    {
+      "t212_ticker": "SRADl_EQ",
+      "yahoo": "SRAD.L",
+      "name": "SRAD",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:22:51.797728+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SPTl_EQ",
+    "t212_ticker": "SRADl_EQ",
     "venue": "LSE",
-    "yahoo": "SPT.L",
-    "isin": "GB0004726096",
-    "name": "SPT",
-    "seconds": 3.998,
+    "yahoo": "SRAD.L",
+    "isin": "GB00BMHRMV23",
+    "name": "SRAD",
+    "seconds": 0.796,
     "outcome": "miss",
-    "at": "2026-12-02T06:22:42.071699+00:00",
+    "at": "2026-12-02T06:22:51.797728+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.998
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.796
     },
-    "screen_seconds": 3.998,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.796,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SRADl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:22:47.842001+00:00",
+  "updated_at": "2026-12-02T06:22:51.797728+00:00",
   "totals": {
-    "screened": 8788,
+    "screened": 8789,
     "signals": {
-      "buy": 2255,
+      "buy": 2256,
       "avoid": 1842,
       "hold": 1659,
       "insufficient_data": 2990,
       "strong_buy": 42
     },
-    "signals_n": 8788,
-    "screen_seconds_sum": 136342.81300000084,
-    "screen_seconds_n": 8788,
+    "signals_n": 8789,
+    "screen_seconds_sum": 136343.60900000084,
+    "screen_seconds_n": 8789,
     "outcomes": {
-      "miss": 4968,
+      "miss": 4969,
       "saved": 3820
     }
   },
