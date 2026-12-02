@@ -3845,6 +3845,9 @@ def run_mirror(
         payload["prior_periods"] = list(prior["prior_periods"])
     if isinstance(prior.get("account_cash"), dict):
         payload["account_cash"] = prior["account_cash"]
+    for key in CARRY_ACROSS_PERIODS:
+        if key in prior:
+            payload[key] = prior[key]
 
     def checkpoint() -> None:
         payload["orders"] = list(orders.values())
