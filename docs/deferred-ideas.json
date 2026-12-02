@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T08:03:20+00:00",
+  "updated_at": "2026-12-02T09:13:35+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -17581,9 +17581,11 @@
         "t212",
         "demo"
       ],
-      "status": "open",
+      "status": "done",
       "source": "plan step 5.1 strategy-book demo mirror",
-      "added_at": "2026-11-11T10:46:07+00:00"
+      "added_at": "2026-11-11T10:46:07+00:00",
+      "updated_at": "2026-12-02T09:13:35+00:00",
+      "status_note": "Shipped on cursor/demo-mirror-precision-late-entries-5ced: buys are sized to the expected decimals first, and a precision rejection steps down (to 0 decimals, i.e. whole shares) within the same run, up to 3 resends, with a learned per-instrument cap. A quantity that floors to zero is not sent (quantity_below_precision)."
     },
     {
       "id": "L711",
@@ -18347,6 +18349,23 @@
           }
         ]
       }
+    },
+    {
+      "id": "L735",
+      "category": "later",
+      "section": "ops",
+      "title": "Skip demo orders the practice-account cash cannot cover",
+      "summary": "The demo mirror now stores account_cash (availableToTrade) before sending and warns 'Strategy book demo cash short' after insufficient-funds rejections. It still POSTs orders it cannot afford. A pre-send check could mark them not_mirrored/insufficient_funds without a POST and keep exits first.",
+      "revisit_when": "If 'Strategy book demo cash short' fires again within 4 weeks after the owner tops up the practice account",
+      "tags": [
+        "strategy-book",
+        "t212",
+        "demo",
+        "cash"
+      ],
+      "status": "open",
+      "source": "demo mirror precision / late-entry investigation 2026-12-02",
+      "added_at": "2026-12-02T09:13:35+00:00"
     }
   ],
   "fragments": [
