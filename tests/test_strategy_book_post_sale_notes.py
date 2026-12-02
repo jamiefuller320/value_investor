@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from value_investor.strategy_book_post_sale_notes import (
@@ -265,6 +265,38 @@ def test_refresh_writes_the_notes_store_and_clears_it_when_observe_is_missing(
     assert "GOOG" not in notes_path.read_text(encoding="utf-8")
 
 
+# The forward job rewrites the notes with the observe store, so the two normally
+# name the same observe generation and must match exactly. Notes from an older
+# generation (an ops-monitor commit racing the forward commit, or notes written
+# before they recorded observe_generated_at) may trail it by a few days. Closes
+# from the last few sessions before the notes' date are still settling then: the
+# walker can record a close dated an earlier session on a later run, and it
+# refreshes partial bars, which can restate matched excess. Those may be missing
+# or differ; every older note must match exactly.
+NOTES_LAG_DAYS = 4
+
+
+def _settling_closes(observe: dict, since: str) -> set[str]:
+    return {
+        str(row.get("episode_id") or "")
+        for row in observe.get("episodes") or []
+        if isinstance(row, dict)
+        and row.get("column") == COLUMN_PRIMARY
+        and row.get("status") == "closed"
+        and str(row.get("exit_session") or "") >= since
+    }
+
+
+def _comparable(notes: dict, drop: set[str]) -> dict:
+    out = {
+        key: value
+        for key, value in notes.items()
+        if key not in {"generated_at", "scoring_date", "observe_generated_at", "counts"}
+    }
+    out["notes"] = [row for row in notes.get("notes") or [] if row.get("episode_id") not in drop]
+    return out
+
+
 def test_committed_notes_match_the_observe_store() -> None:
     observe = json.loads(
         (REPO / "docs/data/strategy_book_observe.json").read_text(encoding="utf-8")
@@ -272,30 +304,27 @@ def test_committed_notes_match_the_observe_store() -> None:
     committed = json.loads(
         (REPO / "docs/data/strategy_book_post_sale_notes.json").read_text(encoding="utf-8")
     )
-    # The forward job rewrites the observe store hours before ops-monitor rewrites the
-    # notes, so both stamps may trail the observe store, and closes after the notes'
-    # scoring date may be missing. Every close up to that date must match exactly.
-    notes_date = str(committed.get("scoring_date") or "")
-    if notes_date and notes_date < str(observe.get("scoring_date") or ""):
-        observe = {
-            **observe,
-            "episodes": [
-                row
-                for row in observe.get("episodes") or []
-                if not (isinstance(row, dict) and str(row.get("exit_session") or "") > notes_date)
-            ],
-        }
+    notes_scored = str(committed.get("scoring_date") or "")
+    observe_scored = str(observe.get("scoring_date") or "")
+    assert notes_scored <= observe_scored
+    counts = committed["counts"]
+    assert counts["notes"] == counts["primary_closed"] == len(committed["notes"])
+    assert counts["grounded"] == sum(
+        1 for row in committed["notes"] if row.get("learning_point_status") == "grounded"
+    )
     expected = build_strategy_book_post_sale_notes(observe, now=NOW, observe_status="ok")
-    committed = dict(committed)
-    expected = dict(expected)
-    for stamp in ("generated_at", "scoring_date"):
-        committed.pop(stamp, None)
-        expected.pop(stamp, None)
-    assert committed == expected
-    notes_scored = json.loads(
-        (REPO / "docs/data/strategy_book_post_sale_notes.json").read_text(encoding="utf-8")
-    ).get("scoring_date")
-    assert str(notes_scored or "") <= str(observe.get("scoring_date") or "")
+    settling: set[str] = set()
+    if committed.get("observe_generated_at") != observe.get("generated_at"):
+        lag = date.fromisoformat(observe_scored) - date.fromisoformat(notes_scored)
+        assert lag <= timedelta(days=NOTES_LAG_DAYS), (
+            f"post-sale notes ({notes_scored}) trail the observe store ({observe_scored}) "
+            f"by more than {NOTES_LAG_DAYS} days"
+        )
+        since = (date.fromisoformat(notes_scored) - timedelta(days=NOTES_LAG_DAYS)).isoformat()
+        settling = _settling_closes(observe, since)
+    else:
+        assert committed["counts"] == expected["counts"]
+    assert _comparable(committed, settling) == _comparable(expected, settling)
     note = next(row for row in committed["notes"] if row["ticker"] == "GOOG")
     assert note["learning_point_status"] == "grounded"
     assert note["fair_cost_return_pct"] == 4.415
@@ -304,3 +333,38 @@ def test_committed_notes_match_the_observe_store() -> None:
     assert note["mature"] is False
     assert note["rule_reasons"] == ["headwind"]
     assert committed["influences_live"] is False
+
+
+def test_notes_lag_tolerates_only_settling_closes() -> None:
+    recent = _goog(episode_id="nasdaq100:GOOG:primary:2026-11-27", exit_session="2026-12-01")
+    old = _goog(episode_id="nasdaq100:GOOG:primary:2026-11-10", exit_session="2026-11-20")
+    observe = {"scoring_date": "2026-12-02", "generated_at": "b", "episodes": [recent, old]}
+    since = (date(2026, 12, 1) - timedelta(days=NOTES_LAG_DAYS)).isoformat()
+    settling = _settling_closes(observe, since)
+    assert settling == {recent["episode_id"]}
+    expected = build_strategy_book_post_sale_notes(observe, now=NOW)
+    # A recent close missing from older notes, or restated since, is tolerated.
+    lagging = build_strategy_book_post_sale_notes(
+        {**observe, "generated_at": "a", "episodes": [old]}, now=NOW
+    )
+    assert lagging["observe_generated_at"] == "a"
+    assert _comparable(lagging, settling) == _comparable(expected, settling)
+    # An old close missing from the notes, or an old note that changed, is not.
+    missing_old = build_strategy_book_post_sale_notes({**observe, "episodes": [recent]}, now=NOW)
+    assert _comparable(missing_old, settling) != _comparable(expected, settling)
+    changed_old = build_strategy_book_post_sale_notes(
+        {**observe, "episodes": [recent, {**old, "matched_excess": 0.01}]}, now=NOW
+    )
+    assert _comparable(changed_old, settling) != _comparable(expected, settling)
+
+
+def test_forward_job_rewrites_post_sale_notes_with_the_observe_store() -> None:
+    workflow = (REPO / ".github/workflows/strategy-book-forward.yml").read_text(encoding="utf-8")
+    walk = workflow.index("ftse-strategy-book-forward --repo-root . --apply")
+    refresh = workflow.index("ftse-strategy-book-reviews --data-dir docs/data\n")
+    assert walk < refresh
+    owned = workflow[workflow.index('export GHA_COMMIT_OWNED="') :]
+    owned = owned[: owned.index("gha_commit_artifacts.sh")]
+    assert "docs/data/strategy_book_observe.json" in owned
+    assert "docs/data/strategy_book_post_sale_notes.json" in owned
+    assert "docs/data/strategy_book_review_queue.json" in owned

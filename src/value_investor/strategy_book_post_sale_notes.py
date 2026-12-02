@@ -518,6 +518,7 @@ def build_strategy_book_post_sale_notes(
         "source": SOURCE,
         "registration_id": store.get("registration_id"),
         "scoring_date": store.get("scoring_date"),
+        "observe_generated_at": store.get("generated_at"),
         "observe_status": observe_status if observe is not None else "missing",
         "influences_live": False,
         "observe_only": True,

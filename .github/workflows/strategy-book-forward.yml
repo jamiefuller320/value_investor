@@ -113,6 +113,21 @@ jobs:
             ftse-strategy-book-forward --repo-root . --apply
           fi
 
+      # Close reviews and post-sale notes are rebuilt from the observe store just
+      # written, so the committed notes name the same observe generation (L735).
+      # Ops-monitor still refreshes them daily. A failure must not block the commit.
+      - name: Refresh strategy book close reviews and post-sale notes
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-reviews --data-dir docs/data --no-persist
+          else
+            ftse-strategy-book-reviews --data-dir docs/data
+          fi
+
       # Report-only. A shadow failure must not stop the forward commit.
       # See docs/ops/strategy-book-memo-free-shadow.md.
       - name: Memo-free forward shadow
@@ -286,6 +301,8 @@ jobs:
           )"
           USAGE_WRITTEN="$(git status --porcelain -- docs/data/agent_usage docs/data/agent_usage_cost_backfill.json | awk '{print $NF}')"
           export GHA_COMMIT_OWNED="docs/data/strategy_book_observe.json
+          docs/data/strategy_book_review_queue.json
+          docs/data/strategy_book_post_sale_notes.json
           docs/data/strategy_book_replay.json
           docs/data/strategy_book_replay_episodes.json.gz
           docs/data/strategy_book_gate_log.jsonl
