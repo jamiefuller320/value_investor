@@ -130,9 +130,13 @@ strategy-book demo fill window").
 
 ## Quantity and currency
 
-Stake is the book's fixed 100 units of the market's listing currency
-(`STAKE_UNITS`, `costs_for_market`). Episode percent does not use the stake.
-The broker order does.
+The stake depends on the demo period (see
+[GBP-equivalent stakes](#gbp-equivalent-stakes-from-period-2)). Period 1
+staked the book's fixed 100 units of the market's listing currency
+(`STAKE_UNITS`, `costs_for_market`): 100 USD, 100 EUR, 100 GBP. From period 2
+each entry stakes about 100 GBP, converted into the listing currency first, and
+the table applies to that converted stake. Episode percent does not use the
+stake. The broker order does.
 
 | Stake currency | Instrument currency | Shares |
 |---|---|---|
@@ -459,8 +463,8 @@ future, is refused.
 
 | File | Contents |
 |---|---|
-| `docs/data/strategy_book_demo_periods.json` | The registry. One row per period: `period_id`, `started_at`, `start_reason`, `recorded_at`; a closed period also has `ended_at`, `end_reason` and `archive`. Written only by `--start-period`. |
-| `docs/data/strategy_book_demo_periods/period_{N}.json` | The closed period's ledger: its plans, orders, fills, raw-price events, its last reconciliation before the reset (with `as_of`), and `closed_summary` (fills, orders, slippage, execution, transactions by type, open positions at the end). `after_end` keeps rows a run wrote for that period after the reset (for example an exit sent to an account that no longer held the name, or a delisting noted because the positions vanished). Those rows count in neither period. |
+| `docs/data/strategy_book_demo_periods.json` | The registry. One row per period: `period_id`, `started_at`, `start_reason`, `recorded_at`, `stake`; a closed period also has `ended_at`, `end_reason` and `archive`. Written only by `--start-period`. |
+| `docs/data/strategy_book_demo_periods/period_{N}.json` | The closed period's ledger: its plans, orders, fills, raw-price events, its last reconciliation before the reset (with `as_of`), and `closed_summary` (fills, orders, slippage, execution, transactions by type, open positions at the end). `after_end` keeps rows a run wrote for that period after the reset (for example an exit sent to an account that no longer held the name, or a delisting noted because the positions vanished). Those rows count in neither period. `paper` holds the paper positions (below). |
 | `docs/data/strategy_book_demo_ledger.json` | The current period. `period` holds its id, `started_at` and `opening_cash`; `prior_periods` holds each closed period's `closed_summary`. |
 
 **The split.** On the first run after the registry has a newer period than the
@@ -502,6 +506,66 @@ account cash differs from the last reading (with no earlier reading: at least
 **Strategy book demo account looks reset** (`auto_fixable` false). The hold
 stays on every later run until the owner records the period start above.
 
+### Paper tracking of a closed period
+
+The reset removed the positions, but the demo bought them with real fills.
+The closed period keeps every position it held at its end as a **paper
+position** in its archive (`paper.positions`):
+
+- The real entry fills stay as recorded: price, quantity, the sterling cash
+  the broker took (FX fee and stamp duty included) and entry slippage.
+- When the forward book exits the episode, the position closes on paper at
+  the book's own exit price (`exit_fill`, session `exit_session`), labelled
+  `paper_exit: true`, `exit_basis: book_exit_price`. Proceeds are converted
+  to pounds at the committed rate on or before the exit session (pence divided
+  by 100; with no committed rate, the entry's implied rate, labelled
+  `entry_implied_rate`).
+- Until then it is marked to the latest stored chart close, the price the
+  mirror sizes catch-ups with (`mark.basis: latest_chart_close`).
+- Paper rows never enter `fills` or `ledger`, so they never count in fill
+  slippage, execution or reconciliation, in that period or the next. A paper
+  exit has no exit slippage, FX fee or stamp duty. Dividends after the reset
+  are not included. The period's reconciliation stays frozen at its last
+  match before the reset, and no order is ever sent for it.
+- A fill with no episode (no book exit to follow) is listed under
+  `unattributed_at_end` and not tracked.
+
+`paper.summary` completes over time: positions at the end, paper-closed,
+still open (marked or not), round trips the broker closed before the end, and
+sterling P&L: `realised_broker_gbp` + `realised_paper_gbp` +
+`unrealised_mark_gbp` = `pnl_gbp`, with `pnl_complete` true once every paper
+position has closed. Every scheduled run updates it (the archive is rewritten
+only when a close or mark changed). The ledger's `prior_periods` rows, the
+dashboard strip and the **Strategy book demo period** finding carry the
+summary.
+
+### GBP-equivalent stakes (from period 2)
+
+Period 1 staked 100 units of each market's own currency, so a Hong Kong entry
+was worth about a tenth of a London one. From period 2 each demo entry (and
+an entry catch-up with no entry order) stakes `DEMO_STAKE_GBP` = 100 GBP
+(owner, 2026-12-02), converted into the market currency at the latest
+committed rate on or before the signal session. The rate comes from
+`FxHistory` in `strategy_book_proof.py`: dated macro snapshots under
+`docs/data/library/macro/` (GBP, EUR, AUD, CAD against USD) plus
+`docs/data/strategy_book_fx_rates.json` (CHF, SEK, HKD, SGD). No live quote
+and no new network call. The plan and the order record `stake` (market
+currency), `stake_gbp`, `fx_rate` (GBP per unit), `fx_rate_source` and
+`fx_as_of`. Quantity decimals still apply after the conversion. With no
+committed rate the entry is `not_mirrored` / `no_fx_rate` (with `fx_gap`), and
+nothing is sent. Exits are never blocked by FX.
+
+Each period row records its `stake` (`{"basis": "local_units", "units": 100}`
+for period 1, `{"basis": "gbp_equivalent", "stake_gbp": 100}` from period 2),
+so a later period can change it without rewriting history. Period 1's orders
+keep their 100-local sizing as recorded.
+
+This is demo sizing only. The forward book's registered stake and its fair-cost
+episode % do not change (fixed-stake v0,
+[fair-cost-primacy.md](fair-cost-primacy.md#fixed-stake-v0-default-new-observe--models)).
+GBP-equivalent sizing for the strategy book itself would be a version-review
+decision.
+
 **2026-12-02 reset.** The owner reset the practice account at about 18:00 UTC
 to add funds. Period 1 ran from the 5,000 GBP deposit on 2026-11-11 to
 2026-12-02T18:00:00Z; its archive was written from the 17:53 UTC ledger, whose
@@ -509,6 +573,9 @@ reconciliation was `match`. Period 2 starts at 2026-12-02T18:00:00Z. Runs
 between the reset and the merge of the period code still used the period 1
 ledger: their exits for the removed names are rejected by Trading 212 and
 reconciliation shows a mismatch. The split moves those rows to `after_end`.
+Period 1 held 58 book positions at the reset (plus one fill with no episode).
+They are paper-tracked from the first run after the merge. Period 2 stakes
+100 GBP per entry.
 
 ## Safety
 
@@ -561,7 +628,7 @@ place orders. All findings are `auto_fixable` false:
 | Strategy book demo cash short | warn | The practice account refused an order for insufficient funds in the last 7 days. Owner tops up the account |
 | Strategy book demo entry missed its fill session | warn | A `missed_entry_order` entry catch-up with a fill session on or after 2026-12-03 |
 | Strategy book demo account looks reset | warn | Every held name is missing from the practice account and its cash moved, with no new period recorded; nothing was sent. See [Practice-account reset and new period](#practice-account-reset-and-new-period) |
-| Strategy book demo period | info | The ledger is in period 2 or later: the current period's start and opening cash, and the last closed period's summary |
+| Strategy book demo period | info | The ledger is in period 2 or later: the current period's start, opening cash and entry stake, and the last closed period's summary with its paper tracking (closed on paper, still open, sterling P&L) |
 
 ## Owner setup
 
