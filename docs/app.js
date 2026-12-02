@@ -5833,10 +5833,20 @@ function demoPeriodLine(strip) {
         last.reconciliation || "—"
       }.`
     : "";
+  const paper = last && last.paper && typeof last.paper === "object" ? last.paper : null;
+  const gbp = (value) => (value == null ? "—" : `${Number(value) >= 0 ? "+" : "−"}£${Math.abs(Number(value)).toFixed(2)}`);
+  const paperText = paper
+    ? ` Paper tracking: ${paper.paper_closed ?? 0} of ${paper.positions_at_end ?? 0} closed at the book's exit price, ${
+        paper.still_open ?? 0
+      } open; P&L ${gbp(paper.pnl_gbp)}${paper.pnl_complete ? "" : " incl. marks"}.`
+    : "";
+  const stake = period.stake && typeof period.stake === "object" ? period.stake : null;
+  const stakeText =
+    stake && stake.basis === "gbp_equivalent" ? ` Entries stake £${stake.stake_gbp} at the signal-day FX rate.` : "";
   return `<p class="small muted strategy-book-demo-period" style="margin:0.35rem 0 0">${esc(
     `Period ${period.period_id} since ${fmtDate(period.started_at)} (${
       period.start_reason || "start"
-    }), ${openingText.trim()}.${priorText}`
+    }), ${openingText.trim()}.${stakeText}${priorText}${paperText}`
   )}</p>`;
 }
 

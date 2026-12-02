@@ -364,7 +364,10 @@ def test_strategy_book_demo_existing_archive_is_kept_and_late_rows_go_after_end(
     assert [row["client_order_ref"] for row in after["after_end"]["orders"]] == [
         f"sbdemo:{PRE_EPISODE}:exit"
     ]
-    assert store["prior_periods"] == [archived["closed_summary"]]
+    assert [
+        {key: value for key, value in row.items() if key != "paper"}
+        for row in store["prior_periods"]
+    ] == [archived["closed_summary"]]
     assert [row["event_id"] for row in store["fills"]] == ["fill:3"]
 
 
@@ -709,3 +712,319 @@ def test_strategy_book_demo_period_files_are_committed_by_the_jobs() -> None:
     email = (REPO / ".github/workflows/email-report.yml").read_text("utf-8")
     assert f"{owned}/" in email
     assert f"docs/data/{periods.REGISTRY_NAME}" in email
+
+
+def _with_currencies(prior: dict) -> dict:
+    prior["orders"].append(
+        {
+            "client_order_ref": "sbdemo:ftse350:CKN.L:primary:2026-11-20:entry",
+            "episode_id": "ftse350:CKN.L:primary:2026-11-20",
+            "leg": "entry",
+            "market": "ftse350",
+            "instrument_currency": "GBX",
+            "status": "filled",
+            "submitted_at": "2026-11-23T15:50:00+00:00",
+        }
+    )
+    prior["orders"][0]["instrument_currency"] = "GBX"
+    return prior
+
+
+def _close_episode(root: Path, episode_id: str, exit_session: str, exit_fill: float) -> None:
+    path = root / "docs/data/strategy_book_observe.json"
+    observe = json.loads(path.read_text("utf-8"))
+    for row in observe["episodes"]:
+        if row["episode_id"] == episode_id:
+            row.update(
+                {
+                    "status": "closed",
+                    "pending_exit": None,
+                    "exit_session": exit_session,
+                    "exit_fill": exit_fill,
+                    "exit_reason": "thesis_break",
+                }
+            )
+    _write(path, observe)
+
+
+def _archive(root: Path) -> dict:
+    return json.loads(
+        (root / "docs/data/strategy_book_demo_periods/period_1.json").read_text("utf-8")
+    )
+
+
+def test_strategy_book_demo_paper_positions_close_at_book_exit_price(tmp_path: Path) -> None:
+    _world(tmp_path)
+    _registry(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        _with_currencies(_period_one_ledger()),
+    )
+    store = run_mirror(
+        repo_root=tmp_path, now=datetime(2026, 12, 3, 17, 45, tzinfo=UTC), apply=True
+    )
+    first = _archive(tmp_path)
+    book = first["paper"]
+    assert book["exit_basis"] == "book_exit_price"
+    assert book["summary"]["positions_at_end"] == 2
+    assert book["summary"]["still_open"] == 2
+    assert book["summary"]["pnl_complete"] is False
+    ckn = next(row for row in book["positions"] if row["ticker"] == "CKN.L")
+    assert ckn["status"] == "open"
+    assert ckn["quantity_held"] == 2
+    assert ckn["entry"]["cash_gbp"] == 1.0
+    assert ckn["entry"]["fills"][0]["slippage_pct"] == 0.01
+    # Marked to the latest stored close (50 GBX): 2 x 0.50 GBP - 1.00 GBP paid.
+    assert ckn["mark"]["basis"] == "latest_chart_close"
+    assert ckn["mark"]["fx_basis"] == "pence_to_pounds"
+    assert ckn["pnl_gbp"] == 0.0
+    assert store["prior_periods"][0]["paper"]["still_open"] == 2
+
+    _close_episode(tmp_path, "ftse350:CKN.L:primary:2026-11-20", "2026-12-04", 120.0)
+    run_mirror(repo_root=tmp_path, now=datetime(2026, 12, 4, 17, 45, tzinfo=UTC), apply=True)
+    second = _archive(tmp_path)
+    ckn = next(row for row in second["paper"]["positions"] if row["ticker"] == "CKN.L")
+    assert ckn["status"] == "paper_closed"
+    assert ckn["paper_exit"]["paper_exit"] is True
+    assert ckn["paper_exit"]["exit_basis"] == "book_exit_price"
+    assert ckn["paper_exit"]["exit_price"] == 120.0
+    assert ckn["paper_exit"]["exit_session"] == "2026-12-04"
+    assert ckn["paper_exit"]["proceeds_gbp"] == 2.4
+    assert ckn["pnl_gbp"] == 1.4
+    assert ckn["return_local_pct"] == 0.2
+    assert second["paper"]["summary"]["paper_closed"] == 1
+    assert second["paper"]["summary"]["still_open"] == 1
+
+
+def test_strategy_book_demo_paper_rows_stay_out_of_fill_stats(tmp_path: Path) -> None:
+    _world(tmp_path)
+    _registry(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        _with_currencies(_period_one_ledger()),
+    )
+    run_mirror(repo_root=tmp_path, now=datetime(2026, 12, 3, 17, 45, tzinfo=UTC), apply=True)
+    first = _archive(tmp_path)
+    _close_episode(tmp_path, "ftse350:CKN.L:primary:2026-11-20", "2026-12-04", 120.0)
+    _close_episode(tmp_path, PRE_EPISODE, "2026-12-03", 4100.0)
+    store = run_mirror(
+        repo_root=tmp_path, now=datetime(2026, 12, 4, 17, 45, tzinfo=UTC), apply=True
+    )
+    second = _archive(tmp_path)
+    for key in ("fills", "ledger", "orders", "slippage", "execution", "closed_summary"):
+        assert second[key] == first[key], key
+    assert second["reconciliation"] == first["reconciliation"]
+    assert second["reconciliation"]["as_of"] == "2026-12-02T17:53:37+00:00"
+    # The new period's stats see only its own broker fills.
+    assert store["slippage"]["measured_count"] == 1
+    assert all("paper_exit" not in row for row in [*store["fills"], *store["ledger"]])
+    assert not store["orders_sent"]
+    assert not [
+        row
+        for row in store["plans"]
+        if row.get("episode_id") == PRE_EPISODE
+        and row.get("action") in {"would_place", "waiting", "capped"}
+    ]
+
+
+def test_strategy_book_demo_period_one_pnl_completes(tmp_path: Path) -> None:
+    _world(tmp_path)
+    _registry(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        _with_currencies(_period_one_ledger()),
+    )
+    run_mirror(repo_root=tmp_path, now=datetime(2026, 12, 3, 17, 45, tzinfo=UTC), apply=True)
+    _close_episode(tmp_path, "ftse350:CKN.L:primary:2026-11-20", "2026-12-04", 120.0)
+    _close_episode(tmp_path, PRE_EPISODE, "2026-12-03", 4100.0)
+    store = run_mirror(
+        repo_root=tmp_path, now=datetime(2026, 12, 4, 17, 45, tzinfo=UTC), apply=True
+    )
+    summary = _archive(tmp_path)["paper"]["summary"]
+    # FOUR.L: 0.02 x 41.00 GBP - 1.00 = -0.18. CKN.L: 2 x 1.20 GBP - 1.00 = +1.40.
+    assert summary["paper_closed"] == 2
+    assert summary["still_open"] == 0
+    assert summary["pnl_complete"] is True
+    assert summary["realised_paper_gbp"] == 1.22
+    assert summary["realised_broker_gbp"] == 0.0
+    assert summary["unrealised_mark_gbp"] == 0.0
+    assert summary["pnl_gbp"] == 1.22
+    assert store["prior_periods"][0]["paper"]["pnl_complete"] is True
+    strip = slippage_dashboard_strip(store)
+    assert strip["prior_periods"][0]["paper"]["pnl_gbp"] == 1.22
+    text = next(row for row in findings_from_ledger(store) if row["title"] == TITLE_PERIOD)
+    assert "2 closed at the book's exit price" in text["summary"]
+    assert "GBP +1.22 (complete)" in text["summary"]
+    stamp = _archive(tmp_path)["paper"]["updated_at"]
+    run_mirror(repo_root=tmp_path, now=datetime(2026, 12, 5, 17, 45, tzinfo=UTC), apply=True)
+    assert _archive(tmp_path)["paper"]["updated_at"] == stamp
+
+
+USD_SIGNAL = "2026-12-02"
+USD_EPISODE = f"nasdaq100:MSFT:primary:{USD_SIGNAL}"
+US_SLOT = datetime(2026, 12, 3, 20, 40, tzinfo=UTC)
+
+
+def _usd_world(root: Path, *, gbp_usd: float | None) -> None:
+    _write(
+        root / "docs/data/library/t212_coverage/by_market/nasdaq100.json",
+        {
+            "rows": [
+                {
+                    "ticker": "MSFT",
+                    "t212_ticker": "MSFT_US_EQ",
+                    "t212_currency": "USD",
+                    "basis": "catalogue_hit",
+                    "tradable_on_t212": True,
+                    "updated_at": "2026-11-30",
+                }
+            ]
+        },
+    )
+    _write(
+        root / "docs/data/charts/MSFT.json",
+        {
+            "ticker": "MSFT",
+            "currency": "USD",
+            "as_of": "2026-12-02T22:00:00+00:00",
+            "dates": ["2026-12-01", USD_SIGNAL],
+            "closes": [395.0, 400.0],
+        },
+    )
+    _write(
+        root / "docs/data/strategy_book_observe.json",
+        {
+            "registration_id": "owner-strategy-book-v0",
+            "data_commit": "abc123",
+            "generated_at": "2026-12-02T23:00:00+00:00",
+            "events": [
+                {
+                    "kind": "pending_fill",
+                    "market": "nasdaq100",
+                    "ticker": "MSFT",
+                    "column": "primary",
+                    "session": USD_SIGNAL,
+                }
+            ],
+            "episodes": [],
+        },
+    )
+    if gbp_usd is not None:
+        _write(
+            root / "docs/data/library/macro/2026-12-01.json",
+            {
+                "domains": {
+                    "uk": {"markers": {"gbp_usd": {"value": gbp_usd, "as_of": "2026-12-01"}}}
+                }
+            },
+        )
+
+
+def _period_two_ledger(**extra: object) -> dict:
+    return {
+        "schema_version": 1,
+        "generated_at": "2026-12-03T16:00:00+00:00",
+        "period": {
+            "period_id": 2,
+            "started_at": RESET.isoformat(),
+            "start_reason": "account_reset",
+            "stake": periods.gbp_stake(),
+        },
+        "plans": [],
+        "orders": [],
+        "fills": [],
+        "ledger": [],
+        **extra,
+    }
+
+
+def _msft_entry(store: dict) -> dict:
+    return next(
+        row for row in store["plans"] if row["client_order_ref"] == f"sbdemo:{USD_EPISODE}:entry"
+    )
+
+
+def test_strategy_book_demo_period_two_stakes_gbp_at_recorded_rate(tmp_path: Path) -> None:
+    _usd_world(tmp_path, gbp_usd=1.25)
+    _registry(tmp_path)
+    _write(tmp_path / "docs/data/strategy_book_demo_ledger.json", _period_two_ledger())
+    store = run_mirror(repo_root=tmp_path, now=US_SLOT, apply=True)
+    plan = _msft_entry(store)
+    assert plan["action"] == "would_place"
+    assert plan["stake_basis"] == "gbp_equivalent"
+    assert plan["stake_gbp"] == 100.0
+    assert plan["fx_rate"] == 0.8
+    assert plan["fx_as_of"] == "2026-12-01"
+    assert "library/macro" in plan["fx_rate_source"]
+    assert plan["currency"] == "USD"
+    assert plan["stake"] == 125.0
+    assert plan["quantity"] == 0.3125
+    assert store["period"]["stake"] == {"basis": "gbp_equivalent", "stake_gbp": 100.0}
+    assert periods.load_registry(tmp_path)["periods"][-1]["stake"] == periods.gbp_stake()
+
+
+def test_strategy_book_demo_missing_fx_rate_fails_closed(tmp_path: Path) -> None:
+    _usd_world(tmp_path, gbp_usd=None)
+    _registry(tmp_path)
+    _write(tmp_path / "docs/data/strategy_book_demo_ledger.json", _period_two_ledger())
+    transport = FakeTransport()
+    store = run_mirror(
+        repo_root=tmp_path, now=US_SLOT, apply=True, place=True, transport=transport, env=ENV
+    )
+    plan = _msft_entry(store)
+    assert plan["action"] == "not_mirrored"
+    assert plan["reason"] == "no_fx_rate"
+    assert "GBPUSD" in plan["fx_gap"]
+    assert plan["stake"] is None
+    assert plan["quantity"] is None
+    assert transport.limit_orders == []
+    assert transport.market_orders == []
+
+
+def test_strategy_book_demo_precision_applies_after_gbp_conversion(tmp_path: Path) -> None:
+    _usd_world(tmp_path, gbp_usd=1.25)
+    _registry(tmp_path)
+    _write(
+        tmp_path / "docs/data/strategy_book_demo_ledger.json",
+        _period_two_ledger(quantity_precision={"MSFT_US_EQ": {"decimals": 2}}),
+    )
+    transport = FakeTransport()
+    store = run_mirror(
+        repo_root=tmp_path, now=US_SLOT, apply=True, place=True, transport=transport, env=ENV
+    )
+    assert [body["quantity"] for body in transport.limit_orders] == [0.31]
+    order = next(row for row in store["orders"] if row["episode_id"] == USD_EPISODE)
+    assert order["quantity"] == 0.31
+    assert order["quantity_sized"] == 0.3125
+    assert order["quantity_decimals"] == 2
+    assert order["stake"] == 125.0
+    assert order["stake_currency"] == "USD"
+    assert order["stake_gbp"] == 100.0
+    assert order["fx_rate"] == 0.8
+    assert order["fx_as_of"] == "2026-12-01"
+
+
+def test_strategy_book_demo_period_one_keeps_local_unit_sizing(tmp_path: Path) -> None:
+    _usd_world(tmp_path, gbp_usd=1.25)
+    store = run_mirror(repo_root=tmp_path, now=US_SLOT, apply=True)
+    plan = _msft_entry(store)
+    assert plan["stake"] == 100.0
+    assert plan["quantity"] == 0.25
+    assert not any(key in plan for key in ("stake_basis", "stake_gbp", "fx_rate"))
+    assert periods.stake_policy(None) == periods.legacy_stake()
+    assert periods.stake_policy({"period_id": 1}) == periods.legacy_stake()
+    committed = periods.load_registry(REPO)
+    assert committed["periods"][0]["stake"] == periods.legacy_stake()
+    assert committed["periods"][1]["stake"] == periods.gbp_stake(periods.DEMO_STAKE_GBP)
+
+
+def test_strategy_book_demo_gbp_stake_leaves_forward_book_stake(tmp_path: Path) -> None:
+    from value_investor import strategy_book_rules
+
+    _usd_world(tmp_path, gbp_usd=1.25)
+    _registry(tmp_path)
+    _write(tmp_path / "docs/data/strategy_book_demo_ledger.json", _period_two_ledger())
+    observe = (tmp_path / "docs/data/strategy_book_observe.json").read_bytes()
+    run_mirror(repo_root=tmp_path, now=US_SLOT, apply=True)
+    assert strategy_book_rules.STAKE_UNITS == 100
+    assert (tmp_path / "docs/data/strategy_book_observe.json").read_bytes() == observe

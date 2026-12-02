@@ -29,6 +29,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
+from value_investor import strategy_book_demo_paper as paper
 from value_investor import strategy_book_demo_periods as periods
 from value_investor.market_trading_costs import costs_for_market
 from value_investor.strategy_book_rules import (
@@ -389,6 +390,84 @@ def share_quantity(
     if qty <= 0:
         return None, "quantity_below_minimum"
     return float(qty), None
+
+
+STAKE_FIELDS = ("stake_basis", "stake_gbp", "fx_rate", "fx_rate_source", "fx_as_of")
+NO_FX_RATE = "no_fx_rate"
+
+
+class StakeSizer:
+    """The period's entry stake in the market's currency.
+
+    ``local_units`` (period 1) stakes that many units of the market currency.
+    ``gbp_equivalent`` converts the period's pound stake at the latest committed
+    rate on or before the signal session (``FxHistory``: dated macro snapshots
+    plus ``strategy_book_fx_rates.json``; no live quote). No rate means no order.
+    """
+
+    def __init__(self, policy: Mapping[str, Any] | None, repo_root: Path | None = None) -> None:
+        self.policy = dict(policy or periods.legacy_stake())
+        self.repo_root = Path(repo_root) if repo_root is not None else Path()
+        self._fx: Any = None
+
+    @property
+    def gbp(self) -> bool:
+        return self.policy.get("basis") == periods.STAKE_GBP_EQUIVALENT
+
+    def _history(self) -> Any:
+        if self._fx is None:
+            from value_investor.strategy_book_proof import FxHistory
+
+            self._fx = FxHistory.load(self.repo_root)
+        return self._fx
+
+    def size(self, currency: str, day: date) -> dict[str, Any]:
+        """``stake`` in ``currency`` plus provenance, or ``error`` when it cannot be sized."""
+        if not self.gbp:
+            return {"stake": float(self.policy.get("units") or STAKE_UNITS)}
+        stake_gbp = float(self.policy["stake_gbp"])
+        code = str(currency or "").upper()
+        if code == "GBP":
+            return {
+                "stake": stake_gbp,
+                "stake_basis": periods.STAKE_GBP_EQUIVALENT,
+                "stake_gbp": stake_gbp,
+                "fx_rate": 1.0,
+                "fx_rate_source": "same_currency",
+                "fx_as_of": None,
+            }
+        history = self._history()
+        rate, as_of, gap = history.gbp_per_unit_as_of(code, day)
+        if rate is None or rate <= 0:
+            return {
+                "error": NO_FX_RATE,
+                "stake_basis": periods.STAKE_GBP_EQUIVALENT,
+                "stake_gbp": stake_gbp,
+                "fx_gap": gap or f"no committed GBP rate for {code or 'unknown currency'}",
+            }
+        local = Decimal(str(stake_gbp)) / Decimal(str(rate))
+        return {
+            "stake": float(local.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+            "stake_basis": periods.STAKE_GBP_EQUIVALENT,
+            "stake_gbp": stake_gbp,
+            "fx_rate": rate,
+            "fx_rate_source": history.source,
+            "fx_as_of": as_of.isoformat() if as_of else None,
+        }
+
+
+def _apply_stake(plan: dict[str, Any], sized: Mapping[str, Any]) -> bool:
+    """Copy the stake onto ``plan``. False (and the row marked not_mirrored) when unsized."""
+    for key in (*STAKE_FIELDS, "fx_gap"):
+        if key in sized:
+            plan[key] = sized[key]
+    if sized.get("error"):
+        plan["stake"] = None
+        plan["action"] = "not_mirrored"
+        plan["reason"] = str(sized["error"])
+        return False
+    plan["stake"] = sized["stake"]
+    return True
 
 
 def floor_shares(value: float) -> float | None:
@@ -780,8 +859,10 @@ def _plan_candidate(
     listed_override: Any,
     observe_data_commit: Any,
     now: datetime,
+    sizer: StakeSizer | None = None,
 ) -> dict[str, Any]:
     planned_at = _aware(now).isoformat()
+    sizer = sizer or StakeSizer(None)
     plan = _blank_plan(
         episode_id=episode_id,
         leg=leg,
@@ -827,7 +908,7 @@ def _plan_candidate(
     plan["limit_currency"] = plan["instrument_currency"]
     costs = costs_for_market(market)
     plan["currency"] = costs.currency
-    plan["stake"] = float(STAKE_UNITS)
+    plan["stake"] = None if sizer.gbp else float(sizer.policy.get("units") or STAKE_UNITS)
     plan["half_spread"] = float(costs.half_spread)
     fill_day = next_weekday(signal_day)
     plan["fill_session"] = fill_day.isoformat()
@@ -854,8 +935,10 @@ def _plan_candidate(
         plan["action"] = "would_place"
         plan["reason"] = None
         return plan
+    if not _apply_stake(plan, sizer.size(str(costs.currency), signal_day)):
+        return plan
     qty, qty_reason = share_quantity(
-        float(STAKE_UNITS),
+        float(plan["stake"]),
         float(quote["close"]),
         str(costs.currency),
         str(plan["instrument_currency"] or ""),
@@ -896,6 +979,7 @@ def build_plans(
     now: datetime,
     *,
     overlay: dict[tuple[str, str], dict[str, Any]] | None = None,
+    sizer: StakeSizer | None = None,
 ) -> list[dict[str, Any]]:
     """Plan rows for pending entries and pending exits. Does not place orders."""
     root = Path(repo_root)
@@ -958,6 +1042,7 @@ def build_plans(
                 listed_override=None,
                 observe_data_commit=commit,
                 now=now,
+                sizer=sizer,
             )
         )
 
@@ -990,6 +1075,7 @@ def build_plans(
                     listed_override=listed,
                     observe_data_commit=commit,
                     now=now,
+                    sizer=sizer,
                 )
             )
         if episode.get("pending_exit"):
@@ -1007,6 +1093,7 @@ def build_plans(
                     listed_override=listed,
                     observe_data_commit=commit,
                     now=now,
+                    sizer=sizer,
                 )
             )
     return plans
@@ -1297,6 +1384,7 @@ def plan_entry_catchups(
     *,
     repo_root: Path,
     overlay: dict[tuple[str, str], dict[str, Any]] | None = None,
+    sizer: StakeSizer | None = None,
 ) -> None:
     """Market-buy open book positions the demo account does not hold.
 
@@ -1308,6 +1396,7 @@ def plan_entry_catchups(
     """
     root = Path(repo_root)
     listing = overlay if overlay is not None else _overlay_index(root)
+    sizer = sizer or StakeSizer(None)
     held = shares_by_episode(events)
     by_episode: dict[str, list[dict[str, Any]]] = {}
     for order in prior_orders:
@@ -1402,7 +1491,7 @@ def plan_entry_catchups(
                 "instrument_currency": instrument_ccy,
                 "limit_currency": instrument_ccy,
                 "currency": costs.currency,
-                "stake": float(STAKE_UNITS),
+                "stake": None if sizer.gbp else float(sizer.policy.get("units") or STAKE_UNITS),
                 "half_spread": float(costs.half_spread),
                 "sizing_close": quote.get("close"),
                 "sizing_session": quote.get("session"),
@@ -1416,8 +1505,12 @@ def plan_entry_catchups(
                 plans.append(sized)
                 seen.add(ref)
                 continue
+            if not _apply_stake(sized, sizer.size(str(costs.currency), signal_day)):
+                plans.append(sized)
+                seen.add(ref)
+                continue
             target, qty_reason = share_quantity(
-                float(STAKE_UNITS),
+                float(sized["stake"]),
                 float(quote["close"]),
                 str(costs.currency),
                 str(instrument_ccy or ""),
@@ -1822,6 +1915,7 @@ def enter_current_period(
                 "start_reason": reason,
                 "recorded_at": current.get("recorded_at"),
                 "opening_cash": None,
+                "stake": periods.stake_policy(current),
             },
             "prior_periods": prior_periods,
         }
@@ -1867,6 +1961,9 @@ def start_period(
         apply=apply,
         configured=bool(prior.get("demo_credentials_present")),
     )
+    if refresh_paper_periods(root, ledger, episodes, now, apply=apply) and apply:
+        ledger["summary"] = summarize(ledger)
+        _persist_ledger(root, ledger)
     return {
         "influences_live": False,
         "applied": bool(apply),
@@ -1876,6 +1973,58 @@ def start_period(
         "period": ledger.get("period"),
         "prior_periods": ledger.get("prior_periods") or [],
     }
+
+
+def refresh_paper_periods(
+    root: Path,
+    ledger: dict[str, Any],
+    episodes: Mapping[str, Mapping[str, Any]],
+    now: datetime,
+    *,
+    apply: bool,
+    fx: Any = None,
+) -> int:
+    """Update each closed period's paper positions from the book. Returns archives changed.
+
+    A position the period held at its end closes on paper when the forward book
+    exits the episode, at the book's exit price; until then it is marked to the
+    latest stored chart close. The archive's fills, closed summary and frozen
+    reconciliation are not touched. The ledger's ``prior_periods`` rows get the
+    paper summary.
+    """
+    rows = [row for row in ledger.get("prior_periods") or [] if isinstance(row, dict)]
+    if not rows:
+        return 0
+    if fx is None:
+        from value_investor.strategy_book_proof import FxHistory
+
+        fx = FxHistory.load(root)
+
+    def mark(ticker: str) -> tuple[float, str] | None:
+        quote = _latest_close(root, ticker)
+        if quote.get("status") != "ok":
+            return None
+        return float(quote["close"]), str(quote["session"])
+
+    written = 0
+    for row in rows:
+        try:
+            period_id = int(row.get("period_id"))
+        except (TypeError, ValueError):
+            continue
+        archive = periods.read_archive(root, period_id)
+        if archive is None:
+            continue
+        held = shares_by_episode([e for e in archive.get("ledger") or [] if isinstance(e, dict)])
+        book = paper.build_paper_book(archive, held, episodes, fx=fx.gbp_per_unit_as_of, mark=mark)
+        if paper.changed(archive.get("paper"), book):
+            archive["paper"] = paper.stamp(book, _aware(now))
+            if apply:
+                periods.write_json(periods.archive_path(root, period_id), archive)
+                written += 1
+        row["paper"] = dict((archive.get("paper") or book)["summary"])
+    ledger["prior_periods"] = rows
+    return written
 
 
 def _book_price(episode: Mapping[str, Any] | None, leg: str) -> float | None:
@@ -2560,6 +2709,7 @@ def _period_brief(payload: Mapping[str, Any]) -> dict[str, Any]:
         "ended_at": period.get("ended_at"),
         "end_reason": period.get("end_reason"),
         "opening_cash": period.get("opening_cash"),
+        "stake": period.get("stake"),
     }
 
 
@@ -2587,6 +2737,7 @@ def _prior_brief(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
                 "entry_fill_rate": execution.get("entry_fill_rate"),
                 "reconciliation": recon.get("status"),
                 "reconciliation_as_of": recon.get("as_of"),
+                "paper": row.get("paper") if isinstance(row.get("paper"), dict) else None,
             }
         )
     return rows
@@ -2778,6 +2929,10 @@ def _pct_or_na(value: Any) -> str:
     return "n/a" if value is None else f"{float(value):.2%}"
 
 
+def _gbp_or_na(value: Any) -> str:
+    return "n/a" if value is None else f"GBP {float(value):+.2f}"
+
+
 def _period_findings(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Reset warning, and an info row naming the current period and the last closed one."""
     rows: list[dict[str, Any]] = []
@@ -2837,6 +2992,18 @@ def _period_findings(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
             f"{last.get('reconciliation')} at {last.get('reconciliation_as_of')}. "
             f"Archive {last.get('archive')}. "
         )
+        tracked = last.get("paper") or {}
+        if tracked:
+            text += (
+                f"Paper tracking of the {tracked.get('positions_at_end')} position(s) held at the "
+                f"reset: {tracked.get('paper_closed')} closed at the book's exit price, "
+                f"{tracked.get('still_open')} open ({tracked.get('open_marked')} marked); "
+                f"period P&L {_gbp_or_na(tracked.get('pnl_gbp'))} "
+                f"({'complete' if tracked.get('pnl_complete') else 'includes marks'}). "
+            )
+    stake = (period or {}).get("stake") or {}
+    if stake.get("basis") == periods.STAKE_GBP_EQUIVALENT:
+        text += f"Entries stake GBP {stake.get('stake_gbp')} at the signal-day FX rate. "
     rows.append(
         {
             "severity": "info",
@@ -3827,6 +3994,10 @@ def _execute(
                 "submitted_at": _aware(now).isoformat(),
                 "influences_live": False,
             }
+            if plan.get("stake_basis"):
+                record["stake"] = plan.get("stake")
+                record["stake_currency"] = plan.get("currency")
+                record.update({key: plan.get(key) for key in STAKE_FIELDS})
         orders[ref] = record
         checkpoint()
         attempts += 1
@@ -4084,10 +4255,15 @@ def run_mirror(
     prior, _ = enter_current_period(
         root, prior, registry, episodes, moment, apply=apply, configured=configured
     )
+    refresh_paper_periods(root, prior, episodes, moment, apply=apply)
     period = dict(prior["period"]) if isinstance(prior.get("period"), dict) else None
     period_start = periods.parse_instant((period or {}).get("started_at"))
+    stake = periods.stake_policy(period, registry)
+    if period is not None:
+        period["stake"] = stake
+    sizer = StakeSizer(stake, root)
     overlay = _overlay_index(root)
-    plans = build_plans(root, observe, moment, overlay=overlay)
+    plans = build_plans(root, observe, moment, overlay=overlay, sizer=sizer)
     prior_orders = [row for row in (prior.get("orders") or []) if isinstance(row, dict)]
     prior_plans = [row for row in (prior.get("plans") or []) if isinstance(row, dict)]
     precision = learned_precision(prior)
@@ -4112,6 +4288,7 @@ def run_mirror(
         observe.get("data_commit"),
         repo_root=root,
         overlay=overlay,
+        sizer=sizer,
     )
     plans = merge_prior_plans(plans, prior_plans, prior_orders, moment)
     apply_period_start(plans, episodes, period_start)
@@ -4141,6 +4318,8 @@ def run_mirror(
         idle["plans"] = plans
         if period is not None:
             idle["period"] = period
+        if prior.get("prior_periods"):
+            idle["prior_periods"] = list(prior["prior_periods"])
         idle["summary"] = summarize(idle)
         return idle
     cap = apply_order_cap(plans, order_cap)

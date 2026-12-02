@@ -32,6 +32,47 @@ RESET_MIN_POSITIONS_WITHOUT_CASH = 3
 CASH_TOLERANCE = 0.01
 QTY_TOLERANCE = 1e-4
 FUTURE_SLACK = timedelta(minutes=5)
+# Demo entries from period 2 on are sized to this many pounds at the signal-day
+# FX rate (owner, 2026-12-02). Period 1 staked 100 units of the market's own
+# currency. Each period row records its stake so a later period can change it.
+# The forward book's registered stake and episode % are not affected.
+DEMO_STAKE_GBP = 100.0
+LEGACY_STAKE_UNITS = 100.0
+STAKE_GBP_EQUIVALENT = "gbp_equivalent"
+STAKE_LOCAL_UNITS = "local_units"
+
+
+def gbp_stake(stake_gbp: float = DEMO_STAKE_GBP) -> dict[str, Any]:
+    return {"basis": STAKE_GBP_EQUIVALENT, "stake_gbp": float(stake_gbp)}
+
+
+def legacy_stake() -> dict[str, Any]:
+    return {"basis": STAKE_LOCAL_UNITS, "units": LEGACY_STAKE_UNITS}
+
+
+def stake_policy(
+    period: Mapping[str, Any] | None, registry: Mapping[str, Any] | None = None
+) -> dict[str, Any]:
+    """The stake a period sizes demo entries with.
+
+    The ledger's period row wins, then the registry row for that period. Period 1
+    (or a ledger with no period) is the legacy 100 local units. A later period
+    with no recorded stake uses ``DEMO_STAKE_GBP``.
+    """
+    row = period if isinstance(period, Mapping) else {}
+    recorded = row.get("stake")
+    period_id = ledger_period_id({"period": row}) if row else 1
+    if not isinstance(recorded, Mapping) and isinstance(registry, Mapping):
+        for item in registry.get("periods") or []:
+            if isinstance(item, Mapping) and str(item.get("period_id")) == str(period_id):
+                recorded = item.get("stake")
+    if isinstance(recorded, Mapping):
+        basis = recorded.get("basis")
+        if basis == STAKE_GBP_EQUIVALENT and _number(recorded.get("stake_gbp")):
+            return gbp_stake(float(recorded["stake_gbp"]))
+        if basis == STAKE_LOCAL_UNITS and _number(recorded.get("units")):
+            return {"basis": STAKE_LOCAL_UNITS, "units": float(recorded["units"])}
+    return legacy_stake() if period_id <= 1 else gbp_stake()
 
 
 def registry_path(repo_root: Path) -> Path:
@@ -184,6 +225,7 @@ def record_period_start(
         "started_at": _iso(start),
         "start_reason": reason,
         "recorded_at": _iso(parse_instant(now)),  # type: ignore[arg-type]
+        "stake": gbp_stake(),
     }
     if note:
         row["note"] = note
