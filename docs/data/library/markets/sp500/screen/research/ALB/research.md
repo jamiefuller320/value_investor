@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 6 · Updated 2026-12-02T15:25:24.335982+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T17:41:55.375860+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: One press comment piece since the last refresh; on-file FCF basis gap, FY2025 loss and ~$3.3bn debt still weaken the quantitative buy case versus filing evidence.
+Rationale: Post-15:25 Yahoo cash-yield commentary adds no filing; FY2025 ~$692m FCF vs ~$1.44bn TTM and the on-file loss still weaken the quantitative buy case.
 RiskTags: cyclical, leverage, accounting
 
 ## Weekly updates
@@ -38,3 +38,8 @@ No material change versus the prior caution view.
 Since the 1 Dec evening refresh, one Simply Wall St ALB commentary headline appeared in `news_batch_20261202_152500.json`; no new SEC filing beyond the Q3 10-Q (filed 4 Nov).  
 Filings index and screen inputs unchanged: FY2025 filing FCF ~$692m versus TTM ~$1.44bn, FY2025 statutory loss and leverage on file.  
 Commentariat does not replace filing evidence; no material change versus the prior caution view.
+
+### 2026-12-02T17:41:55.375860+00:00
+Since the 15:25 refresh, one Yahoo piece frames ALB free-cash yield versus the S&P; no new SEC filing beyond the Q3 10-Q (filed 4 Nov).  
+On-file screen inputs unchanged: FY2025 filing FCF ~$692m versus TTM ~$1.44bn, recent positive quarterly EPS and FY2025 statutory loss.  
+Commentariat does not resolve the filing-to-TTM FCF gap or leverage; no material change versus the prior caution view.

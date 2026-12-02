@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 38 · Updated 2026-12-02T14:43:41.611046+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-02T17:02:46.277386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.46
-Rationale: Research still weakens the strong buy: filed 9M equity-adjusted profit +15.8% y/y stands, but Yahoo’s 30 Sep negative revenue and Q3 statutory loss leave cheapness unconfirmed; news adds no discrete developments.
+Rationale: Research still weakens the strong buy: filed 9M equity-adjusted profit +15.8% y/y stands, but Yahoo’s 30 Sep negative revenue and Q3 statutory loss leave cheapness unconfirmed; news adds no new developments.
 RiskTags: regulatory, cyclical, accounting, governance
 
 ## Weekly updates
@@ -197,4 +197,9 @@ Screen–Yahoo FCF and earnings gaps versus the strong-buy signal are unchanged.
 ### 2026-12-02T14:43:41.611046+00:00
 News since 1 Dec adds one generic JournalArta valuation piece on 2628; no discrete China Life developments in supplied sources.  
 Sources refreshed 2 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep negative revenue and Q3 statutory loss are unchanged.  
+Screen–Yahoo FCF and earnings gaps versus the strong-buy signal are unchanged.
+
+### 2026-12-02T17:02:46.277386+00:00
+News batch since the 14:43 UTC run returned no articles; supplied sources show no discrete China Life developments.  
+HKEX index refreshed at 17:02 UTC on 2 Dec—2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep negative revenue and Q3 statutory loss are unchanged.  
 Screen–Yahoo FCF and earnings gaps versus the strong-buy signal are unchanged.

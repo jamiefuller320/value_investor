@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 6 · Updated 2026-12-02T15:21:34.917169+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T17:39:20.872218+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.61
-Rationale: DOJ spillover and CEO sale headlines add noise without new filings; demand-led analyst pieces and zero quant passes leave research neutral on the hold screen.
+Rationale: Thin post-15:21 news only extends Nvidia-probe sector spillover without filings; zero quant passes and unchanged on-file cash flows leave research neutral on the hold screen.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -37,3 +37,8 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 2-Dec headlines add DOJ-linked chip-probe sector pressure (STX cited down ~3%) and Form 144 coverage of a cited ~$50m CEO sale under a plan set in February.  
 Other pieces echo a cited ~14% one-month drawdown and sector AI volatility, partly offset by Newman “top pick” and Morgan Stanley data-centre demand lists; no new company filings.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-02T17:39:20.872218+00:00
+Post-15:21 batch is a single headline: Sandisk cited down ~8% on Nvidia China-probe spillover; STX is mentioned as falling less, with no new STX-specific allegation in the piece.  
+That repeats the 2-Dec DOJ/sector-pressure theme already in the memo; no new company filings in this batch.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

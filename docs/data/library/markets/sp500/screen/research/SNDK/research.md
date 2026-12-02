@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 42 · Updated 2026-12-02T15:17:47.304166+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-02T17:35:56.341306+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.58
-Rationale: DOJ-linked Nvidia probe press hit SNDK hardest among memory peers, offsetting Micron supply optimism; no new filings and the 2027 NAND cycle debate still weaken the strong-buy screen.
+Confidence: 0.57
+Rationale: Evening press amplifies Nvidia China-probe selling (~8% vs peers); strong on-file FCF and bounce narratives do not resolve 2027 NAND or regulatory risks, weakening the strong-buy screen.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -201,3 +201,8 @@ On-file financials (fetched 2 December) still show very strong free cash flow (~
 2 December afternoon press ties a ~5% SNDK fall to DOJ subpoena fallout in the Nvidia China smuggling probe, framing Sandisk as the hardest-hit memory name.  
 Seeking Alpha and Zacks add bullish supply-deal and AI-demand rebound notes beside November-laggard and “not the 2027 winner” commentary.  
 No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-02T17:35:56.341306+00:00
+Evening batch extends Nvidia China smuggling-probe press with an ~8% SNDK drop and lawmakers’ comments on Jensen Huang; coverage still frames Sandisk as the hardest-hit memory name versus Micron and Seagate.  
+Yahoo adds wild-year and down-35%-in-a-month pieces debating oversold bounce versus what changed in the business after the 29 October report.  
+No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow.

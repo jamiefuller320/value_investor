@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 27 · Updated 2026-12-02T15:32:59.110765+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-02T17:48:03.075213+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -142,4 +142,9 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 ### 2026-12-02T15:32:59.110765+00:00
 The 2 Dec batch adds Barron’s reporting that Goldman removed UNH from its conviction list, alongside a repeat Ken Fisher top-holdings dividend piece.  
 CMS star-rating litigation and Medicare Advantage reimbursement stress from 24 Nov are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-02T17:48:03.075213+00:00
+The afternoon batch adds a Seeking Alpha headline on fewer 2027 coverage changes and faster payments, plus price-tape outperformance; a Yahoo healthcare-inflation piece lacks UNH-specific detail.  
+Goldman conviction-list removal, CMS star-rating litigation and Medicare Advantage reimbursement stress are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

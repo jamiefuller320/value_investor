@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 37 · Updated 2026-12-02T14:50:49.298797+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-02T17:10:31.968209+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Day-of-earnings cheapness calls mildly confirm filing-backed ~$14.4bn FCF, but split AI/Braze vs core-growth views and pre-close tech pressure still temper conviction versus the Strong Buy screen.
+Confidence: 0.69
+Rationale: Bullish post-results commentary citing CEO praise and AI momentum mildly confirms filing-backed ~$14.4bn FCF, but no issuer earnings filing in the pack and leverage/competitive splits still temper versus Strong Buy.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -188,3 +188,8 @@ Leverage and competitive pre-earnings themes are unchanged.
 2 Dec headlines centre on after-close Q3 results: Barron’s and Cramer frame CRM as cheap but needing strong guidance, while Yahoo notes fair value edging lower on split AI/Braze vs softer core and M&A views.  
 Pre-bell sector tech weakness (Nvidia testimony) and bellwether framing persist; no issuer filing or earnings numbers appear in the supplied pack.  
 Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes are unchanged.
+
+### 2026-12-02T17:10:31.968209+00:00
+Yahoo/24-7 Wall St add bullish post-earnings pieces citing the CEO and accelerating AI; a Buffett/Nvidia video is sector-only.  
+No new primary filings or issuer-reported earnings figures appear in the supplied pack.  
+Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes persist.

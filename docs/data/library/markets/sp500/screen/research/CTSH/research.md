@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 26 · Updated 2026-12-02T14:52:09.901911+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-02T17:11:54.429835+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -138,3 +138,8 @@ Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 The 02 Dec batch adds a Stock Titan insurance-operations headline and Yahoo coverage of October Labour Department green-card sponsorship restrictions on Cognizant—neither appears in the filing pack.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-02T17:11:54.429835+00:00
+The 02 Dec 17:11 news batch since the 14:52 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+No material change to fundamentals, guidance, or sell-side themes in the supplied pack.

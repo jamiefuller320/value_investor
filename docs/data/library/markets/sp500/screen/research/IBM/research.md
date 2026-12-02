@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 25 · Updated 2026-12-02T15:03:31.572311+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T17:21:57.818147+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Repeat AWS Marketplace and lift narratives add no new filings; research stays neutral on the buy case with prior leverage, pension and competitive risks unchanged.
+Rationale: No new news or filings since the 15:03 run; research stays neutral on the buy case with prior leverage, pension and competitive risks unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -131,5 +131,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-02T15:03:31.572311+00:00
 Since the 1 Dec run, headlines repeat AWS Marketplace distribution and generic “what could lift” bull framing (Traders Union, Trefis); neither adds filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-02T17:21:57.818147+00:00
+The 17:21 news batch contains no IBM-specific articles since the 15:03 structured run.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

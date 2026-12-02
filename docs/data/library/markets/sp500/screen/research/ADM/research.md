@@ -1,6 +1,6 @@
 # Archer-Daniels-Midland Company (ADM) — Research memo
 
-_Version 6 · Updated 2026-12-02T15:24:14.026523+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T17:41:06.900421+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: News is only options data and a small insider sale; unchanged FY2025 versus TTM FCF gap and zero quant passes leave research partly confirming, not strengthening, the buy screen.
+Rationale: Post-15:24 news is only ADM Endeavours (ADMQ) insider buying, not Archer-Daniels-Midland; unchanged FY2025 versus TTM FCF gap and zero quant passes leave research partly confirming, not strengthening, the buy screen.
 RiskTags: cyclical, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -38,3 +38,8 @@ The screen stays buy with zero quant models passed; no new ADM SEC filing in thi
 Since the 1 Dec evening refresh, indexed news is a Yahoo options page and a MarketBeat piece on insider Regina Jones selling 1,429 shares; no operating headline.  
 On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
 The screen stays buy with zero quant models passed; no new ADM SEC filing in this batch.
+
+### 2026-12-02T17:41:06.900421+00:00
+Since the 15:24 refresh, indexed news is one ADM Endeavours (ADMQ) CFO purchase piece, not Archer-Daniels-Midland; no operating headline for ADM.  
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
+The screen remains buy with zero quant models passed; no new ADM SEC filing in this batch.

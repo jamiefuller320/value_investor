@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 24 · Updated 2026-12-02T15:19:32.213378+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T17:36:47.625291+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Eglin follow-up and quote noise only; Q3 TTM FCF still supports the strong-buy screen, but VBA recompete, probes and leverage keep research at accumulate.
+Rationale: Empty 2 Dec evening news batch; Q3 TTM FCF still supports the strong-buy screen, but VBA recompete, probes and leverage keep research at accumulate.
 RiskTags: customer_concentration, regulatory, litigation, leverage, competitive, accounting
 
 ## Weekly updates
@@ -125,5 +125,10 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 
 ### 2026-12-02T15:19:32.213378+00:00
 This batch adds an Eglin weapons-testing follow-up plus generic option and quote pages—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
+
+### 2026-12-02T17:36:47.625291+00:00
+No material change: the news batch since 2026-12-02T15:19 UTC is empty.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
