@@ -15700,6 +15700,110 @@ def test_parked_source_hunter_ifx_de_euro_depth_has_fetchable_ir():
         assert valid, reason
 
 
+def test_filings_index_ir_allowlist_direct_gap_ifx_de_eng_20261202_01():
+    """eng-20261202-01: one bodied annual must not hide unmerged builtin interim PDFs."""
+    import hashlib
+
+    from value_investor.research.filings import (
+        _BUILTIN_IR_URLS,
+        filings_index_ir_allowlist_direct_gap,
+    )
+
+    annual = _BUILTIN_IR_URLS["IFX.DE"][0]
+    row_id = f"ir_{hashlib.sha256(annual.encode()).hexdigest()[:16]}"
+    payload = {
+        "filings": [
+            {
+                "id": row_id,
+                "source": "ir_allowlist",
+                "url": annual,
+                "period": "annual",
+                "has_body": True,
+            }
+        ],
+        "summary": {
+            "total": 1,
+            "with_body": 1,
+            "period_coverage": {
+                "annual": {"total": 1, "with_body": 1},
+                "interim": {"total": 0, "with_body": 0},
+            },
+        },
+    }
+    assert filings_index_ir_allowlist_direct_gap(payload) is False
+    assert filings_index_ir_allowlist_direct_gap(payload, ticker="IFX.DE") is True
+
+
+def test_ir_allowlist_unfetchable_may_retry_ifx_de_eqs_eng_20261202_01():
+    """eng-20261202-01: live IFX.DE EQS statutory PDFs must retry after ir_allowlist_fetch_failed."""
+    from value_investor.research.filings import (
+        _BUILTIN_IR_URLS,
+        _ir_allowlist_unfetchable_may_retry,
+        fetch_filings_ir_allowlist,
+    )
+
+    eqs = _BUILTIN_IR_URLS["IFX.DE"][1]
+    allowlist_urls = {
+        str(row.get("url") or "").strip() for row in fetch_filings_ir_allowlist("IFX.DE")
+    }
+    row = {
+        "url": eqs,
+        "unfetchable": True,
+        "unfetchable_reason": "ir_allowlist_fetch_failed",
+        "has_body": False,
+    }
+    assert _ir_allowlist_unfetchable_may_retry(row, allowlist_urls=allowlist_urls, ticker="IFX.DE")
+
+
+def test_refetch_ir_allowlist_retries_ifx_de_eqs_unfetchable_eng_20261202_01(
+    tmp_path: Path,
+    monkeypatch,
+):
+    """eng-20261202-01: DACH EQS rows marked unfetchable must refetch (not 0/0)."""
+    from value_investor.research.filings import _BUILTIN_IR_URLS, refetch_ir_allowlist_filing_bodies
+
+    eqs = _BUILTIN_IR_URLS["IFX.DE"][1]
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": "ir_eqs_stale",
+                        "source": "ir_allowlist",
+                        "url": eqs,
+                        "period": "interim",
+                        "has_body": False,
+                        "unfetchable": True,
+                        "unfetchable_reason": "ir_allowlist_fetch_failed",
+                    }
+                ],
+                "summary": {"with_body": 0, "total": 1},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def fake_fetch(_row, *, ticker, company_name="", investegate_cache=None):
+        return "Infineon Technologies AG Q2 revenue operating segment result " * 30, "pdf"
+
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_ir_allowlist_body",
+        fake_fetch,
+    )
+    result = refetch_ir_allowlist_filing_bodies(
+        filings_dir,
+        "IFX.DE",
+        company_name="Infineon Technologies AG",
+        max_bodies=5,
+    )
+    assert result["attempted"] >= 1
+    assert result["fetched"] >= 1
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert any(row.get("url") == eqs and row.get("has_body") for row in saved.get("filings") or [])
+
+
 @patch("value_investor.research.filings.fetch_filing_body")
 def test_refetch_euro_filings_primary_bodies_ifx_de_merges_allowlist(mock_fetch, tmp_path: Path):
     """eng-20261201-01: euro primary refetch merges IFX.DE H1 allowlist rows into index."""

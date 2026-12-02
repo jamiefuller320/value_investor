@@ -106,7 +106,7 @@ BODY_GAP_BATCH_TICKERS = frozenset(
         "TRST.L",
         # eng-20261123-01: euro_depth EVN.VI recurring indexed_without_body on stale IR hub.
         "EVN.VI",
-        # eng-20261201-01: euro_depth IFX.DE thin_body until ESEF H1 rows deepen (igc-20261126-01).
+        # eng-20261201-01 / eng-20261202-01: euro_depth IFX.DE builtin interim IR lag (igc-20261126-01).
         "IFX.DE",
     }
 )
@@ -353,6 +353,38 @@ def _filing_coverage(store: ResearchStore, ticker: str, output_dir: Path) -> dic
         coverage["annual_with_body"] = int(period_cov["annual"]["with_body"])
         coverage["interim_with_body"] = int(period_cov["interim"]["with_body"])
         coverage["trading_update_with_body"] = int(period_cov["trading_update"]["with_body"])
+        from value_investor.research.filings import (
+            fetch_filings_ir_allowlist,
+            filings_index_ir_allowlist_direct_gap,
+        )
+
+        if filings_index_ir_allowlist_direct_gap(index, ticker=ticker):
+            allowlist_urls = {
+                str(row.get("url") or "").strip()
+                for row in fetch_filings_ir_allowlist(ticker)
+                if str(row.get("url") or "").strip()
+            }
+            indexed_urls = {
+                str(row.get("url") or "").strip()
+                for row in filings
+                if str(row.get("source") or "") == "ir_allowlist"
+                and str(row.get("url") or "").strip()
+            }
+            missing_allowlist = max(0, len(allowlist_urls - indexed_urls))
+            unbodied_allowlist = sum(
+                1
+                for row in filings
+                if str(row.get("source") or "") == "ir_allowlist"
+                and not row.get("has_body")
+                and filing_lacks_material_body(row)
+            )
+            synthetic_iwb = missing_allowlist + unbodied_allowlist
+            if synthetic_iwb > 0:
+                coverage["indexed_without_body"] = max(
+                    int(coverage.get("indexed_without_body") or 0),
+                    synthetic_iwb,
+                )
+            coverage["ir_allowlist_gap"] = 1
     except (OSError, ValueError, TypeError):
         pass
     return coverage
@@ -470,6 +502,8 @@ def _uk_statutory_interim_listing_missing(coverage: dict[str, int], *, ticker: s
 def _has_outstanding_ingest_gap(coverage: dict[str, int], *, ticker: str = "") -> bool:
     """True when indexed filings or period buckets still lack bodies."""
     if coverage["filings_total"] == 0:
+        return True
+    if int(coverage.get("ir_allowlist_gap") or 0) > 0:
         return True
     if _uk_statutory_interim_listing_missing(coverage, ticker=ticker):
         return True

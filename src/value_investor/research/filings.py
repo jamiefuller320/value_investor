@@ -642,8 +642,9 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "EL.PA": [
         "https://www.essilorluxottica.com/api/getCapContent/?download=true&id=284350",
     ],
-    # euro_depth thin ingest — eng-20261201-01: igc-20261126-01 gaps_remain_without_refetch;
-    # FY2025 annual is bodied but library parity needs ≥3 statutory bodies (ESEF lag).
+    # euro_depth thin ingest — eng-20261201-01 / eng-20261202-01: igc-20261126-01
+    # gaps_remain_without_refetch — one bodied annual counted as key_bodies while builtin
+    # interim EQS/H1 PDFs stayed unmerged (0/0 ingest-improvement refetch).
     "IFX.DE": [
         "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf",
         "https://www.eqs-news.com/media/document/007a05a6-db94-406f-a198-8b3c79bdf600/assets/DE0006231004-Q2-2025-EQ-E-00.pdf",
@@ -6247,6 +6248,14 @@ def _ir_allowlist_unfetchable_may_retry(
         return True
     # eng-20261121-02: EVN.VI evn.at getmedia PDFs stayed skipped_unfetchable after publications hub 404.
     if host.endswith("evn.at"):
+        return True
+    # eng-20261202-01: IFX.DE infineon.com / EQS statutory PDFs stayed skipped_unfetchable
+    # after prior title-gate failures on ISIN-only slugs (igc-20261126-01 refetch 0/0).
+    if (
+        host.endswith("infineon.com")
+        or host.endswith("eqs-news.com")
+        or host.endswith("ir-api.eqs.com")
+    ):
         return True
     if reason != "ir_allowlist_fetch_failed":
         return False
@@ -12593,7 +12602,11 @@ def filings_index_hkex_direct_gap(payload: dict[str, Any]) -> bool:
     return with_body < max(3, total // 2)
 
 
-def filings_index_ir_allowlist_direct_gap(payload: dict[str, Any]) -> bool:
+def filings_index_ir_allowlist_direct_gap(
+    payload: dict[str, Any],
+    *,
+    ticker: str = "",
+) -> bool:
     """True when a ticker with builtin IR URLs still lacks key statutory bodies."""
     from value_investor.filings_index_dating import key_bodies
 
@@ -12605,7 +12618,51 @@ def filings_index_ir_allowlist_direct_gap(payload: dict[str, Any]) -> bool:
     ir_rows = [row for row in filings if _is_ir_allowlist_row(row)]
     if ir_rows and not any(row.get("has_body") for row in ir_rows):
         return True
-    return int((payload.get("summary") or {}).get("with_body") or 0) == 0
+    with_body = int((payload.get("summary") or {}).get("with_body") or 0)
+    if with_body == 0:
+        return True
+
+    tick = str(ticker or "").strip().upper()
+    if not tick:
+        return False
+
+    allowlist_rows = fetch_filings_ir_allowlist(tick)
+    if not allowlist_rows:
+        return False
+
+    allowlist_urls: set[str] = set()
+    allowlist_interim = 0
+    for row in allowlist_rows:
+        url = _resolve_ir_allowlist_canonical(str(row.get("url") or "").strip(), tick)
+        if not url:
+            continue
+        allowlist_urls.add(url)
+        if str(row.get("period") or "") == "interim":
+            allowlist_interim += 1
+
+    indexed_urls: set[str] = set()
+    bodied_urls: set[str] = set()
+    for row in ir_rows:
+        url = _resolve_ir_allowlist_canonical(str(row.get("url") or "").strip(), tick)
+        if not url:
+            continue
+        indexed_urls.add(url)
+        if row.get("has_body"):
+            bodied_urls.add(url)
+
+    if allowlist_urls - indexed_urls:
+        return True
+    if allowlist_urls - bodied_urls:
+        return True
+
+    interim_cov = (
+        dict((payload.get("summary") or {}).get("period_coverage") or {}).get("interim") or {}
+    )
+    if allowlist_interim >= 1 and int(interim_cov.get("with_body") or 0) < 1:
+        return True
+
+    total = int((payload.get("summary") or {}).get("total") or 0)
+    return with_body < max(3, total // 2) or with_body < len(allowlist_urls)
 
 
 def ensure_ir_allowlist_direct_filings_ingested(
@@ -12638,7 +12695,10 @@ def ensure_ir_allowlist_direct_filings_ingested(
             raw = None
         if isinstance(raw, dict):
             before = int((raw.get("summary") or {}).get("with_body") or 0)
-            if not deepen_history and not filings_index_ir_allowlist_direct_gap(raw):
+            if not deepen_history and not filings_index_ir_allowlist_direct_gap(
+                raw,
+                ticker=ticker,
+            ):
                 return {
                     "skipped": True,
                     "reason": "ir_allowlist_sufficient",

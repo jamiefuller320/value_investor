@@ -701,6 +701,53 @@ def test_filing_coverage_kgf_statutory_with_ceo_appointment_gap_not_outstanding(
     assert not _has_outstanding_ingest_gap(coverage, ticker="KGF.L")
 
 
+def test_filing_coverage_ifx_de_builtin_interim_allowlist_flags_gap_eng_20261202_01(
+    tmp_path: Path,
+):
+    """eng-20261202-01: IFX.DE bodied annual must queue when builtin interim PDFs are unindexed."""
+    import hashlib
+
+    from value_investor.research.filings import _BUILTIN_IR_URLS
+    from value_investor.research.store import ResearchStore
+
+    output_dir = tmp_path / "output"
+    filings_dir = output_dir / "research" / "IFX.DE" / "sources" / "filings"
+    filings_dir.mkdir(parents=True)
+    annual = _BUILTIN_IR_URLS["IFX.DE"][0]
+    row_id = f"ir_{hashlib.sha256(annual.encode()).hexdigest()[:16]}"
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {
+                    "total": 1,
+                    "annual": 1,
+                    "interim": 0,
+                    "with_body": 1,
+                    "period_coverage": {
+                        "annual": {"total": 1, "with_body": 1},
+                        "interim": {"total": 0, "with_body": 0},
+                    },
+                },
+                "filings": [
+                    {
+                        "id": row_id,
+                        "source": "ir_allowlist",
+                        "url": annual,
+                        "period": "annual",
+                        "has_body": True,
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    store = ResearchStore(output_dir)
+    coverage = _filing_coverage(store, "IFX.DE", output_dir)
+    assert coverage.get("ir_allowlist_gap") == 1
+    assert int(coverage.get("indexed_without_body") or 0) >= 2
+    assert _has_outstanding_ingest_gap(coverage, ticker="IFX.DE")
+
+
 def test_filing_coverage_kgf_missing_interim_listing_flags_gap(tmp_path: Path):
     """eng-20260922-03: bodied FY without indexed H1 must stay on ingest-improvement queue."""
     from value_investor.research.ingest_improvement import (
