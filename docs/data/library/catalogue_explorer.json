@@ -8787,28 +8787,10 @@
     "SPECL_EQ",
     "SPOL_EQ",
     "SPRL_EQ",
-    "SPSCL_EQ"
+    "SPSCL_EQ",
+    "SPSYL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SEYl_EQ",
-      "venue": "LSE",
-      "yahoo": "SEY.L",
-      "isin": "GB00B4X3Q493",
-      "name": "AET",
-      "seconds": 85.65,
-      "outcome": "miss",
-      "at": "2026-12-01T20:22:24.339058+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.65
-      },
-      "screen_seconds": 85.65,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SFORl_EQ",
       "venue": "LSE",
@@ -9548,6 +9530,25 @@
         "seconds": 0.819
       },
       "screen_seconds": 0.819,
+      "signal": "buy"
+    },
+    {
+      "t212_ticker": "SPSYl_EQ",
+      "venue": "LSE",
+      "yahoo": "SPSY.L",
+      "isin": "US84756T1060",
+      "name": "SPSY",
+      "seconds": 0.855,
+      "outcome": "miss",
+      "at": "2026-12-02T06:22:24.396795+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.855
+      },
+      "screen_seconds": 0.855,
       "signal": "buy"
     }
   ],
@@ -102495,48 +102496,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:22:09.286903+00:00"
+    },
+    {
+      "t212_ticker": "SPSYl_EQ",
+      "yahoo": "SPSY.L",
+      "name": "SPSY",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:22:24.396795+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SPSCl_EQ",
+    "t212_ticker": "SPSYl_EQ",
     "venue": "LSE",
-    "yahoo": "SPSC.L",
-    "isin": "USU8457D1091",
-    "name": "SPSC",
-    "seconds": 0.819,
+    "yahoo": "SPSY.L",
+    "isin": "US84756T1060",
+    "name": "SPSY",
+    "seconds": 0.855,
     "outcome": "miss",
-    "at": "2026-12-02T06:22:09.286903+00:00",
+    "at": "2026-12-02T06:22:24.396795+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
       "signal": "buy",
       "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.819
+      "seconds": 0.855
     },
-    "screen_seconds": 0.819,
+    "screen_seconds": 0.855,
     "signal": "buy",
     "handoff": {
       "status": "pending",
       "signal": "buy",
-      "t212_ticker": "SPSCl_EQ"
+      "t212_ticker": "SPSYl_EQ"
     }
   },
-  "updated_at": "2026-12-02T06:22:16.520968+00:00",
+  "updated_at": "2026-12-02T06:22:24.396795+00:00",
   "totals": {
-    "screened": 8786,
+    "screened": 8787,
     "signals": {
-      "buy": 2254,
+      "buy": 2255,
       "avoid": 1842,
       "hold": 1659,
       "insufficient_data": 2989,
       "strong_buy": 42
     },
-    "signals_n": 8786,
-    "screen_seconds_sum": 136337.96000000084,
-    "screen_seconds_n": 8786,
+    "signals_n": 8787,
+    "screen_seconds_sum": 136338.81500000085,
+    "screen_seconds_n": 8787,
     "outcomes": {
-      "miss": 4966,
+      "miss": 4967,
       "saved": 3820
     }
   },
