@@ -8836,28 +8836,10 @@
     "TEKL_EQ",
     "TEML_EQ",
     "TENGL_EQ",
-    "TERNL_EQ"
+    "TERNL_EQ",
+    "TFGSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SSONl_EQ",
-      "venue": "LSE",
-      "yahoo": "SSON.L",
-      "isin": "GB00BGJWTR88",
-      "name": "SSON",
-      "seconds": 4.075,
-      "outcome": "miss",
-      "at": "2026-12-02T06:24:07.836463+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.075
-      },
-      "screen_seconds": 4.075,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SSTYl_EQ",
       "venue": "LSE",
@@ -9598,6 +9580,25 @@
       },
       "screen_seconds": 0.661,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TFGSl_EQ",
+      "venue": "LSE",
+      "yahoo": "TFGS.L",
+      "isin": "GG00B1RMC548",
+      "name": "TFGS",
+      "seconds": 2.724,
+      "outcome": "miss",
+      "at": "2026-12-02T06:33:30.996717+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.65,
+        "seconds": 2.724
+      },
+      "screen_seconds": 2.724,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102648,43 +102649,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:32:57.617402+00:00"
+    },
+    {
+      "t212_ticker": "TFGSl_EQ",
+      "yahoo": "TFGS.L",
+      "name": "TFGS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:33:30.996717+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TERNl_EQ",
+    "t212_ticker": "TFGSl_EQ",
     "venue": "LSE",
-    "yahoo": "TERN.L",
-    "isin": "GB00BFPMV798",
-    "name": "TERN",
-    "seconds": 0.661,
+    "yahoo": "TFGS.L",
+    "isin": "GG00B1RMC548",
+    "name": "TFGS",
+    "seconds": 2.724,
     "outcome": "miss",
-    "at": "2026-12-02T06:33:12.702075+00:00",
+    "at": "2026-12-02T06:33:30.996717+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.661
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.65,
+      "seconds": 2.724
     },
-    "screen_seconds": 0.661,
-    "signal": "avoid"
+    "screen_seconds": 2.724,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TFGSl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:33:23.821564+00:00",
+  "updated_at": "2026-12-02T06:33:30.996717+00:00",
   "totals": {
-    "screened": 8835,
+    "screened": 8836,
     "signals": {
-      "buy": 2267,
+      "buy": 2268,
       "avoid": 1858,
       "hold": 1671,
       "insufficient_data": 2997,
       "strong_buy": 42
     },
-    "signals_n": 8835,
-    "screen_seconds_sum": 136391.88000000085,
-    "screen_seconds_n": 8835,
+    "signals_n": 8836,
+    "screen_seconds_sum": 136394.60400000084,
+    "screen_seconds_n": 8836,
     "outcomes": {
-      "miss": 5015,
+      "miss": 5016,
       "saved": 3820
     }
   },
