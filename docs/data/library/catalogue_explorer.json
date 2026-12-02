@@ -8859,28 +8859,10 @@
     "TMORL_EQ",
     "TMOL_EQ",
     "TMPLL_EQ",
-    "TMTL_EQ"
+    "TMTL_EQ",
+    "TNDL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SYS1l_EQ",
-      "venue": "LSE",
-      "yahoo": "SYS1.L",
-      "isin": "GB00B1GVQH21",
-      "name": "SYS1",
-      "seconds": 0.852,
-      "outcome": "miss",
-      "at": "2026-12-02T06:29:32.956395+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.852
-      },
-      "screen_seconds": 0.852,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SYSl_EQ",
       "venue": "LSE",
@@ -9621,6 +9603,25 @@
       },
       "screen_seconds": 0.594,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TNDl_EQ",
+      "venue": "LSE",
+      "yahoo": "TND.L",
+      "isin": "GB00B460T373",
+      "name": "TND",
+      "seconds": 0.767,
+      "outcome": "miss",
+      "at": "2026-12-02T06:38:55.492275+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.767
+      },
+      "screen_seconds": 0.767,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102719,43 +102720,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:38:30.577194+00:00"
+    },
+    {
+      "t212_ticker": "TNDl_EQ",
+      "yahoo": "TND.L",
+      "name": "TND",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:38:55.492275+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TMTl_EQ",
+    "t212_ticker": "TNDl_EQ",
     "venue": "LSE",
-    "yahoo": "TMT.L",
-    "isin": "JE00B3RQZ289",
-    "name": "TMT",
-    "seconds": 0.594,
+    "yahoo": "TND.L",
+    "isin": "GB00B460T373",
+    "name": "TND",
+    "seconds": 0.767,
     "outcome": "miss",
-    "at": "2026-12-02T06:38:40.352628+00:00",
+    "at": "2026-12-02T06:38:55.492275+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.594
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.767
     },
-    "screen_seconds": 0.594,
-    "signal": "hold"
+    "screen_seconds": 0.767,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TNDl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:38:48.464278+00:00",
+  "updated_at": "2026-12-02T06:38:55.492275+00:00",
   "totals": {
-    "screened": 8858,
+    "screened": 8859,
     "signals": {
-      "buy": 2273,
+      "buy": 2274,
       "avoid": 1866,
       "hold": 1679,
       "insufficient_data": 2998,
       "strong_buy": 42
     },
-    "signals_n": 8858,
-    "screen_seconds_sum": 136414.87600000086,
-    "screen_seconds_n": 8858,
+    "signals_n": 8859,
+    "screen_seconds_sum": 136415.64300000085,
+    "screen_seconds_n": 8859,
     "outcomes": {
-      "miss": 5038,
+      "miss": 5039,
       "saved": 3820
     }
   },
