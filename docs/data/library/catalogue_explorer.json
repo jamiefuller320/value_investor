@@ -8885,28 +8885,10 @@
     "TUNL_EQ",
     "TWDL_EQ",
     "TXPL_EQ",
-    "TYML_EQ"
+    "TYML_EQ",
+    "UEML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "THXl_EQ",
-      "venue": "LSE",
-      "yahoo": "THX.L",
-      "isin": "CA8851491040",
-      "name": "THX",
-      "seconds": 0.88,
-      "outcome": "miss",
-      "at": "2026-12-02T06:35:31.064132+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.88
-      },
-      "screen_seconds": 0.88,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TIDEl_EQ",
       "venue": "LSE",
@@ -9647,6 +9629,25 @@
       },
       "screen_seconds": 0.684,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "UEMl_EQ",
+      "venue": "LSE",
+      "yahoo": "UEM.L",
+      "isin": "GB00BD45S967",
+      "name": "UEM",
+      "seconds": 0.717,
+      "outcome": "miss",
+      "at": "2026-12-02T06:45:03.550212+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.55,
+        "seconds": 0.716
+      },
+      "screen_seconds": 0.716,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102801,43 +102802,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:43:52.888967+00:00"
+    },
+    {
+      "t212_ticker": "UEMl_EQ",
+      "yahoo": "UEM.L",
+      "name": "UEM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:45:03.550212+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TYMl_EQ",
+    "t212_ticker": "UEMl_EQ",
     "venue": "LSE",
-    "yahoo": "TYM.L",
-    "isin": "GB0008854563",
-    "name": "TYM",
-    "seconds": 0.684,
+    "yahoo": "UEM.L",
+    "isin": "GB00BD45S967",
+    "name": "UEM",
+    "seconds": 0.717,
     "outcome": "miss",
-    "at": "2026-12-02T06:44:53.634254+00:00",
+    "at": "2026-12-02T06:45:03.550212+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.684
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.55,
+      "seconds": 0.716
     },
-    "screen_seconds": 0.684,
-    "signal": "avoid"
+    "screen_seconds": 0.716,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "UEMl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:44:53.634254+00:00",
+  "updated_at": "2026-12-02T06:45:03.550212+00:00",
   "totals": {
-    "screened": 8884,
+    "screened": 8885,
     "signals": {
-      "buy": 2280,
+      "buy": 2281,
       "avoid": 1874,
       "hold": 1683,
       "insufficient_data": 3005,
       "strong_buy": 42
     },
-    "signals_n": 8884,
-    "screen_seconds_sum": 136457.32900000087,
-    "screen_seconds_n": 8884,
+    "signals_n": 8885,
+    "screen_seconds_sum": 136458.04500000086,
+    "screen_seconds_n": 8885,
     "outcomes": {
-      "miss": 5064,
+      "miss": 5065,
       "saved": 3820
     }
   },
