@@ -5777,10 +5777,11 @@ function renderStrategyBookDemoSlippageStrip(strip, { compact = false } = {}) {
   }
   const count = Number(strip.measured_count);
   const measured = Number.isFinite(count) ? count : 0;
+  const periodLine = demoPeriodLine(strip);
   if (measured < 1) {
-    return `<p class="small strategy-book-demo-slippage-strip" style="margin-bottom:0">Practice-account slippage is not measured yet. ${esc(
-      disclaimer
-    )}</p>`;
+    return `<p class="small strategy-book-demo-slippage-strip" style="margin-bottom:0">Practice-account slippage is not measured yet${
+      periodLine ? " in this period" : ""
+    }. ${esc(disclaimer)}</p>${periodLine}`;
   }
   const median = formatDemoSlippagePct(strip.median_pct);
   const headline = `Median practice-account slippage ${median} versus the book's adjusted close (${measured} measured fill${
@@ -5789,7 +5790,7 @@ function renderStrategyBookDemoSlippageStrip(strip, { compact = false } = {}) {
   if (compact) {
     return `<p class="small strategy-book-demo-slippage-strip" style="margin-bottom:0">${esc(
       headline
-    )} ${esc(disclaimer)}</p>`;
+    )} ${esc(disclaimer)}</p>${periodLine}`;
   }
   const bucket = (label, n, pct) =>
     settingRow(label, `${esc(String(n ?? 0))} · median ${esc(formatDemoSlippagePct(pct))}`);
@@ -5811,8 +5812,32 @@ function renderStrategyBookDemoSlippageStrip(strip, { compact = false } = {}) {
       ${bucket("On-time exits", strip.on_time_count, strip.on_time_median_pct)}
       ${bucket("Catch-ups", strip.catchup_count, strip.catchup_median_pct)}
       ${fxLine}
+      ${periodLine}
       <p class="small muted" style="margin:0.35rem 0 0">${esc(disclaimer)}</p>
     </div>`;
+}
+
+// Practice-account resets start a new demo period; stats above are this period only.
+function demoPeriodLine(strip) {
+  const period = strip && strip.period;
+  if (!period || typeof period !== "object" || !(Number(period.period_id) > 1)) return "";
+  const opening = period.opening_cash || {};
+  const openingText =
+    opening.cash == null ? "opening cash not read yet" : `opening cash ${opening.cash} ${opening.currency || ""}`;
+  const prior = Array.isArray(strip.prior_periods) ? strip.prior_periods : [];
+  const last = prior.length ? prior[prior.length - 1] : null;
+  const priorText = last
+    ? ` Period ${last.period_id} (to ${fmtDate(last.ended_at)}, ${last.end_reason || "ended"}): ${
+        last.fills ?? 0
+      } fills, median ${formatDemoSlippagePct(last.median_pct)}, reconciliation ${
+        last.reconciliation || "—"
+      }.`
+    : "";
+  return `<p class="small muted strategy-book-demo-period" style="margin:0.35rem 0 0">${esc(
+    `Period ${period.period_id} since ${fmtDate(period.started_at)} (${
+      period.start_reason || "start"
+    }), ${openingText.trim()}.${priorText}`
+  )}</p>`;
 }
 
 function renderStrategyBookObserveSection(data, { compact = false } = {}) {
