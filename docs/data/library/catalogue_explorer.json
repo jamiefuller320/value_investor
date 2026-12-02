@@ -8766,28 +8766,10 @@
     "SLSL_EQ",
     "SMIFL_EQ",
     "SMJL_EQ",
-    "SMLPL_EQ"
+    "SMLPL_EQ",
+    "SMSDL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SCEl_EQ",
-      "venue": "LSE",
-      "yahoo": "SCE.L",
-      "isin": "GB0002892528",
-      "name": "SCE",
-      "seconds": 85.765,
-      "outcome": "miss",
-      "at": "2026-12-01T20:10:48.792080+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 85.765
-      },
-      "screen_seconds": 85.765,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SCGLl_EQ",
       "venue": "LSE",
@@ -9528,6 +9510,25 @@
       },
       "screen_seconds": 4.362,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SMSDl_EQ",
+      "venue": "LSE",
+      "yahoo": "SMSD.L",
+      "isin": "US7960502018",
+      "name": "SMSD",
+      "seconds": 0.743,
+      "outcome": "miss",
+      "at": "2026-12-02T06:17:24.279790+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.743
+      },
+      "screen_seconds": 0.743,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102402,43 +102403,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:16:54.510918+00:00"
+    },
+    {
+      "t212_ticker": "SMSDl_EQ",
+      "yahoo": "SMSD.L",
+      "name": "SMSD",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:17:24.279790+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SMLPl_EQ",
+    "t212_ticker": "SMSDl_EQ",
     "venue": "LSE",
-    "yahoo": "SMLP.L",
-    "isin": "GB00B4W8PD74",
-    "name": "SML",
-    "seconds": 4.362,
+    "yahoo": "SMSD.L",
+    "isin": "US7960502018",
+    "name": "SMSD",
+    "seconds": 0.743,
     "outcome": "miss",
-    "at": "2026-12-02T06:17:13.643356+00:00",
+    "at": "2026-12-02T06:17:24.279790+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.362
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.743
     },
-    "screen_seconds": 4.362,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.743,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SMSDl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:17:18.326597+00:00",
+  "updated_at": "2026-12-02T06:17:24.279790+00:00",
   "totals": {
-    "screened": 8765,
+    "screened": 8766,
     "signals": {
-      "buy": 2245,
+      "buy": 2246,
       "avoid": 1838,
       "hold": 1656,
       "insufficient_data": 2984,
       "strong_buy": 42
     },
-    "signals_n": 8765,
-    "screen_seconds_sum": 136305.49400000082,
-    "screen_seconds_n": 8765,
+    "signals_n": 8766,
+    "screen_seconds_sum": 136306.2370000008,
+    "screen_seconds_n": 8766,
     "outcomes": {
-      "miss": 4945,
+      "miss": 4946,
       "saved": 3820
     }
   },
