@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-02T12:35:04.597591+00:00`
+Generated: `2026-12-02T14:35:18.236693+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -30,14 +30,13 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `stop_automation_waste` — cleared automation-waste hold — no remediable signal (applied)
-- `resume_dispatch` — resumed — no stuck monitored PRs and idle window elapsed (applied)
+- _(none)_
 
 ## Merges today (monitor independent verify)
 - _(none merged today)_
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 434
+- Occasion count: 436
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
