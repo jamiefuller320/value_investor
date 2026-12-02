@@ -8785,28 +8785,10 @@
     "SPAQL_EQ",
     "SPDIL_EQ",
     "SPECL_EQ",
-    "SPOL_EQ"
+    "SPOL_EQ",
+    "SPRL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SEQIl_EQ",
-      "venue": "LSE",
-      "yahoo": "SEQI.L",
-      "isin": "GG00BV54HY67",
-      "name": "SEQI",
-      "seconds": 0.925,
-      "outcome": "miss",
-      "at": "2026-12-01T20:20:41.963676+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.55,
-        "seconds": 0.925
-      },
-      "screen_seconds": 0.925,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SEREl_EQ",
       "venue": "LSE",
@@ -9547,6 +9529,25 @@
       },
       "screen_seconds": 3.901,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SPRl_EQ",
+      "venue": "LSE",
+      "yahoo": "SPR.L",
+      "isin": "GB00BF1QPG26",
+      "name": "SPR",
+      "seconds": 0.662,
+      "outcome": "miss",
+      "at": "2026-12-02T06:21:54.391350+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.662
+      },
+      "screen_seconds": 0.662,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102477,43 +102478,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:20:14.627333+00:00"
+    },
+    {
+      "t212_ticker": "SPRl_EQ",
+      "yahoo": "SPR.L",
+      "name": "SPR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:21:54.391350+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SPOl_EQ",
+    "t212_ticker": "SPRl_EQ",
     "venue": "LSE",
-    "yahoo": "SPO.L",
-    "isin": "GB00BRV2F192",
-    "name": "SPO",
-    "seconds": 3.901,
+    "yahoo": "SPR.L",
+    "isin": "GB00BF1QPG26",
+    "name": "SPR",
+    "seconds": 0.662,
     "outcome": "miss",
-    "at": "2026-12-02T06:21:44.366826+00:00",
+    "at": "2026-12-02T06:21:54.391350+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.901
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.662
     },
-    "screen_seconds": 3.901,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.662,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SPRl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:21:50.829037+00:00",
+  "updated_at": "2026-12-02T06:21:54.391350+00:00",
   "totals": {
-    "screened": 8784,
+    "screened": 8785,
     "signals": {
-      "buy": 2252,
+      "buy": 2253,
       "avoid": 1842,
       "hold": 1659,
       "insufficient_data": 2989,
       "strong_buy": 42
     },
-    "signals_n": 8784,
-    "screen_seconds_sum": 136336.47900000084,
-    "screen_seconds_n": 8784,
+    "signals_n": 8785,
+    "screen_seconds_sum": 136337.14100000085,
+    "screen_seconds_n": 8785,
     "outcomes": {
-      "miss": 4964,
+      "miss": 4965,
       "saved": 3820
     }
   },
