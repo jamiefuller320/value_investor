@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 36 · Updated 2026-12-01T21:42:13.573119+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-02T14:50:49.298797+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Pre-earnings cheapness and bellwether commentary mildly confirm filing-backed ~$14.4bn FCF, but debt-check and AI-sector scepticism still temper conviction versus the Strong Buy screen ahead of 2 Dec results.
+Rationale: Day-of-earnings cheapness calls mildly confirm filing-backed ~$14.4bn FCF, but split AI/Braze vs core-growth views and pre-close tech pressure still temper conviction versus the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -183,3 +183,8 @@ Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; lever
 Since the 18:00 UTC refresh, headlines add pre-earnings undervaluation and Agentforce-on-test commentary, plus a sector piece framing CRM as the software bellwether ahead of 2 Dec results; Okta earnings is peer-only.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Leverage and competitive pre-earnings themes are unchanged.
+
+### 2026-12-02T14:50:49.298797+00:00
+2 Dec headlines centre on after-close Q3 results: Barron’s and Cramer frame CRM as cheap but needing strong guidance, while Yahoo notes fair value edging lower on split AI/Braze vs softer core and M&A views.  
+Pre-bell sector tech weakness (Nvidia testimony) and bellwether framing persist; no issuer filing or earnings numbers appear in the supplied pack.  
+Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged; leverage and competitive themes are unchanged.

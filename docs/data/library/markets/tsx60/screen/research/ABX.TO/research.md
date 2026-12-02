@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 31 · Updated 2026-12-01T21:37:39.081457+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-02T14:45:43.782356+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the late 1 Dec batch adds only generic value-screening headlines, with Q3 earnings evidence unchanged.
+Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the 2 Dec batch adds only JV commentary and a peer headline, with Q3 earnings and filings unchanged.
 RiskTags: cyclical, governance
 
 ## Weekly updates
@@ -161,5 +161,10 @@ No new Barrick regulatory filings with fundamentals in this pull.
 
 ### 2026-12-01T21:37:39.081457+00:00
 The 21:37 UTC batch adds one item (1 Dec): a Yahoo piece on Canadian cash-flow value screeners; the summary gives no Barrick-specific operating or financial detail.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-02T14:45:43.782356+00:00
+The 2 Dec batch adds Simply Wall St JV-restructuring commentary and a Newmont sector piece; neither summary discloses new Barrick fundamentals.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.

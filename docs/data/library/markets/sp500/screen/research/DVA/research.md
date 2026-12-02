@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 29 · Updated 2026-12-01T21:45:24.641947+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-02T14:54:20.277317+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -152,4 +152,9 @@ HHS, leverage and litigation overlays are unchanged; the quantitative screen rem
 ### 2026-12-01T21:45:24.641947+00:00
 No material change since the 1 December 18:07 UTC refresh.  
 The 21:45 UTC news batch adds no articles; no new filings.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-02T14:54:20.277317+00:00
+No material change since the 1 December 21:45 UTC refresh.  
+The 14:54 UTC batch adds one Yahoo/Zacks piece naming DVA among Berkshire legacy holdings with generic healthcare strength; no new filings.  
 HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.

@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 24 · Updated 2026-12-01T22:07:15.403537+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T15:20:19.265891+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still backs the strong-buy screen; 1 Dec supply-tight and export headlines add no filings—zero model passes keep research at accumulate amid cyclical memory risk.
-RiskTags: cyclical, competitive, leverage, customer_concentration
+Rationale: ~$59bn TTM FCF still supports the strong-buy screen; 2 Dec probe-led chip pullback adds no filings—zero model passes keep research at accumulate amid cyclical memory risk.
+RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
 
@@ -126,3 +126,8 @@ Filing-based cyclical, leverage, competitive and customer-concentration risks ar
 Evening headlines extend 1 Dec’s memory rally (MU up roughly 6%) with CEO tight-supply-through-2028 and customer contracts to 2031, record Korean chip exports, and SK Hynix DRAM share-gap coverage.  
 No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
 Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.
+
+### 2026-12-02T15:20:19.265891+00:00
+On 2 Dec MU slipped roughly 2% with peers as Capitol Hill scrutiny and DOJ–Nvidia China-smuggling probe headlines hit the AI chip complex; mixed Seeking Alpha and Barron’s demand-versus-valuation debate continues.  
+Coverage repeats CEO tight supply through 2028, long-dated customer deals and ~$35bn buyback from 9 Dec plus BofA buyback support—editorial only, not new filings.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero models passed; filing-based risks unchanged.

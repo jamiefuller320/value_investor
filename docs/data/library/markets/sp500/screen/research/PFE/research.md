@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 24 · Updated 2026-12-01T22:02:25.419499+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T15:14:39.236997+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: 1 Dec evening press highlights Prevnar 20 versus Vaxcyte and ten Phase 3 obesity trials only; Q3 impairments, LNP litigation and dividend–patent-cliff concerns still weaken the screen buy case.
+Rationale: Vaxcyte’s infant-vaccine setback is a modest competitive plus in press only, but Q3 impairments, LNP litigation and dividend–FCF concerns still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -124,3 +124,8 @@ HYMPAVZI approval, Japan/Canada LNP litigation and US drug-pricing themes are un
 The 22:02 batch adds Vaxcyte–Prevnar 20 comparator pieces and press on ten Phase 3 obesity/GLP-1 trials; neither appears in new SEC filings.  
 No new company filings since the 3 Nov Q3 packet.  
 HYMPAVZI approval, Japan/Canada LNP litigation and US drug-pricing themes are unchanged in the file set.
+
+### 2026-12-02T15:14:39.236997+00:00
+The 2 Dec batch adds press that Vaxcyte’s infant pneumococcal candidate did not beat Pfizer on key immune responses, supporting the Prevnar franchise narrative.  
+Commentary repeats Litfulo vitiligo FDA review timing (decision 2H 2027, press only) and Pfizer dividend yield versus prior-year FCF shortfall.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and earlier patent-cliff themes are unchanged in the file set.

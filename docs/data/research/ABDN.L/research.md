@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T21:37:13.341710+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-02T14:45:13.368071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Q3 AUMA, interactive investor inflows and Standard Life proceeds align with the buy screen; Arriva adds pension/AUM optionality, but group outflows and FCF/dividend cover are still not resolved in filings.
+Confidence: 0.69
+Rationale: The £200m buyback and December AT1 redemption reinforce capital returns after the Standard Life placing; Q3 flows and FCF/dividend cover are still unresolved, so research moderately confirms the screen buy.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Nov press is syndicated Kalkine/Yahoo on interactive investor momentum, cost foc
 No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS; material disclosures remain 26 Nov chair/governance (Magnusson from 1 Dec) and 1 Dec Arriva DB sponsorship (~£0.7bn assets, c.14k members).  
 1 Dec voting rights and share-plan RNS plus routine holdings/Form 8.3 notices; no other indexed filing changes.  
 News batch since the prior memo refresh is empty—no incremental press on flows, leverage or dividend cover.
+
+### 2026-12-02T14:45:13.368071+00:00
+No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS.  
+2 Dec RNS: up to £200m share buyback (Standard Life proceeds), from 3 Dec; £210m AT1 redemption on 14 Dec; pro forma total capital coverage c.225%.  
+2 Dec Form 8.3 and syndicated press on purchase of 1,434,362 Gresham House shares—fund dealing only; no new disclosure on flows, leverage or dividend cover.

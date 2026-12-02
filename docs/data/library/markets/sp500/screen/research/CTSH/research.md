@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 25 · Updated 2026-12-01T21:43:15.197029+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T14:52:09.901911+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 revenue near $5.66bn and quarter FCF $925m still support the strong buy screen; a truncated Government Solutions consortium headline is unconfirmed in filings and Capital IQ talks remain unsettled.
+Rationale: Q3 revenue near $5.7bn and quarter FCF $925m still support the strong buy screen; October green-card bar and insurance M&A headlines are unconfirmed in filings and Capital IQ talks remain unsettled.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -131,5 +131,10 @@ Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
 
 ### 2026-12-01T21:43:15.197029+00:00
 The 01 Dec 21:42 batch since the 18:02 refresh adds one Quantisnow headline on Cognizant Government Solutions leading a designated consortium—the title is truncated and filings do not confirm terms.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-02T14:52:09.901911+00:00
+The 02 Dec batch adds a Stock Titan insurance-operations headline and Yahoo coverage of October Labour Department green-card sponsorship restrictions on Cognizant—neither appears in the filing pack.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks and mixed sell-side themes are otherwise unchanged.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 5 · Updated 2026-12-01T22:08:38.343569+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T15:21:34.917169+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.62
-Rationale: Mosley sale headline and fresh earnings–price disconnect pieces add noise, but rally/demand themes and zero quant passes leave research neutral on the hold screen.
+Confidence: 0.61
+Rationale: DOJ spillover and CEO sale headlines add noise without new filings; demand-led analyst pieces and zero quant passes leave research neutral on the hold screen.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -31,4 +31,9 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 ### 2026-12-01T22:08:38.343569+00:00
 Post-18:42 headlines add a Mosley proposed 90,000-share sale (42,000 via options) and Yahoo pieces on whether the recent rally matches reported fundamentals.  
 Rally and conference-demand narratives largely repeat earlier Morgan Stanley and value-list themes; no new company filings in this batch.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-02T15:21:34.917169+00:00
+2-Dec headlines add DOJ-linked chip-probe sector pressure (STX cited down ~3%) and Form 144 coverage of a cited ~$50m CEO sale under a plan set in February.  
+Other pieces echo a cited ~14% one-month drawdown and sector AI volatility, partly offset by Newman “top pick” and Morgan Stanley data-centre demand lists; no new company filings.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.

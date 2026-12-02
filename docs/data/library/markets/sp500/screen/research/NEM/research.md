@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 23 · Updated 2026-12-01T22:00:35.219019+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-02T15:12:58.259207+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Sourced ~$10.1bn TTM free cash flow still underpins the strong-buy screen; officer-sale headlines from the prior window and no fresh news leave research neutral on timing.
+Confidence: 0.71
+Rationale: ~$10.1bn TTM free cash flow still underpins the strong-buy screen; a Yahoo piece on ore-grade and cost headwinds mildly weakens momentum, with no new filings in the batch.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -123,3 +123,8 @@ Headlines add governance and market colour only; no material operational change 
 News batch since the 18:34 refresh is empty; no new articles in the supplied sources.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 No material change versus the evening refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-02T15:12:58.259207+00:00
+Since the 01 Dec evening refresh, Yahoo cites production headwinds from lower-grade ore and rising costs; peer Gold Fields/Northern Star M&A and options quote pages fill the rest of the batch.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+Headlines add cyclical/cost colour only; accumulate overlay unchanged versus the strong-buy screen.

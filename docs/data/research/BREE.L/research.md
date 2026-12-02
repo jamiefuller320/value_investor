@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T21:39:42.803248+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-02T14:48:26.395211+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Nov trading update supports revenue momentum but guides FY26 underlying EBITDA to the consensus low end on H2 energy costs; research still confirms the screen buy on valuation and ~2.0x leverage, with cyclical risks unchanged.
+Rationale: 19 Nov trading update still supports the buy screen on value and leverage, but FY26 EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Late-Nov news is third-party Kalkine/Yahoo commentary only.
 No new articles in the 21:39 news batch since the earlier 1 Dec refresh; no additional indexed RNS.  
 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.
+
+### 2026-12-02T14:48:26.395211+00:00
+2 Dec RNS is a routine LR 6.4.6 disclosure: Clive Watson will step down from Kier NED and audit-chair roles in March 2027; his Breedon independent NED role is unchanged.  
+The 14:47 news batch since the 1 Dec refresh has no new articles; no trading update or new accounts.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.

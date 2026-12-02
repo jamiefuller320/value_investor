@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 23 · Updated 2026-12-01T22:14:49.780504+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-02T15:29:27.195064+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.57
-Rationale: No new headlines or SEC items since the afternoon refresh; furnished Q4 beat-and-raise and buybacks partly support the screen, but absent periodic Q4 detail and unchanged margin, inventory, leverage risks keep conviction below strong buy.
+Confidence: 0.58
+Rationale: Discover Barcelona AMD/Nvidia tie-ups mildly support the screen, but Zacks Hold, a bearish leverage piece, and no Q4 10-K leave margin, inventory and debt risks unresolved versus strong buy.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -123,3 +123,8 @@ No new SEC items since the 23 November 8-K; periodic reports in the supplied set
 No material change.
 The evening news batch since the afternoon refresh returned no articles; the filing index still shows no SEC items after the 23 November 8-K.
 Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); the furnished beat-and-raise versus margin, inventory and leverage debate is unchanged.
+
+### 2026-12-02T15:29:27.195064+00:00
+2 December headlines centre on HPE Discover Barcelona: expanded AMD Helios AI racks, sovereign cloud and Nvidia agent-governance tools; Zacks cut to Hold and a Seeking Alpha piece flags a large balance-sheet footnote.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
+Post-Q4 margin, inventory and leverage worries are unchanged; product news does not resolve them.

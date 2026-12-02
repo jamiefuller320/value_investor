@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 29 · Updated 2026-12-01T21:45:05.940062+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-02T14:54:05.549877+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: On-file Q3 8-K still backs ~$132bn backlog and raised guidance; the 21:44 UTC batch adds only a Texas public-sector win and price-prediction copy, leaving research neutral on the hold screen.
+Rationale: On-file Q3 8-K still backs ~$132bn backlog and raised guidance; the 14:53 UTC batch adds neocloud server optimism and philanthropy copy only, leaving research neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -152,4 +152,9 @@ On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are 
 ### 2026-12-01T21:45:05.940062+00:00
 The 21:44 UTC batch adds a Texas Tech weather-forecasting infrastructure win and generic 2026–2027 price-prediction copy only.
 On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.
+Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-02T14:54:05.549877+00:00
+The 14:53 UTC batch adds Seeking Alpha neocloud/enterprise server growth optimism, Michael Dell philanthropy headlines, and Dec broad-market AI-infrastructure rebound copy.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

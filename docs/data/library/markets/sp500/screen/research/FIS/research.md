@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 36 · Updated 2026-12-01T21:45:44.692814+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-02T14:54:43.934879+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new filings or FIS-specific news since the Q3 print; unresolved leverage, governance, litigation and competitive risks still weaken the strong buy case.
+Rationale: No new filings since the 4 Nov Q3 print; news is a Palantir misfire and undervaluation screener talk only—unresolved leverage, governance, litigation and competitive risks still weaken the strong buy case.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -187,3 +187,8 @@ No material change versus the 30 Nov refresh; Q3 leverage, paused buybacks, trim
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news is one Palantir headline from a query misfire, with no FIS-specific disclosure.  
 No material change versus the 18:08 UTC refresh; Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-02T14:54:43.934879+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news is a Palantir drug-manufacturing headline (query misfire on another issuer) and GuruFocus undervaluation commentary after a share drop—no new issuer-specific disclosure.  
+No material change versus the 1 Dec refresh; Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

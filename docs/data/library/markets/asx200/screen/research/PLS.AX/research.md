@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 23 · Updated 2026-12-01T22:03:10.583744+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-02T15:15:35.579426+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: One TheBull technical headline since 18:37 UTC only; no new ASX operating filings and zero families pass with unverified TTM FCF, so cyclical lithium, leverage and offtake risks still weaken the buy screen.
+Rationale: One Kalkine Form 604 stake headline adds no operating detail; no new ASX operating filings, zero families pass and unverified TTM FCF leave cyclical lithium, leverage and offtake risks weakening the buy screen.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -121,4 +121,9 @@ Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unv
 ### 2026-12-01T22:03:10.583744+00:00
 One incremental TheBull headline on range consolidation and easing selling pressure; no verified operating disclosure in the pack.  
 Filing index unchanged on re-fetch at 22:02 UTC; latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-02T15:15:35.579426+00:00
+One incremental Kalkine headline cites Morgan Stanley lifting its PLS stake to 8.72% per Form 604 commentary; no verified operating disclosure in the pack.  
+Filing index re-fetched at 15:15 UTC (32 items); latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
 Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.

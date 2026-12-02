@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T22:06:16.656561+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-02T15:18:16.304373+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Screen cheapness/risk still supports buy, but annual-only indexed filings and unverified softer-demand press limit how far research can confirm the case.
+Rationale: Buy-screen cheapness/risk still fits, but annual-only filings and no new headlines since 1 Dec leave softer-demand themes unverified—research neither strengthens nor weakens the case.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Buy screen persists (19w, 10 models); FCF filing vs screen gap and ~0.38× statu
 Since the earlier 1 Dec pass: incremental news batch is empty; filings refresh is still annual-only (no interim or trading-update RNS).  
 Buy screen unchanged (19 weeks, 10 models); FCF filing vs screen gap and ~0.38× statutory cover unchanged; price still ~8% below the 200-day MA.  
 No filing-verified delta since the last update.
+
+### 2026-12-02T15:18:16.304373+00:00
+Since the 1 Dec refresh, the incremental news batch is empty and the 2 Dec filings index remains annual-only (no interim or trading-update RNS).
+Buy screen persists at 19 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged.
+No filing-verified change; prior unverified Autumn-demand press themes stand.

@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 41 · Updated 2026-12-02T05:00:52.051802+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-02T15:17:47.304166+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.60
-Rationale: Micron-led December sector firming and long-dated supply commentary modestly support the screen, but no new SNDK disclosures and enduring NAND cycle debate still weaken the strong-buy case.
+Confidence: 0.58
+Rationale: DOJ-linked Nvidia probe press hit SNDK hardest among memory peers, offsetting Micron supply optimism; no new filings and the 2027 NAND cycle debate still weaken the strong-buy screen.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -196,3 +196,8 @@ Commentary still hinges on whether very high margins hold, with cyclical exit wa
 Early December press lifts SNDK with Micron and SK Hynix; Micron cites supply deals past 2031 and a $35bn buyback programme starting 9 December.
 Morgan Stanley’s 2027 memory/data-centre list and a Yahoo forecasts item add no new SNDK issuer filings.
 On-file financials (fetched 2 December) still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-02T15:17:47.304166+00:00
+2 December afternoon press ties a ~5% SNDK fall to DOJ subpoena fallout in the Nvidia China smuggling probe, framing Sandisk as the hardest-hit memory name.  
+Seeking Alpha and Zacks add bullish supply-deal and AI-demand rebound notes beside November-laggard and “not the 2027 winner” commentary.  
+No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

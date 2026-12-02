@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 29 · Updated 2026-12-01T21:48:56.116015+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-02T14:58:39.020789+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -151,4 +151,9 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 ### 2026-12-01T21:48:56.116015+00:00
 No new 4imprint RNS or company-specific press in the 1 December (21:48) news batch since the 18:14 refresh (`articles` empty).
 Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch on screen).
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-02T14:58:39.020789+00:00
+No new 4imprint RNS or company-specific press since the 1 December refresh (only a false-positive Barron’s “Four Stocks” headline in the 2 December batch).  
+Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch).  
 Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.

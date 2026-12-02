@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 23 · Updated 2026-12-01T22:08:56.035817+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-02T15:21:57.058100+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Unfiled UBS-event backlog colour is mildly supportive, but zero passed screen models, no post–30 Oct 10-Q bodies, and cyclical, concentration and competitive risks still weaken the buy.
+Rationale: The 2 Dec batch adds no fundamentals; unfiled UBS backlog colour is mild support, but zero quant models pass and cyclical, concentration and competitive risks still weaken the buy.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -122,4 +122,9 @@ Yahoo TTM free cash flow remains about $800m; zero models passed and prior valua
 ### 2026-12-01T22:08:56.035817+00:00
 No material change since the 18:42 refresh: the 22:08 news batch is empty.  
 The filings index was refreshed at 22:08 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-02T15:21:57.058100+00:00
+No material change since the 1 Dec 22:08 refresh: the 2 Dec batch is mostly options quotes and a generic Yahoo forecasts page.  
+The filings index was refreshed at 15:21 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.

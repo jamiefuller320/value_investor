@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 23 · Updated 2026-12-01T21:42:54.695633+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-02T14:51:44.553631+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: A Dec-1 bounce and valuation narrative lightly reinforce the screen; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue still confirms buy amid margin, governance and competitive risks.
+Rationale: Thales orbit-AI and UBS optics demand headlines lightly reinforce the screen; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue still confirms buy amid margin, governance and competitive risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -123,3 +123,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 18:02 UTC pass, headlines cite a ~3.7% 1 Dec session gain and a Yahoo piece on AI networking versus recurring-software narrative at roughly 26× earnings.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes from earlier passes are unchanged.
+
+### 2026-12-02T14:51:44.553631+00:00
+Since the 1 Dec evening pass, coverage adds a Thales Alenia Space orbit-AI partnership and UBS conference commentary on coherent optics and hyperscaler AI demand.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes are unchanged.

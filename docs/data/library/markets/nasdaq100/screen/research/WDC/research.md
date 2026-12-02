@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 24 · Updated 2026-12-01T22:10:03.068036+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-02T15:23:41.928698+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.65
-Rationale: Peer-led rally press cites WDC up ~10% with HDD demand colour; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged—buy partly supported but cyclical, customer and accounting risks stay unresolved.
-RiskTags: cyclical, customer_concentration, competitive, accounting
+Rationale: December press mixes mild AI-storage support with DOJ spillover on peers; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF are unchanged—research partly confirms the buy but cyclical, customer and accounting risks stay unresolved.
+RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
 
@@ -126,5 +126,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-01T22:10:03.068036+00:00
 The post-18:44 batch is thin and peer-led: Micron and Seagate rose on a broad chip rally, with WDC cited up about 10% the same day and Seagate’s CFO citing still-strong demand—no WDC SEC filing.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-02T15:23:41.928698+00:00
+Tuesday’s batch pairs DOJ/NVIDIA smuggling-probe spillover on memory and storage peers with third-party AI-demand and bargain pieces on WDC; much else is options quotes and peer-led Seagate notes.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

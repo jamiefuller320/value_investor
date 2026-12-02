@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 33 · Updated 2026-12-01T21:41:47.088497+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-02T14:50:21.887287+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: No new headlines since 18:00 UTC; refreshed Q3 diluted EPS of $8.25 and about $3.5bn TTM free cash flow still modestly confirm the strong buy case amid unchanged filing risks.
+Rationale: Syndicated data-centre and weaker-truck-demand headlines add no verified disclosure; Q3 EPS $8.25 and ~$3.5bn TTM FCF still modestly confirm the strong buy case amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -173,3 +173,8 @@ Prior institutional-flow and peer sentiment themes are unchanged; filing risk ta
 The 21:41 UTC news batch adds no articles since the 18:00 UTC refresh.
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.
 Prior peer data-centre, institutional-flow and sentiment themes are unchanged; filing risk tags are unchanged.
+
+### 2026-12-02T14:50:21.887287+00:00
+The 02 Dec news batch adds six items since 21:41 UTC: one Yahoo thematic on data-centre power and weaker truck demand, four mis-tagged options pages, and one Caterpillar peer piece.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
+The truck-demand angle is unverified syndicated sentiment; prior institutional-flow and filing risk tags are unchanged.

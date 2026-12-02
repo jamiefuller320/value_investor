@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 25 · Updated 2026-12-01T21:43:36.888555+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-02T14:52:41.073689+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -133,3 +133,8 @@ No material change to the accumulate overlay versus the 30 Nov refresh.
 Since 18:02 UTC, news adds a planned 2027 New Hampshire Medicare Advantage exit (14,200+ enrollees, news only) and rehashed split/undervaluation commentary; distributor pieces cite spinoff and federal-investigation risks.  
 Cardinal Health–CVS supply renewal is peripheral; no new SEC extracts beyond the 4 Nov Q3 10-Q.  
 No material change to the accumulate overlay versus the 18:02 refresh.
+
+### 2026-12-02T14:52:41.073689+00:00
+Since 1 Dec 21:43 UTC, headlines rehash split scrutiny (Forbes CEO agility, senators’ patient-deal concerns) and Arizona Bashas’ prescription transfers (news only).  
+Simply Wall St undervaluation commentary adds no filing-backed separation economics.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 1 Dec refresh.

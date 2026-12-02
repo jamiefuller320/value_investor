@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 1 · Updated 2026-12-02T06:56:41.980691+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-02T15:34:24.363742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: The buy screen leans on Yahoo FY2025 FCF (−$782m; TTM unverified), which conflicts with filing FY2025 FCF of $1.9bn; H1 2026 FCF of $352m vs a $1,084m interim dividend implies sub‑1.0× cover despite maintained 80% NPAT payout.
+Rationale: Research weakens the buy case: the screen’s negative FY2025 FCF is unverified on TTM, and filings show H1 2026 FCF of $352m versus a $1,084m interim dividend at an 80% NPAT payout amid heavy capex and net debt.
 RiskTags: cyclical, leverage, regulatory
+
+## Weekly updates
+
+### 2026-12-02T15:34:24.363742+00:00
+Since the prior verdict, news flow was thin (a Kalkine headline on September-quarter results and OPEC+; no new filing detail in the batch).
+Sources still show Yahoo FY2025 FCF at −$782m with empty quarterly cash-flow series, and H1 2026 free cash flow of $352m against a $1,084m interim dividend.
+No material change to the cash-flow or dividend-sustainability questions behind the screen buy signal.
