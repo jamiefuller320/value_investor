@@ -501,6 +501,60 @@ Capital-days excess is summed outperformance over summed years held, for the tra
 - **Screening starved the 20-slot book.** A top-fifth screen gave the book fewer signals to choose from, so it held more cash. The screened book trailed the registered book in every section outside the fit, except `price_position` in the first confirmation half (+2.1 points). Ranking same-day signals by any score, instead of screening them out, moved the book by no more than 1.6 points against the random-order median in either direction. The top-fifth cut also kept between 13% and 27% of signals depending on the window, because the score's percentile among earlier signals drifts.
 - Both windows were already read, so this is design input, not evidence. With no pick, L734 (a forward fixed score beside the ticker order) is dropped. Nothing is sealed, and the book and the bench are unchanged.
 
+## 6i. Spike lab (exploratory, before deletion)
+
+**Question (owner, 2026-12-02).** "See if it is possible to take advantage of volatility: whether a high rate of change in price can be acted on if, on average, a short-term spike tends to quickly revert to the trend, for a sell and re-enter move." It serves the exit and hold rules. The book buys cheap names at short-term lows and lets rises run behind a ratcheting floor. The lab asks whether a fast spike inside a held trade is better sold and bought back.
+
+**Episodes.** The primary's own mature episodes in both windows that the walk closed, held from the fill to the registered exit. Each episode is replayed on its daily adjusted closes. The registered fill, exit session and exit price do not change. A variant only adds sell-and-buy-back round trips inside the episode. Episodes still open at the end of the data are counted under `replay.not_replayed` and are not replayed. As a self-check, `replay.registered_return_mismatches` counts replayed episodes whose rebuilt fair-cost return differs from the walk's. It should be 0.
+
+**Rule (fixed before the first run in `src/value_investor/strategy_book_spike_lab.py`).**
+
+- **Trigger**, read at a close while held, strictly after the close of the fill or of the latest buy-back. Take the rise over `k` sessions, `close[t] / close[t-k] - 1`. Divide it by the standard deviation of the 60 daily returns ending at `t-k`, scaled by the square root of `k`. The trigger fires when the result reaches the variant's threshold. The yardstick ends before the rise, so the spike does not inflate its own volatility. The plain variant needs a 10% rise instead. Only closes up to `t` are read.
+- **Sale** at the next session's close, the same way the walk fills its exits.
+- **Buy-back** at the close after the first close at or below the reference, or at the close 10 sessions after the sale, whichever comes first. The reference is either the close `k` sessions before the trigger (the pre-spike close) or the 20-session average at the trigger.
+- **Cap.** No sale is made on or after the registered exit session. If the buy-back would fall on or after that session, the variant stays out, so a thesis break or floor exit while the name is sold leaves it sold.
+- **Costs.** The fill's buy and the final sell are the registered fair costs. Each completed round trip also pays the fair sell and buy costs plus an extra 0.1% (`EXTRA_ROUND_TRIP_COST`). These costs scale the wealth at the time of the trade. The **stress** basis adds 0.5% stamp duty on each buy-back, as a UK book would pay. With no trigger, a variant's return equals the registered return.
+
+| Column | Trigger | Buy-back reference |
+|---|---|---|
+| `spike_k1_z2` | 1-session rise of 2 volatility units or more | Pre-spike close |
+| `spike_k1_z3` | 1-session rise of 3 units or more | Pre-spike close |
+| `spike_k3_z2` | 3-session rise of 2 units or more | Pre-spike close |
+| `spike_k3_z3` | 3-session rise of 3 units or more | Pre-spike close |
+| `spike_k5_z2` | 5-session rise of 2 units or more | Pre-spike close |
+| `spike_k5_z3` | 5-session rise of 3 units or more | Pre-spike close |
+| `spike_k5_pct10` | 5-session rise of 10% or more | Pre-spike close |
+| `spike_k3_z3_sma20` | 3-session rise of 3 units or more | 20-session average at the trigger |
+
+The lab reports the following for each variant, window and half, at the rehearsal cost and at the stress cost:
+
+- **Triggers:** count, episodes triggered, and the share that reverted. A trigger reverted when the buy-back, or the registered exit if the variant stayed out, came below the sale price. The lab also splits the triggers by how they ended (bought back on reversion, after the wait, or stayed out), and gives the sessions out and the share of held sessions spent out.
+- **Gain per trigger:** median and mean, measured as sale price over buy-back price after the round trip's costs.
+- **Missed runners:** triggers bought back after the wait above the sale price, or where the variant stayed out and the exit was higher. The lab gives their count and cost.
+- **Episodes:** fair-cost and matched-excess median and mean. The paired difference against the registered episode is given as mean, median, entry-week standard error and the shares better and worse, over all episodes and over triggered episodes only.
+- **Capital-days return,** on two bases: with the sold days counted as idle cash, and over the invested days only.
+
+**Choice rule (fixed before the first run).** The rule reads the stress cost. A variant is eligible when all of these hold:
+
+- in all four halves (development first and second, confirmation first and second), its paired mean gain over the registered episode is above zero;
+- in all four halves, its paired median is not below zero;
+- in both whole windows, more than half of its triggers reverted.
+
+The pick is the eligible variant with the largest smaller-of-the-two whole-window paired means. A cell suppressed for size counts as a failure. No eligible variant means no pick. Most episodes have no trigger, so the all-episode median is usually zero and the mean carries the test; the triggered-only median is reported beside it. Both windows are spent, so a pick is a candidate for the version review, not evidence. It seals nothing and does not change the book or the bench.
+
+```bash
+git checkout main && git pull
+pip install -e .
+ftse-strategy-book-rehearsal spike-lab --build ~/hsr-build --mid-build ~/hsr-mid-build \
+  --sharadar-dir ~/sharadar
+git checkout -b cursor/spike-lab-results
+git add docs/data/strategy_book_spike_lab.json
+git commit -m "Strategy-book spike lab: both-window scores"
+git push -u origin cursor/spike-lab-results
+```
+
+It walks both windows once, like the other labs, with similar run time and memory, and `--batch-size` works the same way. Each batch's episodes are replayed while that batch's closes are loaded, which adds seconds: about 11,000 synthetic episodes took 6 seconds. It prints one row per window and variant, then the choice rule's result. It writes `docs/data/strategy_book_spike_lab.json` with aggregates only, and the privacy guard runs before the write. It needs the committed development block and the reveal, and it refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
+
 ## 7. Delete (by 2026-12-09 at the latest)
 
 ```bash
@@ -552,6 +606,7 @@ writes them. Both are excluded from GHA artifact commits.
 | Strategy-book sizing lab: scores committed | info | `strategy_book_sizing_lab.json` exists (names the registered book and the tracker alone per window, and the choice-rule pick; seals nothing) |
 | Strategy-book slot-count lab: scores committed | info | `strategy_book_slot_count_lab.json` exists (names each count's random-order spread per window and the choice-rule pick; seals nothing) |
 | Strategy-book score lab: scores committed | info | `strategy_book_score_lab.json` exists (names the check window's all-signal capital-days excess and hit rate, the eligible scores, the pick and its top-fifth screen gain; seals nothing) |
+| Strategy-book spike lab: scores committed | info | `strategy_book_spike_lab.json` exists (names the eligible variants, the pick and its stress-cost paired mean per window; seals nothing) |
 
 All are `auto_fixable=false`. None triggers rememo, ingest or engineering work.
 

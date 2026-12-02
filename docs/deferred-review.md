@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-01T21:19:44+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-02T09:04:15+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -460,6 +460,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L728 | **Tighten catalogue buy selectivity after the first pass** | The restarted walk is marking about 390 buys in the first 1,363 US names. At that rate the full US/Xetra/LSE pass could exceed 2,000 buy-tier names. After the first pass, raise selectivity before treating those buys as research demand. | First catalogue explorer pass of US, Xetra, and LSE finishes |
 | L729 | **Weekend rerun should not confirm a thesis break** | GOOG sold 24 Nov 2026 after two Communication Services headwind dates, 20 and 21 Nov. The 21 Nov date was a Saturday rerun of the same 19 Nov screen. Sector was sound again by 25 Nov. Price breadth in a 7-name set, while GOOG stayed buy and accumulate. At the next version review, consider requiring the second headwind to be a new session, not a weekend copy of the same screen. | Strategy book version review after 48 mature episodes _(machine-checked)_ |
 | L733 | **Strategy book idle cash in a market tracker (twin)** | The slot-count lab showed that idle cash is what sinks wider books under NAV/N sizing (24% cash at 60 slots, 39% at 100), and even the 20-slot book averages about 10% cash. A twin that holds idle cash in a broad tracker (and sells it to fund fills) would test whether a wider, less order-dependent book can match the 20-slot return. Twin only, fair-cost scored, never an edit to the running book. | When strategy_book_sizing_lab.json picks a tracker column, or at the first strategy-book version review, whichever comes first _(machine-checked)_ |
+| L736 | **Spike sell and re-enter on held strategy-book names (version-review candidate)** | If the spike lab (docs/data/strategy_book_spike_lab.json) picks a variant, bring that one sell-into-the-spike and buy-back rule to the strategy book version review as a sealed exit/hold challenger (at most one challenger at a time). Both rehearsal windows were already read, so the lab pick is design input only; evidence must come from forward marks. | The spike lab store is committed with choice.pick set (a variant passed the fixed choice rule at the stress cost in every half of both windows), and the strategy book's next version review has a challenger slot free. _(machine-checked)_ |
 
 ### Universe & data
 
