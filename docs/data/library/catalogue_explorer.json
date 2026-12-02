@@ -8844,28 +8844,10 @@
     "TGRL_EQ",
     "THRLL_EQ",
     "THRUL_EQ",
-    "THRL_EQ"
+    "THRL_EQ",
+    "THSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "STSl_EQ",
-      "venue": "LSE",
-      "yahoo": "STS.L",
-      "isin": "GB00B09G3N23",
-      "name": "STS",
-      "seconds": 0.736,
-      "outcome": "miss",
-      "at": "2026-12-02T06:25:54.090209+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.5,
-        "seconds": 0.736
-      },
-      "screen_seconds": 0.736,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "STXl_EQ",
       "venue": "LSE",
@@ -9606,6 +9588,25 @@
       },
       "screen_seconds": 0.794,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "THSl_EQ",
+      "venue": "LSE",
+      "yahoo": "THS.L",
+      "isin": "CY0103562118",
+      "name": "THS",
+      "seconds": 0.764,
+      "outcome": "miss",
+      "at": "2026-12-02T06:35:20.290175+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.764
+      },
+      "screen_seconds": 0.764,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102672,43 +102673,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:34:45.488189+00:00"
+    },
+    {
+      "t212_ticker": "THSl_EQ",
+      "yahoo": "THS.L",
+      "name": "THS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:35:20.290175+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "THRl_EQ",
+    "t212_ticker": "THSl_EQ",
     "venue": "LSE",
-    "yahoo": "THR.L",
-    "isin": "GB00BRJ52319",
-    "name": "THR",
-    "seconds": 0.794,
+    "yahoo": "THS.L",
+    "isin": "CY0103562118",
+    "name": "THS",
+    "seconds": 0.764,
     "outcome": "miss",
-    "at": "2026-12-02T06:35:10.333133+00:00",
+    "at": "2026-12-02T06:35:20.290175+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.794
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.764
     },
-    "screen_seconds": 0.794,
-    "signal": "avoid"
+    "screen_seconds": 0.764,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "THSl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:35:16.555351+00:00",
+  "updated_at": "2026-12-02T06:35:20.290175+00:00",
   "totals": {
-    "screened": 8843,
+    "screened": 8844,
     "signals": {
-      "buy": 2269,
+      "buy": 2270,
       "avoid": 1863,
       "hold": 1672,
       "insufficient_data": 2997,
       "strong_buy": 42
     },
-    "signals_n": 8843,
-    "screen_seconds_sum": 136399.98000000085,
-    "screen_seconds_n": 8843,
+    "signals_n": 8844,
+    "screen_seconds_sum": 136400.74400000085,
+    "screen_seconds_n": 8844,
     "outcomes": {
-      "miss": 5023,
+      "miss": 5024,
       "saved": 3820
     }
   },
