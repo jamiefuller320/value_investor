@@ -8898,28 +8898,10 @@
     "USAL_EQ",
     "USFL_EQ",
     "UTGL_EQ",
-    "UTLL_EQ"
+    "UTLL_EQ",
+    "VALTL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TMTl_EQ",
-      "venue": "LSE",
-      "yahoo": "TMT.L",
-      "isin": "JE00B3RQZ289",
-      "name": "TMT",
-      "seconds": 0.594,
-      "outcome": "miss",
-      "at": "2026-12-02T06:38:40.352628+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.594
-      },
-      "screen_seconds": 0.594,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "TNDl_EQ",
       "venue": "LSE",
@@ -9660,6 +9642,25 @@
       },
       "screen_seconds": 0.668,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VALTl_EQ",
+      "venue": "LSE",
+      "yahoo": "VALT.L",
+      "isin": "ZAE000013181",
+      "name": "VALT",
+      "seconds": 0.766,
+      "outcome": "miss",
+      "at": "2026-12-02T06:48:13.112331+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.766
+      },
+      "screen_seconds": 0.766,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102822,43 +102823,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:45:03.550212+00:00"
+    },
+    {
+      "t212_ticker": "VALTl_EQ",
+      "yahoo": "VALT.L",
+      "name": "VALT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:48:13.112331+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "UTLl_EQ",
+    "t212_ticker": "VALTl_EQ",
     "venue": "LSE",
-    "yahoo": "UTL.L",
-    "isin": "BMG917071026",
-    "name": "UTL",
-    "seconds": 0.668,
+    "yahoo": "VALT.L",
+    "isin": "ZAE000013181",
+    "name": "VALT",
+    "seconds": 0.766,
     "outcome": "miss",
-    "at": "2026-12-02T06:47:57.554914+00:00",
+    "at": "2026-12-02T06:48:13.112331+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.668
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.766
     },
-    "screen_seconds": 0.668,
-    "signal": "hold"
+    "screen_seconds": 0.766,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VALTl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:47:57.554914+00:00",
+  "updated_at": "2026-12-02T06:48:13.112331+00:00",
   "totals": {
-    "screened": 8897,
+    "screened": 8898,
     "signals": {
-      "buy": 2281,
+      "buy": 2282,
       "avoid": 1881,
       "hold": 1685,
       "insufficient_data": 3008,
       "strong_buy": 42
     },
-    "signals_n": 8897,
-    "screen_seconds_sum": 136469.93900000083,
-    "screen_seconds_n": 8897,
+    "signals_n": 8898,
+    "screen_seconds_sum": 136470.70500000083,
+    "screen_seconds_n": 8898,
     "outcomes": {
-      "miss": 5077,
+      "miss": 5078,
       "saved": 3820
     }
   },
