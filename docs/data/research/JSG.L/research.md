@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T14:23:02.417452+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-02T18:26:05.479466+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.60
-Rationale: The 2 December trading update guides FY27 profit materially below consensus and flags site-closure consultation, weakening the screen’s buy case despite the ongoing buyback and FY26 margin floor.
+Confidence: 0.68
+Rationale: The 2 December trading update cuts FY27 adjusted operating profit ~10% below consensus and flags churn and site closures, weakening the screen’s quality-and-yield buy case despite margin and buyback support.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -39,7 +39,7 @@ News batch since 25 Oct returned zero articles; no secondary commentary in index
 Indexed RNS is routine only: 26 Oct director declaration (SID external NED appointment), buyback transactions, 2 Nov total voting rights—no trading update.  
 No material change versus the 8 September interim results.
 
-### 2026-12-02T14:23:02.417452+00:00
-2 December RNS: FY26 adjusted operating profit expected at the lower end of consensus; FY27 guided ~10% below market consensus (~£79.3m).  
-Weaker volumes, pricing and renewals, higher churn and cost inflation; consultation on closing two sites amid hospitality pressure.  
-Indexed secondary coverage links the announcement to a sharp share-price fall; otherwise routine holder notices (FIL to 14.72%, 30 November voting rights).
+### 2026-12-02T18:26:05.479466+00:00
+2 December RNS: FY26 adjusted operating profit around the lower end of consensus; FY27 ~10% below £79.3m consensus; consultation on two possible site closures.
+News batch focuses on the profit outlook and share reaction; FIL increased to 14.72%; buybacks and 30 November voting rights are otherwise routine.
+Material downgrade versus 8 September H1: weaker volumes, churn and cost pressure, though the Board still targets at least 14.0% adjusted operating margin in 2026.

@@ -1,6 +1,6 @@
 # Kainos Group plc (KNOS.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T13:24:53.669058+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T17:04:59.077265+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.72
-Rationale: H1 interims confirm strong growth and backlog but gross-margin pressure and UK public-sector weight leave the valuation-rich hold case intact.
+Confidence: 0.71
+Rationale: H1 FY27 interims confirm momentum and backlog but highlight margin pressure and public-sector weighting; research stays neutral on the hold case while screen valuation remains demanding.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance, other
 
 ## Weekly updates
@@ -34,7 +34,7 @@ October news is mostly Kalkine Media rehashing backlog, AI themes and prior boar
 No trading update since the 18 August FY27 guidance raise.  
 News since 18 October is a single LSE quote-page item only; no material change.
 
-### 2026-12-02T13:24:53.669058+00:00
-9 November H1 FY27 interims: 37% revenue growth, £853m backlog, but group gross margin fell to 43.1% on contractor-heavy Digital Services delivery.  
-12 November director/PDMR holdings and 1 December voting-rights RNS are the only other company disclosures.  
-Late-November news is largely Kalkine Media commentary on the interims and share-price reaction; no further trading statement.
+### 2026-12-02T17:04:59.077265+00:00
+9 November RNS: H1 FY27 interim results — revenue up 37%, contracted backlog £853m; group gross margin fell to 43.1% on higher contractor and partner use in Digital Services.  
+1 December total voting rights and 12 November director/PDMR holdings are routine only.  
+Since 7 November, news is mainly interim commentary (e.g. Kalkine, Simply Wall St); no further trading update.

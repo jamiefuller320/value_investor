@@ -1,6 +1,6 @@
 # Playtech plc (PTEC.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T13:52:01.576272+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-02T17:40:59.855294+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Trading update partly weakens avoid on Americas and >€300m FY26 adjusted EBITDA, but the 24-week screen still rests on FY25 statutory FCF and unresolved litigation, governance and leverage.
+Confidence: 0.70
+Rationale: November trading update lifts FY26 adjusted EBITDA above €300m and weakens avoid on Americas momentum, but the screen still uses FY25 statutory FCF −£52.9m and flags 2027 regulatory and PMR competition risk.
 RiskTags: regulatory, litigation, governance, customer_concentration, accounting, competitive, leverage
 
 ## Weekly updates
@@ -34,7 +34,7 @@ No Playtech RNS or news items in the batch since 25 Oct; filings pull still ends
 Quantitative screen remains **avoid** (19w, 2/22, composite ~18%) on FY25 filing-aligned FCF −£52.9m; H1 company-defined cash metrics are still outside screen inputs.  
 Litigation, governance and Spectrum/Evolution overhang unchanged in supplied sources.
 
-### 2026-12-02T13:52:01.576272+00:00
-10 Nov RNS trading update: Jul–Oct trading ahead of expectations; FY26 adjusted EBITDA now expected above €300m (H1 guidance was ≥€270m).  
-RNS cites Brazil regulatory disruption, 2027 UK Remote Gaming Duty and US PMR competition; 26 Nov PDMR only—no Evolution litigation filing in the batch.  
-Screen still **avoid** (24w, 2/22, composite 16%) on FY25 filing-aligned FCF −£52.9m; trading-update figures are not screen inputs.
+### 2026-12-02T17:40:59.855294+00:00
+10 Nov RNS trading update: Jul–Oct ahead of expectations; FY26 adjusted EBITDA now expected above €300m (Americas); 2027 PMR, Brazil and UK duty risks flagged.  
+26 Nov director/PDMR only; no new Evolution or Spectrum litigation in the filings pull.  
+Screen still **avoid** (24w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; interim cash not in screen inputs.

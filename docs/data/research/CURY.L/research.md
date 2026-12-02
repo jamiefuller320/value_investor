@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 15 · Updated 2026-12-02T12:53:46.144638+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-02T16:23:47.493989+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Research remains neutral on the strong-buy screen: the case still rests on the 10 Sep trading update and 28 Aug annual report, with only routine voting-rights RNS and broker press since 29 Nov and interims still due 17 Dec.
+Rationale: Research is neutral on the strong-buy screen: fundamentals still rest on the 10 Sep trading update and 28 Aug annual report; since 29 Nov only routine voting-rights RNS and non-filing press ahead of awaited interims.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, other
 
 ## Weekly updates
@@ -79,7 +79,7 @@ Strong buy screen holds (~79% composite, 14th week; models 25 Nov), trend stable
 No new RNS, trading statement or press since the 25 Nov refresh; news batch since then is empty; interims remain due 17 Dec.  
 Filing-backed fundamentals unchanged; prior cyclical, pension, liquidity and execution risks unchanged.
 
-### 2026-12-02T12:53:46.144638+00:00
-Strong buy screen holds (~77% composite, 15th week), trend stable.  
-Since 29 Nov: 1 Dec routine Total Voting Rights RNS; 30 Nov Panmure Liberum valuation commentary ahead of interims—no trading statement or accounts.  
-Filing-backed fundamentals unchanged; prior cyclical, pension, liquidity and execution risks unchanged.
+### 2026-12-02T16:23:47.493989+00:00
+Strong buy screen holds (~77% composite, 15th week; models 25 Nov), trend stable.
+Since 29 Nov: 1 Dec Total Voting Rights RNS only; no trading statement or interims in the filings index.
+Press is Panmure Liberum valuation comment, Yahoo quote page and voting-rights headline—nothing filing-grade; prior risks unchanged.

@@ -1,6 +1,6 @@
 # Prudential plc (PRU.L) — Research memo
 
-_Version 2 · Updated 2026-12-02T13:49:01.695827+00:00 · Mode: structured_verdict_update_
+_Version 2 · Updated 2026-12-02T17:38:29.782518+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,13 +8,13 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.66
-Rationale: No new company disclosures weaken or strengthen Hold; cheapness/quality screens still conflict with unresolved FCF definition mismatch and sub-7 Piotroski, so the overlay stays neutral on the quantitative Hold.
+Confidence: 0.64
+Rationale: No new company disclosures; the FCF definition gap and failed dividend/FCF yield models still argue for Hold—research is neutral, not a case to accumulate or avoid.
 RiskTags: regulatory, cyclical, accounting
 
 ## Weekly updates
 
-### 2026-12-02T13:49:01.695827+00:00
-No new Prudential plc RNS or filings in sources since the 8 Nov verdict; the news batch is mostly UK rotation/valuation commentary and mis-tagged US `PRU` items.
-Screen signal stays Hold with the same FCF basis gap (filing ~£2.35bn vs screen TTM ~£4.14bn) and statutory ~3.95× dividend cover.
-Price/timing inputs are slightly firmer (RSI ~56, closer to the 200-day MA) versus the prior snapshot; fundamentals in the pack are otherwise unchanged.
+### 2026-12-02T17:38:29.782518+00:00
+No new RNS or interim/annual filings in the 2 Dec news batch since the 8 Nov verdict.
+Headlines are third-party valuation/rotation pieces only; one item refers to US Prudential Financial, not plc.
+Screen remains Hold with the same filing £2.3bn vs screen TTM £4.1bn FCF mismatch.

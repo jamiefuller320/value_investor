@@ -1,6 +1,6 @@
 # PPHE Hotel Group Limited (PPH.L) — Research memo
 
-_Version 18 · Updated 2026-12-02T12:54:32.756025+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-02T16:24:32.660872+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: The persistent buy screen and Q3 trading still support accumulation, but the November AGM governance vote plus leverage, liquidity and weak statutory EPS growth continue to limit conviction.
+Rationale: The persistent buy screen still supports accumulation, but November AGM governance dissent plus leverage, liquidity and weak filing EPS growth continue to limit conviction.
 RiskTags: governance, leverage, cyclical, regulatory, accounting, competitive, liquidity, key_person
 
 ## Weekly updates
@@ -94,7 +94,7 @@ No new RNS or company-specific press since the 25 November refresh; the 29 Novem
 Buy screen is now 26 weeks persistent (7/22 models, stable); timing remains neutral; screening metrics are broadly unchanged.  
 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; prior leverage, liquidity and earnings-basis concerns are unchanged.
 
-### 2026-12-02T12:54:32.756025+00:00
-No new RNS or company-specific press since the 29 November refresh; the 2 December news batch is empty.  
-Buy screen is now 27 weeks persistent (7/22 models, stable); timing remains neutral; screening metrics are broadly unchanged.  
+### 2026-12-02T16:24:32.660872+00:00
+No new RNS or company-specific press since the 29 November refresh; the 2 December news batch is US-ticker PPH options noise only.  
+Buy screen is now 27 weeks persistent (7/22 models, stable); screen timing is **wait** (prior refresh was neutral).  
 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.

@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 15 · Updated 2026-12-02T12:25:23.587107+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-02T15:57:56.013647+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research confirms the buy screen on unchanged H1 evidence; the Thames Water framework RNS adds pipeline optionality without changing the filing case; stable 25-week buy with neutral RSI.
+Confidence: 0.73
+Rationale: Research confirms the buy screen on unchanged H1 evidence; the 30 Nov Thames Water framework RNS supports pipeline visibility only; stable 25w buy (10/22) with neutral RSI ~48.
 RiskTags: cyclical, regulatory, pension, competitive, customer_concentration, other
 
 ## Weekly updates
@@ -79,7 +79,7 @@ No new results or trading update since H1; the filing picture is unchanged.
 Since 15 November, RNS covers a 19 Nov capital markets and investor-presentation notice, plus 23 Nov block-listing and holdings items—administrative only.  
 Buy signal stable at twenty-three weeks (11/22 models); neutral timing with RSI ~33 (was ~51); news is mostly false-positive COST ticker noise, aside from third-party Kalkine commentary.
 
-### 2026-12-02T12:25:23.587107+00:00
+### 2026-12-02T15:57:56.013647+00:00
 No new results or trading update since H1; the filing picture is unchanged.  
-Since 25 November, RNS includes a 30 November Thames Water £4bn major projects framework selection (pipeline upside only) and routine 2 December PDMR holdings.  
-Buy is stable at twenty-five weeks (10/22 models); neutral timing with RSI ~48; news is Yahoo quote pages and retrospective commentary only.
+30 Nov RNS: selection for Thames Water’s £4bn Major Projects Framework adds pipeline optionality but does not alter the H1 evidence base.  
+Buy signal stable at twenty-five weeks (10/22 models); neutral timing with RSI ~48; news is mostly false-positive COST ticker noise plus Yahoo commentary.

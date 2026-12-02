@@ -1,6 +1,6 @@
 # ICG plc (ICG.L) — Research memo
 
-_Version 3 · Updated 2026-12-02T13:29:05.853608+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-02T17:10:10.675662+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Research confirms hold patience: screen balance-sheet gaps are unchanged in supplied filings, while fundraising/FRE news and the Workhuman settlement modestly strengthen the accumulate-on-weakness overlay.
+Rationale: H1 FY27 interim strengthens FRE and capital-return framework; screen still fails Financial Health on IFRS leverage, so research moderately confirms patient hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, competitive
 
 ## Weekly updates
@@ -19,7 +19,7 @@ Screen is **hold** (four weeks, stable): composite ~52%, GARP family dropped vs 
 No material company news since 20 Oct—batch is generic LSE/Yahoo valuation commentary only.
 FY26/Q1 filing metrics in sources are unchanged; Financial Health still fails on IFRS leverage and liquidity.
 
-### 2026-12-02T13:29:05.853608+00:00
-Hold screen unchanged (10 weeks, ~50% composite); timing now **accumulate** while Financial Health still fails on leverage and liquidity.  
-News since 7 Nov: record €12bn Europe IX close, ~18% FRE growth and a zero net debt target; management flags slower deployment.  
-Workhuman litigation settled with no order as to costs, removing a named overhang.
+### 2026-12-02T17:10:10.675662+00:00
+11 Nov H1 FY27 interim: FRE +18%, Europe IX €12bn close, net debt £93m and medium-term zero net-debt target; Workhuman litigation settled.  
+Screen remains **hold** (~50% composite, 10w); Financial Health still fails IFRS leverage and liquidity.  
+Subsequent news is mostly third-party valuation commentary, not new filings.

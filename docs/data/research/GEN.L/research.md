@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 15 · Updated 2026-12-02T12:15:45.830232+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-02T15:45:19.366655+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: No post-Oct trading RNS; FCF, yield and P/B still support the screen, but the ~£84m underlying profit guide on soft Heating keeps research below full strong-buy alignment.
+Rationale: Screen cheapness improved (10/22, P/B ~0.9) but no RNS since Oct; the ~£84m underlying profit guide on soft Heating still caps research vs the strong buy signal.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -79,7 +79,7 @@ No trading or results RNS since the 20 Oct update; filings are limited to routin
 The 25 Nov news batch is Gen Z/Next-Gen noise and third-party Kalkine commentary—no new company guidance.
 Screen remains **strong buy** (9/22, ~77% composite, ~43% conviction, 9w stable); Deep Value on at P/B ~1.0; RSI ~47, price still slightly below the 200-day MA—the Oct ~£84m guide is unchanged.
 
-### 2026-12-02T12:15:45.830232+00:00
-No trading or results RNS since the 20 Oct update; filings since 25 Nov add nothing material beyond routine Director/PDMR (23 Nov).  
-The 2 Dec news batch is third-party Kalkine commentary plus Gen Digital and Next Gen ticker noise—no new company guidance.  
-Screen remains **strong buy** (10/22, ~79% composite, ~45% conviction, 11w stable); Deep Value on at P/B ~0.9; RSI ~36, price still below the 200-day MA—the Oct ~£84m guide is unchanged.
+### 2026-12-02T15:45:19.366655+00:00
+No trading or results RNS since the 20 Oct trading update; nothing new in the filings pull beyond routine items already on file.  
+The 2 Dec news batch is Gen Digital/options noise and third-party Kalkine articles—no company RNS guidance.  
+Screen still **strong buy** (10/22, ~79% composite, ~45% conviction, 11w stable); Deep Value on at P/B ~0.9; RSI ~38; Oct ~£84m profit guide unchanged.

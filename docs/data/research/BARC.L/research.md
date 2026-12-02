@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 3 · Updated 2026-12-02T12:51:56.939220+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-02T16:22:10.629182+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: FY2025 and H126 filings still support cheapness and dividends; buyback and profit headlines mildly confirm the buy screen while Metro Bank, breach and leverage risks are unchanged.
+Rationale: FY2025 and H126 filings still fit the buy screen on cheapness and dividends; post-29 Nov press is mostly routine or strategic optionality, with earlier Metro and breach headlines still noise only.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -19,7 +19,7 @@ Reported preliminary Metro Bank sale-process interest and a Best Egg unit data b
 Headlines cite share-price weakness, ongoing buybacks, and commentary that targets remain on track; the screening snapshot is unchanged.
 FY2025 and H126 filing metrics in the memo still underpin valuation and payout support.
 
-### 2026-12-02T12:51:56.939220+00:00
-Press since 29 Nov cites a reported £500m buyback and higher profits partly offset by weaker bond trading; the news batch contains no new issuer accounts.
-A reported Hong Kong private-banking push, conditional on Singapore HNW uptake, is strategy commentary only.
-Metro Bank sale-process and Best Egg breach themes from the prior week are unchanged; FY2025 and H126 filing metrics still anchor valuation.
+### 2026-12-02T16:22:10.629182+00:00
+Since 29 Nov, headlines are mostly routine position disclosures, a reported Hong Kong private-bank review (conditional on Singapore uptake), and third-party UK lending commentary; no new issuer accounts.
+Metro Bank and Best Egg stories do not appear in this batch; the screening snapshot and filing metrics are unchanged.
+Prior operational and litigation noise is unresolved but not offset by fresh filing data.

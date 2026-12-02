@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 10 · Updated 2026-12-02T11:41:28.046509+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-02T14:55:52.838221+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Jideytro review and Exdensur wins modestly support specialty growth, but BofA's growth downgrade and unchanged Q3 vaccine weakness, earnings-basis gaps and litigation leave the buy case only partly confirmed.
+Rationale: BoA’s underperform cut modestly weakens the growth/valuation narrative, but Jideytro FDA review, Exdensur reimbursement and EGPA data support the buy screen; Q3 vaccine weakness and earnings-basis gaps are unchanged.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -54,7 +54,7 @@ FDA accelerated approval for Nelkarmi in ALK-positive NSCLC and CHMP backing for
 Conference commentary on the £40bn sales ambition, the HIV cliff, and Nigeria counterfeit Augmentin packaging is not new company guidance.  
 Buy screen remains persistent (22 weeks) with FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged.
 
-### 2026-12-02T11:41:28.046509+00:00
-FDA accepted Jideytro for first-line ROS1 NSCLC review (decision July 2027); Exdensur met EGPA phase III and gained positive Canadian reimbursement—incremental specialty headlines since 25 November.  
-BofA downgraded to Underperform and cut its price target, citing weak growth and few catalysts through 2028; sell-side only, not new company guidance.  
-Buy screen stays persistent (24 weeks) with FCF bridge resolved; Q3 vaccine weakness, earnings-basis divergence and litigation are unchanged.
+### 2026-12-02T14:55:52.838221+00:00
+BoA downgraded GSK to underperform on 1–2 December, citing limited growth and few catalysts through 2028; shares sold off—these are sell-side views, not company filings.
+FDA acceptance of the Jideytro first-line ROS1 sNDA, Canadian Exdensur reimbursement, and positive Exdensur EGPA phase III headlines extend prior oncology/respiratory pipeline themes.
+Buy screen remains persistent (24 weeks) with FCF bridge resolved; statutory/adjusted earnings divergence and Q3 vaccine weakness are unchanged in supplied sources.
