@@ -8801,28 +8801,10 @@
     "SSTYL_EQ",
     "SSTL_EQ",
     "STAFL_EQ",
-    "STARL_EQ"
+    "STARL_EQ",
+    "STCML_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SLPLl_EQ",
-      "venue": "LSE",
-      "yahoo": "SLPL.L",
-      "isin": "BMG864081044",
-      "name": "SLP",
-      "seconds": 4.304,
-      "outcome": "miss",
-      "at": "2026-12-02T06:16:14.551652+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.304
-      },
-      "screen_seconds": 4.304,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SLSl_EQ",
       "venue": "LSE",
@@ -9563,6 +9545,25 @@
       },
       "screen_seconds": 0.93,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "STCMl_EQ",
+      "venue": "LSE",
+      "yahoo": "STCM.L",
+      "isin": "MYA004433001",
+      "name": "STCM",
+      "seconds": 0.77,
+      "outcome": "miss",
+      "at": "2026-12-02T06:25:11.203390+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.77
+      },
+      "screen_seconds": 0.77,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102549,43 +102550,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:23:45.068544+00:00"
+    },
+    {
+      "t212_ticker": "STCMl_EQ",
+      "yahoo": "STCM.L",
+      "name": "STCM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:25:11.203390+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "STARl_EQ",
+    "t212_ticker": "STCMl_EQ",
     "venue": "LSE",
-    "yahoo": "STAR.L",
-    "isin": "JE00BKVDPL34",
-    "name": "TRAC",
-    "seconds": 0.93,
+    "yahoo": "STCM.L",
+    "isin": "MYA004433001",
+    "name": "STCM",
+    "seconds": 0.77,
     "outcome": "miss",
-    "at": "2026-12-02T06:24:56.757997+00:00",
+    "at": "2026-12-02T06:25:11.203390+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.93
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.77
     },
-    "screen_seconds": 0.93,
-    "signal": "avoid"
+    "screen_seconds": 0.77,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "STCMl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:25:04.463949+00:00",
+  "updated_at": "2026-12-02T06:25:11.203390+00:00",
   "totals": {
-    "screened": 8800,
+    "screened": 8801,
     "signals": {
-      "buy": 2259,
+      "buy": 2260,
       "avoid": 1845,
       "hold": 1661,
       "insufficient_data": 2993,
       "strong_buy": 42
     },
-    "signals_n": 8800,
-    "screen_seconds_sum": 136355.16200000083,
-    "screen_seconds_n": 8800,
+    "signals_n": 8801,
+    "screen_seconds_sum": 136355.93200000082,
+    "screen_seconds_n": 8801,
     "outcomes": {
-      "miss": 4980,
+      "miss": 4981,
       "saved": 3820
     }
   },
