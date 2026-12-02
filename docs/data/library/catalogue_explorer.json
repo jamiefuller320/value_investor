@@ -8920,28 +8920,10 @@
     "VRCIL_EQ",
     "VREL_EQ",
     "VRSL_EQ",
-    "VSLL_EQ"
+    "VSLL_EQ",
+    "VTUL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TSTLl_EQ",
-      "venue": "LSE",
-      "yahoo": "TSTL.L",
-      "isin": "GB00B07RVT99",
-      "name": "TSTL",
-      "seconds": 0.958,
-      "outcome": "miss",
-      "at": "2026-12-02T06:43:52.888967+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.958
-      },
-      "screen_seconds": 0.958,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TUNl_EQ",
       "venue": "LSE",
@@ -9682,6 +9664,25 @@
       },
       "screen_seconds": 0.763,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VTUl_EQ",
+      "venue": "LSE",
+      "yahoo": "VTU.L",
+      "isin": "GB00B1GK4645",
+      "name": "VTU",
+      "seconds": 0.767,
+      "outcome": "miss",
+      "at": "2026-12-02T06:53:19.659652+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.767
+      },
+      "screen_seconds": 0.767,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102868,43 +102869,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:51:09.220878+00:00"
+    },
+    {
+      "t212_ticker": "VTUl_EQ",
+      "yahoo": "VTU.L",
+      "name": "VTU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:53:19.659652+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "VSLl_EQ",
+    "t212_ticker": "VTUl_EQ",
     "venue": "LSE",
-    "yahoo": "VSL.L",
-    "isin": "GB00BVG6X439",
-    "name": "VSL",
-    "seconds": 0.763,
+    "yahoo": "VTU.L",
+    "isin": "GB00B1GK4645",
+    "name": "VTU",
+    "seconds": 0.767,
     "outcome": "miss",
-    "at": "2026-12-02T06:53:09.403291+00:00",
+    "at": "2026-12-02T06:53:19.659652+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.45,
-      "seconds": 0.763
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.767
     },
-    "screen_seconds": 0.763,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.767,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VTUl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:53:14.879279+00:00",
+  "updated_at": "2026-12-02T06:53:19.659652+00:00",
   "totals": {
-    "screened": 8919,
+    "screened": 8920,
     "signals": {
-      "buy": 2284,
+      "buy": 2285,
       "avoid": 1885,
       "hold": 1691,
       "insufficient_data": 3017,
       "strong_buy": 42
     },
-    "signals_n": 8919,
-    "screen_seconds_sum": 136512.06600000086,
-    "screen_seconds_n": 8919,
+    "signals_n": 8920,
+    "screen_seconds_sum": 136512.83300000086,
+    "screen_seconds_n": 8920,
     "outcomes": {
-      "miss": 5099,
+      "miss": 5100,
       "saved": 3820
     }
   },
