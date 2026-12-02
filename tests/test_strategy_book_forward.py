@@ -400,6 +400,36 @@ def test_filled_primary_episode_survives_later_runs_and_a_rememo(tmp_path: Path)
     assert [(row["status"], row["fill_session"]) for row in episodes] == [("open", "2026-11-06")]
 
 
+def test_logged_session_keeps_its_f9_verdict_until_the_next_close(tmp_path: Path) -> None:
+    repo = _candidate_tree(tmp_path)
+    data = repo / "docs" / "data"
+    _go_live(data)
+    first = run_forward_job(repo_root=repo, now=NOW, apply=True, data_commit="abc")
+    assert first["pending_fill"] == 1
+
+    # Next morning, before that session's close: a store dated after the
+    # signal session no longer binds. The logged verdict still holds, so the
+    # pending fill stays visible to the near-close demo order.
+    (data / "research" / "SIGNAL" / "sources" / "filings" / "filings_index.json").unlink()
+    morning = run_forward_job(
+        repo_root=repo, now=datetime(2026, 11, 6, 12, tzinfo=UTC), apply=True, data_commit="abc"
+    )
+    assert morning["pending_fill"] == 1
+    store = json.loads((data / "strategy_book_observe.json").read_text(encoding="utf-8"))
+    assert [
+        (row["ticker"], row["session"])
+        for row in store["events"]
+        if row.get("kind") == "pending_fill" and row.get("column") == COLUMN_PRIMARY
+    ] == [("SIGNAL", "2026-11-05")]
+
+    _extend_chart(data / "charts" / "SIGNAL.json", ["2026-11-06"], [80.5])
+    fill = run_forward_job(
+        repo_root=repo, now=datetime(2026, 11, 6, 22, tzinfo=UTC), apply=True, data_commit="abc"
+    )
+    assert fill["filled"] == 1
+    assert [row["fill_session"] for row in _primary_episodes(data, "SIGNAL")] == ["2026-11-06"]
+
+
 def test_unlogged_earlier_session_has_no_f9_fact(tmp_path: Path) -> None:
     repo = _candidate_tree(tmp_path)
     data = repo / "docs" / "data"
