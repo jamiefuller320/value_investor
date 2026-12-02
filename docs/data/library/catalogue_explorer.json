@@ -8868,28 +8868,10 @@
     "TPFGL_EQ",
     "TPOUL_EQ",
     "TPXL_EQ",
-    "TRAFL_EQ"
+    "TRAFL_EQ",
+    "TRBL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TBTGl_EQ",
-      "venue": "LSE",
-      "yahoo": "TBTG.L",
-      "isin": "GB00BTWSXB68",
-      "name": "TBTG",
-      "seconds": 0.788,
-      "outcome": "miss",
-      "at": "2026-12-02T06:31:24.449625+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.788
-      },
-      "screen_seconds": 0.788,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TCSl_EQ",
       "venue": "LSE",
@@ -9630,6 +9612,25 @@
       },
       "screen_seconds": 0.769,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TRBl_EQ",
+      "venue": "LSE",
+      "yahoo": "TRB.L",
+      "isin": "GB0030181522",
+      "name": "TRB",
+      "seconds": 0.832,
+      "outcome": "miss",
+      "at": "2026-12-02T06:41:01.323272+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.832
+      },
+      "screen_seconds": 0.832,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102744,43 +102745,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:39:59.735743+00:00"
+    },
+    {
+      "t212_ticker": "TRBl_EQ",
+      "yahoo": "TRB.L",
+      "name": "TRB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:41:01.323272+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "TRAFl_EQ",
+    "t212_ticker": "TRBl_EQ",
     "venue": "LSE",
-    "yahoo": "TRAF.L",
-    "isin": "GB00BKMQQR47",
-    "name": "TRAF",
-    "seconds": 0.769,
+    "yahoo": "TRB.L",
+    "isin": "GB0030181522",
+    "name": "TRB",
+    "seconds": 0.832,
     "outcome": "miss",
-    "at": "2026-12-02T06:40:46.167086+00:00",
+    "at": "2026-12-02T06:41:01.323272+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.769
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.832
     },
-    "screen_seconds": 0.769,
-    "signal": "hold"
+    "screen_seconds": 0.832,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TRBl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:40:54.482515+00:00",
+  "updated_at": "2026-12-02T06:41:01.323272+00:00",
   "totals": {
-    "screened": 8867,
+    "screened": 8868,
     "signals": {
-      "buy": 2275,
+      "buy": 2276,
       "avoid": 1868,
       "hold": 1682,
       "insufficient_data": 3000,
       "strong_buy": 42
     },
-    "signals_n": 8867,
-    "screen_seconds_sum": 136427.06800000087,
-    "screen_seconds_n": 8867,
+    "signals_n": 8868,
+    "screen_seconds_sum": 136427.90000000087,
+    "screen_seconds_n": 8868,
     "outcomes": {
-      "miss": 5047,
+      "miss": 5048,
       "saved": 3820
     }
   },
