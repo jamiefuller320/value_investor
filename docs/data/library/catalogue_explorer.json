@@ -8804,28 +8804,10 @@
     "STARL_EQ",
     "STCML_EQ",
     "STGL_EQ",
-    "STHRL_EQ"
+    "STHRL_EQ",
+    "STSL_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SMJl_EQ",
-      "venue": "LSE",
-      "yahoo": "SMJ.L",
-      "isin": "GB00B76BK617",
-      "name": "SMJ",
-      "seconds": 0.695,
-      "outcome": "miss",
-      "at": "2026-12-02T06:16:54.510918+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.695
-      },
-      "screen_seconds": 0.695,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SMLPl_EQ",
       "venue": "LSE",
@@ -9566,6 +9548,25 @@
       },
       "screen_seconds": 4.155,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "STSl_EQ",
+      "venue": "LSE",
+      "yahoo": "STS.L",
+      "isin": "GB00B09G3N23",
+      "name": "STS",
+      "seconds": 0.736,
+      "outcome": "miss",
+      "at": "2026-12-02T06:25:54.090209+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.5,
+        "seconds": 0.736
+      },
+      "screen_seconds": 0.736,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -102560,43 +102561,56 @@
       "signal": "buy",
       "status": "pending",
       "queued_at": "2026-12-02T06:25:11.203390+00:00"
+    },
+    {
+      "t212_ticker": "STSl_EQ",
+      "yahoo": "STS.L",
+      "name": "STS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-02T06:25:54.090209+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "STHRl_EQ",
+    "t212_ticker": "STSl_EQ",
     "venue": "LSE",
-    "yahoo": "STHR.L",
-    "isin": "GB00B0KM9T71",
-    "name": "STEM",
-    "seconds": 4.155,
+    "yahoo": "STS.L",
+    "isin": "GB00B09G3N23",
+    "name": "STS",
+    "seconds": 0.736,
     "outcome": "miss",
-    "at": "2026-12-02T06:25:43.933589+00:00",
+    "at": "2026-12-02T06:25:54.090209+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.155
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.5,
+      "seconds": 0.736
     },
-    "screen_seconds": 4.155,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.736,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "STSl_EQ"
+    }
   },
-  "updated_at": "2026-12-02T06:25:43.933589+00:00",
+  "updated_at": "2026-12-02T06:25:54.090209+00:00",
   "totals": {
-    "screened": 8803,
+    "screened": 8804,
     "signals": {
-      "buy": 2260,
+      "buy": 2261,
       "avoid": 1845,
       "hold": 1662,
       "insufficient_data": 2994,
       "strong_buy": 42
     },
-    "signals_n": 8803,
-    "screen_seconds_sum": 136360.90100000083,
-    "screen_seconds_n": 8803,
+    "signals_n": 8804,
+    "screen_seconds_sum": 136361.63700000083,
+    "screen_seconds_n": 8804,
     "outcomes": {
-      "miss": 4983,
+      "miss": 4984,
       "saved": 3820
     }
   },
