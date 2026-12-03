@@ -555,6 +555,27 @@ git push -u origin cursor/spike-lab-results
 
 It walks both windows once, like the other labs, with similar run time and memory, and `--batch-size` works the same way. Each batch's episodes are replayed while that batch's closes are loaded, which adds seconds: about 11,000 synthetic episodes took 6 seconds. It prints one row per window and variant, then the choice rule's result. It writes `docs/data/strategy_book_spike_lab.json` with aggregates only, and the privacy guard runs before the write. It needs the committed development block and the reveal, and it refuses once `deleted_at` is stamped, so run it before step 7. The rehearsal store and the other lab files are untouched.
 
+**Result (run 2026-12-03, both windows reproduced): no pick.** Every variant failed all six checks: the paired mean was below zero in all four halves, and fewer than half the triggers reverted in both windows. The all-episode paired median was 0 everywhere, because most episodes had no trigger, so that check passed. All 7,915 closed episodes were replayed (3,802 in development, 4,113 in confirmation), and every rebuilt registered return matched the walk's. The registered episodes made a mean fair-cost return of +2.05% in development and +1.13% in confirmation, held for 56–57 sessions at the median.
+
+| Variant | Triggers | Reverted | Bought back on reversion | Missed runners | Held time sold | Gain per trigger, median | Paired mean, triggered only | Paired mean, rehearsal cost | Paired mean, stress cost |
+|---|---|---|---|---|---|---|---|---|---|
+| `spike_k1_z2` | 4,781 / 4,444 | 49% / 49% | 28% / 27% | 48% / 48% | 19% / 16% | −0.45 / −0.45 | −1.16 / −1.37 | −0.82 / −0.93 | −1.41 / −1.42 |
+| `spike_k1_z3` | 1,558 / 1,456 | 47% / 46% | 17% / 16% | 52% / 53% | 7% / 6% | −0.64 / −0.79 | −1.04 / −1.20 | −0.36 / −0.36 | −0.54 / −0.52 |
+| `spike_k3_z2` | 3,427 / 3,305 | 46% / 46% | 13% / 12% | 53% / 53% | 15% / 14% | −0.71 / −0.76 | −1.06 / −1.46 | −0.63 / −0.83 | −1.05 / −1.19 |
+| `spike_k3_z3` | 943 / 1,010 | 45% / 45% | 6% / 5% | 54% / 55% | 4% / 4% | −0.81 / −0.90 | −0.94 / −1.35 | −0.21 / −0.29 | −0.32 / −0.40 |
+| `spike_k5_z2` | 2,653 / 2,647 | 46% / 46% | 8% / 6% | 53% / 53% | 12% / 11% | −0.64 / −0.73 | −1.04 / −1.27 | −0.52 / −0.61 | −0.85 / −0.90 |
+| `spike_k5_z3` | 695 / 727 | 46% / 44% | 2% / 1% | 53% / 56% | 3% / 3% | −0.75 / −1.12 | −0.77 / −1.47 | −0.13 / −0.24 | −0.21 / −0.32 |
+| `spike_k5_pct10` | 1,187 / 1,024 | 49% / 48% | 7% / 4% | 50% / 52% | 5% / 4% | −0.37 / −0.58 | −0.52 / −1.03 | −0.14 / −0.23 | −0.26 / −0.33 |
+| `spike_k3_z3_sma20` | 945 / 1,011 | 44% / 47% | 21% / 20% | 48% / 49% | 4% / 4% | −0.82 / −0.65 | −1.08 / −1.32 | −0.24 / −0.29 | −0.36 / −0.40 |
+
+Each cell is development (2000–2012) / confirmation (2013–2025). Returns are percentage points of episode return. Gain per trigger and the triggered-only paired mean are at the rehearsal cost. "Bought back on reversion" is the share of triggers bought back because the price fell to the reference. The rest were bought back after the 10-session wait or stayed out to the registered exit.
+
+- **Spikes in held names did not revert; they ran on slightly more often than not.** In every variant and window, 44–49% of triggers ended below the sale price. Few sales got their buy-back price: the price fell back to the pre-spike close within 10 sessions after 1–28% of triggers, and after 6% or fewer for the 3- and 5-session 3-unit rises. Most trades were bought back after the wait at a higher price. About half of all triggers were missed runners, each costing a median 2.9–4.0 points at the rehearsal cost.
+- **It loses at the US cost, without stamp duty.** All 32 half-window cells were negative at the rehearsal cost too, from −0.04 to −1.12 points. Stamp duty only deepens the loss, by 0.07–0.61 points. So the answer is no both in the US and in the UK, and costs do not decide it: the median trade lost before stamp duty, because the buy-back price was above the sale price. On episodes that triggered, the loss was about 0.5–1.5 points per episode at the rehearsal cost. The strictest variants (`spike_k5_z3`, `spike_k5_pct10`) lost least only because they traded least. They spent about 3–5% of held time sold.
+- **The gain per trigger is skewed, but not enough.** The one-session and plain 10% variants had a positive mean gain per trigger in development (+0.5 to +3.7 points at the rehearsal cost), This came from a few large falls after a spike, almost all in the first development half (2000–2006). In confirmation the means were negative, and the medians were negative in both windows. The missed runners outweighed the rare large falls in every half.
+- **Freeing capital does not rescue it.** The registered episodes earned 9.8% a capital-year in development and 5.5% in confirmation. Counting only the days invested, as if sold days cost no capital, every variant earned less at the stress cost: at best 9.0% and 4.1% (`spike_k5_z3`), and −1.7% for `spike_k1_z2` in confirmation.
+- Both windows were already read, so this is design input, not evidence. With no pick and no variant near passing, L736 is dropped. The registered hold rules (let rises run behind the ratcheting floor) are unchanged. Nothing is sealed, and the book and the bench are unchanged.
+
 ## 7. Delete (by 2026-12-09 at the latest)
 
 ```bash
