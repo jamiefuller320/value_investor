@@ -478,14 +478,17 @@ def test_fras_gdwn_and_has_2026_income_pairs():
 
 def test_hbr_and_elm_positive_pe_beside_negative_diluted_eps():
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
-    hbr = rows["HBR.L"]
-    assert hbr.pe_display is not None and float(hbr.pe_display) > 0
-    assert hbr.diluted_eps == pytest.approx(-0.16)
-    assert "positive_screen_pe_beside_negative_diluted_eps" in _ids(hbr)
-    elm = rows["ELM.L"]
-    assert elm.pe_display is not None and float(elm.pe_display) > 0
-    assert elm.diluted_eps == pytest.approx(-0.078)
-    assert "positive_screen_pe_beside_negative_diluted_eps" in _ids(elm)
+    # Statement refreshes move or drop the stored EPS line (HBR.L lost it on 2026-12-03),
+    # so the live rows check the rule against their current figures, not one quote.
+    for ticker in ("HBR.L", "ELM.L"):
+        row = rows[ticker]
+        pe = None if row.pe_display is None else float(row.pe_display)
+        flagged = pe is not None and pe > 0 and row.diluted_eps is not None and row.diluted_eps < 0
+        assert ("positive_screen_pe_beside_negative_diluted_eps" in _ids(row)) is flagged
+    for pe_display, eps in (("21.9", -0.16), ("21.2", -0.078)):
+        assert "positive_screen_pe_beside_negative_diluted_eps" in _ids(
+            _row(pe_display=pe_display, diluted_eps=eps)
+        )
     assert "positive_screen_pe_beside_negative_diluted_eps" not in _ids(
         _row(pe_display="23.4", diluted_eps=0.16)
     )
