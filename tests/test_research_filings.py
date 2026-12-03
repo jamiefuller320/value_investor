@@ -15755,6 +15755,55 @@ def test_refetch_euro_filings_primary_bodies_ifx_de_merges_allowlist(mock_fetch,
     assert int(result["ir_allowlist"]["allowlist_count"]) == 3
 
 
+@patch("value_investor.research.filings.fetch_filing_body")
+def test_refetch_ir_allowlist_ifx_de_thin_pack_merges_h1_rows_eng_20261203_02(
+    mock_fetch, tmp_path: Path
+):
+    """eng-20261203-02: bodied FY-only index must merge missing H1 allowlist rows and refetch."""
+    from value_investor.research.filings import refetch_ir_allowlist_filing_bodies
+
+    def _mock_body(url: str | None, **_kwargs):
+        slug = (url or "").rsplit("/", 1)[-1]
+        return f"Infineon Technologies AG {slug} revenue operating result cash flow " * 45
+
+    mock_fetch.side_effect = _mock_body
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    annual_url = (
+        "https://www.infineon.com/assets/row/public/documents/corporate/investors/"
+        "annual-reports/2025/2025-annual-report-v01-00-en.pdf"
+    )
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": "ir_945c81dcbcf5056b",
+                        "source": "ir_allowlist",
+                        "url": annual_url,
+                        "period": "annual",
+                        "has_body": True,
+                    }
+                ],
+                "summary": {"total": 1, "with_body": 1, "annual": 1, "interim": 0},
+            }
+        ),
+        encoding="utf-8",
+    )
+    result = refetch_ir_allowlist_filing_bodies(
+        filings_dir,
+        "IFX.DE",
+        company_name="Infineon Technologies AG",
+        max_bodies=5,
+    )
+    payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert int(result["merge"]["added"]) >= 2
+    assert int(result["attempted"]) >= 2
+    assert int(result["fetched"]) >= 2
+    assert int(payload["summary"]["with_body"]) >= 3
+    assert int(payload["summary"]["interim"]) >= 2
+
+
 def test_parked_source_hunter_bnr_de_dax_has_fetchable_ir_eng_20261113_04():
     """eng-20261113-04: BNR.DE e-spirit FY2024 annual + H1 2025 half-year PDFs fetch and validate."""
     assert "BNR.DE" not in PARKED_SOURCE_HUNTER_SKIP

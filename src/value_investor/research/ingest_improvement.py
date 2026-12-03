@@ -459,6 +459,19 @@ def _intensive_refetch_before_source_ingest(
     return bool(require_outstanding_gaps)
 
 
+def _library_thin_body_pack_gap(coverage: dict[str, int], *, ticker: str) -> bool:
+    """Buy-tier library names with <3 statutory bodies but no indexed-without-body rows (IFX.DE)."""
+    if ticker.upper() not in BODY_GAP_BATCH_TICKERS:
+        return False
+    total = int(coverage.get("filings_total") or 0)
+    with_body = int(coverage.get("filings_with_body") or 0)
+    if total == 0 or with_body == 0:
+        return False
+    if int(coverage.get("indexed_without_body") or 0) > 0:
+        return False
+    return with_body < max(3, total // 2)
+
+
 def _uk_statutory_interim_listing_missing(coverage: dict[str, int], *, ticker: str) -> bool:
     """UK issuer with bodied annual index but no interim row (e.g. fresh H1 RNS)."""
     if not ticker.upper().endswith(".L"):
@@ -477,6 +490,8 @@ def _has_outstanding_ingest_gap(coverage: dict[str, int], *, ticker: str = "") -
     if _uk_statutory_interim_listing_missing(coverage, ticker=ticker):
         return True
     if coverage["indexed_without_body"] > 0:
+        return True
+    if _library_thin_body_pack_gap(coverage, ticker=ticker):
         return True
     if _is_low_penetration_pack(coverage, ticker=ticker):
         return True
@@ -550,7 +565,9 @@ def _priority_score(
             score += 0.5
     if signal == "strong_buy":
         score += 2.0
-    if ticker.upper() in BODY_GAP_BATCH_TICKERS and coverage["indexed_without_body"] > 0:
+    if ticker.upper() in BODY_GAP_BATCH_TICKERS and (
+        coverage["indexed_without_body"] > 0 or _library_thin_body_pack_gap(coverage, ticker=ticker)
+    ):
         score += BODY_GAP_BATCH_PRIORITY_BONUS
     if _is_low_penetration_pack(coverage, ticker=ticker):
         score += LOW_PENETRATION_BATCH_PRIORITY_BONUS + min(

@@ -2056,3 +2056,83 @@ def test_eng_20261203_01_ifx_de_euro_primary_refetch_prune_kwarg(
     assert euro_kwargs.get("prune_failed_residual_fetches") is True
     assert "prune_unfetchable_after_attempt" not in euro_kwargs
     assert int(bundle["ir_refetch"].get("attempted") or 0) >= 2
+
+
+def test_eng_20261203_02_ifx_de_thin_body_pack_counts_as_outstanding_gap():
+    """eng-20261203-02: IFX.DE thin statutory pack must stay eligible when iwb=0 (igc-20261126-01)."""
+    coverage = {
+        "filings_total": 1,
+        "filings_annual": 1,
+        "filings_interim": 0,
+        "filings_trading_update": 0,
+        "filings_with_body": 1,
+        "indexed_without_body": 0,
+        "annual_with_body": 1,
+        "interim_with_body": 0,
+        "trading_update_with_body": 0,
+    }
+    assert "IFX.DE" in BODY_GAP_BATCH_TICKERS
+    assert _has_outstanding_ingest_gap(coverage, ticker="IFX.DE")
+    assert not _has_outstanding_ingest_gap(coverage, ticker="MT.AS")
+
+
+@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist")
+@patch("value_investor.research.ingest_improvement.refetch_euro_filings_primary_bodies")
+def test_eng_20261203_02_ifx_de_thin_pack_primary_refetch_reports_ir_stats(
+    mock_euro_primary,
+    mock_ir_rows,
+    tmp_path: Path,
+):
+    """eng-20261203-02: thin-pack IFX.DE must surface non-zero ir_refetch stats for gap-closure compile."""
+    mock_ir_rows.return_value = [
+        {"id": "ir_a", "source": "ir_allowlist", "url": "https://example.test/a.pdf"},
+        {"id": "ir_b", "source": "ir_allowlist", "url": "https://example.test/b.pdf"},
+        {"id": "ir_c", "source": "ir_allowlist", "url": "https://example.test/c.pdf"},
+    ]
+    mock_euro_primary.return_value = {
+        "attempted": 2,
+        "fetched": 2,
+        "with_body_before": 1,
+        "with_body_after": 3,
+        "residual": {"attempted": 0, "fetched": 0},
+        "ir_allowlist": {"attempted": 2, "fetched": 2, "with_body_after": 3},
+    }
+    sources = tmp_path / "sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {"total": 1, "with_body": 1, "annual": 1, "interim": 0},
+                "filings": [
+                    {
+                        "id": "ir_945c81dcbcf5056b",
+                        "source": "ir_allowlist",
+                        "period": "annual",
+                        "has_body": True,
+                        "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    target = IngestImprovementTarget(
+        ticker="IFX.DE",
+        name="Infineon Technologies AG",
+        signal="buy",
+        filings_total=1,
+        filings_with_body=1,
+        indexed_without_body=0,
+    )
+    bundle = _run_improvement_primary_body_refetch(
+        target=target,
+        market="euro_depth",
+        sources_dir=sources,
+        target_max_bodies=5,
+        prune_failed_residual_fetches=True,
+        inventory={"filings_summary": {"with_body": 1, "total": 1}},
+        before=1,
+    )
+    assert int(bundle["ir_refetch"].get("attempted") or 0) >= 2
+    assert int(bundle["ir_refetch"].get("fetched") or 0) >= 2
