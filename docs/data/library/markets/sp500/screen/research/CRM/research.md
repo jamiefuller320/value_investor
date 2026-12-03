@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 39 · Updated 2026-12-02T21:52:37.852151+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-03T17:59:34.704564+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: The Q3 8-K confirms record revenue, margins and a raised FY27 midpoint, but a sub-consensus Q4 revenue guide and post-earnings weakness leave the Strong Buy screen ahead of research on leverage and AI competition.
+Confidence: 0.70
+Rationale: Widespread 3 Dec price-target cuts and a sharp fall on below-consensus Q4 guidance weaken the Strong Buy case, while the 2 Dec 8-K still supports cash and margins amid leverage and AI competition.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -198,3 +198,8 @@ Leverage and competitive AI themes are unchanged.
 The 2 Dec 8-K (Exhibit 99.1) reports record Q3 FY27 revenue ($11.6bn), a raised FY27 revenue midpoint, and Q4 guidance of $12.14–12.29bn; coverage puts that band below consensus (~$12.34bn).  
 After-hours headlines cite a beat on the quarter but sharp share falls (~10–12%) on a lighter Q4 outlook and AI/M&A concerns.  
 Screen inputs and filing-backed FY26 FCF (~$14.4bn) are unchanged; leverage and competitive themes persist.
+
+### 2026-12-03T17:59:34.704564+00:00
+3 Dec headlines extend the post-earnings sell-off (~10–11%) as below-consensus Q4 revenue and profit guidance overshadows a Q3 beat and raised FY27 midpoint.  
+Barron’s, Yahoo and MarketBeat cite widespread price-target cuts (Barclays, Oppenheimer, Baird, TD Cowen, Citi) and renewed AI-competition fears; TradingView flags curtailed Agentforce revenue disclosure in coverage only.  
+No new primary filings since the 2 Dec 8-K; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged; leverage and competitive themes persist.

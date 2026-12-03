@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 30 · Updated 2026-12-02T21:47:19.946651+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-03T17:54:43.957938+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A succession amend still anchor the pack; post-refresh news is non-material, so research confirms accumulate versus the buy screen.
+Rationale: Q3 FY2026 10-Q and the 1 Dec succession 8-K/A still anchor the pack; 3 Dec news is pre-results opinion only, so research confirms accumulate versus the buy screen.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -158,3 +158,8 @@ Quantitative screen signal remains buy; filing-backed revenue, ARR and cash flow
 No material change since the 18:02 UTC refresh.  
 The 21:46 news batch adds one unrelated DocuSign headline; no new SEC filings beyond the Q3 FY2026 10-Q pack and 1 Dec 8-K/A.  
 Quantitative screen signal remains **buy**; filing-backed fundamentals are unchanged.
+
+### 2026-12-03T17:54:43.957938+00:00
+Since the 2 Dec 21:47 UTC refresh, the 3 Dec batch adds Q4 preview coverage (RBC in-line consensus, 2027 focus) and Seeking Alpha AI-competition versus bargain framing, plus options noise; Salesforce and Burry pieces are not Adobe fundamentals.  
+No new SEC filings; Q3 FY2026 10-Q and the 1 Dec 8-K/A remain the latest disclosures.  
+Quantitative screen signal remains **buy**; filing-backed revenue, ARR and cash flow are unchanged.

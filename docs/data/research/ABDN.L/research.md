@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 11 · Updated 2026-12-02T21:46:31.448493+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-03T17:54:07.882702+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: The £200m buyback and December AT1 redemption support capital returns after the Standard Life placing, but mixed Q3 flows and unresolved FCF/dividend cover limit conviction versus the screen buy.
+Rationale: The £200m buyback and December AT1 redemption support the screen buy, but mixed Q3 flows and unresolved FCF/dividend cover since October limit full alignment with the quantitative signal.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Flows, leverage and dividend cover remain undisclosed since the 21 Oct Q3 AUMA a
 No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
 News batch since 18:01 UTC is empty; no new substantive indexed filings beyond routine Form 8.3 and holdings notices.  
 Flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-03T17:54:07.882702+00:00
+No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
+The news batch since the prior refresh is a single generic Yahoo quote page only—no new primary disclosure on flows, leverage or dividend cover.  
+Group flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.

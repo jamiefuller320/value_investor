@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 45 · Updated 2026-12-03T07:50:49.338759+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-03T18:29:18.693204+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.58
-Rationale: CEO data-centre NAND mix adds mild support, yet lawmakers' Nvidia scrutiny, NAND-peak anxiety at UBS and a fresh slide still weaken the strong-buy case despite on-file cash generation.
+Confidence: 0.60
+Rationale: Goldman favouring SNDK over Micron and a sharp rebound add mild support, yet NAND spot-price crack headlines, Congress-week scrutiny and no new issuer guidance still weaken the strong-buy case despite on-file cash.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -216,3 +216,8 @@ On-file financials (fetched 2 December) still show very strong free cash flow (~
 3 December press cites CEO comments that data centres drive NAND growth and downplay spot-price worries, ahead of the UBS conference, beside a ~4% slide with the wider AI trade and oversold-bounce notes.  
 Barron’s links chip weakness to lawmakers’ Nvidia criticism; coverage still centres on whether NAND pricing has peaked, with shares ~70% below the June peak.  
 No new SNDK issuer filings in the batch; financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T18:29:18.693204+00:00
+Afternoon 3 December press reports ~9–12% gains as Goldman favours SNDK over newly upgraded Micron and buyback or AI-storage pieces cluster; NAND spot-price crack and peak-earnings debate persist.
+Congress-week Nvidia coverage lifts memory peers; Seeking Alpha and peers still frame cyclical trap risk—no new SNDK issuer filings in the batch.
+On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

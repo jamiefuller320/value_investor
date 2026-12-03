@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 27 · Updated 2026-12-02T21:48:31.974336+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T17:55:57.809327+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Headlines flag BPD launch, post-Q3 fair-value trims and YTD weakness; no new filings—research neutrally confirms accumulate versus the buy screen.
+Rationale: Headlines stress margin and FCF but repeat post-Q3 drift, YTD lag and rebound debate; no new filings—research neutrally confirms accumulate versus the buy screen.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -142,4 +142,9 @@ Filing-backed fundamentals and the buy screen are unchanged.
 ### 2026-12-02T21:48:31.974336+00:00
 Since the 18:03 UTC pull, three Yahoo pieces cover BPD launch, a fair-value cut after Q3 target trims, and constructive blue-chip commentary; summaries cite sharp YTD share-price declines.  
 EDGAR re-fetch at 21:48 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-03T17:55:57.809327+00:00
+Since the 2 Dec 21:48 UTC pull, ten readable items centre on valuation (~16× earnings, cash-flow fair value), ~11.5% post-earnings drift, margin/FCF versus peers, and KAYAK’s 2027 travel report; no new fundamental disclosures.  
+EDGAR re-fetch at 17:55 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.

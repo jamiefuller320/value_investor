@@ -1,15 +1,15 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 8 · Updated 2026-12-02T22:21:53.786025+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-03T18:32:17.894465+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Post-18:41 flow adds a small vested-share officer sale and peer cyclical listicles only; no filings and zero quant passes leave research neutral on hold.
+Confidence: 0.58
+Rationale: 3 Dec cited Goldman downgrade and margin-peak debate mildly weaken hold, partly offset by sector rebound and listicle targets; no filings and zero quant passes.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -46,3 +46,8 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 ### 2026-12-02T22:21:53.786025+00:00
 Post-18:41 batch adds a cited 450-share officer sale (~$267k) after vesting, echoing earlier insider-sale headlines; Micron cyclical debate and AI listicles are peer/sector colour only.  
 No new company filings; screening snapshot still **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-03T18:32:17.894465+00:00
+3-Dec headlines cite Goldman’s semiconductor reshuffle downgrading Seagate (upgrading Micron peers), a cited ~3% share move, and a third-party $700 price target.  
+Yahoo pieces repeat record gross-margin/HAMR and post-drawdown fundamentals debate; wider memory-chip rally coverage is sector colour only.  
+No new company filings; screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

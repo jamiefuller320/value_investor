@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:14:31.481033+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-03T18:24:21.031670+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: ~$10.1bn TTM free cash flow still supports the strong-buy screen; an empty batch leaves prior ore-grade, cost and governance headlines as the main research offset versus strong buy.
+Rationale: ~$10.1bn TTM free cash flow still supports the strong-buy screen; vesting sales and prior ore-grade, cost and governance headlines remain the main research offset versus strong buy.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -138,3 +138,8 @@ No material change versus the afternoon refresh; accumulate overlay unchanged ve
 News batch since the 18:32 refresh is empty; no new articles in the supplied sources.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 No material change versus the evening refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-03T18:24:21.031670+00:00
+Since the 2 Dec evening refresh, the batch adds a Tabolt vesting sale proposal (~$653K), third-party buy/FCF pieces (Globe and Mail, Kalkine), and Yahoo options pages.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+Headlines add governance and sentiment colour only; no material operational change.

@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 28 · Updated 2026-12-02T21:54:04.238769+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T18:01:12.963474+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,3 +148,8 @@ No material change to the accumulate overlay versus the 14:52 refresh.
 Since 18:09 UTC, headlines rehash Bashas’ Arizona pharmacy closures and cite a roughly 3.5% share move on 2 Dec (news only, not filings).  
 A Cardinal Health peer piece adds distributor-sector noise; CVS is not the focus.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 18:09 refresh.
+
+### 2026-12-03T18:01:12.963474+00:00
+Since 2 Dec 21:54 UTC, headlines rehash Bashas’ in-store pharmacy exits and add Motley Fool/yfinance dividend commentary plus a healthcare-sector rotation piece (news only, not filings).  
+Weather-outreach research PR and a Humana peer headline are peripheral; nothing new on retail–Aetna split economics.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 2 Dec refresh.

@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:04:31.329840+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T18:14:40.503790+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 filings unchanged after the 19 Nov 8-K; the 2 Dec 22:04 news batch is IT-ticker noise only, so research stays neutral on strong buy—accumulate still reflects leverage, competitive, cyclical and litigation risks.
+Rationale: Q3 2026 filings still latest after the 19 Nov 8-K; 3 Dec Yahoo survey and drawdown pieces are secondary, so research stays neutral on strong buy, with leverage, competitive, cyclical and litigation risks unchanged.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -143,3 +143,8 @@ No material change.
 Filings refreshed at 22:04 UTC add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 22:04 news batch has no Gartner-specific items—only generic “IT” ticker noise (Netflix, MarketWatch, Motley Fool, Washington Post, and similar).  
 No material change.
+
+### 2026-12-03T18:14:40.503790+00:00
+Filings refreshed at 18:14 UTC on 3 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 18:14 batch adds Gartner-specific Yahoo coverage on AI-budget surveys, finance-led workforce cuts to fund AI, and post-earnings share drawdown—secondary to filed Q3.  
+Other headlines are generic “IT” ticker noise; leverage, competitive, cyclical and litigation themes are unchanged.

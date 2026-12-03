@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:16:36.499629+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-03T18:27:28.005819+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Empty 22:15 batch and unchanged filings leave zero families passing and unverified TTM FCF; cyclical lithium, leverage and offtake risks still weaken the buy screen.
+Rationale: Generic Yahoo quote-page headline only; unchanged filings, zero families passing and unverified TTM FCF—cyclical lithium, leverage and offtake risks still weaken the buy screen.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -137,3 +137,8 @@ Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unv
 Incremental news batch since the 18:35 UTC refresh is empty; the filing index is unchanged on this run.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM; no new ASX operating filings.  
 Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-03T18:27:28.005819+00:00
+One incremental Yahoo Finance Canada generic quote-page headline; no verified operating disclosure in the pack.  
+Filing index unchanged on 3 Dec re-fetch (31 items); latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

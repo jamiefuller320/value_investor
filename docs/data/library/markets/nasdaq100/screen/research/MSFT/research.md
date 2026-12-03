@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 4 · Updated 2026-12-02T18:32:06.317652+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-03T18:23:54.164372+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Afternoon headlines add AI-winter sell calls and Anthropic rivalry noise; an IREN-linked DC delay note is peripheral—no new filings, so research still modestly confirms accumulate on the buy screen.
+Rationale: Competitive Anthropic–Amazon narratives and a cited exit deadline add noise, but partnership and dividend headlines are supportive and filings are unchanged—research still modestly confirms accumulate on the buy screen.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -28,3 +28,8 @@ Layoff-eligibility and YTD share-performance headlines are thin on detail—the 
 Coverage since mid-afternoon adds AI-winter and Anthropic rivalry sell narratives plus a thin Benzinga directional piece; an IREN analyst note cites Microsoft data-centre project delays.  
 Sector AI capex-peak debate and Buffett-market pieces are not MSFT-specific; no new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged—competitive and capex overhang themes persist without fresh fundamentals.
+
+### 2026-12-03T18:23:54.164372+00:00
+Headlines recycle Amazon–Anthropic competitive pressure and MSFT near support; coverage flags a 9 December voluntary exit deadline tied to AI staffing realignment.  
+Snowflake partnership expansion, a declared quarterly dividend and a bullish 2027 enterprise-AI spend note are mildly supportive; Halo studio M&A is peripheral.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

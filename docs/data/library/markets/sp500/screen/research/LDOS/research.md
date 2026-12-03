@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:19:53.958602+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-03T18:30:30.169897+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: One generic peer-comparison headline only; Q3 TTM FCF ~$1.96bn still supports the strong-buy screen, but VBA recompete, probes and leverage keep research at accumulate.
+Rationale: Post-earnings sentiment and peer headlines only; TTM FCF ~$1.96bn still supports the strong-buy screen, but VBA recompete, probes and leverage keep research at accumulate.
 RiskTags: customer_concentration, regulatory, litigation, leverage, competitive, accounting
 
 ## Weekly updates
@@ -135,5 +135,10 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 
 ### 2026-12-02T22:19:53.958602+00:00
 One indexed AVCT vs LDOS peer-comparison headline—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
+
+### 2026-12-03T18:30:30.169897+00:00
+This batch adds indexed headlines on post-earnings share weakness (~2.7%), peer sympathy after SAIC’s guidance raise, and Pentagon magnetic-field navigation work—plus generic option pages; no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.

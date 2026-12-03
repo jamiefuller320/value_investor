@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:14:09.580557+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T18:23:26.683311+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: 27 Nov crop/CPO growth and £5m buyback still support the buy screen; 2 Dec third-party press adds no new fundamentals—cyclical, regulatory, pension and liquidity risks keep accumulate below full buy alignment.
+Rationale: 27 Nov crop/CPO growth and £5m buyback still support the buy screen; empty 3 Dec news and routine buyback RNS add no new fundamentals—cyclical, regulatory, pension and liquidity risks keep accumulate below full buy alignment.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -142,4 +142,9 @@ Screen buy signal with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate
 ### 2026-12-02T22:14:09.580557+00:00
 News since the 18:31 refresh adds one third-party Yahoo piece on the 27 Nov production update and buyback; no new operating data.  
 Filings pull at ~22:12 UTC shows no RNS after 1 Dec Total Voting Rights; last substantive disclosure remains 27 Nov crop and production update.  
+Screen buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-03T18:23:26.683311+00:00
+News batch since the 2 Dec 22:14 refresh is empty; no new articles in the supplied sources.  
+Filings add 3 Dec “transaction in own shares” only (VWAP ~1,895.96p on 2 Dec purchases); last substantive disclosure remains 27 Nov crop and production update.  
 Screen buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

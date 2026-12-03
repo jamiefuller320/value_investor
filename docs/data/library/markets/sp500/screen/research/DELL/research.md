@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 32 · Updated 2026-12-02T21:55:38.417914+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-03T18:02:53.794570+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.63
-Rationale: On-file Q3 8-K and raised guidance still back growth; the 21:55 UTC batch adds only sentiment and Nvidia–peer regulatory spillover—research is neutral versus the hold screen.
+Confidence: 0.64
+Rationale: On-file Q3 8-K is unchanged; the 18:02 UTC batch adds Nvidia-partnership rally copy and 2027 AI-spend optimism without new disclosures—research is neutral versus the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -166,5 +166,10 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 
 ### 2026-12-02T21:55:38.417914+00:00
 The 21:55 UTC batch adds Wednesday outperformance copy, a Yahoo recap of lifted Q4/FY guidance, and Nvidia–Supermicro diversion headlines aimed at AI-server peers, not new Dell disclosures.  
+On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
+Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-03T18:02:53.794570+00:00
+The 18:02 UTC batch adds a ~20% weekly rebound, Nvidia-partnership upgrade headlines, and Morgan Stanley 2027 enterprise-AI spend optimism; Citi Buy copy persists.  
 On-file Q3 FY2027 8-K figures ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) are unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

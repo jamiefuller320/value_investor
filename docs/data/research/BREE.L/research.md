@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 11 · Updated 2026-12-02T21:49:28.960073+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-03T17:56:47.676492+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -61,5 +61,10 @@ No material change.
 
 ### 2026-12-02T21:49:28.960073+00:00
 The 21:48 news batch since the 18:04 refresh has no new articles; no additional indexed RNS.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-03T17:56:47.676492+00:00
+The 17:56 news batch since the 21:49 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.

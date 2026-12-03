@@ -1,6 +1,6 @@
 # China Hongqiao Group Limited (1378.HK) — Research memo
 
-_Version 35 · Updated 2026-12-02T21:40:30.028192+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-03T17:52:05.370755+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned FY2025 OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures and Yahoo TTM cash flow still unverified.
+Rationale: Filing-aligned FY2025 OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures and the 3 Dec news batch empty.
 RiskTags: cyclical, leverage, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -182,4 +182,9 @@ Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unv
 ### 2026-12-02T21:40:30.028192+00:00
 Sources refreshed 2 Dec 2026 (~21:39 UTC); filing-aligned FY2025 metrics unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
 Evening news batch since the ~18:00 UTC memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-03T17:52:05.370755+00:00
+Sources refreshed 3 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+News batch since the 2 Dec evening memo is empty; no new HKEX results or trading updates in sources.  
 Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.

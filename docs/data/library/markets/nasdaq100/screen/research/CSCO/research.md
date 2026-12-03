@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 26 · Updated 2026-12-02T21:53:31.307208+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-03T18:00:34.171793+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: A thin layoffs headline lacks SEC corroboration; unchanged Q1 EPS $1.14 on ~$18.5bn revenue still confirms accumulate on the buy screen amid margin, governance and competitive risks.
+Confidence: 0.72
+Rationale: NSA post-quantum and AI-networking rally headlines mildly support the buy screen but lack SEC corroboration; unchanged Q1 EPS $1.14 still underpins accumulate amid margin, competitive and governance risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -138,3 +138,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 18:08 UTC pass, one Barchart headline cites a fresh wave of Cisco layoffs; scale and timing are not corroborated in supplied SEC bodies.  
 The rest of the batch is a generic Buffett video and a Yahoo options quote; no new filing bodies.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes are unchanged.
+
+### 2026-12-03T18:00:34.171793+00:00
+Since the 2 Dec evening pass, headlines tie a session rally to NSA post-quantum security demand and rebuilding AI-networking sentiment; Quiver notes no clear new company catalyst.  
+The London Company reports trimming CSCO on strength; Marvell Ethernet commentary is mild competitive colour; the uncorroborated layoff narrative persists.  
+No new SEC filing bodies; **buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue.

@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 1 · Updated 2026-12-03T09:39:53.510936+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-03T17:53:12.928368+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,11 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.52
-Rationale: The buy screen has no models or filing-quality metrics; news-derived summaries point to higher distributable income and ~39–40% leverage, but Yahoo FY2025 cash flow is unverified and is not REIT distributable income for DPU cover.
+Rationale: The buy screen passes no models and refreshed sources have no SGX filing bodies; higher FY2025 Yahoo cash flow and bullish commentary do not verify REIT DPU cover against leverage and cyclicality.
 RiskTags: leverage, cyclical, liquidity
+
+## Weekly updates
+
+### 2026-12-03T17:53:12.928368+00:00
+No new articles in the news batch since the morning structured verdict (2026-12-03).
+Afternoon source refresh left the filings index and IR metrics empty; Yahoo FY2025 operating cash flow is still filing-aligned at ~S$1.07bn with quarterly cash flow suppressed.

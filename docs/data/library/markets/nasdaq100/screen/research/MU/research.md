@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:20:45.384296+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T18:31:06.144943+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.69
-Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; fresh valuation bull–bear headlines add no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
+Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; Goldman's 3 Dec Buy upgrade adds no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -141,3 +141,8 @@ No new filings or sourced financials; screen remains **strong buy** with ~$59bn 
 Evening batch adds Seeking Alpha strong-buy-on-low-P/E colour, Yahoo buy-now-versus-wait and post-rally bull–bear pieces, plus SK Hynix bonus coverage as competitive context; much of the feed is options-chain noise.  
 No new filings or sourced financials.  
 Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-03T18:31:06.144943+00:00
+On 3 Dec MU rose roughly 3–4% in a chip rally after Goldman Sachs upgraded to Buy ($1,100 PT), with IDC shortage-through-2027 and tight DRAM supply headlines lifting peers.  
+Coverage mixes 17 Dec earnings optimism, SK hynix competitive colour, valuation debate and options-chain noise; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.

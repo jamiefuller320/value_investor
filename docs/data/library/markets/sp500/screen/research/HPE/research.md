@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:30:37.174456+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-03T18:40:08.476948+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: AMD Helios tie-ups mildly support the screen, but Seeking Alpha and Zacks valuation caution plus no Q4 10-K leave margin, inventory and debt risks unresolved versus strong buy.
+Rationale: Discover Barcelona product news mildly supports the screen, but Seeking Alpha caution and no Q4 10-K leave margin, inventory and leverage unresolved versus strong buy.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -138,3 +138,8 @@ No material change to post-Q4 margin, inventory and leverage worries versus the 
 The late batch adds only sector-wide Nvidia export-control and Supermicro headlines; nothing HPE-specific.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
 No material change to furnished beat-and-raise versus margin, inventory and leverage worries.
+
+### 2026-12-03T18:40:08.476948+00:00
+3 December headlines extend Discover Barcelona agentic-AI and networking launches; Seeking Alpha’s afternoon roundup again lists HPE among analyst rating moves.  
+Sector pieces cite HPE down ~9–10% with Dell and Supermicro after earnings; Arista and listicle items are peer-only or retrospective.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).
