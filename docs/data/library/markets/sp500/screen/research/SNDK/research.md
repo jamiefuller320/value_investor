@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 44 · Updated 2026-12-02T22:18:38.829386+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-03T07:50:49.338759+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: Capitol Hill China-diversion scrutiny and outsized memory selloff still weaken the strong-buy case despite on-file cash generation and one bullish valuation note; cycle risk is unresolved.
+Rationale: CEO data-centre NAND mix adds mild support, yet lawmakers' Nvidia scrutiny, NAND-peak anxiety at UBS and a fresh slide still weaken the strong-buy case despite on-file cash generation.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -211,3 +211,8 @@ No new SNDK filings in the batch; on-file financials still show very strong free
 Evening batch adds a bullish Seeking Alpha valuation piece and Micron/SK Hynix peer articles only.  
 No new SNDK issuer filings; lawmakers’ Nvidia China-diversion hearing and hardest-hit memory framing are unchanged since the prior refresh.  
 On-file financials (fetched 2 December) still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T07:50:49.338759+00:00
+3 December press cites CEO comments that data centres drive NAND growth and downplay spot-price worries, ahead of the UBS conference, beside a ~4% slide with the wider AI trade and oversold-bounce notes.  
+Barron’s links chip weakness to lawmakers’ Nvidia criticism; coverage still centres on whether NAND pricing has peaked, with shares ~70% below the June peak.  
+No new SNDK issuer filings in the batch; financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
