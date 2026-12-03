@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 46 · Updated 2026-12-03T18:29:18.693204+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-03T20:37:23.465861+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Goldman favouring SNDK over Micron and a sharp rebound add mild support, yet NAND spot-price crack headlines, Congress-week scrutiny and no new issuer guidance still weaken the strong-buy case despite on-file cash.
+Rationale: A ~11% rebound and Bridgewater stake growth add mild support, yet Cramer still favours peers, NAND-cycle and Congress-week risk persist, and no new guidance still weakens the strong-buy case despite on-file cash.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -221,3 +221,8 @@ No new SNDK issuer filings in the batch; financials re-fetched 3 December still 
 Afternoon 3 December press reports ~9–12% gains as Goldman favours SNDK over newly upgraded Micron and buyback or AI-storage pieces cluster; NAND spot-price crack and peak-earnings debate persist.
 Congress-week Nvidia coverage lifts memory peers; Seeking Alpha and peers still frame cyclical trap risk—no new SNDK issuer filings in the batch.
 On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T20:37:23.465861+00:00
+Evening press reports ~11% gains and volatile rebound trading; Seeking Alpha and Yahoo extend Goldman-led rally coverage.  
+Yahoo cites Bridgewater’s larger September stake and Cramer still favouring Micron over SK Hynix—no new SNDK issuer filings in the batch.  
+Financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

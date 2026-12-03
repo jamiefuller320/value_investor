@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 27 · Updated 2026-12-03T18:08:58.049601+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T20:14:16.582448+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Permitting and backlog headlines are supportive, but filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
+Rationale: Gas-order and backlog press is mildly supportive, but filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
 
 ## Weekly updates
@@ -143,3 +143,8 @@ Wind execution and the FCF-basis gap from prior updates remain unresolved.
 3 Dec batch is commentary-led: press cites federal permitting reform, a Morgan Stanley buy call, and CEO commentary on backlog reaching ~$250bn by 2027; valuation-gap pieces persist.  
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with sourced TTM FCF (~$17.1bn) still far above annual filed cash flow behind the screen.  
 Wind execution and the FCF-basis gap from prior updates remain unresolved; backlog and permitting themes are not verified beyond press summaries.
+
+### 2026-12-03T20:14:16.582448+00:00
+Late batch adds press on a ~4% move, Q4 gas orders outlook lifted to 15–20 GW, and CEO commentary on ~$250bn backlog by 2027—no new SEC filings in the pack.  
+Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
+Wind execution and the FCF-basis gap from prior updates remain unresolved; backlog and order themes are unverified beyond press summaries.

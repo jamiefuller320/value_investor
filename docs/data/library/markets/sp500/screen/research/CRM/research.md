@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 40 · Updated 2026-12-03T17:59:34.704564+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-03T20:00:43.187439+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Widespread 3 Dec price-target cuts and a sharp fall on below-consensus Q4 guidance weaken the Strong Buy case, while the 2 Dec 8-K still supports cash and margins amid leverage and AI competition.
+Rationale: Below-consensus Q4 guidance and 3 Dec target cuts weaken the Strong Buy case, while the 2 Dec 8-K still supports revenue and FCF; screen cheapness and leverage or AI rivalry are unchanged.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -203,3 +203,8 @@ Screen inputs and filing-backed FY26 FCF (~$14.4bn) are unchanged; leverage and 
 3 Dec headlines extend the post-earnings sell-off (~10–11%) as below-consensus Q4 revenue and profit guidance overshadows a Q3 beat and raised FY27 midpoint.  
 Barron’s, Yahoo and MarketBeat cite widespread price-target cuts (Barclays, Oppenheimer, Baird, TD Cowen, Citi) and renewed AI-competition fears; TradingView flags curtailed Agentforce revenue disclosure in coverage only.  
 No new primary filings since the 2 Dec 8-K; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged; leverage and competitive themes persist.
+
+### 2026-12-03T20:00:43.187439+00:00
+Evening headlines repeat a ~6% fall as weak Q4 guidance overshadows a reported Q3 adjusted EPS beat; Seeking Alpha adds bargain-bin value commentary.  
+An IBD market wrap and options-ticker noise are not issuer disclosures.  
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.

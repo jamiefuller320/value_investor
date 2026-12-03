@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 33 · Updated 2026-12-03T18:03:17.361426+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-03T20:08:28.402015+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -172,4 +172,9 @@ HHS, leverage and litigation overlays are unchanged; the quantitative screen rem
 ### 2026-12-03T18:03:17.361426+00:00
 No material change since the 2 December 21:56 UTC refresh.  
 The 18:02 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-03T20:08:28.402015+00:00
+No material change since the 3 December 18:03 UTC refresh.  
+The 20:08 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.

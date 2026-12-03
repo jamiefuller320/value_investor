@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 33 · Updated 2026-12-03T18:27:42.630409+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-03T20:35:31.120019+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -172,4 +172,9 @@ Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty af
 ### 2026-12-03T18:27:42.630409+00:00
 No new articles in the 3 Dec incremental batch since the 2 Dec 22:16 refresh.  
 Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 18:27 financials pull.  
+25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.
+
+### 2026-12-03T20:35:31.120019+00:00
+No new articles in the 3 Dec 20:35 incremental batch since the 18:27 refresh.  
+Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 20:35 financials pull.  
 25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.

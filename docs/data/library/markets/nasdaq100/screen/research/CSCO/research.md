@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 27 · Updated 2026-12-03T18:00:34.171793+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T20:01:39.826453+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: NSA post-quantum and AI-networking rally headlines mildly support the buy screen but lack SEC corroboration; unchanged Q1 EPS $1.14 still underpins accumulate amid margin, competitive and governance risks.
+Rationale: Encryption-warning aftermath coverage adds only broad tech colour without CSCO-specific detail or new SEC bodies; Q1 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -143,3 +143,8 @@ The rest of the batch is a generic Buffett video and a Yahoo options quote; no n
 Since the 2 Dec evening pass, headlines tie a session rally to NSA post-quantum security demand and rebuilding AI-networking sentiment; Quiver notes no clear new company catalyst.  
 The London Company reports trimming CSCO on strength; Marvell Ethernet commentary is mild competitive colour; the uncorroborated layoff narrative persists.  
 No new SEC filing bodies; **buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue.
+
+### 2026-12-03T20:01:39.826453+00:00
+Since the 18:00 UTC pass, one Barron's live piece frames select tech names as winners after US government encryption warnings; the supplied summary does not name CSCO.  
+No new SEC filing bodies in supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; post-quantum, layoff and governance narratives from earlier passes are unchanged.

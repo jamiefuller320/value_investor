@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 28 · Updated 2026-12-03T18:26:41.060939+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T20:34:19.476746+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -144,3 +144,8 @@ Japan/Canada LNP litigation, LITFULO/HYMPAVZI press-only items and patent-cliff 
 The 3 Dec batch repeats press that FDA accepted Pfizer’s LITFULO vitiligo filing (decision expected 2H 2027) and links a share move to that story; still not in new SEC filings.  
 Commentary adds post-earnings pullback, patent-cliff as the main derail risk after a strong one-year run, and generic healthcare dividend pieces.  
 No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-03T20:34:19.476746+00:00
+No material change since the 18:26 refresh.  
+The 20:34 news batch is empty; no Pfizer-specific fundamental news.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.

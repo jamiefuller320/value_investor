@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 27 · Updated 2026-12-03T18:20:18.305879+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-03T20:27:18.272705+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Yahoo attribution piece on the share run is filing-neutral; unchanged TTM cash flow, ~$1.64bn net debt and negative tangible book plus unresolved screen–filing EPS tension still mildly weaken the buy case.
+Rationale: Incremental news since the 18:20 refresh is empty; unchanged TTM cash flow, ~$1.64bn net debt and negative tangible book plus unresolved screen–filing EPS tension still mildly weaken the buy case.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -142,4 +142,9 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 ### 2026-12-03T18:20:18.305879+00:00
 Since the 2 Dec 22:10 UTC refresh, one Yahoo piece asks how much of Jabil’s multi-year share rise reflects sales growth—commentary only; a peer Flex AI-infrastructure item and quote-page noise fill the rest of the batch.  
 03 Dec financial pull unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
+Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.
+
+### 2026-12-03T20:27:18.272705+00:00
+News batch since the 18:20 UTC refresh is empty; no new Jabil-specific headlines.
+20:26 financial pull unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
 Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.

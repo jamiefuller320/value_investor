@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 38 · Updated 2026-12-03T18:06:43.940028+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-03T20:12:51.905811+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Yield and multiples still support the screen, but Q1 miss, CMRG and cyclical risks partly offset strong buy; 3 Dec batch adds BEV ops news only, no new disclosure.
+Rationale: Yield and multiples still support the screen, but Q1 miss, CMRG and cyclical risks partly offset strong buy; 3 Dec 20:11 batch is empty, no new disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -196,5 +196,10 @@ No material change; no new indexed filing bodies in the pack.
 
 ### 2026-12-03T18:06:43.940028+00:00
 Three items since the 2 Dec 21:57 UTC refresh: Yahoo on the first battery-electric haul truck at Eliwana; two Kalkine pieces on funding and intraday trading—no company-specific disclosure.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-03T20:12:51.905811+00:00
+No new articles in the 3 Dec 20:11 UTC incremental news batch since the 18:06 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.

@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 37 · Updated 2026-12-03T17:59:09.621629+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-03T20:00:22.641402+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Fresh sentiment mixes record-revenue bull cases with elevated-expectations caution; Q3 EPS $8.25 and ~$3.5bn TTM FCF still modestly confirm strong buy amid unchanged filing risks.
+Rationale: Sector truck-order headline adds no verified Cummins disclosure; Q3 EPS $8.25 and ~$3.5bn TTM FCF still modestly confirm strong buy amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -193,3 +193,8 @@ Prior data-centre, truck-demand and institutional-flow themes are unchanged; fil
 The 03 Dec news batch adds five items since 21:52 UTC: two on record revenue versus elevated expectations, one Seeking Alpha bull case on AI power and truck cycle, plus mis-tagged options and generic data-centre macro.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
 Syndicated pieces carry no verified filing disclosure; prior institutional-flow and filing risk tags are unchanged.
+
+### 2026-12-03T20:00:22.641402+00:00
+The 20:00 UTC news batch adds one sector piece on heavy-duty truck stocks after strong November orders; it is not Cummins-specific.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
+Prior record-revenue sentiment and filing risk tags are unchanged; no new verified company disclosure.

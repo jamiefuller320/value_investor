@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 32 · Updated 2026-12-03T18:02:31.681334+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-03T20:07:51.019665+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -167,4 +167,9 @@ Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M
 ### 2026-12-03T18:02:31.681334+00:00
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 3 Dec filing pull adds no results or trading update.  
 News batch since the 2 Dec evening refresh is empty—no DATA.L-specific coverage.  
+Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-03T20:07:51.019665+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 3 Dec evening filing pull adds no results or trading update.  
+News batch since the 18:02 UTC refresh is empty—no DATA.L-specific coverage.  
 Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
