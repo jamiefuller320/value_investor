@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-02T15:18:00.256564+00:00
+Track: `buy_tier_level` · updated 2026-12-03T15:17:59.514485+00:00
 
 ## Portfolio loser feedback
 
@@ -35,12 +35,10 @@ Track: `buy_tier_level` · updated 2026-12-02T15:18:00.256564+00:00
 - still buy
 - cheapness family still passes
 
-### OTEX.TO — intact / hold_tolerate (+2.1%)
+### OTEX.TO — weakening / watch_review (+2.1%)
+- research verdict neutral
 - still strong_buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 86%
 
 ### L.TO — intact / hold_tolerate (+4.9%)
 - still buy

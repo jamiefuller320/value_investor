@@ -1,11 +1,11 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-02T10:18:02.393631-05:00",
+    "local_time": "2026-12-03T10:18:01.712614-05:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-12-02T09:30:00-05:00",
-    "settle_at": "2026-12-02T10:00:00-05:00",
+    "market_open_at": "2026-12-03T09:30:00-05:00",
+    "settle_at": "2026-12-03T10:00:00-05:00",
     "can_act": true,
     "reason": "ok"
   },
@@ -4802,9 +4802,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-03T10:18:01.712614-05:00",
+        "portfolio_value": 764.93,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 36,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "USD": 0.77067
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-02T10:18:02.393631-05:00",
+    "last_mark_at": "2026-12-03T10:18:01.712614-05:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -4817,7 +4834,7 @@
     "schema_version": 2,
     "market_id": "nasdaq100",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-02T15:18:02.430766+00:00",
+    "generated_at": "2026-12-03T15:18:01.751649+00:00",
     "observe_only": true,
     "open_count": 44,
     "closed_count": 0,
@@ -4891,12 +4908,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 0
+    "checkpoints_added_this_pass": 1
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-02T15:18:02.433854+00:00",
+    "generated_at": "2026-12-03T15:18:01.754826+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -4992,8 +5009,8 @@
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 0
+      "hold_episodes": 0,
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -5001,8 +5018,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-02T15:18:02.439227+00:00",
-    "as_of": "2026-12-02T10:18:02.393631-05:00",
+    "updated_at": "2026-12-03T15:18:01.760414+00:00",
+    "as_of": "2026-12-03T10:18:01.712614-05:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -6517,7 +6534,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-02T15:18:02.445582+00:00",
+    "generated_at": "2026-12-03T15:18:01.767127+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -6591,7 +6608,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-02T15:18:02.466153+00:00",
+    "generated_at": "2026-12-03T15:18:01.788122+00:00",
     "open_count": 16,
     "closed_count": 64,
     "scored_count": 48,
@@ -6660,7 +6677,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-02T10:18:02.393631-05:00",
+    "generated_at": "2026-12-03T10:18:01.712614-05:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -6709,7 +6726,7 @@
     "note": "Observe-only \u2014 does not change paper capital allocation. Stratify sleeve returns by capital_status; do not mix into NAV vs ^FTSE.",
     "ingested_this_pass": {
       "opened": 0,
-      "closed": 1,
+      "closed": 0,
       "tagged_on_book": 0,
       "tagged_off_book": 0
     }
@@ -6717,7 +6734,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-02T10:18:02.393631-05:00",
+    "generated_at": "2026-12-03T10:18:01.712614-05:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "evidence_heuristic",
@@ -6816,8 +6833,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:INTU:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:INTU:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -6911,8 +6928,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:REGN:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:REGN:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7006,8 +7023,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:BKR:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:BKR:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7101,8 +7118,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:ADP:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:ADP:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7196,8 +7213,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:AMAT:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:AMAT:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7291,8 +7308,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:CPRT:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:CPRT:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7386,8 +7403,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:TER:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:TER:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": false,
           "rank_drop": 0,
@@ -7481,8 +7498,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:CSX:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:CSX:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7576,8 +7593,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:ADI:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:ADI:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7671,8 +7688,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:AMGN:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:AMGN:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7766,8 +7783,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-02T10:18:02.393631-05:00",
-        "proposal_id": "buy_tier_level:BKNG:rebuy_skip:2026-12-02T10:18:02.393631-05:00",
+        "logged_at": "2026-12-03T10:18:01.712614-05:00",
+        "proposal_id": "buy_tier_level:BKNG:rebuy_skip:2026-12-03T10:18:01.712614-05:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -7791,7 +7808,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-02T10:18:02.393631-05:00",
+      "generated_at": "2026-12-03T10:18:01.712614-05:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
@@ -7826,7 +7843,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-02T15:18:02.501635+00:00",
+  "generated_at": "2026-12-03T15:18:01.827246+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,
