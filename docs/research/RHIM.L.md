@@ -1,6 +1,6 @@
 # RHI Magnesita N.V. (RHIM.L) — Research memo
 
-_Version 1 · Updated 2026-11-30T13:27:33.058464+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-03T12:37:34.989648+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.57
-Rationale: FY2025/H1 2026 filings support cheapness and dividend capacity on company FCF (€214m), but statutory EPS fell to €1.82, OCF−capex (€268m) and TTM (€179m) diverge, leverage is 2.9×, and Vesuvius remains Rule 2.4 only—so adjusted hold vs r...
-RiskTags: cyclical, leverage, regulatory, competitive, other
+Confidence: 0.58
+Rationale: FY2025/H1 2026 filings back screen cheapness and dividend capacity on company FCF (€214m, statutory OCF−capex €268m vs TTM €179m), but statutory EPS fell to €1.82, leverage stays 2.9×, and Vesuvius is Rule 2.4 only—so the buy case is par...
+RiskTags: cyclical, leverage, regulatory
