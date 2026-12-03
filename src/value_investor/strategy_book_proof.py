@@ -339,6 +339,19 @@ class FxHistory:
             return None, f"no committed GBPUSD rate on or before {day.isoformat()}"
         return foreign[1] / sterling[1], ""
 
+    def gbp_per_unit_as_of(self, currency: str, day: date) -> tuple[float | None, date | None, str]:
+        """``gbp_per_unit`` plus the older quote date it used (None for GBP/GBX)."""
+        rate, gap = self.gbp_per_unit(currency, day)
+        if rate is None:
+            return None, None, gap
+        code = (currency or "").strip().upper()
+        if code in {"GBP", "GBX"}:
+            return rate, None, ""
+        quotes = [self._latest("GBP", day)]
+        if code != "USD":
+            quotes.append(self._latest(code, day))
+        return rate, min(quote[0] for quote in quotes if quote is not None), ""
+
     def to_meta(self) -> dict[str, Any]:
         spans: dict[str, dict[str, str]] = {}
         for currency, rows in self.usd_per_unit.items():

@@ -670,10 +670,18 @@
         {
           "id": "adhoc-t212-demo-cash-top-up",
           "title": "Top up the Trading 212 practice account when the demo mirror is cash short",
-          "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to (or reset) the Trading 212 practice account the demo key belongs to. The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
+          "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to the Trading 212 practice account the demo key belongs to. A practice account cannot take a deposit, so this is a reset that removes every position: then also do adhoc-t212-demo-new-period (record the new demo period). The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-demo-mirror.md",
           "doc_anchor": "practice-account-cash"
+        },
+        {
+          "id": "adhoc-t212-demo-new-period",
+          "title": "Start a new demo period after resetting the Trading 212 practice account",
+          "summary": "A practice account cannot take a deposit, so adding funds (a cash top-up) is a reset: it sets a new balance and removes every position and pending order. After each reset run `ftse-strategy-book-demo --repo-root . --start-period --reset-at <reset time, UTC> --reason account_reset --apply` and commit docs/data/strategy_book_demo_periods.json and docs/data/strategy_book_demo_periods/ to main. The next mirror run archives the old period with its own summary, mirrors only entries that fill after the reset, sends no exit for names the reset removed, and reads the opening cash from the account summary. Until then ops-monitor warns 'Strategy book demo account looks reset' and the mirror sends nothing. Done for the 2026-12-02 18:00 UTC reset (period 2).",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-book-demo-mirror.md",
+          "doc_anchor": "practice-account-reset-and-new-period"
         },
         {
           "id": "adhoc-strategy-version-review",

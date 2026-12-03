@@ -24,7 +24,7 @@ the primary closes. Strategy-book closes therefore have a sibling store:
 | File | What it is |
 |---|---|
 | `docs/data/strategy_book_review_queue.json` | One row per closed episode. Rebuilt each ops-monitor run. |
-| `docs/data/strategy_book_post_sale_notes.json` | One note per closed primary episode. Rebuilt by the same ops-monitor check. This is the collation the version review reads. |
+| `docs/data/strategy_book_post_sale_notes.json` | One note per closed primary episode. Rebuilt by the same ops-monitor check, and by the forward job right after each walk (committed with the observe store; `observe_generated_at` names the observe generation). This is the collation the version review reads. |
 | `docs/data/strategy_book_review_labels.json` | Optional Accept history, via the same label helper as the sealed queue. The daily refresh does not create it. |
 
 The stable id of a row is the episode id
