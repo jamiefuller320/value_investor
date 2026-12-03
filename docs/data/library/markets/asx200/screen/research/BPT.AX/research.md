@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 28 · Updated 2026-12-03T20:44:02.326165+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T21:56:27.770929+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -146,5 +146,10 @@ No material change versus the prior structured verdict update.
 
 ### 2026-12-03T20:44:02.326165+00:00
 No indexed news in the 3 Dec 20:43 batch since the 18:35 refresh; Kalkine WA/EA operations commentary remains the latest coverage in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-03T21:56:27.770929+00:00
+No indexed news in the 3 Dec 21:56 batch since the 20:44 refresh.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 No material change versus the prior structured verdict update.

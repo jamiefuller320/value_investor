@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 30 · Updated 2026-12-03T20:02:03.020989+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-03T21:22:27.597210+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new headlines since the prior refresh; Q3 ~$5.66bn revenue and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
+Rationale: Empty 21:22 news batch; Q3 ~$5.66bn revenue and $925m quarter FCF still support the strong buy screen while Capital IQ, illumifin and green-card themes stay unconfirmed in filings.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -156,5 +156,10 @@ Unconfirmed Capital IQ talks, green-card regulatory coverage, and mixed sell-sid
 
 ### 2026-12-03T20:02:03.020989+00:00
 The 03 Dec 20:01 news batch since the 18:00 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow of $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ talks, illumifin commentary, green-card regulatory coverage, and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-03T21:22:27.597210+00:00
+The 03 Dec 21:22 news batch since the 20:02 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow of $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks, illumifin commentary, green-card regulatory coverage, and mixed sell-side themes are otherwise unchanged.

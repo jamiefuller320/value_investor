@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 31 · Updated 2026-12-03T20:49:21.777909+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-03T22:03:21.166831+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Only a thin headline cites a raised 2026 earnings floor; unresolved CMS star-rating litigation and reimbursement stress still weaken the strong buy case.
+Rationale: A Dow buy-list headline adds bullish colour only; unresolved CMS star-rating litigation and reimbursement stress still weaken the strong buy case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -163,3 +163,8 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 The evening batch since 18:41 adds only a Kalkine headline on a raised 2026 earnings floor and MCR/Optum focus, without article body or quantified detail in this pack.  
 CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy cash metrics (Q3 diluted EPS $4.56) are unchanged.  
 No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-03T22:03:21.166831+00:00
+The batch since 20:49 adds only a yfinance Dow buy-list piece ranking UNH eighth and citing hedge-fund attention amid record index levels.  
+CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy cash metrics (Q3 diluted EPS $4.56) are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified in the supplied sources.

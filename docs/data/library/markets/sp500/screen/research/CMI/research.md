@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 38 · Updated 2026-12-03T20:00:22.641402+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-03T21:19:55.694579+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Sector truck-order headline adds no verified Cummins disclosure; Q3 EPS $8.25 and ~$3.5bn TTM FCF still modestly confirm strong buy amid unchanged filing risks.
+Rationale: Sector truck-order syndication adds no verified Cummins disclosure; Q3 EPS $8.25 and ~$3.2bn TTM FCF still modestly confirm strong buy amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -198,3 +198,8 @@ Syndicated pieces carry no verified filing disclosure; prior institutional-flow 
 The 20:00 UTC news batch adds one sector piece on heavy-duty truck stocks after strong November orders; it is not Cummins-specific.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
 Prior record-revenue sentiment and filing risk tags are unchanged; no new verified company disclosure.
+
+### 2026-12-03T21:19:55.694579+00:00
+The 21:19 UTC news batch adds one syndicated heavy-duty truck sector headline since the 20:00 UTC refresh; it is not Cummins-specific and adds no verified company disclosure.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
+Prior record-revenue sentiment, truck-order macro themes and filing risk tags are unchanged.

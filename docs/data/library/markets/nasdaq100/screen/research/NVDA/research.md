@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 3 · Updated 2026-12-03T20:32:48.865943+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-03T21:44:34.456453+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.54
-Rationale: Research still weakens the strong-buy screen: exceptional filed cash generation stands, but unresolved Senate export-compliance scrutiny and governance headlines outweigh the screen case.
+Rationale: Exceptional filed cash generation persists, but post-hearing export-control scepticism and unresolved Senate scrutiny still weaken the strong-buy screen versus the quantitative signal.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -23,3 +23,8 @@ No new SEC filing bodies in the supplied pack; fundamentals still reflect FY26 F
 Post-hearing coverage questions Huang’s export-compliance defences; the Banking Committee authorised subpoenaing Commerce Secretary Lutnick if he skips the 17 Dec session.  
 No new SEC filing bodies in this refresh; filed OCF/FCF in the pack remain ~$103B/~$97B.  
 Regulatory and governance overhang unchanged; quantitative screen signal still strong buy.
+
+### 2026-12-03T21:44:34.456453+00:00
+Follow-on coverage dissects Huang’s smuggling admission and Megaspeed; Nvidia issued a national-security framing statement after the Banking Committee session.  
+Round-up articles stress senator scepticism toward his “no red flags” line; no new SEC filing bodies in this batch.  
+Regulatory and governance overhang unchanged; filed OCF/FCF in the pack remain ~$103B/~$97B.

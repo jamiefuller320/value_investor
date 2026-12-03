@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 6 · Updated 2026-12-03T20:31:51.835738+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-03T21:43:47.186643+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Evening crypto headlines only peripherally name Microsoft; filings and financials are unchanged, so research still modestly confirms accumulate on the buy screen despite competitive and capex overhangs.
+Rationale: Late headlines recycle Amazon–Anthropic rivalry; a cited Snowflake contract is mildly supportive but filings are unchanged—research still modestly confirms accumulate on the buy screen.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -38,3 +38,8 @@ No new SEC filings or sourced financials in this batch; the September filing-bas
 Two evening headlines cite Microsoft among US agencies and tech firms urging quantum-resistant cryptography; coverage focuses on Bitcoin, not company fundamentals.  
 No new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.
+
+### 2026-12-03T21:43:47.186643+00:00
+Late headlines repeat Amazon–Anthropic competitive pressure and MSFT near cited support; a generic Dow “best stocks” piece adds little MSFT-specific detail.  
+Snowflake coverage cites a multibillion-dollar Microsoft contract—mildly supportive of Azure/data partnerships, not fresh Microsoft disclosure in this batch.  
+No new SEC filings or sourced financials; the September filing-based picture is unchanged.

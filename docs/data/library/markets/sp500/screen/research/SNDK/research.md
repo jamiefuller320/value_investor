@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 47 · Updated 2026-12-03T20:37:23.465861+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-03T21:49:29.320108+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: A ~11% rebound and Bridgewater stake growth add mild support, yet Cramer still favours peers, NAND-cycle and Congress-week risk persist, and no new guidance still weakens the strong-buy case despite on-file cash.
+Rationale: Empty news since the evening refresh; Goldman-led rebound and on-file FCF mildly support the screen, yet NAND-cycle, regulatory and peer-preference risks still weaken strong buy absent new issuer guidance.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -226,3 +226,8 @@ On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn 
 Evening press reports ~11% gains and volatile rebound trading; Seeking Alpha and Yahoo extend Goldman-led rally coverage.  
 Yahoo cites Bridgewater’s larger September stake and Cramer still favouring Micron over SK Hynix—no new SNDK issuer filings in the batch.  
 Financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T21:49:29.320108+00:00
+No material change.
+The news batch since the 20:37 refresh adds no articles and no new SNDK issuer disclosures.
+On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

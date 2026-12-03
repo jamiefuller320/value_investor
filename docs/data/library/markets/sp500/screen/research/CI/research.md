@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 31 · Updated 2026-12-03T19:59:58.642749+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-03T21:19:32.842909+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -161,4 +161,9 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 ### 2026-12-03T19:59:58.642749+00:00
 No material change since the 17:58 refresh.  
 The 19:59 news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-03T21:19:32.842909+00:00
+No material change since the 19:59 refresh.  
+The 21:19 news batch is empty; no new CI-specific disclosures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.

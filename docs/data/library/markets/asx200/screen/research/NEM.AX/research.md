@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 22 · Updated 2026-12-03T20:39:49.652153+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-03T21:51:54.801987+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; empty post-18:31 news batch and no new filings leave research neutral on conviction.
+Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; empty post-20:39 news batch and no new filings leave research neutral on conviction.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -118,3 +118,8 @@ Filings index refreshed at 18:31 on 3 Dec with 20 items; no new company-specific
 News batch since the 3 Dec 18:31 refresh is empty; no new articles in the supplied sources.  
 Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
 No new company-specific disclosure in the batch.
+
+### 2026-12-03T21:51:54.801987+00:00
+News batch since the 3 Dec 20:39 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 21:51 on 3 Dec with 20 items; no new company-specific disclosure in the batch.

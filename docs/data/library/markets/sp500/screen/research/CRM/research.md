@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 41 · Updated 2026-12-03T20:00:43.187439+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-03T21:20:36.204735+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -208,3 +208,8 @@ No new primary filings since the 2 Dec 8-K; filing-backed FY26 FCF (~$14.4bn) an
 Evening headlines repeat a ~6% fall as weak Q4 guidance overshadows a reported Q3 adjusted EPS beat; Seeking Alpha adds bargain-bin value commentary.  
 An IBD market wrap and options-ticker noise are not issuer disclosures.  
 No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+
+### 2026-12-03T21:20:36.204735+00:00
+The 21:20 UTC batch adds only a sector-wide IBD market wrap (Nvidia Senate hearing, encryption/bitcoin); no CRM-specific headlines.  
+No new primary filings since the 2 Dec 8-K.  
+Post-earnings below-consensus Q4 guidance, target cuts and AI-competition themes are unchanged.
