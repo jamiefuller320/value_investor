@@ -22,6 +22,7 @@ from value_investor.research.ingest_improvement import (
     _intensive_refetch_before_source_ingest,
     _is_low_penetration_pack,
     _planned_sources_for_ticker,
+    _run_improvement_primary_body_refetch,
     map_suggestion_to_source_ids,
     run_ingest_improvement_pass,
     select_ingest_improvement_targets,
@@ -2009,3 +2010,49 @@ def test_eng_20261202_04_ingest_improvement_stamps_gap_fill_source_map(
         row.get("id") == "company_ir_presentation"
         for row in saved.get("planned_alternate_sources") or []
     )
+
+
+@patch("value_investor.research.ingest_improvement.refetch_euro_filings_primary_bodies")
+@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist")
+def test_eng_20261203_01_ifx_de_euro_primary_refetch_prune_kwarg(
+    mock_ir_rows,
+    mock_euro_primary,
+    tmp_path: Path,
+):
+    """eng-20261203-01: igc-20261126-01 IFX.DE 0/0 — euro primary must accept intensive prune kwarg."""
+    sources = tmp_path / "sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 4, "with_body": 1}, "filings": []}),
+        encoding="utf-8",
+    )
+    mock_ir_rows.return_value = [{"id": "ir_ifx", "source": "ir_allowlist"}]
+    mock_euro_primary.return_value = {
+        "attempted": 2,
+        "fetched": 2,
+        "with_body_before": 1,
+        "with_body_after": 3,
+        "residual": {"attempted": 0, "fetched": 0},
+        "ir_allowlist": {"attempted": 2, "fetched": 2},
+    }
+    target = IngestImprovementTarget(
+        ticker="IFX.DE",
+        name="Infineon Technologies AG",
+        signal="buy",
+        indexed_without_body=3,
+    )
+    bundle = _run_improvement_primary_body_refetch(
+        target=target,
+        market="euro_depth",
+        sources_dir=sources,
+        target_max_bodies=5,
+        prune_failed_residual_fetches=True,
+        inventory={},
+        before=1,
+    )
+    mock_euro_primary.assert_called_once()
+    euro_kwargs = mock_euro_primary.call_args.kwargs
+    assert euro_kwargs.get("prune_failed_residual_fetches") is True
+    assert "prune_unfetchable_after_attempt" not in euro_kwargs
+    assert int(bundle["ir_refetch"].get("attempted") or 0) >= 2
