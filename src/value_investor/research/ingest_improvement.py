@@ -890,7 +890,7 @@ def _run_improvement_primary_body_refetch(
             ticker=target.ticker,
             company_name=target.name,
             max_bodies=target_max_bodies,
-            prune_unfetchable_after_attempt=prune_failed_residual_fetches,
+            prune_failed_residual_fetches=prune_failed_residual_fetches,
         )
         residual_refetch = dict(euro_primary.get("residual") or {})
         if int(euro_primary.get("fetched") or 0) > 0:
