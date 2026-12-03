@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-03T07:58:00.113839+00:00",
+  "compiled_at": "2026-12-03T13:03:58.148083+00:00",
   "run_at": null,
-  "task_count": 335,
+  "task_count": 336,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -5229,6 +5229,46 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261203-03",
+      "area": "ops",
+      "title": "Workflow fix: horizon scan failure",
+      "summary": "GitHub workflow horizon-scan.yml failed on main. Investigate the failed run log and fix the workflow or underlying code within allowed_paths. Run: https://github.com/jamiefuller320/value_investor/actions/runs/47110895902",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "workflow_failure",
+      "evidence": {
+        "workflow": "horizon-scan.yml",
+        "run_id": "47110895902",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/47110895902",
+        "signature": [
+          "horizon.scan",
+          "ftse-horizon",
+          "horizon_scan",
+          "compile_horizon_tasks"
+        ]
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        ".github/workflows/horizon-scan.yml",
+        "src/value_investor/horizon_scan.py",
+        "src/value_investor/horizon_scan_cli.py",
+        "docs/data/horizon_scan.json",
+        "tests/test_horizon_scan.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261112-02",
@@ -21925,5 +21965,6 @@
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-01",
   "source_trial_id": "igc-20261126-01",
-  "source_chain_root_id": "igc-20261126-01"
+  "source_chain_root_id": "igc-20261126-01",
+  "workflow_failure_compiled": true
 }
