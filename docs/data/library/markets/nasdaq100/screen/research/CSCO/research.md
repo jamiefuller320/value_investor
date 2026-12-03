@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 29 · Updated 2026-12-03T21:22:05.303857+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:20:05.374797+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: TipRanks and Seeking Alpha tie an ~8% rally to encryption-demand sentiment without new SEC detail; Q1 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
+Rationale: Headlines tie a sharp rally to encryption-driven security demand and space-AI colour; with no new SEC bodies, Q1 FY27 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -149,7 +149,7 @@ Since the 18:00 UTC pass, one Barron's live piece frames select tech names as wi
 No new SEC filing bodies in supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; post-quantum, layoff and governance narratives from earlier passes are unchanged.
 
-### 2026-12-03T21:22:05.303857+00:00
-Since the 20:01 pass, TipRanks and Seeking Alpha cite an ~8% upswing tied to encryption-fear sentiment and repeat orbit/space-AI deal headlines; supplied summaries add little beyond titles.  
+### 2026-12-03T22:20:05.374797+00:00
+Since the 20:01 UTC pass, TipRanks links the rally to encryption fears and space-AI deal colour; Seeking Alpha cites an ~8% session upswing.  
 No new SEC filing bodies in supplied sources.  
-**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; layoff, insider-sale and governance themes from earlier passes are unchanged.
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; uncorroborated layoff and governance themes from earlier passes persist.

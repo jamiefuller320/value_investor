@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 30 · Updated 2026-12-03T21:51:16.911110+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-03T22:48:34.643025+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.69
-Rationale: ~$59bn TTM FCF supports the strong-buy screen, but zero model passes and headline-only Goldman/BofA demand colour leave research at accumulate amid cyclical memory risk.
+Confidence: 0.70
+Rationale: ~$59bn TTM FCF anchors the strong-buy screen; BofA and Goldman demand headlines add colour, but zero model passes keep research at accumulate amid cyclical memory risk.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -152,7 +152,7 @@ No material change.
 Follow-on headlines largely repeat Goldman’s Buy upgrade and tight-supply narrative, plus Jim Cramer preferring MU over SK Hynix and mixed indices after Nvidia Senate testimony.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero models passed.
 
-### 2026-12-03T21:51:16.911110+00:00
-Evening headlines add BofA on steady chip demand and MU among large buyback authorisations, with mixed indices after Nvidia’s Senate testimony—analyst colour only.  
-No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.  
-Filing-based cyclical, leverage, competitive and customer-concentration risks are unchanged.
+### 2026-12-03T22:48:34.643025+00:00
+Evening headlines add BofA’s no-demand-slowdown note (citing large MU buyback plans) and a Seeking Alpha piece on ~17% cash-flow yield ahead of mid-December results; US indices closed mixed after Nvidia Senate testimony.  
+No new filings or sourced financials in this batch.  
+Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.

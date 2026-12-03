@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 30 · Updated 2026-12-03T21:46:16.391239+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-03T22:44:13.413504+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Press-only LITFULO and rally narratives do not offset Q3 impairments, LNP litigation, patent cliff and dividend–FCF strain; research still weakens the screen buy case.
+Rationale: A 3 Dec Yahoo piece argues patent cliffs are priced in, but Q3 impairments, LNP litigation and dividend–FCF strain still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -150,7 +150,7 @@ No material change since the 18:26 refresh.
 The 20:34 news batch is empty; no Pfizer-specific fundamental news.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.
 
-### 2026-12-03T21:46:16.391239+00:00
-No material change since the 20:34 refresh.  
-The 21:46 news batch is empty; no Pfizer-specific fundamental news.  
-No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.
+### 2026-12-03T22:44:13.413504+00:00
+The 22:43 batch adds a Yahoo Finance piece arguing patent cliffs look priced in and outlining a 2031 doubling scenario; commentary only.  
+No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.

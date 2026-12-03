@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 29 · Updated 2026-12-03T21:53:00.267425+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:50:04.508797+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Research still weakens the buy: Yahoo echoes AI/backlog themes without new SEC disclosure; zero quant passes and cyclical, concentration and competitive risks are unchanged.
+Confidence: 0.61
+Rationale: Yahoo adds AI and record-backlog colour and a February outlook refresh, but no filings since the Oct 10-Q and zero quant passes still weaken the buy case.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -149,7 +149,7 @@ No material change since the 18:32 refresh: the 20:40 news batch is empty.
 The filings index was refreshed at 20:40 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
 
-### 2026-12-03T21:53:00.267425+00:00
-Since the 20:40 refresh, Yahoo revisits sustained AI demand, record year-end backlog and sequential revenue through 2027, plus a February outlook refresh.  
-The filings index was refreshed at 21:52 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
-Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
+### 2026-12-03T22:50:04.508797+00:00
+Since the 20:40 refresh, Yahoo recaps sustained AI demand, a record year-end backlog and projected sequential revenue through 2027, plus a planned February earnings-model refresh.  
+The filings index was refreshed at 22:49 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.

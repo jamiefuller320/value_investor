@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 7 · Updated 2026-12-03T21:43:47.186643+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-03T22:41:52.131626+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Late headlines recycle Amazon–Anthropic rivalry; a cited Snowflake contract is mildly supportive but filings are unchanged—research still modestly confirms accumulate on the buy screen.
+Rationale: Recycled rivalry headlines and a supportive Snowflake contract mention do not alter filings; research still modestly confirms accumulate on the buy screen despite competitive and capex overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -39,7 +39,7 @@ Two evening headlines cite Microsoft among US agencies and tech firms urging qua
 No new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.
 
-### 2026-12-03T21:43:47.186643+00:00
-Late headlines repeat Amazon–Anthropic competitive pressure and MSFT near cited support; a generic Dow “best stocks” piece adds little MSFT-specific detail.  
-Snowflake coverage cites a multibillion-dollar Microsoft contract—mildly supportive of Azure/data partnerships, not fresh Microsoft disclosure in this batch.  
-No new SEC filings or sourced financials; the September filing-based picture is unchanged.
+### 2026-12-03T22:41:52.131626+00:00
+Late batch repeats Amazon–Anthropic competitive framing and MSFT near support; Snowflake’s cited multibillion Microsoft contract is mildly supportive but not a new fundamental read-through.  
+Crypto–quantum and generic ETF/Dow listicles are peripheral; no new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.

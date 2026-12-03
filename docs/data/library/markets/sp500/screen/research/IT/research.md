@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 30 · Updated 2026-12-03T21:34:16.153831+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-03T22:32:43.781959+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 filings remain latest after the 19 Nov 8-K; the empty 21:33 news batch adds nothing, so research stays neutral on strong buy with leverage, competitive, cyclical and litigation risks.
+Rationale: Q3 2026 filings still latest after the 19 Nov 8-K; the 22:32 batch adds no Gartner news, so research stays neutral on strong buy with leverage, competitive, cyclical and litigation risks unchanged.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -154,7 +154,7 @@ Filings refreshed at 20:20 UTC add nothing after the 19 Nov executive RSU 8-K; t
 The 20:20 news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Moderna, Disney, C3.ai, and similar).  
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
 
-### 2026-12-03T21:34:16.153831+00:00
-Filings refreshed at 21:33 UTC add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
-The 21:33 news batch is empty since the 20:21 refresh—no new headlines captured.  
-No material change.
+### 2026-12-03T22:32:43.781959+00:00
+Filings refreshed at 22:32 UTC add nothing after the 19 Nov executive RSU 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest on file.  
+The 22:32 news batch has no Gartner-specific items—only generic “IT” ticker noise (a Pfizer/Motley Fool headline).  
+No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.

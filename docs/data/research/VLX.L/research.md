@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 31 · Updated 2026-12-03T21:53:57.942307+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-03T22:51:31.295384+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly confirms strong_buy via improving trend and accumulate timing; empty 21:53 news and the unresolved FCF basis gap plus empty quarterly_income still cap conviction.
+Rationale: Research partly confirms strong_buy via improving trend and accumulate timing, but the unresolved FCF basis gap and empty quarterly_income keep conviction below the screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -159,9 +159,7 @@ No material change since the 18:33 UTC refresh: **strong_buy** screen (improving
 The 20:41 UTC news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 3 Dec 20:41; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
 
-### 2026-12-03T21:53:57.942307+00:00
-No material change since the 20:41 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).
-
-The 21:53 UTC news batch has **no articles** since then—no new RNS or headlines.
-
-Sources refreshed 3 Dec 21:53; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+### 2026-12-03T22:51:31.295384+00:00
+No material change since the 3 Dec 20:41 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:50 UTC news batch has **no articles** since then—no new headlines; filings index adds a 3 Dec **Scrip Reference Price** RNS only (routine dividend admin).  
+Sources refreshed 3 Dec 22:50; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 29 · Updated 2026-12-03T21:29:45.248638+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:28:40.038210+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Gas-order and backlog press is mildly supportive, but filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
+Rationale: Permitting headlines add sector sentiment only; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
 
 ## Weekly updates
@@ -149,7 +149,7 @@ Late batch adds press on a ~4% move, Q4 gas orders outlook lifted to 15–20 GW,
 Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
 Wind execution and the FCF-basis gap from prior updates remain unresolved; backlog and order themes are unverified beyond press summaries.
 
-### 2026-12-03T21:29:45.248638+00:00
-No material change: the incremental news batch since the prior run is empty; no new SEC filings in the supplied sources.  
-Filed FY2025 OCF ~$4.99bn and FCF $3.71bn are unchanged after the source refresh; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
+### 2026-12-03T22:28:40.038210+00:00
+Late batch adds one press piece on the BAAJA permitting bill for data-centre and energy infrastructure; the supplied summary does not confirm GEV-specific impact.  
+Source refresh (22:28 UTC) leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
 Wind execution and the FCF-basis gap from prior updates remain unresolved.

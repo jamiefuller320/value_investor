@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 48 · Updated 2026-12-03T21:49:29.320108+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-03T22:46:47.043875+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.60
-Rationale: Empty news since the evening refresh; Goldman-led rebound and on-file FCF mildly support the screen, yet NAND-cycle, regulatory and peer-preference risks still weaken strong buy absent new issuer guidance.
+Confidence: 0.61
+Rationale: CEO press pushback on spot NAND fear and ~half of FY output under contract mildly supports the screen, but cyclical peak-fear, Congress-week chip risk and no new guidance still weaken the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -227,7 +227,7 @@ Evening press reports ~11% gains and volatile rebound trading; Seeking Alpha and
 Yahoo cites Bridgewater’s larger September stake and Cramer still favouring Micron over SK Hynix—no new SNDK issuer filings in the batch.  
 Financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
 
-### 2026-12-03T21:49:29.320108+00:00
-No material change.
-The news batch since the 20:37 refresh adds no articles and no new SNDK issuer disclosures.
+### 2026-12-03T22:46:47.043875+00:00
+Late batch adds a Yahoo CEO piece arguing investors overread falling NAND spot prices; press says contracts cover only about half of this fiscal year’s output.  
+Reinforces earlier conference-week messaging on data-centre demand; no new SNDK issuer filings in the batch.  
 On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 29 · Updated 2026-12-03T21:47:17.604498+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:44:53.911444+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Empty news and only index churn since the last refresh; buy screen holds but zero families pass and unverified TTM FCF—cyclical lithium, leverage and offtake concentration still weaken the case.
+Rationale: No new operating disclosure; buy screen holds with zero families passing and unverified TTM FCF—cyclical lithium, leverage and offtake concentration still weaken the case.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -148,7 +148,7 @@ Incremental news batch since the 18:27 UTC refresh is empty; filing index unchan
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM; no new ASX operating filings.  
 Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
 
-### 2026-12-03T21:47:17.604498+00:00
-Incremental news batch since the 20:35 UTC refresh is empty; filing index re-fetched at 21:46 UTC lists 32 items (was 31), with one added indexed FY26 interim duplicate only.  
-Latest operating disclosure in the pack remains the 28 Oct FY27 Sep-quarter activities presentation; no newer ASX operating filing.  
-Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+### 2026-12-03T22:44:53.911444+00:00
+Incremental news batch since the 20:35 UTC refresh is empty; filing index re-fetched at 22:44 UTC (32 items) with no new ASX operating filings.  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM materials.  
+Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.

@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 35 · Updated 2026-12-03T21:25:06.270046+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-03T22:24:45.316105+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.65
-Rationale: On-file cash yield still supports the screen; the 21:24 UTC batch adds no disclosures, so unresolved HHS, leverage and litigation risks still weaken full strong_buy alignment.
+Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation risks weaken full strong_buy alignment.
 RiskTags: regulatory, leverage, litigation
 
 ## Weekly updates
@@ -179,7 +179,7 @@ No material change since the 3 December 18:03 UTC refresh.
 The 20:08 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
 
-### 2026-12-03T21:25:06.270046+00:00
+### 2026-12-03T22:24:45.316105+00:00
 No material change since the 3 December 20:08 UTC refresh.  
-The 21:24 UTC news batch adds no articles; the on-file filing pack is unchanged in substance.  
+The 22:22 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.

@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:01:13.333777+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:58:43.712101+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Empty news batch leaves the filing gap intact; without a Q4 10-K, margin, inventory and leverage still leave research short of confirming the strong buy screen.
+Rationale: Empty news since the last refresh and no new filings; without a Q4 10-K, margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -149,7 +149,5 @@ Since the afternoon refresh, the news batch adds only an AMD fair-value piece th
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).  
 No material change to post-Q4 margin, inventory and leverage worries versus the strong buy screen.
 
-### 2026-12-03T22:01:13.333777+00:00
-No material change.  
-The 3 December 22:00 news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
-Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+### 2026-12-03T22:58:43.712101+00:00
+No material change. The 3 December evening news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K. Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.

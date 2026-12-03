@@ -1,6 +1,6 @@
 # CK Hutchison Holdings Limited (0001.HK) — Research memo
 
-_Version 24 · Updated 2026-12-03T21:11:05.960329+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-03T22:09:31.144294+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Filing-aligned OCF and FCF still support the buy screen; Panama ports and deferred AS Watson listing risks stay unresolved, and the 3 Dec 21:10 UTC news batch adds no new disclosures.
+Rationale: Filing-aligned OCF and FCF still support the buy screen; Panama ports and deferred AS Watson listing risks stay unresolved, with no new headlines or HKEX filings in the 3 Dec batch.
 RiskTags: regulatory, leverage, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -124,7 +124,7 @@ The 3 Dec 19:07 UTC news batch adds no CK Hutchison headlines since the 17:50 ru
 Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listing (11 Nov) remain the latest material items; the HKEX set is still nine filings.  
 Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow is still empty, so TTM FCF remains unverified.
 
-### 2026-12-03T21:11:05.960329+00:00
-The 3 Dec 21:10 UTC news batch adds no CK Hutchison headlines since the 19:07 run.
-Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listing (11 Nov) remain the latest material items; the HKEX set is still nine filings.
+### 2026-12-03T22:09:31.144294+00:00
+The 3 Dec 22:09 UTC news batch adds no CK Hutchison headlines since the 19:07 run.  
+Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listing (11 Nov) remain the latest material items; the HKEX set is still nine filings.  
 Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow is still empty, so TTM FCF remains unverified.

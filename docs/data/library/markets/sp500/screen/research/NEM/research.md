@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 29 · Updated 2026-12-03T21:44:09.135243+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-03T22:42:16.234881+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Empty batch since the 20:32 refresh and no new filings; ~$10.1bn TTM free cash flow still supports the strong-buy screen while officer vesting and prior cost, grade and governance headlines remain the offset.
+Rationale: Routine CDI disclosure adds no operational detail; ~$10.1bn TTM FCF still supports the strong-buy screen while cyclical gold moves and insider-sale headlines remain offsets.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -149,7 +149,7 @@ News batch since the 18:24 refresh is empty; no new articles in the supplied sou
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.
 
-### 2026-12-03T21:44:09.135243+00:00
-News batch since the 20:32 refresh is empty; no new articles in the supplied sources.  
+### 2026-12-03T22:42:16.234881+00:00
+Since the 20:32 refresh, TipRanks cites Newmont’s November CDI and common-stock changes; the supplied summary has no operational detail.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
-No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.
+The item looks like routine capital-markets disclosure only; no material change versus the strong-buy screen.

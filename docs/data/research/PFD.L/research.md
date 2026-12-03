@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 34 · Updated 2026-12-03T21:46:05.524473+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-03T22:43:52.033328+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty 21:45 news batch and no new RNS; 12 Nov H1 refi and top-end FY guidance still support strong buy, but FCF, ROE and liquidity gaps remain unresolved in sources.
+Rationale: 12 Nov H1 refi and top-end FY guidance still support the strong-buy screen, but FCF, ROE and liquidity gaps stay unresolved in sources; this refresh adds no new disclosures.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -174,7 +174,7 @@ No new RNS or indexed filings since the 2 Dec refresh; the latest material discl
 The 3 Dec 20:33 UTC news batch is empty (no incremental articles since the earlier same-day refresh).  
 Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
 
-### 2026-12-03T21:46:05.524473+00:00
+### 2026-12-03T22:43:52.033328+00:00
 No new RNS or indexed filings since the 20:34 UTC refresh; the latest material disclosure remains the 12 Nov half-year results.  
-The 3 Dec 21:45 UTC news batch is empty.  
-Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+The 3 Dec 22:43 UTC news batch is empty—no incremental articles.  
+Strong-buy screen persists; no material change to the accumulate overlay.

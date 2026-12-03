@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 30 · Updated 2026-12-03T21:54:22.916567+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-03T22:51:48.860648+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.65
-Rationale: Empty post-20:42 news batch; on-file Q1 FY26 revenue $4.38bn and ~$4.29bn TTM FCF unchanged—research partly confirms buy but structural risks stay unresolved.
+Rationale: Post-20:42 batch is peer-only Seagate/HDD-shortage colour; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged—research partly confirms buy but structural risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -154,7 +154,7 @@ The post-18:33 batch is thin: one TradingKey piece cites WDC up about 3.4% on 3 
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
-### 2026-12-03T21:54:22.916567+00:00
-No material change. The batch since the last refresh contains no new articles.  
+### 2026-12-03T22:51:48.860648+00:00
+The post-20:42 batch is peer-only: one Yahoo piece on Seagate’s weekly rally, Morgan Stanley buy-list context and HDD-shortage commentary through 2028; no WDC-specific items in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

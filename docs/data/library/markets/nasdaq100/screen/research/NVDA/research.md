@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 4 · Updated 2026-12-03T21:44:34.456453+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-03T22:42:31.829911+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.54
-Rationale: Exceptional filed cash generation persists, but post-hearing export-control scepticism and unresolved Senate scrutiny still weaken the strong-buy screen versus the quantitative signal.
+Confidence: 0.53
+Rationale: Filed cash generation still supports the screen, but fresh hearing coverage—smuggling admissions, sceptical senators and weaker political backing—keeps research weakening the strong-buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -24,7 +24,7 @@ Post-hearing coverage questions Huang’s export-compliance defences; the Bankin
 No new SEC filing bodies in this refresh; filed OCF/FCF in the pack remain ~$103B/~$97B.  
 Regulatory and governance overhang unchanged; quantitative screen signal still strong buy.
 
-### 2026-12-03T21:44:34.456453+00:00
-Follow-on coverage dissects Huang’s smuggling admission and Megaspeed; Nvidia issued a national-security framing statement after the Banking Committee session.  
-Round-up articles stress senator scepticism toward his “no red flags” line; no new SEC filing bodies in this batch.  
-Regulatory and governance overhang unchanged; filed OCF/FCF in the pack remain ~$103B/~$97B.
+### 2026-12-03T22:42:31.829911+00:00
+Follow-on coverage highlights Senate scepticism on Megaspeed, Huang’s smuggling comments, and a reported shift in Trump’s public backing; Nvidia framed testimony as national-security commitment.  
+No new SEC filing bodies; pack OCF/FCF unchanged at ~$103B/~$97B.  
+SpaceX co-development press in the batch is promotional only; regulatory overhang unchanged.

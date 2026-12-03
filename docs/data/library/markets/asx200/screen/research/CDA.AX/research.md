@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 15 · Updated 2026-12-03T21:19:11.877661+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-03T22:17:19.850679+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: The 30 Nov H1 FY27 trading update supports the buy screen on earnings; unverified TTM FCF and cyclical conflict-order dependence keep accumulate rather than full buy alignment.
+Rationale: The 30 Nov H1 FY27 trading update still supports the buy screen on earnings; thin fresh commentary, unverified TTM FCF and cyclical order dependence keep accumulate rather than full buy alignment.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -78,7 +78,7 @@ The 19:59 UTC news batch adds no articles since the 17:58 refresh; the 30 Nov H1
 Financials and filings were re-fetched on 3 Dec; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.  
 No material change to research conviction versus the prior accumulate verdict.
 
-### 2026-12-03T21:19:11.877661+00:00
-Since the 19:59 refresh, the 21:18 news batch adds one Yahoo piece on low-risk Australian defensives; no new ASX filings.  
-Financials and filings were re-fetched on 3 Dec; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.  
+### 2026-12-03T22:17:19.850679+00:00
+Since the 19:59 refresh, one Yahoo piece names Codan among Australian defensive balance-sheet leaders; no new ASX filings.
+Financials and filings were re-fetched on 3 Dec; the 30 Nov H1 FY27 trading update is unchanged and Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.
 No material change to research conviction versus the prior accumulate verdict.

@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 42 · Updated 2026-12-03T21:25:29.127798+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-03T22:25:01.898737+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Still no filings or news since the 4 Nov Q3 print; unresolved leverage, governance, litigation and competitive risks continue to weaken the strong buy case.
+Rationale: No new filings since the 4 Nov Q3 print; one TIKR dividend-comparison piece only—unresolved leverage, governance, litigation and competitive risks still weaken the strong buy case.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -213,7 +213,7 @@ No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 18:03 U
 No material change versus the prior update.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
 
-### 2026-12-03T21:25:29.127798+00:00
-No new SEC filings after the 4 Nov Q3 8-K/10-Q; the incremental news batch since the 20:08 UTC refresh has no articles.  
-No material change versus the prior update.  
+### 2026-12-03T22:25:01.898737+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.
+Incremental news is one TIKR.com FIS vs Northwest Bancshares dividend-comparison piece with no new issuer-specific disclosure.
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

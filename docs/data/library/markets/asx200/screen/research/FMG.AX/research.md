@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 40 · Updated 2026-12-03T21:28:21.030077+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-03T22:27:42.964193+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Yield and multiples still support the screen, but Q1 miss, CMRG and cyclical risks partly offset strong buy; 3 Dec 21:26 batch is empty, no new disclosure.
+Rationale: Yield and multiples still support the screen, but Q1 miss, CMRG and cyclical risks partly offset strong buy; 3 Dec 22:26 batch is empty, no new disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -204,7 +204,7 @@ No new articles in the 3 Dec 20:11 UTC incremental news batch since the 18:06 re
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.
 
-### 2026-12-03T21:28:21.030077+00:00
-No new articles in the 3 Dec 21:26 UTC incremental news batch since the 20:12 refresh.  
+### 2026-12-03T22:27:42.964193+00:00
+No new articles in the 3 Dec 22:26 UTC incremental news batch since the 20:12 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.

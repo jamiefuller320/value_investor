@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 46 · Updated 2026-12-03T21:11:32.161033+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-03T22:09:59.835922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.72
-Rationale: Filed Q3 operating loss and higher Kling spend still weaken the buy screen; the 21:11 UTC batch adds nothing and Yahoo stops at Jun 2026, so quarterly cash flow and TTM FCF stay unverified.
+Rationale: Filed Q3 operating loss and higher Kling spend still weaken the buy screen; no news in the 22:09 batch and Yahoo stops at Jun 2026, so quarterly cash flow and TTM FCF stay unverified.
 RiskTags: regulatory, competitive, leverage, key_person, other
 
 ## Weekly updates
@@ -234,7 +234,7 @@ No material change: the 19:07 UTC news batch since the 17:51 refresh returned ze
 Yahoo pack refreshed at 19:07 UTC—quarterly income still ends Jun 2026 (filed Q3 not in Yahoo); quarterly cash flow remains empty (TTM suppressed).  
 HKEX index refreshed; Q3/nine-month results to 30 Sep 2026 unchanged; no new in-window filings.
 
-### 2026-12-03T21:11:32.161033+00:00
-No material change since the 19:07 UTC refresh: the 21:11 UTC news batch returned zero Kuaishou articles.  
-Yahoo quarterly income still ends Jun 2026 (filed Q3 not reflected); quarterly cash flow remains empty (TTM suppressed).  
-HKEX index refreshed; Q3/nine-month results to 30 Sep 2026 unchanged, with no new in-window filings.
+### 2026-12-03T22:09:59.835922+00:00
+No material change: the 22:09 UTC news batch since the 19:07 refresh returned zero Kuaishou articles.  
+Yahoo pack refreshed at 22:09 UTC—quarterly income still ends Jun 2026 (filed Q3 not in Yahoo); quarterly cash flow remains empty (TTM suppressed).  
+HKEX index refreshed; Q3/nine-month results to 30 Sep 2026 unchanged; no new in-window filings.

@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 31 · Updated 2026-12-03T21:22:52.685675+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-03T22:20:48.825296+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -159,7 +159,7 @@ Since 18:01 UTC the batch adds a reported Somerset distribution-centre closure b
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.  
 No material change to the accumulate overlay versus the 18:01 refresh.
 
-### 2026-12-03T21:22:52.685675+00:00
-Since 20:02 UTC the batch only repeats WJAC confirmation of Somerset distribution-centre closure by end-2027 (news only, not in filings).  
-No new SEC extracts beyond the 4 Nov Q3 10-Q.  
+### 2026-12-03T22:20:48.825296+00:00
+Since 20:02 UTC the batch adds WJAC confirmation of Somerset distribution-centre closure by end-2027 and a MarketWatch piece on relative share outperformance on 3 Dec (news only, not filings).
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.
 No material change to the accumulate overlay versus the 20:02 refresh.
