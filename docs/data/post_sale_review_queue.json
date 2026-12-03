@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T00:47:39.883899+00:00",
+  "generated_at": "2026-12-03T02:33:39.034880+00:00",
   "observe_only": true,
   "influences_live": false,
   "package": "M",
@@ -40,10 +40,10 @@
       "tag": "FTSE control",
       "epoch_join": "fail_closed_ok"
     },
-    "candidate_exits": 94,
-    "sealed_candidate_exits": 62,
+    "candidate_exits": 98,
+    "sealed_candidate_exits": 66,
     "control_candidate_exits": 32,
-    "just_sold_candidates": 4,
+    "just_sold_candidates": 8,
     "attention_filter": {
       "just_sold": "always",
       "reply": "never_in_active_history_only",
@@ -93,16 +93,1137 @@
     }
   },
   "labels_store": "post_sale_review_labels.json",
-  "active_count": 16,
+  "active_count": 20,
   "actioned_count": 139,
   "reply_count": 0,
-  "new_count": 16,
+  "new_count": 20,
   "by_book": {
-    "N200": 15,
+    "N210": 1,
+    "N200": 18,
     "FTSE control": 1
   },
   "sort_default": "interesting",
   "active": [
+    {
+      "review_id": "138e12a2736f561859b1",
+      "review_fingerprint": "138e12a2736f561859b1",
+      "episode_key": "n210|CURY.L|2026-11-25|2026-12-02",
+      "tag": "new",
+      "book_id": "n210",
+      "book_tag": "N210",
+      "model_id": "n210",
+      "registration_id": "strand-e-ai-judgment-fixed-stake-v0",
+      "ticker": "CURY.L",
+      "entry_at": "2026-11-25T10:27:37.796545+00:00",
+      "exit_at": "2026-12-02T11:31:15.689297+00:00",
+      "opened_at": "2026-11-25T10:27:37.796545+00:00",
+      "sold_at": "2026-12-02T11:31:15.689297+00:00",
+      "hold_days": 7,
+      "exit_kind": "just_sold",
+      "return_pct": 1.49,
+      "basis_label": "fair_cost_episode",
+      "close_in": {
+        "days_before": 14,
+        "days_after": 14,
+        "start": "2026-11-11",
+        "end": "2026-12-16"
+      },
+      "wider_tf": {
+        "days_before": 180,
+        "days_after": 90,
+        "start": "2026-05-29",
+        "end": "2027-03-02"
+      },
+      "charts": {
+        "episode": {
+          "days_before": 14,
+          "days_after": 14,
+          "start": "2026-11-11",
+          "end": "2026-12-16"
+        },
+        "wider_tf": {
+          "days_before": 180,
+          "days_after": 90,
+          "start": "2026-05-29",
+          "end": "2027-03-02"
+        }
+      },
+      "avg_cost": null,
+      "exit_price": null,
+      "population": "sealed_lifecycle",
+      "influences_live": false,
+      "observe_only": true,
+      "package": "M",
+      "days_since_exit": 0,
+      "phase_clock": "exit_run_at",
+      "exit_reason": "identity_break_conviction_below_floor",
+      "entry_detail": {
+        "research_verdict": "accumulate",
+        "conviction_score": 0.6085,
+        "timing_signal": "neutral"
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "ai_filters_newly_clear",
+        "label": "AI/filter gates newly cleared (entry): verdict=accumulate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "research_verdict": "accumulate",
+          "conviction_score": 0.6085,
+          "timing_signal": "neutral"
+        },
+        "influences_live": false
+      },
+      "sell_decision": {
+        "side": "sell",
+        "code": "identity_break_conviction_below_floor",
+        "label": "Identity break (conviction_below_floor)",
+        "source": "episode.exit_reason",
+        "join_ok": true,
+        "structured": {
+          "raw": "identity_break_conviction_below_floor"
+        },
+        "influences_live": false
+      },
+      "buy_reason": "AI/filter gates newly cleared (entry): verdict=accumulate",
+      "sell_reason": "Identity break (conviction_below_floor)",
+      "decision_reasons_join_ok": true,
+      "framing": "[N210] CURY.L · 2026-12-02 · hold 7d · just_sold\nBought because: AI/filter gates newly cleared (entry): verdict=accumulate\nSold because: Identity break (conviction_below_floor)\nCharts: episode window + wider TF (owner verifies both)\nOutcome (fair_cost_episode): 1.49%\nContext read-only — not a new veto. influences_live=false",
+      "llm_opinion": "N210 closed CURY.L after a 7-day hold (2026-11-25 → 2026-12-02, just_sold): near-flat / small gain (1.49% fair_cost_episode). Rapid entry→exit Bought because: AI/filter gates newly cleared (entry): verdict=accumulate. Sold because: Identity break (conviction_below_floor). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+      "learning_points": [
+        "Verify episode chart and wider TF together before Accepting framing.",
+        "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+        "Ground comments in the structured sell reason (Identity break (conviction_below_floor)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit.",
+        "Short hold: check whether exit timing / churn looks premature vs the wider range the owner may see on longer history.",
+        "Small/positive fair-cost on a short hold can still sit at a poor cyclical location on wider TF — flag that pattern in Comment if so."
+      ],
+      "chart_annotations": {
+        "schema_version": 1,
+        "episode": "Episode: 7-day hold, near-flat / small gain (1.49% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Post-exit path — premature sell?; Entry quality band.",
+        "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+        "marks": [
+          {
+            "id": "hold_path",
+            "pattern": "hold_path",
+            "type": "region",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Hold path (entry→exit)",
+            "tone": "info",
+            "cite": "episode_window",
+            "influences_live": false,
+            "t0": "2026-11-25",
+            "t1": "2026-12-02"
+          },
+          {
+            "id": "premature_sell_region",
+            "pattern": "premature_sell",
+            "type": "post_exit_band",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Post-exit path — premature sell?",
+            "tone": "warn",
+            "cite": "short_hold_non_mechanical",
+            "influences_live": false,
+            "t0": "2026-12-02",
+            "t1": "2026-12-23"
+          },
+          {
+            "id": "entry_quality",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Entry quality band",
+            "tone": "info",
+            "cite": "entry_at",
+            "influences_live": false,
+            "t0": "2026-11-20",
+            "t1": "2026-11-27",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "wider_tf"
+            ],
+            "label": "Entry vs wider range (support / cyclical location)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "ref": "entry"
+          },
+          {
+            "id": "exit_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Exit vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-02",
+            "t1": "2026-12-02",
+            "ref": "exit"
+          }
+        ]
+      },
+      "opinion_source": "deterministic_v0",
+      "buy_strengths": [
+        "Buy decision is joinable: AI/filter gates newly cleared (entry): verdict=accumulate — comments can ground on that trail."
+      ],
+      "buy_weaknesses": [],
+      "sell_strengths": [
+        "Sell decision is joinable: Identity break (conviction_below_floor) [identity_break_conviction_below_floor] — weigh 'premature' claims against this code."
+      ],
+      "sell_weaknesses": [
+        "Short hold: check whether exit timing looks premature vs the wider range."
+      ],
+      "learning_point_forward": "Short-hold exits need wider-TF range-location critique before treating fair-cost as timing proof.",
+      "same_day_round_trip": false,
+      "same_day_assessment": "not_applicable",
+      "same_day_soft_penalty": false,
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "N210 closed CURY.L after a 7-day hold (2026-11-25 → 2026-12-02, just_sold): near-flat / small gain (1.49% fair_cost_episode). Rapid entry→exit Bought because: AI/filter gates newly cleared (entry): verdict=accumulate. Sold because: Identity break (conviction_below_floor). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+          "learning_points": [
+            "Verify episode chart and wider TF together before Accepting framing.",
+            "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+            "Ground comments in the structured sell reason (Identity break (conviction_below_floor)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit.",
+            "Short hold: check whether exit timing / churn looks premature vs the wider range the owner may see on longer history.",
+            "Small/positive fair-cost on a short hold can still sit at a poor cyclical location on wider TF — flag that pattern in Comment if so."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "episode": "Episode: 7-day hold, near-flat / small gain (1.49% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Post-exit path — premature sell?; Entry quality band.",
+            "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+            "marks": [
+              {
+                "id": "hold_path",
+                "pattern": "hold_path",
+                "type": "region",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Hold path (entry→exit)",
+                "tone": "info",
+                "cite": "episode_window",
+                "influences_live": false,
+                "t0": "2026-11-25",
+                "t1": "2026-12-02"
+              },
+              {
+                "id": "premature_sell_region",
+                "pattern": "premature_sell",
+                "type": "post_exit_band",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Post-exit path — premature sell?",
+                "tone": "warn",
+                "cite": "short_hold_non_mechanical",
+                "influences_live": false,
+                "t0": "2026-12-02",
+                "t1": "2026-12-23"
+              },
+              {
+                "id": "entry_quality",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Entry quality band",
+                "tone": "info",
+                "cite": "entry_at",
+                "influences_live": false,
+                "t0": "2026-11-20",
+                "t1": "2026-11-27",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "wider_tf"
+                ],
+                "label": "Entry vs wider range (support / cyclical location)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "ref": "entry"
+              },
+              {
+                "id": "exit_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Exit vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-02",
+                "t1": "2026-12-02",
+                "ref": "exit"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: AI/filter gates newly cleared (entry): verdict=accumulate — comments can ground on that trail."
+          ],
+          "buy_weaknesses": [],
+          "sell_strengths": [
+            "Sell decision is joinable: Identity break (conviction_below_floor) [identity_break_conviction_below_floor] — weigh 'premature' claims against this code."
+          ],
+          "sell_weaknesses": [
+            "Short hold: check whether exit timing looks premature vs the wider range."
+          ],
+          "learning_point_forward": "Short-hold exits need wider-TF range-location critique before treating fair-cost as timing proof.",
+          "same_day_round_trip": false,
+          "same_day_assessment": "not_applicable",
+          "source": "deterministic_v0",
+          "at": "2026-12-03T02:33:39.031835+00:00",
+          "influences_live": false
+        }
+      ]
+    },
+    {
+      "review_id": "328c10599d0a05449352",
+      "review_fingerprint": "328c10599d0a05449352",
+      "episode_key": "n200|INCH.L|2026-10-18|2026-12-02",
+      "tag": "new",
+      "book_id": "n200",
+      "book_tag": "N200",
+      "model_id": "n200",
+      "registration_id": "strand-b-plain-value-tech-timing-v0",
+      "ticker": "INCH.L",
+      "entry_at": "2026-10-18T07:58:03.521754+00:00",
+      "exit_at": "2026-12-02T11:31:15.689297+00:00",
+      "opened_at": "2026-10-18T07:58:03.521754+00:00",
+      "sold_at": "2026-12-02T11:31:15.689297+00:00",
+      "hold_days": 45,
+      "exit_kind": "just_sold",
+      "return_pct": -0.69,
+      "basis_label": "fair_cost_episode",
+      "close_in": {
+        "days_before": 14,
+        "days_after": 14,
+        "start": "2026-10-04",
+        "end": "2026-12-16"
+      },
+      "wider_tf": {
+        "days_before": 180,
+        "days_after": 90,
+        "start": "2026-04-21",
+        "end": "2027-03-02"
+      },
+      "charts": {
+        "episode": {
+          "days_before": 14,
+          "days_after": 14,
+          "start": "2026-10-04",
+          "end": "2026-12-16"
+        },
+        "wider_tf": {
+          "days_before": 180,
+          "days_after": 90,
+          "start": "2026-04-21",
+          "end": "2027-03-02"
+        }
+      },
+      "avg_cost": null,
+      "exit_price": null,
+      "population": "sealed_lifecycle",
+      "influences_live": false,
+      "observe_only": true,
+      "package": "M",
+      "days_since_exit": 0,
+      "phase_clock": "exit_run_at",
+      "exit_reason": "leave_buy_tier",
+      "entry_reason": "enter_buy_tier",
+      "buy_decision": {
+        "side": "buy",
+        "code": "enter_buy_tier",
+        "label": "Entered buy-tier (new cross)",
+        "source": "episode.entry_reason",
+        "join_ok": true,
+        "structured": {},
+        "influences_live": false
+      },
+      "sell_decision": {
+        "side": "sell",
+        "code": "leave_buy_tier",
+        "label": "Left buy-tier (identity exit)",
+        "source": "episode.exit_reason",
+        "join_ok": true,
+        "structured": {
+          "raw": "leave_buy_tier"
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Entered buy-tier (new cross)",
+      "sell_reason": "Left buy-tier (identity exit)",
+      "decision_reasons_join_ok": true,
+      "framing": "[N200] INCH.L · 2026-12-02 · hold 45d · just_sold\nBought because: Entered buy-tier (new cross)\nSold because: Left buy-tier (identity exit)\nCharts: episode window + wider TF (owner verifies both)\nOutcome (fair_cost_episode): -0.69%\nContext read-only — not a new veto. influences_live=false",
+      "llm_opinion": "N200 closed INCH.L after a 45-day hold (2026-10-18 → 2026-12-02, just_sold): small loss (-0.69% fair_cost_episode). Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+      "learning_points": [
+        "Verify episode chart and wider TF together before Accepting framing.",
+        "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+        "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit."
+      ],
+      "chart_annotations": {
+        "schema_version": 1,
+        "episode": "Episode: 45-day hold, small loss (-0.69% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Entry quality band; Entry vs wider range (support / cyclical location).",
+        "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+        "marks": [
+          {
+            "id": "hold_path",
+            "pattern": "hold_path",
+            "type": "region",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Hold path (entry→exit)",
+            "tone": "info",
+            "cite": "episode_window",
+            "influences_live": false,
+            "t0": "2026-10-18",
+            "t1": "2026-12-02"
+          },
+          {
+            "id": "entry_quality",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Entry quality band",
+            "tone": "info",
+            "cite": "entry_at",
+            "influences_live": false,
+            "t0": "2026-10-13",
+            "t1": "2026-10-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "wider_tf"
+            ],
+            "label": "Entry vs wider range (support / cyclical location)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "ref": "entry"
+          },
+          {
+            "id": "exit_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Exit vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-02",
+            "t1": "2026-12-02",
+            "ref": "exit"
+          }
+        ]
+      },
+      "opinion_source": "deterministic_v0",
+      "buy_strengths": [
+        "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail."
+      ],
+      "buy_weaknesses": [],
+      "sell_strengths": [
+        "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+        "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+      ],
+      "sell_weaknesses": [],
+      "learning_point_forward": "Carry one concrete chart/decision pattern forward into the cue-consumer MFT lesson intake — never auto-apply knobs on sealed books (Package M only).",
+      "same_day_round_trip": false,
+      "same_day_assessment": "not_applicable",
+      "same_day_soft_penalty": false,
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "N200 closed INCH.L after a 45-day hold (2026-10-18 → 2026-12-02, just_sold): small loss (-0.69% fair_cost_episode). Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+          "learning_points": [
+            "Verify episode chart and wider TF together before Accepting framing.",
+            "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+            "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "episode": "Episode: 45-day hold, small loss (-0.69% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Entry quality band; Entry vs wider range (support / cyclical location).",
+            "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+            "marks": [
+              {
+                "id": "hold_path",
+                "pattern": "hold_path",
+                "type": "region",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Hold path (entry→exit)",
+                "tone": "info",
+                "cite": "episode_window",
+                "influences_live": false,
+                "t0": "2026-10-18",
+                "t1": "2026-12-02"
+              },
+              {
+                "id": "entry_quality",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Entry quality band",
+                "tone": "info",
+                "cite": "entry_at",
+                "influences_live": false,
+                "t0": "2026-10-13",
+                "t1": "2026-10-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "wider_tf"
+                ],
+                "label": "Entry vs wider range (support / cyclical location)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "ref": "entry"
+              },
+              {
+                "id": "exit_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Exit vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-02",
+                "t1": "2026-12-02",
+                "ref": "exit"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail."
+          ],
+          "buy_weaknesses": [],
+          "sell_strengths": [
+            "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+            "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+          ],
+          "sell_weaknesses": [],
+          "learning_point_forward": "Carry one concrete chart/decision pattern forward into the cue-consumer MFT lesson intake — never auto-apply knobs on sealed books (Package M only).",
+          "same_day_round_trip": false,
+          "same_day_assessment": "not_applicable",
+          "source": "deterministic_v0",
+          "at": "2026-12-03T02:33:39.029677+00:00",
+          "influences_live": false
+        }
+      ]
+    },
+    {
+      "review_id": "29fc828637dbf491f971",
+      "review_fingerprint": "29fc828637dbf491f971",
+      "episode_key": "n200|RNK.L|2026-11-25|2026-12-02",
+      "tag": "new",
+      "book_id": "n200",
+      "book_tag": "N200",
+      "model_id": "n200",
+      "registration_id": "strand-b-plain-value-tech-timing-v0",
+      "ticker": "RNK.L",
+      "entry_at": "2026-11-25T10:27:37.796545+00:00",
+      "exit_at": "2026-12-02T11:31:15.689297+00:00",
+      "opened_at": "2026-11-25T10:27:37.796545+00:00",
+      "sold_at": "2026-12-02T11:31:15.689297+00:00",
+      "hold_days": 7,
+      "exit_kind": "just_sold",
+      "return_pct": -0.91,
+      "basis_label": "fair_cost_episode",
+      "close_in": {
+        "days_before": 14,
+        "days_after": 14,
+        "start": "2026-11-11",
+        "end": "2026-12-16"
+      },
+      "wider_tf": {
+        "days_before": 180,
+        "days_after": 90,
+        "start": "2026-05-29",
+        "end": "2027-03-02"
+      },
+      "charts": {
+        "episode": {
+          "days_before": 14,
+          "days_after": 14,
+          "start": "2026-11-11",
+          "end": "2026-12-16"
+        },
+        "wider_tf": {
+          "days_before": 180,
+          "days_after": 90,
+          "start": "2026-05-29",
+          "end": "2027-03-02"
+        }
+      },
+      "avg_cost": null,
+      "exit_price": null,
+      "population": "sealed_lifecycle",
+      "influences_live": false,
+      "observe_only": true,
+      "package": "M",
+      "days_since_exit": 0,
+      "phase_clock": "exit_run_at",
+      "exit_reason": "leave_buy_tier",
+      "entry_reason": "enter_buy_tier",
+      "buy_decision": {
+        "side": "buy",
+        "code": "enter_buy_tier",
+        "label": "Entered buy-tier (new cross)",
+        "source": "episode.entry_reason",
+        "join_ok": true,
+        "structured": {},
+        "influences_live": false
+      },
+      "sell_decision": {
+        "side": "sell",
+        "code": "leave_buy_tier",
+        "label": "Left buy-tier (identity exit)",
+        "source": "episode.exit_reason",
+        "join_ok": true,
+        "structured": {
+          "raw": "leave_buy_tier"
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Entered buy-tier (new cross)",
+      "sell_reason": "Left buy-tier (identity exit)",
+      "decision_reasons_join_ok": true,
+      "framing": "[N200] RNK.L · 2026-12-02 · hold 7d · just_sold\nBought because: Entered buy-tier (new cross)\nSold because: Left buy-tier (identity exit)\nCharts: episode window + wider TF (owner verifies both)\nOutcome (fair_cost_episode): -0.91%\nContext read-only — not a new veto. influences_live=false",
+      "llm_opinion": "N200 closed RNK.L after a 7-day hold (2026-11-25 → 2026-12-02, just_sold): small loss (-0.91% fair_cost_episode). Rapid entry→exit Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+      "learning_points": [
+        "Verify episode chart and wider TF together before Accepting framing.",
+        "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+        "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit.",
+        "Short hold with buy-tier / target-set exit: churn may be mechanical identity leave — weigh that before calling the sell premature."
+      ],
+      "chart_annotations": {
+        "schema_version": 1,
+        "episode": "Episode: 7-day hold, small loss (-0.91% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Mechanical leave — not timing skill; Entry quality band.",
+        "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+        "marks": [
+          {
+            "id": "hold_path",
+            "pattern": "hold_path",
+            "type": "region",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Hold path (entry→exit)",
+            "tone": "info",
+            "cite": "episode_window",
+            "influences_live": false,
+            "t0": "2026-11-25",
+            "t1": "2026-12-02"
+          },
+          {
+            "id": "mechanical_short_hold",
+            "pattern": "mechanical_exit",
+            "type": "region",
+            "charts": [
+              "episode"
+            ],
+            "label": "Mechanical leave — not timing skill",
+            "tone": "info",
+            "cite": "sell_code=leave_buy_tier",
+            "influences_live": false,
+            "t0": "2026-11-25",
+            "t1": "2026-12-02"
+          },
+          {
+            "id": "entry_quality",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Entry quality band",
+            "tone": "info",
+            "cite": "entry_at",
+            "influences_live": false,
+            "t0": "2026-11-20",
+            "t1": "2026-11-27",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "wider_tf"
+            ],
+            "label": "Entry vs wider range (support / cyclical location)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "ref": "entry"
+          },
+          {
+            "id": "exit_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Exit vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-02",
+            "t1": "2026-12-02",
+            "ref": "exit"
+          }
+        ]
+      },
+      "opinion_source": "deterministic_v0",
+      "buy_strengths": [
+        "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail."
+      ],
+      "buy_weaknesses": [],
+      "sell_strengths": [
+        "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+        "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+      ],
+      "sell_weaknesses": [
+        "Short hold: check whether exit timing looks premature vs the wider range."
+      ],
+      "learning_point_forward": "Short mechanical leave-buy-tier exits are identity churn, not timing skill — do not harden 'hold longer' from these without a separate twin.",
+      "same_day_round_trip": false,
+      "same_day_assessment": "not_applicable",
+      "same_day_soft_penalty": false,
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "N200 closed RNK.L after a 7-day hold (2026-11-25 → 2026-12-02, just_sold): small loss (-0.91% fair_cost_episode). Rapid entry→exit Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+          "learning_points": [
+            "Verify episode chart and wider TF together before Accepting framing.",
+            "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+            "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit.",
+            "Short hold with buy-tier / target-set exit: churn may be mechanical identity leave — weigh that before calling the sell premature."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "episode": "Episode: 7-day hold, small loss (-0.91% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Mechanical leave — not timing skill; Entry quality band.",
+            "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+            "marks": [
+              {
+                "id": "hold_path",
+                "pattern": "hold_path",
+                "type": "region",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Hold path (entry→exit)",
+                "tone": "info",
+                "cite": "episode_window",
+                "influences_live": false,
+                "t0": "2026-11-25",
+                "t1": "2026-12-02"
+              },
+              {
+                "id": "mechanical_short_hold",
+                "pattern": "mechanical_exit",
+                "type": "region",
+                "charts": [
+                  "episode"
+                ],
+                "label": "Mechanical leave — not timing skill",
+                "tone": "info",
+                "cite": "sell_code=leave_buy_tier",
+                "influences_live": false,
+                "t0": "2026-11-25",
+                "t1": "2026-12-02"
+              },
+              {
+                "id": "entry_quality",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Entry quality band",
+                "tone": "info",
+                "cite": "entry_at",
+                "influences_live": false,
+                "t0": "2026-11-20",
+                "t1": "2026-11-27",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "wider_tf"
+                ],
+                "label": "Entry vs wider range (support / cyclical location)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "ref": "entry"
+              },
+              {
+                "id": "exit_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Exit vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-02",
+                "t1": "2026-12-02",
+                "ref": "exit"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail."
+          ],
+          "buy_weaknesses": [],
+          "sell_strengths": [
+            "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+            "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+          ],
+          "sell_weaknesses": [
+            "Short hold: check whether exit timing looks premature vs the wider range."
+          ],
+          "learning_point_forward": "Short mechanical leave-buy-tier exits are identity churn, not timing skill — do not harden 'hold longer' from these without a separate twin.",
+          "same_day_round_trip": false,
+          "same_day_assessment": "not_applicable",
+          "source": "deterministic_v0",
+          "at": "2026-12-03T02:33:39.029719+00:00",
+          "influences_live": false
+        }
+      ]
+    },
+    {
+      "review_id": "25e5d12e71c20111d54a",
+      "review_fingerprint": "25e5d12e71c20111d54a",
+      "episode_key": "n200|VCT.L|2026-09-27|2026-12-02",
+      "tag": "new",
+      "book_id": "n200",
+      "book_tag": "N200",
+      "model_id": "n200",
+      "registration_id": "strand-b-plain-value-tech-timing-v0",
+      "ticker": "VCT.L",
+      "entry_at": "2026-09-27T07:15:34.843280+00:00",
+      "exit_at": "2026-12-02T11:31:15.689297+00:00",
+      "opened_at": "2026-09-27T07:15:34.843280+00:00",
+      "sold_at": "2026-12-02T11:31:15.689297+00:00",
+      "hold_days": 66,
+      "exit_kind": "just_sold",
+      "return_pct": 2.98,
+      "basis_label": "fair_cost_episode",
+      "close_in": {
+        "days_before": 14,
+        "days_after": 14,
+        "start": "2026-09-13",
+        "end": "2026-12-16"
+      },
+      "wider_tf": {
+        "days_before": 180,
+        "days_after": 90,
+        "start": "2026-03-31",
+        "end": "2027-03-02"
+      },
+      "charts": {
+        "episode": {
+          "days_before": 14,
+          "days_after": 14,
+          "start": "2026-09-13",
+          "end": "2026-12-16"
+        },
+        "wider_tf": {
+          "days_before": 180,
+          "days_after": 90,
+          "start": "2026-03-31",
+          "end": "2027-03-02"
+        }
+      },
+      "avg_cost": null,
+      "exit_price": null,
+      "population": "sealed_lifecycle",
+      "influences_live": false,
+      "observe_only": true,
+      "package": "M",
+      "days_since_exit": 0,
+      "phase_clock": "exit_run_at",
+      "exit_reason": "leave_buy_tier",
+      "entry_reason": "enter_buy_tier",
+      "buy_decision": {
+        "side": "buy",
+        "code": "enter_buy_tier",
+        "label": "Entered buy-tier (new cross)",
+        "source": "episode.entry_reason",
+        "join_ok": true,
+        "structured": {},
+        "influences_live": false
+      },
+      "sell_decision": {
+        "side": "sell",
+        "code": "leave_buy_tier",
+        "label": "Left buy-tier (identity exit)",
+        "source": "episode.exit_reason",
+        "join_ok": true,
+        "structured": {
+          "raw": "leave_buy_tier"
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Entered buy-tier (new cross)",
+      "sell_reason": "Left buy-tier (identity exit)",
+      "decision_reasons_join_ok": true,
+      "framing": "[N200] VCT.L · 2026-12-02 · hold 66d · just_sold\nBought because: Entered buy-tier (new cross)\nSold because: Left buy-tier (identity exit)\nCharts: episode window + wider TF (owner verifies both)\nOutcome (fair_cost_episode): 2.98%\nContext read-only — not a new veto. influences_live=false",
+      "llm_opinion": "N200 closed VCT.L after a 66-day hold (2026-09-27 → 2026-12-02, just_sold): gain (2.98% fair_cost_episode). Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+      "learning_points": [
+        "Verify episode chart and wider TF together before Accepting framing.",
+        "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+        "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit."
+      ],
+      "chart_annotations": {
+        "schema_version": 1,
+        "episode": "Episode: 66-day hold, gain (2.98% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Entry quality band; Entry vs wider range (support / cyclical location).",
+        "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+        "marks": [
+          {
+            "id": "hold_path",
+            "pattern": "hold_path",
+            "type": "region",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Hold path (entry→exit)",
+            "tone": "info",
+            "cite": "episode_window",
+            "influences_live": false,
+            "t0": "2026-09-27",
+            "t1": "2026-12-02"
+          },
+          {
+            "id": "entry_quality",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Entry quality band",
+            "tone": "info",
+            "cite": "entry_at",
+            "influences_live": false,
+            "t0": "2026-09-22",
+            "t1": "2026-09-29",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "wider_tf"
+            ],
+            "label": "Entry vs wider range (support / cyclical location)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "ref": "entry"
+          },
+          {
+            "id": "exit_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "episode",
+              "wider_tf"
+            ],
+            "label": "Exit vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-02",
+            "t1": "2026-12-02",
+            "ref": "exit"
+          }
+        ]
+      },
+      "opinion_source": "deterministic_v0",
+      "buy_strengths": [
+        "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail.",
+        "Positive fair-cost outcome supports the pick/entry enough for alignment review — still check cyclical location on wider TF."
+      ],
+      "buy_weaknesses": [],
+      "sell_strengths": [
+        "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+        "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+      ],
+      "sell_weaknesses": [],
+      "learning_point_forward": "Carry one concrete chart/decision pattern forward into the cue-consumer MFT lesson intake — never auto-apply knobs on sealed books (Package M only).",
+      "same_day_round_trip": false,
+      "same_day_assessment": "not_applicable",
+      "same_day_soft_penalty": false,
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "N200 closed VCT.L after a 66-day hold (2026-09-27 → 2026-12-02, just_sold): gain (2.98% fair_cost_episode). Bought because: Entered buy-tier (new cross). Sold because: Left buy-tier (identity exit). Read episode window for the trade path and wider TF for the cyclical / trend context the episode alone can hide. Observe-only — not a veto.",
+          "learning_points": [
+            "Verify episode chart and wider TF together before Accepting framing.",
+            "Comment on missed patterns (range location, climb after exit, rapid churn) — factory must reply; no knobs/fills from this loop.",
+            "Ground comments in the structured sell reason (Left buy-tier (identity exit)) — e.g. 'premature' is only meaningful vs a timing/tech trigger, not a buy-tier / identity exit."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "episode": "Episode: 66-day hold, gain (2.98% fair_cost_episode). Confirm entry/exit marks match the sealed/control path. Pattern marks: Hold path (entry→exit); Entry quality band; Entry vs wider range (support / cyclical location).",
+            "wider_tf": "Wider TF: judge range location and post-exit climb/fade that the episode sleeve can hide. Factory pattern marks illustrate the opinion — agree/disagree on the picture.",
+            "marks": [
+              {
+                "id": "hold_path",
+                "pattern": "hold_path",
+                "type": "region",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Hold path (entry→exit)",
+                "tone": "info",
+                "cite": "episode_window",
+                "influences_live": false,
+                "t0": "2026-09-27",
+                "t1": "2026-12-02"
+              },
+              {
+                "id": "entry_quality",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Entry quality band",
+                "tone": "info",
+                "cite": "entry_at",
+                "influences_live": false,
+                "t0": "2026-09-22",
+                "t1": "2026-09-29",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "wider_tf"
+                ],
+                "label": "Entry vs wider range (support / cyclical location)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "ref": "entry"
+              },
+              {
+                "id": "exit_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "episode",
+                  "wider_tf"
+                ],
+                "label": "Exit vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-02",
+                "t1": "2026-12-02",
+                "ref": "exit"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Entered buy-tier (new cross) — comments can ground on that trail.",
+            "Positive fair-cost outcome supports the pick/entry enough for alignment review — still check cyclical location on wider TF."
+          ],
+          "buy_weaknesses": [],
+          "sell_strengths": [
+            "Sell decision is joinable: Left buy-tier (identity exit) [leave_buy_tier] — weigh 'premature' claims against this code.",
+            "Mechanical identity / buy-tier leave is an honest sealed exit, not a silent timing skill claim."
+          ],
+          "sell_weaknesses": [],
+          "learning_point_forward": "Carry one concrete chart/decision pattern forward into the cue-consumer MFT lesson intake — never auto-apply knobs on sealed books (Package M only).",
+          "same_day_round_trip": false,
+          "same_day_assessment": "not_applicable",
+          "source": "deterministic_v0",
+          "at": "2026-12-03T02:33:39.029758+00:00",
+          "influences_live": false
+        }
+      ]
+    },
     {
       "review_id": "be44128a33c70942cfb7",
       "review_fingerprint": "be44128a33c70942cfb7",
@@ -394,7 +1515,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.874745+00:00",
+          "at": "2026-12-03T02:33:39.029493+00:00",
           "influences_live": false
         }
       ]
@@ -692,7 +1813,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.874856+00:00",
+          "at": "2026-12-03T02:33:39.029580+00:00",
           "influences_live": false
         }
       ]
@@ -990,7 +2111,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.874933+00:00",
+          "at": "2026-12-03T02:33:39.029633+00:00",
           "influences_live": false
         }
       ]
@@ -1045,7 +2166,7 @@
       "influences_live": false,
       "observe_only": true,
       "package": "M",
-      "days_since_exit": 6,
+      "days_since_exit": 7,
       "phase_clock": "exit_run_at",
       "exit_reason": "leave_buy_tier",
       "entry_reason": "enter_buy_tier",
@@ -1322,7 +2443,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.874998+00:00",
+          "at": "2026-12-03T02:33:39.029797+00:00",
           "influences_live": false
         }
       ]
@@ -1582,7 +2703,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.877044+00:00",
+          "at": "2026-12-03T02:33:39.031286+00:00",
           "influences_live": false
         }
       ]
@@ -1887,7 +3008,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.881760+00:00",
+          "at": "2026-12-03T02:33:39.033335+00:00",
           "influences_live": false
         }
       ]
@@ -1942,7 +3063,7 @@
       "influences_live": false,
       "observe_only": true,
       "package": "M",
-      "days_since_exit": 55,
+      "days_since_exit": 56,
       "phase_clock": "exit_run_at",
       "exit_reason": "leave_buy_tier",
       "entry_reason": "enter_buy_tier",
@@ -2219,7 +3340,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.876183+00:00",
+          "at": "2026-12-03T02:33:39.030696+00:00",
           "influences_live": false
         }
       ]
@@ -2519,7 +3640,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.875185+00:00",
+          "at": "2026-12-03T02:33:39.029921+00:00",
           "influences_live": false
         }
       ]
@@ -2819,7 +3940,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.876512+00:00",
+          "at": "2026-12-03T02:33:39.030874+00:00",
           "influences_live": false
         }
       ]
@@ -3151,7 +4272,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.879523+00:00",
+          "at": "2026-12-03T02:33:39.031602+00:00",
           "influences_live": false
         }
       ]
@@ -3451,7 +4572,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.879672+00:00",
+          "at": "2026-12-03T02:33:39.031706+00:00",
           "influences_live": false
         }
       ]
@@ -3751,7 +4872,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.876462+00:00",
+          "at": "2026-12-03T02:33:39.030839+00:00",
           "influences_live": false
         }
       ]
@@ -4051,7 +5172,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.876607+00:00",
+          "at": "2026-12-03T02:33:39.030943+00:00",
           "influences_live": false
         }
       ]
@@ -4106,7 +5227,7 @@
       "influences_live": false,
       "observe_only": true,
       "package": "M",
-      "days_since_exit": 80,
+      "days_since_exit": 81,
       "phase_clock": "exit_run_at",
       "exit_reason": "leave_buy_tier",
       "entry_reason": "enter_buy_tier",
@@ -4351,7 +5472,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.875261+00:00",
+          "at": "2026-12-03T02:33:39.029960+00:00",
           "influences_live": false
         }
       ]
@@ -4406,7 +5527,7 @@
       "influences_live": false,
       "observe_only": true,
       "package": "M",
-      "days_since_exit": 80,
+      "days_since_exit": 81,
       "phase_clock": "exit_run_at",
       "exit_reason": "leave_buy_tier",
       "entry_reason": "enter_buy_tier",
@@ -4651,7 +5772,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.875585+00:00",
+          "at": "2026-12-03T02:33:39.030215+00:00",
           "influences_live": false
         }
       ]
@@ -4706,7 +5827,7 @@
       "influences_live": false,
       "observe_only": true,
       "package": "M",
-      "days_since_exit": 80,
+      "days_since_exit": 81,
       "phase_clock": "exit_run_at",
       "exit_reason": "leave_buy_tier",
       "entry_reason": "enter_buy_tier",
@@ -4951,7 +6072,7 @@
           "same_day_round_trip": false,
           "same_day_assessment": "not_applicable",
           "source": "deterministic_v0",
-          "at": "2026-12-03T00:47:39.876081+00:00",
+          "at": "2026-12-03T02:33:39.030621+00:00",
           "influences_live": false
         }
       ]
