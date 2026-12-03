@@ -12,13 +12,13 @@
           "at": "2026-12-02T09:05:16.818135+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-03T12:55:33.288800+00:00"
         }
       },
       "attempts": {
         "AB": 1,
-        "BA": 1
+        "BA": 2
       },
       "cost": {
         "AB": {
@@ -35,7 +35,7 @@
           "input_tokens": null,
           "output_tokens": null,
           "total_tokens": null,
-          "latency_seconds": 33.27
+          "latency_seconds": 29.345
         }
       }
     },
@@ -81,12 +81,12 @@
         },
         "BA": {
           "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "at": "2026-12-03T12:55:33.288800+00:00"
         }
       },
       "attempts": {
         "AB": 1,
-        "BA": 1
+        "BA": 2
       },
       "cost": {
         "AB": {
@@ -103,7 +103,7 @@
           "input_tokens": null,
           "output_tokens": null,
           "total_tokens": null,
-          "latency_seconds": 41.939
+          "latency_seconds": 23.957
         }
       }
     },
@@ -115,12 +115,12 @@
         },
         "BA": {
           "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "at": "2026-12-03T12:55:33.288800+00:00"
         }
       },
       "attempts": {
         "AB": 1,
-        "BA": 1
+        "BA": 2
       },
       "cost": {
         "AB": {
@@ -137,7 +137,7 @@
           "input_tokens": null,
           "output_tokens": null,
           "total_tokens": null,
-          "latency_seconds": 38.328
+          "latency_seconds": 31.472
         }
       }
     },
@@ -145,16 +145,16 @@
       "orders": {
         "AB": {
           "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "at": "2026-12-03T12:55:33.288800+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-03T12:55:33.288800+00:00"
         }
       },
       "attempts": {
-        "AB": 1,
-        "BA": 1
+        "AB": 2,
+        "BA": 2
       },
       "cost": {
         "AB": {
@@ -163,7 +163,7 @@
           "input_tokens": null,
           "output_tokens": null,
           "total_tokens": null,
-          "latency_seconds": 35.43
+          "latency_seconds": 36.374
         },
         "BA": {
           "estimated_usd": 0.94,
@@ -171,7 +171,7 @@
           "input_tokens": null,
           "output_tokens": null,
           "total_tokens": null,
-          "latency_seconds": 39.641
+          "latency_seconds": 29.244
         }
       }
     },
@@ -415,33 +415,29 @@
     }
   },
   "spend": {
-    "estimated_usd": 22.56,
-    "calls": 24,
+    "estimated_usd": 27.26,
+    "calls": 29,
     "cap_usd": 28.0
   },
   "errors": [
-    "ftse350__SCT.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5806 (char 5805))",
-    "ftse350__KLR.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5245 (char 5244))",
-    "ftse350__BP.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5721 (char 5720))",
-    "sp500__FIS AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 4197 (char 4196))",
-    "sp500__FIS BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 6051 (char 6050))",
-    "sp500__SNDK BA: invalid judge output (invalid JSON: Expecting ':' delimiter: line 1 column 1605 (char 1604))",
-    "sp500__ADM BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5794 (char 5793))",
-    "asx200__PLS.AX AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5079 (char 5078))",
-    "asx200__AAI.AX AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5593 (char 5592))",
-    "asx200__WDS.AX BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5578 (char 5577))",
-    "nasdaq100__STX AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 4955 (char 4954))",
-    "nasdaq100__STX BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5373 (char 5372))"
+    "ftse350__KLR.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 4956 (char 4955))",
+    "ftse350__BP.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 6304 (char 6303))",
+    "sp500__FIS AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5214 (char 5213))",
+    "stopped: judge cap $28.00 reached at $27.26"
   ],
   "started_at": "2026-12-02T09:05:16.818135+00:00",
   "observe_only": true,
   "influences_live": false,
-  "last_run_at": "2026-12-02T09:05:16.818135+00:00",
+  "last_run_at": "2026-12-03T12:55:33.288800+00:00",
   "runtime_check": {
-    "checked_at": "2026-12-02T09:05:16.818135+00:00",
+    "checked_at": "2026-12-03T12:55:33.288800+00:00",
     "judge_model": "gpt-5.6-luna",
     "judge_family": "openai",
     "available": true
   },
-  "judged_pairs": 2
+  "judged_pairs": 3,
+  "budget_stop": {
+    "kind": "cap",
+    "detail": "judge cap $28.00 reached at $27.26"
+  }
 }

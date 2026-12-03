@@ -12,13 +12,263 @@
     "files": 48,
     "filing_bodies": 21
   },
-  "at": "2026-12-02T09:05:16.818135+00:00",
-  "attempt": 1,
-  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":3,\"reason\":\"Most cited filing figures and quotes are accurate, but it presents $16.865bn debt while the Q3 release reports $20.8bn debt outstanding and calls $599m net cash even though the cited balance-sheet figure is cash.\",\"quotes\":[{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"As of September 30, 2026, debt outstanding totaled $20.8 billion.\"},{\"source\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"quote\":\"Total debt, including current portion 16,865 10,353\"},{\"source\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"quote\":\"Cash and cash equivalents $ 740 $ 599\"}]},\"thesis_break\":{\"score\":4,\"reason\":\"The memo gives several concrete do-not-own triggers covering dividend coverage, leverage, goodwill/integration, and client loss, though some require facts the supplied files do not define precisely, such as a major client contract materially reducing recurring revenue.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Filed annual common dividends exceeding continuing free cash flow (OCF less PP&E capex) for two consecutive years without a disclosed, durable restructuring of capex or working capital\"},{\"source\":\"memo\",\"quote\":\"Material goodwill impairment or failed integration evidence explicitly linking Issuer Solutions to covenant pressure or liquidity strain\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Accumulate is consistent with the supplied strong-buy screen and FY2025 PP&E-based cash-flow coverage, but the rationale understates current debt by omitting borrowings and does not fully reconcile the much higher company-defined 2026 capital-expenditure burden.\",\"quotes\":[{\"source\":\"snapshots/20260725T101234Z.json\",\"quote\":\"\\\"signal\\\":\\\"strong_buy\\\"\"},{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"Free cash flow reflects net cash provided by operating activities less capital expenditures (additions to property and equipment and additions to software from the statement of cash flows).\"}]}},\"B\":{\"evidence\":{\"score\":5,\"reason\":\"The memo is exceptionally well grounded: its debt, leverage-plan, goodwill-headroom, gain, earnings, cash-flow, dividend, competitive, and litigation claims are tied to the supplied files, with appropriate distinctions between statutory, company-defined, and Yahoo measures.\",\"quotes\":[{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"As of September 30, 2026, debt outstanding totaled $20.8 billion.\"},{\"source\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"quote\":\"Based on these tests, we concluded that the estimated fair value of the Banking reporting unit exceeded its carrying amount by approximately 7 %\"},{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"Free cash flow reflects net cash provided by operating activities less capital expenditures (additions to property and equipment and additions to software from the statement of cash flows).\"}]},\"thesis_break\":{\"score\":5,\"reason\":\"The memo defines specific, observable do-not-own conditions: goodwill impairment, sub-1.0x company-defined FCF coverage or dividend cut, failure to delever, and a material uninsured litigation loss.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Company-defined free cash flow, after software as well as PP&E, covering dividends by less than 1.0×, or a cut from the $0.44 quarterly dividend.\"},{\"source\":\"memo\",\"quote\":\"Gross leverage failing to move toward the stated 2.8× target, with debt rising further from $20.8 billion or interest absorbing the free-cash-flow surplus.\"}]},\"verdict_justified\":{\"score\":5,\"reason\":\"Caution and 0.72 confidence match the evidence: cash flow covers dividends, but leverage is high, repurchases are curtailed, Banking goodwill has only approximately 7% headroom, and reported earnings include a large Worldpay-sale gain.\",\"quotes\":[{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"The Company expects to resume meaningful share repurchases once it has achieved its target gross leverage of approximately 2.8x.\"},{\"source\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"quote\":\"could result in a future goodwill impairment charge, which could be material.\"},{\"source\":\"filings/bodies/c08a7e1183c9815a.txt\",\"quote\":\"excludes the gain on sale, net of tax, which is recorded within Equity method investment earnings (loss), net of tax.\"}]}},\"preferred\":\"B\",\"preference_reason\":\"B is more complete and decision-useful: it uses the current $20.8bn debt figure, distinguishes company-defined FCF from the PP&E-only calculation, identifies the Worldpay gain distortion, and sets clearer ownership-breaking conditions.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY2025 continuing operating cash flow was $2.608bn, PP&E capital expenditure was $154m, and calculated FCF was $2.454bn.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY2025 common dividends paid were approximately $847m.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"September 2026 total debt including current portion was $16.865bn.\",\"path\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"September 2026 net cash was $599m.\",\"path\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"supported\":false},{\"memo\":\"A\",\"claim\":\"The screen's raw and adjusted signals were strong_buy.\",\"path\":\"snapshots/20260725T101234Z.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Debt outstanding was $20.8bn at September 30, 2026.\",\"path\":\"filings/bodies/c08a7e1183c9815a.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FIS expected to resume meaningful repurchases after reaching approximately 2.8x gross leverage.\",\"path\":\"filings/bodies/c08a7e1183c9815a.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Banking goodwill headroom was approximately 7%.\",\"path\":\"filings/bodies/45ecdd60b95ea64e.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Nine-month 2026 company-defined FCF was $1.384bn and dividends paid were $687m.\",\"path\":\"filings/bodies/c08a7e1183c9815a.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The nine-month earnings comparison was affected by the Worldpay sale gain.\",\"path\":\"filings/bodies/c08a7e1183c9815a.txt\",\"supported\":true}]}",
-  "parsed": null,
-  "problems": [
-    "invalid JSON: Expecting ',' delimiter: line 1 column 6051 (char 6050)"
-  ],
-  "ok": false,
-  "prompt_sha256": "80713992fd82f41293e707c3c7d7232151eef328eeff7f0c8ff458f1e27b52dd"
+  "at": "2026-12-03T12:55:33.288800+00:00",
+  "attempt": 2,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most quoted filing data and FY2025 cash-flow figures are accurate, and A transparently notes the difference between SEC-derived and Yahoo FCF. However, its approximately $16.9 billion debt figure excludes commercial-paper borrowings shown separately in the filing, so it understates total debt exposure.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n            \"quote\": \"Total debt, including current portion 16,865 10,353\"\n          },\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"free_cashflow\\\":2454000000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"A gives several concrete do-not-own conditions covering dividend coverage, leverage, goodwill, integration, and client loss. Some triggers are subjective or difficult to monitor, such as a credible deleveraging path or management's assessment of material revenue loss.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Filed annual common dividends exceeding continuing free cash flow (OCF less PP&E capex) for two consecutive years\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"A disclosed loss of a major banking or capital-markets client contract that management states will materially reduce recurring revenue\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The accumulate verdict is supported by FY2025 FCF covering dividends and a strong-buy screen, while the memo acknowledges debt and FCF-definition risks. Confidence is somewhat high given that the filing also shows $20.8 billion of debt outstanding and thin Banking goodwill headroom, neither of which A incorporates fully.\",\n        \"quotes\": [\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"dividends_paid\\\":{\\\"value\\\":847000000.0\"\n          },\n          {\n            \"source\": \"snapshots/20260725T101234Z.json\",\n            \"quote\": \"\\\"signal\\\":\\\"strong_buy\\\"\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"B is strongly grounded in the supplied filings and snapshots, distinguishes company-defined FCF from PP&E-only FCF, and correctly connects debt, buyback restrictions, goodwill headroom, the Worldpay gain, and litigation disclosures to the investment case.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/c08a7e1183c9815a.txt\",\n            \"quote\": \"As of September 30, 2026, debt outstanding totaled $20.8 billion.\"\n          },\n          {\n            \"source\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n            \"quote\": \"Based on these tests, we concluded that the estimated fair value of the Banking reporting unit exceeded its carrying amount by approximately 7 %\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"B specifies measurable break conditions involving goodwill impairment, sub-1.0x company-defined FCF coverage, dividend cuts, leverage, interest burden, and litigation. The litigation condition is weaker because the supplied filing says the settlement is substantially insured and not expected to be material.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Company-defined free cash flow, after software as well as PP&E, covering dividends by less than 1.0×, or a cut from the $0.44 quarterly dividend.\"\n          },\n          {\n            \"source\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n            \"quote\": \"could result in a future goodwill impairment charge, which could be material.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 5,\n        \"reason\": \"Caution is well matched to the evidence: the screen remains strong-buy and cash flow covers dividends, but debt, temporarily curtailed buybacks, gain-distorted earnings, and approximately 7% Banking goodwill headroom materially weaken a stronger entry signal. The 0.72 confidence is consistent with both the supportive and adverse evidence shown.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/c08a7e1183c9815a.txt\",\n            \"quote\": \"The Company expects to resume meaningful share repurchases once it has achieved its target gross leverage of approximately 2.8x.\"\n          },\n          {\n            \"source\": \"filings/bodies/c08a7e1183c9815a.txt\",\n            \"quote\": \"excludes the gain on sale, net of tax, which is recorded within Equity method investment earnings (loss), net of tax.\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B gives the strategy a better-calibrated decision framework by using total debt, company-defined FCF, goodwill headroom, buyback restrictions, and the Worldpay gain while still recognizing that the supplied screen remains strong-buy and dividend coverage is positive.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 continuing operating cash flow was approximately $2.608 billion, PP&E capital expenditure was $154 million, and filing-derived FCF was $2.454 billion.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 common dividends paid were approximately $847 million.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"September 2026 total debt including current portion was approximately $16.865 billion.\",\n      \"path\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The goodwill increase was tied to the scale of the recent portfolio change.\",\n      \"path\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The raw and adjusted screening signals were both strong_buy.\",\n      \"path\": \"snapshots/20260725T101234Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Debt outstanding was $20.8 billion as of September 30, 2026.\",\n      \"path\": \"filings/bodies/c08a7e1183c9815a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Meaningful share repurchases were deferred until gross leverage reached approximately 2.8x.\",\n      \"path\": \"filings/bodies/c08a7e1183c9815a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Banking goodwill fair-value headroom was approximately 7%.\",\n      \"path\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The Worldpay sale gain inflated reported earnings and was excluded from the comparable earnings measure.\",\n      \"path\": \"filings/bodies/c08a7e1183c9815a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month 2026 company-defined FCF was $1.384 billion versus $687 million of dividends paid.\",\n      \"path\": \"filings/bodies/c08a7e1183c9815a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The Merchant Solutions securities settlement was largely insured and not expected to materially affect results or financial condition.\",\n      \"path\": \"filings/bodies/45ecdd60b95ea64e.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most quoted filing data and FY2025 cash-flow figures are accurate, and A transparently notes the difference between SEC-derived and Yahoo FCF. However, its approximately $16.9 billion debt figure excludes commercial-paper borrowings shown separately in the filing, so it understates total debt exposure.",
+          "quotes": [
+            {
+              "source": "filings/bodies/45ecdd60b95ea64e.txt",
+              "quote": "Total debt, including current portion 16,865 10,353"
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":2454000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "A gives several concrete do-not-own conditions covering dividend coverage, leverage, goodwill, integration, and client loss. Some triggers are subjective or difficult to monitor, such as a credible deleveraging path or management's assessment of material revenue loss.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Filed annual common dividends exceeding continuing free cash flow (OCF less PP&E capex) for two consecutive years"
+            },
+            {
+              "source": "memo",
+              "quote": "A disclosed loss of a major banking or capital-markets client contract that management states will materially reduce recurring revenue"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The accumulate verdict is supported by FY2025 FCF covering dividends and a strong-buy screen, while the memo acknowledges debt and FCF-definition risks. Confidence is somewhat high given that the filing also shows $20.8 billion of debt outstanding and thin Banking goodwill headroom, neither of which A incorporates fully.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"dividends_paid\":{\"value\":847000000.0"
+            },
+            {
+              "source": "snapshots/20260725T101234Z.json",
+              "quote": "\"signal\":\"strong_buy\""
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "B is strongly grounded in the supplied filings and snapshots, distinguishes company-defined FCF from PP&E-only FCF, and correctly connects debt, buyback restrictions, goodwill headroom, the Worldpay gain, and litigation disclosures to the investment case.",
+          "quotes": [
+            {
+              "source": "filings/bodies/c08a7e1183c9815a.txt",
+              "quote": "As of September 30, 2026, debt outstanding totaled $20.8 billion."
+            },
+            {
+              "source": "filings/bodies/45ecdd60b95ea64e.txt",
+              "quote": "Based on these tests, we concluded that the estimated fair value of the Banking reporting unit exceeded its carrying amount by approximately 7 %"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "B specifies measurable break conditions involving goodwill impairment, sub-1.0x company-defined FCF coverage, dividend cuts, leverage, interest burden, and litigation. The litigation condition is weaker because the supplied filing says the settlement is substantially insured and not expected to be material.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Company-defined free cash flow, after software as well as PP&E, covering dividends by less than 1.0×, or a cut from the $0.44 quarterly dividend."
+            },
+            {
+              "source": "filings/bodies/45ecdd60b95ea64e.txt",
+              "quote": "could result in a future goodwill impairment charge, which could be material."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "Caution is well matched to the evidence: the screen remains strong-buy and cash flow covers dividends, but debt, temporarily curtailed buybacks, gain-distorted earnings, and approximately 7% Banking goodwill headroom materially weaken a stronger entry signal. The 0.72 confidence is consistent with both the supportive and adverse evidence shown.",
+          "quotes": [
+            {
+              "source": "filings/bodies/c08a7e1183c9815a.txt",
+              "quote": "The Company expects to resume meaningful share repurchases once it has achieved its target gross leverage of approximately 2.8x."
+            },
+            {
+              "source": "filings/bodies/c08a7e1183c9815a.txt",
+              "quote": "excludes the gain on sale, net of tax, which is recorded within Equity method investment earnings (loss), net of tax."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B gives the strategy a better-calibrated decision framework by using total debt, company-defined FCF, goodwill headroom, buyback restrictions, and the Worldpay gain while still recognizing that the supplied screen remains strong-buy and dividend coverage is positive.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 continuing operating cash flow was approximately $2.608 billion, PP&E capital expenditure was $154 million, and filing-derived FCF was $2.454 billion.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 common dividends paid were approximately $847 million.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "September 2026 total debt including current portion was approximately $16.865 billion.",
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The goodwill increase was tied to the scale of the recent portfolio change.",
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "The raw and adjusted screening signals were both strong_buy.",
+        "path": "snapshots/20260725T101234Z.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Debt outstanding was $20.8 billion as of September 30, 2026.",
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Meaningful share repurchases were deferred until gross leverage reached approximately 2.8x.",
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Banking goodwill fair-value headroom was approximately 7%.",
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Worldpay sale gain inflated reported earnings and was excluded from the comparable earnings measure.",
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 company-defined FCF was $1.384 billion versus $687 million of dividends paid.",
+        "path": "filings/bodies/c08a7e1183c9815a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Merchant Solutions securities settlement was largely insured and not expected to materially affect results or financial condition.",
+        "path": "filings/bodies/45ecdd60b95ea64e.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/45ecdd60b95ea64e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "snapshots/20260725T101234Z.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/c08a7e1183c9815a.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/45ecdd60b95ea64e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/45ecdd60b95ea64e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c08a7e1183c9815a.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c08a7e1183c9815a.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "d1123406b744fd92c195312dd23f88df86cfe218a340fcc6750eeff06559181f"
 }
