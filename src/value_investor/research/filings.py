@@ -6464,6 +6464,10 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://www.polarcapital.co.uk/static/documents/25_RNS_30.03.2025_Final_mJFpY0SkYp.pdf": "annual",
     "https://www.polarcapital.co.uk/static/documents/PCH_Final_Results_31-March-2024.pdf": "annual",
     "https://www.polarcapital.co.uk/static/documents/25_RNS_30.09.2024_Final_xqvcj9NChW.pdf": "interim",
+    # eng-20261202-04: OIZ.IR — Origin Enterprises S3 slugs lack interim/trading tokens.
+    "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2026/03/Origin-Enterprises-plc-Interim-Results-FY26-Presentation.pdf": "interim",
+    "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2026/06/Origin-Enterprises-plc-Q3-Trading-Update-11.06.26.pdf": "trading_update",
+    "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2025/11/Q1-FY26-Trading-Update.pdf": "trading_update",
     # eng-20261013-08: PEBB.L — Concrete5 IR filenames (AR_Interactive / ARA_2024 / HY_26) lack annual/interim tokens.
     "https://www.thepebblegroup.com/application/files/7117/7505/8006/272947_Pebble_Group_AR_Interactive.pdf": "annual",
     "https://www.thepebblegroup.com/application/files/3417/4587/6836/270065_Pebble_ARA_2024_INTERACTIVE3_FINAL.pdf": "annual",

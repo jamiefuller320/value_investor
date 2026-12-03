@@ -38,6 +38,7 @@ from value_investor.research.gap_fill_sources import (
     deepen_thin_filings_if_needed,
     execute_planned_alternate_sources,
     inspect_local_sources,
+    merge_ingest_ir_manifest_into_gap_fill_source_map,
     suggest_alternate_sources,
 )
 from value_investor.research.ingest import ingest_research_sources
@@ -108,6 +109,8 @@ BODY_GAP_BATCH_TICKERS = frozenset(
         "EVN.VI",
         # eng-20261201-01: euro_depth IFX.DE thin_body until ESEF H1 rows deepen (igc-20261126-01).
         "IFX.DE",
+        # eng-20261202-04: iseq20/euro_depth OIZ.IR unmeasured — allowlisted IR presentation PDFs.
+        "OIZ.IR",
     }
 )
 BODY_GAP_BATCH_PRIORITY_BONUS = 8.0
@@ -1497,6 +1500,17 @@ def _execute_ingest_improvement_pass(
                 ingest_suggestions=ingest_suggestions,
                 filings_with_body=before,
             )
+            if ir_refetch and fetch_filings_ir_allowlist(target.ticker):
+                merge_ingest_ir_manifest_into_gap_fill_source_map(
+                    ticker=target.ticker,
+                    company_name=target.name,
+                    sources_dir=sources_dir,
+                    market=market,
+                    ir_refetch=ir_refetch,
+                    ir_presentation_metrics=ir_presentation_metrics,
+                    planned_alternate_sources=planned,
+                    inventory=inventory,
+                )
             screen_run_manifest = attach_screen_run_manifest(
                 sources_dir,
                 target.ticker,
