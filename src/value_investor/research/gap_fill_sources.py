@@ -712,6 +712,71 @@ def prepare_gap_fill_source_pack(
     return payload
 
 
+def merge_ingest_ir_manifest_into_gap_fill_source_map(
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+    market: str | None,
+    ir_refetch: dict[str, Any],
+    ir_presentation_metrics: dict[str, Any],
+    planned_alternate_sources: list[dict[str, Any]] | None = None,
+    inventory: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Stamp ingest-improvement IR presentation refetch onto ``gap_fill_source_map.json``.
+
+    Gap-fill agents read ``ir_refetch`` / ``company_ir_presentation`` from the map even when
+    ``deepen_thin_filings_if_needed`` skips with ``sufficient_bodies``.
+    """
+    sources_dir = Path(sources_dir)
+    if not ir_refetch:
+        return {}
+    map_path = sources_dir / "gap_fill_source_map.json"
+    existing: dict[str, Any] = {}
+    resolved = resolve_json_path(map_path)
+    if resolved is not None:
+        try:
+            existing = read_json(resolved)
+        except (OSError, ValueError, TypeError):
+            existing = {}
+    inv = inventory if inventory is not None else inspect_local_sources(sources_dir)
+    planned = (
+        planned_alternate_sources
+        if planned_alternate_sources is not None
+        else list(existing.get("planned_alternate_sources") or [])
+    )
+    metrics_block = {
+        "bridge_count": int(ir_presentation_metrics.get("bridge_count") or 0),
+        "segment_split_count": int(ir_presentation_metrics.get("segment_split_count") or 0),
+        "lease_maturity_count": int(ir_presentation_metrics.get("lease_maturity_count") or 0),
+        "mandatory": bool(ir_presentation_metrics.get("mandatory") or ir_refetch.get("mandatory")),
+        "path": str(sources_dir / "ir_presentation_metrics.json"),
+    }
+    payload: dict[str, Any] = {
+        **existing,
+        "ticker": ticker,
+        "company_name": company_name,
+        "market": market,
+        "built_at": existing.get("built_at") or datetime.now(UTC).isoformat(),
+        "ingest_improvement_ir_stamped_at": datetime.now(UTC).isoformat(),
+        "inventory": inv,
+        "ir_refetch": ir_refetch,
+        "ir_presentation_metrics": metrics_block,
+        "planned_alternate_sources": planned,
+        "evidence_ladder": list(existing.get("evidence_ladder") or EVIDENCE_LADDER),
+    }
+    if not str(existing.get("instructions") or "").strip():
+        payload["instructions"] = (
+            "Walk evidence_ladder in order. Cite what was tried. "
+            "Use ir_presentation_metrics.json for presentation-grade FCF/dividend bridge lines "
+            "when company_ir_presentation refetch ran during ingest improvement."
+        )
+    write_json(map_path, payload, compact=False, compress=False)
+    payload["source_map_path"] = str(map_path)
+    return payload
+
+
 def execute_planned_alternate_sources(
     *,
     ticker: str,

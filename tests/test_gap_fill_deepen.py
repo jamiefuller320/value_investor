@@ -352,6 +352,55 @@ def test_prepare_gap_fill_calls_ir_refetch_for_allowlisted_ticker(
     assert pack["body_refetch"]["fetched"] == 1
 
 
+def test_eng_20261202_04_merge_ingest_ir_manifest_into_gap_fill_source_map(tmp_path: Path):
+    """eng-20261202-04: ingest-improvement IR refetch stamps gap_fill_source_map.json."""
+    import json
+
+    from value_investor.research.gap_fill_sources import (
+        merge_ingest_ir_manifest_into_gap_fill_source_map,
+    )
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"summary": {"with_body": 3, "total": 5}, "filings": []}),
+        encoding="utf-8",
+    )
+    ir_refetch = {
+        "fetched": 2,
+        "attempted": 3,
+        "mandatory": True,
+        "allowlist_count": 5,
+        "note": "refetch_ir_presentation_sources",
+    }
+    metrics = {
+        "bridge_count": 1,
+        "segment_split_count": 0,
+        "lease_maturity_count": 0,
+        "mandatory": True,
+    }
+    planned = [{"id": "company_ir_presentation", "score": "8"}]
+
+    payload = merge_ingest_ir_manifest_into_gap_fill_source_map(
+        ticker="OIZ.IR",
+        company_name="Origin Enterprises plc",
+        sources_dir=tmp_path,
+        market="iseq20",
+        ir_refetch=ir_refetch,
+        ir_presentation_metrics=metrics,
+        planned_alternate_sources=planned,
+    )
+
+    assert payload["ir_refetch"]["fetched"] == 2
+    map_path = tmp_path / "gap_fill_source_map.json"
+    assert map_path.exists()
+    saved = json.loads(map_path.read_text(encoding="utf-8"))
+    assert saved["ir_refetch"]["note"] == "refetch_ir_presentation_sources"
+    assert saved["planned_alternate_sources"][0]["id"] == "company_ir_presentation"
+    assert saved["ir_presentation_metrics"]["mandatory"] is True
+    assert "ingest_improvement_ir_stamped_at" in saved
+
+
 @patch("value_investor.research.gap_fill_sources.fetch_alternate_gap_fill_news", return_value=[])
 @patch("value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies")
 @patch("value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist")

@@ -7593,6 +7593,30 @@ def test_builtin_ir_allowlist_includes_oiz_ir():
     assert len(fetch_filings_ir_allowlist("OIZ")) >= 4
 
 
+def test_eng_20261202_04_oiz_ir_allowlist_periods():
+    """eng-20261202-04: Origin Enterprises presentation + trading PDFs need explicit periods."""
+    rows = fetch_filings_ir_allowlist("OIZ.IR")
+    by_url = {row["url"]: row["period"] for row in rows}
+    assert (
+        by_url[
+            "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2026/03/Origin-Enterprises-plc-Interim-Results-FY26-Presentation.pdf"
+        ]
+        == "interim"
+    )
+    assert (
+        by_url[
+            "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2026/06/Origin-Enterprises-plc-Q3-Trading-Update-11.06.26.pdf"
+        ]
+        == "trading_update"
+    )
+    assert (
+        by_url[
+            "https://wp-origin-resources-2024.s3.eu-west-2.amazonaws.com/media/2025/11/Q1-FY26-Trading-Update.pdf"
+        ]
+        == "trading_update"
+    )
+
+
 def test_builtin_ir_allowlist_includes_una_as_eng_20261011_01():
     """eng-20261011-01: UNA.AS unmeasured — empty IR allowlist blocked refetch (igc-20261005-02)."""
     from value_investor.research.filings import _BUILTIN_IR_URLS, fetch_filings_ir_allowlist

@@ -265,6 +265,30 @@ def test_planned_sources_includes_ir_presentation_for_euro_depth_dq7a_ir():
     assert all("donegaligroup.com" in str(row.get("url") or "") for row in rows)
 
 
+def test_planned_sources_includes_ir_presentation_for_oiz_ir_eng_20261202_04():
+    """eng-20261202-04: OIZ.IR unmeasured — ingest plans company_ir_presentation from builtin allowlist."""
+    from value_investor.research.filings import fetch_filings_ir_allowlist
+
+    inventory = {
+        "thin": ["filings_bodies", "ir_presentation_metrics"],
+        "filings_summary": {"with_body": 0, "total": 0},
+    }
+    planned = _planned_sources_for_ticker(
+        ticker="OIZ.IR",
+        market="iseq20",
+        inventory=inventory,
+        ingest_suggestions=[],
+        filings_with_body=0,
+    )
+    planned_ids = {row["id"] for row in planned}
+    assert "company_ir_presentation" in planned_ids
+    rows = fetch_filings_ir_allowlist("OIZ.IR")
+    assert len(rows) >= 4
+    periods = {row["period"] for row in rows}
+    assert "interim" in periods
+    assert "trading_update" in periods
+
+
 def test_planned_sources_includes_ir_presentation_for_asx200_unmeasured():
     from value_investor.research.filings import fetch_filings_ir_allowlist
 
@@ -1927,3 +1951,61 @@ def test_eng_20261110_03_ingest_improvement_ir_presentation_metrics_from_refetch
     row = summary.results[0]
     assert row["ir_presentation_metrics"]["segment_split_count"] == 1
     assert row["ir_refetch"]["note"] == "refetch_ir_presentation_sources"
+
+
+@patch("value_investor.research.ingest_improvement.deepen_thin_filings_if_needed")
+@patch("value_investor.research.ingest_improvement.execute_planned_alternate_sources")
+@patch("value_investor.research.ingest_improvement.refetch_ir_allowlist_filing_bodies")
+@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist")
+@patch("value_investor.research.ingest_improvement.refetch_euro_filings_primary_bodies")
+@patch("value_investor.research.ingest_improvement.ingest_research_sources")
+@patch("value_investor.research.ingest_improvement.sanitize_filings_index")
+@patch("value_investor.research.ingest_improvement.bootstrap_buy_tier_research")
+def test_eng_20261202_04_ingest_improvement_stamps_gap_fill_source_map(
+    mock_bootstrap,
+    mock_sanitize,
+    mock_ingest_sources,
+    mock_euro_primary,
+    mock_ir_rows,
+    mock_ir_refetch,
+    mock_alternate,
+    mock_deepen,
+    tmp_path: Path,
+):
+    """eng-20261202-04: gap_fill_source_map.json records IR refetch when deepen skips."""
+    output_dir = tmp_path / "output"
+    sources = output_dir / "research" / "OIZ.IR" / "sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 5, "with_body": 3}, "filings": []}),
+        encoding="utf-8",
+    )
+    mock_ingest_sources.return_value = {"filings_summary": {"with_body": 3, "total": 5}}
+    mock_euro_primary.return_value = {"fetched": 0, "ir_allowlist": {"fetched": 0}}
+    mock_ir_rows.return_value = [{"id": "ir_oiz", "source": "ir_allowlist"}]
+    mock_ir_refetch.return_value = {
+        "fetched": 2,
+        "note": "refetch_ir_presentation_sources",
+        "mandatory": True,
+        "ir_presentation_metrics": {"bridge_count": 1, "mandatory": True},
+    }
+    mock_alternate.return_value = {"fetched": 0}
+    mock_deepen.return_value = {"skipped": True, "reason": "sufficient_bodies"}
+
+    run_ingest_improvement_pass(
+        reports=[_report("OIZ.IR", "Origin Enterprises plc")],
+        output_dir=output_dir,
+        market="iseq20",
+        max_targets=1,
+        suggestions_path=tmp_path / "missing.json",
+    )
+
+    map_path = sources / "gap_fill_source_map.json"
+    assert map_path.exists()
+    saved = json.loads(map_path.read_text(encoding="utf-8"))
+    assert saved["ir_refetch"]["fetched"] == 2
+    assert any(
+        row.get("id") == "company_ir_presentation"
+        for row in saved.get("planned_alternate_sources") or []
+    )
