@@ -1,0 +1,4389 @@
+{
+  "lab_id": "strategy-book-spike-lab-v0",
+  "registration_id": "strategy-book-us-rehearsal-v0",
+  "parent_registration_id": "owner-strategy-book-v0",
+  "observe_only": true,
+  "influences_live": false,
+  "exploratory": true,
+  "evidence": false,
+  "purpose": "Can a fast rise in a held name be sold into and bought back lower (owner, 2026-12-02: whether a high rate of change in price can be acted on if a short-term spike tends to revert quickly to the trend)? Variants fixed before the first run replay the primary's own closed episodes on daily closes: sell the session after a spike, buy back after a close at or below the pre-spike reference or after a fixed wait, and stay out if the registered exit comes first. Scored against the registered episode at the rehearsal's costs and at a stress cost with stamp duty on each buy-back. Serves the exit and hold rules. Both windows were already read, so a pick is design input for the strategy book version review, not evidence. It seals nothing.",
+  "computed_at": "2026-12-03T10:05:07+00:00",
+  "windows_reproduced": {
+    "development": true,
+    "confirmation": true
+  },
+  "replay": {
+    "replayed": 7915,
+    "not_replayed": {},
+    "registered_return_mismatches": 0
+  },
+  "rule": {
+    "episode_set": "primary mature episodes closed by the walk, held fill to registered exit",
+    "trigger": "at a close while held: rise over k sessions divided by the standard deviation of the 60 daily returns ending k sessions earlier, scaled by the square root of k, at least the variant's units; or a plain rise share",
+    "volatility_window": 60,
+    "trigger_after_buy": "strictly after the close of the fill or of the latest buy-back",
+    "sale": "close of the session after the trigger",
+    "buy_back": "close of the session after the first close at or below the reference, or the close the wait after the sale, whichever is first",
+    "references": {
+      "pre_spike_close": "the close k sessions before the trigger close",
+      "sma20": "the 20-session average of closes ending at the trigger"
+    },
+    "cap": "the registered exit session; a sale on or after it is not made, and a buy-back due on or after it is not made (the variant stays out)",
+    "costs": {
+      "fill_and_final_sell": "the episode's fair buy and sell costs, as registered",
+      "round_trip": "fair sell and buy costs plus the extra round-trip cost",
+      "extra_round_trip_cost": 0.001,
+      "stamp_on_rebuy": {
+        "rehearsal_cost": 0.0,
+        "stress_cost": 0.005
+      },
+      "compounding": "each round trip's costs scale the wealth at the time of the trade"
+    },
+    "matched_excess": "registered matched excess plus the variant's gross return less the registered gross return; days sold earn nothing",
+    "reverted": "bought back, or the registered exit, below the sale price",
+    "missed_runner": "bought back after the wait above the sale price, or stayed out and the registered exit is above the sale price",
+    "gain_per_trigger": "sale over buy-back price after the round trip's costs, less one; when the variant stayed out, sale over the registered exit price less one",
+    "capital_days": "idle_cash counts the registered calendar days; invested_days removes the held share of sessions sold",
+    "choice_basis": "stress_cost",
+    "reverted_share_above": 0.5
+  },
+  "variants": [
+    {
+      "column": "spike_k1_z2",
+      "rise_sessions": 1,
+      "volatility_units": 2.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k1_z3",
+      "rise_sessions": 1,
+      "volatility_units": 3.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k3_z2",
+      "rise_sessions": 3,
+      "volatility_units": 2.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k3_z3",
+      "rise_sessions": 3,
+      "volatility_units": 3.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k5_z2",
+      "rise_sessions": 5,
+      "volatility_units": 2.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k5_z3",
+      "rise_sessions": 5,
+      "volatility_units": 3.0,
+      "rise_share": null,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k5_pct10",
+      "rise_sessions": 5,
+      "volatility_units": null,
+      "rise_share": 0.1,
+      "buy_back_reference": "pre_spike_close",
+      "buy_back_wait_sessions": 10
+    },
+    {
+      "column": "spike_k3_z3_sma20",
+      "rise_sessions": 3,
+      "volatility_units": 3.0,
+      "rise_share": null,
+      "buy_back_reference": "sma20",
+      "buy_back_wait_sessions": 10
+    }
+  ],
+  "boards": {
+    "development": {
+      "whole": {
+        "signal_window": {
+          "first": "2000-01-01",
+          "last": "2012-12-31"
+        },
+        "registered": {
+          "count": 3802,
+          "fair_cost_median": 0.019510311107427014,
+          "fair_cost_mean": 0.020456455483602927,
+          "matched_excess_median": -0.0011250453986914937,
+          "matched_excess_mean": 0.0026092152354249263,
+          "held_sessions_median": 56.0,
+          "capital_days_return": 0.09745961606790812
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 4781,
+              "episodes_triggered": 2695,
+              "triggers_per_episode": 1.2574960547080485,
+              "reverted_share": 0.4904831625183016,
+              "bought_back_on_reversion": 1342,
+              "bought_back_after_wait": 2833,
+              "stayed_out_to_registered_exit": 606,
+              "missed_runner_share": 0.4814892281949383,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.951892909433173,
+              "share_of_held_sessions_out": 0.18942039888992412
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.01207056677282298,
+              "fair_cost_mean": 0.012246816228755536,
+              "matched_excess_median": -0.0037611929001498783,
+              "matched_excess_mean": -0.00024307275169442566,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.008209639254847393,
+                "median_difference": 0.0,
+                "standard_error": 0.0015527044802118514,
+                "t": -5.287316008598924,
+                "share_variant_better": 0.3116780641767491,
+                "share_variant_worse": 0.39663335086796425
+              },
+              "paired_triggered_only": {
+                "count": 2695,
+                "mean_difference": -0.011581836158415505,
+                "median_difference": -0.008403614457831443
+              },
+              "gain_per_trigger": {
+                "count": 4781,
+                "median": -0.0044951875000001085,
+                "mean": 0.0050741311521849426
+              },
+              "missed_runners": {
+                "count": 2302,
+                "gain_median": -0.033762589907471496,
+                "gain_mean": -0.04154095526735486,
+                "gain_sum_per_episode": -0.02515183561952943
+              },
+              "capital_days_return_idle_cash": 0.058346863104679215,
+              "capital_days_return_invested_days": 0.07196664935413194
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.007008872609536147,
+              "fair_cost_mean": 0.006345791503145159,
+              "matched_excess_median": -0.0037611929001498783,
+              "matched_excess_mean": -0.00024307275169442566,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.01411066398045777,
+                "median_difference": 0.0,
+                "standard_error": 0.0016233383555711715,
+                "t": -8.692373917015553,
+                "share_variant_better": 0.2795896896370331,
+                "share_variant_worse": 0.42872172540768017
+              },
+              "paired_triggered_only": {
+                "count": 2695,
+                "mean_difference": -0.019906769741632815,
+                "median_difference": -0.015480285537114998
+              },
+              "gain_per_trigger": {
+                "count": 4781,
+                "median": -0.008359573378839635,
+                "mean": 0.000723531889324872
+              },
+              "missed_runners": {
+                "count": 2302,
+                "gain_median": -0.03832417467929594,
+                "gain_mean": -0.045794181721367365,
+                "gain_sum_per_episode": -0.027727040063805282
+              },
+              "capital_days_return_idle_cash": 0.03023292104730723,
+              "capital_days_return_invested_days": 0.03729012858941899
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 1558,
+              "episodes_triggered": 1295,
+              "triggers_per_episode": 0.40978432403997894,
+              "reverted_share": 0.4672657252888318,
+              "bought_back_on_reversion": 259,
+              "bought_back_after_wait": 1034,
+              "stayed_out_to_registered_exit": 265,
+              "missed_runner_share": 0.5173299101412067,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.478818998716303,
+              "share_of_held_sessions_out": 0.06581733571823603
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.01633236490258455,
+              "fair_cost_mean": 0.01690372278659626,
+              "matched_excess_median": -0.0026188047988195857,
+              "matched_excess_mean": 0.0007514850713884556,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.003552732697006668,
+                "median_difference": 0.0,
+                "standard_error": 0.0010314521030597094,
+                "t": -3.4443991014879,
+                "share_variant_better": 0.1459758022093635,
+                "share_variant_worse": 0.1943713834823777
+              },
+              "paired_triggered_only": {
+                "count": 1295,
+                "mean_difference": -0.01043049398765973,
+                "median_difference": -0.010289087460574775
+              },
+              "gain_per_trigger": {
+                "count": 1558,
+                "median": -0.00638789576855564,
+                "mean": 0.021433867932205537
+              },
+              "missed_runners": {
+                "count": 806,
+                "gain_median": -0.034292894920042616,
+                "gain_mean": -0.042667965276771684,
+                "gain_sum_per_episode": -0.009045339298547601
+              },
+              "capital_days_return_idle_cash": 0.08053351834195027,
+              "capital_days_return_invested_days": 0.08620026290812342
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.01492132472161928,
+              "fair_cost_mean": 0.015025982210827342,
+              "matched_excess_median": -0.0026188047988195857,
+              "matched_excess_mean": 0.0007514850713884556,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.005430473272775586,
+                "median_difference": 0.0,
+                "standard_error": 0.0010639037986832048,
+                "t": -5.104289767079401,
+                "share_variant_better": 0.13308784850078906,
+                "share_variant_worse": 0.20725933719095213
+              },
+              "paired_triggered_only": {
+                "count": 1295,
+                "mean_difference": -0.015943366318990564,
+                "median_difference": -0.014104094853663596
+              },
+              "gain_per_trigger": {
+                "count": 1558,
+                "median": -0.010538241056616715,
+                "mean": 0.017314130976837754
+              },
+              "missed_runners": {
+                "count": 806,
+                "gain_median": -0.03864724520465079,
+                "gain_mean": -0.0468164691664767,
+                "gain_sum_per_episode": -0.009924795935870652
+              },
+              "capital_days_return_idle_cash": 0.07158749757426351,
+              "capital_days_return_invested_days": 0.07662475499498615
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 3427,
+              "episodes_triggered": 2260,
+              "triggers_per_episode": 0.9013677012098895,
+              "reverted_share": 0.4627954479136271,
+              "bought_back_on_reversion": 433,
+              "bought_back_after_wait": 2481,
+              "stayed_out_to_registered_exit": 513,
+              "missed_runner_share": 0.5272833381966735,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.805077327108258,
+              "share_of_held_sessions_out": 0.15034353560164818
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.013554279332280764,
+              "fair_cost_mean": 0.014131434578781346,
+              "matched_excess_median": -0.0017301767149607572,
+              "matched_excess_mean": 0.00010309445598623251,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.006325020904821583,
+                "median_difference": 0.0,
+                "standard_error": 0.001528659214518066,
+                "t": -4.137626519207975,
+                "share_variant_better": 0.25828511309836927,
+                "share_variant_worse": 0.3356128353498159
+              },
+              "paired_triggered_only": {
+                "count": 2260,
+                "mean_difference": -0.010640588265544981,
+                "median_difference": -0.008760924393866443
+              },
+              "gain_per_trigger": {
+                "count": 3427,
+                "median": -0.007137940729017744,
+                "mean": -0.003712539498845705
+              },
+              "missed_runners": {
+                "count": 1807,
+                "gain_median": -0.031355892465063206,
+                "gain_mean": -0.03949880739361464,
+                "gain_sum_per_episode": -0.018772841914850513
+              },
+              "capital_days_return_idle_cash": 0.06732565129089642,
+              "capital_days_return_invested_days": 0.07922794837965973
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.010652874948336836,
+              "fair_cost_mean": 0.009916924876581482,
+              "matched_excess_median": -0.0017301767149607572,
+              "matched_excess_mean": 0.00010309445598623251,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.010539530607021445,
+                "median_difference": 0.0,
+                "standard_error": 0.0016075800466419281,
+                "t": -6.556146693309274,
+                "share_variant_better": 0.2335612835349816,
+                "share_variant_worse": 0.3603366649132036
+              },
+              "paired_triggered_only": {
+                "count": 2260,
+                "mean_difference": -0.017730661667210414,
+                "median_difference": -0.014943601854173759
+              },
+              "gain_per_trigger": {
+                "count": 3427,
+                "median": -0.011349180447813856,
+                "mean": -0.007938909750675722
+              },
+              "missed_runners": {
+                "count": 1807,
+                "gain_median": -0.03610399192466229,
+                "gain_mean": -0.043838413857535265,
+                "gain_sum_per_episode": -0.020835353456224677
+              },
+              "capital_days_return_idle_cash": 0.04724668414919832,
+              "capital_days_return_invested_days": 0.05559928171669873
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 943,
+              "episodes_triggered": 840,
+              "triggers_per_episode": 0.2480273540241978,
+              "reverted_share": 0.45068928950159065,
+              "bought_back_on_reversion": 54,
+              "bought_back_after_wait": 701,
+              "stayed_out_to_registered_exit": 188,
+              "missed_runner_share": 0.5440084835630965,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.890774125132555,
+              "share_of_held_sessions_out": 0.04177233479649439
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.017275287637521453,
+              "fair_cost_mean": 0.018371629862718394,
+              "matched_excess_median": -0.00156889304886082,
+              "matched_excess_mean": 0.0015549339772716198,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.002084825620884536,
+                "median_difference": 0.0,
+                "standard_error": 0.0008759652348366724,
+                "t": -2.380032377966759,
+                "share_variant_better": 0.0920568122041031,
+                "share_variant_worse": 0.12835349815886377
+              },
+              "paired_triggered_only": {
+                "count": 840,
+                "mean_difference": -0.009436317869765481,
+                "median_difference": -0.010133999142893589
+              },
+              "gain_per_trigger": {
+                "count": 943,
+                "median": -0.008074969434455848,
+                "mean": -0.0048451383610692185
+              },
+              "missed_runners": {
+                "count": 513,
+                "gain_median": -0.031246869183037984,
+                "gain_mean": -0.041237563008332465,
+                "gain_sum_per_episode": -0.005564142510066953
+              },
+              "capital_days_return_idle_cash": 0.08752699090013132,
+              "capital_days_return_invested_days": 0.09133719156200008
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.016886077851545556,
+              "fair_cost_mean": 0.01722919384729464,
+              "matched_excess_median": -0.00156889304886082,
+              "matched_excess_mean": 0.0015549339772716198,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.0032272616363082872,
+                "median_difference": 0.0,
+                "standard_error": 0.000904019301862754,
+                "t": -3.5699034629663715,
+                "share_variant_better": 0.08179905312993162,
+                "share_variant_worse": 0.13861125723303525
+              },
+              "paired_triggered_only": {
+                "count": 840,
+                "mean_difference": -0.014607200882433462,
+                "median_difference": -0.014935290919054434
+              },
+              "gain_per_trigger": {
+                "count": 943,
+                "median": -0.012481381535894842,
+                "mean": -0.008806712915297861
+              },
+              "missed_runners": {
+                "count": 513,
+                "gain_median": -0.03562404692854704,
+                "gain_mean": -0.045473963331000636,
+                "gain_sum_per_episode": -0.0061357557045774135
+              },
+              "capital_days_return_idle_cash": 0.0820841430160198,
+              "capital_days_return_invested_days": 0.08565740713526077
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 2653,
+              "episodes_triggered": 1893,
+              "triggers_per_episode": 0.6977906365071015,
+              "reverted_share": 0.4598567659253675,
+              "bought_back_on_reversion": 202,
+              "bought_back_after_wait": 2037,
+              "stayed_out_to_registered_exit": 414,
+              "missed_runner_share": 0.5329815303430079,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.996984545797211,
+              "share_of_held_sessions_out": 0.1189246015335788
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.015570186121928122,
+              "fair_cost_mean": 0.015255164470491942,
+              "matched_excess_median": -0.002562511875955669,
+              "matched_excess_mean": 0.00039597137708585463,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.0052012910131109865,
+                "median_difference": 0.0,
+                "standard_error": 0.0014183491721648097,
+                "t": -3.66714425134984,
+                "share_variant_better": 0.21462388216728037,
+                "share_variant_worse": 0.2824829037348764
+              },
+              "paired_triggered_only": {
+                "count": 1893,
+                "mean_difference": -0.010446544338007381,
+                "median_difference": -0.006967074952241692
+              },
+              "gain_per_trigger": {
+                "count": 2653,
+                "median": -0.006446023219546015,
+                "mean": -0.0041774567669209004
+              },
+              "missed_runners": {
+                "count": 1414,
+                "gain_median": -0.029007642429633107,
+                "gain_mean": -0.0380952436290207,
+                "gain_sum_per_episode": -0.014167983822050305
+              },
+              "capital_days_return_idle_cash": 0.07267937857263057,
+              "capital_days_return_invested_days": 0.08248480887508321
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.012623589028348762,
+              "fair_cost_mean": 0.011954082784608676,
+              "matched_excess_median": -0.002562511875955669,
+              "matched_excess_mean": 0.00039597137708585463,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.00850237269899425,
+                "median_difference": 0.0,
+                "standard_error": 0.0014804350426651887,
+                "t": -5.74315822981848,
+                "share_variant_better": 0.18805891635981062,
+                "share_variant_worse": 0.30904786954234614
+              },
+              "paired_triggered_only": {
+                "count": 1893,
+                "mean_difference": -0.017076609086939327,
+                "median_difference": -0.012317839502139272
+              },
+              "gain_per_trigger": {
+                "count": 2653,
+                "median": -0.011000380345394745,
+                "mean": -0.008366234500144346
+              },
+              "missed_runners": {
+                "count": 1414,
+                "gain_median": -0.033552941704859285,
+                "gain_mean": -0.0424716702010475,
+                "gain_sum_per_episode": -0.015795618533477423
+              },
+              "capital_days_return_idle_cash": 0.05695220853709506,
+              "capital_days_return_invested_days": 0.06463583107692138
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 695,
+              "episodes_triggered": 640,
+              "triggers_per_episode": 0.18279852709100475,
+              "reverted_share": 0.46474820143884893,
+              "bought_back_on_reversion": 12,
+              "bought_back_after_wait": 538,
+              "stayed_out_to_registered_exit": 145,
+              "missed_runner_share": 0.5338129496402878,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.965467625899281,
+              "share_of_held_sessions_out": 0.031045255023491956
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.018301219762413667,
+              "fair_cost_mean": 0.019161875254492856,
+              "matched_excess_median": -0.0015512845179331645,
+              "matched_excess_mean": 0.0020764514446935138,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.001294580229110073,
+                "median_difference": 0.0,
+                "standard_error": 0.0006678141299742598,
+                "t": -1.9385337491435994,
+                "share_variant_better": 0.07206733298264072,
+                "share_variant_worse": 0.09626512361914781
+              },
+              "paired_triggered_only": {
+                "count": 640,
+                "mean_difference": -0.0076906156735570275,
+                "median_difference": -0.008124538788304936
+              },
+              "gain_per_trigger": {
+                "count": 695,
+                "median": -0.007544639232989092,
+                "mean": -0.0038132354378837257
+              },
+              "missed_runners": {
+                "count": 371,
+                "gain_median": -0.03086538807410044,
+                "gain_mean": -0.03841377902189527,
+                "gain_sum_per_episode": -0.0037484250439566405
+              },
+              "capital_days_return_idle_cash": 0.09129191550026561,
+              "capital_days_return_invested_days": 0.09421507923204103
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.017763775507238566,
+              "fair_cost_mean": 0.01831698359285028,
+              "matched_excess_median": -0.0015512845179331645,
+              "matched_excess_mean": 0.0020764514446935138,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.002139471890752647,
+                "median_difference": 0.0,
+                "standard_error": 0.0006968540635899782,
+                "t": -3.0701864314756873,
+                "share_variant_better": 0.06470278800631246,
+                "share_variant_worse": 0.10362966859547607
+              },
+              "paired_triggered_only": {
+                "count": 640,
+                "mean_difference": -0.012709800201002444,
+                "median_difference": -0.01311718070638826
+              },
+              "gain_per_trigger": {
+                "count": 695,
+                "median": -0.011322114147496398,
+                "mean": -0.007725694375927953
+              },
+              "missed_runners": {
+                "count": 371,
+                "gain_median": -0.03560167266949166,
+                "gain_mean": -0.04274883212067869,
+                "gain_sum_per_episode": -0.004171440483106732
+              },
+              "capital_days_return_idle_cash": 0.08726664254774148,
+              "capital_days_return_invested_days": 0.09006091718960313
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 1187,
+              "episodes_triggered": 984,
+              "triggers_per_episode": 0.31220410310362967,
+              "reverted_share": 0.493681550126369,
+              "bought_back_on_reversion": 81,
+              "bought_back_after_wait": 783,
+              "stayed_out_to_registered_exit": 323,
+              "missed_runner_share": 0.5012636899747261,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.418702611625948,
+              "share_of_held_sessions_out": 0.049788995899495286
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.0190092885934508,
+              "fair_cost_mean": 0.019102483695455797,
+              "matched_excess_median": -0.0003822364712846374,
+              "matched_excess_mean": 0.0023979691584368338,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.0013539717881471307,
+                "median_difference": 0.0,
+                "standard_error": 0.001272838072346756,
+                "t": -1.0637423703478532,
+                "share_variant_better": 0.12098895318253551,
+                "share_variant_worse": 0.13729615991583377
+              },
+              "paired_triggered_only": {
+                "count": 984,
+                "mean_difference": -0.005231504815584747,
+                "median_difference": -0.005452611688485431
+              },
+              "gain_per_trigger": {
+                "count": 1187,
+                "median": -0.003725551071095956,
+                "mean": 0.03675003875037786
+              },
+              "missed_runners": {
+                "count": 595,
+                "gain_median": -0.03919176508451272,
+                "gain_mean": -0.05345708969241182,
+                "gain_sum_per_episode": -0.008365851753546826
+              },
+              "capital_days_return_idle_cash": 0.09100895941600844,
+              "capital_days_return_invested_days": 0.09577003900565977
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.01848557529724587,
+              "fair_cost_mean": 0.017836791039279612,
+              "matched_excess_median": -0.0003822364712846374,
+              "matched_excess_mean": 0.0023979691584368338,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.0026196644443233154,
+                "median_difference": 0.0,
+                "standard_error": 0.0012968437484907082,
+                "t": -2.0200308999230874,
+                "share_variant_better": 0.11309836927932668,
+                "share_variant_worse": 0.14518674381904262
+              },
+              "paired_triggered_only": {
+                "count": 984,
+                "mean_difference": -0.010121914854997199,
+                "median_difference": -0.009851096369506429
+              },
+              "gain_per_trigger": {
+                "count": 1187,
+                "median": -0.007921892305717937,
+                "mean": 0.03313694442428126
+              },
+              "missed_runners": {
+                "count": 595,
+                "gain_median": -0.042688731169297056,
+                "gain_mean": -0.05743836531080975,
+                "gain_sum_per_episode": -0.008988907774837402
+              },
+              "capital_days_return_idle_cash": 0.08497888639432691,
+              "capital_days_return_invested_days": 0.08942450629987833
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 945,
+              "episodes_triggered": 840,
+              "triggers_per_episode": 0.24855339295107837,
+              "reverted_share": 0.4444444444444444,
+              "bought_back_on_reversion": 197,
+              "bought_back_after_wait": 594,
+              "stayed_out_to_registered_exit": 154,
+              "missed_runner_share": 0.47724867724867726,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.815873015873016,
+              "share_of_held_sessions_out": 0.03679991230998421
+            },
+            "rehearsal_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.017928174787856854,
+              "fair_cost_mean": 0.01806387162805822,
+              "matched_excess_median": -0.0017301767149607572,
+              "matched_excess_mean": 0.001288814949132343,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.002392583855544711,
+                "median_difference": 0.0,
+                "standard_error": 0.0007942004061062796,
+                "t": -3.012569418435347,
+                "share_variant_better": 0.08968963703314045,
+                "share_variant_worse": 0.13098369279326671
+              },
+              "paired_triggered_only": {
+                "count": 840,
+                "mean_difference": -0.01082929026045356,
+                "median_difference": -0.009337333924550828
+              },
+              "gain_per_trigger": {
+                "count": 945,
+                "median": -0.00820054040012419,
+                "mean": -0.006451350162711318
+              },
+              "missed_runners": {
+                "count": 451,
+                "gain_median": -0.030649665332512455,
+                "gain_mean": -0.03979589021179243,
+                "gain_sum_per_episode": -0.004720659254476167
+              },
+              "capital_days_return_idle_cash": 0.08606075451251483,
+              "capital_days_return_invested_days": 0.08934403828965132
+            },
+            "stress_cost": {
+              "count": 3802,
+              "fair_cost_median": 0.017234256598249786,
+              "fair_cost_mean": 0.016875249189264366,
+              "matched_excess_median": -0.0017301767149607572,
+              "matched_excess_mean": 0.001288814949132343,
+              "paired": {
+                "count": 3802,
+                "entry_weeks": 567,
+                "mean_difference": -0.003581206294338563,
+                "median_difference": 0.0,
+                "standard_error": 0.0008251706750223135,
+                "t": -4.339958268926272,
+                "share_variant_better": 0.07653866386112572,
+                "share_variant_worse": 0.14413466596528143
+              },
+              "paired_triggered_only": {
+                "count": 840,
+                "mean_difference": -0.01620922182270859,
+                "median_difference": -0.014589744342774378
+              },
+              "gain_per_trigger": {
+                "count": 945,
+                "median": -0.01252606586282734,
+                "mean": -0.010594261452590297
+              },
+              "missed_runners": {
+                "count": 451,
+                "gain_median": -0.035055200437472234,
+                "gain_mean": -0.04404811707655403,
+                "gain_sum_per_episode": -0.005225065965682764
+              },
+              "capital_days_return_idle_cash": 0.0803978630781993,
+              "capital_days_return_invested_days": 0.08346510320473928
+            }
+          }
+        }
+      },
+      "first_half": {
+        "signal_window": {
+          "first": "2000-01-01",
+          "last": "2006-07-02"
+        },
+        "registered": {
+          "count": 1921,
+          "fair_cost_median": 0.027395754612136003,
+          "fair_cost_mean": 0.034009432559927805,
+          "matched_excess_median": 0.0004409015913262979,
+          "matched_excess_mean": 0.0049976175894800865,
+          "held_sessions_median": 61.0,
+          "capital_days_return": 0.15754224109353487
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 2459,
+              "episodes_triggered": 1394,
+              "triggers_per_episode": 1.280062467464862,
+              "reverted_share": 0.48108987393249286,
+              "bought_back_on_reversion": 656,
+              "bought_back_after_wait": 1512,
+              "stayed_out_to_registered_exit": 291,
+              "missed_runner_share": 0.4941032940219601,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.083773891825945,
+              "share_of_held_sessions_out": 0.1906378571223063
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.01705561234905112,
+              "fair_cost_mean": 0.024294446501711975,
+              "matched_excess_median": -0.004646716919875969,
+              "matched_excess_mean": 0.0008273397602254053,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.009714986058215825,
+                "median_difference": 0.0,
+                "standard_error": 0.002352676319512178,
+                "t": -4.129333889937824,
+                "share_variant_better": 0.31025507548152004,
+                "share_variant_worse": 0.4148880791254555
+              },
+              "paired_triggered_only": {
+                "count": 1394,
+                "mean_difference": -0.013387724689980344,
+                "median_difference": -0.010681967780450828
+              },
+              "gain_per_trigger": {
+                "count": 2459,
+                "median": -0.00554614980442536,
+                "mean": 0.012095315577162206
+              },
+              "missed_runners": {
+                "count": 1215,
+                "gain_median": -0.034503851572739386,
+                "gain_mean": -0.04303860339492932,
+                "gain_sum_per_episode": -0.02722118850850553
+              },
+              "capital_days_return_idle_cash": 0.1125394121546266,
+              "capital_days_return_invested_days": 0.13900290323382306
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.01274680540343193,
+              "fair_cost_mean": 0.018186124520289216,
+              "matched_excess_median": -0.004646716919875969,
+              "matched_excess_mean": 0.0008273397602254053,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.015823308039638585,
+                "median_difference": 0.0,
+                "standard_error": 0.00248561294585243,
+                "t": -6.365958169811531,
+                "share_variant_better": 0.2769390942217595,
+                "share_variant_worse": 0.44820406038521604
+              },
+              "paired_triggered_only": {
+                "count": 1394,
+                "mean_difference": -0.02180529034730683,
+                "median_difference": -0.018278665335054067
+              },
+              "gain_per_trigger": {
+                "count": 2459,
+                "median": -0.009486437500000111,
+                "mean": 0.007711044795308007
+              },
+              "missed_runners": {
+                "count": 1215,
+                "gain_median": -0.039207162820583785,
+                "gain_mean": -0.04732747403448951,
+                "gain_sum_per_episode": -0.029933826627748444
+              },
+              "capital_days_return_idle_cash": 0.08424376998010495,
+              "capital_days_return_invested_days": 0.10405357894092719
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 831,
+              "episodes_triggered": 684,
+              "triggers_per_episode": 0.43258719416970326,
+              "reverted_share": 0.46690734055354993,
+              "bought_back_on_reversion": 129,
+              "bought_back_after_wait": 576,
+              "stayed_out_to_registered_exit": 126,
+              "missed_runner_share": 0.51985559566787,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.602888086642599,
+              "share_of_held_sessions_out": 0.06856172857266163
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.023714828953852296,
+              "fair_cost_mean": 0.029842936431853203,
+              "matched_excess_median": -0.002188482042325385,
+              "matched_excess_mean": 0.002667102680677148,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.004166496128074597,
+                "median_difference": 0.0,
+                "standard_error": 0.0015875377027738998,
+                "t": -2.624502158779909,
+                "share_variant_better": 0.15200416449765747,
+                "share_variant_worse": 0.2040603852160333
+              },
+              "paired_triggered_only": {
+                "count": 684,
+                "mean_difference": -0.01170151909653699,
+                "median_difference": -0.012932039627038261
+              },
+              "gain_per_trigger": {
+                "count": 831,
+                "median": -0.006501315772853622,
+                "mean": 0.043572969933262054
+              },
+              "missed_runners": {
+                "count": 432,
+                "gain_median": -0.03566177483310046,
+                "gain_mean": -0.04507778650766507,
+                "gain_sum_per_episode": -0.010137222161015778
+              },
+              "capital_days_return_idle_cash": 0.13824173861182573,
+              "capital_days_return_invested_days": 0.14839806210232762
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.021705821530297487,
+              "fair_cost_mean": 0.027809030350295076,
+              "matched_excess_median": -0.002188482042325385,
+              "matched_excess_mean": 0.002667102680677148,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.0062004022096327225,
+                "median_difference": 0.0,
+                "standard_error": 0.0016481680199621296,
+                "t": -3.7619964315138152,
+                "share_variant_better": 0.13638729828214471,
+                "share_variant_worse": 0.21967725143154607
+              },
+              "paired_triggered_only": {
+                "count": 684,
+                "mean_difference": -0.017413702696936345,
+                "median_difference": -0.017315519283954247
+              },
+              "gain_per_trigger": {
+                "count": 831,
+                "median": -0.010851127517584658,
+                "mean": 0.039368597783739495
+              },
+              "missed_runners": {
+                "count": 432,
+                "gain_median": -0.04020110479890099,
+                "gain_mean": -0.04924638717249935,
+                "gain_sum_per_episode": -0.011074669057011828
+              },
+              "capital_days_return_idle_cash": 0.1288200547393349,
+              "capital_days_return_invested_days": 0.13828418736045722
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 1772,
+              "episodes_triggered": 1150,
+              "triggers_per_episode": 0.92243623112962,
+              "reverted_share": 0.44808126410835214,
+              "bought_back_on_reversion": 189,
+              "bought_back_after_wait": 1311,
+              "stayed_out_to_registered_exit": 272,
+              "missed_runner_share": 0.5428893905191874,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.906884875846501,
+              "share_of_held_sessions_out": 0.15136519262306875
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.022860737872922032,
+              "fair_cost_mean": 0.025265330344757166,
+              "matched_excess_median": -0.0020873283892190314,
+              "matched_excess_mean": 0.00016599555593046144,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.008744102215170635,
+                "median_difference": 0.0,
+                "standard_error": 0.002486179575033501,
+                "t": -3.517083923856469,
+                "share_variant_better": 0.2483081728266528,
+                "share_variant_worse": 0.3498178032274857
+              },
+              "paired_triggered_only": {
+                "count": 1150,
+                "mean_difference": -0.014606452482906774,
+                "median_difference": -0.010665133019818305
+              },
+              "gain_per_trigger": {
+                "count": 1772,
+                "median": -0.00840705880868603,
+                "mean": -0.006030869474005513
+              },
+              "missed_runners": {
+                "count": 962,
+                "gain_median": -0.03181365399137975,
+                "gain_mean": -0.04173559897219973,
+                "gain_sum_per_episode": -0.020900388449378523
+              },
+              "capital_days_return_idle_cash": 0.1170368472766423,
+              "capital_days_return_invested_days": 0.13786958195237292
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.018029959858214373,
+              "fair_cost_mean": 0.020946964485759455,
+              "matched_excess_median": -0.0020873283892190314,
+              "matched_excess_mean": 0.00016599555593046144,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.013062468074168342,
+                "median_difference": 0.0,
+                "standard_error": 0.002625435829799863,
+                "t": -4.975352254244239,
+                "share_variant_better": 0.2243623112961999,
+                "share_variant_worse": 0.3737636647579386
+              },
+              "paired_triggered_only": {
+                "count": 1150,
+                "mean_difference": -0.02182000101780642,
+                "median_difference": -0.016382030102425726
+              },
+              "gain_per_trigger": {
+                "count": 1772,
+                "median": -0.012957836591598826,
+                "mean": -0.010225717551216902
+              },
+              "missed_runners": {
+                "count": 962,
+                "gain_median": -0.03651182410792525,
+                "gain_mean": -0.04602083927565435,
+                "gain_sum_per_episode": -0.02304635470233185
+              },
+              "capital_days_return_idle_cash": 0.09703283709242333,
+              "capital_days_return_invested_days": 0.11430482789717974
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 525,
+              "episodes_triggered": 461,
+              "triggers_per_episode": 0.2732951587714732,
+              "reverted_share": 0.44,
+              "bought_back_on_reversion": 25,
+              "bought_back_after_wait": 400,
+              "stayed_out_to_registered_exit": 100,
+              "missed_runner_share": 0.5561904761904762,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.007619047619048,
+              "share_of_held_sessions_out": 0.045352974460780085
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.025571199802907174,
+              "fair_cost_mean": 0.03106932565553234,
+              "matched_excess_median": -0.0009970524899054756,
+              "matched_excess_mean": 0.003202608114999137,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.0029401069043954622,
+                "median_difference": 0.0,
+                "standard_error": 0.0013754857788836623,
+                "t": -2.137504399923087,
+                "share_variant_better": 0.09994794377928162,
+                "share_variant_worse": 0.13899010931806352
+              },
+              "paired_triggered_only": {
+                "count": 461,
+                "mean_difference": -0.012251508380355061,
+                "median_difference": -0.010940083958783871
+              },
+              "gain_per_trigger": {
+                "count": 525,
+                "median": -0.008808371560033113,
+                "mean": -0.006905092059581018
+              },
+              "missed_runners": {
+                "count": 292,
+                "gain_median": -0.03337854893253578,
+                "gain_mean": -0.043547251970374456,
+                "gain_sum_per_episode": -0.006619363651925738
+              },
+              "capital_days_return_idle_cash": 0.1439227539128286,
+              "capital_days_return_invested_days": 0.15074165414049104
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.024900297305975816,
+              "fair_cost_mean": 0.029799940719859495,
+              "matched_excess_median": -0.0009970524899054756,
+              "matched_excess_mean": 0.003202608114999137,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.004209491840068305,
+                "median_difference": 0.0,
+                "standard_error": 0.0014365279442433512,
+                "t": -2.930323671695458,
+                "share_variant_better": 0.08745445080687142,
+                "share_variant_worse": 0.15148360229047372
+              },
+              "paired_triggered_only": {
+                "count": 461,
+                "mean_difference": -0.017541071203408275,
+                "median_difference": -0.015955592018970233
+              },
+              "gain_per_trigger": {
+                "count": 525,
+                "median": -0.012714778000000093,
+                "mean": -0.010899137811744435
+              },
+              "missed_runners": {
+                "count": 292,
+                "gain_median": -0.038224983883989594,
+                "gain_mean": -0.04782299238601235,
+                "gain_sum_per_episode": -0.007269294001413642
+              },
+              "capital_days_return_idle_cash": 0.13804256913691723,
+              "capital_days_return_invested_days": 0.14458287274092527
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 1392,
+              "episodes_triggered": 996,
+              "triggers_per_episode": 0.7246225923997918,
+              "reverted_share": 0.4425287356321839,
+              "bought_back_on_reversion": 86,
+              "bought_back_after_wait": 1086,
+              "stayed_out_to_registered_exit": 220,
+              "missed_runner_share": 0.5510057471264368,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.072557471264368,
+              "share_of_held_sessions_out": 0.12111708912353387
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.02204547753912217,
+              "fair_cost_mean": 0.025560234318615826,
+              "matched_excess_median": -0.0034555852377298624,
+              "matched_excess_mean": -0.0003483225546562736,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.008449198241311977,
+                "median_difference": 0.0,
+                "standard_error": 0.0020084826830817867,
+                "t": -4.206756828168242,
+                "share_variant_better": 0.215512753774076,
+                "share_variant_worse": 0.30140551795939613
+              },
+              "paired_triggered_only": {
+                "count": 996,
+                "mean_difference": -0.016296094198353723,
+                "median_difference": -0.008562695139013698
+              },
+              "gain_per_trigger": {
+                "count": 1392,
+                "median": -0.008065070846785927,
+                "mean": -0.008066770660931508
+              },
+              "missed_runners": {
+                "count": 767,
+                "gain_median": -0.030805118166930212,
+                "gain_mean": -0.041533555112194746,
+                "gain_sum_per_episode": -0.01658315292610795
+              },
+              "capital_days_return_idle_cash": 0.11840293396060027,
+              "capital_days_return_invested_days": 0.1346983598350311
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.01831594715009982,
+              "fair_cost_mean": 0.022131150941333656,
+              "matched_excess_median": -0.0034555852377298624,
+              "matched_excess_mean": -0.0003483225546562736,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.011878281618594146,
+                "median_difference": 0.0,
+                "standard_error": 0.002131362171691298,
+                "t": -5.5730939473174494,
+                "share_variant_better": 0.1915668922436231,
+                "share_variant_worse": 0.32535137948984905
+              },
+              "paired_triggered_only": {
+                "count": 996,
+                "mean_difference": -0.02290981826236883,
+                "median_difference": -0.014070504506428494
+              },
+              "gain_per_trigger": {
+                "count": 1392,
+                "median": -0.01239634549988572,
+                "mean": -0.012229988130959546
+              },
+              "missed_runners": {
+                "count": 767,
+                "gain_median": -0.0354852027117718,
+                "gain_mean": -0.04585553079306192,
+                "gain_sum_per_episode": -0.01830879339837506
+              },
+              "capital_days_return_idle_cash": 0.10251835608057562,
+              "capital_days_return_invested_days": 0.1166276371296029
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 396,
+              "episodes_triggered": 361,
+              "triggers_per_episode": 0.20614263404476835,
+              "reverted_share": 0.4696969696969697,
+              "bought_back_on_reversion": 7,
+              "bought_back_after_wait": 310,
+              "stayed_out_to_registered_exit": 79,
+              "missed_runner_share": 0.5303030303030303,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.047979797979798,
+              "share_of_held_sessions_out": 0.03436238263755023
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.02595654096927219,
+              "fair_cost_mean": 0.032082747227879904,
+              "matched_excess_median": -0.0004400115303997837,
+              "matched_excess_mean": 0.003934116754204104,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.0019266853320478931,
+                "median_difference": 0.0,
+                "standard_error": 0.0010958305751451371,
+                "t": -1.7581963633317255,
+                "share_variant_better": 0.07964601769911504,
+                "share_variant_worse": 0.10827693909422176
+              },
+              "paired_triggered_only": {
+                "count": 361,
+                "mean_difference": -0.010252527764166212,
+                "median_difference": -0.007746369593008673
+              },
+              "gain_per_trigger": {
+                "count": 396,
+                "median": -0.00675873345349054,
+                "mean": -0.005931901883980913
+              },
+              "missed_runners": {
+                "count": 210,
+                "gain_median": -0.03363243995492887,
+                "gain_mean": -0.04225782018609931,
+                "gain_sum_per_episode": -0.0046195430708385506
+              },
+              "capital_days_return_idle_cash": 0.1486172369918638,
+              "capital_days_return_invested_days": 0.15389887495791726
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.024950923082614873,
+              "fair_cost_mean": 0.031125393558400206,
+              "matched_excess_median": -0.0004400115303997837,
+              "matched_excess_mean": 0.003934116754204104,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.002884039001527594,
+                "median_difference": 0.0,
+                "standard_error": 0.001147764969245748,
+                "t": -2.5127435309537596,
+                "share_variant_better": 0.07027589796980739,
+                "share_variant_worse": 0.11764705882352941
+              },
+              "paired_triggered_only": {
+                "count": 361,
+                "mean_difference": -0.015346922221425231,
+                "median_difference": -0.011891249121669167
+              },
+              "gain_per_trigger": {
+                "count": 396,
+                "median": -0.010368570221409301,
+                "mean": -0.00988273849801559
+              },
+              "missed_runners": {
+                "count": 210,
+                "gain_median": -0.038477601950642426,
+                "gain_mean": -0.04650294573015565,
+                "gain_sum_per_episode": -0.005083611974665636
+              },
+              "capital_days_return_idle_cash": 0.14418247783076382,
+              "capital_days_return_invested_days": 0.14930651098037967
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 669,
+              "episodes_triggered": 540,
+              "triggers_per_episode": 0.3482561166059344,
+              "reverted_share": 0.4813153961136024,
+              "bought_back_on_reversion": 42,
+              "bought_back_after_wait": 450,
+              "stayed_out_to_registered_exit": 177,
+              "missed_runner_share": 0.5112107623318386,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.524663677130045,
+              "share_of_held_sessions_out": 0.054694018471099344
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.026246373029955195,
+              "fair_cost_mean": 0.03174689371567052,
+              "matched_excess_median": 0.0010172699950779518,
+              "matched_excess_mean": 0.004045011018812576,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.002262538844257278,
+                "median_difference": 0.0,
+                "standard_error": 0.002137673522210365,
+                "t": -1.058411783066762,
+                "share_variant_better": 0.1254554919312858,
+                "share_variant_worse": 0.15460697553357627
+              },
+              "paired_triggered_only": {
+                "count": 540,
+                "mean_difference": -0.008048772444107835,
+                "median_difference": -0.007093838938750818
+              },
+              "gain_per_trigger": {
+                "count": 669,
+                "median": -0.0044951875000001085,
+                "mean": 0.061681515637565194
+              },
+              "missed_runners": {
+                "count": 342,
+                "gain_median": -0.04330273956538627,
+                "gain_mean": -0.057983842792184354,
+                "gain_sum_per_episode": -0.010322995437234278
+              },
+              "capital_days_return_idle_cash": 0.14706145934401949,
+              "capital_days_return_invested_days": 0.15556300117460378
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.025392553906297854,
+              "fair_cost_mean": 0.03029634264836443,
+              "matched_excess_median": 0.0010172699950779518,
+              "matched_excess_mean": 0.004045011018812576,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.0037130899115633688,
+                "median_difference": 0.0,
+                "standard_error": 0.0021719659033088566,
+                "t": -1.7095525790283836,
+                "share_variant_better": 0.11556480999479438,
+                "share_variant_worse": 0.16449765747006767
+              },
+              "paired_triggered_only": {
+                "count": 540,
+                "mean_difference": -0.013208973555765243,
+                "median_difference": -0.011332318440203215
+              },
+              "gain_per_trigger": {
+                "count": 669,
+                "median": -0.009159589269510104,
+                "mean": 0.0580463996638724
+              },
+              "missed_runners": {
+                "count": 342,
+                "gain_median": -0.04805073450145103,
+                "gain_mean": -0.061970801671000546,
+                "gain_sum_per_episode": -0.011032802796190623
+              },
+              "capital_days_return_idle_cash": 0.14034205684998086,
+              "capital_days_return_invested_days": 0.1484551537294922
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 526,
+              "episodes_triggered": 461,
+              "triggers_per_episode": 0.273815720978657,
+              "reverted_share": 0.4372623574144487,
+              "bought_back_on_reversion": 85,
+              "bought_back_after_wait": 349,
+              "stayed_out_to_registered_exit": 92,
+              "missed_runner_share": 0.5057034220532319,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.243346007604563,
+              "share_of_held_sessions_out": 0.041583949516164606
+            },
+            "rehearsal_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.02581981088912616,
+              "fair_cost_mean": 0.03098192961663353,
+              "matched_excess_median": -0.0006417194773269581,
+              "matched_excess_mean": 0.0031369494211438433,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.0030275029432942665,
+                "median_difference": 0.0,
+                "standard_error": 0.0013143657218878885,
+                "t": -2.3033946282056976,
+                "share_variant_better": 0.09994794377928162,
+                "share_variant_worse": 0.13951067152524727
+              },
+              "paired_triggered_only": {
+                "count": 461,
+                "mean_difference": -0.012615690138976758,
+                "median_difference": -0.009932617157533796
+              },
+              "gain_per_trigger": {
+                "count": 526,
+                "median": -0.008662922773844561,
+                "mean": -0.007225763601267065
+              },
+              "missed_runners": {
+                "count": 266,
+                "gain_median": -0.031501782947094215,
+                "gain_mean": -0.04185833699596382,
+                "gain_sum_per_episode": -0.005796104966645693
+              },
+              "capital_days_return_idle_cash": 0.14351790835104067,
+              "capital_days_return_invested_days": 0.1497261308005287
+            },
+            "stress_cost": {
+              "count": 1921,
+              "fair_cost_median": 0.025005146392192368,
+              "fair_cost_mean": 0.029688421409361142,
+              "matched_excess_median": -0.0006417194773269581,
+              "matched_excess_mean": 0.0031369494211438433,
+              "paired": {
+                "count": 1921,
+                "entry_weeks": 299,
+                "mean_difference": -0.004321011150566659,
+                "median_difference": 0.0,
+                "standard_error": 0.0013770457793258293,
+                "t": -3.1378848949249374,
+                "share_variant_better": 0.0864133263925039,
+                "share_variant_worse": 0.15304528891202498
+              },
+              "paired_triggered_only": {
+                "count": 461,
+                "mean_difference": -0.018005775315051088,
+                "median_difference": -0.014615483777294047
+              },
+              "gain_per_trigger": {
+                "count": 526,
+                "median": -0.012702092472102744,
+                "mean": -0.011299871558824285
+              },
+              "missed_runners": {
+                "count": 266,
+                "gain_median": -0.03585515443982695,
+                "gain_mean": -0.046110538661243185,
+                "gain_sum_per_episode": -0.006384905405461056
+              },
+              "capital_days_return_idle_cash": 0.13752597709821854,
+              "capital_days_return_invested_days": 0.14347500372645358
+            }
+          }
+        }
+      },
+      "second_half": {
+        "signal_window": {
+          "first": "2006-07-03",
+          "last": "2012-12-31"
+        },
+        "registered": {
+          "count": 1881,
+          "fair_cost_median": 0.009680149992021662,
+          "fair_cost_mean": 0.006615270494969181,
+          "matched_excess_median": -0.0019769091987407728,
+          "matched_excess_mean": 0.000170022825993793,
+          "held_sessions_median": 53.0,
+          "capital_days_return": 0.0324609993666094
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 2322,
+              "episodes_triggered": 1301,
+              "triggers_per_episode": 1.2344497607655502,
+              "reverted_share": 0.5004306632213609,
+              "bought_back_on_reversion": 686,
+              "bought_back_after_wait": 1321,
+              "stayed_out_to_registered_exit": 315,
+              "missed_runner_share": 0.4681309216192937,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.812230835486649,
+              "share_of_held_sessions_out": 0.18810402754158198
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.004584013297068538,
+              "fair_cost_mean": -5.701032858062474e-05,
+              "matched_excess_median": -0.003181389027275376,
+              "matched_excess_mean": -0.0013362478901303616,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.006672280823549806,
+                "median_difference": 0.0,
+                "standard_error": 0.0019758806432183923,
+                "t": -3.376864309314621,
+                "share_variant_better": 0.31313131313131315,
+                "share_variant_worse": 0.37799043062200954
+              },
+              "paired_triggered_only": {
+                "count": 1301,
+                "mean_difference": -0.009646856440505138,
+                "median_difference": -0.00620008147087181
+              },
+              "gain_per_trigger": {
+                "count": 2322,
+                "median": -0.003026939660285999,
+                "mean": -0.0023613092013977832
+              },
+              "missed_runners": {
+                "count": 1087,
+                "gain_median": -0.03288541135113687,
+                "gain_mean": -0.03986695115051681,
+                "gain_sum_per_episode": -0.023038477352797328
+              },
+              "capital_days_return_idle_cash": -0.00027974853656453387,
+              "capital_days_return_invested_days": -0.00034453039881061
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.0004899888335275248,
+              "fair_cost_mean": -0.0057463295632736245,
+              "matched_excess_median": -0.003181389027275376,
+              "matched_excess_mean": -0.0013362478901303616,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.012361600058242805,
+                "median_difference": 0.0,
+                "standard_error": 0.0020265124905664103,
+                "t": -6.099937757989213,
+                "share_variant_better": 0.2822966507177033,
+                "share_variant_worse": 0.40882509303561937
+              },
+              "paired_triggered_only": {
+                "count": 1301,
+                "mean_difference": -0.017872536287128916,
+                "median_difference": -0.013251849469282595
+              },
+              "gain_per_trigger": {
+                "count": 2322,
+                "median": -0.007624320845680155,
+                "mean": -0.006676250296640903
+              },
+              "missed_runners": {
+                "count": 1087,
+                "gain_median": -0.03763005485004922,
+                "gain_mean": -0.044080336127583185,
+                "gain_sum_per_episode": -0.025473325555918618
+              },
+              "capital_days_return_idle_cash": -0.028197123678556722,
+              "capital_days_return_invested_days": -0.03472678136439219
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 727,
+              "episodes_triggered": 611,
+              "triggers_per_episode": 0.3864965443912812,
+              "reverted_share": 0.4676753782668501,
+              "bought_back_on_reversion": 130,
+              "bought_back_after_wait": 458,
+              "stayed_out_to_registered_exit": 139,
+              "missed_runner_share": 0.5144429160935351,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.337001375515818,
+              "share_of_held_sessions_out": 0.06284997303911402
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.00829521845296394,
+              "fair_cost_mean": 0.0036893530829606477,
+              "matched_excess_median": -0.0028845474669395785,
+              "matched_excess_mean": -0.0012048686912078117,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0029259174120085324,
+                "median_difference": 0.0,
+                "standard_error": 0.0012741803130852064,
+                "t": -2.296313466752544,
+                "share_variant_better": 0.13981924508240298,
+                "share_variant_worse": 0.1844763423710792
+              },
+              "paired_triggered_only": {
+                "count": 611,
+                "mean_difference": -0.009007611541715302,
+                "median_difference": -0.00803967547768658
+              },
+              "gain_per_trigger": {
+                "count": 727,
+                "median": -0.00579017959370598,
+                "mean": -0.0038723133097173915
+              },
+              "missed_runners": {
+                "count": 374,
+                "gain_median": -0.03155732176475995,
+                "gain_mean": -0.03988442845392157,
+                "gain_sum_per_episode": -0.007930237236452241
+              },
+              "capital_days_return_idle_cash": 0.018103581430307377,
+              "capital_days_return_invested_days": 0.019317037321616458
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.006987836720483923,
+              "fair_cost_mean": 0.001971098916878634,
+              "matched_excess_median": -0.0028845474669395785,
+              "matched_excess_mean": -0.0012048686912078117,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.004644171578090547,
+                "median_difference": 0.0,
+                "standard_error": 0.0012967289933787003,
+                "t": -3.581451175846617,
+                "share_variant_better": 0.12971823498139287,
+                "share_variant_worse": 0.19457735247208932
+              },
+              "paired_triggered_only": {
+                "count": 611,
+                "mean_difference": -0.014297359637296758,
+                "median_difference": -0.012857876292954762
+              },
+              "gain_per_trigger": {
+                "count": 727,
+                "median": -0.010266853591168634,
+                "mean": -0.007895307697901376
+              },
+              "missed_runners": {
+                "count": 374,
+                "gain_median": -0.036180862976253725,
+                "gain_mean": -0.0440097189563115,
+                "gain_sum_per_episode": -0.008750470435757841
+              },
+              "capital_days_return_idle_cash": 0.009672142770424984,
+              "capital_days_return_invested_days": 0.010320451983247712
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 1655,
+              "episodes_triggered": 1110,
+              "triggers_per_episode": 0.8798511430090378,
+              "reverted_share": 0.47854984894259817,
+              "bought_back_on_reversion": 244,
+              "bought_back_after_wait": 1170,
+              "stayed_out_to_registered_exit": 241,
+              "missed_runner_share": 0.5105740181268882,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.69607250755287,
+              "share_of_held_sessions_out": 0.14923887344974907
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.004942519429179951,
+              "fair_cost_mean": 0.00276077335260402,
+              "matched_excess_median": -0.001560352951333388,
+              "matched_excess_mean": 3.885574626115874e-05,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.003854497142365161,
+                "median_difference": 0.0,
+                "standard_error": 0.0016480970315545778,
+                "t": -2.338756194912494,
+                "share_variant_better": 0.2684742158426369,
+                "share_variant_worse": 0.32110579479000534
+              },
+              "paired_triggered_only": {
+                "count": 1110,
+                "mean_difference": -0.006531810022332313,
+                "median_difference": -0.0071101977720086085
+              },
+              "gain_per_trigger": {
+                "count": 1655,
+                "median": -0.005533667717234514,
+                "mean": -0.0012303155012727874
+              },
+              "missed_runners": {
+                "count": 845,
+                "gain_median": -0.0309284175118012,
+                "gain_mean": -0.03695230621184085,
+                "gain_sum_per_episode": -0.01660005249814222
+              },
+              "capital_days_return_idle_cash": 0.013547059355831956,
+              "capital_days_return_invested_days": 0.015924241190239788
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.0019908760630831836,
+              "fair_cost_mean": -0.0013476716620845963,
+              "matched_excess_median": -0.001560352951333388,
+              "matched_excess_mean": 3.885574626115874e-05,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.007962942157053777,
+                "median_difference": 0.0,
+                "standard_error": 0.0017138831666446079,
+                "t": -4.646140595828011,
+                "share_variant_better": 0.2429558745348219,
+                "share_variant_worse": 0.34662413609782033
+              },
+              "paired_triggered_only": {
+                "count": 1110,
+                "mean_difference": -0.013493958736412752,
+                "median_difference": -0.01253664280951472
+              },
+              "gain_per_trigger": {
+                "count": 1655,
+                "median": -0.010134027336677898,
+                "mean": -0.005490436383570603
+              },
+              "missed_runners": {
+                "count": 845,
+                "gain_median": -0.035685507351499,
+                "gain_mean": -0.041353806458445844,
+                "gain_sum_per_episode": -0.01857733463975903
+              },
+              "capital_days_return_idle_cash": -0.006612997760650046,
+              "capital_days_return_invested_days": -0.007773419202284125
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 418,
+              "episodes_triggered": 379,
+              "triggers_per_episode": 0.2222222222222222,
+              "reverted_share": 0.46411483253588515,
+              "bought_back_on_reversion": 29,
+              "bought_back_after_wait": 301,
+              "stayed_out_to_registered_exit": 88,
+              "missed_runner_share": 0.5287081339712919,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.74401913875598,
+              "share_of_held_sessions_out": 0.037900783939607614
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.009636146150500405,
+              "fair_cost_mean": 0.005403913957351253,
+              "matched_excess_median": -0.0023454823711981376,
+              "matched_excess_mean": -0.0001277784196313895,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0012113565376179274,
+                "median_difference": 0.0,
+                "standard_error": 0.0010377696817775723,
+                "t": -1.1672691531545054,
+                "share_variant_better": 0.08399787347155768,
+                "share_variant_worse": 0.11749069643806485
+              },
+              "paired_triggered_only": {
+                "count": 379,
+                "mean_difference": -0.006012036008599793,
+                "median_difference": -0.008240653616616467
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.00713056953803981,
+                "mean": -0.002257875940689568
+              },
+              "missed_runners": {
+                "count": 221,
+                "gain_median": -0.02942814045423514,
+                "gain_mean": -0.038185847275679696,
+                "gain_sum_per_episode": -0.004486481790497189
+              },
+              "capital_days_return_idle_cash": 0.026516897182086864,
+              "capital_days_return_invested_days": 0.027561702115846836
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.008430147635620614,
+              "fair_cost_mean": 0.004391126467072906,
+              "matched_excess_median": -0.0023454823711981376,
+              "matched_excess_mean": -0.0001277784196313895,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0022241440278962746,
+                "median_difference": 0.0,
+                "standard_error": 0.0010416912265788566,
+                "t": -2.1351279257682276,
+                "share_variant_better": 0.07602339181286549,
+                "share_variant_worse": 0.12546517809675706
+              },
+              "paired_triggered_only": {
+                "count": 379,
+                "mean_difference": -0.0110385617848889,
+                "median_difference": -0.013660024731501963
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.011619511073791555,
+                "mean": -0.006178667291770465
+              },
+              "missed_runners": {
+                "count": 221,
+                "gain_median": -0.03409353052637176,
+                "gain_mean": -0.042370268832976114,
+                "gain_sum_per_episode": -0.004978112393454397
+              },
+              "capital_days_return_idle_cash": 0.021547169322064092,
+              "capital_days_return_invested_days": 0.022396159634228596
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 1261,
+              "episodes_triggered": 897,
+              "triggers_per_episode": 0.670388091440723,
+              "reverted_share": 0.47898493259318004,
+              "bought_back_on_reversion": 116,
+              "bought_back_after_wait": 951,
+              "stayed_out_to_registered_exit": 194,
+              "missed_runner_share": 0.5130848532910388,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.913560666137986,
+              "share_of_held_sessions_out": 0.11655398398938156
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.00813965471000572,
+              "fair_cost_mean": 0.004730954381046978,
+              "matched_excess_median": -0.0019769091987407728,
+              "matched_excess_mean": 0.0011560929309809257,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0018843161139222029,
+                "median_difference": 0.0,
+                "standard_error": 0.001985401151426768,
+                "t": -0.9490858371710309,
+                "share_variant_better": 0.21371610845295055,
+                "share_variant_worse": 0.2631578947368421
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.003951391984713114,
+                "median_difference": -0.005745998659672961
+              },
+              "gain_per_trigger": {
+                "count": 1261,
+                "median": -0.00521866483466582,
+                "mean": 0.00011590163154283048
+              },
+              "missed_runners": {
+                "count": 647,
+                "gain_median": -0.02646232813310956,
+                "gain_mean": -0.034019223679106474,
+                "gain_sum_per_episode": -0.011701455460064802
+              },
+              "capital_days_return_idle_cash": 0.023214698066150605,
+              "capital_days_return_invested_days": 0.02627886827252635
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.005629873864061056,
+              "fair_cost_mean": 0.0015605963789368628,
+              "matched_excess_median": -0.0019769091987407728,
+              "matched_excess_mean": 0.0011560929309809257,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.005054674116032318,
+                "median_difference": 0.0,
+                "standard_error": 0.002028055633725042,
+                "t": -2.4923744851851612,
+                "share_variant_better": 0.1844763423710792,
+                "share_variant_worse": 0.29239766081871343
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.010599600905525964,
+                "median_difference": -0.011519730906184966
+              },
+              "gain_per_trigger": {
+                "count": 1261,
+                "median": -0.009727920998040873,
+                "mean": -0.00410109171339196
+              },
+              "missed_runners": {
+                "count": 647,
+                "gain_median": -0.031150995091396183,
+                "gain_mean": -0.038460200225661025,
+                "gain_sum_per_episode": -0.013229000290272559
+              },
+              "capital_days_return_idle_cash": 0.0076578150669315325,
+              "capital_days_return_invested_days": 0.008668590598328214
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 299,
+              "episodes_triggered": 279,
+              "triggers_per_episode": 0.15895800106326421,
+              "reverted_share": 0.45819397993311034,
+              "bought_back_on_reversion": 5,
+              "bought_back_after_wait": 228,
+              "stayed_out_to_registered_exit": 66,
+              "missed_runner_share": 0.5384615384615384,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.856187290969899,
+              "share_of_held_sessions_out": 0.027458625409598075
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.009680149992021662,
+              "fair_cost_mean": 0.005966237263596244,
+              "matched_excess_median": -0.0027230938988808268,
+              "matched_excess_mean": 0.00017928235401310752,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.000649033231372937,
+                "median_difference": 0.0,
+                "standard_error": 0.0007083273557187082,
+                "t": -0.9162899415544835,
+                "share_variant_better": 0.06432748538011696,
+                "share_variant_worse": 0.08399787347155768
+              },
+              "paired_triggered_only": {
+                "count": 279,
+                "mean_difference": -0.00437574017280464,
+                "median_difference": -0.008955788307753565
+              },
+              "gain_per_trigger": {
+                "count": 299,
+                "median": -0.008213338004518067,
+                "mean": -0.0010072424189723997
+              },
+              "missed_runners": {
+                "count": 161,
+                "gain_median": -0.027626538564974212,
+                "gain_mean": -0.033399812285976965,
+                "gain_sum_per_episode": -0.002858782444466928
+              },
+              "capital_days_return_idle_cash": 0.02927620634438492,
+              "capital_days_return_invested_days": 0.030102976147827098
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.009084269662921255,
+              "fair_cost_mean": 0.005236199146374255,
+              "matched_excess_median": -0.0027230938988808268,
+              "matched_excess_mean": 0.00017928235401310752,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0013790713485949257,
+                "median_difference": 0.0,
+                "standard_error": 0.0007303246034895929,
+                "t": -1.8882991782086078,
+                "share_variant_better": 0.05901116427432217,
+                "share_variant_worse": 0.08931419457735247
+              },
+              "paired_triggered_only": {
+                "count": 279,
+                "mean_difference": -0.009297610059881918,
+                "median_difference": -0.01430560111742385
+              },
+              "gain_per_trigger": {
+                "count": 299,
+                "median": -0.013074570992971823,
+                "mean": -0.004868873398179775
+              },
+              "missed_runners": {
+                "count": 161,
+                "gain_median": -0.03250181287650611,
+                "gain_mean": -0.037852162195273965,
+                "gain_sum_per_episode": -0.0032398714053371125
+              },
+              "capital_days_return_idle_cash": 0.025693923975316942,
+              "capital_days_return_invested_days": 0.026419528933310597
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 518,
+              "episodes_triggered": 444,
+              "triggers_per_episode": 0.2753854332801701,
+              "reverted_share": 0.5096525096525096,
+              "bought_back_on_reversion": 39,
+              "bought_back_after_wait": 333,
+              "stayed_out_to_registered_exit": 146,
+              "missed_runner_share": 0.48841698841698844,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.281853281853282,
+              "share_of_held_sessions_out": 0.04448546186071591
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.011294955813722588,
+              "fair_cost_mean": 0.00618918669979791,
+              "matched_excess_median": -0.0014856778305369772,
+              "matched_excess_mean": 0.0007159024844433188,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0004260837951712708,
+                "median_difference": 0.0,
+                "standard_error": 0.0012508009296244124,
+                "t": -0.3406487675854336,
+                "share_variant_better": 0.11642743221690591,
+                "share_variant_worse": 0.11961722488038277
+              },
+              "paired_triggered_only": {
+                "count": 444,
+                "mean_difference": -0.0018050982403539646,
+                "median_difference": -0.0032904763899931355
+              },
+              "gain_per_trigger": {
+                "count": 518,
+                "median": -0.0011637898407518277,
+                "mean": 0.0045508919597826575
+              },
+              "missed_runners": {
+                "count": 253,
+                "gain_median": -0.03570023855712645,
+                "gain_mean": -0.04733792147058494,
+                "gain_sum_per_episode": -0.006367088852768734
+              },
+              "capital_days_return_idle_cash": 0.03037021474703932,
+              "capital_days_return_invested_days": 0.031780415709694886
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.010689060213366079,
+              "fair_cost_mean": 0.005112283521442326,
+              "matched_excess_median": -0.0014856778305369772,
+              "matched_excess_mean": 0.0007159024844433188,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.001502986973526854,
+                "median_difference": 0.0,
+                "standard_error": 0.0012854367160578506,
+                "t": -1.1692422931065651,
+                "share_variant_better": 0.11057947900053164,
+                "share_variant_worse": 0.12546517809675706
+              },
+              "paired_triggered_only": {
+                "count": 444,
+                "mean_difference": -0.006367384002711739,
+                "median_difference": -0.005156358551731464
+              },
+              "gain_per_trigger": {
+                "count": 518,
+                "median": -0.004406265947565546,
+                "mean": 0.0009662387190950186
+              },
+              "missed_runners": {
+                "count": 253,
+                "gain_median": -0.040364870224298244,
+                "gain_mean": -0.051311514578852246,
+                "gain_sum_per_episode": -0.006901548744523986
+              },
+              "capital_days_return_idle_cash": 0.025085872494204076,
+              "capital_days_return_invested_days": 0.026250701977137848
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 419,
+              "episodes_triggered": 379,
+              "triggers_per_episode": 0.2227538543328017,
+              "reverted_share": 0.45346062052505964,
+              "bought_back_on_reversion": 112,
+              "bought_back_after_wait": 245,
+              "stayed_out_to_registered_exit": 62,
+              "missed_runner_share": 0.441527446300716,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.279236276849642,
+              "share_of_held_sessions_out": 0.031627193164378446
+            },
+            "rehearsal_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.009680149992021662,
+              "fair_cost_mean": 0.004871107462160726,
+              "matched_excess_median": -0.0028687653392020923,
+              "matched_excess_mean": -0.0005986206280787641,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0017441630328084554,
+                "median_difference": 0.0,
+                "standard_error": 0.0008176475105429792,
+                "t": -2.1331478544467166,
+                "share_variant_better": 0.07921318447634237,
+                "share_variant_worse": 0.12227538543328018
+              },
+              "paired_triggered_only": {
+                "count": 379,
+                "mean_difference": -0.008656386978133784,
+                "median_difference": -0.008973391156809729
+              },
+              "gain_per_trigger": {
+                "count": 419,
+                "median": -0.007550132710208768,
+                "mean": -0.005479174819798852
+              },
+              "missed_runners": {
+                "count": 185,
+                "gain_median": -0.02898478993057274,
+                "gain_mean": -0.03683042618698385,
+                "gain_sum_per_episode": -0.0036223438833556682
+              },
+              "capital_days_return_idle_cash": 0.023902426418410914,
+              "capital_days_return_invested_days": 0.024683610901023497
+            },
+            "stress_cost": {
+              "count": 1881,
+              "fair_cost_median": 0.008430147635620614,
+              "fair_cost_mean": 0.0037896012175440523,
+              "matched_excess_median": -0.0028687653392020923,
+              "matched_excess_mean": -0.0005986206280787641,
+              "paired": {
+                "count": 1881,
+                "entry_weeks": 268,
+                "mean_difference": -0.0028256692774251287,
+                "median_difference": 0.0,
+                "standard_error": 0.0008254613087921428,
+                "t": -3.4231395794429087,
+                "share_variant_better": 0.06645401382243488,
+                "share_variant_worse": 0.13503455608718767
+              },
+              "paired_triggered_only": {
+                "count": 379,
+                "mean_difference": -0.014023968102471416,
+                "median_difference": -0.014500581355555708
+              },
+              "gain_per_trigger": {
+                "count": 419,
+                "median": -0.012520599928737441,
+                "mean": -0.009708459744048346
+              },
+              "missed_runners": {
+                "count": 185,
+                "gain_median": -0.03370642977472171,
+                "gain_mean": -0.04108268928451448,
+                "gain_sum_per_episode": -0.004040562210332365
+              },
+              "capital_days_return_idle_cash": 0.01859549701194389,
+              "capital_days_return_invested_days": 0.019203239232667146
+            }
+          }
+        }
+      },
+      "all_signals": {
+        "count": 3802,
+        "fair_cost_median": 0.019510311107427014,
+        "fair_cost_mean": 0.020456455483602927,
+        "matched_excess_median": -0.0011250453986914937,
+        "share_above_zero": 0.578642819568648
+      }
+    },
+    "confirmation": {
+      "whole": {
+        "signal_window": {
+          "first": "2013-01-01",
+          "last": "2025-09-30"
+        },
+        "registered": {
+          "count": 4113,
+          "fair_cost_median": 0.017261876961249423,
+          "fair_cost_mean": 0.01129462821146101,
+          "matched_excess_median": -0.001043484478546056,
+          "matched_excess_mean": 0.00038831058772827235,
+          "held_sessions_median": 57.0,
+          "capital_days_return": 0.05516731129151495
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 4444,
+              "episodes_triggered": 2789,
+              "triggers_per_episode": 1.0804765378069536,
+              "reverted_share": 0.4927992799279928,
+              "bought_back_on_reversion": 1213,
+              "bought_back_after_wait": 2599,
+              "stayed_out_to_registered_exit": 632,
+              "missed_runner_share": 0.4772727272727273,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.826732673267327,
+              "share_of_held_sessions_out": 0.16422328928171787
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.0074360760317667175,
+              "fair_cost_mean": 0.001994524446510785,
+              "matched_excess_median": -0.0037483237449323636,
+              "matched_excess_mean": -0.00451200231393295,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.009300103764950225,
+                "median_difference": 0.0,
+                "standard_error": 0.002860163433132587,
+                "t": -3.251598722372417,
+                "share_variant_better": 0.29443228786773645,
+                "share_variant_worse": 0.3836615609044493
+              },
+              "paired_triggered_only": {
+                "count": 2789,
+                "mean_difference": -0.013715068764876397,
+                "median_difference": -0.009924374573583302
+              },
+              "gain_per_trigger": {
+                "count": 4444,
+                "median": -0.0044951875000001085,
+                "mean": -0.005003142099512173
+              },
+              "missed_runners": {
+                "count": 2121,
+                "gain_median": -0.03595265245960333,
+                "gain_mean": -0.044128893315003595,
+                "gain_sum_per_episode": -0.0227564752543454
+              },
+              "capital_days_return_idle_cash": 0.009742025054666596,
+              "capital_days_return_invested_days": 0.011656038337273205
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.003263559637962269,
+              "fair_cost_mean": -0.002862456884145093,
+              "matched_excess_median": -0.0037483237449323636,
+              "matched_excess_mean": -0.00451200231393295,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.014157085095606103,
+                "median_difference": 0.0,
+                "standard_error": 0.0029816443796773597,
+                "t": -4.748079681165071,
+                "share_variant_better": 0.2672015560418186,
+                "share_variant_worse": 0.41089229273036715
+              },
+              "paired_triggered_only": {
+                "count": 2789,
+                "mean_difference": -0.020877766582369273,
+                "median_difference": -0.015553699536928086
+              },
+              "gain_per_trigger": {
+                "count": 4444,
+                "median": -0.008799145160029609,
+                "mean": -0.00926795959016029
+              },
+              "missed_runners": {
+                "count": 2121,
+                "gain_median": -0.04037163496807006,
+                "gain_mean": -0.04834229901082862,
+                "gain_sum_per_episode": -0.024929252662768662
+              },
+              "capital_days_return_idle_cash": -0.013981341132232218,
+              "capital_days_return_invested_days": -0.016728251808973686
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 1456,
+              "episodes_triggered": 1243,
+              "triggers_per_episode": 0.35399951373693167,
+              "reverted_share": 0.45535714285714285,
+              "bought_back_on_reversion": 231,
+              "bought_back_after_wait": 953,
+              "stayed_out_to_registered_exit": 272,
+              "missed_runner_share": 0.5281593406593407,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.241758241758241,
+              "share_of_held_sessions_out": 0.05665802631765322
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.014033690769453657,
+              "fair_cost_mean": 0.007666910381892739,
+              "matched_excess_median": -0.0020258194409166173,
+              "matched_excess_mean": -0.001819084161247846,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0036277178295682708,
+                "median_difference": 0.0,
+                "standard_error": 0.0013631221499529641,
+                "t": -2.6613299693600085,
+                "share_variant_better": 0.12740092389982982,
+                "share_variant_worse": 0.17456844152686604
+              },
+              "paired_triggered_only": {
+                "count": 1243,
+                "mean_difference": -0.012003864386978518,
+                "median_difference": -0.009039938884259913
+              },
+              "gain_per_trigger": {
+                "count": 1456,
+                "median": -0.007895455753527736,
+                "mean": -0.005720577511124813
+              },
+              "missed_runners": {
+                "count": 769,
+                "gain_median": -0.03380465646341968,
+                "gain_mean": -0.04222833764287222,
+                "gain_sum_per_episode": -0.007895354156909491
+              },
+              "capital_days_return_idle_cash": 0.037448141166154574,
+              "capital_days_return_invested_days": 0.03969527906288616
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.01277679444987984,
+              "fair_cost_mean": 0.006093140876443695,
+              "matched_excess_median": -0.0020258194409166173,
+              "matched_excess_mean": -0.001819084161247846,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0052014873350173145,
+                "median_difference": 0.0,
+                "standard_error": 0.001403589638637257,
+                "t": -3.7058462044985103,
+                "share_variant_better": 0.11573061026015075,
+                "share_variant_worse": 0.1862387551665451
+              },
+              "paired_triggered_only": {
+                "count": 1243,
+                "mean_difference": -0.01721135752930508,
+                "median_difference": -0.013893309307097201
+              },
+              "gain_per_trigger": {
+                "count": 1456,
+                "median": -0.011893154735910683,
+                "mean": -0.009751895755191097
+              },
+              "missed_runners": {
+                "count": 769,
+                "gain_median": -0.037787455487730215,
+                "gain_mean": -0.046354813712940354,
+                "gain_sum_per_episode": -0.008666873752796287
+              },
+              "capital_days_return_idle_cash": 0.02976124518492158,
+              "capital_days_return_invested_days": 0.031547118123506884
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 3305,
+              "episodes_triggered": 2327,
+              "triggers_per_episode": 0.8035497203987357,
+              "reverted_share": 0.46263237518910744,
+              "bought_back_on_reversion": 384,
+              "bought_back_after_wait": 2372,
+              "stayed_out_to_registered_exit": 549,
+              "missed_runner_share": 0.5316187594553706,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.744326777609682,
+              "share_of_held_sessions_out": 0.1364514133816815
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.009713662428322115,
+              "fair_cost_mean": 0.0030152596483875235,
+              "matched_excess_median": -0.0036207554069469863,
+              "matched_excess_mean": -0.004637701937493625,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.008279368563073486,
+                "median_difference": 0.0,
+                "standard_error": 0.0025170294261175016,
+                "t": -3.2893411881339616,
+                "share_variant_better": 0.23535132506686118,
+                "share_variant_worse": 0.3304157549234136
+              },
+              "paired_triggered_only": {
+                "count": 2327,
+                "mean_difference": -0.014633881779080897,
+                "median_difference": -0.010754828088026972
+              },
+              "gain_per_trigger": {
+                "count": 3305,
+                "median": -0.007557142165376396,
+                "mean": -0.00641336748165046
+              },
+              "missed_runners": {
+                "count": 1757,
+                "gain_median": -0.03592274082931268,
+                "gain_mean": -0.04288141366363446,
+                "gain_sum_per_episode": -0.018318172576466264
+              },
+              "capital_days_return_idle_cash": 0.014727688643929404,
+              "capital_days_return_invested_days": 0.017054623187017018
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.0067582890639311145,
+              "fair_cost_mean": -0.0005799880855517835,
+              "matched_excess_median": -0.0036207554069469863,
+              "matched_excess_mean": -0.004637701937493625,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.011874616297012792,
+                "median_difference": 0.0,
+                "standard_error": 0.002657677191557416,
+                "t": -4.4680431222928885,
+                "share_variant_better": 0.2100656455142232,
+                "share_variant_worse": 0.35570143447605157
+              },
+              "paired_triggered_only": {
+                "count": 2327,
+                "mean_difference": -0.020988524636705464,
+                "median_difference": -0.016174247145064546
+              },
+              "gain_per_trigger": {
+                "count": 3305,
+                "median": -0.011905295596335241,
+                "mean": -0.010544783023310274
+              },
+              "missed_runners": {
+                "count": 1757,
+                "gain_median": -0.04025280527418518,
+                "gain_mean": -0.04714827479661722,
+                "gain_sum_per_episode": -0.020140899299211392
+              },
+              "capital_days_return_idle_cash": -0.002832885037201703,
+              "capital_days_return_invested_days": -0.0032804731285196033
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 1010,
+              "episodes_triggered": 897,
+              "triggers_per_episode": 0.24556284950158036,
+              "reverted_share": 0.4534653465346535,
+              "bought_back_on_reversion": 49,
+              "bought_back_after_wait": 763,
+              "stayed_out_to_registered_exit": 198,
+              "missed_runner_share": 0.5465346534653466,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.924752475247525,
+              "share_of_held_sessions_out": 0.042559620768943845
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015699638062787458,
+              "fair_cost_mean": 0.008356318229644914,
+              "matched_excess_median": -0.0017533254211479776,
+              "matched_excess_mean": -0.0015597724019816022,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0029383099818160955,
+                "median_difference": 0.0,
+                "standard_error": 0.0010164436055397803,
+                "t": -2.8907752144849312,
+                "share_variant_better": 0.09141745684415269,
+                "share_variant_worse": 0.12667152929734987
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.013472986572140024,
+                "median_difference": -0.010272829155589358
+              },
+              "gain_per_trigger": {
+                "count": 1010,
+                "median": -0.009043351045288694,
+                "mean": -0.006460339065840978
+              },
+              "missed_runners": {
+                "count": 552,
+                "gain_median": -0.03499360172599286,
+                "gain_mean": -0.04282958608564135,
+                "gain_sum_per_episode": -0.005748099080786293
+              },
+              "capital_days_return_idle_cash": 0.040815474435714025,
+              "capital_days_return_invested_days": 0.04262964143668844
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015048668449819726,
+              "fair_cost_mean": 0.007258481059202332,
+              "matched_excess_median": -0.0017533254211479776,
+              "matched_excess_mean": -0.0015597724019816022,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.004036147152258677,
+                "median_difference": 0.0,
+                "standard_error": 0.0010561247175369848,
+                "t": -3.8216576936779574,
+                "share_variant_better": 0.08266472161439338,
+                "share_variant_worse": 0.13542426452710918
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.018506882092798146,
+                "median_difference": -0.01435316784736318
+              },
+              "gain_per_trigger": {
+                "count": 1010,
+                "median": -0.013047941670379148,
+                "mean": -0.010432334073037494
+              },
+              "missed_runners": {
+                "count": 552,
+                "gain_median": -0.038636759556526734,
+                "gain_mean": -0.04713603160811566,
+                "gain_sum_per_episode": -0.006326061134860161
+              },
+              "capital_days_return_idle_cash": 0.035453215156763564,
+              "capital_days_return_invested_days": 0.03702904035309074
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 2647,
+              "episodes_triggered": 1983,
+              "triggers_per_episode": 0.6435691709214685,
+              "reverted_share": 0.4635436343029845,
+              "bought_back_on_reversion": 167,
+              "bought_back_after_wait": 2002,
+              "stayed_out_to_registered_exit": 478,
+              "missed_runner_share": 0.5326785039667549,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.989044200982244,
+              "share_of_held_sessions_out": 0.11234342318352007
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.012666883963494083,
+              "fair_cost_mean": 0.0051689665491758685,
+              "matched_excess_median": -0.002513189790671177,
+              "matched_excess_mean": -0.0031405642749961554,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.006125661662285141,
+                "median_difference": 0.0,
+                "standard_error": 0.0027951997873923045,
+                "t": -2.191493320053479,
+                "share_variant_better": 0.20350109409190373,
+                "share_variant_worse": 0.2786287381473377
+              },
+              "paired_triggered_only": {
+                "count": 1983,
+                "mean_difference": -0.012705419272303975,
+                "median_difference": -0.008449897505174775
+              },
+              "gain_per_trigger": {
+                "count": 2647,
+                "median": -0.007338631793069816,
+                "mean": -0.005797427260788266
+              },
+              "missed_runners": {
+                "count": 1410,
+                "gain_median": -0.03431489272525867,
+                "gain_mean": -0.04045694252118571,
+                "gain_sum_per_episode": -0.013869265488663227
+              },
+              "capital_days_return_idle_cash": 0.02524722207185664,
+              "capital_days_return_invested_days": 0.028442850371615033
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.010210550332151961,
+              "fair_cost_mean": 0.002296368242745634,
+              "matched_excess_median": -0.002513189790671177,
+              "matched_excess_mean": -0.0031405642749961554,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.008998259968715375,
+                "median_difference": 0.0,
+                "standard_error": 0.002885948509087424,
+                "t": -3.1179558264401424,
+                "share_variant_better": 0.18356430829078532,
+                "share_variant_worse": 0.2985655239484561
+              },
+              "paired_triggered_only": {
+                "count": 1983,
+                "mean_difference": -0.018663561901828715,
+                "median_difference": -0.014118487282838595
+              },
+              "gain_per_trigger": {
+                "count": 2647,
+                "median": -0.01164199447241887,
+                "mean": -0.00985349110880577
+              },
+              "missed_runners": {
+                "count": 1410,
+                "gain_median": -0.038463325152334804,
+                "gain_mean": -0.04479916393377876,
+                "gain_sum_per_episode": -0.01535784613338878
+              },
+              "capital_days_return_idle_cash": 0.011216346329925877,
+              "capital_days_return_invested_days": 0.012636038114225475
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 727,
+              "episodes_triggered": 676,
+              "triggers_per_episode": 0.17675662533430586,
+              "reverted_share": 0.4360385144429161,
+              "bought_back_on_reversion": 10,
+              "bought_back_after_wait": 561,
+              "stayed_out_to_registered_exit": 156,
+              "missed_runner_share": 0.562585969738652,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.067400275103164,
+              "share_of_held_sessions_out": 0.03112414245716417
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015974433948118094,
+              "fair_cost_mean": 0.008886460649476676,
+              "matched_excess_median": -0.001702049069582082,
+              "matched_excess_mean": -0.0013032621572232805,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.002408167561984332,
+                "median_difference": 0.0,
+                "standard_error": 0.0014716098952440573,
+                "t": -1.6364170761334493,
+                "share_variant_better": 0.06710430342815463,
+                "share_variant_worse": 0.09725261366399222
+              },
+              "paired_triggered_only": {
+                "count": 676,
+                "mean_difference": -0.014652060920771537,
+                "median_difference": -0.012489613929289267
+              },
+              "gain_per_trigger": {
+                "count": 727,
+                "median": -0.01122759296364162,
+                "mean": -0.008193757456700028
+              },
+              "missed_runners": {
+                "count": 409,
+                "gain_median": -0.03456039192688731,
+                "gain_mean": -0.042664563767546744,
+                "gain_sum_per_episode": -0.004242598244815614
+              },
+              "capital_days_return_idle_cash": 0.04340489405680602,
+              "capital_days_return_invested_days": 0.04480035642808213
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015582778702163015,
+              "fair_cost_mean": 0.008091597889393825,
+              "matched_excess_median": -0.001702049069582082,
+              "matched_excess_mean": -0.0013032621572232805,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0032030303220671828,
+                "median_difference": 0.0,
+                "standard_error": 0.0015224415067388395,
+                "t": -2.1038774283868973,
+                "share_variant_better": 0.06175540967663506,
+                "share_variant_worse": 0.10260150741551179
+              },
+              "paired_triggered_only": {
+                "count": 676,
+                "mean_difference": -0.01948825993293243,
+                "median_difference": -0.017637543325601857
+              },
+              "gain_per_trigger": {
+                "count": 727,
+                "median": -0.015818064575537916,
+                "mean": -0.012052955620097712
+              },
+              "missed_runners": {
+                "count": 409,
+                "gain_median": -0.03915020532076674,
+                "gain_mean": -0.0469757681722687,
+                "gain_sum_per_episode": -0.004671307848883516
+              },
+              "capital_days_return_idle_cash": 0.03952247840765461,
+              "capital_days_return_invested_days": 0.04079312156059664
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 1024,
+              "episodes_triggered": 903,
+              "triggers_per_episode": 0.24896669097982008,
+              "reverted_share": 0.4765625,
+              "bought_back_on_reversion": 37,
+              "bought_back_after_wait": 703,
+              "stayed_out_to_registered_exit": 284,
+              "missed_runner_share": 0.521484375,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.71875,
+              "share_of_held_sessions_out": 0.042153571580334
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015974433948118094,
+              "fair_cost_mean": 0.009035495812967325,
+              "matched_excess_median": -0.0005494627524234783,
+              "matched_excess_mean": -0.000968743988518663,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.002259132398493684,
+                "median_difference": 0.0,
+                "standard_error": 0.002595920137928628,
+                "t": -0.8702626731407545,
+                "share_variant_better": 0.099927060539752,
+                "share_variant_worse": 0.11962071480671042
+              },
+              "paired_triggered_only": {
+                "count": 903,
+                "mean_difference": -0.010289935276859936,
+                "median_difference": -0.006835434576587862
+              },
+              "gain_per_trigger": {
+                "count": 1024,
+                "median": -0.005843602452037522,
+                "mean": -0.0032455065372457427
+              },
+              "missed_runners": {
+                "count": 534,
+                "gain_median": -0.03974960765380581,
+                "gain_mean": -0.04865966572050111,
+                "gain_sum_per_episode": -0.006317593361232092
+              },
+              "capital_days_return_idle_cash": 0.04413283915634708,
+              "capital_days_return_invested_days": 0.04607817938198233
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.015681396334225328,
+              "fair_cost_mean": 0.0080363826791084,
+              "matched_excess_median": -0.0005494627524234783,
+              "matched_excess_mean": -0.000968743988518663,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0032582455323526094,
+                "median_difference": 0.0,
+                "standard_error": 0.002747030062940996,
+                "t": -1.1860975153887838,
+                "share_variant_better": 0.09238998298079261,
+                "share_variant_worse": 0.12715779236566982
+              },
+              "paired_triggered_only": {
+                "count": 903,
+                "mean_difference": -0.014840713039386803,
+                "median_difference": -0.011732432891302214
+              },
+              "gain_per_trigger": {
+                "count": 1024,
+                "median": -0.010173560195851694,
+                "mean": -0.00680548267772799
+              },
+              "missed_runners": {
+                "count": 534,
+                "gain_median": -0.04354722866085259,
+                "gain_mean": -0.05279322267490925,
+                "gain_sum_per_episode": -0.006854262316654884
+              },
+              "capital_days_return_idle_cash": 0.03925278606924268,
+              "capital_days_return_invested_days": 0.04098301746084285
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 1011,
+              "episodes_triggered": 897,
+              "triggers_per_episode": 0.24580598103574033,
+              "reverted_share": 0.4688427299703264,
+              "bought_back_on_reversion": 199,
+              "bought_back_after_wait": 636,
+              "stayed_out_to_registered_exit": 176,
+              "missed_runner_share": 0.4876360039564787,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.876360039564787,
+              "share_of_held_sessions_out": 0.03759732196395605
+            },
+            "rehearsal_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.01574496168038625,
+              "fair_cost_mean": 0.00841986812593708,
+              "matched_excess_median": -0.0014780098435632884,
+              "matched_excess_mean": -0.0014674447451159284,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.002874760085523928,
+                "median_difference": 0.0,
+                "standard_error": 0.0009380266924660101,
+                "t": -3.064688999378444,
+                "share_variant_better": 0.0936056406515925,
+                "share_variant_worse": 0.12448334548991004
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.013181592231616404,
+                "median_difference": -0.007238930651770836
+              },
+              "gain_per_trigger": {
+                "count": 1011,
+                "median": -0.006471725429895936,
+                "mean": -0.007397579273080802
+              },
+              "missed_runners": {
+                "count": 493,
+                "gain_median": -0.03511216182364241,
+                "gain_mean": -0.043352428668864344,
+                "gain_sum_per_episode": -0.005196388848468301
+              },
+              "capital_days_return_idle_cash": 0.041125876588459204,
+              "capital_days_return_invested_days": 0.0427332203319514
+            },
+            "stress_cost": {
+              "count": 4113,
+              "fair_cost_median": 0.014954625692048586,
+              "fair_cost_mean": 0.007290190865492819,
+              "matched_excess_median": -0.0014780098435632884,
+              "matched_excess_mean": -0.0014674447451159284,
+              "paired": {
+                "count": 4113,
+                "entry_weeks": 563,
+                "mean_difference": -0.0040044373459681894,
+                "median_difference": 0.0,
+                "standard_error": 0.000980212563868337,
+                "t": -4.08527445329304,
+                "share_variant_better": 0.08485290542183321,
+                "share_variant_worse": 0.13323608071966933
+              },
+              "paired_triggered_only": {
+                "count": 897,
+                "mean_difference": -0.018361483616462837,
+                "median_difference": -0.011939439199928348
+              },
+              "gain_per_trigger": {
+                "count": 1011,
+                "median": -0.0106871439654872,
+                "mean": -0.011479412317429574
+              },
+              "missed_runners": {
+                "count": 493,
+                "gain_median": -0.039009235744740356,
+                "gain_mean": -0.04764590053234287,
+                "gain_sum_per_episode": -0.005711020900181142
+              },
+              "capital_days_return_idle_cash": 0.035608098055241434,
+              "capital_days_return_invested_days": 0.03699978762819537
+            }
+          }
+        }
+      },
+      "first_half": {
+        "signal_window": {
+          "first": "2013-01-01",
+          "last": "2019-05-17"
+        },
+        "registered": {
+          "count": 2151,
+          "fair_cost_median": 0.020636353237245386,
+          "fair_cost_mean": 0.01879403788297272,
+          "matched_excess_median": -0.002290881830513694,
+          "matched_excess_mean": 0.0002903072218589736,
+          "held_sessions_median": 64.0,
+          "capital_days_return": 0.08293696351280497
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 2516,
+              "episodes_triggered": 1508,
+              "triggers_per_episode": 1.1696885169688518,
+              "reverted_share": 0.4888712241653418,
+              "bought_back_on_reversion": 664,
+              "bought_back_after_wait": 1531,
+              "stayed_out_to_registered_exit": 321,
+              "missed_runner_share": 0.48926868044515104,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.018282988871224,
+              "share_of_held_sessions_out": 0.16435967835232967
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.010607532924499067,
+              "fair_cost_mean": 0.007566166147197062,
+              "matched_excess_median": -0.005999295729601416,
+              "matched_excess_mean": -0.006035115681990379,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.011227871735775656,
+                "median_difference": 0.0,
+                "standard_error": 0.001800514689857185,
+                "t": -6.235923427354119,
+                "share_variant_better": 0.2868433286843329,
+                "share_variant_worse": 0.41422594142259417
+              },
+              "paired_triggered_only": {
+                "count": 1508,
+                "mean_difference": -0.01601535285388159,
+                "median_difference": -0.011132543693164493
+              },
+              "gain_per_trigger": {
+                "count": 2516,
+                "median": -0.004929164251612217,
+                "mean": -0.006865444171837751
+              },
+              "missed_runners": {
+                "count": 1231,
+                "gain_median": -0.034923702623714026,
+                "gain_mean": -0.04149179324678865,
+                "gain_sum_per_episode": -0.0237454195661538
+              },
+              "capital_days_return_idle_cash": 0.03338903803372812,
+              "capital_days_return_invested_days": 0.039962882899676394
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.005530673591035932,
+              "fair_cost_mean": 0.002158524910170269,
+              "matched_excess_median": -0.005999295729601416,
+              "matched_excess_mean": -0.006035115681990379,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.01663551297280245,
+                "median_difference": 0.0,
+                "standard_error": 0.0019338970324987285,
+                "t": -8.602067583354332,
+                "share_variant_better": 0.2510460251046025,
+                "share_variant_worse": 0.4500232450023245
+              },
+              "paired_triggered_only": {
+                "count": 1508,
+                "mean_difference": -0.02372877215152392,
+                "median_difference": -0.017781804466968976
+              },
+              "gain_per_trigger": {
+                "count": 2516,
+                "median": -0.00907152428384278,
+                "mean": -0.01120055518273235
+              },
+              "missed_runners": {
+                "count": 1231,
+                "gain_median": -0.039021295595827565,
+                "gain_mean": -0.045722336749285816,
+                "gain_sum_per_episode": -0.02616652558734116
+              },
+              "capital_days_return_idle_cash": 0.009525441144207962,
+              "capital_days_return_invested_days": 0.01140087020863591
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 810,
+              "episodes_triggered": 685,
+              "triggers_per_episode": 0.37656903765690375,
+              "reverted_share": 0.43580246913580245,
+              "bought_back_on_reversion": 118,
+              "bought_back_after_wait": 571,
+              "stayed_out_to_registered_exit": 121,
+              "missed_runner_share": 0.5580246913580247,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.628395061728394,
+              "share_of_held_sessions_out": 0.05694011063767384
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.017684915683551516,
+              "fair_cost_mean": 0.01430571558578445,
+              "matched_excess_median": -0.0033087332132432923,
+              "matched_excess_mean": -0.0025974055401707836,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.004488322297188268,
+                "median_difference": 0.0,
+                "standard_error": 0.0009138890022352432,
+                "t": -4.911233515460266,
+                "share_variant_better": 0.12319851231985124,
+                "share_variant_worse": 0.19479311947931194
+              },
+              "paired_triggered_only": {
+                "count": 685,
+                "mean_difference": -0.014093987242703599,
+                "median_difference": -0.010235831225101192
+              },
+              "gain_per_trigger": {
+                "count": 810,
+                "median": -0.00917666497904951,
+                "mean": -0.008390603770271909
+              },
+              "missed_runners": {
+                "count": 452,
+                "gain_median": -0.03202543906857258,
+                "gain_mean": -0.03928167875382177,
+                "gain_sum_per_episode": -0.00825444853404344
+              },
+              "capital_days_return_idle_cash": 0.06313026604238711,
+              "capital_days_return_invested_days": 0.06694290545232455
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.016060251284980176,
+              "fair_cost_mean": 0.012532333061529613,
+              "matched_excess_median": -0.0033087332132432923,
+              "matched_excess_mean": -0.0025974055401707836,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.006261704821443104,
+                "median_difference": 0.0,
+                "standard_error": 0.0009711144112642639,
+                "t": -6.447957880978395,
+                "share_variant_better": 0.10785681078568107,
+                "share_variant_worse": 0.2101348210134821
+              },
+              "paired_triggered_only": {
+                "count": 685,
+                "mean_difference": -0.01966266725682353,
+                "median_difference": -0.015630743040643935
+              },
+              "gain_per_trigger": {
+                "count": 810,
+                "median": -0.013608511002752233,
+                "mean": -0.012606548755266534
+              },
+              "missed_runners": {
+                "count": 452,
+                "gain_median": -0.036392436640755754,
+                "gain_mean": -0.04346266228308383,
+                "gain_sum_per_episode": -0.009133018759625241
+              },
+              "capital_days_return_idle_cash": 0.05530443517920571,
+              "capital_days_return_invested_days": 0.0586444475429584
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 1940,
+              "episodes_triggered": 1300,
+              "triggers_per_episode": 0.901906090190609,
+              "reverted_share": 0.4417525773195876,
+              "bought_back_on_reversion": 229,
+              "bought_back_after_wait": 1434,
+              "stayed_out_to_registered_exit": 277,
+              "missed_runner_share": 0.5515463917525774,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.896391752577319,
+              "share_of_held_sessions_out": 0.14061086986630603
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.012270403304409264,
+              "fair_cost_mean": 0.008684974350335084,
+              "matched_excess_median": -0.005715576155621349,
+              "matched_excess_mean": -0.006057189934442824,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.010109063532637635,
+                "median_difference": 0.0,
+                "standard_error": 0.0017017772681861276,
+                "t": -5.9402976650478925,
+                "share_variant_better": 0.23198512319851233,
+                "share_variant_worse": 0.3723849372384937
+              },
+              "paired_triggered_only": {
+                "count": 1300,
+                "mean_difference": -0.016726612045156578,
+                "median_difference": -0.013738569735310513
+              },
+              "gain_per_trigger": {
+                "count": 1940,
+                "median": -0.009321726532684982,
+                "mean": -0.008136076643911878
+              },
+              "missed_runners": {
+                "count": 1070,
+                "gain_median": -0.0349141954643557,
+                "gain_mean": -0.04030854152577013,
+                "gain_sum_per_episode": -0.020051203827324053
+              },
+              "capital_days_return_idle_cash": 0.03832627162340568,
+              "capital_days_return_invested_days": 0.044599562864085056
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.00975587862682709,
+              "fair_cost_mean": 0.004529567806534888,
+              "matched_excess_median": -0.005715576155621349,
+              "matched_excess_mean": -0.006057189934442824,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.014264470076437831,
+                "median_difference": 0.0,
+                "standard_error": 0.0017951137331898462,
+                "t": -7.946276501985438,
+                "share_variant_better": 0.20502092050209206,
+                "share_variant_worse": 0.399349139934914
+              },
+              "paired_triggered_only": {
+                "count": 1300,
+                "mean_difference": -0.023602211641859827,
+                "median_difference": -0.01899669964223094
+              },
+              "gain_per_trigger": {
+                "count": 1940,
+                "median": -0.013727389622841646,
+                "mean": -0.012382340612052595
+              },
+              "missed_runners": {
+                "count": 1070,
+                "gain_median": -0.038617260698634026,
+                "gain_mean": -0.044601047692937004,
+                "gain_sum_per_episode": -0.02218648118616578
+              },
+              "capital_days_return_idle_cash": 0.019988711432773767,
+              "capital_days_return_invested_days": 0.023260488285367722
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 592,
+              "episodes_triggered": 520,
+              "triggers_per_episode": 0.27522082752208277,
+              "reverted_share": 0.41047297297297297,
+              "bought_back_on_reversion": 20,
+              "bought_back_after_wait": 483,
+              "stayed_out_to_registered_exit": 89,
+              "missed_runner_share": 0.589527027027027,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.282094594594595,
+              "share_of_held_sessions_out": 0.04476833709457973
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.01905215846321645,
+              "fair_cost_mean": 0.014366460029118292,
+              "matched_excess_median": -0.0035112494586742107,
+              "matched_excess_mean": -0.002959021230983526,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.004427577853854425,
+                "median_difference": 0.0,
+                "standard_error": 0.0008842154477228406,
+                "t": -5.007351845364117,
+                "share_variant_better": 0.09065550906555091,
+                "share_variant_worse": 0.1510925151092515
+              },
+              "paired_triggered_only": {
+                "count": 520,
+                "mean_difference": -0.01831484608392475,
+                "median_difference": -0.014934373262173617
+              },
+              "gain_per_trigger": {
+                "count": 592,
+                "median": -0.012778243833912017,
+                "mean": -0.01166935497401505
+              },
+              "missed_runners": {
+                "count": 349,
+                "gain_median": -0.0337409484379918,
+                "gain_mean": -0.04031298525055979,
+                "gain_sum_per_episode": -0.006540786542280505
+              },
+              "capital_days_return_idle_cash": 0.06339832763254426,
+              "capital_days_return_invested_days": 0.06637079199994658
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.01844968761363247,
+              "fair_cost_mean": 0.013060295301294435,
+              "matched_excess_median": -0.0035112494586742107,
+              "matched_excess_mean": -0.002959021230983526,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.005733742581678282,
+                "median_difference": 0.0,
+                "standard_error": 0.0009337273959601599,
+                "t": -6.140702957293253,
+                "share_variant_better": 0.07856810785681079,
+                "share_variant_worse": 0.16317991631799164
+              },
+              "paired_triggered_only": {
+                "count": 520,
+                "mean_difference": -0.023717846717673047,
+                "median_difference": -0.02050338401639651
+              },
+              "gain_per_trigger": {
+                "count": 592,
+                "median": -0.017406791698438895,
+                "mean": -0.015860014336268914
+              },
+              "missed_runners": {
+                "count": 349,
+                "gain_median": -0.03802808413186287,
+                "gain_mean": -0.04465213159190914,
+                "gain_sum_per_episode": -0.007244813540481771
+              },
+              "capital_days_return_idle_cash": 0.05763430092110591,
+              "capital_days_return_invested_days": 0.06033651582527618
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 1534,
+              "episodes_triggered": 1114,
+              "triggers_per_episode": 0.7131566713156672,
+              "reverted_share": 0.439374185136897,
+              "bought_back_on_reversion": 97,
+              "bought_back_after_wait": 1206,
+              "stayed_out_to_registered_exit": 231,
+              "missed_runner_share": 0.5554106910039114,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.133637548891786,
+              "share_of_held_sessions_out": 0.11414907571103851
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.015803784820750677,
+              "fair_cost_mean": 0.011069901259298224,
+              "matched_excess_median": -0.004794334554864405,
+              "matched_excess_mean": -0.004452377278473082,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.007724136623674493,
+                "median_difference": 0.0,
+                "standard_error": 0.001336974294344635,
+                "t": -5.7773262031644,
+                "share_variant_better": 0.200836820083682,
+                "share_variant_worse": 0.3170618317061832
+              },
+              "paired_triggered_only": {
+                "count": 1114,
+                "mean_difference": -0.014914378705138091,
+                "median_difference": -0.011561411866138016
+              },
+              "gain_per_trigger": {
+                "count": 1534,
+                "median": -0.009596323672630247,
+                "mean": -0.007472509724737565
+              },
+              "missed_runners": {
+                "count": 852,
+                "gain_median": -0.03295231814625482,
+                "gain_mean": -0.03803833028783077,
+                "gain_sum_per_episode": -0.015066786334370905
+              },
+              "capital_days_return_idle_cash": 0.048850811227988844,
+              "capital_days_return_invested_days": 0.05514877796106367
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.013644039702245318,
+              "fair_cost_mean": 0.0077728554467184985,
+              "matched_excess_median": -0.004794334554864405,
+              "matched_excess_mean": -0.004452377278473082,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.011021182436254221,
+                "median_difference": 0.0,
+                "standard_error": 0.0014554293757279466,
+                "t": -7.572461171976739,
+                "share_variant_better": 0.17805671780567178,
+                "share_variant_worse": 0.3398419339841934
+              },
+              "paired_triggered_only": {
+                "count": 1114,
+                "mean_difference": -0.021280577576645268,
+                "median_difference": -0.01708548039207397
+              },
+              "gain_per_trigger": {
+                "count": 1534,
+                "median": -0.013813669778647841,
+                "mean": -0.011678757853801573
+              },
+              "missed_runners": {
+                "count": 852,
+                "gain_median": -0.03723948274589156,
+                "gain_mean": -0.04239796433680883,
+                "gain_sum_per_episode": -0.016793614883756913
+              },
+              "capital_days_return_idle_cash": 0.034301145532906245,
+              "capital_days_return_invested_days": 0.0387233335793727
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 410,
+              "episodes_triggered": 380,
+              "triggers_per_episode": 0.1906090190609019,
+              "reverted_share": 0.3780487804878049,
+              "bought_back_on_reversion": 3,
+              "bought_back_after_wait": 337,
+              "stayed_out_to_registered_exit": 70,
+              "missed_runner_share": 0.6195121951219512,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.273170731707317,
+              "share_of_held_sessions_out": 0.030975289833228777
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.0189736608682905,
+              "fair_cost_mean": 0.015609516573151449,
+              "matched_excess_median": -0.0034366105498409433,
+              "matched_excess_mean": -0.0020830061539542917,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.00318452130982127,
+                "median_difference": 0.0,
+                "standard_error": 0.0006890693278132632,
+                "t": -4.62148173091267,
+                "share_variant_better": 0.06090190609019061,
+                "share_variant_worse": 0.11576011157601115
+              },
+              "paired_triggered_only": {
+                "count": 380,
+                "mean_difference": -0.01802606667743566,
+                "median_difference": -0.015485865622252182
+              },
+              "gain_per_trigger": {
+                "count": 410,
+                "median": -0.014332496005478534,
+                "mean": -0.012208309168798719
+              },
+              "missed_runners": {
+                "count": 254,
+                "gain_median": -0.03308982515537873,
+                "gain_mean": -0.038907062362467416,
+                "gain_sum_per_episode": -0.004594325355679556
+              },
+              "capital_days_return_idle_cash": 0.06888386170876509,
+              "capital_days_return_invested_days": 0.0710893262999581
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.01872782167347592,
+              "fair_cost_mean": 0.014709671532228966,
+              "matched_excess_median": -0.0034366105498409433,
+              "matched_excess_mean": -0.0020830061539542917,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.004084366350743753,
+                "median_difference": 0.0,
+                "standard_error": 0.000738461657100216,
+                "t": -5.530911878054987,
+                "share_variant_better": 0.05485820548582055,
+                "share_variant_worse": 0.12180381218038122
+              },
+              "paired_triggered_only": {
+                "count": 380,
+                "mean_difference": -0.023119663211710034,
+                "median_difference": -0.02051712808889483
+              },
+              "gain_per_trigger": {
+                "count": 410,
+                "median": -0.018645157643784604,
+                "mean": -0.0162839841934504
+              },
+              "missed_runners": {
+                "count": 254,
+                "gain_median": -0.037550715806478174,
+                "gain_mean": -0.04324688354049702,
+                "gain_sum_per_episode": -0.00510679145480532
+              },
+              "capital_days_return_idle_cash": 0.06491289943919436,
+              "capital_days_return_invested_days": 0.06699122515545713
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 448,
+              "episodes_triggered": 402,
+              "triggers_per_episode": 0.2082752208275221,
+              "reverted_share": 0.45982142857142855,
+              "bought_back_on_reversion": 17,
+              "bought_back_after_wait": 330,
+              "stayed_out_to_registered_exit": 101,
+              "missed_runner_share": 0.5379464285714286,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 9.022321428571429,
+              "share_of_held_sessions_out": 0.032930594820071206
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.019662466276238855,
+              "fair_cost_mean": 0.01699841567247805,
+              "matched_excess_median": -0.002291717059494781,
+              "matched_excess_mean": -0.0007039323233692394,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.0017956222104946675,
+                "median_difference": 0.0,
+                "standard_error": 0.0011013842520085717,
+                "t": -1.6303321998839444,
+                "share_variant_better": 0.0794979079497908,
+                "share_variant_worse": 0.10739191073919108
+              },
+              "paired_triggered_only": {
+                "count": 402,
+                "mean_difference": -0.009607918842721466,
+                "median_difference": -0.009216021539088182
+              },
+              "gain_per_trigger": {
+                "count": 448,
+                "median": -0.008525213150202327,
+                "mean": -0.0033139158091393616
+              },
+              "missed_runners": {
+                "count": 241,
+                "gain_median": -0.03576939632586307,
+                "gain_mean": -0.043989848084881794,
+                "gain_sum_per_episode": -0.0049286626631596985
+              },
+              "capital_days_return_idle_cash": 0.07501299024628817,
+              "capital_days_return_invested_days": 0.07757157661650854
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.019127239476783686,
+              "fair_cost_mean": 0.016109606522138,
+              "matched_excess_median": -0.002291717059494781,
+              "matched_excess_mean": -0.0007039323233692394,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.002684431360834718,
+                "median_difference": 0.0,
+                "standard_error": 0.0011423940667981026,
+                "t": -2.3498295718207216,
+                "share_variant_better": 0.07159460715946071,
+                "share_variant_worse": 0.11529521152952116
+              },
+              "paired_triggered_only": {
+                "count": 402,
+                "mean_difference": -0.014363711087451438,
+                "median_difference": -0.014517177565561257
+              },
+              "gain_per_trigger": {
+                "count": 448,
+                "median": -0.012699277482766391,
+                "mean": -0.007150463088317133
+              },
+              "missed_runners": {
+                "count": 241,
+                "gain_median": -0.04034846032205752,
+                "gain_mean": -0.04811641893146206,
+                "gain_sum_per_episode": -0.005391007420958789
+              },
+              "capital_days_return_idle_cash": 0.0710907287008656,
+              "capital_days_return_invested_days": 0.07351553231029202
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 593,
+              "episodes_triggered": 520,
+              "triggers_per_episode": 0.27568572756857274,
+              "reverted_share": 0.43676222596964587,
+              "bought_back_on_reversion": 120,
+              "bought_back_after_wait": 393,
+              "stayed_out_to_registered_exit": 80,
+              "missed_runner_share": 0.5143338954468802,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.080944350758854,
+              "share_of_held_sessions_out": 0.03904092290395379
+            },
+            "rehearsal_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.01905215846321645,
+              "fair_cost_mean": 0.014780237886368472,
+              "matched_excess_median": -0.0033087332132432923,
+              "matched_excess_mean": -0.0025218281471927144,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.004013799996604245,
+                "median_difference": 0.0,
+                "standard_error": 0.0008227339761202775,
+                "t": -4.878612179761806,
+                "share_variant_better": 0.09483960948396095,
+                "share_variant_worse": 0.14690841469084148
+              },
+              "paired_triggered_only": {
+                "count": 520,
+                "mean_difference": -0.016603238062876405,
+                "median_difference": -0.010605840963614499
+              },
+              "gain_per_trigger": {
+                "count": 593,
+                "median": -0.009387603902170638,
+                "mean": -0.010492475275864306
+              },
+              "missed_runners": {
+                "count": 305,
+                "gain_median": -0.03384385069074847,
+                "gain_mean": -0.04096545924727307,
+                "gain_sum_per_episode": -0.005808677392105201
+              },
+              "capital_days_return_idle_cash": 0.06522430453345583,
+              "capital_days_return_invested_days": 0.06787671251522041
+            },
+            "stress_cost": {
+              "count": 2151,
+              "fair_cost_median": 0.018374159468064477,
+              "fair_cost_mean": 0.013448131985636269,
+              "matched_excess_median": -0.0033087332132432923,
+              "matched_excess_mean": -0.0025218281471927144,
+              "paired": {
+                "count": 2151,
+                "entry_weeks": 293,
+                "mean_difference": -0.005345905897336449,
+                "median_difference": 0.0,
+                "standard_error": 0.0008688675058310491,
+                "t": -6.152728536237788,
+                "share_variant_better": 0.08368200836820083,
+                "share_variant_worse": 0.15806601580660157
+              },
+              "paired_triggered_only": {
+                "count": 520,
+                "mean_difference": -0.022113545356097504,
+                "median_difference": -0.016252491840998418
+              },
+              "gain_per_trigger": {
+                "count": 593,
+                "median": -0.014193384845842094,
+                "mean": -0.014768759845036726
+              },
+              "missed_runners": {
+                "count": 305,
+                "gain_median": -0.038061090644016415,
+                "gain_mean": -0.04528112803178373,
+                "gain_sum_per_episode": -0.006420615550764314
+              },
+              "capital_days_return_idle_cash": 0.05934580097971375,
+              "capital_days_return_invested_days": 0.061759154059194486
+            }
+          }
+        }
+      },
+      "second_half": {
+        "signal_window": {
+          "first": "2019-05-18",
+          "last": "2025-09-30"
+        },
+        "registered": {
+          "count": 1962,
+          "fair_cost_median": 0.012622305562539574,
+          "fair_cost_mean": 0.003072798342234869,
+          "matched_excess_median": -0.00047631660775121487,
+          "matched_excess_mean": 0.0004957546448051641,
+          "held_sessions_median": 45.0,
+          "capital_days_return": 0.01699980745978709
+        },
+        "variants": {
+          "spike_k1_z2": {
+            "triggers": {
+              "count": 1928,
+              "episodes_triggered": 1281,
+              "triggers_per_episode": 0.9826707441386341,
+              "reverted_share": 0.4979253112033195,
+              "bought_back_on_reversion": 549,
+              "bought_back_after_wait": 1068,
+              "stayed_out_to_registered_exit": 311,
+              "missed_runner_share": 0.4616182572614108,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.576763485477178,
+              "share_of_held_sessions_out": 0.16403530442203607
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.0034653628645347524,
+              "fair_cost_mean": -0.004113835032681968,
+              "matched_excess_median": -0.0015302598042906193,
+              "matched_excess_mean": -0.0028421670159250343,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.007186633374916837,
+                "median_difference": 0.0,
+                "standard_error": 0.005618625739336194,
+                "t": -1.2790731592252118,
+                "share_variant_better": 0.30275229357798167,
+                "share_variant_worse": 0.35015290519877673
+              },
+              "paired_triggered_only": {
+                "count": 1281,
+                "mean_difference": -0.011007162124579885,
+                "median_difference": -0.006893165259054257
+              },
+              "gain_per_trigger": {
+                "count": 1928,
+                "median": -0.0038331306190232395,
+                "mean": -0.002572876532099749
+              },
+              "missed_runners": {
+                "count": 890,
+                "gain_median": -0.037512951675867656,
+                "gain_mean": -0.04777638790373686,
+                "gain_sum_per_episode": -0.02167226566479399
+              },
+              "capital_days_return_idle_cash": -0.022759190707599616,
+              "capital_days_return_invested_days": -0.02721766354002205
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": -0.00010992542672599555,
+              "fair_cost_mean": -0.008367111236628448,
+              "matched_excess_median": -0.0015302598042906193,
+              "matched_excess_mean": -0.0028421670159250343,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.011439909578863316,
+                "median_difference": 0.0,
+                "standard_error": 0.00583614435559711,
+                "t": -1.9601827648234846,
+                "share_variant_better": 0.28491335372069315,
+                "share_variant_worse": 0.36799184505606525
+              },
+              "paired_triggered_only": {
+                "count": 1281,
+                "mean_difference": -0.017521547692216883,
+                "median_difference": -0.011873407468290242
+              },
+              "gain_per_trigger": {
+                "count": 1928,
+                "median": -0.008272293420540422,
+                "mean": -0.006745962437197994
+              },
+              "missed_runners": {
+                "count": 890,
+                "gain_median": -0.04205206028632413,
+                "gain_mean": -0.051966089509659176,
+                "gain_sum_per_episode": -0.023572792896838262
+              },
+              "capital_days_return_idle_cash": -0.04628981930322556,
+              "capital_days_return_invested_days": -0.05535788786650102
+            }
+          },
+          "spike_k1_z3": {
+            "triggers": {
+              "count": 646,
+              "episodes_triggered": 558,
+              "triggers_per_episode": 0.3292558613659531,
+              "reverted_share": 0.47987616099071206,
+              "bought_back_on_reversion": 113,
+              "bought_back_after_wait": 382,
+              "stayed_out_to_registered_exit": 151,
+              "missed_runner_share": 0.4907120743034056,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.756965944272446,
+              "share_of_held_sessions_out": 0.05626922990545063
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.008735734247144859,
+              "fair_cost_mean": 0.00038858724551604513,
+              "matched_excess_median": -0.0009994262778542672,
+              "matched_excess_mean": -0.0009657868696763675,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.002684211096718824,
+                "median_difference": 0.0,
+                "standard_error": 0.0026555400754956003,
+                "t": -1.010796681807889,
+                "share_variant_better": 0.13200815494393475,
+                "share_variant_worse": 0.15239551478083588
+              },
+              "paired_triggered_only": {
+                "count": 558,
+                "mean_difference": -0.009438032565882317,
+                "median_difference": -0.005323910818445632
+              },
+              "gain_per_trigger": {
+                "count": 646,
+                "median": -0.00485265100580734,
+                "mean": -0.0023727117682313943
+              },
+              "missed_runners": {
+                "count": 317,
+                "gain_median": -0.03565050447628215,
+                "gain_mean": -0.04642988280959398,
+                "gain_sum_per_episode": -0.007501668119592911
+              },
+              "capital_days_return_idle_cash": 0.0021498021084902373,
+              "capital_days_return_invested_days": 0.0022776633826242475
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.006769156425297577,
+              "fair_cost_mean": -0.0009663404640862806,
+              "matched_excess_median": -0.0009994262778542672,
+              "matched_excess_mean": -0.0009657868696763675,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.00403913880632115,
+                "median_difference": 0.0,
+                "standard_error": 0.0027223496168309927,
+                "t": -1.4836958417644361,
+                "share_variant_better": 0.12436289500509684,
+                "share_variant_worse": 0.1600407747196738
+              },
+              "paired_triggered_only": {
+                "count": 558,
+                "mean_difference": -0.01420213322222598,
+                "median_difference": -0.011061447630472676
+              },
+              "gain_per_trigger": {
+                "count": 646,
+                "median": -0.009679882707347098,
+                "mean": -0.0061725320863658594
+              },
+              "missed_runners": {
+                "count": 317,
+                "gain_median": -0.040483636870930484,
+                "gain_mean": -0.05047863846466007,
+                "gain_sum_per_episode": -0.008155824869162713
+              },
+              "capital_days_return_idle_cash": -0.005346137299110878,
+              "capital_days_return_invested_days": -0.005664103275634982
+            }
+          },
+          "spike_k3_z2": {
+            "triggers": {
+              "count": 1365,
+              "episodes_triggered": 1027,
+              "triggers_per_episode": 0.6957186544342507,
+              "reverted_share": 0.49230769230769234,
+              "bought_back_on_reversion": 155,
+              "bought_back_after_wait": 938,
+              "stayed_out_to_registered_exit": 272,
+              "missed_runner_share": 0.5032967032967033,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.528205128205128,
+              "share_of_held_sessions_out": 0.13071844049677725
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.007388551028310101,
+              "fair_cost_mean": -0.0032006202312705808,
+              "matched_excess_median": -0.00024772106940714606,
+              "matched_excess_mean": -0.0030814742711135408,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.006273418573505451,
+                "median_difference": 0.0,
+                "standard_error": 0.004902039699384858,
+                "t": -1.279756786607151,
+                "share_variant_better": 0.23904179408766565,
+                "share_variant_worse": 0.28440366972477066
+              },
+              "paired_triggered_only": {
+                "count": 1027,
+                "mean_difference": -0.01198485612582054,
+                "median_difference": -0.007135864592379804
+              },
+              "gain_per_trigger": {
+                "count": 1365,
+                "median": -0.004322590528450965,
+                "mean": -0.003964974972648884
+              },
+              "missed_runners": {
+                "count": 687,
+                "gain_median": -0.03751524255116501,
+                "gain_mean": -0.046888652655650224,
+                "gain_sum_per_episode": -0.016418197948232266
+              },
+              "capital_days_return_idle_cash": -0.01770696336809585,
+              "capital_days_return_invested_days": -0.020367878093485448
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.003399624230385593,
+              "fair_cost_mean": -0.006181748903022951,
+              "matched_excess_median": -0.00024772106940714606,
+              "matched_excess_mean": -0.0030814742711135408,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.009254547245257821,
+                "median_difference": 0.0,
+                "standard_error": 0.005177258576286226,
+                "t": -1.7875381553564076,
+                "share_variant_better": 0.21559633027522937,
+                "share_variant_worse": 0.30784913353720694
+              },
+              "paired_triggered_only": {
+                "count": 1027,
+                "mean_difference": -0.017680060073218932,
+                "median_difference": -0.011744218359347247
+              },
+              "gain_per_trigger": {
+                "count": 1365,
+                "median": -0.008751280664359706,
+                "mean": -0.007933162714035475
+              },
+              "missed_runners": {
+                "count": 687,
+                "gain_median": -0.042322983030080086,
+                "gain_mean": -0.051115571741213776,
+                "gain_sum_per_episode": -0.0178982659460825
+              },
+              "capital_days_return_idle_cash": -0.03419962178178837,
+              "capital_days_return_invested_days": -0.03933897150032238
+            }
+          },
+          "spike_k3_z3": {
+            "triggers": {
+              "count": 418,
+              "episodes_triggered": 377,
+              "triggers_per_episode": 0.2130479102956167,
+              "reverted_share": 0.5143540669856459,
+              "bought_back_on_reversion": 29,
+              "bought_back_after_wait": 280,
+              "stayed_out_to_registered_exit": 109,
+              "missed_runner_share": 0.48564593301435405,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.41866028708134,
+              "share_of_held_sessions_out": 0.03951535023693489
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.009939119228923935,
+              "fair_cost_mean": 0.0017672178164607959,
+              "matched_excess_median": -0.0005418475650665368,
+              "matched_excess_mean": -2.573354816756602e-05,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0013055805257740736,
+                "median_difference": 0.0,
+                "standard_error": 0.0018829943262539668,
+                "t": -0.6933534039751454,
+                "share_variant_better": 0.09225280326197757,
+                "share_variant_worse": 0.0998980632008155
+              },
+              "paired_triggered_only": {
+                "count": 377,
+                "mean_difference": -0.006794559659333507,
+                "median_difference": -0.0024532864893758166
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.002405801111268868,
+                "mean": 0.0009170231773146436
+              },
+              "missed_runners": {
+                "count": 203,
+                "gain_median": -0.036786518609970065,
+                "gain_mean": -0.047156155994229836,
+                "gain_sum_per_episode": -0.0048790518179554826
+              },
+              "capital_days_return_idle_cash": 0.009776874130141874,
+              "capital_days_return_invested_days": 0.010178862874762168
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.009520394720506756,
+              "fair_cost_mean": 0.0008977764543398885,
+              "matched_excess_median": -0.0005418475650665368,
+              "matched_excess_mean": -2.573354816756602e-05,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.002175021887894981,
+                "median_difference": 0.0,
+                "standard_error": 0.0019475070657356782,
+                "t": -1.1168236183386366,
+                "share_variant_better": 0.0871559633027523,
+                "share_variant_worse": 0.10499490316004077
+              },
+              "paired_triggered_only": {
+                "count": 377,
+                "mean_difference": -0.011319344679177595,
+                "median_difference": -0.0076194086429113295
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.007163828310270959,
+                "mean": -0.0027452845136284043
+              },
+              "missed_runners": {
+                "count": 203,
+                "gain_median": -0.04161586672423445,
+                "gain_mean": -0.05140638188228353,
+                "gain_sum_per_episode": -0.005318805057137389
+              },
+              "capital_days_return_idle_cash": 0.0049668169420477686,
+              "capital_days_return_invested_days": 0.005171034003729794
+            }
+          },
+          "spike_k5_z2": {
+            "triggers": {
+              "count": 1113,
+              "episodes_triggered": 869,
+              "triggers_per_episode": 0.5672782874617737,
+              "reverted_share": 0.4968553459119497,
+              "bought_back_on_reversion": 70,
+              "bought_back_after_wait": 796,
+              "stayed_out_to_registered_exit": 247,
+              "missed_runner_share": 0.5013477088948787,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.789757412398922,
+              "share_of_held_sessions_out": 0.10985469490421541
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.008264824607468971,
+              "fair_cost_mean": -0.0013004068256830467,
+              "matched_excess_median": -0.0005099567818176096,
+              "matched_excess_mean": -0.0017023839638448453,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.004373205167917916,
+                "median_difference": 0.0,
+                "standard_error": 0.005628377066474726,
+                "t": -0.7769922157431124,
+                "share_variant_better": 0.20642201834862386,
+                "share_variant_worse": 0.23649337410805302
+              },
+              "paired_triggered_only": {
+                "count": 869,
+                "mean_difference": -0.009873680712836539,
+                "median_difference": -0.0038067117752418334
+              },
+              "gain_per_trigger": {
+                "count": 1113,
+                "median": -0.004241985767274303,
+                "mean": -0.0034887331909785398
+              },
+              "missed_runners": {
+                "count": 558,
+                "gain_median": -0.03627187586702957,
+                "gain_mean": -0.044149877329104005,
+                "gain_sum_per_episode": -0.012556387130295634
+              },
+              "capital_days_return_idle_cash": -0.0071943105904978474,
+              "capital_days_return_invested_days": -0.008081806710624816
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.005323932623278963,
+              "fair_cost_mean": -0.003707670480875993,
+              "matched_excess_median": -0.0005099567818176096,
+              "matched_excess_mean": -0.0017023839638448453,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.006780468823110862,
+                "median_difference": 0.0,
+                "standard_error": 0.005790278356236393,
+                "t": -1.171009130469175,
+                "share_variant_better": 0.18960244648318042,
+                "share_variant_worse": 0.2533129459734964
+              },
+              "paired_triggered_only": {
+                "count": 869,
+                "mean_difference": -0.015308722475193914,
+                "median_difference": -0.009360963634233999
+              },
+              "gain_per_trigger": {
+                "count": 1113,
+                "median": -0.008785396874641305,
+                "mean": -0.007337804507886131
+              },
+              "missed_runners": {
+                "count": 558,
+                "gain_median": -0.04074277734880194,
+                "gain_mean": -0.048465511705496296,
+                "gain_sum_per_episode": -0.013783769384131974
+              },
+              "capital_days_return_idle_cash": -0.020512144722580537,
+              "capital_days_return_invested_days": -0.02304253990468698
+            }
+          },
+          "spike_k5_z3": {
+            "triggers": {
+              "count": 317,
+              "episodes_triggered": 296,
+              "triggers_per_episode": 0.16156982670744138,
+              "reverted_share": 0.5110410094637224,
+              "bought_back_on_reversion": 7,
+              "bought_back_after_wait": 224,
+              "stayed_out_to_registered_exit": 86,
+              "missed_runner_share": 0.4889589905362776,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.801261829652997,
+              "share_of_held_sessions_out": 0.03132930581444966
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.012265552211126188,
+              "fair_cost_mean": 0.0015157708982919509,
+              "matched_excess_median": -0.00047631660775121487,
+              "matched_excess_mean": -0.00044840520667873204,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0015570274439429186,
+                "median_difference": 0.0,
+                "standard_error": 0.00296770304782294,
+                "t": -0.5246574265862379,
+                "share_variant_better": 0.07390417940876656,
+                "share_variant_worse": 0.07696228338430174
+              },
+              "paired_triggered_only": {
+                "count": 296,
+                "mean_difference": -0.010320567043972995,
+                "median_difference": -0.0019320079500682033
+              },
+              "gain_per_trigger": {
+                "count": 317,
+                "median": -0.002038197940689157,
+                "mean": -0.003001435053039262
+              },
+              "missed_runners": {
+                "count": 155,
+                "gain_median": -0.03843021029360272,
+                "gain_mean": -0.04882201768296706,
+                "gain_sum_per_episode": -0.003856989164556521
+              },
+              "capital_days_return_idle_cash": 0.008385780827182637,
+              "capital_days_return_invested_days": 0.008656913111667422
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.012185167658797683,
+              "fair_cost_mean": 0.0008360033910562198,
+              "matched_excess_median": -0.00047631660775121487,
+              "matched_excess_mean": -0.00044840520667873204,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0022367949511786496,
+                "median_difference": 0.0,
+                "standard_error": 0.003063243753048408,
+                "t": -0.7302046887234122,
+                "share_variant_better": 0.06931702344546381,
+                "share_variant_worse": 0.08154943934760449
+              },
+              "paired_triggered_only": {
+                "count": 296,
+                "mean_difference": -0.014826323291258482,
+                "median_difference": -0.006355585096894822
+              },
+              "gain_per_trigger": {
+                "count": 317,
+                "median": -0.006979755396600562,
+                "mean": -0.006580647370651017
+              },
+              "missed_runners": {
+                "count": 155,
+                "gain_median": -0.04325131728636478,
+                "gain_mean": -0.05308632750433326,
+                "gain_sum_per_episode": -0.00419387398734539
+              },
+              "capital_days_return_idle_cash": 0.004625066503175889,
+              "capital_days_return_invested_days": 0.004774605928632282
+            }
+          },
+          "spike_k5_pct10": {
+            "triggers": {
+              "count": 576,
+              "episodes_triggered": 501,
+              "triggers_per_episode": 0.29357798165137616,
+              "reverted_share": 0.4895833333333333,
+              "bought_back_on_reversion": 20,
+              "bought_back_after_wait": 373,
+              "stayed_out_to_registered_exit": 183,
+              "missed_runner_share": 0.5086805555555556,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 8.48263888888889,
+              "share_of_held_sessions_out": 0.05486558717182833
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.010121780726374544,
+              "fair_cost_mean": 0.0003055056917606126,
+              "matched_excess_median": 0.001586583193172026,
+              "matched_excess_mean": -0.001259065034255875,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0027672926504742567,
+                "median_difference": 0.0,
+                "standard_error": 0.005261347711577795,
+                "t": -0.5259665017738182,
+                "share_variant_better": 0.12232415902140673,
+                "share_variant_worse": 0.13302752293577982
+              },
+              "paired_triggered_only": {
+                "count": 501,
+                "mean_difference": -0.010837181996468047,
+                "median_difference": -0.0025996274171711242
+              },
+              "gain_per_trigger": {
+                "count": 576,
+                "median": -0.004189756154258262,
+                "mean": -0.0031922993257729277
+              },
+              "missed_runners": {
+                "count": 293,
+                "gain_median": -0.043000994206990106,
+                "gain_mean": -0.05250071026037911,
+                "gain_sum_per_episode": -0.007840320135724301
+              },
+              "capital_days_return_idle_cash": 0.0016901655622549609,
+              "capital_days_return_invested_days": 0.0017883660258056955
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.00986006032222381,
+              "fair_cost_mean": -0.0008145370387084561,
+              "matched_excess_median": 0.001586583193172026,
+              "matched_excess_mean": -0.001259065034255875,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0038873353809433255,
+                "median_difference": 0.0,
+                "standard_error": 0.005572867113899202,
+                "t": -0.6975467567220439,
+                "share_variant_better": 0.11518858307849134,
+                "share_variant_worse": 0.1401630988786952
+              },
+              "paired_triggered_only": {
+                "count": 501,
+                "mean_difference": -0.015223457120580448,
+                "median_difference": -0.008485027872329853
+              },
+              "gain_per_trigger": {
+                "count": 576,
+                "median": -0.008057744520201804,
+                "mean": -0.0065371645806031
+              },
+              "missed_runners": {
+                "count": 293,
+                "gain_median": -0.047066357108682455,
+                "gain_mean": -0.05664001346730095,
+                "gain_sum_per_episode": -0.008458472959184088
+              },
+              "capital_days_return_idle_cash": -0.004506307048069345,
+              "capital_days_return_invested_days": -0.004768128405044548
+            }
+          },
+          "spike_k3_z3_sma20": {
+            "triggers": {
+              "count": 418,
+              "episodes_triggered": 377,
+              "triggers_per_episode": 0.2130479102956167,
+              "reverted_share": 0.5143540669856459,
+              "bought_back_on_reversion": 79,
+              "bought_back_after_wait": 243,
+              "stayed_out_to_registered_exit": 96,
+              "missed_runner_share": 0.44976076555023925,
+              "sessions_out_median": 10.0,
+              "sessions_out_mean": 7.586124401913875,
+              "share_of_held_sessions_out": 0.03560760886653042
+            },
+            "rehearsal_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.010121780726374544,
+              "fair_cost_mean": 0.001446802195922849,
+              "matched_excess_median": -0.0002673264427572649,
+              "matched_excess_mean": -0.0003114922997198185,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.0016259961463120202,
+                "median_difference": 0.0,
+                "standard_error": 0.0017355113927770998,
+                "t": -0.9368974200222118,
+                "share_variant_better": 0.09225280326197757,
+                "share_variant_worse": 0.0998980632008155
+              },
+              "paired_triggered_only": {
+                "count": 377,
+                "mean_difference": -0.0084620807402233,
+                "median_difference": -0.0024532864893758166
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.002160874560259707,
+                "mean": -0.003006973221285066
+              },
+              "missed_runners": {
+                "count": 188,
+                "gain_median": -0.03711669813502233,
+                "gain_mean": -0.04722490565602041,
+                "gain_sum_per_episode": -0.004525118380903077
+              },
+              "capital_days_return_idle_cash": 0.00800422156736691,
+              "capital_days_return_invested_days": 0.008299708648650352
+            },
+            "stress_cost": {
+              "count": 1962,
+              "fair_cost_median": 0.009419569554961874,
+              "fair_cost_mean": 0.0005390535823997703,
+              "matched_excess_median": -0.0002673264427572649,
+              "matched_excess_mean": -0.0003114922997198185,
+              "paired": {
+                "count": 1962,
+                "entry_weeks": 271,
+                "mean_difference": -0.002533744759835099,
+                "median_difference": 0.0,
+                "standard_error": 0.001808091681968552,
+                "t": -1.4013364394644499,
+                "share_variant_better": 0.08613659531090724,
+                "share_variant_worse": 0.10601427115188583
+              },
+              "paired_triggered_only": {
+                "count": 377,
+                "mean_difference": -0.013186226044552956,
+                "median_difference": -0.0076194086429113295
+              },
+              "gain_per_trigger": {
+                "count": 418,
+                "median": -0.007069084466200692,
+                "mean": -0.006812945609604119
+              },
+              "missed_runners": {
+                "count": 188,
+                "gain_median": -0.041944390799173614,
+                "gain_mean": -0.05148236655718615,
+                "gain_sum_per_episode": -0.004933070801606013
+              },
+              "capital_days_return_idle_cash": 0.0029822351129750965,
+              "capital_days_return_invested_days": 0.0030923285107924063
+            }
+          }
+        }
+      },
+      "all_signals": {
+        "count": 4113,
+        "fair_cost_median": 0.017261876961249423,
+        "fair_cost_mean": 0.01129462821146101,
+        "matched_excess_median": -0.001043484478546056,
+        "share_above_zero": 0.5657670799902748
+      }
+    }
+  },
+  "choice": {
+    "basis": "stress_cost",
+    "eligible": [],
+    "pick": null,
+    "failed": {
+      "spike_k1_z2": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k1_z3": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k3_z2": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k3_z3": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k5_z2": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k5_z3": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k5_pct10": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ],
+      "spike_k3_z3_sma20": [
+        "paired_mean_not_above_zero_development_first_half",
+        "paired_mean_not_above_zero_development_second_half",
+        "reverted_share_not_above_half_development",
+        "paired_mean_not_above_zero_confirmation_first_half",
+        "paired_mean_not_above_zero_confirmation_second_half",
+        "reverted_share_not_above_half_confirmation"
+      ]
+    }
+  }
+}
