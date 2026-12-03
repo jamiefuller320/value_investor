@@ -3,7 +3,7 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-02T12:27:43.464571+00:00",
+  "generated_at": "2026-12-03T10:41:16.359267+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
@@ -43,15 +43,19 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 0,
-    "sell_legs_total": 0,
+    "closed_rotation_count": 1,
+    "sell_legs_total": 4,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 0
+        "leg_count": 4,
+        "replacement_outperformed_rate": 0.0,
+        "verdicts": {
+          "exit_outperformed": 4
+        }
       },
       "broken": {
         "leg_count": 0
@@ -64,9 +68,9 @@
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
     "hold_closed_with_thesis": 34,
-    "swap_sell_legs_with_thesis": 0,
+    "swap_sell_legs_with_thesis": 4,
     "gaps": [
-      "swap sell legs with thesis=0 (target >=5)"
+      "swap sell legs with thesis=4 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
   },
@@ -1694,7 +1698,16 @@
       "conviction_score": 0.297,
       "exit_streak_at_start": 0,
       "momentum_grace": false,
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-03T10:41:16.318192+00:00",
+          "days_after": 7,
+          "price": 70.0,
+          "unrealized_pct": -0.0121,
+          "peak_unrealized_pct": -0.0121,
+          "trough_unrealized_pct": -0.0544
+        }
+      ],
       "peak_unrealized_pct": -0.0121,
       "trough_unrealized_pct": -0.0544,
       "recovered_to_breakeven": null,
@@ -1750,7 +1763,7 @@
       "rotation_id": "buy_tier_level:2026-09-10T14:07:58.372239+01:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-09-10T14:07:58.372239+01:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.003,
       "sells": [
         {
@@ -1885,6 +1898,13 @@
           "avg_sell_return": 0.1097,
           "avg_buy_return": 0.0,
           "replacement_delta": -0.1097
+        },
+        {
+          "scored_at": "2026-12-03T10:41:16.318192+00:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0135,
+          "avg_buy_return": 0.0,
+          "replacement_delta": -0.0135
         }
       ],
       "sell_returns_since_rotation": {
@@ -1896,8 +1916,8 @@
       "buy_returns_since_rotation": {
         "DFS.L": 0.0
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "exit_outperformed",
+      "closed_at": "2026-12-03T10:41:16.318192+00:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-09-13T07:49:56.535586+01:00",
@@ -3683,6 +3703,13 @@
           "avg_sell_return": -0.0705,
           "avg_buy_return": 0.0734,
           "replacement_delta": 0.1439
+        },
+        {
+          "scored_at": "2026-12-03T10:41:16.318192+00:00",
+          "days_after": 56,
+          "avg_sell_return": -0.1494,
+          "avg_buy_return": -0.0138,
+          "replacement_delta": 0.1356
         }
       ],
       "sell_returns_since_rotation": {
