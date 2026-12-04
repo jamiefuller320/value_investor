@@ -6126,6 +6126,16 @@ _IR_ALLOWLIST_URL_CANONICAL: dict[str, str] = {
     "https://www.asml.com/en/investors/annual-report": (
         "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"
     ),
+    # eng-20261204-01: UNA.AS unilever.com IR PDFs 403 from datacenter ingest (igc-20261129-01).
+    "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    ),
+    "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    ),
+    "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf": (
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741025000041/ul-20250630.htm"
+    ),
 }
 
 # Per-ticker dead URL overrides when a global canonical target would hit the wrong issuer.
@@ -7347,6 +7357,11 @@ def refetch_ir_allowlist_filing_bodies(
         for row in filings:
             item = dict(row)
             if _is_ir_allowlist_row(item):
+                if item.get("has_body") and item.get("unfetchable"):
+                    # eng-20261204-01: bodied SEC rows kept stale ir_allowlist_fetch_failed (UNA.AS).
+                    for key in ("unfetchable", "unfetchable_reason", "unfetchable_at"):
+                        item.pop(key, None)
+                    retry_cleared += 1
                 if str(item.get("unfetchable_reason") or "") == "allowlist_removed":
                     item, migrated = _migrate_ir_allowlist_row_url(item, ticker)
                     if migrated:
