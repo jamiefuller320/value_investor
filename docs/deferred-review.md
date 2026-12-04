@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-02T19:20:54+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-04T19:31:35+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -51,7 +51,6 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20260908-01 | S&P 500 screen archives skipped several August Sundays (2026-08-09, 08-23, 08-30), so unique_days lags archive_files. Cadence is running again; do not backfill invented archives. | sp500, screen-cadence, unique-days |
 | frag-20260914-01 | Recurring miss pattern: we analyze enacted choices and counterfactuals months later, but only fields frozen at decision time are fair. Default bias should be over-record cheap machine flags (revision_id, bind presence, confidence/risk enums) and under-record expensive prose. | recording, pit, counterfactual, philosophy |
 | frag-20260919-01 | Traffic common-issues log has almost no signal (1 human ruff_format). Live-fetch flakes and hunter-fix tip wipes are not auto-recorded as fix occasions, so EOD common-issues understates recurring CI blockers. | traffic, common-issues, observation |
-| frag-20260919-02 | Sep18 evening eng-agent parks were merge_tree vs concurrent non-eng PR #720 after Composer+pytest already passed — not a simple preflight-reorder. Leave alone while parked-backlog pause holds. | spend, engineering-agent, merge_tree |
 | frag-20260922-01 | Absolute edge decomposes into (1) stock ID / research gate quality (mostly suite-shared inputs) and (2) lifecycle timing/sizing (suite-sensitive via cost interaction). Hold-set drift under different costs can still contaminate realized ID metrics on the book. | learning, suite-b, lifecycle, identification |
 | frag-20260923-01 | Internal screening formula from successful-sleeve traits: only useful with a substantial evidence body; park as a thought until filtered_cohort / sleeve-episode thickness and loser-pattern validation exist. Not a near-term idea. | screening, sleeves, thought, learning |
 | frag-20260923-02 | Library maintenance jobs under L323 (1 market/slot) finish in ~5–14 min wall vs 120 min timeout (2026-09-22/23 sample). Seven maintenance markets → ~1.75 day rotation. Headroom suggests MAX_MARKETS_WHEN_CROWDED=2 (sequential) or a 2-wide matrix is feasible before true N-wide parallel; watch artifact push races and ESEF/EDGAR/IR rate limits. | ingest, maintenance, L323, L454, capacity |
