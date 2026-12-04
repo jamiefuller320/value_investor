@@ -1,6 +1,6 @@
 # Moncler S.p.A. (MONC.MI) — Research memo
 
-_Version 2 · Updated 2026-12-04T18:20:48.488418+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-04T22:42:54.183887+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.58
-Rationale: Flat Q3 trading and a Morgan Stanley downgrade add cyclical pressure; unchanged filings still lack cash-flow lines, so research no longer backs the screen strong buy.
+Rationale: Empty evening news and unchanged filings leave flat Q3 trading, luxury cyclicality and unverified screen FCF; research still weakens the strong-buy signal.
 RiskTags: cyclical, competitive, key_person, leverage
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: cyclical, competitive, key_person, leverage
 Q3 group revenue was flat (Moncler brand −1% to €499.6m) on weak European retail, warm weather and slower tourism; nine-month sales still grew with Asia/Americas support, Stone Island +5% in the quarter.
 Morgan Stanley cut Moncler to underweight (17 Nov), citing softer Asia and store rollout; the share sat near 52-week lows alongside wider luxury weakness after LVMH’s soft update.
 Filings are unchanged versus September; Yahoo quarterly cash flow is still empty and IR presentation metrics empty—screen FCF (~€740m) stays unverified against the ESEF excerpt.
+
+### 2026-12-04T22:42:54.183887+00:00
+News batch since the 4 Dec 18:20 UTC refresh is empty; no new headlines or filings in this pull.  
+Prior drivers are unchanged: flat Q3 group revenue, Morgan Stanley underweight note, and screen FCF (~€740m) still unverified in supplied cash-flow data.  
+No material change.

@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 49 · Updated 2026-12-04T18:27:51.284211+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-04T22:50:02.230409+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: 4 December press ties SNDK to OpenAI-led AI-chip and memory selloffs and SK Hynix-plant volatility; on-file cash flow stays strong but no new guidance, so research still weakens the strong-buy case.
+Rationale: Goldman target cut and Japan competition add to OpenAI-led memory stress; on-file cash flow stays strong but no new guidance, so research still weakens the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -236,3 +236,8 @@ On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn 
 4 December headlines link SNDK to a broad AI-chip retreat after WSJ OpenAI revenue fears and a weak US jobs report; memory peers sold off with Nvidia.  
 Press reports SNDK fell then rebounded intraday on SK Hynix’s cancelled New York fab news; Benzinga notes gains despite OpenAI worries.  
 No new SNDK issuer filings; financials re-fetched 4 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-04T22:50:02.230409+00:00
+Evening 4 December press cites a Goldman Sachs target cut and fresh Japanese NAND competition, yet SNDK still closed higher.
+WSJ OpenAI revenue fears and a weak US jobs report drove a broader AI-chip selloff; coverage details SK Hynix’s dropped $45bn New York plan, leaving Micron as the main US memory builder.
+No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow.

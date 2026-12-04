@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 31 · Updated 2026-12-04T18:11:49.776445+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:24:31.861915+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -163,3 +163,5 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 3 Dec run, headlines extend the reported ~8.7% NSA post-quantum rally, with stretched-momentum and future-cash-flow valuation commentary; one piece favours Quantinuum over IBM in quantum—none add filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-04T22:24:31.861915+00:00

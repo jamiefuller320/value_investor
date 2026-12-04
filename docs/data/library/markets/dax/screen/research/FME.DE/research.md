@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 33 · Updated 2026-12-04T18:04:56.703994+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-04T22:05:25.207388+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -173,3 +173,5 @@ Q3 US reimbursement, Fresenius SE selling versus CEO buying, and broker caution 
 One AktienCheck note (4 Dec) cites morning DAX leadership and healthcare sentiment versus datacentre names; no new operating figures.  
 4 Dec financials refetch is unchanged in substance (Q3 revenue ~€4.9bn, TTM FCF ~€1.72bn); Q3 reimbursement, broker caution and Fresenius SE versus CEO buying themes persist.  
 Investegate filing bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.
+
+### 2026-12-04T22:05:25.207388+00:00

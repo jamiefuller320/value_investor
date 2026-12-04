@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 30 · Updated 2026-12-04T18:30:06.405360+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:51:09.181345+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: GuruFocus cites share strength and GF Score 87; TTM FCF ~$1.96bn still supports strong buy, but VBA recompete, open probes and post-Entrust leverage keep research at accumulate.
+Rationale: TTM FCF ~$1.96bn supports the strong-buy screen, but VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage keep research at accumulate.
 RiskTags: customer_concentration, regulatory, litigation, leverage, competitive, accounting
 
 ## Weekly updates
@@ -156,4 +156,9 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 ### 2026-12-04T18:30:06.405360+00:00
 This batch adds indexed GuruFocus commentary on a ~6.7% session and GF Score 87, plus generic Yahoo quote pages; CDW and Palantir items are unrelated.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
+
+### 2026-12-04T22:51:09.181345+00:00
+No material change: the news batch since 2026-12-04T18:30 UTC is empty.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.

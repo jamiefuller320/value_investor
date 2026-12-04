@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 43 · Updated 2026-12-04T17:58:57.590149+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-04T21:42:42.400777+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Slower cRPO guidance and sustained post-earnings selling weaken the Strong Buy case, while the 2 Dec 8-K and screen cheapness still favour accumulate over pass.
+Rationale: Lower forward cRPO commentary, consumption-pricing call remarks and sustained selling weaken the Strong Buy case; the 2 Dec 8-K and screen metrics still favour accumulate.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -217,4 +217,9 @@ No new primary filings; leverage and competitive themes persist.
 ### 2026-12-04T17:58:57.590149+00:00
 4 Dec coverage extends the post-earnings slide (~5% on Thursday) as headlines cite cRPO growth guidance near 10% constant currency, down from about 15%, alongside a reported backlog step-down from 14% to 10%.
 Commentary mixes beat-the-dip and low-multiple cases with HubSpot–Snowflake agent and consumption-model rivalry; a plaintiff-firm investigation notice is not issuer-confirmed.
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-04T21:42:42.400777+00:00
+Evening headlines add an earnings-week recap that beats alone failed to rally shares, Yahoo on per-answer monetisation from the call, and high post-results analyst attention alongside Snowflake and Okta.  
+A sector-only AI-regulation piece and a routine long-horizon return article are not issuer disclosures.  
 No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.

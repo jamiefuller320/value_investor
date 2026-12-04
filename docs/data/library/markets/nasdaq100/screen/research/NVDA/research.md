@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 5 · Updated 2026-12-04T18:24:05.797552+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-04T22:45:36.777424+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.51
-Rationale: Pack FCF ~$97B still supports the screen, but reported 10-Q delay, counsel–CEO tension and break-up rhetoric keep research weakening the strong-buy case; delay is press-only, not filed here.
+Confidence: 0.49
+Rationale: Filed FCF ~$97B still supports the screen, but evening press on a missed 10-Q deadline, CEO conduct probes and a sharp sell-off further weakens the strong-buy case; delay unconfirmed in the SEC pack.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting
 
 ## Weekly updates
@@ -33,3 +33,8 @@ SpaceX co-development press in the batch is promotional only; regulatory overhan
 4 Dec coverage adds a reported quarterly filing delay, a sharp share fall and Senator Warren break-up rhetoric on top of post-hearing scrutiny.  
 Trump reportedly still backs Huang to stay but with softer defence; OpenAI demand jitters and counsel–CEO testimony gaps recur in the batch.  
 No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existing file set.
+
+### 2026-12-04T22:45:36.777424+00:00
+Evening batch adds press that Nvidia missed a 10-Q deadline, citing reported CEO and ex-sales conduct probes alongside ~7% share weakness and manager scepticism on Huang.  
+No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existing file set.  
+Governance and accounting overhang deepens; quantitative screen signal unchanged at strong buy.

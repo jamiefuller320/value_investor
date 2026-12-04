@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 33 · Updated 2026-12-04T17:57:57.390735+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-04T21:41:53.796108+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -171,4 +171,9 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 ### 2026-12-04T17:57:57.390735+00:00
 No material change since the 3 Dec 22:17 refresh.  
 The 4 Dec batch is a generic Yahoo healthcare dividend/income piece naming CI among insurers and PBMs; no new metrics in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-04T21:41:53.796108+00:00
+No material change since the 4 Dec 17:57 refresh.  
+The 21:41 batch is a Yahoo piece on share counts needed for $1,000/month dividends across CVS, UNH and CI; no new metrics in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.

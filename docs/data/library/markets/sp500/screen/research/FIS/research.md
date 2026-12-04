@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 43 · Updated 2026-12-04T18:02:29.460123+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-04T22:02:45.628651+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -222,3 +222,5 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news: a Yahoo piece on shares down ~11.1% since the earnings print, plus generic large-cap dividend and TIKR dividend-comparison items—no new issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-04T22:02:45.628651+00:00

@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 32 · Updated 2026-12-04T17:59:54.224383+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T21:48:07.443030+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -168,3 +168,5 @@ Unconfirmed Capital IQ talks, illumifin/M&A headlines, green-card regulatory cov
 The 04 Dec batch adds a Seeking Alpha headline framing AI as a threat despite M&A; the rest is an unrelated ETF piece and an options quote page.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-04T21:48:07.443030+00:00

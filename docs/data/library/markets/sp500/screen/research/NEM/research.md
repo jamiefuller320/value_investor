@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 30 · Updated 2026-12-04T18:23:37.438173+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:45:18.009199+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Cyclical rebound headlines add no new fundamentals; ~$10.1bn TTM FCF still supports the strong-buy screen while Red Chris safety flags and insider-sale noise remain offsets.
+Rationale: Unchanged ~$10.1bn TTM FCF still supports the strong-buy screen; fresh CFO share-sale headlines add governance noise only, with Red Chris site-risk copy still an offset.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -158,3 +158,8 @@ The item looks like routine capital-markets disclosure only; no material change 
 Since the 3 Dec evening refresh, Benzinga and Kalkine cite a Friday NEM surge and rebound sentiment; Yahoo/third-party copy flags Red Chris fall-of-ground incidents.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 Headlines add cyclical, sentiment and site-risk colour only; no material operational change.
+
+### 2026-12-04T22:45:18.009199+00:00
+Since the 18:23 refresh, Stock Titan reports CFO Tabolt sold 5,814 shares at $112.25; the other item is a Yahoo options quote page without company news.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+The sale extends recent insider-disposal headlines; no material operational change versus the afternoon refresh.

@@ -1,13 +1,20 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 1 · Updated 2026-10-05T07:30:31.119855+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-04T22:49:20.257363+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Filings (Q2 FY26 10-Q) show strong comps, liquidity and dividend headroom, but the screen’s ~71% Yahoo earnings growth and GARP/dividend passes lean on a spike that filings attribute partly to IEEPA tariff refunds, whilst FCF yield still...
+Confidence: 0.72
+Rationale: Q3 8-K shows sustained comps and raised FY26 EPS, modestly confirming the buy screen, but ~$0.60 IEEPA YTD boost and valuation commentary still limit conviction.
 RiskTags: cyclical, competitive, leverage, regulatory
+
+## Weekly updates
+
+### 2026-12-04T22:49:20.257363+00:00
+19 Nov FY26 Q3 8-K: sales +12%, comps +8%, EPS $1.91 beat guidance; FY26 EPS outlook raised to $8.75–$8.84 (includes ~$0.60 Q2 IEEPA refunds per filing).
+Latest 10-Q remains Q2 (Aug 2026); the 4 Dec news batch is mostly forecasts and valuation commentary, with no new SEC bodies since the Oct memo.
+Peer off-price earnings moved sentiment; tariff, cyclical and competitive risks in filings are unchanged.

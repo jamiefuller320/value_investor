@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 2 · Updated 2026-12-04T18:44:55.488460+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-04T23:05:40.097793+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -18,3 +18,8 @@ RiskTags: cyclical, leverage
 No new articles in the 18:44 news batch since the 09:40 verdict refresh.
 Screen cash inputs unchanged: FY25 OCF $7.2bn and Yahoo FCF −$0.8bn; quarterly cash flow series still empty.
 29 Oct 2026 ASX release: 20-year QatarEnergy LNG offtake for Louisiana LNG; CEO Liz Westcott quoted.
+
+### 2026-12-04T23:05:40.097793+00:00
+23:04 news batch since 18:44 is only a Citiwarrants WDS mini-long listing—no Woodside disclosure.  
+Screen cash inputs unchanged: FY25 OCF $7.2bn and FCF −$0.8bn; quarterly cash flow series still empty.  
+No material change to filing evidence or fundamentals since the prior caution overlay.

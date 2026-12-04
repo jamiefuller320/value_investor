@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 30 · Updated 2026-12-04T18:07:39.296034+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:14:06.655881+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -158,3 +158,5 @@ Wind execution and the FCF-basis gap from prior updates remain unresolved.
 4 Dec press cites a Redburn downgrade to Neutral and a target cut to $590 from $1,200 on gas-turbine oversupply risk, with shares down ~6–7%; backlog/$250bn themes are commentary only.  
 Headlines report departure of the offshore wind chief as GEV exits most global offshore sales outside China; press cites losses, blade failures and litigation—unverified beyond summaries.  
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.
+
+### 2026-12-04T22:14:06.655881+00:00

@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 32 · Updated 2026-12-04T18:32:58.637710+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T22:53:48.727084+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -168,3 +168,8 @@ Sources refreshed 3 Dec 22:50; `quarterly_income` is still empty in the financia
 No material change since the 3 Dec 22:51 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
 The 4 Dec 18:32 news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 4 Dec 18:32; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-04T22:53:48.727084+00:00
+No material change since the 4 Dec 18:32 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is still filing £35M / screen TTM £38.7M / company-adj $22.3M.  
+The 22:53 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 4 Dec 22:53; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

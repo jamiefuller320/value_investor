@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 41 · Updated 2026-12-04T18:06:38.668931+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-04T22:09:02.565503+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -213,3 +213,5 @@ No material change; no new indexed filing bodies in the pack.
 Two items since the 3 Dec 22:26 UTC refresh: Kalkine and Simply Wall St on the Eliwana battery-electric haul truck and Real Zero narrative—no company-specific disclosure.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-04T22:09:02.565503+00:00

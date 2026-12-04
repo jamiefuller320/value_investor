@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 35 · Updated 2026-12-04T18:07:22.946913+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-04T22:11:43.123406+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -182,3 +182,5 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 No new 4imprint RNS or company-specific press in the 4 December news batch since the 3 December refresh (false-positive “four drinks” and “four rail” headlines only).  
 Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).  
 Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-04T22:11:43.123406+00:00

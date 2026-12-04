@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 20 · Updated 2026-12-04T18:24:19.583829+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-04T22:45:47.539947+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: NY Post leadership press and routine buyback 8-K leave research neutral on the buy case; Q1 beat and negative Sep FCF with zero passing families still temper conviction.
+Rationale: With no new press or filings since the 4 Dec buyback 8-K, research remains neutral on the buy case; Q1 beat and negative Sep FCF with zero passing families still temper conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -108,3 +108,8 @@ Screen buy signal and accumulate research overlay unchanged.
 Press cites Keith Poole’s promotion at New York Post Media Group while a CEO search continues after Sean Giancola’s October exit; a generic Yahoo forecasts headline adds no filing-backed detail.  
 Filings index adds a routine 4 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme only.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-04T22:45:47.539947+00:00
+News batch since the 4 Dec afternoon refresh is empty; filings index shows no SEC items after the routine 4 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.

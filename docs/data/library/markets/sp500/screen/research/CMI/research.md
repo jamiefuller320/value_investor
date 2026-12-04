@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 40 · Updated 2026-12-04T17:58:23.918488+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-04T21:42:13.882641+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Syndicated S29 and data-centre headlines add no new SEC disclosure; Q3 EPS $8.25 and ~$3.2bn TTM FCF still modestly confirm the buy screen amid unchanged filing risks.
+Rationale: The 21:41 UTC batch adds only a Benzinga listicle with no new SEC disclosure; Q3 EPS $8.25 and ~$3.2bn TTM FCF still modestly confirm the buy screen amid unchanged filing risks.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -208,3 +208,8 @@ No new verified filing disclosure; prior record-revenue, institutional-flow and 
 The 04 Dec news batch adds fifteen items since 03 Dec 22:18 UTC: syndicated S29 mining-engine and data-centre power themes, a Zacks piece naming CMI with peers, plus mis-tagged Bloom Energy and options quotes.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a buy.  
 No new verified SEC disclosure; prior truck-cycle, institutional-flow and filing risk tags are unchanged.
+
+### 2026-12-04T21:42:13.882641+00:00
+The 21:41 UTC news batch adds one Benzinga long-term return listicle since 17:58 UTC; it carries no verified company disclosure.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a buy.  
+Prior S29, data-centre and filing risk themes are unchanged.

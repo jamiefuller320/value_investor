@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 5 · Updated 2026-12-04T17:52:46.070341+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-04T21:37:02.623555+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -31,4 +31,9 @@ Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cas
 ### 2026-12-04T17:52:46.070341+00:00
 No new articles in the 17:52 news batch since the 22:11 structured verdict.  
 4 Dec source refresh still shows empty filings index and IR presentation metrics.  
+Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow is still suppressed.
+
+### 2026-12-04T21:37:02.623555+00:00
+No new articles in the 21:36 news batch since the 17:52 structured verdict.  
+Evening source refresh still shows empty filings index and IR presentation metrics.  
 Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow is still suppressed.

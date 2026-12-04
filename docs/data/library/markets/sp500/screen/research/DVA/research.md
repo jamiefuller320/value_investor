@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 36 · Updated 2026-12-04T18:02:07.282806+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-04T21:58:07.597593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -188,3 +188,5 @@ HHS, leverage and litigation overlays are unchanged; the quantitative screen rem
 Since the 3 December refresh, the 4 December batch adds one Yahoo piece on Greg Abel and possible unwinding of Berkshire’s DaVita stake after Buffett’s death; the filing pack is unchanged.  
 HHS, leverage and litigation overlays are unchanged; Berkshire stake-exit commentary adds a holder and liquidity overhang not in filings.  
 The quantitative screen remains **strong_buy**.
+
+### 2026-12-04T21:58:07.597593+00:00

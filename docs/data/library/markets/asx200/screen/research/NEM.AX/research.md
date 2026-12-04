@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 24 · Updated 2026-12-04T18:31:07.927154+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-04T22:52:19.763027+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; rebound press is neutral while Red Chris safety flags and unchanged filings cap conviction.
+Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; empty news batch and unchanged filings leave earlier Red Chris and cost-headwind flags in place.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -128,3 +128,8 @@ Filings index refreshed at 22:48 on 3 Dec with 20 items; no new company-specific
 Since the 3 Dec 22:49 refresh, four items: Kalkine on a fresh bullion high and NEM rebounding on market confidence; yfinance on ETFs after a record quarter, citing Red Chris fall-of-ground and site-safety risk; plus a generic copper/mining-fund piece.
 Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.
 Filings index refreshed on 4 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-04T22:52:19.763027+00:00
+News batch since the 4 Dec 18:31 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 22:52 on 4 Dec with 20 items; no new company-specific disclosure in the batch.

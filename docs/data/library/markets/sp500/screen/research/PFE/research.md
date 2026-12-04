@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 31 · Updated 2026-12-04T18:25:30.347966+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:47:05.148473+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -159,3 +159,8 @@ Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–F
 The 4 Dec batch adds LITFULO vitiligo narrative pieces, a Yahoo article on patent cliffs and dividend cover as the main threats, and press that infant pneumococcal data may favour Pfizer over Vaxcyte.  
 Barron’s US drug-pricing commentary and the Eli Lilly piece are sector context only.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation is unchanged in the file set.
+
+### 2026-12-04T22:47:05.148473+00:00
+No material change since the 18:25 refresh.  
+The 22:46 news batch is empty; no Pfizer-specific fundamental news.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.

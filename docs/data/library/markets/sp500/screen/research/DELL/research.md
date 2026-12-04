@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 36 · Updated 2026-12-04T18:01:52.278365+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-04T21:55:51.279589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -188,3 +188,5 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 The 18:01 UTC batch adds a Friday AI-hardware sell-off (press cites roughly 4–7% for Dell) after WSJ copy that OpenAI’s revenue trails internal targets, alongside scattered Zacks Strong Buy and bullish 2027 infrastructure pieces.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; cyclical and customer-concentration risks are louder in press, not in filings.
+
+### 2026-12-04T21:55:51.279589+00:00

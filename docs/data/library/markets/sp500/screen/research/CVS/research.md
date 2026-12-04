@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 32 · Updated 2026-12-04T18:00:18.574834+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T21:50:18.190510+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -168,3 +168,5 @@ No material change to the accumulate overlay versus the 20:02 refresh.
 Since 3 Dec 22:20 UTC, headlines repeat Somerset distribution-centre closure by end-2027, post-earnings share-strength commentary, and split-related dividend uncertainty (news only, not filings).  
 Congressional CVS share-sale disclosure and MinuteClinic primary-care PR are noise; UnitedHealth and Humana headlines are peer-only.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 3 Dec refresh.
+
+### 2026-12-04T21:50:18.190510+00:00

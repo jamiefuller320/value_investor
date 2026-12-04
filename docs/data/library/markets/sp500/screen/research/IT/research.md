@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 31 · Updated 2026-12-04T18:12:07.347349+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:26:50.046498+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -163,3 +163,5 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 Filings refreshed at 18:11 UTC on 4 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 4 Dec batch adds one indirect Yahoo item on Datadog’s 2026 Magic Quadrant leadership—not Gartner Inc. fundamentals.  
 Other headlines are generic “IT” ticker noise; no material change to filed economics, guidance, or prior risk themes.
+
+### 2026-12-04T22:26:50.046498+00:00

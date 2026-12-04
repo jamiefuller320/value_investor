@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 30 · Updated 2026-12-04T17:59:42.068584+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T21:45:55.012141+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -158,3 +158,5 @@ No new SEC filing bodies in supplied sources.
 Since the 3 Dec evening pass, coverage adds 50- and 200-day moving-average breakouts, Zacks momentum and estimate-revision pieces, and repeated post-quantum encryption rally colour; Simply Wall St frames AI security and ~17% below fair value.  
 No new SEC filing bodies in supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; uncorroborated layoff and governance themes persist.
+
+### 2026-12-04T21:45:55.012141+00:00

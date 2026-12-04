@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 32 · Updated 2026-12-04T17:55:15.371534+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T21:39:39.978279+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Generic 4 Dec headlines only; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
+Rationale: Flat rig-count headline only since the afternoon pull; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -166,5 +166,10 @@ Normalised post-Chart BKR earnings remain unverified in supplied primary filings
 
 ### 2026-12-04T17:55:15.371534+00:00
 4 Dec news batch adds only generic Yahoo options-historical and multi-ticker quote-comparison items—no company-specific headlines since the 3 Dec refresh.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn; no new SEC filing bodies since the 20 Nov 8-K.  
+Normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-04T21:39:39.978279+00:00
+4 Dec evening batch adds only a Yahoo piece on US oil and gas rigs unchanged for a second week, citing Baker Hughes’s weekly count—routine macro data, not a filing update.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn; no new SEC filing bodies since the 20 Nov 8-K.  
 Normalised post-Chart BKR earnings remain unverified in supplied primary filings.

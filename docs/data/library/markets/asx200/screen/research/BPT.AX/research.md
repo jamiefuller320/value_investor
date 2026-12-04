@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 30 · Updated 2026-12-04T18:35:10.359629+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:57:11.618253+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -158,3 +158,8 @@ No material change versus the prior structured verdict update.
 4 Dec ASX: binding agreement to acquire Santos’s southern Taroom Trough interests ($75m cash on completion plus a production royalty; expected completion H2 FY27, subject to approvals).  
 Yahoo and Kalkine cover the Taroom transaction and FY26/Waitsia; refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m) and quarterly cash flow remains empty.  
 Buy screen persists; adjusted signal remains hold with TTM FCF unverified.
+
+### 2026-12-04T22:57:11.618253+00:00
+No indexed news in the 4 Dec evening batch since the 18:35 refresh; the binding Santos southern Taroom Trough agreement remains the latest ASX disclosure in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
