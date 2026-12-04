@@ -35,7 +35,6 @@ from typing import Any
 
 from value_investor.quarterly_history_backfill import (
     HISTORY_UNAVAILABLE,
-    MAX_GIT_VERSIONS,
     STATEMENT_NAME,
     _dumps_like,
     _git,
@@ -58,6 +57,8 @@ CARRY_FORWARD_STATEMENT = "income_statement"
 REASON_VENDOR_ROW_MISSING = "vendor_row_missing"
 
 USABLE_HISTORY = ("available", "shallow")
+# Hourly ingest rewrites some files dozens of times a day.
+BACKFILL_MAX_VERSIONS = 400
 
 OPS_TITLE = "Vendor per-share rows on latest fiscal year (observe)"
 OPS_STORE_FAILED_TITLE = "Vendor per-share rows check failed"
@@ -209,7 +210,7 @@ def backfill_file(
     *,
     repo: Path,
     apply: bool,
-    max_versions: int = MAX_GIT_VERSIONS,
+    max_versions: int = BACKFILL_MAX_VERSIONS,
     history: str | None = None,
     labels: tuple[str, ...] = CARRY_FORWARD_LABELS,
 ) -> dict[str, Any]:
@@ -326,7 +327,7 @@ def run_vendor_rows_backfill(
     limit: int | None = None,
     include_library: bool = True,
     apply: bool = False,
-    max_versions: int = MAX_GIT_VERSIONS,
+    max_versions: int = BACKFILL_MAX_VERSIONS,
 ) -> dict[str, Any]:
     """Backfill each selected financials file. Dry-run unless ``apply`` is set."""
 
@@ -483,7 +484,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--no-library", action="store_true", help="Skip library market research")
     parser.add_argument("--apply", action="store_true", help="Write files. Default is a dry run.")
-    parser.add_argument("--max-versions", type=int, default=MAX_GIT_VERSIONS)
+    parser.add_argument("--max-versions", type=int, default=BACKFILL_MAX_VERSIONS)
     parser.add_argument("--json", action="store_true", help="Print the report as JSON")
     args = parser.parse_args(argv)
     if args.limit is not None and args.limit < 0:
