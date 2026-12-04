@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 7 · Updated 2026-12-03T22:41:52.131626+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-04T03:25:37.737873+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Recycled rivalry headlines and a supportive Snowflake contract mention do not alter filings; research still modestly confirms accumulate on the buy screen despite competitive and capex overhangs.
+Rationale: Post-pullback commentary and a favourable Burry cloud ranking do not update filings; research still modestly confirms accumulate on the buy screen amid competitive and capex overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -43,3 +43,8 @@ The September filing-based picture is unchanged—competitive, capex and leverag
 Late batch repeats Amazon–Anthropic competitive framing and MSFT near support; Snowflake’s cited multibillion Microsoft contract is mildly supportive but not a new fundamental read-through.  
 Crypto–quantum and generic ETF/Dow listicles are peripheral; no new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.
+
+### 2026-12-04T03:25:37.737873+00:00
+Overnight coverage cites a roughly 10% one-month pullback and debate on AI-trade and seat-based software risk; Burry ranks MSFT ahead of other hyperscalers—commentary only.  
+Cybersecurity and macro futures pieces are peripheral; no new SEC filings in this batch.  
+The September filing-based picture is unchanged.
