@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-03T10:41:30.964926+00:00",
-  "as_of": "2026-12-03T10:41:30.943190+00:00",
+  "updated_at": "2026-12-04T07:34:07.545296+00:00",
+  "as_of": "2026-12-04T07:34:07.487782+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,19 +16,19 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 1,
+  "holding_count": 2,
   "underwater_count": 1,
   "thesis_status_counts": {
     "intact": 1,
-    "weakening": 0,
+    "weakening": 1,
     "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 1,
+    "holding_count": 2,
     "loser_count": 1,
-    "loser_share": 1.0,
-    "loser_nav_share": 1.0,
+    "loser_share": 0.5,
+    "loser_nav_share": 0.5,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": false,
@@ -44,13 +44,12 @@
     },
     "family_fail_rate_non_losers": {
       "cheapness": 0.0,
-      "quality": 0.0,
+      "quality": 1.0,
       "dividend": 0.0,
       "garp": 0.0,
       "risk": 0.0
     },
     "selection_feedback_flags": [
-      "quality fails more often among losers (100% vs 0%)",
       "garp fails more often among losers (100% vs 0%)"
     ],
     "balancing_hint": "hold_intact_review_selection",
@@ -64,12 +63,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0875,
-      "mark": 18.11,
+      "unrealized_pct": -0.0513,
+      "mark": 18.83,
       "avg_cost": 19.8475,
       "signal": "buy",
-      "timing_signal": "accumulate",
-      "conviction_score": 0.4222,
+      "timing_signal": "neutral",
+      "conviction_score": 0.4289,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -87,16 +86,57 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 42%"
+        "conviction 43%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 42%"
+        "conviction 43%"
       ],
       "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "COR.LS",
+      "name": "Corticeira Amorim, S.G.P.S., S.A.",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0,
+      "mark": 6.73,
+      "avg_cost": 6.73,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.2818,
+      "data_quality_score": 0.95,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "quality"
+      ],
+      "research_verdict": "caution",
+      "reasons": [
+        "research verdict caution",
+        "conviction 28% below intact floor",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 0.95"
+      ],
+      "weaken_reasons": [
+        "research verdict caution",
+        "conviction 28% below intact floor"
+      ],
       "broken_reasons": []
     }
   ],

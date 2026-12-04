@@ -1,46 +1,42 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-03T10:41:32.801646+00:00
+Track: `buy_tier_level` · updated 2026-12-04T07:34:19.129161+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **3** / 11 (27% count, 27% NAV)
+- Losers: **0** / 11 (0% count, 0% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `tolerate_intact_losers`
+- Balancing hint: `maintain`
 
 ## Holding reviews
 
-### SAND.ST — intact / hold_tolerate (-7.4%)
-- price drawdown alone does not invalidate value thesis
+### SAND.ST — intact / hold_tolerate (-4.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 53%
 
-### BOL.ST — intact / hold_tolerate (-6.4%)
-- price drawdown alone does not invalidate value thesis
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 71%
-
-### SKF-B.ST — intact / hold_tolerate (-5.1%)
-- price drawdown alone does not invalidate value thesis
+### SKF-B.ST — intact / hold_tolerate (-4.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 88%
+- conviction 90%
 
-### NIBE-B.ST — weakening / watch_review (+0.5%)
+### NIBE-B.ST — weakening / watch_review (-1.9%)
 - research verdict caution
-- cheapness family no longer passes
 - still buy
-- data_quality 1.00
+- cheapness family still passes
 
-### TEL2-B.ST — intact / hold_tolerate (+0.8%)
+### BOL.ST — intact / hold_tolerate (-1.8%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 70%
+
+### TEL2-B.ST — intact / hold_tolerate (-1.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -52,39 +48,39 @@ Track: `buy_tier_level` · updated 2026-12-03T10:41:32.801646+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 62%
+- conviction 63%
 
-### SKA-B.ST — intact / hold_tolerate (+4.2%)
-- still strong_buy
+### ESSITY-B.ST — intact / hold_tolerate (+8.1%)
+- still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 85%
+- conviction 60%
 
-### VOLV-B.ST — intact / hold_tolerate (+5.4%)
+### ERIC-B.ST — intact / hold_tolerate (+8.6%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 59%
+
+### VOLV-B.ST — intact / hold_tolerate (+8.7%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 80%
 
-### ASSA-B.ST — intact / hold_tolerate (+7.6%)
-- still buy
+### SKA-B.ST — intact / hold_tolerate (+8.8%)
+- still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 42%
+- conviction 83%
 
-### ERIC-B.ST — intact / hold_tolerate (+7.7%)
+### ASSA-B.ST — intact / hold_tolerate (+10.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 59%
-
-### ESSITY-B.ST — intact / hold_tolerate (+9.3%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 59%
+- conviction 43%
