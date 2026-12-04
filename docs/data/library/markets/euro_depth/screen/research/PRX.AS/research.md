@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 35 · Updated 2026-12-03T22:45:15.247356+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-04T18:26:28.242124+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Research weakens the buy case: 25 Nov H1 profit and cash-flow pressure persist, Tencent-linked disposal gains still dominate earnings, and empty Yahoo quarterly cash flow leaves screen TTM FCF unverified.
+Rationale: No new evidence since 3 Dec; research still weakens the buy case as H1 profit and cash-flow pressure, Tencent disposal reliance, and unverified screen TTM FCF persist.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -182,4 +182,9 @@ Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty af
 ### 2026-12-03T22:45:15.247356+00:00
 No new articles in the 3 Dec 22:44 incremental batch since the 20:35 refresh.  
 Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 22:44 financials pull.  
+25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.
+
+### 2026-12-04T18:26:28.242124+00:00
+No new articles in the 4 Dec incremental batch since the 3 Dec 22:44 refresh.  
+Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 18:26 financials pull.  
 25 Nov H1 profit/cash-flow themes and the 1 Dec repurchase headline remain the latest substantive flow.

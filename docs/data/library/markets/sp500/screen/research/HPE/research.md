@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:58:43.712101+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-04T18:41:54.824053+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Empty news since the last refresh and no new filings; without a Q4 10-K, margin, inventory and leverage still leave research short of confirming the strong buy screen.
+Rationale: 4 December headlines cite record AI orders but UBS supply constraints; without a Q4 10-K, margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -151,3 +151,8 @@ No material change to post-Q4 margin, inventory and leverage worries versus the 
 
 ### 2026-12-03T22:58:43.712101+00:00
 No material change. The 3 December evening news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K. Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+
+### 2026-12-04T18:41:54.824053+00:00
+4 December headlines mix a fund letter on record AI orders and backlog with UBS conference comments that component shortages may cap revenue conversion from order growth.  
+Peer pieces still cite HPE down roughly 8–10% over the past month alongside Dell and Supermicro; an Elliott holdings roundup is commentary only.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).

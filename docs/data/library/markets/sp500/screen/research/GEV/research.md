@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:28:40.038210+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-04T18:07:39.296034+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Permitting headlines add sector sentiment only; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
+Confidence: 0.58
+Rationale: Redburn oversupply downgrade and offshore-wind leadership exit add cycle and execution risk; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
 
@@ -153,3 +153,8 @@ Wind execution and the FCF-basis gap from prior updates remain unresolved; backl
 Late batch adds one press piece on the BAAJA permitting bill for data-centre and energy infrastructure; the supplied summary does not confirm GEV-specific impact.  
 Source refresh (22:28 UTC) leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
 Wind execution and the FCF-basis gap from prior updates remain unresolved.
+
+### 2026-12-04T18:07:39.296034+00:00
+4 Dec press cites a Redburn downgrade to Neutral and a target cut to $590 from $1,200 on gas-turbine oversupply risk, with shares down ~6–7%; backlog/$250bn themes are commentary only.  
+Headlines report departure of the offshore wind chief as GEV exits most global offshore sales outside China; press cites losses, blade failures and litigation—unverified beyond summaries.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.

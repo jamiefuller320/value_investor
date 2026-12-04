@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 31 · Updated 2026-12-03T22:20:22.021367+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T17:59:54.224383+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: One routine vesting headline since the last refresh; Q3 ~$5.66bn revenue and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
+Rationale: Bearish AI commentary is noise only; Q3 ~$5.66bn revenue and $925m quarter FCF still support the strong buy screen while M&A and regulatory stories stay unconfirmed in filings.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -163,3 +163,8 @@ Unconfirmed Capital IQ talks, illumifin commentary, green-card regulatory covera
 The 03 Dec 22:20 batch since the 20:02 refresh adds one Stock Titan headline on officer stock-grant vesting—routine governance flow, not new fundamentals.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow of $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ talks, illumifin/M&A headlines, green-card regulatory coverage, and mixed sell-side themes are otherwise unchanged.
+
+### 2026-12-04T17:59:54.224383+00:00
+The 04 Dec batch adds a Seeking Alpha headline framing AI as a threat despite M&A; the rest is an unrelated ETF piece and an options quote page.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

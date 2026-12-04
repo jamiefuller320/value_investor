@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 31 · Updated 2026-12-03T22:14:39.453349+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T17:55:15.371534+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Empty 3 Dec late-evening news batch; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
+Rationale: Generic 4 Dec headlines only; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -161,5 +161,10 @@ Normalised post-Chart BKR earnings remain unverified in supplied primary filings
 
 ### 2026-12-03T22:14:39.453349+00:00
 No BKR articles in the 3 Dec 22:14 UTC news batch since the 19:36 refresh.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn; no new SEC filing bodies since the 20 Nov 8-K.  
+Normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-04T17:55:15.371534+00:00
+4 Dec news batch adds only generic Yahoo options-historical and multi-ticker quote-comparison items—no company-specific headlines since the 3 Dec refresh.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn; no new SEC filing bodies since the 20 Nov 8-K.  
 Normalised post-Chart BKR earnings remain unverified in supplied primary filings.

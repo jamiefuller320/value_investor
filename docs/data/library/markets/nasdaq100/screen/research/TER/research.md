@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:50:04.508797+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-04T18:31:58.348116+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.61
-Rationale: Yahoo adds AI and record-backlog colour and a February outlook refresh, but no filings since the Oct 10-Q and zero quant passes still weaken the buy case.
+Rationale: Friday’s ~8% chip-sector slide and a 21.34× forward P/E overvaluation piece add noise only; no filings after the Oct 10-Q and zero quant passes still weaken the buy case.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -152,4 +152,9 @@ Yahoo TTM free cash flow remains about $800m; zero models passed and prior valua
 ### 2026-12-03T22:50:04.508797+00:00
 Since the 20:40 refresh, Yahoo recaps sustained AI demand, a record year-end backlog and projected sequential revenue through 2027, plus a planned February earnings-model refresh.  
 The filings index was refreshed at 22:49 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-04T18:31:58.348116+00:00
+Since the 3 Dec refresh, Friday coverage cites an ~8% fall with broader chip and semiconductor declines; Yahoo flags a 21.34× forward P/E premium alongside AI growth themes.  
+The filings index was refreshed; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.

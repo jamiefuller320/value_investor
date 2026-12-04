@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 30 · Updated 2026-12-03T22:41:37.758616+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T18:22:54.568457+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: 27 Nov crop/CPO growth and £5m buyback still support the buy screen; empty news and no RNS after 3 Dec buyback—cyclical, regulatory, pension and liquidity risks keep accumulate below full buy alignment.
+Rationale: 4 Dec own-share RNS (VWAP ~1,910p) and a Kalkine buyback headline add no new fundamentals; 27 Nov crop growth still supports the strong_buy screen while cyclical, regulatory, pension and liquidity risks keep research at accumulate.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -158,3 +158,8 @@ Screen buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overla
 News batch since the 20:31 refresh is empty; no new articles in the supplied sources.  
 Filings fetch at ~22:40 UTC shows no RNS after 3 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
 Screen buy with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-04T18:22:54.568457+00:00
+Filings add 4 Dec “transaction in own shares” only (VWAP ~1,910.46p on 3 Dec purchases); last substantive disclosure remains 27 Nov crop and production update.  
+News adds one third-party Kalkine piece on the buyback; no new operating fundamentals in the supplied batch.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

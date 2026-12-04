@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 35 · Updated 2026-12-03T22:22:35.428857+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-04T18:01:52.278365+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.64
-Rationale: On-file Q3 8-K is unchanged; the 22:22 UTC batch adds only Thursday rally and irrelevant noise—research stays neutral on the hold screen.
+Confidence: 0.61
+Rationale: WSJ-linked OpenAI revenue-miss copy hit AI-server names Friday; on-file Q3 8-K is unchanged, so research weakens cyclical confidence but stays neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -183,3 +183,8 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 The 22:22 UTC batch adds MarketWatch Thursday outperformance copy and a mis-tagged local “Dell” church item; Yahoo’s Pentagon/Amazon open-model piece is sector-only, not Dell-specific.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-04T18:01:52.278365+00:00
+The 18:01 UTC batch adds a Friday AI-hardware sell-off (press cites roughly 4–7% for Dell) after WSJ copy that OpenAI’s revenue trails internal targets, alongside scattered Zacks Strong Buy and bullish 2027 infrastructure pieces.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; cyclical and customer-concentration risks are louder in press, not in filings.

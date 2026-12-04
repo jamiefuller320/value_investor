@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:44:53.911444+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-04T18:26:12.488900+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -152,3 +152,8 @@ Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unv
 Incremental news batch since the 20:35 UTC refresh is empty; filing index re-fetched at 22:44 UTC (32 items) with no new ASX operating filings.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM materials.  
 Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-04T18:26:12.488900+00:00
+Two incremental headlines (Simply Wall St valuation view, Kalkine on Pilgangoora and lithium into 2027) add no verified operating disclosure.  
+Filing index unchanged on 4 Dec re-fetch (32 items); latest materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

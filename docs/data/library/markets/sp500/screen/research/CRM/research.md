@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 42 · Updated 2026-12-03T22:19:10.584878+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-04T17:58:57.590149+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Below-consensus Q4 guidance and 3 Dec target cuts weaken the Strong Buy case, while the 2 Dec 8-K still supports revenue and FCF; screen cheapness and leverage or AI rivalry are unchanged.
+Rationale: Slower cRPO guidance and sustained post-earnings selling weaken the Strong Buy case, while the 2 Dec 8-K and screen cheapness still favour accumulate over pass.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -213,3 +213,8 @@ No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and the Strong B
 Since 20:00 UTC the batch adds only sector-wide encryption-fear market wraps and a Yahoo panel with Salesforce’s security CTO—no new issuer disclosure.  
 Post-earnings below-consensus Q4 guidance, analyst target cuts and the 2 Dec 8-K story are unchanged; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 No new primary filings; leverage and competitive themes persist.
+
+### 2026-12-04T17:58:57.590149+00:00
+4 Dec coverage extends the post-earnings slide (~5% on Thursday) as headlines cite cRPO growth guidance near 10% constant currency, down from about 15%, alongside a reported backlog step-down from 14% to 10%.
+Commentary mixes beat-the-dip and low-multiple cases with HubSpot–Snowflake agent and consumption-model rivalry; a plaintiff-firm investigation notice is not issuer-confirmed.
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.

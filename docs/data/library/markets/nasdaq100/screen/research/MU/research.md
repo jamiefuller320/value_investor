@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 30 · Updated 2026-12-03T22:48:34.643025+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T18:30:36.541117+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: ~$59bn TTM FCF anchors the strong-buy screen; BofA and Goldman demand headlines add colour, but zero model passes keep research at accumulate amid cyclical memory risk.
+Rationale: ~$59bn TTM FCF still anchors the screen, but the 4 Dec selloff and competitive headlines are narrative only—no new filings—so research stays neutral on the strong-buy signal with zero model passes.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -156,3 +156,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Evening headlines add BofA’s no-demand-slowdown note (citing large MU buyback plans) and a Seeking Alpha piece on ~17% cash-flow yield ahead of mid-December results; US indices closed mixed after Nvidia Senate testimony.  
 No new filings or sourced financials in this batch.  
 Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-04T18:30:36.541117+00:00
+On 4 Dec MU fell roughly 6% in a broader AI-chip selloff after WSJ OpenAI revenue-concern headlines; coverage also cites SK Hynix US-listing and rival-memory stories as pressure on the name.  
+Goldman Buy/$1,100 and pre–17 Dec earnings colour repeat; no new filings or sourced financials in this batch.  
+Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.

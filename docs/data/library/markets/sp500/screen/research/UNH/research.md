@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 32 · Updated 2026-12-03T23:02:43.778712+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T18:44:04.470516+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Hedge-fund and buy-list headlines add sentiment only; unresolved CMS star-rating litigation and Medicare Advantage reimbursement stress still weaken the strong buy case.
+Rationale: Raymond James and operational headlines are sentiment-only; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the screen buy case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -168,3 +168,8 @@ No new interim SEC filing body; firm-specific CMS payment impact remains unquant
 Since the 20:49 refresh, one yfinance piece ranks UNH eighth on a “best Dow Jones stocks” list and cites hedge-fund attention amid a record Dow rally; no quantified detail in this pack.  
 CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy metrics (Q3 diluted EPS $4.56) are unchanged.  
 No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-04T18:44:04.470516+00:00
+4 Dec news largely repeats Raymond James Strong Buy ($450 target) and earnings-recovery framing despite Medicare uncertainty; all-time-high and P/E commentary add sentiment only, without filing detail.  
+Georgia workforce funding and prior-authorisation or coverage tweaks echo operational pledges; CMS star-rating litigation and the Goldman conviction-list exit are unchanged.  
+Screen buy metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body in this pack.

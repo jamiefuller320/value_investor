@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 30 · Updated 2026-12-03T22:51:48.860648+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T18:33:21.831384+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.65
-Rationale: Post-20:42 batch is peer-only Seagate/HDD-shortage colour; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged—research partly confirms buy but structural risks stay unresolved.
+Confidence: 0.66
+Rationale: Press adds CEO demand and supply-deal colour through 2031 plus cash-flow narrative; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged—partly confirms buy, structural risks unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -156,5 +156,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-03T22:51:48.860648+00:00
 The post-20:42 batch is peer-only: one Yahoo piece on Seagate’s weekly rally, Morgan Stanley buy-list context and HDD-shortage commentary through 2028; no WDC-specific items in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-04T18:33:21.831384+00:00
+Thursday’s batch pairs third-party CEO commentary (no demand slowdown, supply discussions through 2031) with Zacks cash-flow and investor-attention pieces; peer NAND/HDD cycle notes persist.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

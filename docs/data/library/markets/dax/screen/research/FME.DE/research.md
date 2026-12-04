@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 32 · Updated 2026-12-03T22:26:12.693071+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T18:04:56.703994+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.44
-Rationale: Research still weakens strong buy: empty 22:25 batch; Q3 US reimbursement, parent sales vs CEO buying and broker caution unchanged; TTM FCF ~€1.79bn but Investegate mis-mapped and annual extract empty.
+Rationale: Research still weakens strong buy: one thin 4 Dec sentiment headline only; Q3 reimbursement, broker caution and parent vs CEO trades unchanged; TTM FCF ~€1.72bn; Investegate still wrong-ticker.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -168,3 +168,8 @@ Q3 US reimbursement, Fresenius SE selling versus CEO buying, and broker caution 
 No material change since the 3 December 20:11 UTC refresh.  
 The 22:25 UTC news batch adds no articles; financials are unchanged (Q3 revenue ~€4.9bn, TTM FCF ~€1.79bn).  
 Q3 US reimbursement, Fresenius SE selling versus CEO buying, and broker caution persist; Investegate bodies remain wrong ticker and the annual extract is still empty.
+
+### 2026-12-04T18:04:56.703994+00:00
+One AktienCheck note (4 Dec) cites morning DAX leadership and healthcare sentiment versus datacentre names; no new operating figures.  
+4 Dec financials refetch is unchanged in substance (Q3 revenue ~€4.9bn, TTM FCF ~€1.72bn); Q3 reimbursement, broker caution and Fresenius SE versus CEO buying themes persist.  
+Investegate filing bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.

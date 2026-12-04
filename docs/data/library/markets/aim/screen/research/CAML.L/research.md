@@ -1,6 +1,6 @@
 # Central Asia Metals plc (CAML.L) — Research memo
 
-_Version 1 · Updated 2026-11-13T10:44:47.597143+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-04T18:37:01.039600+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: H1 2026 filings confirm strong adjusted FCF and dividend cover, but screen FCF/yield lean on Yahoo FY2025 ($42.9m FCF vs $56.0m adjusted FCF) and cyclical price uplift partially mask FY2025 impairment-led losses.
+Rationale: Filings still support cash generation and dividend cover, but the strong-buy screen leans on lower FY2025 Yahoo FCF while cyclical metal prices and jurisdiction risks remain; no new results since mid-Nov.
 RiskTags: cyclical, regulatory, other
+
+## Weekly updates
+
+### 2026-12-04T18:37:01.039600+00:00
+No trading update, results or strategy RNS since 13 Nov; only routine TR-1 major-holding notices (25–27 Nov).
+News is third-party commentary (copper expansion, share price) with no new verified fundamentals in the batch.
+Refreshed metrics unchanged: screen FCF still Yahoo FY2025 $42.9m versus H1 2026 filing-adjusted cash strength.

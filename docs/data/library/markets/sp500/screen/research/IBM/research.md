@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 30 · Updated 2026-12-03T22:32:31.551545+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T18:11:49.776445+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Follow-on NSA post-quantum surge headlines repeat prior sentiment only; without new filings, research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
+Rationale: Extended post-quantum rally headlines repeat prior sentiment without new SEC filings; research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -156,5 +156,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-03T22:32:31.551545+00:00
 Since the 20:20 run, one headline repeats the NSA post-quantum cybersecurity warning and Palo Alto/IBM surge theme; it adds no filing-backed issuer fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-04T18:11:49.776445+00:00
+Since the 3 Dec run, headlines extend the reported ~8.7% NSA post-quantum rally, with stretched-momentum and future-cash-flow valuation commentary; one piece favours Quantinuum over IBM in quantum—none add filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

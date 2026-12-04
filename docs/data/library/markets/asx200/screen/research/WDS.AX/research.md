@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 1 · Updated 2026-12-04T09:40:44.554766+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-04T18:44:55.488460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: The buy screen leans on Yahoo FY25 FCF (−$0.8bn, unverified TTM); filings align OCF at $7.2bn and company FCF at $1.9bn, but ~$2.1bn dividends keep cover below 1× amid growth capex and CEO transition.
-RiskTags: cyclical, leverage, key_person
+Rationale: Research weakens the buy case: FY25 FCF is −$0.8bn after ~$8.0bn capex while ~$2.0bn dividends and ~$6.3bn net debt leave thin cover despite $7.2bn operating cash flow.
+RiskTags: cyclical, leverage
+
+## Weekly updates
+
+### 2026-12-04T18:44:55.488460+00:00
+No new articles in the 18:44 news batch since the 09:40 verdict refresh.
+Screen cash inputs unchanged: FY25 OCF $7.2bn and Yahoo FCF −$0.8bn; quarterly cash flow series still empty.
+29 Oct 2026 ASX release: 20-year QatarEnergy LNG offtake for Louisiana LNG; CEO Liz Westcott quoted.

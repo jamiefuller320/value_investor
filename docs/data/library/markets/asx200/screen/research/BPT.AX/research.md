@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 29 · Updated 2026-12-03T22:54:17.977945+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-04T18:35:10.359629+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: FY26 FCF ($155.5m) trails cash dividends ($159.6m) and TTM FCF remains unverified with quarterly cash flow empty.
+Rationale: Research still weakens the buy: FY26 FCF trails dividends and TTM FCF is unverified; the 4 Dec Santos Taroom deal adds optionality but upfront cash and delayed completion do not fix coverage.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -153,3 +153,8 @@ No material change versus the prior structured verdict update.
 No indexed news in the 3 Dec 22:53 batch since the 20:44 refresh; Kalkine WA/EA operations commentary remains the latest coverage in sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 No material change versus the prior structured verdict update.
+
+### 2026-12-04T18:35:10.359629+00:00
+4 Dec ASX: binding agreement to acquire Santos’s southern Taroom Trough interests ($75m cash on completion plus a production royalty; expected completion H2 FY27, subject to approvals).  
+Yahoo and Kalkine cover the Taroom transaction and FY26/Waitsia; refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m) and quarterly cash flow remains empty.  
+Buy screen persists; adjusted signal remains hold with TTM FCF unverified.

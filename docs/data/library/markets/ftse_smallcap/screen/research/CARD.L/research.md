@@ -1,6 +1,6 @@
 # Card Factory plc (CARD.L) — Research memo
 
-_Version 8 · Updated 2026-12-03T22:55:08.044208+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-04T18:38:03.380230+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty 22:54 news batch; on-file HY27 still backs FY27 consensus and cash, but weak UK LFL and flat H1 adjusted PBT prevent full alignment with strong buy.
+Rationale: Empty 4 Dec news batch; on-file HY27 still backs FY27 consensus and cash, but weak UK LFL and flat H1 adjusted PBT prevent full alignment with strong buy.
 RiskTags: cyclical, competitive, leverage, governance, other
 
 ## Weekly updates
@@ -47,4 +47,9 @@ No material change; filing-backed accumulate view unchanged.
 ### 2026-12-03T22:55:08.044208+00:00
 The 3 December 22:54 news batch has no Card Factory articles.  
 Filings and financials refresh since 20:44 adds no new trading statement; HY27 interim remains the latest results disclosure.  
+No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-04T18:38:03.380230+00:00
+The 4 December news batch has no Card Factory articles.  
+Filings refresh since 22:55 adds no trading statement or results RNS since HY27 interim; routine holdings and treasury share notices only.  
 No material change; filing-backed accumulate view unchanged.

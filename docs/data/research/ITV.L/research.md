@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 15 · Updated 2026-12-03T22:37:36.053653+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-04T18:17:37.351447+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -83,3 +83,8 @@ News batch since 2 Dec 22:09 is empty; no new trading or results RNS in this ref
 22:32 news batch since 20:26 is empty; no new trading or results RNS.  
 3 Dec CMA re-fetch (22:37) confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
 11 Nov Q3 remains indexed without body text on disk; ad-softness and FCF/dividend gaps are unchanged.
+
+### 2026-12-04T18:17:37.351447+00:00
+News batch since 3 Dec 22:37 is empty; no new trading or results RNS in this refresh.  
+4 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+11 Nov Q3 remains indexed with a body path, but filing text is still absent on disk; ad-softness and FCF/dividend gaps are unchanged.

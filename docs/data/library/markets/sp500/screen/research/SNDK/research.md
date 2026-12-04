@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 48 · Updated 2026-12-03T22:46:47.043875+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-04T18:27:51.284211+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.61
-Rationale: CEO press pushback on spot NAND fear and ~half of FY output under contract mildly supports the screen, but cyclical peak-fear, Congress-week chip risk and no new guidance still weaken the strong-buy case.
+Confidence: 0.60
+Rationale: 4 December press ties SNDK to OpenAI-led AI-chip and memory selloffs and SK Hynix-plant volatility; on-file cash flow stays strong but no new guidance, so research still weakens the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -231,3 +231,8 @@ Financials re-fetched 3 December still show very strong free cash flow (~$11.5bn
 Late batch adds a Yahoo CEO piece arguing investors overread falling NAND spot prices; press says contracts cover only about half of this fiscal year’s output.  
 Reinforces earlier conference-week messaging on data-centre demand; no new SNDK issuer filings in the batch.  
 On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-04T18:27:51.284211+00:00
+4 December headlines link SNDK to a broad AI-chip retreat after WSJ OpenAI revenue fears and a weak US jobs report; memory peers sold off with Nvidia.  
+Press reports SNDK fell then rebounded intraday on SK Hynix’s cancelled New York fab news; Benzinga notes gains despite OpenAI worries.  
+No new SNDK issuer filings; financials re-fetched 4 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

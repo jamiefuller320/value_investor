@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 2 · Updated 2026-12-03T22:38:49.128494+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-04T18:18:39.389552+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: TTM FCF ~$2.4bn and capital-return headlines modestly support the strong-buy screen, but filing-backed Q2 hold/margin risks, capex and leverage are unchanged and Q3 is Yahoo-only—phased accumulation still fits.
+Confidence: 0.65
+Rationale: Yahoo commentary on a 45% one-year slide and mixed quarters is neutral versus filings; unchanged ~$2.4bn TTM FCF still modestly supports the strong-buy screen with prior capex, leverage and hold risks intact.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 Late Nov news: LVS fell ~4–6% with broader casino weakness; Yahoo attributes the move to sector trading, not company filings or earnings.
 Headlines cite a planned 20% quarterly dividend lift in 2027 and ~$53 average price targets; those items are not confirmed in supplied filing extracts.
 Screening snapshot shows Q3 2026 Yahoo EPS $0.48 and TTM free cash flow ~$2.4bn; no new SEC filing bodies since the July memo.
+
+### 2026-12-04T18:18:39.389552+00:00
+Yahoo (4 Dec) cites a 45% one-year total return and asks whether Macao/Singapore premium-mass assumptions still fit mixed quarterly reports; no new company filings in this batch.  
+Screening inputs unchanged: **strong_buy** and Yahoo TTM free cash flow ~$2.4bn.  
+No material change to filing-backed Q2 hold/margin, capex or leverage since the 3 Dec refresh.
