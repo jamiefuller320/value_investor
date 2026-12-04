@@ -3,7 +3,7 @@
   "registration_id": "n215-soft-band-veto-v0",
   "recipe_id": "n215-soft-score-recipe-v0",
   "deferred_id": "N215",
-  "generated_at": "2026-12-04T03:28:28.995164+00:00",
+  "generated_at": "2026-12-04T07:52:05.430917+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "For each pre-registered soft-veto band threshold on sealed N200 closed episodes (charts \u2264 buy_ts), what is catch rate among deep losers (fair-cost \u2264 \u221210%) vs miss rate among large winners (\u2265 +10%)? Companion: risk_score distribution. Observe labels only \u2014 no live gate.",
@@ -64,8 +64,8 @@
   "cohort": {
     "N200_closed": 122,
     "N200_coverage": 120,
-    "N206_closed": 320,
-    "N206_coverage": 310,
+    "N206_closed": 336,
+    "N206_coverage": 326,
     "N210_closed": 8,
     "deep_losers": 8,
     "large_winners": 9,
@@ -193,19 +193,19 @@
         "live_veto": false
       },
       "N206": {
-        "closed": 320,
-        "coverage": 310,
+        "closed": 336,
+        "coverage": 326,
         "fired": 58,
-        "deep_catch": "10/37",
+        "deep_catch": "10/44",
         "deep_n": 10,
-        "deep_total": 37,
-        "large_miss": "4/56",
+        "deep_total": 44,
+        "large_miss": "4/57",
         "large_n": 4,
-        "large_total": 56,
-        "base_fc_median": 0.012703,
-        "alt_fc_median": 0.018341999999999997,
-        "base_fc_sum": 8.428809,
-        "alt_fc_sum": 9.027516,
+        "large_total": 57,
+        "base_fc_median": 0.011615,
+        "alt_fc_median": 0.016594499999999998,
+        "base_fc_sum": 7.324113,
+        "alt_fc_sum": 7.92282,
         "delta_fc_sum": 0.598707,
         "live_veto": false,
         "role": "full_cohort_contaminated_report_only",
@@ -213,19 +213,19 @@
         "note": "Full sealed N206 including discovery history. Do not use for admit; prefer N206_post_warm for claim and N200 for cross-book alone-benefit."
       },
       "N206_pre_warm": {
-        "closed": 262,
-        "coverage": 253,
+        "closed": 272,
+        "coverage": 263,
         "fired": 48,
-        "deep_catch": "10/36",
+        "deep_catch": "10/43",
         "deep_n": 10,
-        "deep_total": 36,
+        "deep_total": 43,
         "large_miss": "4/51",
         "large_n": 4,
         "large_total": 51,
-        "base_fc_median": 0.009234,
-        "alt_fc_median": 0.013508,
-        "base_fc_sum": 6.928392,
-        "alt_fc_sum": 7.651341,
+        "base_fc_median": 0.006732,
+        "alt_fc_median": 0.0122135,
+        "base_fc_sum": 5.579497,
+        "alt_fc_sum": 6.302446,
         "delta_fc_sum": 0.722949,
         "live_veto": false,
         "role": "discovery_contaminated_report_only",
@@ -233,19 +233,19 @@
         "claim_set": false
       },
       "N206_post_warm": {
-        "closed": 58,
-        "coverage": 57,
+        "closed": 64,
+        "coverage": 63,
         "fired": 10,
         "deep_catch": "0/1",
         "deep_n": 0,
         "deep_total": 1,
-        "large_miss": "0/5",
+        "large_miss": "0/6",
         "large_n": 0,
-        "large_total": 5,
-        "base_fc_median": 0.0229175,
-        "alt_fc_median": 0.0281385,
-        "base_fc_sum": 1.500417,
-        "alt_fc_sum": 1.376175,
+        "large_total": 6,
+        "base_fc_median": 0.026592,
+        "alt_fc_median": 0.029802000000000002,
+        "base_fc_sum": 1.744616,
+        "alt_fc_sum": 1.620374,
         "delta_fc_sum": -0.124242,
         "live_veto": false,
         "role": "n206_warm_claim_set",
@@ -17322,6 +17322,69 @@
       }
     },
     {
+      "ticker": "FSLR",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.264806,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 439,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.070149,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 204.45,
+        "dist_abs": 0.35758051846032995,
+        "r20": -0.1823635272945412,
+        "rsi_t0": 41.43670162309644,
+        "mid_range_60": 0.0701494546923385,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 439,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "HII",
       "book": "N206",
       "buy_ts": "2026-09-04T06:52:59+00:00",
@@ -17443,6 +17506,180 @@
           "peak_hi": 45.93,
           "elev_abs": 0.17330720661876772,
           "elev_range": 0.4627906976744186
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 439,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "SMCI",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.318789,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 439,
+      "risk_score": 0.371525,
+      "band": "WARN",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.3715 band=WARN",
+        "f_elev_abs=0.937\u00d7w0.15\u21920.141",
+        "f_r20=1.000\u00d7w0.10\u21920.100",
+        "f_elev_range=0.972\u00d7w0.10\u21920.097",
+        "f_rsi_level=0.422\u00d7w0.08\u21920.034",
+        "twin_peak elev_abs=0.006275100401606425 elev_range=0.008434547908232119",
+        "hard_fires=I01"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.937249,
+        "f_elev_range": 0.971885,
+        "f_near_high": 0.0,
+        "f_r20": 1.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.421866,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_elev_abs",
+          "value": 0.937249,
+          "weight": 0.15,
+          "contribution": 0.140587
+        },
+        {
+          "feature": "f_r20",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.971885,
+          "weight": 0.1,
+          "contribution": 0.097188
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.421866,
+          "weight": 0.08,
+          "contribution": 0.033749
+        }
+      ],
+      "hard_fires": {
+        "I01": true,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.984385,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 39.59,
+        "dist_abs": 0.21088299780745462,
+        "r20": 0.27176357211692914,
+        "rsi_t0": 62.65598148468146,
+        "mid_range_60": 0.9843847595252967,
+        "twin": {
+          "i1": 423,
+          "i2": 438,
+          "peak1": 39.84,
+          "peak2": 39.59,
+          "trough": 35.17,
+          "peak_hi": 39.84,
+          "elev_abs": 0.006275100401606425,
+          "elev_range": 0.008434547908232119
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 439,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "WDC",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.256665,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 439,
+      "risk_score": 0.089686,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0897 band=PASS",
+        "f_r20=0.509\u00d7w0.10\u21920.051",
+        "f_elev_range=0.388\u00d7w0.10\u21920.039",
+        "twin_peak elev_abs=0.16270694474306602 elev_range=0.1836511820737355",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.387829,
+        "f_near_high": 0.0,
+        "f_r20": 0.509029,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_r20",
+          "value": 0.509029,
+          "weight": 0.1,
+          "contribution": 0.050903
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.387829,
+          "weight": 0.1,
+          "contribution": 0.038783
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.106308,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 467.31,
+        "dist_abs": 0.37357069129612996,
+        "r20": 0.0763543394140409,
+        "rsi_t0": 48.28394074985288,
+        "mid_range_60": 0.10630792418946214,
+        "twin": {
+          "i1": 407,
+          "i2": 415,
+          "peak1": 558.12,
+          "peak2": 548.38,
+          "trough": 461.89,
+          "peak_hi": 558.12,
+          "elev_abs": 0.16270694474306602,
+          "elev_range": 0.1836511820737355
         },
         "failed_bo": null,
         "death_cross": false,
@@ -19991,6 +20228,61 @@
       "raw": {}
     },
     {
+      "ticker": "CMI",
+      "book": "N206",
+      "buy_ts": "2026-11-29T06:24:02+00:00",
+      "buy_day": "2026-11-29",
+      "fair_cost": 0.055295,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 497,
+      "risk_score": 0.0,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0000 band=PASS",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.17773,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 431.16,
+        "dist_abs": 0.40208844697757623,
+        "r20": -0.16331599782659323,
+        "rsi_t0": 39.6157729221698,
+        "mid_range_60": 0.17773046900199996,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 497,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "AAI.AX",
       "book": "N206",
       "buy_ts": "2026-07-18T12:36:32+00:00",
@@ -22012,6 +22304,146 @@
       }
     },
     {
+      "ticker": "BWP.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": 0.039978,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 444,
+      "risk_score": 0.097975,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0980 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "f_near_high=0.316\u00d7w0.12\u21920.038",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.316456,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.316456,
+          "weight": 0.12,
+          "contribution": 0.037975
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.129032,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 3.68,
+        "dist_abs": 0.06835443037974684,
+        "r20": -0.05882352941176472,
+        "rsi_t0": 38.14360705369297,
+        "mid_range_60": 0.1290322580645162,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 444,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "CLW.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": 0.027839,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 444,
+      "risk_score": 0.072063,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0721 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "f_near_high=0.101\u00d7w0.12\u21920.012",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.100529,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.100529,
+          "weight": 0.12,
+          "contribution": 0.012063
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.105263,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 3.44,
+        "dist_abs": 0.08994708994708991,
+        "r20": -0.08753315649867377,
+        "rsi_t0": 39.414876527816716,
+        "mid_range_60": 0.10526315789473696,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 444,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "EBO.AX",
       "book": "N206",
       "buy_ts": "2026-09-04T06:52:59+00:00",
@@ -22098,6 +22530,192 @@
       }
     },
     {
+      "ticker": "GGP.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.110612,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 307,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "twin_peak elev_abs=0.23374917925147737 elev_range=0.5826513911620295",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.401288,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 11.67,
+        "dist_abs": 0.23374917925147737,
+        "r20": -0.016020236087689654,
+        "rsi_t0": 45.62134206205517,
+        "mid_range_60": 0.4012875536480685,
+        "twin": {
+          "i1": 200,
+          "i2": 224,
+          "peak1": 15.23,
+          "peak2": 15.04,
+          "trough": 13.37,
+          "peak_hi": 15.23,
+          "elev_abs": 0.23374917925147737,
+          "elev_range": 0.5826513911620295
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 307,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "GMD.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.100587,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 444,
+      "risk_score": 0.618306,
+      "band": "SOFT_VETO",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.6183 band=SOFT_VETO",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_elev_abs=1.000\u00d7w0.15\u21920.150",
+        "f_elev_range=1.000\u00d7w0.10\u21920.100",
+        "f_r20=1.000\u00d7w0.10\u21920.100",
+        "f_near_high=0.501\u00d7w0.12\u21920.060",
+        "twin_peak elev_abs=-0.3252427184466019 elev_range=-0.522077922077922",
+        "failed_breakout_structure",
+        "hard_fires=I05"
+      ],
+      "cited_features": {
+        "f_elev_abs": 1.0,
+        "f_elev_range": 1.0,
+        "f_near_high": 0.50116,
+        "f_r20": 1.0,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.352089,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 1.0,
+          "weight": 0.15,
+          "contribution": 0.15
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_r20",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.50116,
+          "weight": 0.12,
+          "contribution": 0.060139
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.352089,
+          "weight": 0.08,
+          "contribution": 0.028167
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.875362,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 8.19,
+        "dist_abs": 0.04988399071925751,
+        "r20": 0.155148095909732,
+        "rsi_t0": 60.56267703824086,
+        "mid_range_60": 0.8753623188405798,
+        "twin": {
+          "i1": 387,
+          "i2": 414,
+          "peak1": 6.18,
+          "peak2": 6.11,
+          "trough": 5.17,
+          "peak_hi": 6.18,
+          "elev_abs": -0.3252427184466019,
+          "elev_range": -0.522077922077922
+        },
+        "failed_bo": {
+          "break_i": 434,
+          "level": 8.27,
+          "spike": 8.52,
+          "t0": 8.19
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 444,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "JBH.AX",
       "book": "N206",
       "buy_ts": "2026-09-04T06:52:59+00:00",
@@ -22167,6 +22785,232 @@
         "death_cross": false,
         "lost_200": true,
         "bars": 444,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "OBM.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.148154,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 445,
+      "risk_score": 0.581993,
+      "band": "SOFT_VETO",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.5820 band=SOFT_VETO",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_elev_abs=0.815\u00d7w0.15\u21920.122",
+        "f_r20=1.000\u00d7w0.10\u21920.100",
+        "f_elev_range=0.851\u00d7w0.10\u21920.085",
+        "f_near_high=0.521\u00d7w0.12\u21920.063",
+        "twin_peak elev_abs=0.018518518518518535 elev_range=0.04477611940298512",
+        "failed_breakout_structure",
+        "hard_fires=I01,I05"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.814815,
+        "f_elev_range": 0.850746,
+        "f_near_high": 0.520958,
+        "f_r20": 1.0,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.402263,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 0.814815,
+          "weight": 0.15,
+          "contribution": 0.122222
+        },
+        {
+          "feature": "f_r20",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.850746,
+          "weight": 0.1,
+          "contribution": 0.085075
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.520958,
+          "weight": 0.12,
+          "contribution": 0.062515
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.402263,
+          "weight": 0.08,
+          "contribution": 0.032181
+        }
+      ],
+      "hard_fires": {
+        "I01": true,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.880597,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 1.59,
+        "dist_abs": 0.04790419161676638,
+        "r20": 0.18656716417910446,
+        "rsi_t0": 62.06789935173098,
+        "mid_range_60": 0.8805970149253733,
+        "twin": {
+          "i1": 348,
+          "i2": 444,
+          "peak1": 1.62,
+          "peak2": 1.59,
+          "trough": 1.0,
+          "peak_hi": 1.62,
+          "elev_abs": 0.018518518518518535,
+          "elev_range": 0.04477611940298512
+        },
+        "failed_bo": {
+          "break_i": 434,
+          "level": 1.59,
+          "spike": 1.62,
+          "t0": 1.59
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 445,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "S32.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.144155,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 445,
+      "risk_score": 0.59654,
+      "band": "SOFT_VETO",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.5965 band=SOFT_VETO",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_elev_abs=1.000\u00d7w0.15\u21920.150",
+        "f_near_high=0.884\u00d7w0.12\u21920.106",
+        "f_elev_range=1.000\u00d7w0.10\u21920.100",
+        "f_rsi_level=0.381\u00d7w0.08\u21920.030",
+        "twin_peak elev_abs=-0.11086956521739146 elev_range=-0.36170212765957493",
+        "failed_breakout_structure",
+        "hard_fires=I05"
+      ],
+      "cited_features": {
+        "f_elev_abs": 1.0,
+        "f_elev_range": 1.0,
+        "f_near_high": 0.883946,
+        "f_r20": 0.299932,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.380919,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 1.0,
+          "weight": 0.15,
+          "contribution": 0.15
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.883946,
+          "weight": 0.12,
+          "contribution": 0.106074
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.380919,
+          "weight": 0.08,
+          "contribution": 0.030473
+        },
+        {
+          "feature": "f_r20",
+          "value": 0.299932,
+          "weight": 0.1,
+          "contribution": 0.029993
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.957447,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 5.11,
+        "dist_abs": 0.011605415860734934,
+        "r20": 0.04498977505112478,
+        "rsi_t0": 61.42756049692113,
+        "mid_range_60": 0.9574468085106386,
+        "twin": {
+          "i1": 342,
+          "i2": 413,
+          "peak1": 4.6,
+          "peak2": 4.59,
+          "trough": 3.76,
+          "peak_hi": 4.6,
+          "elev_abs": -0.11086956521739146,
+          "elev_range": -0.36170212765957493
+        },
+        "failed_bo": {
+          "break_i": 439,
+          "level": 5.13,
+          "spike": 5.17,
+          "t0": 5.11
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 445,
         "lookback_used": 126
       }
     },
@@ -22267,6 +23111,119 @@
         "death_cross": false,
         "lost_200": true,
         "bars": 445,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "WGX.AX",
+      "book": "N206",
+      "buy_ts": "2026-09-04T06:52:59+00:00",
+      "buy_day": "2026-09-04",
+      "fair_cost": -0.072944,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 444,
+      "risk_score": 0.485218,
+      "band": "WARN",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.4852 band=WARN",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_r20=0.946\u00d7w0.10\u21920.095",
+        "f_elev_abs=0.478\u00d7w0.15\u21920.072",
+        "f_near_high=0.478\u00d7w0.12\u21920.057",
+        "f_elev_range=0.522\u00d7w0.10\u21920.052",
+        "twin_peak elev_abs=0.05216095380029801 elev_range=0.1434426229508195",
+        "failed_breakout_structure",
+        "hard_fires=I05"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.47839,
+        "f_elev_range": 0.521858,
+        "f_near_high": 0.47839,
+        "f_r20": 0.945542,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.366402,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_r20",
+          "value": 0.945542,
+          "weight": 0.1,
+          "contribution": 0.094554
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 0.47839,
+          "weight": 0.15,
+          "contribution": 0.071759
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.47839,
+          "weight": 0.12,
+          "contribution": 0.057407
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.521858,
+          "weight": 0.1,
+          "contribution": 0.052186
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.366402,
+          "weight": 0.08,
+          "contribution": 0.029312
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.856557,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 6.36,
+        "dist_abs": 0.05216095380029801,
+        "r20": 0.14183123877917425,
+        "rsi_t0": 60.99205238123377,
+        "mid_range_60": 0.8565573770491804,
+        "twin": {
+          "i1": 337,
+          "i2": 436,
+          "peak1": 6.67,
+          "peak2": 6.71,
+          "trough": 4.27,
+          "peak_hi": 6.71,
+          "elev_abs": 0.05216095380029801,
+          "elev_range": 0.1434426229508195
+        },
+        "failed_bo": {
+          "break_i": 436,
+          "level": 6.4,
+          "spike": 6.71,
+          "t0": 6.36
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 444,
         "lookback_used": 126
       }
     },
@@ -23742,6 +24699,71 @@
           "peak_hi": 18.85,
           "elev_abs": 0.10557029177718842,
           "elev_range": 0.4316702819956621
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 503,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "CSC.AX",
+      "book": "N206",
+      "buy_ts": "2026-11-26T06:53:57+00:00",
+      "buy_day": "2026-11-26",
+      "fair_cost": 0.051932,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 503,
+      "risk_score": 0.0,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0000 band=PASS",
+        "twin_peak elev_abs=0.43625 elev_range=0.8768844221105527",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.063087,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 9.02,
+        "dist_abs": 0.45366444579043014,
+        "r20": -0.24958402662229617,
+        "rsi_t0": 32.65694567350573,
+        "mid_range_60": 0.0630872483221475,
+        "twin": {
+          "i1": 386,
+          "i2": 446,
+          "peak1": 15.82,
+          "peak2": 16.0,
+          "trough": 12.25,
+          "peak_hi": 16.0,
+          "elev_abs": 0.43625,
+          "elev_range": 0.8768844221105527
         },
         "failed_bo": null,
         "death_cross": false,
@@ -28738,6 +29760,79 @@
       }
     },
     {
+      "ticker": "CEG",
+      "book": "N206",
+      "buy_ts": "2026-11-22T06:23:16+00:00",
+      "buy_day": "2026-11-22",
+      "fair_cost": 0.106394,
+      "bucket": "large_winner",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 493,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "twin_peak elev_abs=0.15803099620527017 elev_range=0.6869122861106837",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.0,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 237.41,
+        "dist_abs": 0.21034425411608176,
+        "r20": -0.0618430411760057,
+        "rsi_t0": 37.55099082268853,
+        "mid_range_60": 0.0,
+        "twin": {
+          "i1": 423,
+          "i2": 486,
+          "peak1": 281.64,
+          "peak2": 281.97,
+          "trough": 239.28,
+          "peak_hi": 281.97,
+          "elev_abs": 0.15803099620527017,
+          "elev_range": 0.6869122861106837
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 493,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "META",
       "book": "N206",
       "buy_ts": "2026-11-22T06:23:16+00:00",
@@ -31104,6 +32199,69 @@
         "death_cross": false,
         "lost_200": false,
         "bars": 504,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "ASY.L",
+      "book": "N206",
+      "buy_ts": "2026-11-29T06:24:02+00:00",
+      "buy_day": "2026-11-29",
+      "fair_cost": -0.0065,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 503,
+      "risk_score": 0.006536,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0065 band=PASS",
+        "f_r20=0.065\u00d7w0.10\u21920.007",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.065359,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_r20",
+          "value": 0.065359,
+          "weight": 0.1,
+          "contribution": 0.006536
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.092926,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 515.0,
+        "dist_abs": 0.13788774126588213,
+        "r20": 0.009803921568627416,
+        "rsi_t0": 40.87862410327178,
+        "mid_range_60": 0.09292598654300806,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 503,
         "lookback_used": 126
       }
     },
@@ -33730,6 +34888,79 @@
       }
     },
     {
+      "ticker": "UMC",
+      "book": "N206",
+      "buy_ts": "2026-11-17T06:53:15+00:00",
+      "buy_day": "2026-11-17",
+      "fair_cost": 0.005566,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 492,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "twin_peak elev_abs=0.376817981489643 elev_range=0.6042402826855124",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.05896,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 14.14,
+        "dist_abs": 0.48637849618597895,
+        "r20": -0.28113879003558717,
+        "rsi_t0": 31.050923540763918,
+        "mid_range_60": 0.05896043444530643,
+        "twin": {
+          "i1": 373,
+          "i2": 442,
+          "peak1": 22.49,
+          "peak2": 22.69,
+          "trough": 17.11,
+          "peak_hi": 22.69,
+          "elev_abs": 0.376817981489643,
+          "elev_range": 0.6042402826855124
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 492,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "BABA",
       "book": "N206",
       "buy_ts": "2026-11-22T06:23:16+00:00",
@@ -34479,6 +35710,79 @@
         "death_cross": true,
         "lost_200": true,
         "bars": 494,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "VOE.VI",
+      "book": "N206",
+      "buy_ts": "2026-11-22T06:23:16+00:00",
+      "buy_day": "2026-11-22",
+      "fair_cost": 0.031512,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 497,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_death_cross=1.000\u00d7w0.06\u21920.060",
+        "twin_peak elev_abs=0.29918209212225566 elev_range=0.8808618504435993",
+        "hard_fires=I07"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 1.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_death_cross",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": true,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.0,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 32.56,
+        "dist_abs": 0.3264377327265205,
+        "r20": -0.21955896452540735,
+        "rsi_t0": 20.208017942039206,
+        "mid_range_60": 0.0,
+        "twin": {
+          "i1": 383,
+          "i2": 458,
+          "peak1": 46.46,
+          "peak2": 46.24,
+          "trough": 39.71,
+          "peak_hi": 46.46,
+          "elev_abs": 0.29918209212225566,
+          "elev_range": 0.8808618504435993
+        },
+        "failed_bo": null,
+        "death_cross": true,
+        "lost_200": false,
+        "bars": 497,
         "lookback_used": 126
       }
     },

@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-04T02:40:00.851972+00:00",
+  "compiled_at": "2026-12-04T07:56:04.308472+00:00",
   "run_at": null,
   "task_count": 337,
   "tasks": [
@@ -5649,9 +5649,9 @@
       ],
       "auto_merge": false,
       "status": "parked",
-      "parked_reason": "preflight blocked PR open — preflight failed",
-      "parked_policy": "preflight_clash",
-      "parked_at": "2026-12-04T07:27:06.799874+00:00"
+      "parked_reason": "automation waste reburn — 8 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-12-04T07:52:39.074104+00:00",
+      "parked_policy": "reburn_loop"
     },
     {
       "id": "eng-20261121-01",
@@ -21978,20 +21978,20 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-04T02:37:20.356297+00:00",
-    "pause_active": false,
-    "automation_waste_active": false,
+    "evaluated_at": "2026-12-04T07:52:39.050774+00:00",
+    "pause_active": true,
+    "automation_waste_active": true,
     "automation_waste_signals": [
       {
         "kind": "eng_agent_reburn",
         "title": "Automation waste: engineering agent reburn",
         "severity": "fail",
-        "summary": "5 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261202-03) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+        "summary": "8 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261204-01) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
         "workflow": "engineering-agent.yml",
         "task_ids": [
-          "eng-20261202-03"
+          "eng-20261204-01"
         ],
-        "failure_count": 5,
+        "failure_count": 8,
         "window_hours": 6.0,
         "auto_remediable": true,
         "evidence": {
@@ -22002,7 +22002,7 @@
       }
     ],
     "automation_waste_parked_task_ids": [
-      "eng-20261202-03"
+      "eng-20261204-01"
     ],
     "automation_waste_cleared_at": "2026-12-03T00:52:30.266301+00:00",
     "last_change": {
@@ -22034,12 +22034,15 @@
         "last_head_sha": null
       }
     },
-    "last_action_at": "2026-12-03T00:52:30.266301+00:00",
-    "resumed_at": "2026-12-03T00:52:30.266301+00:00"
+    "last_action_at": "2026-12-04T07:52:39.050774+00:00",
+    "pause_reasons": [
+      "automation_waste"
+    ],
+    "pause_started_at": "2026-12-04T07:52:39.050774+00:00"
   },
   "queue_clearing": {
     "attention_parked_count": 7,
-    "evaluated_at": "2026-12-04T07:19:37.020162+00:00",
+    "evaluated_at": "2026-12-04T07:52:38.715642+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
