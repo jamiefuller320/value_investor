@@ -1393,8 +1393,12 @@ def ingest_research_sources(
         merge_quarterly_history,
     )
     from value_investor.storage import read_json, resolve_json_path, write_json
+    from value_investor.vendor_row_carry_forward import carry_forward_vendor_rows
 
-    financials = merge_quarterly_history(load_financials_dict(financials_path), financials)
+    previous_financials = load_financials_dict(financials_path)
+    financials = carry_forward_vendor_rows(
+        previous_financials, merge_quarterly_history(previous_financials, financials)
+    )
     write_json(financials_path, financials, compact=True, compress=False)
 
     snapshot_path = sources_dir / "screening_snapshot.json"

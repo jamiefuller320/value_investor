@@ -2716,6 +2716,37 @@ def check_operating_decline_gate(
     ]
 
 
+def check_vendor_per_share_rows(*, data_dir: Path | None = None) -> list[OpsFinding]:
+    """Observe-only: latest fiscal year without vendor EPS/share rows on research names.
+
+    Reads committed ``financials_annual.json`` files (FTSE research and library). Info
+    when rows are only carried forward; warn when a latest year has none although an
+    earlier year did. No network, no ingest or rememo (``auto_fixable=False``). See
+    docs/ops/vendor-row-carry-forward.md.
+    """
+    from value_investor.vendor_row_carry_forward import (
+        OPS_STORE_FAILED_TITLE,
+        ops_findings_from_vendor_rows,
+        research_financials_paths,
+        summarize_vendor_rows,
+    )
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        summary = summarize_vendor_rows(research_financials_paths(root))
+    except (OSError, ValueError, TypeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=OPS_STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [OpsFinding(**finding) for finding in ops_findings_from_vendor_rows(summary)]
+
+
 def check_sector_headwind_gate(
     *,
     latest_path: Path | None = None,
@@ -5752,6 +5783,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_entry_blind_review_queue))
     findings.extend(_guarded_check(check_entry_news_polarity))
     findings.extend(_guarded_check(check_entry_revisit_review_queue))
+    findings.extend(_guarded_check(check_vendor_per_share_rows))
     findings.extend(_guarded_check(check_operating_decline_gate))
     findings.extend(_guarded_check(check_sector_headwind_gate))
     findings.extend(_guarded_check(check_strategy_book_memo_job))

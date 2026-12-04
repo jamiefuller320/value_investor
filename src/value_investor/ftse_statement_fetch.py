@@ -81,16 +81,20 @@ def write_fetched_statement(result: StatementFetch, sources_dir: Path) -> Path:
     """Write the dry-run payload. Does not fetch again.
 
     Quarterly income and cash-flow periods already in the file are kept.
-    Overlapping periods take the newly fetched row. Other keys are the new payload.
+    Overlapping periods take the newly fetched row. Per-share income rows the
+    vendor omitted for a fiscal year are carried forward from the file
+    (``vendor_row_carry_forward``). Other keys are the new payload.
     """
 
     from value_investor.quarterly_history_backfill import (
         load_financials_dict,
         merge_quarterly_history,
     )
+    from value_investor.vendor_row_carry_forward import carry_forward_vendor_rows
 
     path = Path(sources_dir) / STATEMENT_NAME
-    payload = merge_quarterly_history(load_financials_dict(path), result.payload)
+    previous = load_financials_dict(path)
+    payload = carry_forward_vendor_rows(previous, merge_quarterly_history(previous, result.payload))
     return write_json(path, payload, compact=True, compress=False)
 
 
