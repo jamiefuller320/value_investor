@@ -382,3 +382,229 @@ def test_build_open_pr_file_index_uses_cache(monkeypatch):
     assert first[0]["changed_files"] == ["file5.py"]
     assert second[0]["changed_files"] == ["file5.py"]
     assert calls == [5]
+
+
+def _git(repo: Path, *args: str) -> str:
+    proc = subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return proc.stdout.strip()
+
+
+def _commit_files(repo: Path, files: dict[str, str], message: str) -> str:
+    for name, body in files.items():
+        (repo / name).write_text(body, encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", message)
+    return _git(repo, "rev-parse", "HEAD")
+
+
+def _publish(repo: Path, branch: str, sha: str) -> None:
+    _git(repo, "update-ref", f"refs/remotes/origin/{branch}", sha)
+
+
+@pytest.fixture
+def clash_repo(tmp_path: Path) -> Path:
+    """origin/main moved past a stale PR branch that edits the same line as main."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    old_main = _commit_files(
+        repo, {"a.txt": "base\n", "b.txt": "base\n", "c.txt": "base\n"}, "base"
+    )
+
+    _git(repo, "checkout", "-q", "-b", "stale-pr", old_main)
+    stale = _commit_files(repo, {"a.txt": "pr edit\n", "b.txt": "pr edit\n"}, "stale pr")
+    _publish(repo, "cursor/spike-lab-results-5ced", stale)
+
+    _git(repo, "checkout", "-q", "main")
+    new_main = _commit_files(repo, {"a.txt": "main edit\n"}, "main moves")
+    _publish(repo, "main", new_main)
+
+    _git(repo, "checkout", "-q", "-b", "task-disjoint", new_main)
+    disjoint = _commit_files(repo, {"c.txt": "task edit\n"}, "task touches c only")
+    _publish(repo, "cursor/eng-20261204-01-1de3", disjoint)
+
+    _git(repo, "checkout", "-q", "-b", "task-own-clash", new_main)
+    own = _commit_files(repo, {"b.txt": "task edit\n"}, "task touches b")
+    _publish(repo, "cursor/eng-20261204-02-1de3", own)
+
+    _git(repo, "checkout", "-q", "-b", "fresh-pr", new_main)
+    fresh = _commit_files(repo, {"c.txt": "fresh pr edit\n"}, "fresh pr touches c")
+    _publish(repo, "cursor/fresh-pr-5ced", fresh)
+    _git(repo, "checkout", "-q", "main")
+    return repo
+
+
+def _pr_row(number: int, branch: str, files: list[str] | None = None) -> dict:
+    return {
+        "number": number,
+        "branch": branch,
+        "title": f"PR {number}",
+        "task_id": None,
+        "changed_files": list(files or []),
+    }
+
+
+def test_merge_tree_conflict_files_lists_paths(clash_repo: Path):
+    from value_investor.engineering_preflight import git_merge_tree_conflict_files
+
+    assert git_merge_tree_conflict_files(
+        "origin/main", "origin/cursor/spike-lab-results-5ced", repo_root=clash_repo
+    ) == ["a.txt"]
+    assert (
+        git_merge_tree_conflict_files(
+            "origin/main", "origin/cursor/fresh-pr-5ced", repo_root=clash_repo
+        )
+        == []
+    )
+
+
+def test_stale_pr_conflicting_with_main_does_not_block_disjoint_task(clash_repo: Path):
+    """Incident 2026-12-03: #1527 conflicted with main, so merge-tree blamed every task."""
+    branch = "cursor/eng-20261204-01-1de3"
+    task = _task("eng-20261204-01", branch_name=branch, allowed_paths=["c.txt"])
+    pr = _pr_row(1527, "cursor/spike-lab-results-5ced", ["a.txt", "b.txt"])
+    report = predict_task_clashes(
+        task,
+        occupied_paths=[],
+        open_pr_index=[pr],
+        candidate_files=["c.txt"],
+        candidate_branch=branch,
+        repo_root=clash_repo,
+    )
+    assert report.dispatch_eligible is True
+    assert report.blocked_by == []
+    assert [note.pr_number for note in report.stale_prs] == [1527]
+    assert report.stale_prs[0].main_conflict_files == ["a.txt"]
+    assert report.to_dict()["stale_prs"][0]["kind"] == "stale_pr"
+    assert pr["conflicts_with_main"] is True
+
+
+def test_stale_pr_still_blocks_on_files_the_task_changed(clash_repo: Path):
+    branch = "cursor/eng-20261204-02-1de3"
+    task = _task("eng-20261204-02", branch_name=branch, allowed_paths=["b.txt"])
+    # Empty changed_files (GitHub lookup failed) leaves merge-tree as the only signal.
+    pr = _pr_row(1527, "cursor/spike-lab-results-5ced", [])
+    report = predict_task_clashes(
+        task,
+        occupied_paths=[],
+        open_pr_index=[pr],
+        candidate_files=["b.txt"],
+        candidate_branch=branch,
+        repo_root=clash_repo,
+    )
+    assert report.dispatch_eligible is False
+    assert len(report.blocked_by) == 1
+    assert report.blocked_by[0].kind == "merge_tree"
+    assert report.blocked_by[0].clash_files == ["b.txt"]
+    assert report.stale_prs == []
+
+
+def test_merge_tree_blocks_real_conflict_with_fresh_pr(clash_repo: Path):
+    branch = "cursor/eng-20261204-01-1de3"
+    task = _task("eng-20261204-01", branch_name=branch, allowed_paths=["c.txt"])
+    pr = _pr_row(1600, "cursor/fresh-pr-5ced", [])
+    report = predict_task_clashes(
+        task,
+        occupied_paths=[],
+        open_pr_index=[pr],
+        candidate_files=["c.txt"],
+        candidate_branch=branch,
+        repo_root=clash_repo,
+    )
+    assert report.dispatch_eligible is False
+    assert report.blocked_by[0].kind == "merge_tree"
+    assert report.blocked_by[0].clash_files == ["c.txt"]
+    assert pr["conflicts_with_main"] is False
+
+
+def test_clash_aware_dispatch_uses_stale_pr_attribution(clash_repo: Path, monkeypatch):
+    branch = "cursor/eng-20261204-01-1de3"
+    data = {
+        "tasks": [
+            _task("eng-20261204-01", branch_name=branch, allowed_paths=["c.txt"]).to_dict(),
+        ]
+    }
+    monkeypatch.setattr(
+        "value_investor.engineering_preflight.changed_files_for_pr",
+        lambda number, *, repo=None: ["a.txt", "b.txt"],
+    )
+    monkeypatch.setattr(
+        "value_investor.engineering_preflight.git_changed_files_vs_main",
+        lambda branch, **kwargs: ["c.txt"],
+    )
+    selected, reports = select_clash_aware_dispatch_tasks(
+        data,
+        max_tasks=1,
+        open_prs=[{"number": 1527, "headRefName": "cursor/spike-lab-results-5ced"}],
+        repo_root=clash_repo,
+        skip_merge_tree=False,
+    )
+    assert [task.id for task in selected] == ["eng-20261204-01"]
+    assert [note.pr_number for note in reports[0].stale_prs] == [1527]
+
+
+def test_run_local_preflight_reports_stale_pr_as_non_blocking(clash_repo: Path, monkeypatch):
+    monkeypatch.setattr(
+        "value_investor.engineering_preflight.changed_files_for_pr",
+        lambda number, *, repo=None: ["a.txt", "b.txt"],
+    )
+    branch = "cursor/eng-20261204-01-1de3"
+    task = _task("eng-20261204-01", branch_name=branch, allowed_paths=["c.txt"])
+    report = run_local_preflight(
+        task,
+        changed_files=["c.txt"],
+        open_prs=[{"number": 1527, "headRefName": "cursor/spike-lab-results-5ced"}],
+        branch=branch,
+        repo_root=clash_repo,
+        skip_pytest=True,
+    )
+    clash = next(row for row in report.checks if row.name == "clash")
+    assert clash.ok is True
+    assert "non-blocking #1527 stale_pr" in clash.detail
+    assert "a.txt" in clash.detail
+    assert report.to_dict()["clash"]["stale_prs"][0]["pr_number"] == 1527
+
+
+def test_preflight_failure_entry_records_checks_and_blocking_prs():
+    from value_investor.engineering_preflight import (
+        is_clash_only_failure,
+        preflight_failure_entry,
+    )
+
+    payload = {
+        "task_id": "eng-20261204-01",
+        "ok": False,
+        "checks": [
+            {"name": "ruff", "ok": True, "detail": "ok"},
+            {"name": "clash", "ok": False, "detail": "#1527 merge_tree "},
+        ],
+        "clash": {
+            "blocked_by": [{"pr_number": 1527, "kind": "merge_tree", "clash_files": []}],
+            "stale_prs": [{"pr_number": 1530}],
+        },
+    }
+    entry = preflight_failure_entry(payload, run_id="47288322120", at="2026-12-04T07:27:05Z")
+    assert entry["checks"] == ["clash"]
+    assert entry["clash_prs"] == [1527]
+    assert entry["clash_kinds"] == ["merge_tree"]
+    assert entry["stale_prs"] == [1530]
+    assert entry["run_id"] == "47288322120"
+    assert is_clash_only_failure(entry) is True
+
+    payload["checks"].append({"name": "pytest", "ok": False, "detail": "F"})
+    assert is_clash_only_failure(preflight_failure_entry(payload)) is False

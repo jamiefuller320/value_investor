@@ -64,6 +64,7 @@ CLASH_KIND_ALLOWLIST = "allowlist_overlap"
 CLASH_KIND_FILE = "file_overlap"
 CLASH_KIND_SHARED = "shared_mutable"
 CLASH_KIND_MERGE_TREE = "merge_tree"
+CLASH_KIND_STALE_PR = "stale_pr"
 
 
 def dispatch_merge_tree_enabled() -> bool:
@@ -96,6 +97,25 @@ class ClashBlocker:
 
 
 @dataclass
+class StalePrNote:
+    """Open PR that itself conflicts with main — reported, not blamed on the task."""
+
+    pr_number: int | None
+    branch: str | None
+    title: str | None
+    main_conflict_files: list[str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "pr_number": self.pr_number,
+            "branch": self.branch,
+            "title": self.title,
+            "main_conflict_files": list(self.main_conflict_files),
+            "kind": CLASH_KIND_STALE_PR,
+        }
+
+
+@dataclass
 class TaskDispatchReport:
     task: EngineeringTask
     dispatch_eligible: bool
@@ -103,6 +123,7 @@ class TaskDispatchReport:
     estimated_files: list[str] = field(default_factory=list)
     effective_dispatch_rank: int | None = None
     clash_scan: str = "full"
+    stale_prs: list[StalePrNote] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -112,6 +133,7 @@ class TaskDispatchReport:
             "estimated_files": list(self.estimated_files),
             "effective_dispatch_rank": self.effective_dispatch_rank,
             "clash_scan": self.clash_scan,
+            "stale_prs": [row.to_dict() for row in self.stale_prs],
         }
 
 
@@ -249,6 +271,71 @@ def git_merge_tree_conflicts(
     return proc.returncode not in {0, None}
 
 
+def git_merge_tree_conflict_files(
+    ref_a: str,
+    ref_b: str,
+    *,
+    repo_root: Path | None = None,
+) -> list[str] | None:
+    """Conflicted paths when merging ``ref_b`` into ``ref_a``.
+
+    Returns ``[]`` for a clean merge and ``None`` when the conflicting paths cannot
+    be listed (git < 2.38 without ``--write-tree``); callers then fall back to
+    :func:`git_merge_tree_conflicts`.
+    """
+    cwd = str(repo_root) if repo_root is not None else None
+    proc = subprocess.run(
+        ["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", ref_a, ref_b],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+    )
+    if proc.returncode == 0:
+        return []
+    if proc.returncode == 1:
+        # First line is the (partial) tree oid; the rest are conflicted paths.
+        lines = [line for line in proc.stdout.splitlines() if line.strip()]
+        return _normalize_files(lines[1:])
+    return None
+
+
+def _merge_conflict_files(
+    ref_a: str,
+    ref_b: str,
+    *,
+    repo_root: Path | None = None,
+) -> list[str] | None:
+    """Conflicted paths, ``[]`` when clean, ``None`` when conflicting but unlisted."""
+    files = git_merge_tree_conflict_files(ref_a, ref_b, repo_root=repo_root)
+    if files is not None:
+        return files
+    return None if git_merge_tree_conflicts(ref_a, ref_b, repo_root=repo_root) else []
+
+
+def pr_main_conflict_files(
+    pr: dict[str, Any],
+    *,
+    base_ref: str = "origin/main",
+    repo_root: Path | None = None,
+) -> list[str] | None:
+    """Paths where an open PR branch conflicts with ``base_ref``; ``[]`` when clean.
+
+    Cached on the PR index row (``main_conflict_files``) so batch dispatch only
+    runs one merge-tree per PR. ``None`` means conflicting with unlisted paths.
+    """
+    if "main_conflict_files" in pr:
+        cached = pr["main_conflict_files"]
+        return None if cached is None else list(cached)
+    branch = str(pr.get("branch") or "").strip()
+    result: list[str] | None = []
+    if branch and git_refs_exist(base_ref, f"origin/{branch}", repo_root=repo_root):
+        result = _merge_conflict_files(base_ref, f"origin/{branch}", repo_root=repo_root)
+    pr["main_conflict_files"] = None if result is None else list(result)
+    pr["conflicts_with_main"] = result is None or bool(result)
+    return result
+
+
 def _pr_row_branch(row: dict[str, Any]) -> str:
     return str(row.get("headRefName") or row.get("head_branch") or "").strip()
 
@@ -343,6 +430,7 @@ def predict_task_clashes(
         files = estimated_task_files(task, include_shared=False)
 
     blocked_by: list[ClashBlocker] = []
+    stale_prs: list[StalePrNote] = []
     task_paths = effective_allowed_paths(task)
 
     if occupied_files:
@@ -392,24 +480,46 @@ def predict_task_clashes(
             )
             continue
         if (
-            not skip_merge_tree
-            and clash_scan == "full"
-            and branch
-            and pr_branch
-            and git_refs_exist(f"origin/{branch}", f"origin/{pr_branch}", repo_root=repo_root)
-            and git_merge_tree_conflicts(
-                f"origin/{branch}",
-                f"origin/{pr_branch}",
-                repo_root=repo_root,
-            )
+            skip_merge_tree
+            or clash_scan != "full"
+            or not branch
+            or not pr_branch
+            or not git_refs_exist(f"origin/{branch}", f"origin/{pr_branch}", repo_root=repo_root)
         ):
+            continue
+        conflict_files = _merge_conflict_files(
+            f"origin/{branch}",
+            f"origin/{pr_branch}",
+            repo_root=repo_root,
+        )
+        if conflict_files == []:
+            continue
+        main_conflicts = pr_main_conflict_files(pr, repo_root=repo_root)
+        if main_conflicts == []:
             blocked_by.append(
                 _blocker_from_pr(
                     pr,
-                    clash_files=[],
+                    clash_files=list(conflict_files or []),
                     kind=CLASH_KIND_MERGE_TREE,
                 )
             )
+            continue
+        # The PR is stale against main, so a task-vs-PR merge-tree replays the PR's
+        # own main conflicts. Only paths the task itself changed are a real clash.
+        own_conflicts = file_overlap(list(conflict_files or []), files)
+        if own_conflicts:
+            blocked_by.append(
+                _blocker_from_pr(pr, clash_files=own_conflicts, kind=CLASH_KIND_MERGE_TREE)
+            )
+            continue
+        stale_prs.append(
+            StalePrNote(
+                pr_number=pr.get("number"),
+                branch=pr_branch,
+                title=pr.get("title"),
+                main_conflict_files=list(main_conflicts or []),
+            )
+        )
 
     return TaskDispatchReport(
         task=task,
@@ -417,6 +527,7 @@ def predict_task_clashes(
         blocked_by=blocked_by,
         estimated_files=files,
         clash_scan=clash_scan,
+        stale_prs=stale_prs,
     )
 
 
@@ -665,23 +776,71 @@ def run_local_preflight(
             repo_root=repo_root,
             skip_merge_tree=skip_merge_tree,
         )
+        detail = (
+            "ok"
+            if clash_report.dispatch_eligible
+            else "; ".join(
+                f"#{b.pr_number or '?'} {b.kind} {','.join(b.clash_files[:3])}"
+                for b in clash_report.blocked_by[:3]
+            )
+        )
+        if clash_report.stale_prs:
+            detail += "; non-blocking " + "; ".join(
+                f"#{note.pr_number or '?'} {CLASH_KIND_STALE_PR} (conflicts with main: "
+                f"{','.join(note.main_conflict_files[:3]) or 'unlisted'})"
+                for note in clash_report.stale_prs[:3]
+            )
         checks.append(
             PreflightCheck(
                 name="clash",
                 ok=clash_report.dispatch_eligible,
-                detail=(
-                    "ok"
-                    if clash_report.dispatch_eligible
-                    else "; ".join(
-                        f"#{b.pr_number or '?'} {b.kind} {','.join(b.clash_files[:3])}"
-                        for b in clash_report.blocked_by[:3]
-                    )
-                ),
+                detail=detail,
             )
         )
 
     ok = all(row.ok for row in checks)
     return PreflightReport(task_id=task.id, ok=ok, checks=checks, clash=clash_report)
+
+
+PREFLIGHT_FAILURE_HISTORY_LIMIT = 12
+
+
+def preflight_failure_entry(
+    report: dict[str, Any],
+    *,
+    run_id: str | None = None,
+    at: str | None = None,
+) -> dict[str, Any]:
+    """Compact, durable record of why a preflight failed (persisted on the task row).
+
+    Recovery reads ``checks`` / ``clash_prs`` to tell clash-only failures (healable once
+    the blocking PR closes) from pytest / ruff / path-guard failures (task's own fault).
+    """
+    failed = [row for row in list(report.get("checks") or []) if not row.get("ok")]
+    clash = report.get("clash") or {}
+    blockers = [row for row in list(clash.get("blocked_by") or []) if isinstance(row, dict)]
+    clash_prs = sorted(
+        {int(row["pr_number"]) for row in blockers if row.get("pr_number") is not None}
+    )
+    entry: dict[str, Any] = {
+        "at": at,
+        "run_id": str(run_id) if run_id else None,
+        "checks": sorted({str(row.get("name") or "") for row in failed if row.get("name")}),
+        "clash_prs": clash_prs,
+        "clash_kinds": sorted({str(row.get("kind") or "") for row in blockers if row.get("kind")}),
+        "stale_prs": sorted(
+            {
+                int(row["pr_number"])
+                for row in list(clash.get("stale_prs") or [])
+                if isinstance(row, dict) and row.get("pr_number") is not None
+            }
+        ),
+    }
+    return entry
+
+
+def is_clash_only_failure(entry: dict[str, Any]) -> bool:
+    return list(entry.get("checks") or []) == ["clash"]
 
 
 def clash_report_for_queue(
