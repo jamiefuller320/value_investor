@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 31 · Updated 2026-12-04T22:52:33.133210+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-05T00:54:34.014307+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.64
-Rationale: Research still weakens the buy: the 4 Dec evening batch is a gift-stock listicle only; Aug 10-Q pressure and Belgian, reset and dividend themes are unchanged ahead of 17 Dec Q2.
+Rationale: Research still weakens the buy: the 5 Dec batch is empty; Aug 10-Q pressure and Belgian, reset and dividend themes are unchanged ahead of 17 Dec Q2.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance
 
 ## Weekly updates
@@ -161,5 +161,10 @@ Aug-2026 10-Q pressure and Belgian duty/VAT, franchise-reset and frozen-dividend
 
 ### 2026-12-04T22:52:33.133210+00:00
 Since the 18:31 refresh, the batch is thin: one generic gift-stock listicle only—no new SEC filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-05T00:54:34.014307+00:00
+News batch since the 4 Dec evening refresh is empty; no new SEC filings in the supplied set.  
 Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.

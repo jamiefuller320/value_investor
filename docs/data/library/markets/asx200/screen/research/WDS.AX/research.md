@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 3 · Updated 2026-12-04T23:05:40.097793+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-05T01:08:58.479196+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Research weakens the buy case: FY25 FCF is −$0.8bn after ~$8.0bn capex while ~$2.0bn dividends and ~$6.3bn net debt leave thin cover despite $7.2bn operating cash flow.
+Rationale: Research weakens the buy case: FY25 FCF is −$0.8bn after heavy capex while ~$2.0bn dividends and ~$6.3bn net debt leave thin cover despite $7.2bn operating cash flow.
 RiskTags: cyclical, leverage
 
 ## Weekly updates
@@ -22,4 +22,9 @@ Screen cash inputs unchanged: FY25 OCF $7.2bn and Yahoo FCF −$0.8bn; quarterly
 ### 2026-12-04T23:05:40.097793+00:00
 23:04 news batch since 18:44 is only a Citiwarrants WDS mini-long listing—no Woodside disclosure.  
 Screen cash inputs unchanged: FY25 OCF $7.2bn and FCF −$0.8bn; quarterly cash flow series still empty.  
+No material change to filing evidence or fundamentals since the prior caution overlay.
+
+### 2026-12-05T01:08:58.479196+00:00
+01:08 news batch since 23:05 has no new articles; no Woodside disclosures in the refresh window.  
+Screen cash inputs unchanged: FY25 OCF $7.2bn and FCF −$0.8bn; Yahoo quarterly cash flow still empty.  
 No material change to filing evidence or fundamentals since the prior caution overlay.

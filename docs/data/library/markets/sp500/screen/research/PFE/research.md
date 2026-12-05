@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 32 · Updated 2026-12-04T22:47:05.148473+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T00:48:35.084972+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Press adds Prevnar competitive support and LITFULO filing noise, but patent-cliff and dividend–FCF warnings with unchanged Q3 impairments and LNP litigation still weaken the screen buy case.
+Rationale: No new issuer filings since Q3; patent-cliff, dividend–FCF strain and LNP litigation still outweigh press-only Prevnar/LITFULO noise and weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -163,4 +163,9 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation is unc
 ### 2026-12-04T22:47:05.148473+00:00
 No material change since the 18:25 refresh.  
 The 22:46 news batch is empty; no Pfizer-specific fundamental news.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-05T00:48:35.084972+00:00
+No material change since the 4 Dec refresh.  
+The 5 Dec news batch has only a BioNTech/Bristol Myers sector article; no Pfizer-specific fundamental news.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.

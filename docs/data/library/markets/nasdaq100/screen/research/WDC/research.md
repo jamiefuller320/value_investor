@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 32 · Updated 2026-12-04T22:54:04.819585+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T00:56:11.186558+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.66
-Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; peer-only SanDisk press adds NAND competition/cycle colour—partly confirms buy on cash flow, structural risks unresolved.
+Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; thin press cites a ~4.3% dip only—partly confirms buy on cash flow, structural risks unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -166,5 +166,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-04T22:54:04.819585+00:00
 The post-18:33 batch is peer-only: two Yahoo SanDisk pieces (Goldman target cut, Japan competition, strong yearly rally review); no WDC-specific items in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-05T00:56:11.186558+00:00
+The post-22:54 batch adds one thin MarketBeat piece citing WDC down about 4.3%; the supplied summary does not add fresh fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

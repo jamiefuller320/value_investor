@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 32 · Updated 2026-12-04T22:16:45.003292+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T00:31:16.055828+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Empty 4 Dec news batch; raised FY2026 EPS outlook still partly supports buy, but Morgan Stanley whey/competition risks and unverified TTM FCF leave research only modestly aligned with the screen.
+Rationale: Empty 5 Dec news batch; raised FY2026 EPS outlook still partly supports buy, but Morgan Stanley whey/competition risks and unverified TTM FCF leave research only modestly aligned with the screen.
 RiskTags: leverage, accounting, pension, competitive
 
 ## Weekly updates
@@ -165,3 +165,9 @@ FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged; Yahoo quarterly cash
 Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.
 
 ### 2026-12-04T22:16:45.003292+00:00
+
+
+### 2026-12-05T00:31:16.055828+00:00
+No new articles in the 5 Dec news batch since the 4 Dec refresh.  
+FY2025 screen OCF ($368.5m) and FCF (~$284m) unchanged; Yahoo quarterly cashflow still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.

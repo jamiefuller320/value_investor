@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 6 · Updated 2026-12-04T22:45:36.777424+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-05T00:46:48.026954+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.49
-Rationale: Filed FCF ~$97B still supports the screen, but evening press on a missed 10-Q deadline, CEO conduct probes and a sharp sell-off further weakens the strong-buy case; delay unconfirmed in the SEC pack.
+Confidence: 0.52
+Rationale: Filed FCF ~$97B still supports the screen, but press on material weaknesses, a 10-Q extension and Huang testimony gaps further weakens strong buy; the Friday SEC notice is not in the pack.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting
 
 ## Weekly updates
@@ -38,3 +38,8 @@ No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existin
 Evening batch adds press that Nvidia missed a 10-Q deadline, citing reported CEO and ex-sales conduct probes alongside ~7% share weakness and manager scepticism on Huang.  
 No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existing file set.  
 Governance and accounting overhang deepens; quantitative screen signal unchanged at strong buy.
+
+### 2026-12-05T00:46:48.026954+00:00
+Overnight press cites a Friday SEC notice that Nvidia will file its Oct-25 quarter report within the five-day extension, with reported material weaknesses holding up the 10-Q.  
+Coverage also highlights Huang’s repeated ‘I do not recall’ answers in House spy-probe testimony and lawmakers’ ‘willful blindness’ framing.  
+No new 10-Q body in the supplied SEC pack; OCF/FCF remain ~$103B/~$97B on the existing file set.

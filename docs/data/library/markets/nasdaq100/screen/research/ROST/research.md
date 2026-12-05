@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 2 · Updated 2026-12-04T22:49:20.257363+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-05T00:51:31.783621+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 8-K shows sustained comps and raised FY26 EPS, modestly confirming the buy screen, but ~$0.60 IEEPA YTD boost and valuation commentary still limit conviction.
+Rationale: No new inputs this week; the on-file Q3 8-K still modestly confirms the buy screen, while IEEPA-related EPS lift and cyclical risks limit conviction.
 RiskTags: cyclical, competitive, leverage, regulatory
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: cyclical, competitive, leverage, regulatory
 19 Nov FY26 Q3 8-K: sales +12%, comps +8%, EPS $1.91 beat guidance; FY26 EPS outlook raised to $8.75–$8.84 (includes ~$0.60 Q2 IEEPA refunds per filing).
 Latest 10-Q remains Q2 (Aug 2026); the 4 Dec news batch is mostly forecasts and valuation commentary, with no new SEC bodies since the Oct memo.
 Peer off-price earnings moved sentiment; tariff, cyclical and competitive risks in filings are unchanged.
+
+### 2026-12-05T00:51:31.783621+00:00
+No material change: the 5 Dec news batch since the 4 Dec refresh contains no new articles.  
+Latest on-file SEC evidence remains the 19 Nov FY26 Q3 8-K; filings index re-fetched 5 Dec without new bodies (latest 10-Q still Aug 2026).  
+Prior cyclical, competitive, leverage and tariff/regulatory themes in the corpus are unchanged.
