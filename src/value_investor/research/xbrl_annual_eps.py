@@ -1320,6 +1320,14 @@ def summarize_eps_coverage(targets: Iterable[EpsTarget]) -> dict[str, Any]:
                 "latest_year": latest.get("latest_year"),
                 "eps_source": latest.get("source"),
                 "xbrl_status": source.get("status"),
+                "xbrl_newest_filing": next(
+                    (
+                        f.get("period_end")
+                        for f in source.get("filings") or []
+                        if isinstance(f, dict) and f.get("period_end")
+                    ),
+                    None,
+                ),
                 "xbrl_rows": len(fills),
                 "carried_rows": len(carried),
             }
@@ -1367,6 +1375,7 @@ def ops_findings_from_eps_coverage(summary: dict[str, Any]) -> list[dict[str, An
         listed = ", ".join(
             f"{r['ticker']} FY{r.get('latest_year')} ({r['tier']}"
             + (f", xbrl {r['xbrl_status']}" if r.get("xbrl_status") else "")
+            + (f" newest {r['xbrl_newest_filing']}" if r.get("xbrl_newest_filing") else "")
             + ")"
             for r in missing[:OPS_MISSING_LIST_LIMIT]
         )
