@@ -5983,7 +5983,9 @@
           "universe": "library",
           "critical_path_blocker": "unmeasured"
         },
-        "compile_reason": "gaps_remain_without_refetch"
+        "compile_reason": "gaps_remain_without_refetch",
+        "resolution": "already_done",
+        "resolution_note": "igc-20261126-04 was unmeasured (no allowlist, refetch 0/0). PR 1490 seeded the SGX FY2025 annual report and 1H2026 interim statements; both bodies are on the sti index (fetched 2026-11-30). The only row without a body is a Simply Wall St forecast page. No further fetch change."
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for 5E2.SI",
@@ -6011,10 +6013,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_at": "2026-11-30T12:34:48.764126+00:00",
-      "parked_policy": "reburn_loop"
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "already done: igc-20261126-04 was unmeasured (0 filings, no allowlist, refetch 0/0). PR 1490 (merged 2026-11-28) allowlisted Seatrium SGX FY2025 annual report and 1H2026 interim financial statements. The sti index fetched 2026-11-30 has both bodies (annual ~78k chars, interim ~63k chars). eng-20261127-02 was cancelled the same day as already allowlisted. The only indexed row without a body is a Simply Wall St forecast page, which is not a statutory filing to fetch. The generic thin-body floor still counts two bodies as short of three; that is not a missing source from this pin.",
+      "cancelled_at": "2026-12-05T18:57:56+00:00",
+      "cancelled_policy": "already_done"
     },
     {
       "id": "eng-20261130-01",
