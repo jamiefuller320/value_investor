@@ -284,6 +284,19 @@ def test_strip_and_reapply_replaces_old_fill():
     assert xe.FILL_KEY not in stripped
 
 
+def test_years_missing_eps_only_checks_newest_three_years():
+    financials = _financials(
+        {
+            "2025": {"Total Revenue": 1.0},
+            "2024": {"Total Revenue": 1.0, "Diluted EPS": 0.1},
+            "2023": {"Total Revenue": 1.0},
+            "2022": {"Total Revenue": 1.0},
+            "2021": {"Total Revenue": None},
+        }
+    )
+    assert xe.years_missing_eps(financials) == ["2025", "2023"]
+
+
 def test_statement_fetch_rewrite_keeps_xbrl_fill_labelled_as_xbrl(tmp_path: Path):
     from value_investor.ftse_statement_fetch import StatementFetch, write_fetched_statement
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T19:31:35+00:00",
+  "updated_at": "2026-12-05T00:29:10+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18459,6 +18459,41 @@
       "added_at": "2026-12-02T18:55:33+00:00",
       "updated_at": "2026-12-02T19:20:54+00:00",
       "status_note": "Superseded by period-1 paper tracking (owner, 2026-12-02): positions held at the reset keep their real demo entry fills and close on paper at the book's exit price, so period 1 completes without seeded buys that would blur execution stats."
+    },
+    {
+      "id": "N283",
+      "category": "not_now",
+      "section": "ops",
+      "title": "SEC companyfacts backfill unscheduled since library maintenance moved to hunt slices",
+      "summary": "backfill_us_markets_sec_companyfacts runs only inside run_library_ingest_maintenance (ftse-library ingest-maintenance), which no workflow calls since 9e521a27177 (2026-11-19, per-name hunt slices). sp500 sec_companyfacts.json fetched_at stops at 2026-11-26, so US memo FCF sources age past the 30-day refresh window. Wire it as a step like the XBRL EPS pass in library-ingest-maintenance.yml.",
+      "revisit_when": "After the XBRL annual EPS PR merges, or when US memo sec_companyfacts.json ages exceed 30 days on buy-tier names",
+      "tags": [
+        "sec",
+        "companyfacts",
+        "automation",
+        "wiring",
+        "us"
+      ],
+      "status": "open",
+      "source": "xbrl-annual-eps-source PR (cursor/xbrl-annual-eps-source-5ced)",
+      "added_at": "2026-12-05T00:29:10+00:00"
+    },
+    {
+      "id": "L739",
+      "category": "later",
+      "section": "research",
+      "title": "Compare XBRL-filled EPS with vendor EPS once Yahoo returns non-US rows",
+      "summary": "When Yahoo resumes annual EPS for non-US listings, vendor values replace filled_from_xbrl rows. Log tagged-vs-vendor and derived-vs-vendor differences per name to measure the derived basis (balance-sheet year-end shares) error before relying on it in fair value.",
+      "revisit_when": "Yahoo returns Basic EPS for London names again, or 20+ derived XBRL rows exist on holdings / buy tier",
+      "tags": [
+        "xbrl",
+        "eps",
+        "vendor",
+        "observe"
+      ],
+      "status": "open",
+      "source": "xbrl-annual-eps-source PR (cursor/xbrl-annual-eps-source-5ced)",
+      "added_at": "2026-12-05T00:29:10+00:00"
     }
   ],
   "fragments": [

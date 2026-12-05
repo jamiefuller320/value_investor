@@ -48,6 +48,8 @@ Runbook: docs/ops/xbrl-annual-eps.md.
 from __future__ import annotations
 
 import argparse
+import gzip
+import http.client
 import json
 import logging
 import math
@@ -135,6 +137,8 @@ REQUEST_SLEEP_S = 1.0
 FILINGS_PAGE_SIZE = 8
 MAX_FILINGS_KEPT = 6
 DEFAULT_MAX_DOWNLOADS_PER_TICKER = 2
+# Fetch for the newest fiscal years only; two filings cover three years.
+NEEDED_RECENT_YEARS = 3
 FILINGS_RECHECK_DAYS = 7
 MISSING_YEAR_RECHECK_DAYS = 1
 UNRESOLVED_RECHECK_DAYS = 14
@@ -628,20 +632,22 @@ def apply_xbrl_eps_fills(
     return base
 
 
-def years_missing_eps(financials: Any) -> list[str]:
-    """Fiscal years (newest first) with no vendor or carried-forward EPS row.
+def years_missing_eps(financials: Any, *, recent: int = NEEDED_RECENT_YEARS) -> list[str]:
+    """Newest ``recent`` fiscal years (newest first) with no vendor or carried EPS.
 
     XBRL fills do not count, so a derived value is upgraded once a tagged one is
     available. Years with no figures at all are ignored.
     """
     rows = _statement(strip_xbrl_fills(financials))
-    out: list[str] = []
-    for year, row in rows.items():
-        if not isinstance(row, dict) or not any(_usable(v) for v in row.values()):
-            continue
-        if not any(_usable(row.get(label)) for label in EPS_LABELS):
-            out.append(str(year))
-    return sorted(out, key=lambda y: -_year_sort(y))
+    years = sorted(
+        (
+            str(year)
+            for year, row in rows.items()
+            if isinstance(row, dict) and any(_usable(v) for v in row.values())
+        ),
+        key=lambda y: -_year_sort(y),
+    )[: max(0, int(recent))]
+    return [y for y in years if not any(_usable(rows[y].get(label)) for label in EPS_LABELS)]
 
 
 def reapply_from_source(sources_dir: Path) -> dict[str, Any]:
@@ -677,6 +683,65 @@ class _Throttle:
         self._last = time.monotonic()
 
 
+class _KeepAliveGet:
+    """GET over one reused HTTPS connection to filings.xbrl.org.
+
+    The server's TLS handshake often takes 10-15 s while responses are fast, so a
+    new connection per request (urllib) dominates the run. Other hosts (GLEIF) go
+    through the shared ``filings._http_get``.
+    """
+
+    def __init__(self, host: str = "filings.xbrl.org") -> None:
+        self.host = host
+        self.conn: http.client.HTTPSConnection | None = None
+
+    def close(self) -> None:
+        if self.conn is not None:
+            self.conn.close()
+        self.conn = None
+
+    def __call__(
+        self, url: str, *, headers: dict[str, str] | None = None, timeout: int = 30
+    ) -> bytes:
+        from value_investor.research.filings import USER_AGENT, _http_get
+
+        parts = urllib.parse.urlsplit(url)
+        if parts.hostname != self.host or parts.scheme != "https":
+            return _http_get(url, headers=headers, timeout=timeout)
+        path = parts.path + (f"?{parts.query}" if parts.query else "")
+        request_headers = {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip", **(headers or {})}
+        for attempt in (0, 1):
+            if self.conn is None:
+                self.conn = http.client.HTTPSConnection(self.host, timeout=timeout)
+            elif self.conn.sock is not None:
+                self.conn.sock.settimeout(timeout)
+            try:
+                self.conn.request("GET", path, headers=request_headers)
+                response = self.conn.getresponse()
+                data = response.read()
+            except TimeoutError:
+                self.close()
+                raise
+            except (http.client.HTTPException, ConnectionError):
+                # A kept-alive socket the server already closed: reconnect once.
+                self.close()
+                if attempt:
+                    raise
+                continue
+            if (response.getheader("Connection") or "").lower() == "close":
+                self.close()
+            if response.status >= 400:
+                raise urllib.error.HTTPError(
+                    url, response.status, response.reason, response.headers, None
+                )
+            if (response.getheader("Content-Encoding") or "").lower() == "gzip" or data[
+                :2
+            ] == b"\x1f\x8b":
+                data = gzip.decompress(data)
+            return data
+        raise ConnectionError(url)
+
+
 @dataclass
 class XbrlClient:
     """filings.xbrl.org access with one throttle and fail-soft JSON reads."""
@@ -689,9 +754,7 @@ class XbrlClient:
 
     def _getter(self) -> HttpGet:
         if self.http_get is None:
-            from value_investor.research.filings import _http_get
-
-            self.http_get = _http_get
+            self.http_get = _KeepAliveGet()
         return self.http_get
 
     def get_json(self, url: str, *, timeout: int) -> Any:
