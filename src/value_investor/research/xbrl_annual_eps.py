@@ -73,6 +73,8 @@ FILINGS_BASE = "https://filings.xbrl.org"
 SOURCE_FILENAME = "xbrl_annual_eps.json"
 FINANCIALS_FILENAME = "financials_annual.json"
 SCHEMA_VERSION = 1
+# Bump when extraction rules change so cached extracts covering a needed year are re-read.
+EXTRACT_VERSION = 2
 SOURCE_NAME = "filings_xbrl_org"
 
 FILL_KEY = "filled_from_xbrl"
@@ -125,6 +127,14 @@ PER_SHARE_FIELDS = frozenset({"basic_eps", "diluted_eps"})
 SHARE_FIELDS = frozenset({"basic_shares", "diluted_shares"})
 # concept, entity, period, unit — anything more is a segment / member breakdown.
 PLAIN_DIMENSIONS = frozenset({"concept", "entity", "period", "unit"})
+MEMBER_RANK_OFFSET = 100
+_REPORTED_MEMBER_RE = re.compile(r"reported|statutory")
+_EXCLUDED_MEMBER_RE = re.compile(
+    r"adjust|underlying|before|exclud|alternative|proforma|pro_forma|continuing|discontinu|segment"
+)
+# EPS / implied EPS (profit ÷ shares): ~1 in major units, ~100 when tagged in pence.
+MAJOR_UNIT_RATIO = (0.5, 2.0)
+MINOR_UNIT_RATIO = (50.0, 200.0)
 
 # Annual duration window (52/53-week years included).
 MIN_ANNUAL_DAYS = 340
@@ -298,7 +308,9 @@ def _unit_currency(unit: str) -> tuple[str | None, float]:
 def extract_annual_facts(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Per fiscal year (period-end year): EPS, weighted shares and owners' profit.
 
-    Uses only facts with no extra dimensions and an annual duration. Fields are
+    Uses facts with no extra dimensions and an annual duration; a fact with one
+    extra dimension whose member is the reported / statutory measure (Vistry
+    FY2025) is used only when no plain fact exists. Fields are
     ``basic_eps`` / ``diluted_eps`` (currency units per share), ``basic_shares`` /
     ``diluted_shares``, ``profit_ordinary`` / ``profit_attributable``, plus ``currency``,
     ``period_start``, ``period_end`` and ``concepts`` (field → concept used).
@@ -316,8 +328,16 @@ def extract_annual_facts(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
         if not isinstance(fact, dict):
             continue
         dims = fact.get("dimensions")
-        if not isinstance(dims, dict) or set(dims) != PLAIN_DIMENSIONS:
+        if not isinstance(dims, dict) or not PLAIN_DIMENSIONS <= set(dims):
             continue
+        extra = set(dims) - PLAIN_DIMENSIONS
+        member = ""
+        if extra:
+            if len(extra) != 1:
+                continue
+            member = str(dims[next(iter(extra))])
+            if not _reported_member(member):
+                continue
         concept = str(dims.get("concept") or "")
         hits = wanted.get(concept)
         if not hits:
@@ -331,7 +351,8 @@ def extract_annual_facts(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
         raw_value = _num(fact.get("value"))
         if raw_value is None:
             continue
-        for fld, rank in hits:
+        for fld, base_rank in hits:
+            rank = base_rank + (MEMBER_RANK_OFFSET if member else 0)
             value = raw_value
             currency: str | None = None
             if fld not in SHARE_FIELDS:
@@ -342,7 +363,8 @@ def extract_annual_facts(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
             key = (str(end.year), fld)
             prior = best.get(key)
             if prior is None or rank < prior[0]:
-                best[key] = (rank, value, concept, currency, start, end)
+                label = f"{concept}|{member}" if member else concept
+                best[key] = (rank, value, label, currency, start, end)
 
     years: dict[str, dict[str, Any]] = {}
     for (year, fld), (_rank, value, concept, currency, start, end) in best.items():
@@ -356,6 +378,12 @@ def extract_annual_facts(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
         row.setdefault("period_start", start.isoformat())
         row.setdefault("period_end", end.isoformat())
     return dict(sorted(years.items(), key=lambda item: -_year_sort(item[0])))
+
+
+def _reported_member(member: str) -> bool:
+    """True for a member naming the reported / statutory total, not an adjusted view."""
+    name = member.rsplit(":", 1)[-1].lower()
+    return bool(_REPORTED_MEMBER_RE.search(name)) and not _EXCLUDED_MEMBER_RE.search(name)
 
 
 def _filing_row(item: dict[str, Any]) -> dict[str, Any] | None:
@@ -502,6 +530,45 @@ def _net_income_mismatch(vendor_row: dict[str, Any], xbrl_row: dict[str, Any]) -
     return not NET_INCOME_RATIO_MIN <= ratio <= NET_INCOME_RATIO_MAX
 
 
+def _implied_eps(row: dict[str, Any], balance_row: dict[str, Any]) -> float | None:
+    income = _net_income(row)
+    shares = _num(balance_row.get(BALANCE_SHARES_LABEL))
+    if income is None or income == 0 or shares is None or shares <= 0:
+        return None
+    return income / shares
+
+
+def _unit_class(value: float | None, implied: float | None) -> str | None:
+    """``major`` (currency units per share), ``minor`` (pence-like ×100) or None."""
+    if value is None or value == 0 or implied is None:
+        return None
+    ratio = value / implied
+    if MAJOR_UNIT_RATIO[0] <= ratio <= MAJOR_UNIT_RATIO[1]:
+        return "major"
+    if MINOR_UNIT_RATIO[0] <= ratio <= MINOR_UNIT_RATIO[1]:
+        return "minor"
+    return None
+
+
+def _vendor_unit_class(rows: dict[str, Any], balance: dict[str, Any]) -> str | None:
+    """Majority unit class of the vendor EPS rows on this file."""
+    counts = {"major": 0, "minor": 0}
+    for year, row in rows.items():
+        if not isinstance(row, dict):
+            continue
+        balance_row = balance.get(year) if isinstance(balance.get(year), dict) else {}
+        implied = _implied_eps(row, balance_row)
+        for label in EPS_LABELS:
+            cls = _unit_class(_num(row.get(label)), implied)
+            if cls:
+                counts[cls] += 1
+    if counts["minor"] > counts["major"]:
+        return "minor"
+    if counts["major"]:
+        return "major"
+    return None
+
+
 def _reporting_currency(financials: dict[str, Any]) -> str | None:
     for key in REPORTING_CURRENCY_KEYS:
         value = str(financials.get(key) or "").strip().upper()
@@ -575,6 +642,9 @@ def apply_xbrl_eps_fills(
     balance = _statement(base, BALANCE_SHEET)
     reporting = _reporting_currency(base)
     copied = {year: dict(row) if isinstance(row, dict) else row for year, row in rows.items()}
+    # Some filers tag pence under a GBP unit, and Yahoo follows the filing for some
+    # names (Vistry 22.0 for 22p). Fills match the file's own vendor scale.
+    target_units = _vendor_unit_class(copied, balance) or "major"
     entries: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     for year, row in copied.items():
@@ -602,15 +672,23 @@ def apply_xbrl_eps_fills(
             continue
         balance_row = balance.get(str(year)) if isinstance(balance.get(str(year)), dict) else {}
         fills = xbrl_fill_values(xbrl_row, balance_row)
+        implied = _implied_eps(row, balance_row)
         for label in missing:
             fill = fills.get(label)
             if fill is None:
                 continue
-            row[label] = fill["value"]
+            value = fill["value"]
+            factor = 1.0
+            if label in EPS_LABELS:
+                found = _unit_class(value, implied)
+                if found and found != target_units:
+                    factor = 100.0 if target_units == "minor" else 0.01
+                    value = round(value * factor, 6)
+            row[label] = value
             entry = {
                 "year": str(year),
                 "label": label,
-                "value": fill["value"],
+                "value": value,
                 "basis": fill["basis"],
                 "concept": fill.get("concept"),
                 "currency": currency,
@@ -621,6 +699,9 @@ def apply_xbrl_eps_fills(
             for extra in ("derived_basis", "profit", "shares"):
                 if extra in fill:
                     entry[extra] = fill[extra]
+            if factor != 1.0:
+                entry["xbrl_value"] = fill["value"]
+                entry["scaled_to_vendor_units"] = factor
             entries.append(entry)
     order = {label: i for i, label in enumerate(FILL_LABELS)}
     if entries:
@@ -995,7 +1076,7 @@ def refresh_xbrl_annual_eps(
     for row in listed[:MAX_FILINGS_KEPT]:
         merged = dict(row)
         prior = known.get(row["fxo_id"]) or {}
-        for key in ("years", "extracted_at", "annual_facts"):
+        for key in ("years", "extracted_at", "annual_facts", "extract_version"):
             if key in prior:
                 merged[key] = prior[key]
         merged_filings.append(merged)
@@ -1005,7 +1086,8 @@ def refresh_xbrl_annual_eps(
     for filing in merged_filings:
         if downloads >= max(0, int(max_downloads)) or not still:
             break
-        if "years" in filing or not _filing_covers(filing, still):
+        current = filing.get("extract_version") == EXTRACT_VERSION and "years" in filing
+        if current or not _filing_covers(filing, still):
             continue
         payload = client.filing_json(filing["json_url"])
         downloads += 1
@@ -1015,6 +1097,7 @@ def refresh_xbrl_annual_eps(
         filing["years"] = years
         filing["extracted_at"] = now.isoformat()
         filing["annual_facts"] = bool(years)
+        filing["extract_version"] = EXTRACT_VERSION
         still -= set(years)
     annual = merge_annual_view(merged_filings)
     out.update(

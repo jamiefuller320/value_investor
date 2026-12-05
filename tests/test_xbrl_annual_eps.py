@@ -113,6 +113,27 @@ def test_extract_scales_pence_and_skips_interim_and_instants():
     assert row["basic_shares"] == 1000
 
 
+def test_extract_reported_member_only_when_no_plain_fact():
+    axis = {"vistry:IncomeAxis": "vistry:Reportedmeasuresmember"}
+    adjusted = {"vistry:IncomeAxis": "vistry:AdjustedReportedMember"}
+    fy25 = "2025-01-01T00:00:00/2026-01-01T00:00:00"
+    fy24 = "2024-01-01T00:00:00/2025-01-01T00:00:00"
+    unit = "iso4217:GBP/xbrli:shares"
+    payload = {
+        "facts": {
+            "a": _fact("ifrs-full:BasicEarningsLossPerShare", fy25, "0.422", unit, **axis),
+            "b": _fact("ifrs-full:DilutedEarningsLossPerShare", fy25, "0.9", unit, **adjusted),
+            "c": _fact("ifrs-full:BasicEarningsLossPerShare", fy24, "0.30", unit, **axis),
+            "d": _fact("ifrs-full:BasicEarningsLossPerShare", fy24, "0.22", unit),
+        }
+    }
+    years = xe.extract_annual_facts(payload)
+    assert years["2025"]["basic_eps"] == pytest.approx(0.422)
+    assert years["2025"]["concepts"]["basic_eps"].endswith("|vistry:Reportedmeasuresmember")
+    assert "diluted_eps" not in years["2025"]
+    assert years["2024"]["basic_eps"] == pytest.approx(0.22)
+
+
 def test_one_filing_per_period_keeps_newest_added():
     rows = xe.one_filing_per_period(
         [
@@ -263,6 +284,39 @@ def test_apply_skips_year_on_net_income_or_currency_mismatch():
         financials, _source({"2025": {"basic_eps": 1.0, "currency": "GBP"}})
     )
     assert out[xe.SKIP_KEY][0]["reason"] == "currency_mismatch"
+
+
+def test_apply_scales_fill_to_vendor_minor_units():
+    # Vistry: Yahoo history 22.0 (pence) for 2024; FY2025 filing tags 0.422 GBP.
+    financials = _financials(
+        {
+            "2025": {"Net Income Common Stockholders": 138e6},
+            "2024": {"Net Income Common Stockholders": 74.5e6, "Basic EPS": 22.0},
+        },
+        balance={
+            "2025": {"Ordinary Shares Number": 320e6},
+            "2024": {"Ordinary Shares Number": 331e6},
+        },
+    )
+    out = xe.apply_xbrl_eps_fills(
+        financials, _source({"2025": {"basic_eps": 0.422, "currency": "GBP"}})
+    )
+    assert out["income_statement"]["2025"]["Basic EPS"] == pytest.approx(42.2)
+    (entry,) = out[xe.FILL_KEY]
+    assert entry["xbrl_value"] == 0.422
+    assert entry["scaled_to_vendor_units"] == 100.0
+
+
+def test_apply_scales_pence_tagged_fill_to_major_without_vendor_history():
+    financials = _financials(
+        {"2024": {"Net Income Common Stockholders": 74.5e6}},
+        balance={"2024": {"Ordinary Shares Number": 331e6}},
+    )
+    out = xe.apply_xbrl_eps_fills(
+        financials, _source({"2024": {"basic_eps": 22.0, "currency": "GBP"}})
+    )
+    assert out["income_statement"]["2024"]["Basic EPS"] == pytest.approx(0.22)
+    assert out[xe.FILL_KEY][0]["scaled_to_vendor_units"] == 0.01
 
 
 def test_strip_and_reapply_replaces_old_fill():

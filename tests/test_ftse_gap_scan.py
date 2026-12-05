@@ -534,8 +534,14 @@ def test_jemi_and_fcss_have_a_pe_and_neither_discount_nor_premium():
 
 def test_screen_pe_beside_a_revenue_year_with_no_eps_line():
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
+    lancashire = json.loads(
+        (ROOT / "docs" / "data" / "research" / "LRE.L" / "sources" / STATEMENT_NAME).read_text()
+    )
+    assert rows["LRE.L"].diluted_eps == pytest.approx(1.17)
+    assert {(entry["year"], entry["label"]) for entry in lancashire["filled_from_xbrl"]} >= {
+        ("2025", "Diluted EPS")
+    }
     expected = {
-        "LRE.L": ("2025", 1_883_400_000.0, 293_400_000.0),
         "LWDB.L": ("2025", 366_003_000.0, 304_670_000.0),
         "INPP.L": ("2025", 267_760_000.0, 263_704_000.0),
         "JEDT.L": ("2026", 114_629_000.0, 112_129_000.0),

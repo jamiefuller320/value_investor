@@ -50,8 +50,14 @@ Module `src/value_investor/research/xbrl_annual_eps.py`, CLI `ftse-xbrl-eps`.
    `ProfitLossAttributableToOwnersOfParent`. The fiscal-year label is the
    period-end year (xBRL-JSON ends are exclusive at midnight, so
    `2026-03-01T00:00:00` is FY ending 28 Feb 2026, label `2026`, matching
-   Yahoo). Only the small per-year extract is stored, in
-   `sources/xbrl_annual_eps.json`; the full JSON is not kept.
+   Yahoo). When a filing tags a concept only under a single
+   "reported / statutory" member (Vistry FY2025 tags EPS only under
+   `Reportedmeasuresmember`), that fact is used as a fallback and the member
+   is recorded in `concept` (`…|vistrygroupplc:Reportedmeasuresmember`);
+   adjusted / underlying / segment members are never used. Only the small
+   per-year extract is stored, in `sources/xbrl_annual_eps.json`; the full
+   JSON is not kept. `extract_version` in the extract forces a re-read when
+   the extraction rules change.
 6. **Fill.** `apply_xbrl_eps_fills` fills a row only when it is absent, null or
    NaN after vendor carry-forward, and only for fiscal years the file already
    has. Vendor values always win. Each fill is listed under `filled_from_xbrl`
@@ -73,6 +79,15 @@ Harbour FY2025 `-0.15` USD). ESEF facts use the same unit
 (`operating_decline_gate.EPS_LABELS`, `strategy_book_fair_value.SHARE_LABELS`,
 `scoring/fcf.py`, `ftse_pound_cap`, `financials.py`) are unchanged. A filing
 that tags EPS in pence (`GBX`) is divided by 100.
+
+Some UK filers tag pence values under a `GBP` unit (Vistry FY2024 tags basic
+EPS `22.0` "GBP"). Each value is classified against an implied EPS (Yahoo net
+income ÷ balance-sheet `Ordinary Shares Number`): ratio 0.5–2 is major units,
+50–200 is minor units. Fills are scaled to the file's own vendor convention
+(major when the file has no vendor EPS to judge by). A scaled fill keeps the
+filed number in `xbrl_value` and sets `scaled_to_vendor_units`. A value that
+fits neither class (for example Anglo-Eastern, where Yahoo's share count is
+10× too high) is written as filed.
 
 ### Cross-checks
 
