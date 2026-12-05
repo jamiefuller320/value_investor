@@ -2147,3 +2147,41 @@ def test_check_strategy_book_us_rehearsal_reports_blocks_and_deletion_clock(tmp_
     store.write_text(json.dumps(payload), encoding="utf-8")
     titles = {finding.title for finding in check_strategy_book_us_rehearsal(repo_root=tmp_path)}
     assert rehearsal.TITLE_DELETION_DUE not in titles
+
+
+def test_check_stale_open_prs_warns_on_pr_conflicting_with_main():
+    from value_investor.ops_monitor import check_stale_open_prs
+    from value_investor.project_traffic import STALE_OPEN_PR_FINDING_TITLE
+
+    open_prs = [
+        {
+            "number": 1527,
+            "headRefName": "cursor/spike-lab-results-5ced",
+            "title": "Spike lab results",
+            "mergeable": "CONFLICTING",
+        },
+        {"number": 1530, "headRefName": "cursor/other-5ced", "mergeable_state": "clean"},
+        {"number": 1531, "headRefName": "cursor/eng-20261205-01-1de3", "mergeable_state": "dirty"},
+    ]
+    findings = check_stale_open_prs(open_prs=open_prs)
+    assert len(findings) == 1
+    finding = findings[0]
+    assert finding.title == STALE_OPEN_PR_FINDING_TITLE
+    assert finding.severity == "warn"
+    assert finding.category == "engineering"
+    assert finding.auto_fixable is False
+    assert "#1527 cursor/spike-lab-results-5ced" in finding.summary
+    assert "#1531" in finding.summary
+    assert "#1530" not in finding.summary
+
+
+def test_check_stale_open_prs_quiet_when_all_mergeable():
+    from value_investor.ops_monitor import check_stale_open_prs
+
+    assert check_stale_open_prs(open_prs=[]) == []
+    assert (
+        check_stale_open_prs(
+            open_prs=[{"number": 1, "headRefName": "cursor/a-5ced", "mergeable": "MERGEABLE"}]
+        )
+        == []
+    )
