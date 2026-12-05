@@ -334,7 +334,7 @@ def test_strip_and_reapply_replaces_old_fill():
     assert tagged["income_statement"]["2025"]["Basic EPS"] == 0.55
     assert [e["basis"] for e in tagged[xe.FILL_KEY]] == [xe.BASIS_TAGGED]
     stripped = xe.strip_xbrl_fills(tagged)
-    assert stripped["income_statement"]["2025"]["Basic EPS"] is None
+    assert stripped["income_statement"]["2025"] == {"Total Revenue": 1.0}
     assert xe.FILL_KEY not in stripped
 
 

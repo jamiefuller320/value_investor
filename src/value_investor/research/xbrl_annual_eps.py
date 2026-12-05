@@ -498,8 +498,8 @@ def strip_xbrl_fills(payload: Any) -> dict[str, Any]:
             continue
         row = copied.get(str(entry.get("year") or ""))
         label = str(entry.get("label") or "")
-        if isinstance(row, dict) and label in row:
-            row[label] = None
+        if isinstance(row, dict):
+            row.pop(label, None)
     out[STATEMENT] = copied
     return out
 
