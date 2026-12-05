@@ -2342,7 +2342,9 @@
         "narrow_scope_mode": "cohesion_bypass",
         "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
         "narrow_parent_title": "Sector override map for non-screen GICS cases (e.g. plantation/agriculture off Consumer Defensive)",
-        "narrow_cohesion_bypass": true
+        "narrow_cohesion_bypass": true,
+        "resolution": "already_implemented",
+        "resolution_note": "Plantation and agriculture issuers labelled Consumer Defensive already map to Agriculture/Commodities. AEP.L is on the ticker map; plantation and palm-oil names remap by rule. PR 1477 persisted scoring_sector and peer_group_override. No new map."
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -2365,10 +2367,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 5 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_at": "2026-12-02T11:08:47.947231+00:00",
-      "parked_policy": "reburn_loop"
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "already covered: TICKER_SECTOR_OVERRIDES maps AEP.L to Agriculture/Commodities, and resolve_scoring_sector remaps any Consumer Defensive name containing plantation, plantations, palm oil, or palm-oil to that peer group. apply_sector_overrides runs in the screen pipeline. The map landed 27 Jul 2026. PR 1477 (eng-20261125-04, merged 25 Nov 2026) persisted scoring_sector and peer_group_override on export snapshots. eng-20261018-03 was cancelled 4 Dec 2026 as no_diff_cap because agents found nothing left to change. This 2 Dec row is the post-run plan line (plan_index 5) recompiled after that. No new map.",
+      "cancelled_at": "2026-12-05T19:42:07+00:00",
+      "cancelled_policy": "already_implemented"
     },
     {
       "id": "eng-20261129-05",
