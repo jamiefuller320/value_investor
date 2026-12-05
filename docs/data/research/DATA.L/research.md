@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 31 · Updated 2026-12-02T21:55:17.422864+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-04T21:53:26.807037+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: No new disclosure since the earlier 02 Dec refresh; Strong Buy cheapness is intact but the unexplained filing £40M vs screen TTM £16.9M FCF gap still limits research conviction.
+Rationale: No new company disclosure; Strong Buy cheapness stands, but the filing £40M vs screen TTM £16.9M FCF gap still keeps research conviction below the screen signal.
 RiskTags: cyclical, competitive, governance, leverage, key_person, accounting, other
 
 ## Weekly updates
@@ -163,3 +163,25 @@ Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 2 Dec evening filing pull still has no results or trading update.  
 News batch since the 18:10 UTC refresh is empty—no DATA.L-specific coverage.  
 Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-03T18:02:31.681334+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 3 Dec filing pull adds no results or trading update.  
+News batch since the 2 Dec evening refresh is empty—no DATA.L-specific coverage.  
+Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-03T20:07:51.019665+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 3 Dec evening filing pull adds no results or trading update.  
+News batch since the 18:02 UTC refresh is empty—no DATA.L-specific coverage.  
+Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-03T22:22:00.338145+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 3 Dec filing pull (22:21 UTC) adds no results or trading update.  
+News batch since the 20:07 UTC refresh is empty—no DATA.L-specific coverage.  
+Screen remains **Strong Buy** (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-04T18:01:29.739089+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 4 Dec filing pull still has no results or trading update.  
+News batch since 3 Dec 22:22 UTC is empty—no DATA.L-specific coverage.  
+Screen remains **Strong Buy** (7/22, stable); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-04T21:53:26.807037+00:00

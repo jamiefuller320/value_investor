@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:14:31.481033+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:45:18.009199+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: ~$10.1bn TTM free cash flow still supports the strong-buy screen; an empty batch leaves prior ore-grade, cost and governance headlines as the main research offset versus strong buy.
+Rationale: Unchanged ~$10.1bn TTM FCF still supports the strong-buy screen; fresh CFO share-sale headlines add governance noise only, with Red Chris site-risk copy still an offset.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -138,3 +138,28 @@ No material change versus the afternoon refresh; accumulate overlay unchanged ve
 News batch since the 18:32 refresh is empty; no new articles in the supplied sources.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 No material change versus the evening refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-03T18:24:21.031670+00:00
+Since the 2 Dec evening refresh, the batch adds a Tabolt vesting sale proposal (~$653K), third-party buy/FCF pieces (Globe and Mail, Kalkine), and Yahoo options pages.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+Headlines add governance and sentiment colour only; no material operational change.
+
+### 2026-12-03T20:32:27.260505+00:00
+News batch since the 18:24 refresh is empty; no new articles in the supplied sources.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-03T22:42:16.234881+00:00
+Since the 20:32 refresh, TipRanks cites Newmont’s November CDI and common-stock changes; the supplied summary has no operational detail.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+The item looks like routine capital-markets disclosure only; no material change versus the strong-buy screen.
+
+### 2026-12-04T18:23:37.438173+00:00
+Since the 3 Dec evening refresh, Benzinga and Kalkine cite a Friday NEM surge and rebound sentiment; Yahoo/third-party copy flags Red Chris fall-of-ground incidents.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+Headlines add cyclical, sentiment and site-risk colour only; no material operational change.
+
+### 2026-12-04T22:45:18.009199+00:00
+Since the 18:23 refresh, Stock Titan reports CFO Tabolt sold 5,814 shares at $112.25; the other item is a Yahoo options quote page without company news.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+The sale extends recent insider-disposal headlines; no material operational change versus the afternoon refresh.

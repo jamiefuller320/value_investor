@@ -1,6 +1,6 @@
 # Card Factory plc (CARD.L) — Research memo
 
-_Version 5 · Updated 2026-12-02T22:26:49.934778+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-04T22:59:35.533518+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty post-18:47 news batch; on-file HY27 still backs FY27 consensus and cash, but weak UK LFL and flat H1 adjusted PBT prevent full alignment with strong buy.
+Rationale: Empty 22:58 news batch; on-file HY27 still backs FY27 consensus and cash, but weak UK LFL and flat H1 adjusted PBT prevent full alignment with strong buy.
 RiskTags: cyclical, competitive, leverage, governance, other
 
 ## Weekly updates
@@ -33,3 +33,28 @@ On-file HY27 outlook and prior capital-return/governance disclosures are unchang
 Since the 18:47 refresh, the 2 December 22:25 news batch has no Card Factory articles.  
 HY27 interim, treasury buyback RNS and AGM consultation remain the latest on-file disclosures; FY27 consensus PBT guidance is unchanged.  
 Screen signal stays strong buy; filing-backed accumulate view unchanged.
+
+### 2026-12-03T18:36:47.168710+00:00
+The 3 December news batch has no Card Factory articles.  
+Filings refresh adds no new trading statement since HY27 interim; routine RNS remain AGM consultation and total voting rights.  
+No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-03T20:44:57.126743+00:00
+The 3 December 20:44 news batch has no Card Factory articles.  
+Filings refresh since 18:36 adds no RNS beyond routine total voting rights; HY27 interim remains the latest results disclosure.  
+No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-03T22:55:08.044208+00:00
+The 3 December 22:54 news batch has no Card Factory articles.  
+Filings and financials refresh since 20:44 adds no new trading statement; HY27 interim remains the latest results disclosure.  
+No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-04T18:38:03.380230+00:00
+The 4 December news batch has no Card Factory articles.  
+Filings refresh since 22:55 adds no trading statement or results RNS since HY27 interim; routine holdings and treasury share notices only.  
+No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-04T22:59:35.533518+00:00
+The 4 December 22:58 news batch since 18:38 has no Card Factory articles.  
+Filings and annual financials refresh add no RNS beyond routine notices; HY27 interim remains the latest results disclosure.  
+No material change; filing-backed accumulate view unchanged.

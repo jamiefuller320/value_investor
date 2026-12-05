@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 20 · Updated 2026-12-02T22:21:10.525032+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-04T22:52:19.763027+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; no new articles or filings since the prior refresh, so research remains neutral on conviction.
+Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; empty news batch and unchanged filings leave earlier Red Chris and cost-headwind flags in place.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -108,3 +108,28 @@ Filings index refreshed at 18:40 on 2 Dec with 20 items; no new company-specific
 News batch since the 2 Dec 18:41 refresh is empty; no new articles in the supplied sources.  
 Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
 Filings index refreshed at 22:20 on 2 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-03T18:31:37.287757+00:00
+News batch since the 2 Dec 22:21 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 18:31 on 3 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-03T20:39:49.652153+00:00
+News batch since the 3 Dec 18:31 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+No new company-specific disclosure in the batch.
+
+### 2026-12-03T22:49:08.219377+00:00
+News batch since the 3 Dec 20:39 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 22:48 on 3 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-04T18:31:07.927154+00:00
+Since the 3 Dec 22:49 refresh, four items: Kalkine on a fresh bullion high and NEM rebounding on market confidence; yfinance on ETFs after a record quarter, citing Red Chris fall-of-ground and site-safety risk; plus a generic copper/mining-fund piece.
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.
+Filings index refreshed on 4 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-04T22:52:19.763027+00:00
+News batch since the 4 Dec 18:31 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 22:52 on 4 Dec with 20 items; no new company-specific disclosure in the batch.

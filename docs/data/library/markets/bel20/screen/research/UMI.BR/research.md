@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 37 · Updated 2026-12-02T22:19:32.844764+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-04T22:50:55.808265+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty 2 Dec 22:19 news batch; on-file H1 2026 and upgraded FY26 adj. EBITDA guidance partly support strong buy, but cyclicality, ~€1.5bn net debt and suppressed Yahoo TTM cash flow temper full alignment.
+Rationale: Latest news batch empty; on-file H1 2026 and upgraded FY26 adj. EBITDA guidance partly support strong buy, but cyclicality, ~€1.5bn net debt and suppressed Yahoo TTM cash flow temper full alignment.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -191,5 +191,30 @@ Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM F
 
 ### 2026-12-02T22:19:32.844764+00:00
 No material change: the indexed news batch since the 2 Dec 18:39 UTC refresh (22:19 fetch) is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-03T18:30:12.445682+00:00
+No material change: the indexed news batch since the 2 Dec 22:19 UTC refresh (3 Dec 18:29 fetch) is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-03T20:38:04.616743+00:00
+No material change: the indexed news batch since the 3 Dec 18:30 UTC refresh (20:37 fetch) is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-03T22:47:32.370255+00:00
+No material change: the indexed news batch since the 3 Dec 20:38 UTC refresh (22:47 fetch) is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-04T18:29:46.770291+00:00
+No material change: the indexed news batch since the 3 Dec 22:47 UTC refresh (4 Dec 18:28 fetch) is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-04T22:50:55.808265+00:00
+No material change: the indexed news batch since the 4 Dec 18:29 UTC refresh (22:50 fetch) is empty.  
 On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
 Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.

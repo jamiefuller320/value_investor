@@ -1,6 +1,6 @@
 # Hypothesis outcome link
 
-Track: `buy_tier_level_native` · 2026-11-30T07:38:52.320074+00:00
+Track: `buy_tier_level_native` · 2026-12-04T07:33:00.772576+00:00
 
 ## Readiness
 

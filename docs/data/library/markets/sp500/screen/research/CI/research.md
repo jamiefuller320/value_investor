@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 29 · Updated 2026-12-03T00:48:21.465961+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-04T21:41:53.796108+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -151,4 +151,29 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 ### 2026-12-03T00:48:21.465961+00:00
 No material change since the 2 Dec 21:51 refresh.  
 The 3 Dec news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-03T17:58:45.211975+00:00
+Since the 00:48 refresh, a Yahoo piece groups CI with healthcare names that trailed the market while lifting dividends; no new metrics in supplied sources.  
+No new CI SEC disclosures in the afternoon news batch.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-03T19:59:58.642749+00:00
+No material change since the 17:58 refresh.  
+The 19:59 news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-03T22:17:44.912367+00:00
+No material change since the 19:59 refresh on 3 Dec.  
+The 22:17 news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-04T17:57:57.390735+00:00
+No material change since the 3 Dec 22:17 refresh.  
+The 4 Dec batch is a generic Yahoo healthcare dividend/income piece naming CI among insurers and PBMs; no new metrics in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-04T21:41:53.796108+00:00
+No material change since the 4 Dec 17:57 refresh.  
+The 21:41 batch is a Yahoo piece on share counts needed for $1,000/month dividends across CVS, UNH and CI; no new metrics in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.

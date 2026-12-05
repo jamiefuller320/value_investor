@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T07:58:02.970140+00:00",
+  "generated_at": "2026-12-04T07:56:15.356362+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
   "checklist_updated_at": "2026-11-29",
   "counts": {
-    "new_info": 6,
-    "unacked": 34,
-    "acked": 36,
+    "new_info": 7,
+    "unacked": 35,
+    "acked": 35,
     "automated": 21,
-    "human": 76
+    "human": 77
   },
   "tasks": [
     {
@@ -28,18 +28,18 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "6 attention-parked eng tasks",
-        "updated_at": "2026-12-03T07:54:46.623651+00:00",
-        "fingerprint": "72841ad6aaf466c1",
+        "headline": "7 attention-parked eng tasks",
+        "updated_at": "2026-12-04T07:52:38.715642+00:00",
+        "fingerprint": "e4b74c9a7e7e0ec3",
         "bullets": [
-          "Parked tasks: 7 (attention ~6)",
-          "Queue-clearing pause active: False — evaluated 2026-12-03T07:54:46.623651+00:00",
-          "Traffic pause active: False",
-          "eng-20261018-03: Sector override registry for non-standard FTSE issuers (backlog: AEP.L agriculture/plantation vs Consumer Defensive)",
+          "Parked tasks: 8 (attention ~7)",
+          "Queue-clearing pause active: False — evaluated 2026-12-04T07:52:38.715642+00:00",
+          "Traffic pause active: True",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
           "eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.",
           "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
-          "eng-20261130-02: Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)"
+          "eng-20261130-02: Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
+          "eng-20261202-02: Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -74,7 +74,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-03T07:54:30.358127+00:00",
+        "updated_at": "2026-12-04T07:52:19.969694+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -95,6 +95,48 @@
         "acked_at": "2026-10-09T15:43:43.187966+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "782b2addb6782b0b"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "sunday-shard-epoch0-watch",
+      "title": "Watch shard epoch-0 and near-miss before forking AI",
+      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/market-sharded-learning.md",
+      "doc_anchor": "what-enter-learning-means",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Admitted shard epoch-0 watch · 22",
+        "updated_at": "2026-12-04T07:38:17.409564+00:00",
+        "fingerprint": "c00e50e4b8321435",
+        "bullets": [
+          "euro_depth: phase=3 ai=False knob=False holdings=34",
+          "tsx60: phase=1 ai=False knob=False holdings=10",
+          "sti: phase=0 ai=False knob=False holdings=5",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=4",
+          "bel20: phase=0 ai=False knob=False holdings=1",
+          "cac40: phase=1 ai=False knob=False holdings=14"
+        ],
+        "source_keys": [
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -1068,7 +1110,7 @@
     {
       "id": "adhoc-t212-demo-cash-top-up",
       "title": "Top up the Trading 212 practice account when the demo mirror is cash short",
-      "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to (or reset) the Trading 212 practice account the demo key belongs to. The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
+      "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to the Trading 212 practice account the demo key belongs to. A practice account cannot take a deposit, so this is a reset that removes every position: then also do adhoc-t212-demo-new-period (record the new demo period). The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
@@ -1113,6 +1155,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "04dd1d59bf287f76",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-t212-demo-new-period",
+      "title": "Start a new demo period after resetting the Trading 212 practice account",
+      "summary": "A practice account cannot take a deposit, so adding funds (a cash top-up) is a reset: it sets a new balance and removes every position and pending order. After each reset run `ftse-strategy-book-demo --repo-root . --start-period --reset-at <reset time, UTC> --reason account_reset --apply` and commit docs/data/strategy_book_demo_periods.json and docs/data/strategy_book_demo_periods/ to main. The next mirror run archives the old period with its own summary, mirrors only entries that fill after the reset, sends no exit for names the reset removed, and reads the opening cash from the account summary. Until then ops-monitor warns 'Strategy book demo account looks reset' and the mirror sends nothing. Done for the 2026-12-02 18:00 UTC reset (period 2).",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-book-demo-mirror.md",
+      "doc_anchor": "practice-account-reset-and-new-period",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-demo-mirror.md#practice-account-reset-and-new-period",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "6ce6e0c2e09851ec",
         "bullets": [],
         "source_keys": []
       },
@@ -1328,7 +1401,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-02T18:29:13.468567+00:00",
+        "updated_at": "2026-12-03T08:30:37.492432+00:00",
         "fingerprint": "73ababc29fd3f7b9",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1622,48 +1695,6 @@
         "acked_at": "2026-11-06T17:20:54.897628+00:00",
         "decision": "approve",
         "finding_fingerprint": "d7471cdba754fd7b"
-      },
-      "sort_bucket": "acked",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "sunday-shard-epoch0-watch",
-      "title": "Watch shard epoch-0 and near-miss before forking AI",
-      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/market-sharded-learning.md",
-      "doc_anchor": "what-enter-learning-means",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-02T18:57:57.078641+00:00",
-        "fingerprint": "445acb0f9a3f9032",
-        "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=33",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17",
-          "atx: phase=0 ai=False knob=False holdings=4",
-          "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=14",
-          "dax: phase=1 ai=False knob=False holdings=4",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=9"
-        ],
-        "source_keys": [
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": false,
-        "acked_at": "2026-10-21T22:54:00.304576+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "acked",
       "auto_ackable": false,
@@ -2391,7 +2422,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-02T18:29:13.467383+00:00",
+        "updated_at": "2026-12-03T08:30:37.490699+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",

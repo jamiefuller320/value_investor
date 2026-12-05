@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:25:40.352046+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:57:11.618253+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: no new indexed news; FY26 FCF ($155.5m) trails cash dividends ($159.6m) and TTM FCF remains unverified with quarterly cash flow empty.
+Rationale: Research still weakens the buy: FY26 FCF trails dividends and TTM FCF is unverified; the 4 Dec Santos Taroom deal adds optionality but upfront cash and delayed completion do not fix coverage.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -136,5 +136,30 @@ No material change versus the prior structured verdict update.
 
 ### 2026-12-02T22:25:40.352046+00:00
 No indexed news in the 2 Dec 22:25 batch since the 18:46 refresh; Kalkine Waitsia/Taroom commentary remains the latest coverage in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-03T18:35:56.589769+00:00
+The 3 Dec batch adds one Kalkine piece on Western and Eastern Australian operations; no new ASX disclosures in sources since the 2 Dec refresh.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-03T20:44:02.326165+00:00
+No indexed news in the 3 Dec 20:43 batch since the 18:35 refresh; Kalkine WA/EA operations commentary remains the latest coverage in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-03T22:54:17.977945+00:00
+No indexed news in the 3 Dec 22:53 batch since the 20:44 refresh; Kalkine WA/EA operations commentary remains the latest coverage in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-04T18:35:10.359629+00:00
+4 Dec ASX: binding agreement to acquire Santos’s southern Taroom Trough interests ($75m cash on completion plus a production royalty; expected completion H2 FY27, subject to approvals).  
+Yahoo and Kalkine cover the Taroom transaction and FY26/Waitsia; refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m) and quarterly cash flow remains empty.  
+Buy screen persists; adjusted signal remains hold with TTM FCF unverified.
+
+### 2026-12-04T22:57:11.618253+00:00
+No indexed news in the 4 Dec evening batch since the 18:35 refresh; the binding Santos southern Taroom Trough agreement remains the latest ASX disclosure in sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 No material change versus the prior structured verdict update.

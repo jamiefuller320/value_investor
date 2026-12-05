@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 1 · Updated 2026-12-03T09:39:53.510936+00:00 · Mode: structured_verdict_
+_Version 6 · Updated 2026-12-04T21:37:02.623555+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,31 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.52
-Rationale: The buy screen has no models or filing-quality metrics; news-derived summaries point to higher distributable income and ~39–40% leverage, but Yahoo FY2025 cash flow is unverified and is not REIT distributable income for DPU cover.
+Rationale: Research is neutral on hold: the screen passes no models and empty SGX filings/IR bridges still leave filing-aligned FY2025 OCF unverified for DPU cover amid leverage and cyclicality.
 RiskTags: leverage, cyclical, liquidity
+
+## Weekly updates
+
+### 2026-12-03T17:53:12.928368+00:00
+No new articles in the news batch since the morning structured verdict (2026-12-03).
+Afternoon source refresh left the filings index and IR metrics empty; Yahoo FY2025 operating cash flow is still filing-aligned at ~S$1.07bn with quarterly cash flow suppressed.
+
+### 2026-12-03T19:08:56.492829+00:00
+No new articles in the 19:08 news batch since the afternoon structured verdict.
+Evening gap-fill widened alternate news only; filings index and IR presentation metrics remain empty.
+Yahoo FY2025 filing-aligned operating cash flow is unchanged at ~S$1.07bn; quarterly cash flow is still suppressed.
+
+### 2026-12-03T22:11:35.051135+00:00
+No new articles in the 22:11 news batch since the 19:08 structured verdict.  
+Late source refresh still shows empty filings index and IR presentation metrics.  
+Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow is still suppressed.
+
+### 2026-12-04T17:52:46.070341+00:00
+No new articles in the 17:52 news batch since the 22:11 structured verdict.  
+4 Dec source refresh still shows empty filings index and IR presentation metrics.  
+Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow is still suppressed.
+
+### 2026-12-04T21:37:02.623555+00:00
+No new articles in the 21:36 news batch since the 17:52 structured verdict.  
+Evening source refresh still shows empty filings index and IR presentation metrics.  
+Yahoo FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow is still suppressed.

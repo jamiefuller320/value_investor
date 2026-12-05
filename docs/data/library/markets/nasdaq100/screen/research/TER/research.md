@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:22:13.921671+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:53:12.102980+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Research still weakens the buy: empty 22:21 news and no new filings; unfiled backlog colour is mild support only, but cyclical, concentration and competitive risks plus zero quant passes are unchanged.
+Confidence: 0.61
+Rationale: An empty post-18:31 news batch and no SEC bodies after the Oct 10-Q leave zero quant passes and prior valuation and earnings-quality gaps unresolved, weakening the buy case.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -138,3 +138,28 @@ Yahoo TTM free cash flow remains about $800m; zero models passed and prior valua
 No material change since the 2 Dec 18:42 refresh: the 22:21 news batch is empty.  
 The filings index was refreshed at 22:21 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-03T18:32:40.551662+00:00
+Since the 2 Dec 22:22 refresh, the batch has only a generic FormFactor semiconductor-test valuation piece; nothing Teradyne-specific.  
+The filings index was refreshed at 18:32 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-03T20:40:40.868447+00:00
+No material change since the 18:32 refresh: the 20:40 news batch is empty.  
+The filings index was refreshed at 20:40 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-03T22:50:04.508797+00:00
+Since the 20:40 refresh, Yahoo recaps sustained AI demand, a record year-end backlog and projected sequential revenue through 2027, plus a planned February earnings-model refresh.  
+The filings index was refreshed at 22:49 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-04T18:31:58.348116+00:00
+Since the 3 Dec refresh, Friday coverage cites an ~8% fall with broader chip and semiconductor declines; Yahoo flags a 21.34× forward P/E premium alongside AI growth themes.  
+The filings index was refreshed; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-04T22:53:12.102980+00:00
+No material change since the 18:31 refresh: the 22:52 news batch is empty.  
+The filings index was refreshed at 22:52 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.

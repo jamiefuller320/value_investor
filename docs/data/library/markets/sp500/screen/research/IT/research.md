@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:04:31.329840+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:26:50.046498+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 filings unchanged after the 19 Nov 8-K; the 2 Dec 22:04 news batch is IT-ticker noise only, so research stays neutral on strong buy—accumulate still reflects leverage, competitive, cyclical and litigation risks.
+Rationale: Q3 2026 filings remain latest after the 19 Nov RSU 8-K; the 4 Dec batch adds only indirect Magic Quadrant press, so research stays neutral on strong buy with prior risk themes unchanged.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -143,3 +143,25 @@ No material change.
 Filings refreshed at 22:04 UTC add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 22:04 news batch has no Gartner-specific items—only generic “IT” ticker noise (Netflix, MarketWatch, Motley Fool, Washington Post, and similar).  
 No material change.
+
+### 2026-12-03T18:14:40.503790+00:00
+Filings refreshed at 18:14 UTC on 3 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 18:14 batch adds Gartner-specific Yahoo coverage on AI-budget surveys, finance-led workforce cuts to fund AI, and post-earnings share drawdown—secondary to filed Q3.  
+Other headlines are generic “IT” ticker noise; leverage, competitive, cyclical and litigation themes are unchanged.
+
+### 2026-12-03T20:21:01.790723+00:00
+Filings refreshed at 20:20 UTC add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 20:20 news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Moderna, Disney, C3.ai, and similar).  
+No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-12-03T22:32:43.781959+00:00
+Filings refreshed at 22:32 UTC add nothing after the 19 Nov executive RSU 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest on file.  
+The 22:32 news batch has no Gartner-specific items—only generic “IT” ticker noise (a Pfizer/Motley Fool headline).  
+No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-12-04T18:12:07.347349+00:00
+Filings refreshed at 18:11 UTC on 4 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 4 Dec batch adds one indirect Yahoo item on Datadog’s 2026 Magic Quadrant leadership—not Gartner Inc. fundamentals.  
+Other headlines are generic “IT” ticker noise; no material change to filed economics, guidance, or prior risk themes.
+
+### 2026-12-04T22:26:50.046498+00:00

@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 16 · Updated 2026-12-02T22:14:45.934345+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-04T22:45:47.539947+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty 22:14 batch adds nothing new; Q1 beat, negative Sep FCF and zero passing families still temper the buy screen without fresh filing-backed confirmation.
-RiskTags: competitive, governance, litigation, cyclical
+Rationale: With no new press or filings since the 4 Dec buyback 8-K, research remains neutral on the buy case; Q1 beat and negative Sep FCF with zero passing families still temper conviction.
+RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
 
@@ -86,5 +86,30 @@ Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-02T22:14:45.934345+00:00
 News batch since the 2 Dec evening refresh is empty; filings index shows no SEC items after the routine 2 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-03T18:25:14.374315+00:00
+Press cites Zacks #1 (Strong Buy) list inclusion for NWS and a generic Yahoo Finance forecasts headline; neither adds filing-backed operating detail.  
+Filings index adds a routine 3 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme only.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-03T20:33:09.391410+00:00
+News batch since the 3 Dec afternoon refresh is empty; filings index shows no SEC items after the routine 3 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-03T22:42:46.403247+00:00
+News batch since the 3 Dec evening refresh is empty; filings index shows no SEC items after the routine 3 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-04T18:24:19.583829+00:00
+Press cites Keith Poole’s promotion at New York Post Media Group while a CEO search continues after Sean Giancola’s October exit; a generic Yahoo forecasts headline adds no filing-backed detail.  
+Filings index adds a routine 4 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme only.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-04T22:45:47.539947+00:00
+News batch since the 4 Dec afternoon refresh is empty; filings index shows no SEC items after the routine 4 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.

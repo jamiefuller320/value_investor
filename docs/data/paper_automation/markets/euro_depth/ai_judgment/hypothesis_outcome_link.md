@@ -1,6 +1,6 @@
 # Hypothesis outcome link
 
-Track: `ai_judgment` · 2026-11-30T07:42:11.079310+00:00
+Track: `ai_judgment` · 2026-12-04T07:34:56.419922+00:00
 
 ## Readiness
 

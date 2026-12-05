@@ -1,18 +1,21 @@
 # Trajectory evidence review
 
-Generated: 2026-11-30T07:26:28.366020+00:00
-Archive snapshots: 97
-Transition events: 5632
-Boundary watch panel: 199
+Generated: 2026-12-04T07:22:31.415187+00:00
+Archive snapshots: 98
+Transition events: 5634
+Boundary watch panel: 209
 Loser snapshot cards: None
 
 ## Boundary watch
 
-- Panel count: 199 (core tags only; mean weeks on boundary=32.33)
-- avoid_recovery_candidate: 10
-- pre_avoid: 21
-- pre_buy: 125
-- strong_buy_candidate: 43
+- Panel count: 209 (core tags only; mean weeks on boundary=30.81)
+- avoid_recovery_candidate: 7
+- buy_weakening: 6
+- hold_deteriorating: 5
+- hold_improving: 9
+- pre_avoid: 27
+- pre_buy: 129
+- strong_buy_candidate: 36
 
 ## Outcome summary (1-week forward)
 
@@ -28,22 +31,22 @@ Loser snapshot cards: None
 - hold->avoid: n=265 mean=7.5e-05 positive_rate=0.1396
 - hold->buy: n=257 mean=0.001417 positive_rate=0.179
 - hold->strong_buy: n=44 mean=-0.000102 positive_rate=0.0455
-- signal_unchanged: n=3796 mean=-0.000283 positive_rate=0.2582
+- signal_unchanged: n=3798 mean=-0.000275 positive_rate=0.2583
 - strong_buy->buy: n=133 mean=0.000953 positive_rate=0.1128
 - strong_buy->hold: n=9 mean=0.013374 positive_rate=0.2222
 
 ## Multi-horizon prediction calibration
 
-- 1w: scored=3526 hit_rate=0.1977
-- 4w: scored=3476 hit_rate=0.4226
-- 8w: scored=3225 hit_rate=0.4806
-- 12w: scored=2915 hit_rate=0.4676
+- 1w: scored=3527 hit_rate=0.1979
+- 4w: scored=3482 hit_rate=0.4236
+- 8w: scored=3311 hit_rate=0.4823
+- 12w: scored=2939 hit_rate=0.4702
 
 ## Weeks to realization
 
-- Realized within 12w: 2530/3532 (rate=0.7163)
+- Realized within 12w: 2592/3583 (rate=0.7234)
 - Median weeks: 2.0
-- Within 4w rate: 0.7395
+- Within 4w rate: 0.728
 
 ## Model focus candidates (for analysis-review scoring)
 

@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-02T15:18:00.256564+00:00",
-  "as_of": "2026-12-02T10:18:00.089960-05:00",
+  "updated_at": "2026-12-04T07:33:06.744683+00:00",
+  "as_of": "2026-12-04T02:33:06.590841-05:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,23 +16,23 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 9,
-  "underwater_count": 1,
+  "holding_count": 10,
+  "underwater_count": 0,
   "thesis_status_counts": {
     "intact": 5,
-    "weakening": 4,
+    "weakening": 5,
     "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 9,
-    "loser_count": 1,
-    "loser_share": 0.1111,
-    "loser_nav_share": 0.1065,
+    "holding_count": 10,
+    "loser_count": 0,
+    "loser_share": 0.0,
+    "loser_nav_share": 0.0,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
-    "intact_loser_count": 1,
+    "intact_loser_count": 0,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
@@ -43,14 +43,14 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.125,
-      "quality": 0.125,
-      "dividend": 0.375,
-      "garp": 0.25,
+      "cheapness": 0.1,
+      "quality": 0.1,
+      "dividend": 0.3,
+      "garp": 0.2,
       "risk": 0.0
     },
     "selection_feedback_flags": [],
-    "balancing_hint": "tolerate_intact_losers",
+    "balancing_hint": "maintain",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
@@ -59,14 +59,14 @@
       "name": "Teck Resources Limited",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
-      "underwater": true,
+      "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.1012,
-      "mark": 76.92,
+      "unrealized_pct": -0.0441,
+      "mark": 81.81,
       "avg_cost": 85.5818,
       "signal": "strong_buy",
-      "timing_signal": "accumulate",
-      "conviction_score": 0.8063,
+      "timing_signal": "neutral",
+      "conviction_score": 0.7625,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -78,62 +78,59 @@
       "failed_families": [],
       "research_verdict": "accumulate",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 81%"
+        "conviction 76%"
       ],
       "intact_reasons": [
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 81%"
+        "conviction 76%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "ABX.TO",
-      "name": "Barrick Mining Corporation",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "ticker": "OTEX.TO",
+      "name": "Open Text Corporation",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0185,
-      "mark": 51.98,
-      "avg_cost": 52.9573,
-      "signal": "buy",
+      "unrealized_pct": -0.0278,
+      "mark": 32.62,
+      "avg_cost": 33.5521,
+      "signal": "strong_buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.4512,
+      "conviction_score": 0.805,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
         "quality",
+        "dividend",
+        "garp",
         "risk"
       ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
+      "failed_families": [],
+      "research_verdict": "neutral",
       "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 45%"
+        "research verdict neutral",
+        "still strong_buy",
+        "cheapness family still passes"
       ],
       "intact_reasons": [
-        "still buy",
-        "research accumulate",
+        "still strong_buy",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 45%"
+        "conviction 80%"
       ],
-      "weaken_reasons": [],
+      "weaken_reasons": [
+        "research verdict neutral"
+      ],
       "broken_reasons": []
     },
     {
@@ -143,8 +140,8 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0055,
-      "mark": 44.75,
+      "unrealized_pct": -0.0082,
+      "mark": 44.63,
       "avg_cost": 44.9977,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -177,97 +174,59 @@
       "broken_reasons": []
     },
     {
-      "ticker": "MG.TO",
-      "name": "Magna International Inc.",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0007,
-      "mark": 88.89,
-      "avg_cost": 88.8316,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.6583,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "neutral",
-      "reasons": [
-        "research verdict neutral",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 66%"
-      ],
-      "weaken_reasons": [
-        "research verdict neutral"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "OTEX.TO",
-      "name": "Open Text Corporation",
+      "ticker": "ABX.TO",
+      "name": "Barrick Mining Corporation",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0205,
-      "mark": 34.24,
-      "avg_cost": 33.5521,
-      "signal": "strong_buy",
+      "unrealized_pct": -0.0009,
+      "mark": 52.91,
+      "avg_cost": 52.9573,
+      "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.855,
+      "conviction_score": 0.4381,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
         "quality",
-        "dividend",
-        "garp",
         "risk"
       ],
-      "failed_families": [],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
       "research_verdict": "accumulate",
       "reasons": [
-        "still strong_buy",
+        "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 86%"
+        "conviction 44%"
       ],
       "intact_reasons": [
-        "still strong_buy",
+        "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 86%"
+        "conviction 44%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "L.TO",
-      "name": "Loblaw Companies Limited",
+      "ticker": "AEM.TO",
+      "name": "Agnico Eagle Mines Limited",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0494,
-      "mark": 71.74,
-      "avg_cost": 68.3607,
+      "unrealized_pct": 0.0,
+      "mark": 255.44,
+      "avg_cost": 255.44,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.61,
+      "conviction_score": 0.3957,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -283,14 +242,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 61%"
+        "conviction 40%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 61%"
+        "conviction 40%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -302,8 +261,8 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0503,
-      "mark": 97.38,
+      "unrealized_pct": 0.0216,
+      "mark": 94.72,
       "avg_cost": 92.7203,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -336,14 +295,93 @@
       "broken_reasons": []
     },
     {
+      "ticker": "MG.TO",
+      "name": "Magna International Inc.",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0369,
+      "mark": 92.11,
+      "avg_cost": 88.8316,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.6292,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "neutral",
+      "reasons": [
+        "research verdict neutral",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 63%"
+      ],
+      "weaken_reasons": [
+        "research verdict neutral"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "L.TO",
+      "name": "Loblaw Companies Limited",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0385,
+      "mark": 70.99,
+      "avg_cost": 68.3607,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.61,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 61%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 61%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
       "ticker": "CP.TO",
       "name": "Canadian Pacific Kansas City Limited",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.058,
-      "mark": 133.89,
+      "unrealized_pct": 0.0814,
+      "mark": 136.86,
       "avg_cost": 126.5556,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -383,8 +421,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.062,
-      "mark": 192.55,
+      "unrealized_pct": 0.1367,
+      "mark": 206.09,
       "avg_cost": 181.3111,
       "signal": "strong_buy",
       "timing_signal": "neutral",

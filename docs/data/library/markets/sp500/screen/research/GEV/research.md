@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:00:04.977174+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:14:06.655881+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Incremental batch is empty; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the quantitative buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage
+Confidence: 0.58
+Rationale: Redburn oversupply downgrade and offshore-wind leadership exit add cycle and execution risk; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
 
@@ -138,3 +138,25 @@ Sourced TTM FCF (~$17.1bn) still far exceeds annual filed FCF; Wind execution an
 No material change: the incremental news batch since the prior run is empty.
 The source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.
 Wind execution and the FCF-basis gap from prior updates remain unresolved.
+
+### 2026-12-03T18:08:58.049601+00:00
+3 Dec batch is commentary-led: press cites federal permitting reform, a Morgan Stanley buy call, and CEO commentary on backlog reaching ~$250bn by 2027; valuation-gap pieces persist.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with sourced TTM FCF (~$17.1bn) still far above annual filed cash flow behind the screen.  
+Wind execution and the FCF-basis gap from prior updates remain unresolved; backlog and permitting themes are not verified beyond press summaries.
+
+### 2026-12-03T20:14:16.582448+00:00
+Late batch adds press on a ~4% move, Q4 gas orders outlook lifted to 15–20 GW, and CEO commentary on ~$250bn backlog by 2027—no new SEC filings in the pack.  
+Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
+Wind execution and the FCF-basis gap from prior updates remain unresolved; backlog and order themes are unverified beyond press summaries.
+
+### 2026-12-03T22:28:40.038210+00:00
+Late batch adds one press piece on the BAAJA permitting bill for data-centre and energy infrastructure; the supplied summary does not confirm GEV-specific impact.  
+Source refresh (22:28 UTC) leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.1bn) still far exceeds annual filed cash flow behind the screen.  
+Wind execution and the FCF-basis gap from prior updates remain unresolved.
+
+### 2026-12-04T18:07:39.296034+00:00
+4 Dec press cites a Redburn downgrade to Neutral and a target cut to $590 from $1,200 on gas-turbine oversupply risk, with shares down ~6–7%; backlog/$250bn themes are commentary only.  
+Headlines report departure of the offshore wind chief as GEV exits most global offshore sales outside China; press cites losses, blade failures and litigation—unverified beyond summaries.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.
+
+### 2026-12-04T22:14:06.655881+00:00

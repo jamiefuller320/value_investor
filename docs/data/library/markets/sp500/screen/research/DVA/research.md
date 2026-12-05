@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 32 · Updated 2026-12-02T21:56:00.169766+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-04T21:58:07.597593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.65
-Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation risks weaken full strong_buy alignment.
-RiskTags: regulatory, leverage, litigation
+Confidence: 0.64
+Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation risks, plus Berkshire exit overhang in news, weaken full strong_buy alignment.
+RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
 
@@ -168,3 +168,25 @@ HHS, leverage and litigation overlays are unchanged; the quantitative screen rem
 No material change since the 2 December 18:11 UTC refresh.  
 The 21:55 UTC batch adds a WSJ/Yahoo Buffett-healthcare flash and a generic Yahoo stock-forecasts headline; no new filings.  
 HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-03T18:03:17.361426+00:00
+No material change since the 2 December 21:56 UTC refresh.  
+The 18:02 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-03T20:08:28.402015+00:00
+No material change since the 3 December 18:03 UTC refresh.  
+The 20:08 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-03T22:24:45.316105+00:00
+No material change since the 3 December 20:08 UTC refresh.  
+The 22:22 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage and litigation overlays are unchanged; the quantitative screen remains **strong_buy**.
+
+### 2026-12-04T18:02:07.282806+00:00
+Since the 3 December refresh, the 4 December batch adds one Yahoo piece on Greg Abel and possible unwinding of Berkshire’s DaVita stake after Buffett’s death; the filing pack is unchanged.  
+HHS, leverage and litigation overlays are unchanged; Berkshire stake-exit commentary adds a holder and liquidity overhang not in filings.  
+The quantitative screen remains **strong_buy**.
+
+### 2026-12-04T21:58:07.597593+00:00

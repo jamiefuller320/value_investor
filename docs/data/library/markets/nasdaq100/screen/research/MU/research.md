@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:20:45.384296+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:51:46.953072+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.69
-Rationale: ~$59bn TTM FCF still underpins the strong-buy screen; fresh valuation bull–bear headlines add no filings, so zero model passes keep research at accumulate amid cyclical memory risk.
+Confidence: 0.70
+Rationale: Near-$59bn TTM FCF still anchors the screen; SK Hynix US-plant and Goldman headlines are editorial only with no new filings, so research stays neutral on the strong-buy signal.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -141,3 +141,28 @@ No new filings or sourced financials; screen remains **strong buy** with ~$59bn 
 Evening batch adds Seeking Alpha strong-buy-on-low-P/E colour, Yahoo buy-now-versus-wait and post-rally bull–bear pieces, plus SK Hynix bonus coverage as competitive context; much of the feed is options-chain noise.  
 No new filings or sourced financials.  
 Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-03T18:31:06.144943+00:00
+On 3 Dec MU rose roughly 3–4% in a chip rally after Goldman Sachs upgraded to Buy ($1,100 PT), with IDC shortage-through-2027 and tight DRAM supply headlines lifting peers.  
+Coverage mixes 17 Dec earnings optimism, SK hynix competitive colour, valuation debate and options-chain noise; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-03T20:39:15.979162+00:00
+No material change.  
+Follow-on headlines largely repeat Goldman’s Buy upgrade and tight-supply narrative, plus Jim Cramer preferring MU over SK Hynix and mixed indices after Nvidia Senate testimony.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero models passed.
+
+### 2026-12-03T22:48:34.643025+00:00
+Evening headlines add BofA’s no-demand-slowdown note (citing large MU buyback plans) and a Seeking Alpha piece on ~17% cash-flow yield ahead of mid-December results; US indices closed mixed after Nvidia Senate testimony.  
+No new filings or sourced financials in this batch.  
+Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-04T18:30:36.541117+00:00
+On 4 Dec MU fell roughly 6% in a broader AI-chip selloff after WSJ OpenAI revenue-concern headlines; coverage also cites SK Hynix US-listing and rival-memory stories as pressure on the name.  
+Goldman Buy/$1,100 and pre–17 Dec earnings colour repeat; no new filings or sourced financials in this batch.  
+Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks are unchanged.
+
+### 2026-12-04T22:51:46.953072+00:00
+Evening headlines add SK Hynix dropping its reported $45bn New York NAND plan, leaving MU’s US manufacturing build-out more isolated, plus Zacks on AI memory demand and mixed Goldman Buy versus cyclical-sceptic pieces.  
+The ~5–6% 4 Dec selloff on OpenAI revenue-concern sector pressure is narrative only; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks unchanged.

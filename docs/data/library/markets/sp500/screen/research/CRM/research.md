@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 39 · Updated 2026-12-02T21:52:37.852151+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-04T21:42:42.400777+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: The Q3 8-K confirms record revenue, margins and a raised FY27 midpoint, but a sub-consensus Q4 revenue guide and post-earnings weakness leave the Strong Buy screen ahead of research on leverage and AI competition.
+Confidence: 0.70
+Rationale: Lower forward cRPO commentary, consumption-pricing call remarks and sustained selling weaken the Strong Buy case; the 2 Dec 8-K and screen metrics still favour accumulate.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -198,3 +198,28 @@ Leverage and competitive AI themes are unchanged.
 The 2 Dec 8-K (Exhibit 99.1) reports record Q3 FY27 revenue ($11.6bn), a raised FY27 revenue midpoint, and Q4 guidance of $12.14–12.29bn; coverage puts that band below consensus (~$12.34bn).  
 After-hours headlines cite a beat on the quarter but sharp share falls (~10–12%) on a lighter Q4 outlook and AI/M&A concerns.  
 Screen inputs and filing-backed FY26 FCF (~$14.4bn) are unchanged; leverage and competitive themes persist.
+
+### 2026-12-03T17:59:34.704564+00:00
+3 Dec headlines extend the post-earnings sell-off (~10–11%) as below-consensus Q4 revenue and profit guidance overshadows a Q3 beat and raised FY27 midpoint.  
+Barron’s, Yahoo and MarketBeat cite widespread price-target cuts (Barclays, Oppenheimer, Baird, TD Cowen, Citi) and renewed AI-competition fears; TradingView flags curtailed Agentforce revenue disclosure in coverage only.  
+No new primary filings since the 2 Dec 8-K; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged; leverage and competitive themes persist.
+
+### 2026-12-03T20:00:43.187439+00:00
+Evening headlines repeat a ~6% fall as weak Q4 guidance overshadows a reported Q3 adjusted EPS beat; Seeking Alpha adds bargain-bin value commentary.  
+An IBD market wrap and options-ticker noise are not issuer disclosures.  
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+
+### 2026-12-03T22:19:10.584878+00:00
+Since 20:00 UTC the batch adds only sector-wide encryption-fear market wraps and a Yahoo panel with Salesforce’s security CTO—no new issuer disclosure.  
+Post-earnings below-consensus Q4 guidance, analyst target cuts and the 2 Dec 8-K story are unchanged; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No new primary filings; leverage and competitive themes persist.
+
+### 2026-12-04T17:58:57.590149+00:00
+4 Dec coverage extends the post-earnings slide (~5% on Thursday) as headlines cite cRPO growth guidance near 10% constant currency, down from about 15%, alongside a reported backlog step-down from 14% to 10%.
+Commentary mixes beat-the-dip and low-multiple cases with HubSpot–Snowflake agent and consumption-model rivalry; a plaintiff-firm investigation notice is not issuer-confirmed.
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-04T21:42:42.400777+00:00
+Evening headlines add an earnings-week recap that beats alone failed to rally shares, Yahoo on per-answer monetisation from the call, and high post-results analyst attention alongside Snowflake and Okta.  
+A sector-only AI-regulation piece and a routine long-horizon return article are not issuer disclosures.  
+No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.

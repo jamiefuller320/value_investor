@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:16:36.499629+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:47:55.128943+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Empty 22:15 batch and unchanged filings leave zero families passing and unverified TTM FCF; cyclical lithium, leverage and offtake risks still weaken the buy screen.
+Rationale: No new operating disclosure; buy screen holds with zero families passing and unverified TTM FCF—cyclical lithium, leverage and offtake concentration still weaken the case.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -137,3 +137,27 @@ Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unv
 Incremental news batch since the 18:35 UTC refresh is empty; the filing index is unchanged on this run.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM; no new ASX operating filings.  
 Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-03T18:27:28.005819+00:00
+One incremental Yahoo Finance Canada generic quote-page headline; no verified operating disclosure in the pack.  
+Filing index unchanged on 3 Dec re-fetch (31 items); latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-03T20:35:09.337139+00:00
+Incremental news batch since the 18:27 UTC refresh is empty; filing index unchanged on re-fetch at 20:34 UTC (31 items).  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM; no new ASX operating filings.  
+Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-03T22:44:53.911444+00:00
+Incremental news batch since the 20:35 UTC refresh is empty; filing index re-fetched at 22:44 UTC (32 items) with no new ASX operating filings.  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM materials.  
+Screen stays **buy**; Yahoo quarterly cashflow is still empty, so TTM FCF is unverified.
+
+### 2026-12-04T18:26:12.488900+00:00
+Two incremental headlines (Simply Wall St valuation view, Kalkine on Pilgangoora and lithium into 2027) add no verified operating disclosure.  
+Filing index unchanged on 4 Dec re-fetch (32 items); latest materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-04T22:47:55.128943+00:00
+Incremental news batch since 18:26 UTC is empty; filing index re-fetched at 22:47 UTC (33 items) with no new operating filings after the 28 Oct FY27 Sep-quarter activities presentation.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

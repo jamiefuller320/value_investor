@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:04:08.833863+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:24:31.861915+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Headlines cite Dow-led gains and third-party quantum/Hyperledger themes; no new filings, so research stays neutral on the buy case with prior leverage, pension and competitive risks unchanged.
+Rationale: Extended post-quantum rally headlines repeat prior sentiment without new SEC filings; research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -143,3 +143,25 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 18:21 run, headlines cite Dow-led gains with IBM among leaders, BMO quantum-utility work on IBM hardware and institutional Hyperledger commentary; none add filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-03T18:14:19.664964+00:00
+Since the 2 Dec run, headlines cite a sharp rally after NSA post-quantum cybersecurity warnings, IBM–IonQ comparisons and Lightwell/cloud-security commentary; none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-03T20:20:38.553826+00:00
+Since the 18:14 run, follow-on headlines cite encryption fears lifting defender stocks, reported ~6% gains and third-party post-quantum defences in three systems; IBM also appears among large-cap movers with Cisco—none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-03T22:32:31.551545+00:00
+Since the 20:20 run, one headline repeats the NSA post-quantum cybersecurity warning and Palo Alto/IBM surge theme; it adds no filing-backed issuer fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-04T18:11:49.776445+00:00
+Since the 3 Dec run, headlines extend the reported ~8.7% NSA post-quantum rally, with stretched-momentum and future-cash-flow valuation commentary; one piece favours Quantinuum over IBM in quantum—none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-04T22:24:31.861915+00:00

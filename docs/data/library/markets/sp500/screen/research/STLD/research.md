@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 12 · Updated 2026-12-02T22:31:44.752329+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-04T23:04:39.023473+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: A forecast headline adds no disclosures; on-file repurchase and nine-month cash flow still support the buy screen, but unchanged FCF-yield tensions keep research on accumulate.
+Rationale: Third-party execution and returns commentary mildly supports the buy screen, but no new filings and unchanged FCF-yield tensions keep research at accumulate rather than full conviction.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -68,3 +68,28 @@ On-file buyback, nine-month cash flow, and screen FCF-yield tensions are unchang
 Since the 18:52 refresh on 2 December, one Yahoo Finance stock-forecast item adds no new fundamentals.  
 No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
 On-file buyback, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-03T18:41:35.778262+00:00
+Since the 2 December 22:31 refresh, two items: a peer Nucor capacity piece and a third-party STLD valuation note; neither adds new company disclosures.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q.  
+On-file $3.0bn repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-03T20:49:01.472378+00:00
+No material change.  
+The 3 December news batch since the 18:41 refresh returned no articles.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-03T23:00:50.045952+00:00
+No material change.  
+The 3 December news batch since the 20:49 refresh returned no articles.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-04T18:43:45.432787+00:00
+Since the 3 December refresh, five third-party items recap Q3 results, data-centre demand, post-earnings pullback and sector headwinds; none add new company disclosures.  
+No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-04T23:04:39.023473+00:00
+Since the 4 December refresh, one Quiver Quantitative item highlights share-price strength, execution and shareholder returns; it cites no new company disclosures.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.

@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 28 · Updated 2026-12-02T21:54:04.238769+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-04T21:50:18.190510+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,3 +148,25 @@ No material change to the accumulate overlay versus the 14:52 refresh.
 Since 18:09 UTC, headlines rehash Bashas’ Arizona pharmacy closures and cite a roughly 3.5% share move on 2 Dec (news only, not filings).  
 A Cardinal Health peer piece adds distributor-sector noise; CVS is not the focus.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 18:09 refresh.
+
+### 2026-12-03T18:01:12.963474+00:00
+Since 2 Dec 21:54 UTC, headlines rehash Bashas’ in-store pharmacy exits and add Motley Fool/yfinance dividend commentary plus a healthcare-sector rotation piece (news only, not filings).  
+Weather-outreach research PR and a Humana peer headline are peripheral; nothing new on retail–Aetna split economics.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 2 Dec refresh.
+
+### 2026-12-03T20:02:33.558219+00:00
+Since 18:01 UTC the batch adds a reported Somerset distribution-centre closure by end-2027 (WJAC headline; news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.  
+No material change to the accumulate overlay versus the 18:01 refresh.
+
+### 2026-12-03T22:20:48.825296+00:00
+Since 20:02 UTC the batch adds WJAC confirmation of Somerset distribution-centre closure by end-2027 and a MarketWatch piece on relative share outperformance on 3 Dec (news only, not filings).
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.
+No material change to the accumulate overlay versus the 20:02 refresh.
+
+### 2026-12-04T18:00:18.574834+00:00
+Since 3 Dec 22:20 UTC, headlines repeat Somerset distribution-centre closure by end-2027, post-earnings share-strength commentary, and split-related dividend uncertainty (news only, not filings).  
+Congressional CVS share-sale disclosure and MinuteClinic primary-care PR are noise; UnitedHealth and Humana headlines are peer-only.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 3 Dec refresh.
+
+### 2026-12-04T21:50:18.190510+00:00

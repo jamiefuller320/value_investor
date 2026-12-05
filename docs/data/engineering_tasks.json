@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-03T07:58:00.113839+00:00",
+  "compiled_at": "2026-12-04T11:34:53.455235+00:00",
   "run_at": null,
-  "task_count": 335,
+  "task_count": 337,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -3370,12 +3370,15 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "no_diff_count": 2,
       "last_no_diff_at": "2026-10-19T01:26:37.820282+00:00",
       "parked_reason": "agent produced no code changes 2 time(s) (cap 2) — manual review",
       "parked_at": "2026-10-19T01:26:37.820282+00:00",
-      "parked_policy": "no_diff_cap"
+      "parked_policy": "no_diff_cap",
+      "cancelled_at": "2026-12-04T03:20:06.251625+00:00",
+      "cancelled_reason": "tier-1 housekeep: no_diff_cap — re-queue via post-run/compile if still live-path",
+      "cancelled_policy": "no_diff_cap_housekeep"
     },
     {
       "id": "eng-20261011-02",
@@ -5234,14 +5237,14 @@
       "id": "eng-20261112-02",
       "area": "scoring",
       "title": "Workflow fix: library ingest sprint 2 failure",
-      "summary": "GitHub workflow library-ingest-sprint-2.yml failed on main. Investigate the failed run log and fix the workflow or underlying code within allowed_paths. Run: https://github.com/jamiefuller320/value_investor/actions/runs/46701017241",
+      "summary": "GitHub workflow library-ingest-sprint-2.yml failed on main. Investigate the failed run log and fix the workflow or underlying code within allowed_paths. Run: https://github.com/jamiefuller320/value_investor/actions/runs/47323574538",
       "priority": "high",
       "priority_score": 90.0,
       "source": "workflow_failure",
       "evidence": {
         "workflow": "library-ingest-sprint-2.yml",
-        "run_id": "46701017241",
-        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/46701017241",
+        "run_id": "47323574538",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/47323574538",
         "signature": null
       },
       "acceptance_criteria": [
@@ -5276,6 +5279,52 @@
       "cancelled_reason": "workflow library-ingest-sprint-2.yml recovered (success run 44265437092 after failure 43460958952)",
       "cancelled_at": "2026-11-18T10:04:22.117722+00:00",
       "cancelled_policy": "workflow_recovered"
+    },
+    {
+      "id": "eng-20261203-03",
+      "area": "ops",
+      "title": "Workflow fix: horizon scan failure",
+      "summary": "GitHub workflow horizon-scan.yml failed on main. Investigate the failed run log and fix the workflow or underlying code within allowed_paths. Run: https://github.com/jamiefuller320/value_investor/actions/runs/47110895902",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "workflow_failure",
+      "evidence": {
+        "workflow": "horizon-scan.yml",
+        "run_id": "47110895902",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/47110895902",
+        "signature": [
+          "horizon.scan",
+          "ftse-horizon",
+          "horizon_scan",
+          "compile_horizon_tasks"
+        ]
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        ".github/workflows/horizon-scan.yml",
+        "src/value_investor/horizon_scan.py",
+        "src/value_investor/horizon_scan_cli.py",
+        "docs/data/horizon_scan.json",
+        "tests/test_horizon_scan.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "cancelled",
+      "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
+      "parked_policy": "workflow_permission",
+      "parked_at": "2026-12-03T14:28:18.486758+00:00",
+      "cancelled_reason": "workflow horizon-scan.yml recovered (success run 47408836968 after failure 47110895902)",
+      "cancelled_policy": "workflow_recovered",
+      "cancelled_at": "2026-12-04T20:19:59.949456+00:00"
     },
     {
       "id": "eng-20261123-03",
@@ -5524,29 +5573,29 @@
       "merged_at": "2026-09-15T17:28:46.479225+00:00"
     },
     {
-      "id": "eng-20261203-02",
+      "id": "eng-20261204-01",
       "area": "ingest",
-      "title": "Close library ingest gaps for euro_depth / IFX.DE (chain 3/3: 0/0 improved, run igc-20261126-01)",
-      "summary": "Ingest gap-closure run igc-20261126-01 (chain root igc-20261126-01, round 3) targeted IFX.DE with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "title": "Close library ingest gaps for euro_depth / UNA.AS (chain 1/3: 0/3 improved, run igc-20261129-01)",
+      "summary": "Ingest gap-closure run igc-20261129-01 (chain root igc-20261129-01, round 1) targeted UNA.AS with outstanding indexed gaps after refetch yield 0/3. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
       "priority": "high",
       "priority_score": 88.0,
       "source": "ingest_gap_closure",
       "evidence": {
-        "gap_closure_run_id": "igc-20261126-01",
-        "trial_id": "igc-20261126-01",
-        "chain_root_id": "igc-20261126-01",
-        "chain_round": 3,
+        "gap_closure_run_id": "igc-20261129-01",
+        "trial_id": "igc-20261129-01",
+        "chain_root_id": "igc-20261129-01",
+        "chain_round": 1,
         "tickers": [
-          "IFX.DE"
+          "UNA.AS"
         ],
-        "ticker": "IFX.DE",
+        "ticker": "UNA.AS",
         "market_id": "euro_depth",
         "library_market": "euro_depth",
         "universe": "library",
         "rerun_ingest_gap_closure": true,
         "rerun_ingest_trial": true,
         "rerun_library_ingest_loop": true,
-        "refetch_attempted": 0,
+        "refetch_attempted": 3,
         "refetch_fetched": 0,
         "gap_closure_params": {
           "max_targets": 1,
@@ -5555,7 +5604,7 @@
           "require_outstanding_gaps": true,
           "intensive_gap_closure": true,
           "pin_tickers": [
-            "EVN.VI"
+            "UNA.AS"
           ],
           "market_id": "euro_depth",
           "universe": "library",
@@ -5568,16 +5617,16 @@
           "require_outstanding_gaps": true,
           "intensive_gap_closure": true,
           "pin_tickers": [
-            "EVN.VI"
+            "UNA.AS"
           ],
           "market_id": "euro_depth",
           "universe": "library",
           "critical_path_blocker": "indexed_without_body"
         },
-        "compile_reason": "gaps_remain_without_refetch"
+        "compile_reason": "zero_yield_refetch"
       },
       "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for IFX.DE",
+        "Add or extend fetch logic with a focused regression test for UNA.AS",
         "Do not change live signal thresholds or paper-fund behaviour",
         "Existing ingest-improvement pass can fetch new bodies on the next dry run"
       ],
@@ -5602,14 +5651,10 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261203-02.md",
-      "branch_name": "cursor/eng-20261203-02-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-03T08:10:42.988528+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1526",
-      "pr_number": 1526,
-      "merged_at": "2026-12-03T08:38:45.156364+00:00"
+      "status": "parked",
+      "parked_reason": "automation waste reburn — 8 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-12-04T07:52:39.074104+00:00",
+      "parked_policy": "reburn_loop"
     },
     {
       "id": "eng-20261121-01",
@@ -6132,6 +6177,94 @@
       "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261010-02",
       "cancelled_at": "2026-10-23T08:18:26.756856+00:00",
       "cancelled_policy": "superseded_gap_closure"
+    },
+    {
+      "id": "eng-20261203-02",
+      "area": "ingest",
+      "title": "Close library ingest gaps for euro_depth / IFX.DE (chain 3/3: 0/0 improved, run igc-20261126-01)",
+      "summary": "Ingest gap-closure run igc-20261126-01 (chain root igc-20261126-01, round 3) targeted IFX.DE with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261126-01",
+        "trial_id": "igc-20261126-01",
+        "chain_root_id": "igc-20261126-01",
+        "chain_round": 3,
+        "tickers": [
+          "IFX.DE"
+        ],
+        "ticker": "IFX.DE",
+        "market_id": "euro_depth",
+        "library_market": "euro_depth",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "EVN.VI"
+          ],
+          "market_id": "euro_depth",
+          "universe": "library",
+          "critical_path_blocker": "indexed_without_body"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "EVN.VI"
+          ],
+          "market_id": "euro_depth",
+          "universe": "library",
+          "critical_path_blocker": "indexed_without_body"
+        },
+        "compile_reason": "gaps_remain_without_refetch"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for IFX.DE",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261203-02.md",
+      "branch_name": "cursor/eng-20261203-02-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-03T08:10:42.988528+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1526",
+      "pr_number": 1526,
+      "merged_at": "2026-12-03T08:38:45.156364+00:00"
     },
     {
       "id": "eng-20261203-01",
@@ -21848,7 +21981,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-03T07:54:47.172785+00:00",
+    "evaluated_at": "2026-12-04T21:10:10.293880+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -21856,12 +21989,12 @@
         "kind": "eng_agent_reburn",
         "title": "Automation waste: engineering agent reburn",
         "severity": "fail",
-        "summary": "5 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261202-03) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+        "summary": "8 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261204-01) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
         "workflow": "engineering-agent.yml",
         "task_ids": [
-          "eng-20261202-03"
+          "eng-20261204-01"
         ],
-        "failure_count": 5,
+        "failure_count": 8,
         "window_hours": 6.0,
         "auto_remediable": true,
         "evidence": {
@@ -21872,9 +22005,9 @@
       }
     ],
     "automation_waste_parked_task_ids": [
-      "eng-20261202-03"
+      "eng-20261204-01"
     ],
-    "automation_waste_cleared_at": "2026-12-03T00:52:30.266301+00:00",
+    "automation_waste_cleared_at": "2026-12-04T12:34:26.201050+00:00",
     "last_change": {
       "resumed": true
     },
@@ -21904,18 +22037,20 @@
         "last_head_sha": null
       }
     },
-    "last_action_at": "2026-12-03T00:52:30.266301+00:00",
-    "resumed_at": "2026-12-03T00:52:30.266301+00:00"
+    "last_action_at": "2026-12-04T12:34:26.201050+00:00",
+    "resumed_at": "2026-12-04T12:34:26.201050+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 6,
-    "evaluated_at": "2026-12-03T10:19:49.557221+00:00",
+    "attention_parked_count": 7,
+    "evaluated_at": "2026-12-04T23:19:10.207955+00:00",
     "should_send_full_queue_warning": false,
-    "pause_active": false,
+    "pause_active": true,
     "last_change": {
-      "resumed": true
+      "activated": true
     },
-    "resumed_at": "2026-10-14T07:12:50.922751+00:00"
+    "pause_started_at": "2026-12-04T07:59:29.320937+00:00",
+    "warned_at": "2026-12-04T08:00:28.672994+00:00",
+    "last_clearing_action_at": "2026-12-04T20:19:59.983164+00:00"
   },
   "queue_block_notify": {
     "last_fingerprint": "traffic_pause|project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation",
@@ -21923,7 +22058,8 @@
     "cooldown_hours": 12.0
   },
   "micro_compile_source": "ingest_gap_closure",
-  "source_gap_closure_run_id": "igc-20261126-01",
-  "source_trial_id": "igc-20261126-01",
-  "source_chain_root_id": "igc-20261126-01"
+  "source_gap_closure_run_id": "igc-20261129-01",
+  "source_trial_id": "igc-20261129-01",
+  "source_chain_root_id": "igc-20261129-01",
+  "workflow_failure_compiled": true
 }

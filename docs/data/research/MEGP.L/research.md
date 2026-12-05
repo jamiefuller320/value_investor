@@ -1,6 +1,6 @@
 # ME Group International plc (MEGP.L) — Research memo
 
-_Version 45 · Updated 2026-12-02T22:12:13.617241+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-04T22:42:21.435936+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Empty 22:11 news batch and no new filings; statutory 0.84× FCF cover plus H1 softness and the FY26 guidance cut still partly weaken the strong-buy screen at 37 weeks.
+Rationale: Empty 4 Dec evening news batch and no new filings; statutory 0.84× FCF cover plus H1 softness and the FY26 guidance cut still partly weaken the strong-buy screen at 37 weeks.
 RiskTags: accounting, cyclical, governance, competitive, key_person
 
 ## Weekly updates
@@ -232,4 +232,29 @@ H1 softness, the FY26 guidance cut and prior accounting/governance flags are unc
 ### 2026-12-02T22:12:13.617241+00:00
 No company filings or news in the batch since the 18:29 UTC refresh (`articles` empty at 22:11 UTC).  
 Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cover still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-03T18:21:53.680435+00:00
+No company filings or news in the batch since the 2 Dec 22:12 UTC refresh (`articles` empty as of 18:21 UTC).  
+The quantitative screen remains strong buy (37 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-03T20:29:02.136806+00:00
+No company filings or news in the batch since the 3 Dec 18:21 UTC refresh (`articles` empty as of 20:28 UTC).  
+Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-03T22:39:55.200223+00:00
+No company filings or news in the batch since the 3 Dec 20:29 UTC refresh (`articles` empty as of 22:39 UTC).  
+Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-04T18:19:54.185401+00:00
+No company filings or news in the batch since the 3 Dec 22:39 UTC refresh (`articles` empty as of 4 Dec 18:19 UTC).  
+Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-04T22:42:21.435936+00:00
+No company filings or news in the batch since the 4 Dec 18:19 UTC refresh (`articles` empty as of 22:39 UTC).  
+Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
 H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.

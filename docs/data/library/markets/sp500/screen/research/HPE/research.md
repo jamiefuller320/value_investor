@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:30:37.174456+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T23:02:55.748356+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: AMD Helios tie-ups mildly support the screen, but Seeking Alpha and Zacks valuation caution plus no Q4 10-K leave margin, inventory and debt risks unresolved versus strong buy.
+Rationale: Reported Elliott stake trim adds governance noise; without audited Q4 statements, margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -138,3 +138,26 @@ No material change to post-Q4 margin, inventory and leverage worries versus the 
 The late batch adds only sector-wide Nvidia export-control and Supermicro headlines; nothing HPE-specific.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
 No material change to furnished beat-and-raise versus margin, inventory and leverage worries.
+
+### 2026-12-03T18:40:08.476948+00:00
+3 December headlines extend Discover Barcelona agentic-AI and networking launches; Seeking Alpha’s afternoon roundup again lists HPE among analyst rating moves.  
+Sector pieces cite HPE down ~9–10% with Dell and Supermicro after earnings; Arista and listicle items are peer-only or retrospective.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-12-03T20:47:59.979075+00:00
+Since the afternoon refresh, the news batch adds only an AMD fair-value piece that cites HPE AI-hardware partnerships in passing.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).  
+No material change to post-Q4 margin, inventory and leverage worries versus the strong buy screen.
+
+### 2026-12-03T22:58:43.712101+00:00
+No material change. The 3 December evening news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K. Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+
+### 2026-12-04T18:41:54.824053+00:00
+4 December headlines mix a fund letter on record AI orders and backlog with UBS conference comments that component shortages may cap revenue conversion from order growth.  
+Peer pieces still cite HPE down roughly 8–10% over the past month alongside Dell and Supermicro; an Elliott holdings roundup is commentary only.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-12-04T23:02:55.748356+00:00
+Since the afternoon refresh, headlines report Elliott trimmed its HPE stake about 16% in a latest 13F roundup; a generic S&P top-performer piece is not HPE-specific.  
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).  
+Post-Q4 margin, inventory and leverage worries are unchanged versus the strong buy screen.

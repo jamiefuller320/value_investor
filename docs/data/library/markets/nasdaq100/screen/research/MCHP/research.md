@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 8 · Updated 2026-12-02T22:20:24.737350+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-04T22:51:24.585120+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.58
-Rationale: Quarterly revenue and FCF are recovering and PMC spin-off headlines continue, but on-file FY2026 FCF still trails common dividends and heavy net debt with thin cash leaves research neutral on the screen buy.
+Rationale: Quarterly revenue and FCF keep improving, but on-file FY2026 FCF still trails common dividends and heavy net debt with thin cash leaves research neutral on the screen buy.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
 
 ## Weekly updates
@@ -45,4 +45,29 @@ No material change.
 ### 2026-12-02T22:20:24.737350+00:00
 Since 18:40 UTC the batch adds only third-party peer stock-comparison headlines (ON, ALAB, AVGO vs MCHP); no new company filings.  
 Refreshed annual and quarterly files still show FY2026 FCF below common dividends and cash well below net debt.  
+No material change.
+
+### 2026-12-03T18:30:46.031966+00:00
+Since the 2 Dec refresh the batch adds third-party Simply Wall St commentary on the data-centre spin-off and an unrelated SpaceX data-centre headline; no new company filings.  
+Refreshed annual and quarterly files (3 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-03T20:38:48.257692+00:00
+No new headlines since the 18:30 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-03T22:48:13.768903+00:00
+No new headlines since the 20:38 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files (22:47 UTC) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-04T18:30:22.896563+00:00
+No new headlines since the 3 Dec 22:48 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files (4 Dec) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-04T22:51:24.585120+00:00
+No new headlines since the 4 Dec 18:30 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files (4 Dec 22:51 UTC) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.

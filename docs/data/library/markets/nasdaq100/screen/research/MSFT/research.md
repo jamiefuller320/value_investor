@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 4 · Updated 2026-12-02T18:32:06.317652+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-04T22:45:02.209554+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: Afternoon headlines add AI-winter sell calls and Anthropic rivalry noise; an IREN-linked DC delay note is peripheral—no new filings, so research still modestly confirms accumulate on the buy screen.
+Confidence: 0.73
+Rationale: Evening OpenAI revenue-miss and backlog-concentration coverage adds sentiment risk; with no new filings, research still modestly confirms accumulate on the buy screen amid partnership overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -28,3 +28,33 @@ Layoff-eligibility and YTD share-performance headlines are thin on detail—the 
 Coverage since mid-afternoon adds AI-winter and Anthropic rivalry sell narratives plus a thin Benzinga directional piece; an IREN analyst note cites Microsoft data-centre project delays.  
 Sector AI capex-peak debate and Buffett-market pieces are not MSFT-specific; no new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged—competitive and capex overhang themes persist without fresh fundamentals.
+
+### 2026-12-03T18:23:54.164372+00:00
+Headlines recycle Amazon–Anthropic competitive pressure and MSFT near support; coverage flags a 9 December voluntary exit deadline tied to AI staffing realignment.  
+Snowflake partnership expansion, a declared quarterly dividend and a bullish 2027 enterprise-AI spend note are mildly supportive; Halo studio M&A is peripheral.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.
+
+### 2026-12-03T20:31:51.835738+00:00
+Two evening headlines cite Microsoft among US agencies and tech firms urging quantum-resistant cryptography; coverage focuses on Bitcoin, not company fundamentals.  
+No new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.
+
+### 2026-12-03T22:41:52.131626+00:00
+Late batch repeats Amazon–Anthropic competitive framing and MSFT near support; Snowflake’s cited multibillion Microsoft contract is mildly supportive but not a new fundamental read-through.  
+Crypto–quantum and generic ETF/Dow listicles are peripheral; no new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged—competitive, capex and leverage themes from prior updates stand.
+
+### 2026-12-04T03:25:37.737873+00:00
+Overnight coverage cites a roughly 10% one-month pullback and debate on AI-trade and seat-based software risk; Burry ranks MSFT ahead of other hyperscalers—commentary only.  
+Cybersecurity and macro futures pieces are peripheral; no new SEC filings in this batch.  
+The September filing-based picture is unchanged.
+
+### 2026-12-04T18:23:13.397959+00:00
+OpenAI-linked revenue-fear coverage drove a Nasdaq tech sell-off; MSFT fell about 3% on 4 December alongside a soft November US jobs print.  
+Bill Gates’s Congressional AI-jobs letter and peripheral ETF or forecast listicles do not update company fundamentals.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.
+
+### 2026-12-04T22:45:02.209554+00:00
+Evening coverage amplifies OpenAI revenue-shortfall and hyperscaler backlog-concentration themes; one cited piece flags roughly 45% of Microsoft contracted backlog tied to a single customer.  
+A valuation note argues Azure momentum is adequately priced into 2027; market-close and macro AI-slowdown commentary is peripheral.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

@@ -1,15 +1,15 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 8 · Updated 2026-12-02T22:21:53.786025+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-04T22:52:50.070672+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Post-18:41 flow adds a small vested-share officer sale and peer cyclical listicles only; no filings and zero quant passes leave research neutral on hold.
+Confidence: 0.57
+Rationale: Evening batch is listicle and SanDisk peer colour only; earlier Goldman downgrade and AI-sector pressure still mildly weaken hold; zero quant passes unchanged.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -46,3 +46,28 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 ### 2026-12-02T22:21:53.786025+00:00
 Post-18:41 batch adds a cited 450-share officer sale (~$267k) after vesting, echoing earlier insider-sale headlines; Micron cyclical debate and AI listicles are peer/sector colour only.  
 No new company filings; screening snapshot still **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-03T18:32:17.894465+00:00
+3-Dec headlines cite Goldman’s semiconductor reshuffle downgrading Seagate (upgrading Micron peers), a cited ~3% share move, and a third-party $700 price target.  
+Yahoo pieces repeat record gross-margin/HAMR and post-drawdown fundamentals debate; wider memory-chip rally coverage is sector colour only.  
+No new company filings; screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-03T20:40:24.907131+00:00
+No new headlines since the 18:32 UTC refresh; the incremental news batch is empty.  
+Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.  
+No material change.
+
+### 2026-12-03T22:49:45.320871+00:00
+Post-20:40 headlines cite a cited ~23% weekly rally on Morgan Stanley’s buy list and Edgewater HDD-shortage views, partly offset by planned CEO and legal-chief share sales.  
+Yahoo still frames the move against prior drawdown and margin-peak debate; Goldman downgrade themes from the earlier batch remain in play.  
+No new company filings; screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-04T18:31:40.024817+00:00
+4-Dec headlines cite a cited ~8% drawdown on broader tech/AI-compute pressure (OpenAI revenue-miss reports) and repeat Goldman’s Neutral downgrade on Toshiba HDD-capacity competition.  
+Enterprise-storage diversification and peer WDC demand-through-2031 comments add supportive sector colour only; no new company filings.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-04T22:52:50.070672+00:00
+Post-18:31 headlines add a cited top-S&P listicle (734% gainer) and a SanDisk peer YTD piece; storage-sector colour only, not new Seagate fundamentals.  
+No new company filings; screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.  
+No material change.

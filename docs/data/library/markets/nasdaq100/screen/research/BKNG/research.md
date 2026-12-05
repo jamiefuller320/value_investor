@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 27 · Updated 2026-12-02T21:48:31.974336+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T21:39:28.413554+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Headlines flag BPD launch, post-Q3 fair-value trims and YTD weakness; no new filings—research neutrally confirms accumulate versus the buy screen.
+Rationale: No new disclosures in this batch; filing-backed FCF and scale still fit the buy screen, but regulatory, cyclical, competitive and leverage risks keep research at accumulate versus buy.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -143,3 +143,28 @@ Filing-backed fundamentals and the buy screen are unchanged.
 Since the 18:03 UTC pull, three Yahoo pieces cover BPD launch, a fair-value cut after Q3 target trims, and constructive blue-chip commentary; summaries cite sharp YTD share-price declines.  
 EDGAR re-fetch at 21:48 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-03T17:55:57.809327+00:00
+Since the 2 Dec 21:48 UTC pull, ten readable items centre on valuation (~16× earnings, cash-flow fair value), ~11.5% post-earnings drift, margin/FCF versus peers, and KAYAK’s 2027 travel report; no new fundamental disclosures.  
+EDGAR re-fetch at 17:55 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-03T19:36:08.479948+00:00
+No articles in the 19:35 UTC news batch since the 17:55 structured verdict.  
+EDGAR re-fetch at 19:35 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.
+
+### 2026-12-03T22:14:13.215497+00:00
+No articles in the 22:13 UTC news batch since the 19:36 UTC structured verdict.  
+EDGAR re-fetch at 22:13 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.
+
+### 2026-12-04T17:55:04.202542+00:00
+Since the 3 Dec 22:14 UTC pull, readable items are a Trefis/Yahoo risk headline (no detail in the supplied summary) and Kalkine travel-sector price commentary; the rest are options-chart stubs.  
+EDGAR re-fetch at 17:54 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-04T21:39:28.413554+00:00
+Since the 17:55 UTC structured verdict, the 21:39 batch adds one Yahoo options-chart stub only; no new fundamental disclosures.  
+EDGAR re-fetch at 21:39 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.

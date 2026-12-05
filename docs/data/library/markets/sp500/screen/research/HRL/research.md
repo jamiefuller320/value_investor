@@ -1,13 +1,30 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 1 · Updated 2026-09-14T07:36:46.056636+00:00 · Mode: structured_verdict_
+_Version 4 · Updated 2026-12-04T23:03:11.542710+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: caution
 Risk: medium
-Confidence: 0.66
-Rationale: SEC Q3 FY26 filings show adjusted diluted EPS up ~6% while volumes fell 7% and GAAP earnings were hit by Brazil/turkey divestitures, a Garudafood impairment and turkey antitrust settlement—neutral on the quant buy.
-RiskTags: cyclical, litigation, customer_concentration, key_person, competitive, pension, leverage
+Confidence: 0.75
+Rationale: Follow-on coverage on subdued FY27 guidance, dividend sustainability and Brakebush leverage reinforces caution; no new filings or facts that strengthen the screen buy case.
+RiskTags: cyclical, competitive, customer_concentration, key_person, litigation, pension, leverage
+
+## Weekly updates
+
+### 2026-12-03T22:59:17.103015+00:00
+FY26 Q4 results (8-K, 3 Dec) missed consensus; management guided FY27 adjusted EPS at $1.32–$1.42, below prior-year levels.  
+News reports retail weakness versus record Foodservice, plus higher freight and Brakebush-related interest costs; shares fell sharply on the outlook.  
+FY26 10-K filed 3 Dec; separate news noted a 61st consecutive dividend increase and higher operating cash flow.
+
+### 2026-12-04T18:42:14.143427+00:00
+Post-earnings news reports a sharp one-day share fall and multi-year lows after the miss and subdued FY27 outlook.  
+JPMorgan cut its price target; coverage also noted a plaintiff-firm investigation notice.  
+Foodservice leadership updates keep David Weber in charge of Brakebush; no new filings since the 3 Dec 10-K.
+
+### 2026-12-04T23:03:11.542710+00:00
+Follow-on commentary links the sell-off to multi-year lows and questions dividend safety against FY27 guidance below prior earnings.  
+Articles reiterate Brakebush-related interest costs and earnings dilution through FY27, partly offset by ~$1.1bn operating cash flow supporting the dividend streak.  
+No regulatory filings beyond the 3 Dec FY26 10-K.

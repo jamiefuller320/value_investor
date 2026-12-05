@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 29 · Updated 2026-12-02T22:31:59.556627+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-04T23:04:57.237019+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Screen cash metrics are unchanged, but Goldman’s conviction-list exit, unresolved CMS star-rating litigation and headline-only 2027 pledges still weaken the strong buy case.
+Rationale: The evening batch adds only Abbott peer comparison, January catalysts and dividend-yield colour; unresolved CMS star-rating litigation still weakens the screen buy case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -152,4 +152,29 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 ### 2026-12-02T22:31:59.556627+00:00
 No articles in the 2 Dec 22:31 news batch since the 18:52 refresh.  
 CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy cash metrics (Q3 diluted EPS $4.56) are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-03T18:41:50.045364+00:00
+3 Dec news adds a Raymond James Strong Buy upgrade, the ~$1bn Patria close on Chile/Colombia, and headline 2027 pledges on coverage changes and faster clinician payments; WSJ flags bipartisan insurer-squeeze risk as nearer term than Medicare for All.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-03T20:49:21.777909+00:00
+The evening batch since 18:41 adds only a Kalkine headline on a raised 2026 earnings floor and MCR/Optum focus, without article body or quantified detail in this pack.  
+CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy cash metrics (Q3 diluted EPS $4.56) are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-03T23:02:43.778712+00:00
+Since the 20:49 refresh, one yfinance piece ranks UNH eighth on a “best Dow Jones stocks” list and cites hedge-fund attention amid a record Dow rally; no quantified detail in this pack.  
+CMS star-rating litigation, the Goldman conviction-list exit and screen strong_buy metrics (Q3 diluted EPS $4.56) are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-04T18:44:04.470516+00:00
+4 Dec news largely repeats Raymond James Strong Buy ($450 target) and earnings-recovery framing despite Medicare uncertainty; all-time-high and P/E commentary add sentiment only, without filing detail.  
+Georgia workforce funding and prior-authorisation or coverage tweaks echo operational pledges; CMS star-rating litigation and the Goldman conviction-list exit are unchanged.  
+Screen buy metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body in this pack.
+
+### 2026-12-04T23:04:57.237019+00:00
+The evening batch since 18:44 adds only yfinance Abbott peer comparison, generic January-2027 catalysts and dividend-yield pieces; no filing-backed detail.  
+CMS star-rating litigation, the Goldman conviction-list exit and Medicare Advantage stress are unchanged; screen buy metrics and Q3 diluted EPS of $4.56 are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

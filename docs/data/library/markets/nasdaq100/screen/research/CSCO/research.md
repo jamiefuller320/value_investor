@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 26 · Updated 2026-12-02T21:53:31.307208+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T21:45:55.012141+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: A thin layoffs headline lacks SEC corroboration; unchanged Q1 EPS $1.14 on ~$18.5bn revenue still confirms accumulate on the buy screen amid margin, governance and competitive risks.
+Confidence: 0.72
+Rationale: Zacks momentum and post-quantum security headlines add sentiment only; with no new SEC bodies, unchanged Q1 FY27 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -138,3 +138,25 @@ No new SEC filing bodies in the supplied sources.
 Since the 18:08 UTC pass, one Barchart headline cites a fresh wave of Cisco layoffs; scale and timing are not corroborated in supplied SEC bodies.  
 The rest of the batch is a generic Buffett video and a Yahoo options quote; no new filing bodies.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; margin, insider-sale and governance themes are unchanged.
+
+### 2026-12-03T18:00:34.171793+00:00
+Since the 2 Dec evening pass, headlines tie a session rally to NSA post-quantum security demand and rebuilding AI-networking sentiment; Quiver notes no clear new company catalyst.  
+The London Company reports trimming CSCO on strength; Marvell Ethernet commentary is mild competitive colour; the uncorroborated layoff narrative persists.  
+No new SEC filing bodies; **buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue.
+
+### 2026-12-03T20:01:39.826453+00:00
+Since the 18:00 UTC pass, one Barron's live piece frames select tech names as winners after US government encryption warnings; the supplied summary does not name CSCO.  
+No new SEC filing bodies in supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; post-quantum, layoff and governance narratives from earlier passes are unchanged.
+
+### 2026-12-03T22:20:05.374797+00:00
+Since the 20:01 UTC pass, TipRanks links the rally to encryption fears and space-AI deal colour; Seeking Alpha cites an ~8% session upswing.  
+No new SEC filing bodies in supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; uncorroborated layoff and governance themes from earlier passes persist.
+
+### 2026-12-04T17:59:42.068584+00:00
+Since the 3 Dec evening pass, coverage adds 50- and 200-day moving-average breakouts, Zacks momentum and estimate-revision pieces, and repeated post-quantum encryption rally colour; Simply Wall St frames AI security and ~17% below fair value.  
+No new SEC filing bodies in supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue; uncorroborated layoff and governance themes persist.
+
+### 2026-12-04T21:45:55.012141+00:00

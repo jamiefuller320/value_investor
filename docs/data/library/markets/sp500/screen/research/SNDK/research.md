@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 45 · Updated 2026-12-03T07:50:49.338759+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-04T22:50:02.230409+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.58
-Rationale: CEO data-centre NAND mix adds mild support, yet lawmakers' Nvidia scrutiny, NAND-peak anxiety at UBS and a fresh slide still weaken the strong-buy case despite on-file cash generation.
+Confidence: 0.60
+Rationale: Goldman target cut and Japan competition add to OpenAI-led memory stress; on-file cash flow stays strong but no new guidance, so research still weakens the strong-buy case.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -216,3 +216,28 @@ On-file financials (fetched 2 December) still show very strong free cash flow (~
 3 December press cites CEO comments that data centres drive NAND growth and downplay spot-price worries, ahead of the UBS conference, beside a ~4% slide with the wider AI trade and oversold-bounce notes.  
 Barron’s links chip weakness to lawmakers’ Nvidia criticism; coverage still centres on whether NAND pricing has peaked, with shares ~70% below the June peak.  
 No new SNDK issuer filings in the batch; financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T18:29:18.693204+00:00
+Afternoon 3 December press reports ~9–12% gains as Goldman favours SNDK over newly upgraded Micron and buyback or AI-storage pieces cluster; NAND spot-price crack and peak-earnings debate persist.
+Congress-week Nvidia coverage lifts memory peers; Seeking Alpha and peers still frame cyclical trap risk—no new SNDK issuer filings in the batch.
+On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T20:37:23.465861+00:00
+Evening press reports ~11% gains and volatile rebound trading; Seeking Alpha and Yahoo extend Goldman-led rally coverage.  
+Yahoo cites Bridgewater’s larger September stake and Cramer still favouring Micron over SK Hynix—no new SNDK issuer filings in the batch.  
+Financials re-fetched 3 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-03T22:46:47.043875+00:00
+Late batch adds a Yahoo CEO piece arguing investors overread falling NAND spot prices; press says contracts cover only about half of this fiscal year’s output.  
+Reinforces earlier conference-week messaging on data-centre demand; no new SNDK issuer filings in the batch.  
+On-file financials still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-04T18:27:51.284211+00:00
+4 December headlines link SNDK to a broad AI-chip retreat after WSJ OpenAI revenue fears and a weak US jobs report; memory peers sold off with Nvidia.  
+Press reports SNDK fell then rebounded intraday on SK Hynix’s cancelled New York fab news; Benzinga notes gains despite OpenAI worries.  
+No new SNDK issuer filings; financials re-fetched 4 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-04T22:50:02.230409+00:00
+Evening 4 December press cites a Goldman Sachs target cut and fresh Japanese NAND competition, yet SNDK still closed higher.
+WSJ OpenAI revenue fears and a weak US jobs report drove a broader AI-chip selloff; coverage details SK Hynix’s dropped $45bn New York plan, leaving Micron as the main US memory builder.
+No new SNDK issuer filings in the batch; on-file financials still show very strong free cash flow.

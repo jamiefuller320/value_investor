@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 9 · Updated 2026-12-02T22:17:43.187305+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-04T22:48:58.096336+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.55
-Rationale: Late 2 Dec batch adds nothing new; FY27 cuts, softer transfers and pending IPART still temper the buy screen while on-file FCF and deleveraging partly support cheapness.
+Rationale: Empty late 4 Dec news; FY27 cuts, softer transfers and pending IPART temper the buy screen while on-file FCF and deleveraging partly support cheapness.
 RiskTags: regulatory, cyclical, competitive, accounting, leverage
 
 ## Weekly updates
@@ -53,3 +53,28 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 No material change: the 2 Dec late-evening news batch since the 18:37 refresh contains no new articles.  
 Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
 Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-03T18:28:17.240413+00:00
+3 Dec batch: two thin Kalkine pieces on FY26 results and Australian settlement platform role; no new ASX filing bodies.  
+Prior themes—FY27 guidance cuts, softer transfers, pending IPART ELNO review, UK spend—unchanged.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-03T20:36:03.453238+00:00
+No material change: the 3 Dec evening news batch since the 18:28 refresh contains no new articles.  
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-03T22:45:46.652544+00:00
+No material change: the 3 Dec late-evening news batch since the 20:36 refresh contains no new articles.  
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-04T18:26:59.227154+00:00
+No material change: the 4 Dec news batch since the 3 Dec late-evening refresh contains no new articles.  
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; no new ASX filing bodies in this batch.
+
+### 2026-12-04T22:48:58.096336+00:00
+No material change: the 4 Dec late-evening news batch since the 18:26 refresh contains no new articles.  
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; filings index re-fetched without new ASX bodies.

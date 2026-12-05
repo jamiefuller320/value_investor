@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 26 · Updated 2026-12-02T22:21:31.449055+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-04T22:52:33.133210+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.64
-Rationale: Research still weakens the buy: empty 2 Dec evening batch and no new filings; Aug-10-Q, Belgian duty/VAT and frozen-dividend pressures are unchanged ahead of 17 Dec Q2.
-RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation
+Rationale: Research still weakens the buy: the 4 Dec evening batch is a gift-stock listicle only; Aug 10-Q pressure and Belgian, reset and dividend themes are unchanged ahead of 17 Dec Q2.
+RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance
 
 ## Weekly updates
 
@@ -137,4 +137,29 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 ### 2026-12-02T22:21:31.449055+00:00
 News batch since the 18:41 refresh is empty; no new company filings in the supplied set.  
 Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT and frozen-dividend themes, are unchanged.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-03T18:31:49.510617+00:00
+Since the 2 Dec evening refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines expand Belgian €1.5bn customs-duty and VAT trial reporting, sceptical CEO commentary, and CFO framing of an approximate $7bn four-franchise revenue reduction nearing completion.  
+Aug-2026 10-Q pressure and Q2 FY27 on 17 Dec remain unchanged or outside the supplied sources.
+
+### 2026-12-03T20:40:07.011379+00:00
+Since the 18:31 refresh, the batch is thin: one hypothetical dividend-portfolio piece naming Nike—no new SEC filings.  
+Aug-2026 10-Q pressure, Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-03T22:49:21.202934+00:00
+Since the 20:40 refresh, one commentary piece on consumer stocks to sell before 2027—no new SEC filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-04T18:31:21.231037+00:00
+Since the 3 Dec 22:49 refresh, the batch is mostly commentary and one unrelated DoorDash headline; no new SEC filings in the supplied set.  
+Nike items cite Shanghai Marathon partnership renewal to 2031 and a bargain-versus-trap piece on the five-year scorecard.  
+Aug-2026 10-Q pressure and Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 FY27 on 17 Dec remains outside sources.
+
+### 2026-12-04T22:52:33.133210+00:00
+Since the 18:31 refresh, the batch is thin: one generic gift-stock listicle only—no new SEC filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.

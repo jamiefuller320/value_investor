@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 27 · Updated 2026-12-02T22:23:29.993177+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-04T22:54:04.819585+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.65
-Rationale: Post-18:44 flow is peer-only Micron cycle debate; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF are unchanged—research partly confirms buy but structural risks stay unresolved.
+Confidence: 0.66
+Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF unchanged; peer-only SanDisk press adds NAND competition/cycle colour—partly confirms buy on cash flow, structural risks unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -142,4 +142,29 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 ### 2026-12-02T22:23:29.993177+00:00
 The post-18:44 batch is peer-only: one Micron piece on rebound versus cyclical-trap debate; no WDC-specific items in the supplied files.
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-03T18:33:52.674217+00:00
+Wednesday’s batch pairs third-party WDC growth/AI narrative pieces (Zacks, Simply Wall St) with a NAND price-crack cyclical warning and peer-led memory sector rally coverage.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-03T20:42:02.207851+00:00
+The post-18:33 batch is thin: one TradingKey piece cites WDC up about 3.4% on 3 Dec, without fresh fundamentals in the supplied summary.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-03T22:51:48.860648+00:00
+The post-20:42 batch is peer-only: one Yahoo piece on Seagate’s weekly rally, Morgan Stanley buy-list context and HDD-shortage commentary through 2028; no WDC-specific items in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-04T18:33:21.831384+00:00
+Thursday’s batch pairs third-party CEO commentary (no demand slowdown, supply discussions through 2031) with Zacks cash-flow and investor-attention pieces; peer NAND/HDD cycle notes persist.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-04T22:54:04.819585+00:00
+The post-18:33 batch is peer-only: two Yahoo SanDisk pieces (Goldman target cut, Japan competition, strong yearly rally review); no WDC-specific items in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
