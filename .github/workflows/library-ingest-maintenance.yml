@@ -188,6 +188,16 @@ jobs:
           fi
           bash scripts/ingest_hunt_commit.sh "${HUNT[@]}"
 
+      # ESEF-market holdings then buy tier: annual EPS rows Yahoo no longer
+      # returns, from filings.xbrl.org. Fail-soft. docs/ops/xbrl-annual-eps.md
+      - name: Fill missing annual EPS from XBRL filings
+        if: steps.wait_head.outputs.idle == 'true'
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          ftse-xbrl-eps run --scope library --max-tickers 40 --max-runtime-seconds 600 \
+            --summary-path docs/data/library/xbrl_annual_eps_library.json
+
       - name: Evaluate library gap-closure follow-up
         id: gap_followup
         if: steps.wait_head.outputs.idle == 'true'

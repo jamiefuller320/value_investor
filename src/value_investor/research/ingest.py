@@ -1392,9 +1392,16 @@ def ingest_research_sources(
         load_financials_dict,
         merge_quarterly_history,
     )
+    from value_investor.research.xbrl_annual_eps import (
+        apply_xbrl_eps_fills,
+        load_xbrl_eps_source,
+        strip_xbrl_fills,
+    )
     from value_investor.storage import read_json, resolve_json_path, write_json
 
-    financials = merge_quarterly_history(load_financials_dict(financials_path), financials)
+    previous_financials = strip_xbrl_fills(load_financials_dict(financials_path))
+    financials = merge_quarterly_history(previous_financials, financials)
+    financials = apply_xbrl_eps_fills(financials, load_xbrl_eps_source(sources_dir))
     write_json(financials_path, financials, compact=True, compress=False)
 
     snapshot_path = sources_dir / "screening_snapshot.json"

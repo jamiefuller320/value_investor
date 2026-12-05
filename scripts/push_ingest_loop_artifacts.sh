@@ -21,6 +21,7 @@ INGEST_ARTIFACT_PATHS=(
   docs/data/engineering_tasks.json
   docs/data/research
   docs/data/ingest_backlog.json
+  docs/data/xbrl_annual_eps.json
 )
 
 git_clean_state() {

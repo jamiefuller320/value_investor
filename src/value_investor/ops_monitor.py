@@ -4075,6 +4075,49 @@ def check_sec_companyfacts_coverage(
     ]
 
 
+def check_annual_eps_sources(*, data_dir: Path | None = None) -> list[OpsFinding]:
+    """Observe-only: latest-year annual EPS source on FTSE + ESEF holdings and buy tier.
+
+    Info: latest-year EPS by source (vendor, vendor carry-forward, XBRL tagged or
+    derived) and rows filled from XBRL / carried forward. Warn: a holding or
+    buy-tier name whose latest fiscal year has EPS from no source. Reads committed
+    ``financials_annual.json`` files; no network, no ingest or rememo
+    (``auto_fixable=False``). See docs/ops/xbrl-annual-eps.md.
+    """
+    from value_investor.research.xbrl_annual_eps import (
+        OPS_FAILED_TITLE,
+        ops_findings_from_eps_coverage,
+        p1_targets,
+        summarize_eps_coverage,
+    )
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        summary = summarize_eps_coverage(p1_targets(data_dir=root))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=OPS_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    if not summary.get("names"):
+        return []
+    return [
+        OpsFinding(
+            severity=str(finding["severity"]),
+            category=str(finding["category"]),
+            title=str(finding["title"]),
+            summary=str(finding["summary"]),
+            auto_fixable=False,
+        )
+        for finding in ops_findings_from_eps_coverage(summary)
+    ]
+
+
 def check_sec_filing_aligned_twin(
     *,
     library_root: Path | None = None,
@@ -5752,6 +5795,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_entry_blind_review_queue))
     findings.extend(_guarded_check(check_entry_news_polarity))
     findings.extend(_guarded_check(check_entry_revisit_review_queue))
+    findings.extend(_guarded_check(check_annual_eps_sources))
     findings.extend(_guarded_check(check_operating_decline_gate))
     findings.extend(_guarded_check(check_sector_headwind_gate))
     findings.extend(_guarded_check(check_strategy_book_memo_job))

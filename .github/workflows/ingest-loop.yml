@@ -186,6 +186,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # Yahoo stopped returning annual EPS / share rows for non-US listings on
+      # 2026-12-01. Fill them from ESEF/UKSEF XBRL (filings.xbrl.org) for FTSE
+      # holdings then buy tier; the ingest loop's rewrite re-applies the fills.
+      # Fail-soft so an XBRL outage never blocks ingest. docs/ops/xbrl-annual-eps.md
+      - name: Fill missing annual EPS from XBRL filings
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          ftse-xbrl-eps run --scope ftse --max-tickers 60 --max-runtime-seconds 600 \
+            --summary-path docs/data/xbrl_annual_eps.json
+
       - name: Run weekday ingest loop
         id: loop
         # Soft budget (default 3600s) is also enforced inside each ticker via

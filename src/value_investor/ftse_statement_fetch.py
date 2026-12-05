@@ -81,16 +81,25 @@ def write_fetched_statement(result: StatementFetch, sources_dir: Path) -> Path:
     """Write the dry-run payload. Does not fetch again.
 
     Quarterly income and cash-flow periods already in the file are kept.
-    Overlapping periods take the newly fetched row. Other keys are the new payload.
+    Overlapping periods take the newly fetched row. Annual EPS / share rows the
+    vendor left missing are filled from ``sources/xbrl_annual_eps.json``
+    (``xbrl_annual_eps``). Other keys are the new payload.
     """
 
     from value_investor.quarterly_history_backfill import (
         load_financials_dict,
         merge_quarterly_history,
     )
+    from value_investor.research.xbrl_annual_eps import (
+        apply_xbrl_eps_fills,
+        load_xbrl_eps_source,
+        strip_xbrl_fills,
+    )
 
     path = Path(sources_dir) / STATEMENT_NAME
-    payload = merge_quarterly_history(load_financials_dict(path), result.payload)
+    previous = strip_xbrl_fills(load_financials_dict(path))
+    payload = merge_quarterly_history(previous, result.payload)
+    payload = apply_xbrl_eps_fills(payload, load_xbrl_eps_source(sources_dir))
     return write_json(path, payload, compact=True, compress=False)
 
 
