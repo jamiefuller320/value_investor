@@ -678,6 +678,7 @@ def _park_task(
     from_status: str,
     apply: bool,
     parked_policy: str | None = None,
+    extra_fields: dict[str, Any] | None = None,
 ) -> RecoveryAction:
     action = RecoveryAction(
         task_id=task_id,
@@ -695,8 +696,48 @@ def _park_task(
             parked_reason=reason,
             parked_policy=_infer_parked_policy(reason, explicit=parked_policy),
             parked_at=datetime.now(UTC).isoformat(),
+            **dict(extra_fields or {}),
         )
     return action
+
+
+# Describe the *current* park only; cleared on unpark. ``preflight_failures`` is
+# history and survives unpark so reburn classification can read it later.
+CURRENT_PARK_EVIDENCE_FIELDS: tuple[str, ...] = (
+    "parked_preflight_checks",
+    "parked_clash_prs",
+    "parked_clash_kinds",
+    "reburn_cause",
+)
+_PARK_STATE_FIELDS: tuple[str, ...] = (
+    "parked_reason",
+    "parked_at",
+    "parked_policy",
+    *CURRENT_PARK_EVIDENCE_FIELDS,
+)
+
+
+def _preflight_park_fields(
+    row: dict[str, Any],
+    preflight_report: dict[str, Any],
+    *,
+    run_id: str | None,
+    now: datetime,
+) -> dict[str, Any]:
+    from value_investor.engineering_preflight import (
+        PREFLIGHT_FAILURE_HISTORY_LIMIT,
+        preflight_failure_entry,
+    )
+
+    entry = preflight_failure_entry(preflight_report, run_id=run_id, at=now.isoformat())
+    history = [item for item in list(row.get("preflight_failures") or []) if isinstance(item, dict)]
+    history.append(entry)
+    return {
+        "parked_preflight_checks": list(entry["checks"]),
+        "parked_clash_prs": list(entry["clash_prs"]),
+        "parked_clash_kinds": list(entry["clash_kinds"]),
+        "preflight_failures": history[-PREFLIGHT_FAILURE_HISTORY_LIMIT:],
+    }
 
 
 def park_agent_task(
@@ -706,8 +747,16 @@ def park_agent_task(
     tasks_path: Path = COMMITTED_TASKS_PATH,
     parked_policy: str | None = None,
     apply: bool = True,
+    preflight_report: dict[str, Any] | None = None,
+    run_id: str | None = None,
+    extra_fields: dict[str, Any] | None = None,
 ) -> RecoveryAction | None:
-    """Park an open/failed task from the agent workflow (e.g. workflows permission)."""
+    """Park an open/failed task from the agent workflow (e.g. workflows permission).
+
+    ``preflight_report`` (``ftse-engineering --json preflight`` output) records the
+    failing check names and blocking PRs on the row so recovery can later tell a
+    clash park from a pytest/ruff park.
+    """
     wanted = str(task_id or "").strip()
     if not wanted:
         return None
@@ -721,6 +770,11 @@ def park_agent_task(
     from_status = str(row.get("status") or "open")
     if from_status in {"merged", "completed", "cancelled", PARKED_STATUS}:
         return None
+    fields = dict(extra_fields or {})
+    if preflight_report:
+        fields.update(
+            _preflight_park_fields(row, preflight_report, run_id=run_id, now=datetime.now(UTC))
+        )
     return _park_task(
         wanted,
         reason=reason,
@@ -728,6 +782,7 @@ def park_agent_task(
         from_status=from_status,
         apply=apply,
         parked_policy=parked_policy or PARKED_POLICY_WORKFLOW_PERMISSION,
+        extra_fields=fields,
     )
 
 
@@ -765,7 +820,7 @@ def unpark_agent_task(
         return action
     prior_row = dict(row)
     row["status"] = "open"
-    for key in ("parked_reason", "parked_at", "parked_policy"):
+    for key in _PARK_STATE_FIELDS:
         row.pop(key, None)
     tasks_path = Path(tasks_path)
     tasks_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2142,14 +2197,124 @@ def gap_closure_park_is_resolved(row: dict[str, Any]) -> bool:
         return False
 
 
+def _open_pr_numbers(open_prs: list[dict[str, Any]] | None) -> set[int]:
+    numbers: set[int] = set()
+    for pr in open_prs or []:
+        if not isinstance(pr, dict):
+            continue
+        try:
+            numbers.add(int(pr.get("number")))
+        except (TypeError, ValueError):
+            continue
+    return numbers
+
+
+def recorded_blocking_prs(row: dict[str, Any]) -> list[int]:
+    """PR numbers persisted on a parked row as the clash that caused the park."""
+    raw = list(row.get("parked_clash_prs") or [])
+    cause = row.get("reburn_cause")
+    if isinstance(cause, dict):
+        raw.extend(cause.get("clash_prs") or [])
+    out: set[int] = set()
+    for item in raw:
+        try:
+            out.add(int(item))
+        except (TypeError, ValueError):
+            continue
+    return sorted(out)
+
+
+REBURN_CAUSE_CLASH = "clash"
+REBURN_CAUSE_MIXED = "mixed"
+REBURN_CAUSE_UNKNOWN = "unknown"
+
+
+def classify_reburn_failures(
+    tasks: list[dict[str, Any]],
+    failures: list[dict[str, Any]] | None,
+) -> dict[str, Any]:
+    """Explain an automation-waste reburn from persisted preflight failure entries.
+
+    Each GitHub failed run is matched by run id against ``preflight_failures`` entries on
+    task rows. The cause is ``clash`` only when **every** failed run is a clash-only
+    preflight failure; any pytest/ruff/path-guard failure makes it ``mixed`` and any run
+    without a recorded preflight entry (agent crash, park push lost) ``unknown``.
+    """
+    from value_investor.engineering_preflight import is_clash_only_failure
+
+    by_run: dict[str, dict[str, Any]] = {}
+    for row in tasks:
+        for entry in list(row.get("preflight_failures") or []):
+            if isinstance(entry, dict) and entry.get("run_id"):
+                by_run[str(entry["run_id"])] = {**entry, "task_id": row.get("id")}
+
+    clash_runs: list[str] = []
+    other_runs: list[str] = []
+    unknown_runs: list[str] = []
+    clash_prs: set[int] = set()
+    check_counts: dict[str, int] = {}
+    for run in failures or []:
+        raw_id = run.get("id") if run.get("id") is not None else run.get("databaseId")
+        run_id = "" if raw_id is None else str(raw_id).strip()
+        entry = by_run.get(run_id) if run_id else None
+        if entry is None:
+            unknown_runs.append(run_id or "?")
+            continue
+        for name in entry.get("checks") or []:
+            check_counts[str(name)] = check_counts.get(str(name), 0) + 1
+        if is_clash_only_failure(entry):
+            clash_runs.append(run_id)
+            clash_prs.update(int(n) for n in entry.get("clash_prs") or [])
+        else:
+            other_runs.append(run_id)
+
+    if clash_runs and not other_runs and not unknown_runs:
+        cause = REBURN_CAUSE_CLASH
+    elif other_runs:
+        cause = REBURN_CAUSE_MIXED
+    else:
+        cause = REBURN_CAUSE_UNKNOWN
+    return {
+        "cause": cause,
+        "clash_prs": sorted(clash_prs),
+        "clash_run_ids": clash_runs,
+        "other_run_ids": other_runs,
+        "unknown_run_ids": unknown_runs,
+        "failure_checks": dict(sorted(check_counts.items())),
+        "failure_count": len(list(failures or [])),
+    }
+
+
+def reburn_park_is_clash_healed(
+    row: dict[str, Any],
+    *,
+    tasks: list[dict[str, Any]],
+    open_prs: list[dict[str, Any]] | None = None,
+) -> bool:
+    """True for a clash-caused reburn park whose blocking PRs closed and clash checks pass."""
+    cause = row.get("reburn_cause")
+    if not isinstance(cause, dict) or cause.get("cause") != REBURN_CAUSE_CLASH:
+        return False
+    if not recorded_blocking_prs(row):
+        return False
+    return preflight_park_is_healed(row, tasks=tasks, open_prs=open_prs)
+
+
 def preflight_park_is_healed(
     row: dict[str, Any],
     *,
     tasks: list[dict[str, Any]],
     open_prs: list[dict[str, Any]] | None = None,
 ) -> bool:
-    """True when a preflight_clash park would dispatch cleanly against current in-flight work."""
+    """True when a preflight_clash park would dispatch cleanly against current in-flight work.
+
+    Blocking PRs recorded at park time (``parked_clash_prs`` / ``reburn_cause``) must
+    no longer be open: the heal check skips merge-tree, so without this a merge-tree
+    park reopened immediately and re-burned the next agent run.
+    """
     if allowlist_mismatches_filing_title(row):
+        return False
+    if set(recorded_blocking_prs(row)) & _open_pr_numbers(open_prs):
         return False
     try:
         from value_investor.engineering_preflight import (
@@ -2218,6 +2383,8 @@ def housekeep_parked_tasks(
     - Cancel parked gap-closure rows when the ticker's material gaps are already closed.
     - Cancel parked gap-closure rows superseded by a merged same-ticker sibling.
     - Unpark healed ``preflight_clash`` rows when clash checks are clean again.
+    - Unpark ``reburn_loop`` rows whose ``reburn_cause`` is clash-only once the
+      blocking PRs are closed (never pytest/ruff/no-diff/unknown reburns).
     - Backfill ``parked_policy`` on informational parks (no-diff cap, duplicate).
 
     Runs from ``recover_engineering_queue`` **before** the attention-parked pause /
@@ -2412,7 +2579,41 @@ def housekeep_parked_tasks(
             )
             # Refresh in-memory status so later rows see this as open for clash checks.
             row["status"] = "open"
-            for key in ("parked_reason", "parked_at", "parked_policy"):
+            for key in _PARK_STATE_FIELDS:
+                row.pop(key, None)
+            continue
+
+        if (
+            auto_unpark_healed_preflight
+            and policy == PARKED_POLICY_REBURN
+            and reburn_park_is_clash_healed(row, tasks=tasks, open_prs=open_prs)
+        ):
+            blocking = ", ".join(f"#{n}" for n in recorded_blocking_prs(row))
+            unpark_reason = (
+                f"tier-1 housekeep: clash-caused reburn healed — blocking PR(s) {blocking} "
+                "closed; reopen for engineering-agent dispatch"
+            )
+            if apply:
+                action = unpark_agent_task(
+                    task_id,
+                    reason=unpark_reason,
+                    tasks_path=tasks_path,
+                    apply=True,
+                )
+                if action is None:
+                    result.skipped.append(
+                        {"task_id": task_id, "reason": "unpark_healed_clash_reburn_failed"}
+                    )
+                    continue
+            result.unparked.append(
+                ParkedHousekeepAction(
+                    task_id=task_id,
+                    action="unpark_healed_clash_reburn",
+                    reason=unpark_reason,
+                )
+            )
+            row["status"] = "open"
+            for key in _PARK_STATE_FIELDS:
                 row.pop(key, None)
             continue
 

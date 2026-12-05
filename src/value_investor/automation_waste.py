@@ -28,6 +28,7 @@ DEFAULT_ENG_AGENT_FAIL_THRESHOLD = 3
 DEFAULT_ENG_AGENT_WINDOW_HOURS = 6
 DEFAULT_CURSOR_WORKFLOW_FAIL_THRESHOLD = 3
 DEFAULT_CURSOR_WORKFLOW_WINDOW_HOURS = 12
+CLASH_REBURN_BACKSTOP_MULTIPLIER = 2
 
 # Workflows that call CURSOR_API_KEY / composer and are safe to flag on
 # unresolved fail loops (no success after the failures). Extensible.
@@ -84,18 +85,32 @@ def detect_engineering_agent_reburn(
     fail_threshold: int = DEFAULT_ENG_AGENT_FAIL_THRESHOLD,
     window_hours: float = DEFAULT_ENG_AGENT_WINDOW_HOURS,
 ) -> WasteSignal | None:
-    """Same open eng task keeps burning Composer without an in-flight PR."""
+    """Same open eng task keeps burning Composer without an in-flight PR.
+
+    Clash-only preflight failures (matched by run id to ``preflight_failures`` on
+    task rows) are counted separately: a PR clash is not the task burning spend, and
+    the clash park itself holds until the blocking PR closes. They still trip the
+    signal at ``CLASH_REBURN_BACKSTOP_MULTIPLIER`` × threshold in case a heal loop
+    keeps reopening a clash-blocked task.
+    """
     failures = list(recent_agent_failures or [])
-    if len(failures) < max(1, int(fail_threshold)):
+    threshold = max(1, int(fail_threshold))
+    if len(failures) < threshold:
         return None
 
     status = summarize_queue(tasks_path=tasks_path, open_prs=open_prs)
     if status.open_count <= 0 or status.in_flight_pr is not None:
         return None
 
+    from value_investor.engineering_recovery import classify_reburn_failures
     from value_investor.engineering_tasks import load_engineering_tasks
 
     data = load_engineering_tasks(tasks_path)
+    cause = classify_reburn_failures(list(data.get("tasks") or []), failures)
+    clash_count = len(cause["clash_run_ids"])
+    counted = len(failures) - clash_count
+    if counted < threshold and clash_count < threshold * CLASH_REBURN_BACKSTOP_MULTIPLIER:
+        return None
     open_ids = [
         str(row.get("id") or "")
         for row in list(data.get("tasks") or [])
@@ -127,6 +142,9 @@ def detect_engineering_agent_reburn(
             "open_count": status.open_count,
             "in_flight_pr": status.in_flight_pr,
             "fail_threshold": int(fail_threshold),
+            "clash_failure_count": clash_count,
+            "counted_failure_count": counted,
+            "reburn_cause": cause["cause"],
         },
     )
 

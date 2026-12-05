@@ -304,8 +304,10 @@ def remediate_automation_waste(
     from value_investor.automation_waste import collect_automation_waste_signals
     from value_investor.engineering_recovery import (
         PARKED_POLICY_REBURN,
+        classify_reburn_failures,
         park_agent_task,
     )
+    from value_investor.engineering_tasks import load_engineering_tasks
 
     now = now or _utcnow()
     policy = policy or _traffic_policy()
@@ -371,6 +373,13 @@ def remediate_automation_waste(
 
     parked_ids: list[str] = []
     if policy.get("park_on_automation_waste", True):
+        # Persist *why* the reburn fired so housekeep can self-heal clash-only reburns
+        # once the blocking PR closes (pytest/ruff/unknown reburns stay for a human).
+        reburn_cause = classify_reburn_failures(
+            list(load_engineering_tasks(tasks_path).get("tasks") or []),
+            recent_agent_failures,
+        )
+        reburn_cause["at"] = now.isoformat()
         for signal in remediable:
             for task_id in signal.task_ids:
                 if not task_id:
@@ -385,6 +394,7 @@ def remediate_automation_waste(
                     tasks_path=tasks_path,
                     parked_policy=PARKED_POLICY_REBURN,
                     apply=apply,
+                    extra_fields={"reburn_cause": dict(reburn_cause)},
                 )
                 if action is not None:
                     parked_ids.append(task_id)
@@ -623,6 +633,57 @@ def _enrich_pr_merge_state(
     return enriched
 
 
+def pr_merge_conflict_state(row: dict[str, Any]) -> tuple[bool, str]:
+    """``(conflicts_with_base, mergeable_state)`` from REST or ``gh --json`` PR fields."""
+    mergeable_state = str(row.get("mergeable_state") or "").lower()
+    mergeable = row.get("mergeable")
+    # gh pr list may return MERGEABLE / CONFLICTING / UNKNOWN strings.
+    if isinstance(mergeable, str):
+        token_m = mergeable.strip().upper()
+        if token_m == "CONFLICTING":
+            mergeable = False
+            mergeable_state = mergeable_state or "dirty"
+        elif token_m == "MERGEABLE":
+            mergeable = True
+        elif token_m == "UNKNOWN":
+            mergeable = None
+    # "unstable" alone is not a conflict signal — rely on check-runs for CI.
+    return (mergeable is False or mergeable_state in {"dirty"}), mergeable_state
+
+
+STALE_OPEN_PR_FINDING_TITLE = "Open PR conflicts with main"
+
+
+def list_main_conflicting_prs(
+    open_prs: list[dict[str, Any]] | None,
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+) -> list[dict[str, Any]]:
+    """Every open PR (human or engineering) whose branch no longer merges cleanly into main."""
+    rows: list[dict[str, Any]] = []
+    for raw in open_prs or []:
+        if not isinstance(raw, dict):
+            continue
+        number = _pr_number(raw)
+        if number is None:
+            continue
+        row = _enrich_pr_merge_state(raw, repo=repo, token=token)
+        conflict, mergeable_state = pr_merge_conflict_state(row)
+        if not conflict:
+            continue
+        rows.append(
+            {
+                "number": number,
+                "branch": _pr_branch(row),
+                "title": str(row.get("title") or ""),
+                "url": str(row.get("html_url") or row.get("url") or ""),
+                "mergeable_state": mergeable_state or None,
+            }
+        )
+    return rows
+
+
 def _checks_failed_for_pr(
     pr_number: int,
     *,
@@ -658,20 +719,7 @@ def classify_stuck_prs(
         if number is None:
             continue
         row = _enrich_pr_merge_state(raw, repo=repo, token=token)
-        mergeable_state = str(row.get("mergeable_state") or "").lower()
-        mergeable = row.get("mergeable")
-        # gh pr list may return MERGEABLE / CONFLICTING / UNKNOWN strings.
-        if isinstance(mergeable, str):
-            token_m = mergeable.strip().upper()
-            if token_m == "CONFLICTING":
-                mergeable = False
-                mergeable_state = mergeable_state or "dirty"
-            elif token_m == "MERGEABLE":
-                mergeable = True
-            elif token_m == "UNKNOWN":
-                mergeable = None
-        conflict = mergeable is False or mergeable_state in {"dirty"}
-        # "unstable" alone is not a conflict signal — rely on check-runs for CI.
+        conflict, mergeable_state = pr_merge_conflict_state(row)
 
         check_state = _checks_failed_for_pr(number, repo=repo, token=token)
         checks_failed = bool(check_state.get("available") and check_state.get("all_failed"))
