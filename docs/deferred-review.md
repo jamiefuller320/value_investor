@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-05T03:01:25+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-05T17:38:56+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -642,6 +642,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L739 | **Compare XBRL-filled EPS with vendor EPS once Yahoo returns non-US rows** | When Yahoo resumes annual EPS for non-US listings, vendor values replace filled_from_xbrl rows. Log tagged-vs-vendor and derived-vs-vendor differences per name to measure the derived basis (balance-sheet year-end shares) error before relying on it in fair value. | Yahoo returns Basic EPS for London names again, or 20+ derived XBRL rows exist on holdings / buy tier |
 | L740 | **Recompute cashflow_metrics after annual cash-flow carry-forward** | cashflow_metrics (latest-year scalars such as operating_cashflow, free_cashflow) is computed from the raw Yahoo fetch before vendor carry-forward, so a dropped Operating Cash Flow / Free Cash Flow row is restored in cash_flow but the scalar stays null. Recompute (or fill nulls) from the merged annual rows, with provenance, once a carried cash-flow row is seen on a holding or buy-tier name's latest year. | Ops finding 'Vendor per-share rows on latest fiscal year (observe)' reports cash_flow carried rows on a latest fiscal year of a holding or buy-tier name |
 | L741 | **Row-level carry-forward for overlapping quarterly periods** | The quarterly merge keeps older periods but an overlapping period takes the new row wholesale, so a row Yahoo drops from a still-returned quarter is lost. Annual carry-forward now covers every row; quarterly was left out because Yahoo legitimately rolls quarters. Add the same per-row carry (with provenance) for overlapping quarterly periods if drops show up there. | Operating-decline gate interim revenue coverage or quarterly_income readers lose a field on a still-returned quarter for a holding or buy-tier name |
+| L742 | **Fetch relay for IR hosts that block cloud IPs** | Some IR hosts (www.emarketstorage.it, KPN's q4cdn tenant, ir.kpn.com) refuse every datacenter IP, so GitHub runners cannot fetch them at all. A small relay from a non-datacenter IP (or a manual upload path) would recover those bodies; today ingest skips them via docs/data/source_host_health.json and relies on alternative sources. | A host in source_host_health.json stays blocked for 90+ days on a holding or buy-tier name that has no alternative source (ESEF/XBRL, Companies House, SEC) |
 
 ### Ops / reliability
 

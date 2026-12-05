@@ -75,9 +75,9 @@ inventories, strategy-book open positions) the summary leads with
 - US: SEC EDGAR; `.AX`: ASX announcements
 
 A probe crash becomes **Source host health probe failed** (warn). No ingest,
-rememo or engineering task follows from either finding. If a block outlives a
-quarter on a buy-tier name, find a mirror or another statutory source by hand
-and add it to the allowlist.
+rememo or engineering task follows from either finding. A fetch relay for
+blocked hosts is queued (`ftse-defer list`, "Fetch relay for IR hosts that block
+cloud IPs").
 
 ## CLI
 
