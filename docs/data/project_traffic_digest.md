@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-05T02:38:13.135143+00:00`
+Generated: `2026-12-05T07:51:37.163876+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,8 +25,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2026-12-04T07:47:54.954281+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=blocked; headline=Dispatch paused — 7 attention-parked task(s). attention parked backlog clearing pause (7 task(s); resume when < 7 and 30m since last clearing action) _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=warn at 2026-12-05T02:32:56.054782+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
@@ -52,6 +52,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Price-only excess misstates track performance — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Memo model comparison failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Grok-4.7 memo model comparison failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
@@ -60,7 +61,6 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [open] WARN SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Chart highs and lows incomplete — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Strategy-book US rehearsal: licensed data deletion due — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Paper-auto last_run is pre-settle only — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**

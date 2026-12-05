@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-05T02:32:56.054782+00:00",
+  "run_at": "2026-12-05T07:47:39.295136+00:00",
   "overall": "warn",
   "findings": [
     {
       "severity": "info",
       "category": "budget",
       "title": "Agent token usage (measuring)",
-      "summary": "Week 2026-W49: raw $0.0000, charged $0.0000, tokens 0 (in 0 / out 0 / cache_read 0 / cache_write 0). Top jobs: research_memo $0.0000 (1242 runs), llm_agree_veto_shadow $0.0000 (63 runs), engineering $0.0000 (42 runs). Research memo raw median n/a / p90 n/a vs ledger estimate $0.40 (0 of 1242 runs with cost). Estimated-USD ledger this week $530.06. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
+      "summary": "Week 2026-W49: raw $0.0000, charged $0.0000, tokens 0 (in 0 / out 0 / cache_read 0 / cache_write 0). Top jobs: research_memo $0.0000 (1326 runs), llm_agree_veto_shadow $0.0000 (63 runs), engineering $0.0000 (42 runs). Research memo raw median n/a / p90 n/a vs ledger estimate $0.40 (0 of 1326 runs with cost). Estimated-USD ledger this week $563.66. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -15,7 +15,7 @@
       "severity": "info",
       "category": "budget",
       "title": "Agent token usage coverage gap",
-      "summary": "Week 2026-W49: 1444 of 1444 rows (100%) have usage_error or are still cost-pending after 48h (usage_error 1444, pending after 48h 817). Coverage gap only — the estimated-USD cap is unchanged.",
+      "summary": "Week 2026-W49: 1528 of 1528 rows (100%) have usage_error or are still cost-pending after 48h (usage_error 1528, pending after 48h 818). Coverage gap only — the estimated-USD cap is unchanged.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -51,7 +51,7 @@
       "severity": "info",
       "category": "ingest",
       "title": "Cold-store archive ceiling raise held",
-      "summary": "Cold-store ceiling raise held. Observe-only archive issue stays reported and blocks the next ladder step: Stage assemble used 100% of pass wall time (902669 ms)",
+      "summary": "Cold-store ceiling raise held. Observe-only archive issue stays reported and blocks the next ladder step: Stage assemble used 100% of pass wall time (1540349 ms)",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -69,7 +69,7 @@
       "severity": "info",
       "category": "ingest",
       "title": "Ingest post-run review",
-      "summary": "Reviewed catalogue_walker: last ZYTl_EQ outcome miss; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-05T02:23:14.378308+00:00; deepen_slot_2: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-05T02:23:14.378308+00:00; ftse_ingest_loop: ftse last run 2026-12-05T01:22:08.287353+00:00, improved 0, stalled False; seated_maintenance: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 21 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
+      "summary": "Reviewed catalogue_walker: last ZYTl_EQ outcome miss; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-05T02:23:14.378308+00:00; deepen_slot_2: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-05T02:23:14.378308+00:00; ftse_ingest_loop: ftse last run 2026-12-05T04:12:17.897874+00:00, improved 0, stalled False; seated_maintenance: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 21 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -168,7 +168,25 @@
       "severity": "info",
       "category": "research",
       "title": "Vendor per-share rows on latest fiscal year (observe)",
-      "summary": "Of 1023 research financials files, the latest fiscal year has vendor EPS/share rows on 916, carried-forward rows only on 42 (A17U.SI, ABDN.L, AEM.TO, AEP.L, ALFA.L, BARC.L, BGEO.L, BKG.L +34 more), and arrived newly reported without them on 0. Older gaps (latest year without rows before this check, earlier years with them): 64; never had them: 1. Yahoo stopped returning Basic/Diluted EPS and average shares for non-US listings on 2026-12-01; ingest keeps prior values per fiscal year (carried_forward) but cannot fill a newly reported year. Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
+      "summary": "Of 1023 research financials files, the latest fiscal year has vendor EPS/share rows on 916, carried-forward rows only on 42 (A17U.SI, ABDN.L, AEM.TO, AEP.L, ALFA.L, BARC.L, BGEO.L, BKG.L +34 more), filled from XBRL filings only on 8, and arrived newly reported without them on 0. Older gaps (latest year without rows before this check, earlier years with them): 56; never had them: 1. Carried-forward annual rows (any field): 777 on 52 files (income_statement 766, balance_sheet 4, cash_flow 7; oldest fetched year 0); top labels: income_statement:Basic Average Shares 191, income_statement:Basic EPS 190, income_statement:Diluted EPS 190, income_statement:Diluted Average Shares 190, income_statement:Selling And Marketing Expense 4, balance_sheet:Working Capital 4, cash_flow:Change In Other Current Assets 3, cash_flow:Cash Flow From Continuing Operating Activities 3. Bulk drops (>60% of a year's rows at once, likely vendor outage): 0. Years where the vendor returned new labels while others went missing (possible rename, old label kept): 0. Ingest keeps prior values per fiscal year for every annual row the vendor drops (carried_forward); a newly reported year is filled from ESEF/UKSEF filings where tagged (docs/ops/xbrl-annual-eps.md). Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Annual EPS sources on holdings and buy tier (observe)",
+      "summary": "160 FTSE + ESEF-market holdings / buy-tier names. Latest fiscal year EPS from vendor 115, vendor carry-forward 31, XBRL tagged 8, XBRL derived 0, missing 6. Rows filled from XBRL: 22 on 12 names; carried forward: 577 on 36 names. Observe-only; see docs/ops/xbrl-annual-eps.md.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "warn",
+      "category": "research",
+      "title": "Annual EPS missing on latest fiscal year (holdings / buy tier)",
+      "summary": "6 holding / buy-tier name(s) have no EPS on their latest fiscal year from vendor, carry-forward or XBRL: PRX.AS FY2026 (holding, xbrl ok newest 2024-03-31), PAF.L FY2026 (holding, xbrl lei_unresolved), BTRW.L FY2026 (ftse_buy_tier, xbrl ok newest 2025-06-29), KGH.L FY2026 (library_buy_tier, xbrl lei_unresolved), TFW.L FY2025 (library_buy_tier, xbrl lei_unresolved), RI.PA FY2026 (library_buy_tier, xbrl ok newest 2025-06-30). Operating-decline gate and fair value read EPS as missing (fail closed). The scheduled XBRL pass (ingest loop / library maintenance) retries daily; no rememo or ingest from this finding. See docs/ops/xbrl-annual-eps.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -177,7 +195,7 @@
       "severity": "info",
       "category": "research",
       "title": "Operating-decline gate refreshed (observe)",
-      "summary": "as_of 2026-12-05: 802 names — clear 553, declining 210, insufficient_data 39; FTSE buy-tier covered 66/69, fund/trust 0 (insufficient_data by rule; 8 across all names), flagged declining 14; interim EPS on 192 names, interim revenue on 198 names, FTSE buy-tier interim revenue 34/69, interim EPS 34/69, latest revenue FY 2026:173, 2025:596: ABDN.L (revenue_two_year_decline); BT-A.L (revenue_two_year_decline); CKN.L (operating_margin_drop); CNA.L (revenue_two_year_decline, operating_margin_drop, eps_decline_annual, fcf_sharp_fall); COST.L (revenue_decline, revenue_two_year_decline) (+9 more). Observe-only — influences_live false; no book, knob or signal writes.",
+      "summary": "as_of 2026-12-05: 802 names — clear 554, declining 210, insufficient_data 38; FTSE buy-tier covered 67/69, fund/trust 0 (insufficient_data by rule; 8 across all names), flagged declining 14; interim EPS on 192 names, interim revenue on 198 names, FTSE buy-tier interim revenue 34/69, interim EPS 34/69, latest revenue FY 2026:173, 2025:596: ABDN.L (revenue_two_year_decline); BT-A.L (revenue_two_year_decline); CKN.L (operating_margin_drop, eps_decline_annual); CNA.L (revenue_two_year_decline, operating_margin_drop, eps_decline_annual, fcf_sharp_fall); COST.L (revenue_decline, revenue_two_year_decline) (+9 more). Observe-only — influences_live false; no book, knob or signal writes.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -213,7 +231,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo job refreshed",
-      "summary": "Spend on. Signals 4, all-but-memo 1, memo needed 0, dry-run requests 0. First tickers: none. ftse350 signals 0 all_but_memo 0 memo_needed 0; aex signals 0 all_but_memo 0 memo_needed 0; aim signals 0 all_but_memo 0 memo_needed 0; atx signals 0 all_but_memo 0 memo_needed 0; bel20 signals 0 all_but_memo 0 memo_needed 0; cac40 signals 0 all_but_memo 0 memo_needed 0; dax signals 0 all_but_memo 0 memo_needed 0; euro_stoxx50 signals 0 all_but_memo 0 memo_needed 0 Signed exception: a memo is written when a name already passes parts 1–3 and the other three F9-B binds and the memo is missing or older than 21 days, and for a launched episode at review index 63, 126, or 189 whose memo is older than 21 days. Refused: the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, and N138.",
+      "summary": "Spend on. Signals 11, all-but-memo 4, memo needed 0, dry-run requests 0. First tickers: none. nasdaq100 signals 5 all_but_memo 2 memo_needed 0; sp500 signals 5 all_but_memo 2 memo_needed 0; tsx60 signals 1 all_but_memo 0 memo_needed 0 Signed exception: a memo is written when a name already passes parts 1–3 and the other three F9-B binds and the memo is missing or older than 21 days, and for a launched episode at review index 63, 126, or 189 whose memo is older than 21 days. Refused: the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, and N138.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -222,7 +240,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo spend this week",
-      "summary": "2026-W49: 13 memos requested ($5.20 at $0.40), 0 budget skips, 5 memo needed. Since switch-on 2026-11-10: 47 memos ($18.80). weekly_ops cap $640.00, remaining $155.54. Spend-vs-use review next 2026-12-08. 2026-W49 use: 1 used (1 fill, 0 memo_blocked), 12 unused (3 memo_not_ready, 9 nothing). Since switch-on: 11 used, 36 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
+      "summary": "2026-W49: 13 memos requested ($5.20 at $0.40), 0 budget skips, 5 memo needed. Since switch-on 2026-11-10: 47 memos ($18.80). weekly_ops cap $640.00, remaining $121.94. Spend-vs-use review next 2026-12-08. 2026-W49 use: 1 used (1 fill, 0 memo_blocked), 12 unused (3 memo_not_ready, 9 nothing). Since switch-on: 11 used, 36 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -321,7 +339,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book fair value",
-      "summary": "Primary episodes with a range 1 of 80, insufficient_data 79, primary median margin 0.152. All columns: 34 with a range, 429 insufficient_data. Scoring verdict insufficient_data. Observe-only; it does not change the book.",
+      "summary": "Primary episodes with a range 2 of 80, insufficient_data 78, primary median margin 0.016. All columns: 38 with a range, 425 insufficient_data. Scoring verdict insufficient_data. Observe-only; it does not change the book.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -528,7 +546,7 @@
       "severity": "info",
       "category": "research",
       "title": "Trading 212 catalogue fresh",
-      "summary": "Catalogue age 4.41 days (fetched 2026-11-30T16:45:52.973479+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
+      "summary": "Catalogue age 4.63 days (fetched 2026-11-30T16:45:52.973479+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -670,15 +688,6 @@
     },
     {
       "severity": "warn",
-      "category": "workflows",
-      "title": "Recent workflow failure: CI main nightly",
-      "summary": "1 unresolved failure(s) since last success (runs: 47373271202).",
-      "auto_fixable": false,
-      "fixed": false,
-      "action_taken": null
-    },
-    {
-      "severity": "warn",
       "category": "engineering",
       "title": "Parked engineering tasks need manual review",
       "summary": "7 parked task(s): eng-20261129-01, eng-20261129-03, eng-20261202-02, eng-20261202-03, eng-20261204-01",
@@ -696,9 +705,9 @@
       "expected_today": false,
       "past_email_ready": false,
       "max_age_hours": 30,
-      "last_success_at": "2026-12-05T01:16:43+00:00",
-      "last_success_run_id": 47460266175,
-      "age_hours": 1.4,
+      "last_success_at": "2026-12-05T04:07:28+00:00",
+      "last_success_run_id": 47476934124,
+      "age_hours": 3.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -707,11 +716,11 @@
       "workflow": "automation-orchestrator.yml",
       "name": "Automation Orchestrator",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
       "last_success_at": "2026-12-04T19:49:00+00:00",
       "last_success_run_id": 47412199408,
-      "age_hours": 6.8,
+      "age_hours": 12.0,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -722,9 +731,9 @@
       "expected_today": false,
       "past_email_ready": false,
       "max_age_hours": 26,
-      "last_success_at": "2026-12-05T01:11:26+00:00",
-      "last_success_run_id": 47459681179,
-      "age_hours": 1.4,
+      "last_success_at": "2026-12-05T04:03:18+00:00",
+      "last_success_run_id": 47476555431,
+      "age_hours": 3.8,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -735,9 +744,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 1,
-      "last_success_at": "2026-12-05T02:30:53+00:00",
-      "last_success_run_id": 47467985271,
-      "age_hours": 0.1,
+      "last_success_at": "2026-12-05T07:40:38+00:00",
+      "last_success_run_id": 47495241961,
+      "age_hours": 0.2,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -750,10 +759,10 @@
       "max_age_hours": 28,
       "last_success_at": "2026-11-30T07:30:56+00:00",
       "last_success_run_id": 46374314196,
-      "age_hours": 115.1,
+      "age_hours": 120.3,
       "stale": false,
-      "recent_failures_24h": 1,
-      "unresolved_failures_12h": 1
+      "recent_failures_24h": 0,
+      "unresolved_failures_12h": 0
     },
     {
       "workflow": "analysis-review.yml",
@@ -763,7 +772,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-11-29T17:00:49+00:00",
       "last_success_run_id": 46287178132,
-      "age_hours": 129.6,
+      "age_hours": 134.8,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -776,7 +785,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-04T06:52:49+00:00",
       "last_success_run_id": 47284776064,
-      "age_hours": 19.8,
+      "age_hours": 25.0,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -789,7 +798,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-11-29T07:11:05+00:00",
       "last_success_run_id": 46236814538,
-      "age_hours": 139.4,
+      "age_hours": 144.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -802,7 +811,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-02T12:28:56+00:00",
       "last_success_run_id": 46881514422,
-      "age_hours": 62.2,
+      "age_hours": 67.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -815,7 +824,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-11-29T20:43:42+00:00",
       "last_success_run_id": 46308127715,
-      "age_hours": 125.9,
+      "age_hours": 131.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -828,7 +837,7 @@
       "max_age_hours": 28,
       "last_success_at": "2026-12-03T08:27:45+00:00",
       "last_success_run_id": 47066719612,
-      "age_hours": 42.2,
+      "age_hours": 47.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -839,9 +848,9 @@
       "expected_today": true,
       "past_email_ready": false,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-04T21:28:07+00:00",
-      "last_success_run_id": 47428896404,
-      "age_hours": 5.2,
+      "last_success_at": "2026-12-05T02:30:50+00:00",
+      "last_success_run_id": 47467979635,
+      "age_hours": 5.3,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
