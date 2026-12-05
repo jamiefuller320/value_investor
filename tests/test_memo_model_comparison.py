@@ -990,3 +990,221 @@ def test_judge_retry_tells_the_judge_what_was_wrong(repo: Path) -> None:
     assert len(judge.calls) == 4
     assert all("could not be used: no JSON object" in c["prompt"] for c in judge.calls)
     assert result["state"] == mmc.JUDGE_STATE_DONE
+
+
+def _judge_reply(pick: str = "B") -> dict[str, Any]:
+    row = {
+        "score": 4,
+        "reason": "Grounded in the filing.",
+        "quotes": [{"source": "memo", "quote": "Filings support the buy case."}],
+    }
+    block = {key: dict(row) for key in mmc.RUBRIC}
+    return {
+        "scores": {"A": dict(block), "B": dict(block)},
+        "preferred": pick,
+        "preference_reason": "Better grounded.",
+        "claims_checked": [{"memo": "A", "claim": "x", "path": "p", "supported": True}],
+    }
+
+
+def _drop_scores_closer(text: str, *, also_a: bool = False) -> str:
+    """The stored failure: the judge omits the closer of ``scores`` (and of ``scores.A``)."""
+    cut = text.index(', "preferred"')
+    text = text[: cut - 1] + text[cut:]
+    if also_a:
+        b_at = text.index(', "B": {')
+        text = text[: b_at - 1] + text[b_at:]
+    return text
+
+
+def test_parse_judge_reply_repairs_one_missing_closer() -> None:
+    raw = _drop_scores_closer(json.dumps(_judge_reply()))
+    with pytest.raises(ValueError):
+        json.loads(raw)
+    payload, problems, repair = mmc.parse_judge_reply(raw)
+    assert problems == [] and payload is not None and payload["preferred"] == "B"
+    assert repair is not None and repair["appended"] == "}"
+    assert "Expecting ',' delimiter" in repair["original_error"]
+    assert "scores.preferred -> preferred" in repair["relocated"]
+    assert mmc.parse_judge_output(raw) == (payload, [])
+
+
+def test_parse_judge_reply_repairs_two_missing_closers() -> None:
+    raw = _drop_scores_closer(json.dumps(_judge_reply("A")), also_a=True)
+    payload, problems, repair = mmc.parse_judge_reply(raw)
+    assert problems == [] and payload is not None and payload["preferred"] == "A"
+    assert repair is not None and repair["appended"] == "}}"
+    assert "scores.A.B -> scores.B" in repair["relocated"]
+    assert set(payload["scores"]) == {"A", "B"}
+
+
+def test_parse_judge_reply_appends_only_at_the_end() -> None:
+    whole = json.dumps(_judge_reply())
+    payload, problems, repair = mmc.parse_judge_reply(whole[:-1])
+    assert problems == [] and repair == {
+        "appended": "}",
+        "original_error": repair["original_error"],
+        "relocated": [],
+    }
+    assert payload == _judge_reply()
+    clean = mmc.parse_judge_reply(whole)
+    assert clean[1] == [] and clean[2] is None
+
+
+def test_parse_judge_reply_never_repairs_inside_a_string() -> None:
+    raw = '{"preferred": "B", "preference_reason": "cut off mid sente'
+    payload, problems, repair = mmc.parse_judge_reply(raw)
+    assert payload is None and repair is None and problems[0].startswith("invalid JSON")
+    assert mmc.missing_closers(raw) is None
+    assert mmc.missing_closers('{"a": "}]\\"{"') == "}"
+
+
+def test_parse_judge_reply_never_repairs_mid_text_errors() -> None:
+    whole = json.dumps(_judge_reply())
+    stray = whole.replace('"preferred"', ']"preferred"', 1)
+    payload, problems, repair = mmc.parse_judge_reply(stray)
+    assert payload is None and repair is None and problems[0].startswith("invalid JSON")
+    trailing = _drop_scores_closer(whole) + " Hope this helps."
+    assert mmc.parse_judge_reply(trailing)[0] is None
+    assert mmc.missing_closers('{"a": [1}') is None
+
+
+def test_new_judge_reply_records_the_repair(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+
+    class Truncating(FakeJudge):
+        def __call__(self, **kw: Any) -> str:
+            text = super().__call__(**kw)
+            body = text.removeprefix("```json\n").removesuffix("\n```")
+            return _drop_scores_closer(body)
+
+    status = _judge(repo, Truncating())
+    assert status["state"] == mmc.JUDGE_STATE_DONE
+    record = json.loads((mmc.store_dir(repo) / "judgements" / "sp500__T0" / "AB.json").read_text())
+    assert record["ok"] is True and record["json_repaired"] is True
+    assert record["json_repair"]["appended"] == "}"
+
+
+def _break_judgement(store: Path, slug: str, order: str, *, mid_text: bool = False) -> None:
+    path = store / "judgements" / slug / f"{order}.json"
+    record = json.loads(path.read_text())
+    body = json.dumps(record["parsed"])
+    raw = body.replace('"preferred"', ']"preferred"', 1) if mid_text else _drop_scores_closer(body)
+    record.update(
+        {
+            "ok": False,
+            "raw_text": raw,
+            "parsed": None,
+            "problems": ["invalid JSON: Expecting ',' delimiter"],
+        }
+    )
+    record.pop("quote_check", None)
+    path.write_text(json.dumps(record), encoding="utf-8")
+
+
+def _stored_failure(repo: Path) -> Path:
+    """A finished judge run rewound to the committed state: two orders failed at max attempts."""
+    _generate(repo, FakeRunner())
+    _judge(repo, FakeJudge())
+    store = mmc.store_dir(repo)
+    for name in ("judge_results.json", "calibration.json", "review.md", "ratings_template.json"):
+        (store / name).unlink()
+    _break_judgement(store, "sp500__T0", "AB")
+    _break_judgement(store, "sp500__T1", "BA", mid_text=True)
+    status = json.loads((store / "judge_status.json").read_text())
+    for slug, order in (("sp500__T0", "AB"), ("sp500__T1", "BA")):
+        status["pairs"][slug]["orders"][order]["ok"] = False
+        status["pairs"][slug]["attempts"][order] = mmc.JUDGE_MAX_ATTEMPTS
+        status["errors"].append(f"{slug} {order}: invalid judge output (invalid JSON)")
+    status["state"] = mmc.JUDGE_STATE_INCOMPLETE
+    (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
+    return store
+
+
+def test_salvage_recovers_stored_replies_without_a_model_call(repo: Path) -> None:
+    store = _stored_failure(repo)
+    spend_before = json.loads((store / "judge_status.json").read_text())["spend"]
+    shutil.rmtree(mmc.work_dir(repo))
+
+    dry = mmc.salvage_judge_store(repo, now=NOW, apply=False)
+    assert dry["candidates"] == ["sp500__T0 AB"]
+    assert json.loads((store / "judgements" / "sp500__T0" / "AB.json").read_text())["ok"] is False
+
+    result = mmc.salvage_judge_store(repo, now=NOW)
+    assert result["recovered"] == ["sp500__T0 AB"]
+    status = json.loads((store / "judge_status.json").read_text())
+    assert status["spend"] == spend_before
+    assert status["pairs"]["sp500__T0"]["attempts"]["AB"] == mmc.JUDGE_MAX_ATTEMPTS
+    assert status["pairs"]["sp500__T0"]["orders"]["AB"]["salvaged"] is True
+    assert status["pairs"]["sp500__T1"]["orders"]["BA"]["ok"] is False
+    assert [e.split(":")[0] for e in status["errors"]] == ["sp500__T1 BA"]
+    # T1 BA is exhausted and stays failed, so every pair is settled; T0 is judged.
+    assert status["state"] == mmc.JUDGE_STATE_DONE and status["judged_pairs"] == 1
+    record = json.loads((store / "judgements" / "sp500__T0" / "AB.json").read_text())
+    assert record["ok"] is True and record["problems"] == [] and record["json_repaired"] is True
+    assert record["json_repair"]["appended"] == "}"
+    assert record["salvaged_at"] == NOW.isoformat()
+    assert record["salvaged_from_problems"] == ["invalid JSON: Expecting ',' delimiter"]
+    assert record["quote_check"]["found"] == record["quote_check"]["quotes"] == 12
+    assert record["salvage_inputs"]["sha256"] == record["inputs"]["sha256"]
+    assert (store / "judge_results.json").is_file()
+    assert mmc.salvage_judge_store(repo, now=NOW)["recovered"] == []
+
+
+def test_judge_run_salvages_before_calling_the_model(repo: Path) -> None:
+    _stored_failure(repo)
+    judge = FakeJudge()
+    status = _judge(repo, judge)
+    assert judge.calls == []
+    assert status["last_salvage"]["orders"] == ["sp500__T0 AB"]
+    assert status["judged_pairs"] == 1
+
+
+def test_salvage_refuses_replies_judged_on_other_inputs(repo: Path) -> None:
+    store = _stored_failure(repo)
+    path = store / "judgements" / "sp500__T0" / "AB.json"
+    record = json.loads(path.read_text())
+    record["inputs"]["sha256"] = "0" * 64
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert mmc.salvage_judge_store(repo, now=NOW)["recovered"] == []
+
+
+def test_salvage_keeps_rated_calibration_frozen(repo: Path) -> None:
+    store = _stored_failure(repo)
+    (store / "judge_results.json").write_text(json.dumps({"pairs": []}), encoding="utf-8")
+    (store / "calibration.json").write_text('{"sample": []}', encoding="utf-8")
+    (store / "ratings.json").write_text('{"names": {}}', encoding="utf-8")
+    result = mmc.salvage_judge_store(repo, now=NOW)
+    assert result["recovered"] == ["sp500__T0 AB"]
+    assert json.loads((store / "calibration.json").read_text()) == {"sample": []}
+    assert json.loads((store / "judge_results.json").read_text()) == {"pairs": []}
+    frozen = result["frozen_after_owner_ratings"]
+    assert frozen["judged_pairs"] == 1 and frozen["pairs_in_judge_results"] == 0
+
+
+def test_salvage_finds_generation_sources_in_git_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, sources = _git_repo_with_sources(tmp_path, monkeypatch)
+    (sources / "draft.txt").write_text("unsaved", encoding="utf-8")
+    _generate(root, FakeRunner())
+    judged_at = datetime.now(UTC) + timedelta(hours=1)
+    _judge(root, FakeJudge(), now=judged_at)
+    subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(root), "commit", "-qm", "draft"], check=True)
+    generation_commit = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    store = mmc.store_dir(root)
+    _break_judgement(store, "sp500__T0", "AB")
+    status = json.loads((store / "judge_status.json").read_text())
+    status["pairs"]["sp500__T0"]["orders"]["AB"]["ok"] = False
+    (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
+    (sources / "draft.txt").write_text("moved on", encoding="utf-8")
+    subprocess.run(["git", "-C", str(root), "commit", "-qam", "later"], check=True)
+    shutil.rmtree(mmc.work_dir(root))
+
+    result = mmc.salvage_judge_store(root, now=judged_at + timedelta(hours=1))
+    assert result["recovered"] == ["sp500__T0 AB"]
+    record = json.loads((store / "judgements" / "sp500__T0" / "AB.json").read_text())
+    assert record["salvage_inputs"]["restored_from"] == generation_commit
