@@ -81,7 +81,7 @@ def write_fetched_statement(result: StatementFetch, sources_dir: Path) -> Path:
     """Write the dry-run payload. Does not fetch again.
 
     Quarterly income and cash-flow periods already in the file are kept.
-    Overlapping periods take the newly fetched row. Per-share income rows the
+    Overlapping periods take the newly fetched row. Annual statement rows the
     vendor omitted for a fiscal year are carried forward from the file
     (``vendor_row_carry_forward``); annual EPS / share rows still missing are
     then filled from ``sources/xbrl_annual_eps.json`` (``xbrl_annual_eps``).

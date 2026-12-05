@@ -1146,13 +1146,14 @@ def p1_targets(
     data_dir: Path = DEFAULT_DATA_DIR,
     library_root: Path | None = None,
     scope: str = "all",
+    esef_only: bool = True,
 ) -> list[EpsTarget]:
     """Holdings, then FTSE buy tier, then ESEF-market library buy tier (P1 order).
 
     Reads the committed decision-input inventories and strategy-book store; no
     network. ``scope`` is ``ftse`` (FTSE research names), ``library`` (ESEF
-    library markets) or ``all``. Names without ``financials_annual.json`` are
-    dropped.
+    library markets) or ``all``. ``esef_only=False`` keeps library names in every
+    market. Names without ``financials_annual.json`` are dropped.
     """
     from value_investor.research.market_store import committed_research_dir
 
@@ -1169,7 +1170,7 @@ def p1_targets(
             return
         if scope == "library" and is_ftse:
             return
-        if not is_ftse and market_id not in ESEF_MARKETS:
+        if not is_ftse and (not market_id or (esef_only and market_id not in ESEF_MARKETS)):
             return
         prior = picked.get(ticker)
         if prior is not None and TIER_ORDER[prior.tier] <= TIER_ORDER[tier]:

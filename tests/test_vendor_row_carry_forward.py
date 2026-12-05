@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -155,7 +156,7 @@ def test_year_already_on_file_without_rows_is_not_marked_new():
 
 def test_carry_forward_without_previous_file_or_rows_adds_nothing():
     assert CARRY_FORWARD_KEY not in carry_forward_vendor_rows(None, _new_payload())
-    assert carry_forward_vendor_rows(_old_payload(), {"ticker": "X"}) == {"ticker": "X"}
+    assert carry_forward_vendor_rows(None, {"ticker": "X"}) == {"ticker": "X"}
     full = carry_forward_vendor_rows(_new_payload(), _old_payload())
     assert CARRY_FORWARD_KEY not in full
     assert full["income_statement"] == _old_payload()["income_statement"]
@@ -340,3 +341,320 @@ def test_backfill_never_restores_an_xbrl_fill_from_history(tmp_path: Path):
     payload = json.loads(path.read_text(encoding="utf-8"))
     assert "Basic EPS" not in payload["income_statement"]["2026"]
     assert all(row["year"] != "2026" for row in payload.get(CARRY_FORWARD_KEY) or [])
+
+
+def _full_old() -> dict:
+    payload = _old_payload()
+    payload["balance_sheet"] = {
+        "2025": {"Ordinary Shares Number": 1_400_000_000, "Total Debt": 500, "Net Debt": 300},
+        "2024": {"Ordinary Shares Number": 1_000_000_000, "Total Debt": 450},
+        "2021": {"Ordinary Shares Number": 800_000_000},
+    }
+    payload["cash_flow"] = {
+        "2025": {"Free Cash Flow": 40, "Operating Cash Flow": 90, "Capital Expenditure": -50},
+        "2024": {"Free Cash Flow": 35, "Operating Cash Flow": 80, "Capital Expenditure": -45},
+    }
+    return payload
+
+
+def _full_new() -> dict:
+    payload = _new_payload()
+    payload["balance_sheet"] = {
+        "2026": {"Total Debt": 520},
+        "2025": {"Total Debt": 505, "Net Debt": None},
+        "2024": {"Total Debt": 451},
+    }
+    payload["cash_flow"] = {
+        "2026": {"Free Cash Flow": 50},
+        "2025": {"Operating Cash Flow": 91, "Capital Expenditure": -51},
+        "2024": {"Free Cash Flow": 36, "Operating Cash Flow": 81, "Capital Expenditure": -45},
+    }
+    return payload
+
+
+def _entries(payload: dict) -> dict[tuple[str, str, str], dict]:
+    return {
+        (row.get("section", "income_statement"), row["year"], row["label"]): row
+        for row in payload.get(CARRY_FORWARD_KEY) or []
+    }
+
+
+def test_carry_forward_covers_every_annual_section_and_vendor_wins():
+    merged = carry_forward_vendor_rows(_full_old(), _full_new())
+    balance = merged["balance_sheet"]
+    cash = merged["cash_flow"]
+    assert balance["2025"]["Ordinary Shares Number"] == 1_400_000_000
+    assert balance["2025"]["Net Debt"] == 300
+    assert balance["2025"]["Total Debt"] == 505
+    assert cash["2025"]["Free Cash Flow"] == 40
+    assert cash["2025"]["Operating Cash Flow"] == 91
+    assert cash["2024"]["Free Cash Flow"] == 36
+    assert "Ordinary Shares Number" not in balance["2026"]
+    assert "2021" not in balance
+
+    entries = _entries(merged)
+    row = entries[("cash_flow", "2025", "Free Cash Flow")]
+    assert row["section"] == "cash_flow"
+    assert row["source_fetched_at"] == OLD_AT
+    assert row["missing_since"] == NEW_AT
+    assert row["reason"] == REASON_VENDOR_ROW_MISSING
+    assert ("balance_sheet", "2025", "Total Debt") not in entries
+    assert ("cash_flow", "2024", "Free Cash Flow") not in entries
+
+
+def test_carried_entries_chain_and_old_entries_without_section_read_as_income():
+    first = carry_forward_vendor_rows(_full_old(), _full_new())
+    legacy = json.loads(json.dumps(first))
+    for row in legacy[CARRY_FORWARD_KEY]:
+        if row["section"] == "income_statement":
+            row.pop("section")
+            row.pop("missing_since", None)
+    refetch = _full_new()
+    refetch["fetched_at"] = "2026-12-06T00:00:00+00:00"
+    second = carry_forward_vendor_rows(legacy, refetch)
+    entries = _entries(second)
+    assert entries[("income_statement", "2025", "Basic EPS")]["section"] == "income_statement"
+    assert entries[("cash_flow", "2025", "Free Cash Flow")]["missing_since"] == NEW_AT
+    assert second["cash_flow"]["2025"]["Free Cash Flow"] == 40
+
+
+def test_rename_keeps_old_label_and_records_new_vendor_label():
+    existing = _full_old()
+    incoming = _full_new()
+    incoming["cash_flow"]["2024"] = {
+        "Free Cash Flow": 36,
+        "Cash Flow From Continuing Operating Activities": 81,
+        "Capital Expenditure": -45,
+    }
+    merged = carry_forward_vendor_rows(existing, incoming)
+    row = merged["cash_flow"]["2024"]
+    assert row["Operating Cash Flow"] == 80
+    assert row["Cash Flow From Continuing Operating Activities"] == 81
+    entry = _entries(merged)[("cash_flow", "2024", "Operating Cash Flow")]
+    assert entry["possible_rename"] is True
+    summary = {(s["section"], s["year"]): s for s in merged["carried_forward_years"]}
+    assert summary[("cash_flow", "2024")]["new_vendor_labels"] == [
+        "Cash Flow From Continuing Operating Activities"
+    ]
+
+    refetch = json.loads(json.dumps(incoming))
+    refetch["fetched_at"] = "2026-12-06T00:00:00+00:00"
+    again = carry_forward_vendor_rows(merged, refetch)
+    summary = {(s["section"], s["year"]): s for s in again["carried_forward_years"]}
+    assert summary[("cash_flow", "2024")]["new_vendor_labels"] == [
+        "Cash Flow From Continuing Operating Activities"
+    ]
+    assert _entries(again)[("cash_flow", "2024", "Operating Cash Flow")]["possible_rename"]
+
+
+def _wide_row(n: int, offset: float = 0) -> dict[str, float]:
+    return {f"Row {i}": float(i + offset) for i in range(n)}
+
+
+def test_bulk_drop_flagged_on_inner_year_but_not_on_oldest_or_thin_year():
+    existing = {
+        "fetched_at": OLD_AT,
+        "balance_sheet": {
+            "2025": _wide_row(10),
+            "2024": _wide_row(10),
+            "2022": _wide_row(10),
+            "2023": _wide_row(4),
+        },
+    }
+    incoming = {
+        "fetched_at": NEW_AT,
+        "balance_sheet": {
+            "2025": _wide_row(3, 100),
+            "2024": _wide_row(6, 100),
+            "2023": {"Row 0": 1.0},
+            "2022": {"Row 0": 1.0},
+        },
+    }
+    merged = carry_forward_vendor_rows(existing, incoming)
+    summary = {s["year"]: s for s in merged["carried_forward_years"]}
+    assert summary["2025"]["bulk_drop"] is True
+    assert summary["2025"]["carried"] == 7
+    assert summary["2025"]["previous_rows"] == 10
+    assert "bulk_drop" not in summary["2024"]
+    assert "bulk_drop" not in summary["2023"]
+    assert summary["2022"]["oldest_year"] is True
+    assert "bulk_drop" not in summary["2022"]
+    assert merged["balance_sheet"]["2025"]["Row 9"] == 9.0
+    assert merged["balance_sheet"]["2025"]["Row 0"] == 100.0
+    entries = _entries(merged)
+    assert entries[("balance_sheet", "2025", "Row 9")]["bulk_drop"] is True
+    assert "bulk_drop" not in entries[("balance_sheet", "2024", "Row 9")]
+
+
+def test_dropped_years_are_not_resurrected_and_new_years_get_nothing():
+    existing = {
+        "fetched_at": OLD_AT,
+        "cash_flow": {"2025": _wide_row(6), "2021": _wide_row(6)},
+        "income_statement": {"2025": _wide_row(6), "2021": _wide_row(6)},
+    }
+    incoming = {
+        "fetched_at": NEW_AT,
+        "cash_flow": {"2026": {"Row 0": 5.0}, "2025": {"Row 0": 7.0}},
+        "income_statement": {"2026": {"Row 0": 5.0}, "2025": {"Row 0": 7.0}},
+    }
+    merged = carry_forward_vendor_rows(existing, incoming)
+    for section in ("cash_flow", "income_statement"):
+        assert set(merged[section]) == {"2026", "2025"}
+        assert merged[section]["2026"] == {"Row 0": 5.0}
+        assert merged[section]["2025"]["Row 5"] == 5.0
+    assert all(row["year"] == "2025" for row in merged[CARRY_FORWARD_KEY])
+    assert merged["fiscal_years_first_fetched"] == [{"year": "2026", "first_fetched_at": NEW_AT}]
+
+
+def test_empty_section_uses_fetch_years_and_empty_fetch_keeps_previous_years():
+    existing = _full_old()
+    incoming = _full_new()
+    incoming["balance_sheet"] = {}
+    merged = carry_forward_vendor_rows(existing, incoming)
+    assert set(merged["balance_sheet"]) == {"2025", "2024"}
+    assert merged["balance_sheet"]["2025"]["Ordinary Shares Number"] == 1_400_000_000
+    summary = {(s["section"], s["year"]): s for s in merged["carried_forward_years"]}
+    assert summary[("balance_sheet", "2025")]["section_missing"] is True
+
+    empty = carry_forward_vendor_rows(existing, {"ticker": "HBR.L", "fetched_at": NEW_AT})
+    assert set(empty["income_statement"]) == {"2025", "2024", "2021"}
+    assert empty["income_statement"]["2025"]["Total Revenue"] == 100
+    years = {(s["section"], s["year"]): s for s in empty["carried_forward_years"]}
+    assert years[("income_statement", "2025")]["bulk_drop"] is True
+    assert "fiscal_years_first_fetched" not in empty
+
+
+def test_xbrl_fill_is_never_carried_as_vendor_row_and_vendor_carry_wins():
+    from value_investor.research.xbrl_annual_eps import (
+        FILL_KEY,
+        apply_xbrl_eps_fills,
+        strip_xbrl_fills,
+    )
+
+    source = {
+        "annual": {
+            "2026": {"basic_eps": 0.31, "currency": "GBP"},
+            "2025": {"basic_eps": -0.5, "currency": "GBP"},
+        }
+    }
+    first = apply_xbrl_eps_fills(
+        carry_forward_vendor_rows(strip_xbrl_fills(_full_old()), _full_new()), source
+    )
+    assert first["income_statement"]["2026"]["Basic EPS"] == 0.31
+    assert first["income_statement"]["2025"]["Basic EPS"] == -0.15
+    assert ("income_statement", "2026", "Basic EPS") not in _entries(first)
+
+    refetch = _full_new()
+    refetch["fetched_at"] = "2026-12-06T00:00:00+00:00"
+    second = carry_forward_vendor_rows(strip_xbrl_fills(first), refetch)
+    assert "Basic EPS" not in second["income_statement"]["2026"]
+    assert ("income_statement", "2026", "Basic EPS") not in _entries(second)
+    assert second["income_statement"]["2025"]["Basic EPS"] == -0.15
+    second = apply_xbrl_eps_fills(second, source)
+    assert [(e["year"], e["label"]) for e in second[FILL_KEY]] == [("2026", "Basic EPS")]
+    assert vendor_row_status(second) == "filled_from_xbrl"
+
+
+def test_gate_field_groups_come_from_reader_constants():
+    from value_investor import ftse_pound_cap, operating_decline_gate
+    from value_investor.scoring import fcf
+    from value_investor.vendor_row_carry_forward import gate_field_groups
+
+    groups = gate_field_groups()
+    assert set(operating_decline_gate.REVENUE_LABELS) <= set(groups["revenue"])
+    assert set(operating_decline_gate.EPS_LABELS) <= set(groups["eps"])
+    assert set(fcf._CAPEX_LABELS) <= set(groups["capex"])
+    assert set(ftse_pound_cap._SHARE_FIELDS) <= set(groups["shares_outstanding"])
+    assert operating_decline_gate.FCF_LABEL in groups["free_cash_flow"]
+    assert "Net Income" in groups["net_income"]
+
+
+def _gate_payload(latest_cash: dict, *, mark: bool = True) -> dict:
+    payload = {
+        "fetched_at": NEW_AT,
+        "income_statement": {
+            "2026": {"Total Revenue": 120, "Net Income": 10, "Diluted EPS": 0.2},
+            "2025": {"Total Revenue": 110, "Net Income": 9, "Diluted EPS": 0.18},
+        },
+        "cash_flow": {
+            "2026": latest_cash,
+            "2025": {"Free Cash Flow": 8, "Capital Expenditure": -2},
+        },
+    }
+    if mark:
+        payload["fiscal_years_first_fetched"] = [{"year": "2026", "first_fetched_at": NEW_AT}]
+    return payload
+
+
+def test_gate_fields_missing_only_on_newly_reported_year_with_prior_value():
+    from value_investor.vendor_row_carry_forward import gate_fields_missing
+
+    gap = gate_fields_missing(_gate_payload({"Capital Expenditure": -3}))
+    assert gap == {"latest_year": "2026", "first_fetched_at": NEW_AT, "missing": ["free_cash_flow"]}
+    assert gate_fields_missing(_gate_payload({"Capital Expenditure": -3}, mark=False)) is None
+    assert (
+        gate_fields_missing(_gate_payload({"Free Cash Flow": 9, "Capital Expenditure": -1})) is None
+    )
+    assert gate_fields_missing({"income_statement": {"2026": {"Total Revenue": 1}}}) is None
+
+
+def test_ops_gate_fields_warn_on_holding_names(tmp_path: Path):
+    from value_investor.vendor_row_carry_forward import OPS_GATE_FIELDS_TITLE
+
+    _write(tmp_path, "HBR.L", _gate_payload({"Capital Expenditure": -3}))
+    _write(tmp_path, "TSCO.L", _gate_payload({"Capital Expenditure": -3}))
+    (tmp_path / "decision_input_inventory.json").write_text(
+        json.dumps({"holdings": ["HBR.L"], "rows": []}), encoding="utf-8"
+    )
+    findings = {f.title: f for f in check_vendor_per_share_rows(data_dir=tmp_path)}
+    warn = findings[OPS_GATE_FIELDS_TITLE]
+    assert warn.severity == "warn"
+    assert warn.auto_fixable is False
+    assert "HBR.L FY2026 (holding: free_cash_flow)" in warn.summary
+    assert "TSCO.L" not in warn.summary
+    assert "1 of 1 holding" in warn.summary
+
+
+def test_ops_info_reports_carried_rows_by_section_and_bulk_drops(tmp_path: Path):
+    merged = carry_forward_vendor_rows(_full_old(), _full_new())
+    merged["income_statement"].pop("2026")
+    merged.pop(NEW_YEAR_MISSING_KEY)
+    _write(tmp_path, "HBR.L", merged)
+    findings = check_vendor_per_share_rows(data_dir=tmp_path)
+    info = next(f for f in findings if f.title == OPS_TITLE)
+    assert info.severity == "info"
+    assert "cash_flow 1" in info.summary
+    assert "balance_sheet 3" in info.summary
+    assert "top labels:" in info.summary
+    assert "Bulk drops" in info.summary
+
+
+def test_backfill_restores_other_sections_and_respects_since(tmp_path: Path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    relative = "docs/data/research/HBR.L/sources/financials_annual.json"
+    good = _commit(repo, relative, _full_old())
+    _commit(repo, relative, _full_new())
+    path = repo / relative
+
+    tomorrow = (datetime.now(UTC) + timedelta(days=2)).date().isoformat()
+    row = backfill_file(path, repo=repo, apply=False, since=tomorrow)
+    assert row["versions"] == 0
+    assert row["status"] == "unchanged"
+
+    row = backfill_file(path, repo=repo, apply=True)
+    assert row["status"] == "wrote"
+    assert row["restored_by_section"]["balance_sheet"] == 3
+    assert row["restored_by_section"]["cash_flow"] == 1
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    assert payload["balance_sheet"]["2025"]["Net Debt"] == 300
+    assert payload["cash_flow"]["2025"]["Free Cash Flow"] == 40
+    assert "2021" not in payload["balance_sheet"]
+    entry = _entries(payload)[("cash_flow", "2025", "Free Cash Flow")]
+    assert entry["source_commit"] == good[:11]
+
+    per_share = run_vendor_rows_backfill(
+        data_dir=repo / "docs/data", repo=repo, labels=("Basic EPS",)
+    )
+    assert per_share["summary"]["rows_restored"] == 0

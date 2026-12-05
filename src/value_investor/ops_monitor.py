@@ -2717,24 +2717,29 @@ def check_operating_decline_gate(
 
 
 def check_vendor_per_share_rows(*, data_dir: Path | None = None) -> list[OpsFinding]:
-    """Observe-only: latest fiscal year without vendor EPS/share rows on research names.
+    """Observe-only: vendor rows carried forward and gate fields missing on new years.
 
-    Reads committed ``financials_annual.json`` files (FTSE research and library). Info
-    when rows are only carried forward; warn when a latest year has none although an
-    earlier year did. No network, no ingest or rememo (``auto_fixable=False``). See
+    Reads committed ``financials_annual.json`` files (FTSE research and library). Info:
+    latest-year per-share row sources and carried-forward rows by section / label.
+    Warn when a newly reported latest year has no per-share rows, and (separate title)
+    when a holding / buy-tier name's newly reported latest year lacks a gate-read field
+    from every source. No network, no ingest or rememo (``auto_fixable=False``). See
     docs/ops/vendor-row-carry-forward.md.
     """
+    from value_investor.research.xbrl_annual_eps import p1_targets
     from value_investor.vendor_row_carry_forward import (
         OPS_STORE_FAILED_TITLE,
         ops_findings_from_vendor_rows,
         research_financials_paths,
+        summarize_gate_fields,
         summarize_vendor_rows,
     )
 
     root = Path(data_dir) if data_dir is not None else Path("docs/data")
     try:
         summary = summarize_vendor_rows(research_financials_paths(root))
-    except (OSError, ValueError, TypeError) as exc:
+        gate_summary = summarize_gate_fields(p1_targets(data_dir=root, esef_only=False))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         return [
             OpsFinding(
                 severity="warn",
@@ -2744,7 +2749,9 @@ def check_vendor_per_share_rows(*, data_dir: Path | None = None) -> list[OpsFind
                 auto_fixable=False,
             )
         ]
-    return [OpsFinding(**finding) for finding in ops_findings_from_vendor_rows(summary)]
+    return [
+        OpsFinding(**finding) for finding in ops_findings_from_vendor_rows(summary, gate_summary)
+    ]
 
 
 def check_sector_headwind_gate(
