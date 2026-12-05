@@ -127,7 +127,9 @@
         "narrow_cohesion_bypass": false,
         "narrow_topics": [
           "filings"
-        ]
+        ],
+        "resolution": "already_done",
+        "resolution_note": "Material RNS and statutory bodies for INCH.L, IAG.L, and BGEO.L are on disk. Leftover indexed rows are own-shares, holdings, and one IAG Total Voting Rights."
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for RNS",
@@ -146,10 +148,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 5 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_policy": "reburn_loop",
-      "parked_at": "2026-11-30T02:38:15.954701+00:00"
+      "parked_at": "2026-11-30T02:38:15.954701+00:00",
+      "cancelled_reason": "already done: INCH.L, IAG.L, and BGEO.L have annual, interim, and trading-update bodies on disk (Investegate RNS, IR allowlist PDFs, Companies House). Leftover indexed-without-body rows are routine own-shares, holding disclosures, and one IAG Total Voting Rights. 30 Nov engineering-agent filings.py diffs never opened a PR (preflight clash #1502); no fetch change required. Restored after queue recovery 516ff0219d0 re-parked the PR 1532 close.",
+      "cancelled_at": "2026-12-05T17:20:08+00:00",
+      "cancelled_policy": "resolved_gap_closure"
     },
     {
       "id": "eng-20261125-01",
