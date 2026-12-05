@@ -1220,3 +1220,205 @@ def test_recover_self_heals_before_full_queue_warning(tmp_path: Path, monkeypatc
     assert int(clearing.get("attention_parked_count") or 0) == 0
     assert clearing.get("should_send_full_queue_warning") is False
     assert clearing.get("pause_active") is not True
+
+
+def _clash_preflight_report(*pr_numbers: int, extra_failed: tuple[str, ...] = ()) -> dict:
+    checks = [{"name": "clash", "ok": False, "detail": "merge_tree"}]
+    checks += [{"name": name, "ok": False, "detail": "x"} for name in extra_failed]
+    return {
+        "ok": False,
+        "checks": checks,
+        "clash": {
+            "blocked_by": [
+                {"pr_number": n, "kind": "merge_tree", "clash_files": []} for n in pr_numbers
+            ]
+        },
+    }
+
+
+def _no_ui_refresh(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "value_investor.engineering_queue.refresh_engineering_queue_ui",
+        lambda **kwargs: None,
+    )
+
+
+def test_park_agent_task_persists_preflight_failure_evidence(tmp_path: Path, monkeypatch):
+    from value_investor.engineering_recovery import park_agent_task, unpark_agent_task
+
+    _no_ui_refresh(monkeypatch)
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(
+        json.dumps({"tasks": [_task("eng-20261204-01").to_dict()]}), encoding="utf-8"
+    )
+    park_agent_task(
+        "eng-20261204-01",
+        reason="preflight blocked PR open — clash: #1527 merge_tree",
+        tasks_path=tasks_path,
+        parked_policy="preflight_clash",
+        preflight_report=_clash_preflight_report(1527),
+        run_id="47288322120",
+    )
+    row = load_engineering_tasks(tasks_path)["tasks"][0]
+    assert row["parked_preflight_checks"] == ["clash"]
+    assert row["parked_clash_prs"] == [1527]
+    assert row["parked_clash_kinds"] == ["merge_tree"]
+    assert row["preflight_failures"][-1]["run_id"] == "47288322120"
+
+    unpark_agent_task("eng-20261204-01", reason="test", tasks_path=tasks_path)
+    row = load_engineering_tasks(tasks_path)["tasks"][0]
+    assert row["status"] == "open"
+    assert "parked_clash_prs" not in row
+    assert "parked_preflight_checks" not in row
+    # History survives unpark so a later reburn park can be classified.
+    assert len(row["preflight_failures"]) == 1
+
+
+def test_preflight_park_not_healed_while_recorded_blocking_pr_open():
+    from value_investor.engineering_recovery import preflight_park_is_healed
+
+    row = _task("eng-20261204-01", status="parked").to_dict() | {
+        "parked_policy": "preflight_clash",
+        "parked_clash_prs": [1527],
+        "allowed_paths": ["src/value_investor/research/ingest.py"],
+    }
+    assert (
+        preflight_park_is_healed(
+            row, tasks=[row], open_prs=[{"number": 1527, "headRefName": "cursor/x-5ced"}]
+        )
+        is False
+    )
+    assert preflight_park_is_healed(row, tasks=[row], open_prs=[]) is True
+
+
+def test_classify_reburn_failures_by_run_id():
+    from value_investor.engineering_recovery import classify_reburn_failures
+
+    tasks = [
+        {
+            "id": "eng-20261204-01",
+            "preflight_failures": [
+                {"run_id": "1", "checks": ["clash"], "clash_prs": [1527]},
+                {"run_id": "2", "checks": ["clash"], "clash_prs": [1527]},
+                {"run_id": "3", "checks": ["clash", "pytest"], "clash_prs": [1527]},
+            ],
+        }
+    ]
+    clash = classify_reburn_failures(tasks, [{"id": 1}, {"id": 2}])
+    assert clash["cause"] == "clash"
+    assert clash["clash_prs"] == [1527]
+    assert clash["clash_run_ids"] == ["1", "2"]
+
+    mixed = classify_reburn_failures(tasks, [{"id": 1}, {"id": 3}])
+    assert mixed["cause"] == "mixed"
+    assert mixed["failure_checks"] == {"clash": 2, "pytest": 1}
+
+    unknown = classify_reburn_failures(tasks, [{"id": 1}, {"id": 99}])
+    assert unknown["cause"] == "unknown"
+    assert unknown["unknown_run_ids"] == ["99"]
+
+    assert classify_reburn_failures(tasks, [])["cause"] == "unknown"
+
+
+def _reburn_row(task_id: str, cause: dict | None) -> dict:
+    row = _task(task_id, status="parked", title="Populate operating cashflow").to_dict() | {
+        "parked_policy": "reburn_loop",
+        "parked_reason": (
+            "automation waste reburn — 5 engineering-agent failure(s) in 6h without an "
+            "in-flight PR (PM stop_automation_waste)"
+        ),
+        "allowed_paths": ["src/value_investor/research/ingest.py"],
+    }
+    if cause is not None:
+        row["reburn_cause"] = cause
+    return row
+
+
+def test_housekeep_unparks_clash_caused_reburn_after_blocking_pr_closes(
+    tmp_path: Path, monkeypatch
+):
+    _no_ui_refresh(monkeypatch)
+    tasks_path = tmp_path / "engineering_tasks.json"
+    clash_cause = {"cause": "clash", "clash_prs": [1527]}
+    rows = [
+        _reburn_row("eng-20261204-01", clash_cause),
+        _reburn_row("eng-20261204-02", {"cause": "mixed", "clash_prs": [1527]}),
+        _reburn_row("eng-20261204-03", {"cause": "unknown", "clash_prs": []}),
+        _reburn_row("eng-20261204-04", None),
+    ]
+    tasks_path.write_text(json.dumps({"tasks": rows}), encoding="utf-8")
+
+    still_open = housekeep_parked_tasks(
+        tasks_path=tasks_path,
+        apply=False,
+        auto_cancel_resolved_gap_closure=False,
+        auto_cancel_superseded_gap_closure=False,
+        open_prs=[{"number": 1527, "headRefName": "cursor/spike-lab-results-5ced"}],
+    )
+    assert still_open.unparked == []
+
+    result = housekeep_parked_tasks(
+        tasks_path=tasks_path,
+        apply=True,
+        auto_cancel_resolved_gap_closure=False,
+        auto_cancel_superseded_gap_closure=False,
+        open_prs=[],
+    )
+    assert [(row.task_id, row.action) for row in result.unparked] == [
+        ("eng-20261204-01", "unpark_healed_clash_reburn")
+    ]
+    assert "#1527" in result.unparked[0].reason
+    by_id = {row["id"]: row for row in load_engineering_tasks(tasks_path)["tasks"]}
+    assert by_id["eng-20261204-01"]["status"] == "open"
+    assert "reburn_cause" not in by_id["eng-20261204-01"]
+    for task_id in ("eng-20261204-02", "eng-20261204-03", "eng-20261204-04"):
+        assert by_id[task_id]["status"] == "parked"
+
+
+def test_housekeep_clash_reburn_unpark_respects_policy_flag(tmp_path: Path, monkeypatch):
+    _no_ui_refresh(monkeypatch)
+    tasks_path = tmp_path / "engineering_tasks.json"
+    rows = [_reburn_row("eng-20261204-01", {"cause": "clash", "clash_prs": [1527]})]
+    tasks_path.write_text(json.dumps({"tasks": rows}), encoding="utf-8")
+    result = housekeep_parked_tasks(
+        tasks_path=tasks_path,
+        apply=True,
+        auto_unpark_healed_preflight=False,
+        auto_cancel_resolved_gap_closure=False,
+        auto_cancel_superseded_gap_closure=False,
+        open_prs=[],
+    )
+    assert result.unparked == []
+
+
+def test_park_task_cli_records_preflight_json(tmp_path: Path, monkeypatch):
+    from value_investor.engineering_cli import main
+
+    _no_ui_refresh(monkeypatch)
+    monkeypatch.setenv("GITHUB_RUN_ID", "47288322120")
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(
+        json.dumps({"tasks": [_task("eng-20261204-01").to_dict()]}), encoding="utf-8"
+    )
+    report_path = tmp_path / "preflight.json"
+    report_path.write_text(json.dumps(_clash_preflight_report(1527)), encoding="utf-8")
+    rc = main(
+        [
+            "park-task",
+            "--tasks-path",
+            str(tasks_path),
+            "--task-id",
+            "eng-20261204-01",
+            "--reason",
+            "preflight blocked PR open — clash: #1527 merge_tree",
+            "--parked-policy",
+            "preflight_clash",
+            "--preflight-json",
+            str(report_path),
+        ]
+    )
+    assert rc == 0
+    row = load_engineering_tasks(tasks_path)["tasks"][0]
+    assert row["status"] == "parked"
+    assert row["parked_clash_prs"] == [1527]
+    assert row["preflight_failures"][-1]["run_id"] == "47288322120"

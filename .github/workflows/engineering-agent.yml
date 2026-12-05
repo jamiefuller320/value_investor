@@ -354,16 +354,26 @@ jobs:
           set -e
           if [ "$PREFLIGHT_RC" -ne 0 ]; then
             echo "$PREFLIGHT_JSON"
+            printf '%s' "$PREFLIGHT_JSON" > /tmp/preflight.json
+            # The script comes from the heredoc on stdin, so read the JSON from a file.
             REASON=$(python3 - <<'PY'
-          import json, os, sys
-          data = json.loads(sys.stdin.read() or "{}")
+          import json
+          from pathlib import Path
+          try:
+              data = json.loads(Path("/tmp/preflight.json").read_text(encoding="utf-8") or "{}")
+          except ValueError:
+              data = {}
           failed = [c for c in data.get("checks") or [] if not c.get("ok")]
-          print("; ".join(f"{c.get('name')}: {c.get('detail')}" for c in failed[:3]) or "preflight failed")
+          print(
+              "; ".join(f"{c.get('name')}: {str(c.get('detail') or '')[:160]}" for c in failed[:3])
+              or "preflight failed"
+          )
           PY
-          <<<"$PREFLIGHT_JSON")
+          )
             export TASK_ID
             export PARK_REASON="preflight blocked PR open — ${REASON}"
             export PARKED_POLICY=preflight_clash
+            export PREFLIGHT_JSON_PATH=/tmp/preflight.json
             bash scripts/gha_commit_engineering_park.sh
             exit 1
           fi

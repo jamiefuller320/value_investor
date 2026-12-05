@@ -18569,6 +18569,23 @@
     {
       "id": "N286",
       "category": "not_now",
+      "section": "ops",
+      "title": "Backfill preflight park evidence for legacy reburn parks from Actions logs",
+      "summary": "Parks before 2026-12-05 only say 'preflight failed' (reason heredoc bug), so clash-caused reburn self-heal cannot see them. A one-shot read-only tool could parse failed engineering-agent run logs (gh run view --log-failed) into preflight_failures/reburn_cause so housekeep can classify them, instead of human list-parked triage.",
+      "revisit_when": "Legacy reburn_loop parks without reburn_cause still hold the engineering queue pause after one human list-parked triage pass",
+      "tags": [
+        "engineering",
+        "preflight",
+        "reburn",
+        "self-heal"
+      ],
+      "status": "open",
+      "source": "eng queue self-heal (cursor/eng-queue-self-heal-5ced)",
+      "added_at": "2026-12-05T18:12:40+00:00"
+    },
+    {
+      "id": "N287",
+      "category": "not_now",
       "section": "research",
       "title": "Re-calibrate grok-4.6 memo comparison on 11 salvaged pairs",
       "summary": "JSON-repair salvage (2026-12-05) lifted the first memo comparison from 5 to 11 judged pairs. On 11 pairs complete_pairs (11>=10) and judge_prefers_challenger (8 vs 1) pass; the decision stays inconclusive_keep only because the rated 4-name calibration agreed 2/4. Rule v2 resampling on 11 pairs picks SCT.L, FIS, WDS.AX, STX (owner already rated SCT.L and STX). Re-deciding needs the owner to rate the two new names; judge_results/calibration are frozen until then.",
@@ -18583,7 +18600,7 @@
       "added_at": "2026-12-05T17:26:40+00:00"
     },
     {
-      "id": "N287",
+      "id": "N288",
       "category": "not_now",
       "section": "research",
       "title": "Grok-4.7 memo comparison needs one judge call past its cap",
