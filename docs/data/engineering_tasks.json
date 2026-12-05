@@ -2288,7 +2288,9 @@
         "narrow_scope_mode": "cohesion_bypass",
         "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
         "narrow_parent_title": "Populate `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual` already has OCF",
-        "narrow_cohesion_bypass": true
+        "narrow_cohesion_bypass": true,
+        "resolution": "already_implemented",
+        "resolution_note": "PR 1328 (eng-20261107-03, merged 2026-11-08) already backfills CompanyMetrics.operating_cashflow from financials_annual Yahoo cash-flow rows. Fetch is patched on import. This 2 Dec row is a post-run recompile of that plan line."
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for OCF",
@@ -2316,10 +2318,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 6 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_at": "2026-12-02T07:53:07.099313+00:00",
-      "parked_policy": "reburn_loop"
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "already implemented: when fetch leaves operating_cashflow empty, supplement_company_metrics_cashflow reads Yahoo cash_flow rows and cashflow_metrics on financials_annual and sets CompanyMetrics.operating_cashflow (source yahoo_financials_annual). filings.py, ingest.py, ingest_improvement.py, and gap_fill_sources.py install that fallback on fetch_company_metrics. Tests cover cached MEGP rows, HIK suppressed quarterlies, the committed research store, structured {value} OCF, and the fetch patch. The same objective shipped in PR 1328 (eng-20261107-03, merged 2026-11-08). This row is the 2 Dec post-run plan line (plan_index 3) recompiled after that, then parked with no PR.",
+      "cancelled_at": "2026-12-05T19:20:47+00:00",
+      "cancelled_policy": "already_implemented"
     },
     {
       "id": "eng-20261202-03",
