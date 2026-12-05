@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 38 · Updated 2026-12-05T00:25:48.247742+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-05T03:12:52.025529+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.60
-Rationale: Post-WSJ follow-on press cites a further ~5.6% fall and AI-bubble scepticism; on-file Q3 8-K is unchanged, so research stays neutral on the hold screen.
+Rationale: The 03:12 UTC batch adds no articles since the 00:25 refresh; on-file Q3 8-K is unchanged, so research stays neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -196,3 +196,8 @@ Screen remains **hold**; cyclical and customer-concentration risks are louder in
 The 00:25 UTC batch adds follow-on Friday copy: MarketBeat on a ~5.6% fall and Jim Cramer AI-bubble scepticism among popular AI names; no new Dell disclosures.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; cyclical press noise continues without filing corroboration.
+
+### 2026-12-05T03:12:52.025529+00:00
+The 03:12 UTC news batch adds no articles since the 00:25 UTC refresh.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.

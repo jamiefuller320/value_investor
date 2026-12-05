@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 36 · Updated 2026-12-05T00:17:52.835921+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-05T03:04:59.204202+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A still anchor filings; 5 Dec news is narrative-only ahead of 9 Dec results, so research confirms accumulate versus the strong buy screen.
+Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A still anchor filings; the 03:04 news batch is empty ahead of 9 Dec results, so research confirms accumulate versus the strong buy screen.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -187,4 +187,9 @@ Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR an
 ### 2026-12-05T00:17:52.835921+00:00
 Since the 4 Dec 21:38 UTC refresh, the 5 Dec batch adds AI retail-analytics vendor commentary (Yahoo Finance) and a Benzinga long-term return piece; neither adds filing-backed fundamentals.  
 No new SEC filings; Q3 FY2026 10-Q (Aug 2026) and the 1 Dec 8-K/A remain the latest disclosures.  
+Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR and cash flow are unchanged.
+
+### 2026-12-05T03:04:59.204202+00:00
+No material change since the 5 Dec 00:17 UTC refresh.  
+The 03:04 news batch returned zero articles; no new SEC filings beyond the Q3 FY2026 10-Q and the 1 Dec 8-K/A.  
 Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR and cash flow are unchanged.

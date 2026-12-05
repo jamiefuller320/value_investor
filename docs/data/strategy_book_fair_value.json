@@ -2,9 +2,9 @@
   "schema_version": 1,
   "influences_live": false,
   "registration_id": "owner-strategy-book-v0",
-  "generated_at": "2026-12-05T01:09:38.008895+00:00",
-  "observe_data_commit": "8ca6d36f81d729c1e35dd2f605a667de8f2c4c9b",
-  "observe_generated_at": "2026-12-05T00:13:03.237290+00:00",
+  "generated_at": "2026-12-05T03:49:01.143574+00:00",
+  "observe_data_commit": "f5a03766b4b33d7316d7952c3d62636dc8f9c92c",
+  "observe_generated_at": "2026-12-05T03:01:17.524537+00:00",
   "observe_store": "docs/data/strategy_book_observe.json",
   "observe_error": null,
   "constants": {
@@ -122,26 +122,25 @@
   },
   "coverage": {
     "episodes": 463,
-    "with_range": 34,
-    "insufficient_data": 429,
+    "with_range": 38,
+    "insufficient_data": 425,
     "reasons": {
       "currency_sources_disagree": 8,
-      "fewer_than_3_annual_eps": 4,
       "financials_after_signal": 391,
       "non_positive_normalised_earnings": 2,
       "reporting_currency_unstated": 23,
       "signal_close_missing": 1
     },
     "primary_episodes": 80,
-    "primary_with_range": 1,
-    "primary_insufficient_data": 79,
-    "primary_margin_median": 0.151592
+    "primary_with_range": 2,
+    "primary_insufficient_data": 78,
+    "primary_margin_median": 0.016233
   },
   "scoring": {
     "primary": {
       "population": "mature or closed episodes with a range",
       "n": 0,
-      "n_with_range": 1,
+      "n_with_range": 2,
       "verdict": "insufficient_data",
       "minimum_n": 12,
       "buckets": [
@@ -277,7 +276,7 @@
       "draft_v0_exit": {
         "population": "mature or closed episodes with a range",
         "n": 0,
-        "n_with_range": 1,
+        "n_with_range": 2,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -322,7 +321,7 @@
       "ladder_no_deadline": {
         "population": "mature or closed episodes with a range",
         "n": 0,
-        "n_with_range": 1,
+        "n_with_range": 2,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -367,7 +366,7 @@
       "leave_tier": {
         "population": "mature or closed episodes with a range",
         "n": 0,
-        "n_with_range": 1,
+        "n_with_range": 2,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -412,7 +411,7 @@
       "primary": {
         "population": "mature or closed episodes with a range",
         "n": 0,
-        "n_with_range": 1,
+        "n_with_range": 2,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -2874,9 +2873,9 @@
       "mature": false,
       "fair_cost_return": 0.00500080775444262,
       "matched_excess": 0.004212866283356682,
-      "verdict": "insufficient_data",
-      "reason": "fewer_than_3_annual_eps",
-      "reason_detail": "0 annual EPS year(s) on or before 2026 (need 3). Free-cash-flow per share did not fill the gap.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 128.0,
       "entry_reference_unit": "GBX",
@@ -2901,26 +2900,93 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/research/JSG.L/sources/financials_annual.json",
         "financials_state": "file",
         "fetched_at": "2026-12-02",
-        "eps_label": null,
-        "years": [],
-        "share_label": null,
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": 0.065,
+            "fcf": 70800000.0,
+            "shares": 444383818.0,
+            "fcf_per_share": 0.159322
+          },
+          {
+            "year": 2023,
+            "eps": 0.064,
+            "fcf": 90300000.0,
+            "shares": 424733691.0,
+            "fcf_per_share": 0.212604
+          },
+          {
+            "year": 2024,
+            "eps": 0.084,
+            "fcf": 91200000.0,
+            "shares": 418156987.0,
+            "fcf_per_share": 0.2181
+          },
+          {
+            "year": 2025,
+            "eps": 0.092,
+            "fcf": 100600000.0,
+            "shares": 402875246.0,
+            "fcf_per_share": 0.249705
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 0.07625,
+        "latest_per_share": 0.092,
+        "normalised_unit": "GBP",
+        "implied_trailing_pe": 13.913,
+        "implied_trailing_pe_close": 1.28,
+        "implied_trailing_pe_eps": 0.092,
+        "implied_trailing_pe_currency": "GBP",
+        "fx": null,
+        "normalised_per_share_price_units": 7.625,
         "chart_path": "docs/data/charts/JSG.L.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 76.25,
+        "mid": 114.375,
+        "high": 152.5,
+        "unit": "GBX"
+      },
+      "margin_of_safety": -0.119126,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 9.2,
+        "low": 92.0,
+        "mid": 115.0,
+        "high": 153.3333,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.05957
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 20.993263,
+        "range": {
+          "low": 209.9326,
+          "mid": 314.899,
+          "high": 419.8653
+        },
+        "cross_check": "outside_band"
+      },
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      }
+      },
+      "entry_vs_range": "between_mid_and_high"
     },
     {
       "episode_id": "ftse350:KLR.L:primary:2026-11-20",
@@ -14350,9 +14416,9 @@
       "mature": false,
       "fair_cost_return": 0.00500080775444262,
       "matched_excess": 0.004212866283356682,
-      "verdict": "insufficient_data",
-      "reason": "fewer_than_3_annual_eps",
-      "reason_detail": "0 annual EPS year(s) on or before 2026 (need 3). Free-cash-flow per share did not fill the gap.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 128.0,
       "entry_reference_unit": "GBX",
@@ -14377,26 +14443,93 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/research/JSG.L/sources/financials_annual.json",
         "financials_state": "file",
         "fetched_at": "2026-12-02",
-        "eps_label": null,
-        "years": [],
-        "share_label": null,
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": 0.065,
+            "fcf": 70800000.0,
+            "shares": 444383818.0,
+            "fcf_per_share": 0.159322
+          },
+          {
+            "year": 2023,
+            "eps": 0.064,
+            "fcf": 90300000.0,
+            "shares": 424733691.0,
+            "fcf_per_share": 0.212604
+          },
+          {
+            "year": 2024,
+            "eps": 0.084,
+            "fcf": 91200000.0,
+            "shares": 418156987.0,
+            "fcf_per_share": 0.2181
+          },
+          {
+            "year": 2025,
+            "eps": 0.092,
+            "fcf": 100600000.0,
+            "shares": 402875246.0,
+            "fcf_per_share": 0.249705
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 0.07625,
+        "latest_per_share": 0.092,
+        "normalised_unit": "GBP",
+        "implied_trailing_pe": 13.913,
+        "implied_trailing_pe_close": 1.28,
+        "implied_trailing_pe_eps": 0.092,
+        "implied_trailing_pe_currency": "GBP",
+        "fx": null,
+        "normalised_per_share_price_units": 7.625,
         "chart_path": "docs/data/charts/JSG.L.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 76.25,
+        "mid": 114.375,
+        "high": 152.5,
+        "unit": "GBX"
+      },
+      "margin_of_safety": -0.119126,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 9.2,
+        "low": 92.0,
+        "mid": 115.0,
+        "high": 153.3333,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.05957
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 20.993263,
+        "range": {
+          "low": 209.9326,
+          "mid": 314.899,
+          "high": 419.8653
+        },
+        "cross_check": "outside_band"
+      },
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      }
+      },
+      "entry_vs_range": "between_mid_and_high"
     },
     {
       "episode_id": "ftse350:KLR.L:draft_v0_exit:2026-11-20",
@@ -18228,9 +18361,9 @@
       "mature": false,
       "fair_cost_return": 0.00500080775444262,
       "matched_excess": 0.004212866283356682,
-      "verdict": "insufficient_data",
-      "reason": "fewer_than_3_annual_eps",
-      "reason_detail": "0 annual EPS year(s) on or before 2026 (need 3). Free-cash-flow per share did not fill the gap.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 128.0,
       "entry_reference_unit": "GBX",
@@ -18255,26 +18388,93 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/research/JSG.L/sources/financials_annual.json",
         "financials_state": "file",
         "fetched_at": "2026-12-02",
-        "eps_label": null,
-        "years": [],
-        "share_label": null,
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": 0.065,
+            "fcf": 70800000.0,
+            "shares": 444383818.0,
+            "fcf_per_share": 0.159322
+          },
+          {
+            "year": 2023,
+            "eps": 0.064,
+            "fcf": 90300000.0,
+            "shares": 424733691.0,
+            "fcf_per_share": 0.212604
+          },
+          {
+            "year": 2024,
+            "eps": 0.084,
+            "fcf": 91200000.0,
+            "shares": 418156987.0,
+            "fcf_per_share": 0.2181
+          },
+          {
+            "year": 2025,
+            "eps": 0.092,
+            "fcf": 100600000.0,
+            "shares": 402875246.0,
+            "fcf_per_share": 0.249705
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 0.07625,
+        "latest_per_share": 0.092,
+        "normalised_unit": "GBP",
+        "implied_trailing_pe": 13.913,
+        "implied_trailing_pe_close": 1.28,
+        "implied_trailing_pe_eps": 0.092,
+        "implied_trailing_pe_currency": "GBP",
+        "fx": null,
+        "normalised_per_share_price_units": 7.625,
         "chart_path": "docs/data/charts/JSG.L.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 76.25,
+        "mid": 114.375,
+        "high": 152.5,
+        "unit": "GBX"
+      },
+      "margin_of_safety": -0.119126,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 9.2,
+        "low": 92.0,
+        "mid": 115.0,
+        "high": 153.3333,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.05957
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 20.993263,
+        "range": {
+          "low": 209.9326,
+          "mid": 314.899,
+          "high": 419.8653
+        },
+        "cross_check": "outside_band"
+      },
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      }
+      },
+      "entry_vs_range": "between_mid_and_high"
     },
     {
       "episode_id": "ftse350:KLR.L:ladder_no_deadline:2026-11-20",
@@ -22106,9 +22306,9 @@
       "mature": false,
       "fair_cost_return": 0.00500080775444262,
       "matched_excess": 0.004212866283356682,
-      "verdict": "insufficient_data",
-      "reason": "fewer_than_3_annual_eps",
-      "reason_detail": "0 annual EPS year(s) on or before 2026 (need 3). Free-cash-flow per share did not fill the gap.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 128.0,
       "entry_reference_unit": "GBX",
@@ -22133,26 +22333,93 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/research/JSG.L/sources/financials_annual.json",
         "financials_state": "file",
         "fetched_at": "2026-12-02",
-        "eps_label": null,
-        "years": [],
-        "share_label": null,
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": 0.065,
+            "fcf": 70800000.0,
+            "shares": 444383818.0,
+            "fcf_per_share": 0.159322
+          },
+          {
+            "year": 2023,
+            "eps": 0.064,
+            "fcf": 90300000.0,
+            "shares": 424733691.0,
+            "fcf_per_share": 0.212604
+          },
+          {
+            "year": 2024,
+            "eps": 0.084,
+            "fcf": 91200000.0,
+            "shares": 418156987.0,
+            "fcf_per_share": 0.2181
+          },
+          {
+            "year": 2025,
+            "eps": 0.092,
+            "fcf": 100600000.0,
+            "shares": 402875246.0,
+            "fcf_per_share": 0.249705
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 0.07625,
+        "latest_per_share": 0.092,
+        "normalised_unit": "GBP",
+        "implied_trailing_pe": 13.913,
+        "implied_trailing_pe_close": 1.28,
+        "implied_trailing_pe_eps": 0.092,
+        "implied_trailing_pe_currency": "GBP",
+        "fx": null,
+        "normalised_per_share_price_units": 7.625,
         "chart_path": "docs/data/charts/JSG.L.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 76.25,
+        "mid": 114.375,
+        "high": 152.5,
+        "unit": "GBX"
+      },
+      "margin_of_safety": -0.119126,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 9.2,
+        "low": 92.0,
+        "mid": 115.0,
+        "high": 153.3333,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.05957
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 20.993263,
+        "range": {
+          "low": 209.9326,
+          "mid": 314.899,
+          "high": 419.8653
+        },
+        "cross_check": "outside_band"
+      },
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      }
+      },
+      "entry_vs_range": "between_mid_and_high"
     },
     {
       "episode_id": "ftse350:KLR.L:leave_tier:2026-11-20",

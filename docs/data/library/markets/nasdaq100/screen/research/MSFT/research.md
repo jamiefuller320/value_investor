@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 11 · Updated 2026-12-05T00:46:02.781460+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-05T03:28:41.549244+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Overnight news is peripheral with no new filings; research still modestly confirms the buy screen while OpenAI and backlog-concentration overhangs from prior coverage persist.
+Rationale: Thin 5 Dec news adds indirect CoreWeave–customer credit colour only; filing-backed research still modestly confirms the buy screen while OpenAI and backlog-concentration overhangs persist.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -63,3 +63,8 @@ No new SEC filings or sourced financials in this batch; the September filing-bas
 Overnight batch is peripheral—Social Security, Nebius AI financing and Bitcoin macro—with nothing MSFT-specific on fundamentals.  
 No new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged; prior OpenAI and customer-concentration themes stand.
+
+### 2026-12-05T03:28:41.549244+00:00
+A CoreWeave credit piece flags lender unease tied to a major customer, echoing backlog-concentration themes from prior coverage; an MSFT options quote page is immaterial.  
+No new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged; OpenAI and customer-concentration overhangs from 4 December coverage still stand.

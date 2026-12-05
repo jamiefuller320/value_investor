@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 32 · Updated 2026-12-05T00:23:33.184201+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T03:11:09.261767+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty 5 Dec news batch; no new SEC bodies; unchanged Q1 FY27 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
+Rationale: Empty 5 Dec news batch and no new SEC bodies; unchanged Q1 FY27 EPS $1.14 still modestly confirms the buy screen amid competitive, cyclical, leverage and governance risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -166,3 +166,8 @@ No new SEC filing bodies in supplied sources.
 The 00:23 UTC news batch has no CSCO articles since the 4 Dec evening pass; no new SEC filing bodies in supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the screening snapshot.  
 Post-quantum rally, uncorroborated layoff and governance themes from earlier passes are unchanged.
+
+### 2026-12-05T03:11:09.261767+00:00
+The 03:11 UTC news batch has no CSCO articles since the 00:23 pass; no new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the screening snapshot.  
+Post-quantum rally colour, uncorroborated layoff talk and governance themes from earlier passes are unchanged.

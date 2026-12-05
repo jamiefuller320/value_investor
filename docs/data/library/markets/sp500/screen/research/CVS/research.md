@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 34 · Updated 2026-12-05T00:24:04.741493+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-05T03:11:27.185905+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumula
 Since 4 Dec 21:50 UTC, headlines report a $6m Los Angeles County civil penalty and statewide pharmacy reforms for CVS Pharmacy, plus rehashed Somerset distribution-centre closure and Arizona Bashas prescription transfers (news only, not filings).
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.
 No material change to the accumulate overlay versus the 4 Dec refresh.
+
+### 2026-12-05T03:11:27.185905+00:00
+Since 00:24 UTC the news batch is one duplicate Los Angeles County $6m CVS Pharmacy civil-penalty headline (news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.  
+No material change versus the 00:24 refresh.

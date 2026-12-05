@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 32 · Updated 2026-12-05T00:58:38.862057+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T03:39:19.596748+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: FY26 FCF trails dividends and TTM FCF is unverified; the 4 Dec Santos Taroom deal adds optionality but upfront cash and delayed completion do not fix coverage.
+Rationale: Research still weakens the buy: sourced FY26 FCF trails cash dividends and TTM FCF is unverified; no new disclosures since the binding Santos southern Taroom agreement.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -166,5 +166,10 @@ No material change versus the prior structured verdict update.
 
 ### 2026-12-05T00:58:38.862057+00:00
 No indexed news in the 5 Dec batch since the 4 Dec evening refresh; the binding Santos southern Taroom Trough agreement remains the latest ASX disclosure in sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-05T03:39:19.596748+00:00
+No indexed news in the 5 Dec 03:38 batch since the 00:58 refresh; the binding Santos southern Taroom Trough agreement remains the latest ASX disclosure in sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 No material change versus the prior structured verdict update.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 14 · Updated 2026-12-05T00:54:50.092509+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-05T03:36:18.244699+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.57
-Rationale: Empty batch since 4-Dec leaves Goldman downgrade, insider-sale and margin-cycle themes in play; zero quant passes still mildly weaken the hold case.
+Rationale: No new headlines or filings since 00:54 UTC; Goldman downgrade, insider-sale and margin-cycle themes still mildly weaken the hold case with zero quant passes.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -74,5 +74,10 @@ No material change.
 
 ### 2026-12-05T00:54:50.092509+00:00
 No new headlines since the 22:52 UTC refresh; the incremental news batch is empty.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.  
+No material change.
+
+### 2026-12-05T03:36:18.244699+00:00
+No new headlines since the 00:54 UTC refresh; the incremental news batch is empty.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.  
 No material change.

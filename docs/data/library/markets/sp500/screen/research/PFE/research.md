@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 33 · Updated 2026-12-05T00:48:35.084972+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-05T03:30:45.203748+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -168,4 +168,9 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press
 ### 2026-12-05T00:48:35.084972+00:00
 No material change since the 4 Dec refresh.  
 The 5 Dec news batch has only a BioNTech/Bristol Myers sector article; no Pfizer-specific fundamental news.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-05T03:30:45.203748+00:00
+No material change since the 00:48 refresh.  
+The 03:30 news batch is empty; no Pfizer-specific fundamental news.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press-only LITFULO/HYMPAVZI items, and dividend–FCF themes are unchanged in the file set.

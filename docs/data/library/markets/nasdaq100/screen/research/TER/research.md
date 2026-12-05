@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 32 · Updated 2026-12-05T00:55:07.750738+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T03:36:28.099240+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.61
-Rationale: An empty 5 Dec news batch and no SEC bodies after the Oct 10-Q keep zero quant passes; prior valuation and earnings-quality gaps still weaken the buy case.
+Rationale: Empty news since the last refresh and no filings after the Oct 10-Q leave zero quant passes; unresolved valuation and earnings-quality gaps still weaken the buy case.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -167,4 +167,9 @@ Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior
 ### 2026-12-05T00:55:07.750738+00:00
 No material change since the 4 Dec 22:53 refresh: the 5 Dec news batch is empty.  
 The filings index was refreshed at 00:54 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-05T03:36:28.099240+00:00
+No material change since the 5 Dec 00:55 refresh: the 03:36 UTC news batch is empty.  
+The filings index was refreshed at 03:36 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.

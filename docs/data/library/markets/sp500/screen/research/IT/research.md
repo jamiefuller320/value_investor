@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 33 · Updated 2026-12-05T00:35:28.833235+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-05T03:21:08.582704+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 filings remain latest after the 19 Nov RSU 8-K; the 5 Dec batch has only generic IT-ticker noise, so research stays neutral on strong buy with prior risk themes unchanged.
+Rationale: Q3 2026 remains the latest filing set after the 03:21 refresh; an empty news batch adds nothing, so research stays neutral on the strong buy with prior risk themes unchanged.
 RiskTags: competitive, leverage, cyclical, litigation
 
 ## Weekly updates
@@ -170,4 +170,9 @@ Other headlines are generic “IT” ticker noise; no material change to filed e
 ### 2026-12-05T00:35:28.833235+00:00
 Filings refreshed at 00:35 UTC on 5 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 5 Dec news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, broad market commentary).  
+No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-12-05T03:21:08.582704+00:00
+Filings refreshed at 03:21 UTC on 5 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
+The 03:21 news batch returned no articles since the 00:35 update, so there is no new Gartner-specific or “IT” ticker coverage in this pull.  
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.

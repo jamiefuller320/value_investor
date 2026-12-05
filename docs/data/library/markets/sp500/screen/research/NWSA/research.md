@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 22 · Updated 2026-12-05T00:47:07.188714+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-05T03:29:41.372361+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty 5 Dec news and no filings after the routine 4 Dec repurchase 8-K leave research neutral on the buy case; Q1 beat and negative Sep FCF with zero families passing still temper conviction.
+Rationale: No new articles or SEC filings since the routine 4 Dec repurchase 8-K leaves research neutral on the buy case; Q1 beat, negative Sep FCF and zero families passing still temper conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -116,5 +116,10 @@ Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-05T00:47:07.188714+00:00
 News batch since the 4 Dec evening refresh is empty; filings index shows no SEC items after the routine 4 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-05T03:29:41.372361+00:00
+News batch since the early 5 Dec refresh is empty; filings index shows no SEC items after the routine 4 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.

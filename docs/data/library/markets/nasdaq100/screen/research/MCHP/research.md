@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 14 · Updated 2026-12-05T00:53:36.868031+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-05T03:35:01.308227+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -75,4 +75,9 @@ No material change.
 ### 2026-12-05T00:53:36.868031+00:00
 No new headlines since the 4 Dec 22:51 UTC refresh; the incremental news batch is empty.  
 Refreshed annual and quarterly files (5 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-05T03:35:01.308227+00:00
+No new headlines since the 5 Dec 00:53 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files (5 Dec 03:34 UTC) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 33 · Updated 2026-12-05T00:35:11.187076+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-05T03:20:59.723431+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Post-4 Dec headlines repeat quantum-cyber sentiment without new SEC filings; research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
+Rationale: 5 Dec headlines mix sentiment and Dow laggard framing without new SEC filings; research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -169,5 +169,10 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-05T00:35:11.187076+00:00
 Since the 4 Dec run, one market headline lists IBM among focus names as officials urge cyber-defence upgrades amid ongoing quantum-security themes; it adds no filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-05T03:20:59.723431+00:00
+Since the 00:35 run, headlines cite a reported ~9% one-day rebound and long-run dividend continuity (Buffett exit anecdote), alongside a third-party “worst Dow” list ranking IBM tenth; neither adds filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

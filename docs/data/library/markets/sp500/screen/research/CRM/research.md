@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 45 · Updated 2026-12-05T00:22:33.741780+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-05T03:10:38.968396+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Post-earnings cRPO/Q4 guidance and fresh downgrade headlines still weaken the Strong Buy case; the 2 Dec 8-K and screen cash metrics support accumulate, with no new filings.
+Rationale: Thin post-00:22 news and unchanged softer cRPO/Q4 guidance still weaken the Strong Buy case; the 2 Dec 8-K and screen FCF (~$14.4bn) support accumulate, with no new filings.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -228,3 +228,8 @@ No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy s
 5 Dec Yahoo adds CNBC dip-buy commentary on early AI monetisation versus ~30% YTD share weakness; MarketBeat cites another analyst downgrade and a ~1.6% move.  
 OpenAI/Oracle/UiPath headlines are sector-only AI-concentration stress, not issuer disclosures.  
 No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-05T03:10:38.968396+00:00
+The 03:10 UTC batch adds one Yahoo Dow-index listicle since 00:22 UTC; the supplied summary carries no verified CRM-specific disclosure.  
+Post-earnings cRPO/Q4 guidance, analyst target cuts and the 2 Dec 8-K narrative are unchanged; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
+No new primary filings; leverage and competitive themes persist.

@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 3 · Updated 2026-12-05T00:26:22.827284+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-05T03:13:19.332845+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -20,4 +20,9 @@ RiskTags: customer_concentration, leverage, regulatory, competitive
 ### 2026-12-05T00:26:22.827284+00:00
 The 00:26 UTC news batch adds no articles since the 22:00 UTC refresh.  
 On-file filings (through FY2026 10-K and Q3 FY2026 10-Q) and the prior earnings narrative are unchanged; no new company disclosures in this batch.  
+Screen remains **buy**; leverage, CRA concentration and regulatory pricing debate are unchanged.
+
+### 2026-12-05T03:13:19.332845+00:00
+The 03:13 UTC batch adds one Moomoo headline on an officer sale of about US$5.95m; no new SEC disclosures in this run.  
+On-file filings (FY2026 10-K through Q3 FY2026 10-Q) and the earnings narrative are unchanged.  
 Screen remains **buy**; leverage, CRA concentration and regulatory pricing debate are unchanged.

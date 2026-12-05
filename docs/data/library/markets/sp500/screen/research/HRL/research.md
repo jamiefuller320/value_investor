@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 5 · Updated 2026-12-05T01:06:02.115196+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-05T03:44:34.216329+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.75
-Rationale: Unchanged post-earnings picture—subdued FY27 guidance, Brakebush leverage and related coverage—still weakens the screen buy case; no new filings in this refresh.
+Rationale: Follow-on commentary reaffirms subdued FY27 guidance and analyst target trims; the filing set is unchanged—research still weakens the quantitative buy case.
 RiskTags: cyclical, competitive, customer_concentration, key_person, litigation, pension, leverage
 
 ## Weekly updates
@@ -32,3 +32,8 @@ No regulatory filings beyond the 3 Dec FY26 10-K.
 ### 2026-12-05T01:06:02.115196+00:00
 No material change since the 4 Dec structured update: the news batch to 5 Dec 2026 contains no new articles.  
 FY26 Q4 miss, FY27 EPS guidance of $1.32–$1.42, and the 3 Dec 10-K remain the latest disclosed facts in file.
+
+### 2026-12-05T03:44:34.216329+00:00
+Follow-on Yahoo pieces since the last refresh restate a challenged FY27 outlook, Foodservice/Brakebush focus, and David Weber’s Foodservice role.  
+Coverage also cites tighter analyst fair-value bands (roughly US$23–28), including JPMorgan at US$24, amid margin-recovery debate.  
+No new SEC filings beyond the 3 Dec FY26 10-K.

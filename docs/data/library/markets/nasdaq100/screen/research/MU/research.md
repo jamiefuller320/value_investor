@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 33 · Updated 2026-12-05T00:53:51.330934+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-05T03:35:11.843556+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Near-$59bn TTM FCF still anchors the screen; options-chain noise and Cramer AI commentary add no filings, so research stays neutral on the strong-buy signal.
+Rationale: Near-$59bn TTM FCF still anchors the screen; options noise and repeat analyst headlines add no filings, so research stays neutral on the strong-buy signal.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -171,3 +171,8 @@ Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passe
 No material change since the 4 Dec evening refresh.  
 The batch is mostly Dec 2026 options quote pages plus one Jim Cramer AI-stock piece—editorial only.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-05T03:35:11.843556+00:00
+No material change since the 00:53 refresh.  
+The batch is mostly Dec 2026 options quote pages, a repeated Goldman Buy/tight-DRAM headline after the pullback, and a Yahoo Micron-versus-TSMC capex piece—editorial only.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

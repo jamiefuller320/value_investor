@@ -1,6 +1,6 @@
 # Whitehaven Coal Limited (WHC.AX) — Research memo
 
-_Version 18 · Updated 2026-12-05T01:09:21.777177+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-05T03:48:48.517826+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -96,4 +96,9 @@ FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged 
 ### 2026-12-05T01:09:21.777177+00:00
 No material change.  
 News batch since the 4 Dec refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-05T03:48:48.517826+00:00
+No material change.  
+News batch since the 01:09 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
 FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
