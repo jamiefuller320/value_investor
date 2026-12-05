@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T12:53:28.792130+00:00",
-  "occasion_count": 437,
+  "updated_at": "2026-12-05T00:50:22.572781+00:00",
+  "occasion_count": 441,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -7943,6 +7943,80 @@
       "failed_check_names": [],
       "notes": "Merged origin/main; demo-cash idea renumbered L735->L737 via rebase-ids; shared checklists/ops-monitor.md/email-report.yml auto-merged and verified against main",
       "details": {}
+    },
+    {
+      "id": "prf-20261203-001",
+      "recorded_at": "2026-12-03T10:48:47.232601+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "Weekday ingest refetch on main (b755dca6911) dropped HBR.L Diluted EPS; gap-scan test pinned HBR.L EPS -0.16",
+      "pr_number": 1527,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (0)"
+      ],
+      "notes": "Same failure on main head 92b6ecb092b; test now checks the rule against live rows' current figures plus synthetic HBR/ELM-shaped rows",
+      "details": {}
+    },
+    {
+      "id": "prf-20261205-001",
+      "recorded_at": "2026-12-05T00:02:19.891543+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "deferred-ideas.json top-level updated_at conflict after main's 2026-12-04 deferred edits",
+      "pr_number": 1527,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261205-002",
+      "recorded_at": "2026-12-05T00:26:21.454612+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "post-sale notes test pinned GOOG matched_excess_pp 0.378; committed data now 0.536 after benchmark mark revision",
+      "pr_number": 1527,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (3)"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261205-003",
+      "recorded_at": "2026-12-05T00:50:22.572781+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "post-sale notes test pinned GOOG matched_excess_pp 0.378; committed data now 0.536 after benchmark mark revision",
+      "pr_number": 1528,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (3)"
+      ],
+      "notes": null,
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8178,24 +8252,25 @@
         ]
       },
       {
-        "failure_reason": "dirty merge: deferred-ideas.json / deferred-review.md vs main after L424-L426 landings",
-        "count": 1,
+        "failure_reason": "post-sale notes test pinned GOOG matched_excess_pp 0.378; committed data now 0.536 after benchmark mark revision",
+        "count": 2,
         "sources": {
-          "human_request": 1
+          "human_request": 2
         },
         "recent_prs": [
-          725
+          1527,
+          1528
         ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 230
+        "count": 233
       },
       {
         "kind": "merge_conflict",
-        "count": 206
+        "count": 207
       },
       {
         "kind": "ci_and_merge",
@@ -8205,7 +8280,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 431
+        "count": 435
       },
       {
         "source": "traffic_controller",

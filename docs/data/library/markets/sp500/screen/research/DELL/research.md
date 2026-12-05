@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 37 · Updated 2026-12-04T21:55:51.279589+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-05T00:25:48.247742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.61
-Rationale: WSJ-linked OpenAI revenue-miss copy hit AI-server names Friday; on-file Q3 8-K is unchanged, so research weakens cyclical confidence but stays neutral on the hold screen.
+Confidence: 0.60
+Rationale: Post-WSJ follow-on press cites a further ~5.6% fall and AI-bubble scepticism; on-file Q3 8-K is unchanged, so research stays neutral on the hold screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
 
 ## Weekly updates
@@ -190,3 +190,9 @@ On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged
 Screen remains **hold**; cyclical and customer-concentration risks are louder in press, not in filings.
 
 ### 2026-12-04T21:55:51.279589+00:00
+
+
+### 2026-12-05T00:25:48.247742+00:00
+The 00:25 UTC batch adds follow-on Friday copy: MarketBeat on a ~5.6% fall and Jim Cramer AI-bubble scepticism among popular AI names; no new Dell disclosures.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; cyclical press noise continues without filing corroboration.

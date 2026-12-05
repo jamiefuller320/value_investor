@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 33 · Updated 2026-12-04T21:50:18.190510+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-05T00:24:04.741493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Nine-month Q3 profits and cash still support accumulate, but a flagged 2027 New Hampshire Medicare Advantage exit and unresolved split economics keep research short of endorsing the screen’s strong-buy signal.
+Rationale: Nine-month Q3 profits and cash still support accumulate; a reported California penalty headline adds minor litigation noise but unresolved split economics keep research below the screen’s strong-buy signal.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -170,3 +170,9 @@ Congressional CVS share-sale disclosure and MinuteClinic primary-care PR are noi
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 3 Dec refresh.
 
 ### 2026-12-04T21:50:18.190510+00:00
+
+
+### 2026-12-05T00:24:04.741493+00:00
+Since 4 Dec 21:50 UTC, headlines report a $6m Los Angeles County civil penalty and statewide pharmacy reforms for CVS Pharmacy, plus rehashed Somerset distribution-centre closure and Arizona Bashas prescription transfers (news only, not filings).
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.
+No material change to the accumulate overlay versus the 4 Dec refresh.

@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 2 · Updated 2026-12-04T22:00:24.809970+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-05T00:26:22.827284+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,14 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Rationale: Deep research confirms the screen’s buy signal on business quality and earnings momentum, tempered by leverage-funded buybacks, CRA concentration and a premium multiple that limits margin of safety.
+RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
 
 ### 2026-12-04T22:00:24.809970+00:00
+
+
+### 2026-12-05T00:26:22.827284+00:00
+The 00:26 UTC news batch adds no articles since the 22:00 UTC refresh.  
+On-file filings (through FY2026 10-K and Q3 FY2026 10-Q) and the prior earnings narrative are unchanged; no new company disclosures in this batch.  
+Screen remains **buy**; leverage, CRA concentration and regulatory pricing debate are unchanged.

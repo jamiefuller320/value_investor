@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 10 · Updated 2026-12-04T22:45:02.209554+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-05T00:46:02.781460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Evening OpenAI revenue-miss and backlog-concentration coverage adds sentiment risk; with no new filings, research still modestly confirms accumulate on the buy screen amid partnership overhangs.
+Rationale: Overnight news is peripheral with no new filings; research still modestly confirms the buy screen while OpenAI and backlog-concentration overhangs from prior coverage persist.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -58,3 +58,8 @@ No new SEC filings or sourced financials in this batch; the September filing-bas
 Evening coverage amplifies OpenAI revenue-shortfall and hyperscaler backlog-concentration themes; one cited piece flags roughly 45% of Microsoft contracted backlog tied to a single customer.  
 A valuation note argues Azure momentum is adequately priced into 2027; market-close and macro AI-slowdown commentary is peripheral.  
 No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.
+
+### 2026-12-05T00:46:02.781460+00:00
+Overnight batch is peripheral—Social Security, Nebius AI financing and Bitcoin macro—with nothing MSFT-specific on fundamentals.  
+No new SEC filings or sourced financials in this batch.  
+The September filing-based picture is unchanged; prior OpenAI and customer-concentration themes stand.

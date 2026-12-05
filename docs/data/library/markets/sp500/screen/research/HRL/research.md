@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 4 · Updated 2026-12-04T23:03:11.542710+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-05T01:06:02.115196+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.75
-Rationale: Follow-on coverage on subdued FY27 guidance, dividend sustainability and Brakebush leverage reinforces caution; no new filings or facts that strengthen the screen buy case.
+Rationale: Unchanged post-earnings picture—subdued FY27 guidance, Brakebush leverage and related coverage—still weakens the screen buy case; no new filings in this refresh.
 RiskTags: cyclical, competitive, customer_concentration, key_person, litigation, pension, leverage
 
 ## Weekly updates
@@ -28,3 +28,7 @@ Foodservice leadership updates keep David Weber in charge of Brakebush; no new f
 Follow-on commentary links the sell-off to multi-year lows and questions dividend safety against FY27 guidance below prior earnings.  
 Articles reiterate Brakebush-related interest costs and earnings dilution through FY27, partly offset by ~$1.1bn operating cash flow supporting the dividend streak.  
 No regulatory filings beyond the 3 Dec FY26 10-K.
+
+### 2026-12-05T01:06:02.115196+00:00
+No material change since the 4 Dec structured update: the news batch to 5 Dec 2026 contains no new articles.  
+FY26 Q4 miss, FY27 EPS guidance of $1.32–$1.42, and the 3 Dec 10-K remain the latest disclosed facts in file.

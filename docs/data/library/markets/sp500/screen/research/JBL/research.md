@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 31 · Updated 2026-12-04T22:37:24.897075+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-05T00:41:04.069450+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Strong TTM cash generation does not offset ~$1.64bn net debt, negative tangible book, dip commentary on customer concentration and the unresolved screen–filing EPS tension, which still mildly weaken the buy case.
+Rationale: Strong TTM cash generation does not offset ~$1.64bn net debt, negative tangible book, customer-concentration concerns and unresolved screen–filing EPS tension, which mildly weaken the buy case.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -162,4 +162,9 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 ### 2026-12-04T22:37:24.897075+00:00
 News batch since the 4 Dec 18:17 UTC refresh is empty; no new Jabil-specific headlines in this pull.  
 22:37 financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
+Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.
+
+### 2026-12-05T00:41:04.069450+00:00
+News batch since the 4 Dec 22:37 UTC refresh is empty; no new Jabil-specific headlines in this pull.  
+5 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
 Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.

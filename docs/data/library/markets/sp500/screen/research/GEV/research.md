@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 31 · Updated 2026-12-04T22:14:06.655881+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-05T00:30:52.076869+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Redburn oversupply downgrade and offshore-wind leadership exit add cycle and execution risk; filed FY25 FCF $3.71bn still far below sourced TTM ~$17.1bn, so research still weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below sourced TTM ~$17.15bn; prior Redburn downgrade and offshore-wind retrenchment keep cycle and execution risk, so research still weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
@@ -160,3 +160,9 @@ Headlines report departure of the offshore wind chief as GEV exits most global o
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.
 
 ### 2026-12-04T22:14:06.655881+00:00
+
+
+### 2026-12-05T00:30:52.076869+00:00
+No new articles in the 5 Dec incremental news batch since the 4 Dec 22:14 UTC refresh.  
+Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged in supplied sources; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.  
+Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from the prior run remain unresolved.

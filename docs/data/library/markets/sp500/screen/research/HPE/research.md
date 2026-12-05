@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 31 · Updated 2026-12-04T23:02:55.748356+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-05T01:05:53.285279+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Reported Elliott stake trim adds governance noise; without audited Q4 statements, margin, inventory and leverage still leave research short of confirming the strong buy screen.
+Rationale: No new filings or headlines; without audited Q4 accounts, margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -161,3 +161,8 @@ No new SEC items since the 23 November 8-K; periodic reports in the supplied set
 Since the afternoon refresh, headlines report Elliott trimmed its HPE stake about 16% in a latest 13F roundup; a generic S&P top-performer piece is not HPE-specific.  
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).  
 Post-Q4 margin, inventory and leverage worries are unchanged versus the strong buy screen.
+
+### 2026-12-05T01:05:53.285279+00:00
+No material change.  
+The 5 December news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
+Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.

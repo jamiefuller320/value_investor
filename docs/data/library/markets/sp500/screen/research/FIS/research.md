@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 44 · Updated 2026-12-04T22:02:45.628651+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-05T00:26:46.178705+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new filings since the 4 Nov Q3 print; Yahoo post-earnings rebound piece and generic dividend commentary only—leverage, governance, litigation and competitive risks still weaken the strong buy case.
+Rationale: No filings since the 4 Nov Q3 print and an empty news batch; leverage, governance, litigation and competitive risks still weaken the strong buy case.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -224,3 +224,9 @@ Incremental news: a Yahoo piece on shares down ~11.1% since the earnings print, 
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
 
 ### 2026-12-04T22:02:45.628651+00:00
+
+
+### 2026-12-05T00:26:46.178705+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 4 Dec 22:02 UTC refresh has no articles.  
+No material change versus the prior update.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

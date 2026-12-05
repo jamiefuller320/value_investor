@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 32 · Updated 2026-12-04T22:51:46.953072+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-05T00:53:51.330934+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Near-$59bn TTM FCF still anchors the screen; SK Hynix US-plant and Goldman headlines are editorial only with no new filings, so research stays neutral on the strong-buy signal.
+Rationale: Near-$59bn TTM FCF still anchors the screen; options-chain noise and Cramer AI commentary add no filings, so research stays neutral on the strong-buy signal.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -166,3 +166,8 @@ Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passe
 Evening headlines add SK Hynix dropping its reported $45bn New York NAND plan, leaving MU’s US manufacturing build-out more isolated, plus Zacks on AI memory demand and mixed Goldman Buy versus cyclical-sceptic pieces.  
 The ~5–6% 4 Dec selloff on OpenAI revenue-concern sector pressure is narrative only; no new filings or sourced financials.  
 Screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks unchanged.
+
+### 2026-12-05T00:53:51.330934+00:00
+No material change since the 4 Dec evening refresh.  
+The batch is mostly Dec 2026 options quote pages plus one Jim Cramer AI-stock piece—editorial only.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.

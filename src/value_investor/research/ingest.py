@@ -1398,9 +1398,12 @@ def ingest_research_sources(
         strip_xbrl_fills,
     )
     from value_investor.storage import read_json, resolve_json_path, write_json
+    from value_investor.vendor_row_carry_forward import carry_forward_vendor_rows
 
     previous_financials = strip_xbrl_fills(load_financials_dict(financials_path))
-    financials = merge_quarterly_history(previous_financials, financials)
+    financials = carry_forward_vendor_rows(
+        previous_financials, merge_quarterly_history(previous_financials, financials)
+    )
     financials = apply_xbrl_eps_fills(financials, load_xbrl_eps_source(sources_dir))
     write_json(financials_path, financials, compact=True, compress=False)
 

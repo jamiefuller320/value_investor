@@ -1,6 +1,6 @@
 # Archer-Daniels-Midland Company (ADM) — Research memo
 
-_Version 13 · Updated 2026-12-04T22:54:25.141037+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-05T00:56:35.899056+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Single non-operating nutrition-marketing headline; on-file FY versus TTM FCF gap and zero quant passes partly confirm, not strengthen, the buy screen.
+Rationale: Empty news since last refresh; unchanged FY versus TTM FCF gap and zero quant passes leave research neutral on, not strengthening, the buy screen.
 RiskTags: cyclical, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -71,5 +71,10 @@ The screen stays **buy** with zero quant models passed; no new ADM SEC filing in
 
 ### 2026-12-04T22:54:25.141037+00:00
 Since the 18:33 refresh, indexed news is one Nutritional Outlook piece on ADM’s women’s-health consumer index—not an operating or filing update.  
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
+The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.
+
+### 2026-12-05T00:56:35.899056+00:00
+Since the 4 Dec evening refresh, the indexed news batch (`news_batch_20261205_005612.json`) is empty; no operationally material headlines.  
 On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.  
 The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.

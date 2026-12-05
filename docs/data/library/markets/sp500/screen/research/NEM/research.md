@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 31 · Updated 2026-12-04T22:45:18.009199+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-05T00:46:19.310162+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Unchanged ~$10.1bn TTM FCF still supports the strong-buy screen; fresh CFO share-sale headlines add governance noise only, with Red Chris site-risk copy still an offset.
+Rationale: Unchanged ~$10.1bn TTM FCF still supports the strong-buy screen; no fresh news in this window—prior governance and site-risk offsets are unchanged.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -163,3 +163,8 @@ Headlines add cyclical, sentiment and site-risk colour only; no material operati
 Since the 18:23 refresh, Stock Titan reports CFO Tabolt sold 5,814 shares at $112.25; the other item is a Yahoo options quote page without company news.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 The sale extends recent insider-disposal headlines; no material operational change versus the afternoon refresh.
+
+### 2026-12-05T00:46:19.310162+00:00
+News batch since the 4 Dec evening refresh is empty; no new articles in the supplied sources.  
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
+No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.

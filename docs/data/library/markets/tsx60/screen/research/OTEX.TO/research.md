@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 6 · Updated 2026-12-04T22:46:12.091468+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-05T00:47:36.785932+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.58
-Rationale: Empty evening news and unchanged filings leave FY26 FCF ~$808m and debt pay-down versus ~$6bn borrowings, softer Sep-2026 revenue and zero passing screen families—research still neutral on the strong-buy signal.
+Rationale: The 00:47 batch adds no news; refetched financials still show FY26 FCF ~$808m, ~$6bn debt and softer Sep-2026 revenue, with zero issuer filings—research remains neutral on the strong-buy signal.
 RiskTags: leverage, pension, accounting, competitive
 
 ## Weekly updates
@@ -37,4 +37,9 @@ The filings index still lists zero bodies; research inputs do not confirm the st
 ### 2026-12-04T22:46:12.091468+00:00
 The 22:45 UTC news batch added no articles since the 18:24 refresh.  
 Financials refetched at 22:45 are unchanged: FY26 FCF ~$808m, total debt ~$6.0bn and Sep-2026 revenue below prior quarters in the pack.  
+The filings index still lists zero issuer bodies; no new issuer-side evidence in the pack.
+
+### 2026-12-05T00:47:36.785932+00:00
+The 00:47 UTC news batch added no articles since the 22:46 refresh.  
+Financials refetched at 00:47 are unchanged: FY26 FCF ~$808m, total debt ~$6.0bn and Sep-2026 revenue below prior quarters in the pack.  
 The filings index still lists zero issuer bodies; no new issuer-side evidence in the pack.
