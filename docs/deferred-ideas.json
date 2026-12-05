@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T17:38:56+00:00",
+  "updated_at": "2026-12-05T17:17:00+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18548,6 +18548,23 @@
       "status": "open",
       "source": "vendor field carry-forward widening (cursor/vendor-field-carry-forward-5ced)",
       "added_at": "2026-12-05T03:01:25+00:00"
+    },
+    {
+      "id": "N285",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Auto-heal tests that pin live committed data",
+      "summary": "Scheduled [skip ci] data commits repeatedly break PR CI via tests that pin values in committed live data (HBR.L EPS in gap-scan, GOOG matched_excess_pp in post-sale notes, memo grok-4.7 store emptiness, post-sale notes lag). Add a guard that flags new tests asserting literal values read from docs/data live stores, and a main-side canary that drafts the fixture fix when a data commit breaks such a test, instead of each open PR failing in turn.",
+      "revisit_when": "Another PR CI failure caused by a scheduled data commit changing a pinned live value, or after the engineering-queue self-heal PR merges",
+      "tags": [
+        "ci",
+        "self-heal",
+        "tests",
+        "data-commits"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a22358-8e18-7060-8818-57b9210a5ced",
+      "added_at": "2026-12-05T17:17:00+00:00"
     },
     {
       "id": "L742",
