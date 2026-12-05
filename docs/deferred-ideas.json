@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T19:31:35+00:00",
+  "updated_at": "2026-12-04T23:47:04+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18459,6 +18459,25 @@
       "added_at": "2026-12-02T18:55:33+00:00",
       "updated_at": "2026-12-02T19:20:54+00:00",
       "status_note": "Superseded by period-1 paper tracking (owner, 2026-12-02): positions held at the reset keep their real demo entry fills and close on paper at the book's exit price, so period 1 completes without seeded buys that would blur execution stats."
+    },
+    {
+      "id": "N283",
+      "category": "not_now",
+      "section": "research",
+      "title": "Filing-derived EPS/share count when Yahoo omits non-US per-share rows",
+      "summary": "Since 2026-12-01 Yahoo omits Basic/Diluted EPS and average shares for non-US listings. Ingest carries prior years forward (carried_forward), but a newly reported fiscal year arrives with no EPS; derive EPS and share count from filing bodies (net income attributable / weighted shares) or net income / balance-sheet shares, clearly labelled as derived, for the operating-decline gate, fair value and share-count readers.",
+      "revisit_when": "First newly reported fiscal year arriving without vendor EPS on a buy-tier name (ops-monitor 'Vendor per-share rows on latest fiscal year (observe)' turns warn)",
+      "tags": [
+        "yahoo",
+        "eps",
+        "shares",
+        "operating-decline-gate",
+        "fair-value",
+        "vendor-outage"
+      ],
+      "status": "open",
+      "source": "research-eps-carry-forward-5ced",
+      "added_at": "2026-12-04T23:47:04+00:00"
     }
   ],
   "fragments": [
