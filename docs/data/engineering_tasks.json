@@ -1000,7 +1000,9 @@
         "narrow_split_count": 2,
         "narrow_topics": [
           "fcf"
-        ]
+        ],
+        "resolution": "already_implemented",
+        "resolution_note": "Two-way filing vs screen TTM already exports filing-aligned FCF and caps strong_buy. Yield is suppressed when those bases diverge. Company-adjusted stays primary when it agrees with screen. Dividend cover shipped in PR 1512."
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -1025,10 +1027,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 5 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_policy": "reburn_loop",
-      "parked_at": "2026-11-30T02:38:16.478088+00:00"
+      "parked_at": "2026-11-30T02:38:16.478088+00:00",
+      "cancelled_reason": "already implemented: MEGP.L, AEP.L, and MGNS.L two-way filing vs screen TTM already export filing-aligned FCF, cap strong_buy to buy, and write the fcf basis mismatch note. FCF Yield is already suppressed when filing and screen diverge, including when company-adjusted agrees with screen. When screen and company-adjusted agree, majority policy keeps company-adjusted as primary (filing is the discarded outlier); the 30 Nov unpublished diff would have forced filing there and inverted the HIK/FGP tests. Dividend cover slice eng-20261129-04 merged as PR 1512. That diff never opened a PR (preflight clash #1502).",
+      "cancelled_at": "2026-12-05T17:45:19+00:00",
+      "cancelled_policy": "already_implemented"
     },
     {
       "id": "eng-20261129-04",
@@ -22041,16 +22046,14 @@
     "resumed_at": "2026-12-04T12:34:26.201050+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 7,
-    "evaluated_at": "2026-12-05T07:51:35.626829+00:00",
+    "attention_parked_count": 6,
+    "evaluated_at": "2026-12-05T18:09:41.199983+00:00",
     "should_send_full_queue_warning": false,
-    "pause_active": true,
+    "pause_active": false,
     "last_change": {
-      "activated": true
+      "resumed": true
     },
-    "pause_started_at": "2026-12-04T07:59:29.320937+00:00",
-    "warned_at": "2026-12-04T08:00:28.672994+00:00",
-    "last_clearing_action_at": "2026-12-04T20:19:59.983164+00:00"
+    "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
   "queue_block_notify": {
     "last_fingerprint": "traffic_pause|project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation",
