@@ -263,6 +263,7 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - Reconcile engineering queue sync issues and redispatch when the agent failed on a stale task id (see [engineering-sync.md](engineering-sync.md))
 - Detect **queue merge-sync lag** (`pr_open`/`open` after GitHub merge) and hand it to the project-traffic PM controller; **email only if PM remediation cannot clear it**
 - Detect **automation waste** (engineering-agent Composer reburn; Cursor workflow fail loops) and hand remediable signals to project-traffic (`stop_automation_waste` parks + pause)
+- Warn **Open PR conflicts with main** (observe, `auto_fixable=False`) — see [Stale open PRs](#stale-open-prs)
 - Suppress “recent workflow failure” alerts while a recovery run for that workflow is already in flight
 - Suppress workflow-overdue findings while a run is in flight, or before that workflow’s `WORKFLOW_EMAIL_READY_UTC` slot (Monday morning cliff / pending primary cron). Freshness itself is schedule-aware: `stale` is false until that wall-clock slot, so Sunday weekly jobs (~7d since last success) and weekday post-weekend ages do not create overdue rows or STALE colours before the first expected fire
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
@@ -968,10 +969,29 @@ self-heal can avert the alert when possible:
 | Cancel `no_diff_cap` parks | When at the attention cap (`auto_cancel_no_diff_cap=at_cap`) |
 | Cancel resolved gap-closure parks | Ticker no longer has outstanding *material* gaps |
 | Cancel superseded gap-closure parks | Same-ticker sibling already merged |
-| Unpark healed `preflight_clash` | Clash checks clean against current in-flight work |
+| Unpark healed `preflight_clash` | Clash checks clean against current in-flight work **and** every PR recorded in `parked_clash_prs` is closed/merged |
+| Unpark clash-caused `reburn_loop` (`unpark_healed_clash_reburn`) | `reburn_cause.cause=clash` (every failed run in the waste window was a clash-only preflight failure) **and** the PRs in `reburn_cause.clash_prs` are closed/merged **and** clash checks are clean. Same `auto_unpark_healed_preflight` flag. Never for `mixed` (pytest / ruff / path guard), `unknown` (no recorded preflight entry), or legacy reburns without `reburn_cause` |
 | Library stall triage | `recover_engineering_queue` tier-1 housekeep: supersede/resolve cancel, `stall_triage` annotate, optional reburn narrow-reframe, **auto-unpark** cleared `reburn_loop` stalls when dispatch gates allow (`library_stall_task_triage`) |
 
-Remaining `ci_blocked` / stubborn `preflight_clash` / manual parks still need human triage.
+Remaining `ci_blocked` / stubborn `preflight_clash` / non-clash `reburn_loop` / manual parks
+still need human triage.
+
+**Park evidence (what self-heal reads).** When engineering-agent preflight fails,
+`engineering-agent.yml` writes the preflight JSON to `/tmp/preflight.json` and
+`scripts/gha_commit_engineering_park.sh` passes it to
+`ftse-engineering park-task --preflight-json` (run id from `$GITHUB_RUN_ID`). The row then
+carries `parked_preflight_checks`, `parked_clash_prs`, `parked_clash_kinds` (current park,
+cleared on unpark) and a bounded `preflight_failures` history (survives unpark). When the
+traffic PM parks a reburn it matches the failed GitHub runs to that history by run id and
+stamps `reburn_cause` (`clash` / `mixed` / `unknown`, `clash_prs`, `failure_checks`).
+Before 2026-12-05 the park reason always read `preflight failed` (the reason heredoc read the
+JSON from the same stdin as the script), so older parks carry no check names and are never
+auto-unparked by this rule.
+
+**Clash failures are not reburn waste.** `detect_engineering_agent_reburn` drops clash-only
+preflight failures (matched by run id) from the count and records them as
+`clash_failure_count`. They only trip the signal on their own at **2×** the waste threshold,
+a backstop in case something keeps reopening a clash-blocked task.
 
 **Quiet observe auto-ack:** when `attention_parked_count=0` and
 `queue_clearing.pause_active=false` (after recover-queue), the checklist card
@@ -1011,6 +1031,34 @@ parks the task (`reburn_loop`) and holds dispatch until the waste signal clears.
 The controller comments on stuck PRs and may dispatch
 `engineering-conflict-resolve.yml` for `cursor/eng-*` branches. It does **not**
 merge. See [`project-traffic.md`](project-traffic.md).
+
+### Stale open PRs (Open PR conflicts with main) {#stale-open-prs}
+
+Engineering preflight (`predict_task_clashes`, used by the post-generation
+`ftse-engineering --json preflight`, the hourly clash-aware dispatch when
+`ENGINEERING_DISPATCH_MERGE_TREE` is set, and `clash-report`) only blames an open PR
+through **merge-tree** when that PR still merges cleanly into `origin/main`. A PR that
+itself conflicts with main makes a task-vs-PR merge-tree replay the PR's own main
+conflicts, so it used to block **every** task with `merge_tree` and empty
+`clash_files`. From 2026-12-03 13:08 to 2026-12-04 07:20 UTC that failed all 11
+engineering-agent runs on #1527. The same zero-overlap blame (#1497, #1502, #1511, #1514,
+#1520) appears in the failed runs behind the 2026-11-29 → 12-04 reburn parks. Such a PR is now a non-blocking `stale_pr` note in the report
+(`clash.stale_prs`; the `clash` check detail says `non-blocking #N stale_pr`). Conflicts
+on paths the task itself changed still block. Real task-vs-PR conflicts with a PR that
+is clean against main still block, now with the conflicting paths in `clash_files`.
+
+So the stale PR is not silently ignored, daily ops-monitor (`collect_ops_findings` →
+`check_stale_open_prs`) raises a warn finding:
+
+| Title | Severity | Category | auto_fixable |
+|-------|----------|----------|--------------|
+| `Open PR conflicts with main` | warn | engineering | false |
+
+It lists every open PR (human or engineering) whose GitHub `mergeable` is `CONFLICTING`
+or `mergeable_state` is `dirty`. The Daily hub maps it to the checklist card
+`adhoc-stale-open-pr-rebase`. The PR owner, or a conflict-resolve agent for
+`cursor/eng-*` branches, merges main / rebases, or closes the PR. Ops-monitor never
+rebases or closes PRs itself.
 
 ### Hunter allowlist URL monitor
 

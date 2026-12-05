@@ -1297,6 +1297,49 @@ def check_engineering_queue(
     return findings, queue_dict
 
 
+def check_stale_open_prs(
+    *,
+    open_prs: list[dict[str, Any]] | None = None,
+    repo: str | None = None,
+    token: str | None = None,
+) -> list[OpsFinding]:
+    """Warn when an open PR conflicts with main (owner/agent must rebase or close it).
+
+    Engineering preflight treats such a PR as a non-blocking ``stale_pr`` note instead
+    of a merge-tree clash on every task, so without this finding nobody would be told.
+    """
+    from value_investor.project_traffic import (
+        STALE_OPEN_PR_FINDING_TITLE,
+        list_main_conflicting_prs,
+    )
+
+    if not open_prs:
+        return []
+    stale = list_main_conflicting_prs(open_prs, repo=repo, token=token)
+    if not stale:
+        return []
+    preview = "; ".join(
+        f"#{row['number']} {row['branch'] or '?'}"
+        + (f" ({row['title'][:60]})" if row.get("title") else "")
+        for row in stale[:5]
+    )
+    if len(stale) > 5:
+        preview += f" (+{len(stale) - 5} more)"
+    return [
+        OpsFinding(
+            severity="warn",
+            category="engineering",
+            title=STALE_OPEN_PR_FINDING_TITLE,
+            summary=(
+                f"{len(stale)} open PR(s) no longer merge cleanly into main: {preview}. "
+                "Engineering preflight reports them as non-blocking stale_pr notes; the PR "
+                "owner (or a conflict-resolve agent) should merge main / rebase, or close it."
+            ),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_engineering_sync(
     *,
     open_prs: list[dict[str, Any]] | None = None,
@@ -5945,6 +5988,9 @@ def collect_ops_findings(
         tasks_path=tasks_path,
         repo=repo,
         token=token,
+    )
+    engineering_findings.extend(
+        _guarded_check(check_stale_open_prs, open_prs=open_prs, repo=repo, token=token)
     )
     if eng_failures is None:
         eng_failures = recent_workflow_failures(

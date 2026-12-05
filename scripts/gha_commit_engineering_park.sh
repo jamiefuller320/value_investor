@@ -13,6 +13,7 @@
 #   TASK_ID (required)
 #   PARK_REASON (required)
 #   PARKED_POLICY (default: preflight_clash)
+#   PREFLIGHT_JSON_PATH (optional: preflight report; persists failing checks + blocking PRs)
 #   GHA_COMMIT_ATTEMPTS (default 5)
 #   GHA_COMMIT_SLEEP_BASE (default 3)
 #   COMMIT_MESSAGE
@@ -22,6 +23,7 @@ set -euo pipefail
 TASK_ID="${TASK_ID:?TASK_ID required}"
 PARK_REASON="${PARK_REASON:?PARK_REASON required}"
 PARKED_POLICY="${PARKED_POLICY:-preflight_clash}"
+PREFLIGHT_JSON_PATH="${PREFLIGHT_JSON_PATH:-}"
 MAX_ATTEMPTS="${GHA_COMMIT_ATTEMPTS:-5}"
 SLEEP_BASE="${GHA_COMMIT_SLEEP_BASE:-3}"
 COMMIT_MESSAGE="${COMMIT_MESSAGE:-chore: park engineering task ${TASK_ID} [skip ci]}"
@@ -94,10 +96,11 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   git fetch origin main
   git checkout -B main origin/main
 
-  ftse-engineering park-task \
-    --task-id "$TASK_ID" \
-    --reason "$PARK_REASON" \
-    --parked-policy "$PARKED_POLICY"
+  PARK_ARGS=(--task-id "$TASK_ID" --reason "$PARK_REASON" --parked-policy "$PARKED_POLICY")
+  if [ -n "$PREFLIGHT_JSON_PATH" ] && [ -s "$PREFLIGHT_JSON_PATH" ]; then
+    PARK_ARGS+=(--preflight-json "$PREFLIGHT_JSON_PATH")
+  fi
+  ftse-engineering park-task "${PARK_ARGS[@]}"
 
   git add -- "$TASKS_PATH"
   if git diff --cached --quiet; then

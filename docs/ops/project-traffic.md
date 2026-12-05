@@ -279,7 +279,7 @@ project-traffic share a registry in `automation_waste.py`:
 
 | Signal | Trigger | PM v1 action |
 |--------|---------|--------------|
-| `eng_agent_reburn` | ≥3 `engineering-agent` failures in 6h while open tasks remain and no eng PR in flight | Pause dispatch + park burning task (`reburn_loop`). When the signal is gone and stuck PR count is 0, **resume same cycle**. |
+| `eng_agent_reburn` | ≥3 `engineering-agent` failures in 6h while open tasks remain and no eng PR in flight. Clash-only preflight failures (matched by run id to `preflight_failures` on task rows) are not counted; on their own they trip the signal only at 2× the threshold | Pause dispatch + park burning task (`reburn_loop`) and stamp `reburn_cause` (`clash` / `mixed` / `unknown`, `clash_prs`). When the signal is gone and stuck PR count is 0, **resume same cycle**. Clash-caused reburns self-heal in recover-queue once their `clash_prs` close ([ops-monitor.md](ops-monitor.md#engineering-parked-backlog-clearing)). |
 | `cursor_workflow_fail_loop` | ≥3 failures in 12h on other Cursor-spend workflows (analysis-review, paper-learning-review, …) | Record on handoff / digest (no auto-rerun from traffic) |
 
 Root-cause companion: `engineering-agent.yml` commits parks to `main` via

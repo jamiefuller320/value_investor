@@ -18567,6 +18567,23 @@
       "added_at": "2026-12-05T17:17:00+00:00"
     },
     {
+      "id": "N286",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Backfill preflight park evidence for legacy reburn parks from Actions logs",
+      "summary": "Parks before 2026-12-05 only say 'preflight failed' (reason heredoc bug), so clash-caused reburn self-heal cannot see them. A one-shot read-only tool could parse failed engineering-agent run logs (gh run view --log-failed) into preflight_failures/reburn_cause so housekeep can classify them, instead of human list-parked triage.",
+      "revisit_when": "Legacy reburn_loop parks without reburn_cause still hold the engineering queue pause after one human list-parked triage pass",
+      "tags": [
+        "engineering",
+        "preflight",
+        "reburn",
+        "self-heal"
+      ],
+      "status": "open",
+      "source": "eng queue self-heal (cursor/eng-queue-self-heal-5ced)",
+      "added_at": "2026-12-05T18:12:40+00:00"
+    },
+    {
       "id": "L742",
       "category": "later",
       "section": "research",

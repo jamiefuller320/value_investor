@@ -193,3 +193,80 @@ def test_collect_registry_combines_signals(tmp_path: Path):
     kinds = {s.kind for s in signals}
     assert "eng_agent_reburn" in kinds
     assert "cursor_workflow_fail_loop" in kinds
+
+
+def _write_tasks_with_preflight_failures(path: Path, entries: list[dict]) -> None:
+    t = _task("eng-20261204-01")
+    write_json(
+        path,
+        {
+            "tasks": [{**t.to_dict(), "status": "open", "preflight_failures": entries}],
+            "task_count": 1,
+        },
+        compact=False,
+    )
+
+
+def _clash_entry(run_id: int, *checks: str) -> dict:
+    return {"run_id": str(run_id), "checks": list(checks or ("clash",)), "clash_prs": [1527]}
+
+
+def test_clash_only_failures_do_not_count_toward_reburn(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    _write_tasks_with_preflight_failures(tasks_path, [_clash_entry(i) for i in range(5)])
+    failures = [{"id": i} for i in range(5)]
+    assert (
+        detect_engineering_agent_reburn(
+            tasks_path=tasks_path,
+            open_prs=[],
+            recent_agent_failures=failures,
+            fail_threshold=3,
+        )
+        is None
+    )
+
+
+def test_clash_only_failures_still_trip_backstop(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    _write_tasks_with_preflight_failures(tasks_path, [_clash_entry(i) for i in range(6)])
+    signal = detect_engineering_agent_reburn(
+        tasks_path=tasks_path,
+        open_prs=[],
+        recent_agent_failures=[{"id": i} for i in range(6)],
+        fail_threshold=3,
+    )
+    assert signal is not None
+    assert signal.evidence["clash_failure_count"] == 6
+    assert signal.evidence["counted_failure_count"] == 0
+    assert signal.evidence["reburn_cause"] == "clash"
+
+
+def test_pytest_failures_alongside_clash_still_count(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    entries = [_clash_entry(i, "clash", "pytest") for i in range(3)]
+    _write_tasks_with_preflight_failures(tasks_path, entries)
+    signal = detect_engineering_agent_reburn(
+        tasks_path=tasks_path,
+        open_prs=[],
+        recent_agent_failures=[{"id": i} for i in range(3)],
+        fail_threshold=3,
+    )
+    assert signal is not None
+    assert signal.evidence["reburn_cause"] == "mixed"
+
+
+def test_remediate_automation_waste_stamps_reburn_cause(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    _write_tasks_with_preflight_failures(tasks_path, [_clash_entry(i) for i in range(6)])
+    remediate_automation_waste(
+        tasks_path=tasks_path,
+        open_prs=[],
+        recent_agent_failures=[{"id": i} for i in range(6)],
+        apply=True,
+    )
+    row = __import__("json").loads(tasks_path.read_text(encoding="utf-8"))["tasks"][0]
+    assert row["status"] == "parked"
+    assert row["parked_policy"] == "reburn_loop"
+    assert row["reburn_cause"]["cause"] == "clash"
+    assert row["reburn_cause"]["clash_prs"] == [1527]
+    assert row["reburn_cause"]["at"]

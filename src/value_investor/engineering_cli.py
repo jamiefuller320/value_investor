@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -666,12 +667,24 @@ def _cmd_park_task(args: argparse.Namespace) -> int:
     from value_investor.engineering_recovery import park_agent_task
 
     parked_policy = str(getattr(args, "parked_policy", "") or "").strip() or None
+    preflight_report: dict | None = None
+    preflight_path = getattr(args, "preflight_json", None)
+    if preflight_path:
+        try:
+            loaded = json.loads(Path(preflight_path).read_text(encoding="utf-8") or "{}")
+        except (OSError, ValueError) as exc:
+            print(f"Ignoring unreadable --preflight-json: {exc}", file=sys.stderr)
+            loaded = None
+        preflight_report = loaded if isinstance(loaded, dict) else None
+    run_id = str(getattr(args, "run_id", "") or os.environ.get("GITHUB_RUN_ID") or "").strip()
     action = park_agent_task(
         str(args.task_id).strip(),
         reason=str(args.reason).strip(),
         tasks_path=_resolve_tasks_path(args.tasks_path),
         parked_policy=parked_policy,
         apply=not args.dry_run,
+        preflight_report=preflight_report,
+        run_id=run_id or None,
     )
     if action is None:
         if args.json:
@@ -2316,6 +2329,20 @@ def main(argv: list[str] | None = None) -> int:
         "--parked-policy",
         default="workflow_permission",
         help="parked_policy value (default: workflow_permission)",
+    )
+    park_task_p.add_argument(
+        "--preflight-json",
+        type=Path,
+        default=None,
+        help=(
+            "ftse-engineering --json preflight output; records failing check names and "
+            "blocking PRs on the task (preflight_failures) for clash-aware self-heal"
+        ),
+    )
+    park_task_p.add_argument(
+        "--run-id",
+        default=None,
+        help="Workflow run id stored with the preflight failure (default: $GITHUB_RUN_ID)",
     )
     park_task_p.add_argument(
         "--dry-run",

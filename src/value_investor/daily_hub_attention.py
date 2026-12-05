@@ -62,6 +62,12 @@ _PUSH_FINDING_MAP: tuple[tuple[str, str, str, str], ...] = (
         "docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
     ),
     (
+        "Open PR conflicts with main",
+        "adhoc-stale-open-pr-rebase",
+        "Rebase or close open PRs that conflict with main",
+        "docs/ops/ops-monitor.md#stale-open-prs",
+    ),
+    (
         "Ingest review needs authorisation",
         "weekday-ingest-post-run-authorise",
         "Authorise ingest review items outside the safe lanes",
