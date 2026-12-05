@@ -15,10 +15,310 @@
   "at": "2026-12-02T09:05:16.818135+00:00",
   "attempt": 1,
   "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":3,\"reason\":\"Most figures and quotations are grounded in the supplied filings and snapshots, but the memo includes a materially false cash-flow thesis-break claim.\",\"quotes\":[{\"source\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"quote\":\"• Cash flows provided by operating activities of $5.5 billion, with cash flows from operations before working capital 1,3 of $2.7 billion\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"free_cashflow_ttm\\\":346000000.0\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It identifies concrete ownership blockers, but its key two-year FCF trigger is contradicted by the cited data: FY2025 and FY2024 FCF both exceeded dividends.\",\"quotes\":[{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"free_cashflow\\\":4204000000.0\"},{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"dividends_paid\\\":{\\\"value\\\":987000000.0\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Accumulate is supported by strong FY2025 filing cash flow and dividend continuity, but the weak TTM FCF, zero passed models, and false thesis-break premise make the 0.64 confidence only moderately justified.\",\"quotes\":[{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"signal\\\":\\\"buy\\\"\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"models_passed\\\":0\"}]},\"B\":{\"evidence\":{\"score\":4,\"reason\":\"B is well grounded in the supplied nine-month filing, FY2025 release, 10-K risk disclosure, Q3 release, and snapshot; its interpretation of working-capital dependence is supported, though the controls point relies on an older filing.\",\"quotes\":[{\"source\":\"filings/bodies/e7d8dfc9423bb122.txt\",\"quote\":\"Net cash provided by operating activities 1,788 5,765\"},{\"source\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"quote\":\"cash flows provided by operating activities of $5.5 billion, adjusted for changes in working capital of $2.8 billion for 2025\"}]},\"thesis_break\":{\"score\":4,\"reason\":\"The memo gives specific cash-flow, controls, margin, financing, and covenant conditions that would block ownership. The first condition is somewhat unclear because it combines below-dividend cash flow with a dividend reduction, and the current-year outcome is not yet known.\",\"quotes\":[{\"source\":\"filings/bodies/22b360c0cfe57148.txt\",\"quote\":\"The Company will not be able to conclude whether the steps the Company has taken will remediate the material weakness until a sustained period of time has passed\"},{\"source\":\"filings/bodies/19af0fa0680ee358.txt\",\"quote\":\"The prices of agricultural commodities, which may fluctuate significantly and change quickly, directly affect the Company’s working capital requirements.\"}]},\"verdict_justified\":{\"score\":5,\"reason\":\"Caution is well matched to the evidence: FY2025 cash flow benefited from working capital, nine-month 2026 cash flow was much weaker, and the supplied TTM snapshot shows FCF below the annual dividend level. The 0.70 confidence is reasonable.\",\"quotes\":[{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"free_cashflow_ttm\\\":346000000.0\"},{\"source\":\"filings/bodies/e7d8dfc9423bb122.txt\",\"quote\":\"Cash dividends ( 764 ) ( 743 )\"}]}},\"preferred\":\"B\",\"preference_reason\":\"B is the better action memo because it emphasizes the current TTM cash-flow shortfall and clearly distinguishes it from the unusually strong, working-capital-assisted FY2025 figure. A contains a material false statement that FY2025 FCF fell below dividends for two consecutive years.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY2025 operating cash flow was $5.452 billion and free cash flow was $4.204 billion.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY2025 dividends paid were $987 million.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY2025 FCF fell below dividends for two consecutive years.\",\"path\":\"sec_companyfacts.json\",\"supported\":false},{\"memo\":\"A\",\"claim\":\"ADM announced a dividend increase representing 53 consecutive years of dividend growth.\",\"path\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY2025 diluted EPS was $2.23 and declined 39% versus FY2024.\",\"path\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The three major credit agencies maintained investment-grade ratings with a negative outlook.\",\"path\":\"filings/bodies/19af0fa0680ee358.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"ADM was involved in legal proceedings that could have adverse outcomes.\",\"path\":\"filings/bodies/19af0fa0680ee358.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY2025 charges included settlement of the SEC investigation.\",\"path\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"TTM FCF was $346 million.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Nine-month 2026 operating cash flow was $1.788 billion and capex was $773 million.\",\"path\":\"filings/bodies/e7d8dfc9423bb122.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Nine-month 2026 cash dividends were $764 million.\",\"path\":\"filings/bodies/e7d8dfc9423bb122.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2025 operating cash flow included a $2.8 billion working-capital adjustment.\",\"path\":\"filings/bodies/adb01c0e0ac93bc6.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Commodity prices directly affect ADM working-capital requirements.\",\"path\":\"filings/bodies/19af0fa0680ee358.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Q3 2026 crushing profit increased by $298 million in a constructive North American biofuels margin environment.\",\"path\":\"filings/bodies/8945993cd70e77f4.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The material weakness remediation conclusion was unresolved in the FY2024 10-K.\",\"path\":\"filings/bodies/22b360c0cfe57148.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"TTM FCF was below the dividend level.\",\"path\":\"screening_snapshot.json\",\"supported\":true}]}",
-  "parsed": null,
-  "problems": [
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most figures and quotations are grounded in the supplied filings and snapshots, but the memo includes a materially false cash-flow thesis-break claim.",
+          "quotes": [
+            {
+              "source": "filings/bodies/adb01c0e0ac93bc6.txt",
+              "quote": "• Cash flows provided by operating activities of $5.5 billion, with cash flows from operations before working capital 1,3 of $2.7 billion"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"free_cashflow_ttm\":346000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies concrete ownership blockers, but its key two-year FCF trigger is contradicted by the cited data: FY2025 and FY2024 FCF both exceeded dividends.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":4204000000.0"
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"dividends_paid\":{\"value\":987000000.0"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by strong FY2025 filing cash flow and dividend continuity, but the weak TTM FCF, zero passed models, and false thesis-break premise make the 0.64 confidence only moderately justified.",
+          "quotes": [
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"signal\":\"buy\""
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"models_passed\":0"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "B is well grounded in the supplied nine-month filing, FY2025 release, 10-K risk disclosure, Q3 release, and snapshot; its interpretation of working-capital dependence is supported, though the controls point relies on an older filing.",
+          "quotes": [
+            {
+              "source": "filings/bodies/e7d8dfc9423bb122.txt",
+              "quote": "Net cash provided by operating activities 1,788 5,765"
+            },
+            {
+              "source": "filings/bodies/adb01c0e0ac93bc6.txt",
+              "quote": "cash flows provided by operating activities of $5.5 billion, adjusted for changes in working capital of $2.8 billion for 2025"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The memo gives specific cash-flow, controls, margin, financing, and covenant conditions that would block ownership. The first condition is somewhat unclear because it combines below-dividend cash flow with a dividend reduction, and the current-year outcome is not yet known.",
+          "quotes": [
+            {
+              "source": "filings/bodies/22b360c0cfe57148.txt",
+              "quote": "The Company will not be able to conclude whether the steps the Company has taken will remediate the material weakness until a sustained period of time has passed"
+            },
+            {
+              "source": "filings/bodies/19af0fa0680ee358.txt",
+              "quote": "The prices of agricultural commodities, which may fluctuate significantly and change quickly, directly affect the Company’s working capital requirements."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "Caution is well matched to the evidence: FY2025 cash flow benefited from working capital, nine-month 2026 cash flow was much weaker, and the supplied TTM snapshot shows FCF below the annual dividend level. The 0.70 confidence is reasonable.",
+          "quotes": [
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"free_cashflow_ttm\":346000000.0"
+            },
+            {
+              "source": "filings/bodies/e7d8dfc9423bb122.txt",
+              "quote": "Cash dividends ( 764 ) ( 743 )"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is the better action memo because it emphasizes the current TTM cash-flow shortfall and clearly distinguishes it from the unusually strong, working-capital-assisted FY2025 figure. A contains a material false statement that FY2025 FCF fell below dividends for two consecutive years.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 operating cash flow was $5.452 billion and free cash flow was $4.204 billion.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 dividends paid were $987 million.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 FCF fell below dividends for two consecutive years.",
+        "path": "sec_companyfacts.json",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "ADM announced a dividend increase representing 53 consecutive years of dividend growth.",
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 diluted EPS was $2.23 and declined 39% versus FY2024.",
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The three major credit agencies maintained investment-grade ratings with a negative outlook.",
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "ADM was involved in legal proceedings that could have adverse outcomes.",
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 charges included settlement of the SEC investigation.",
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "TTM FCF was $346 million.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 operating cash flow was $1.788 billion and capex was $773 million.",
+        "path": "filings/bodies/e7d8dfc9423bb122.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 cash dividends were $764 million.",
+        "path": "filings/bodies/e7d8dfc9423bb122.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 operating cash flow included a $2.8 billion working-capital adjustment.",
+        "path": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Commodity prices directly affect ADM working-capital requirements.",
+        "path": "filings/bodies/19af0fa0680ee358.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q3 2026 crushing profit increased by $298 million in a constructive North American biofuels margin environment.",
+        "path": "filings/bodies/8945993cd70e77f4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The material weakness remediation conclusion was unresolved in the FY2024 10-K.",
+        "path": "filings/bodies/22b360c0cfe57148.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "TTM FCF was below the dividend level.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "prompt_sha256": "5e464e6e957b6ba83b7ea04e607e09b74ba8440f468eaca97261f33e2a48fd6b",
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/e7d8dfc9423bb122.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/adb01c0e0ac93bc6.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/22b360c0cfe57148.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/19af0fa0680ee358.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/e7d8dfc9423bb122.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}}",
+    "original_error": "Expecting ',' delimiter: line 1 column 5794 (char 5793)",
+    "relocated": [
+      "scores.A.B -> scores.B",
+      "scores.A.preferred -> preferred",
+      "scores.A.preference_reason -> preference_reason",
+      "scores.A.claims_checked -> claims_checked"
+    ]
+  },
+  "salvaged_at": "2026-12-05T17:45:00+00:00",
+  "salvaged_from_problems": [
     "invalid JSON: Expecting ',' delimiter: line 1 column 5794 (char 5793)"
   ],
-  "ok": false,
-  "prompt_sha256": "5e464e6e957b6ba83b7ea04e607e09b74ba8440f468eaca97261f33e2a48fd6b"
+  "salvage_inputs": {
+    "sha256": "8695b4562b3fded6e8c39a76550527610ec3ee76d87a6d1eef094408bcfca274",
+    "files": 65,
+    "filing_bodies": 51
+  }
 }
