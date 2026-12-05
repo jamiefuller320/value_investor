@@ -178,6 +178,39 @@ def _forbid_library_screen_into_repo_docs(monkeypatch, request):
             monkeypatch.setattr(module, "run_library_screen", guarded)
 
 
+COMMITTED_SOURCE_HOST_HEALTH = REPO_ROOT / "docs" / "data" / "source_host_health.json"
+
+
+@pytest.fixture(autouse=True)
+def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
+    """Point the source-host registry at a per-test file; live tests skip blocked hosts.
+
+    Fetch paths record HTTP 401/403/451 there, so mocked refusals never touch the
+    committed registry. A ``live_network`` test that reaches ``fetch_filing_body``
+    for a host the committed registry lists as blocked is skipped with that entry
+    as the reason: the block stays visible in ops-monitor, nightly stays green.
+    """
+    from value_investor.research import filings, source_host_health
+
+    registry = tmp_path_factory.mktemp("source_host_health") / "source_host_health.json"
+    monkeypatch.setenv(source_host_health.ENV_PATH, str(registry))
+    if request.node.get_closest_marker("live_network") is None:
+        return
+
+    original = filings.fetch_filing_body
+
+    def guarded(url, *args, **kwargs):
+        reason = source_host_health.skip_reason(url, path=COMMITTED_SOURCE_HOST_HEALTH)
+        if reason:
+            pytest.skip(f"source host blocked: {reason}")
+        return original(url, *args, **kwargs)
+
+    monkeypatch.setattr(filings, "fetch_filing_body", guarded)
+    module = getattr(request, "module", None)
+    if module is not None and getattr(module, "fetch_filing_body", None) is original:
+        monkeypatch.setattr(module, "fetch_filing_body", guarded)
+
+
 @pytest.fixture
 def pinned_weekday_noon_utc() -> datetime:
     return weekday_noon_utc()
