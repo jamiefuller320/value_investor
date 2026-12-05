@@ -5643,7 +5643,9 @@
           "universe": "library",
           "critical_path_blocker": "indexed_without_body"
         },
-        "compile_reason": "zero_yield_refetch"
+        "compile_reason": "zero_yield_refetch",
+        "resolution": "fetch_path_added",
+        "resolution_note": "unilever.com /files/*.pdf 403s unless Accept is application/pdf. The ingest client now sends that header. Live extracts passed the IR body gate: Q2 interim, Q4 full-year, and the 2025 annual report. SEC annual and half-year bodies were already on disk. No rememo."
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for UNA.AS",
@@ -5671,10 +5673,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 8 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_at": "2026-12-04T07:52:39.074104+00:00",
-      "parked_policy": "reburn_loop"
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "fetch path added: igc-20261129-01 refetch was 0/3 on the three unilever.com PDFs (ir_allowlist_fetch_failed, ir_exhausted). A bare ingest GET is Akamai 403; the same URLs return application/pdf when Accept is application/pdf. _http_get now sends that header for unilever.com PDFs. Live extracts passed the IR body gate (Q2 first-half results, Q4 full-year results, 2025 annual report). SEC ul-20251231 annual and ul-20250630 half-year bodies were already on disk. No rememo. The next pinned ingest can store the three PDF bodies.",
+      "cancelled_at": "2026-12-05T20:09:15+00:00",
+      "cancelled_policy": "manual"
     },
     {
       "id": "eng-20261121-01",

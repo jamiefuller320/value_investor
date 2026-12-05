@@ -4257,10 +4257,17 @@ _IR_ALLOWLIST_FETCH_REFERER: dict[str, str] = {
 
 def _ir_allowlist_fetch_headers(url: str) -> dict[str, str]:
     """Extra headers a specific allowlist URL needs before the body will download."""
-    referer = _IR_ALLOWLIST_FETCH_REFERER.get(str(url or "").strip())
-    if not referer:
-        return {}
-    return {"Referer": referer}
+    text = str(url or "").strip()
+    headers: dict[str, str] = {}
+    referer = _IR_ALLOWLIST_FETCH_REFERER.get(text)
+    if referer:
+        headers["Referer"] = referer
+    # eng-20261204-01: unilever.com /files/*.pdf is Akamai 403 unless Accept
+    # names application/pdf. The ingest UA alone is not enough (igc-20261129-01, 0/3).
+    parsed = urllib.parse.urlparse(text)
+    if parsed.netloc.lower().endswith("unilever.com") and parsed.path.lower().endswith(".pdf"):
+        headers["Accept"] = "application/pdf,*/*"
+    return headers
 
 
 def _http_get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 30) -> bytes:
