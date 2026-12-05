@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T03:01:25+00:00",
+  "updated_at": "2026-12-05T17:26:40+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18548,6 +18548,38 @@
       "status": "open",
       "source": "vendor field carry-forward widening (cursor/vendor-field-carry-forward-5ced)",
       "added_at": "2026-12-05T03:01:25+00:00"
+    },
+    {
+      "id": "N285",
+      "category": "not_now",
+      "section": "research",
+      "title": "Re-calibrate grok-4.6 memo comparison on 11 salvaged pairs",
+      "summary": "JSON-repair salvage (2026-12-05) lifted the first memo comparison from 5 to 11 judged pairs. On 11 pairs complete_pairs (11>=10) and judge_prefers_challenger (8 vs 1) pass; the decision stays inconclusive_keep only because the rated 4-name calibration agreed 2/4. Rule v2 resampling on 11 pairs picks SCT.L, FIS, WDS.AX, STX (owner already rated SCT.L and STX). Re-deciding needs the owner to rate the two new names; judge_results/calibration are frozen until then.",
+      "revisit_when": "Owner chooses to re-rate the resampled calibration (FIS, WDS.AX) or the grok-4.7 comparison decides first",
+      "tags": [
+        "memo-model-comparison",
+        "calibration",
+        "observe-only"
+      ],
+      "status": "open",
+      "source": "memo comparison judge JSON repair (cursor/judge-json-repair-5ced)",
+      "added_at": "2026-12-05T17:26:40+00:00"
+    },
+    {
+      "id": "N286",
+      "category": "not_now",
+      "section": "research",
+      "title": "Grok-4.7 memo comparison needs one judge call past its cap",
+      "summary": "After salvage the grok-4.7 comparison has 11/12 pairs judged in both orders. sp500__SNDK BA failed mid-text (stray bracket, not repairable) with 1 of 2 attempts used; one more judge call (~$0.94) would settle it, but the declared $28 judge cap is at $27.26. Options: owner amends the cap by ~$1, or accepts SNDK as unjudged (needs a rule note since settled() waits on attempts).",
+      "revisit_when": "Owner decides on the grok-4.7 judge cap or on closing SNDK as unjudged",
+      "tags": [
+        "memo-model-comparison",
+        "grok-4.7",
+        "budget"
+      ],
+      "status": "open",
+      "source": "memo comparison judge JSON repair (cursor/judge-json-repair-5ced)",
+      "added_at": "2026-12-05T17:26:40+00:00"
     }
   ],
   "fragments": [
