@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:56:15.356362+00:00",
+  "generated_at": "2026-12-05T02:38:12.592651+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -29,12 +29,12 @@
       "approval_label": null,
       "analysis": {
         "headline": "7 attention-parked eng tasks",
-        "updated_at": "2026-12-04T07:52:38.715642+00:00",
-        "fingerprint": "e4b74c9a7e7e0ec3",
+        "updated_at": "2026-12-05T02:38:10.590021+00:00",
+        "fingerprint": "5e1f7cfc2195192d",
         "bullets": [
-          "Parked tasks: 8 (attention ~7)",
-          "Queue-clearing pause active: False — evaluated 2026-12-04T07:52:38.715642+00:00",
-          "Traffic pause active: True",
+          "Parked tasks: 7 (attention ~7)",
+          "Queue-clearing pause active: True — evaluated 2026-12-05T02:38:10.590021+00:00",
+          "Traffic pause active: False",
           "eng-20261129-01: Backfill RNS/PDF bodies for indexed-without-body tickers in the active buy-tier set (INCH.L, IAG.L, BGEO.L this run)—Investegate/LSE direct download pipeline wi",
           "eng-20261129-03: fcf: Enforce filing-aligned FCF as primary input for FCF Yield, dividend cover, and adjusted-signal caps when screen TTM diverges beyond threshold (MEGP.L, AEP.",
           "eng-20261130-01: Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
@@ -46,7 +46,7 @@
         ],
         "ack_sufficient": false,
         "auto_ackable": false,
-        "ack_reason": "attention_parked_remaining"
+        "ack_reason": "queue_clearing_pause_active"
       },
       "ack": {
         "acked": true,
@@ -74,7 +74,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-04T07:52:19.969694+00:00",
+        "updated_at": "2026-12-05T02:37:57.789274+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -101,48 +101,6 @@
       "ack_sufficient": false
     },
     {
-      "id": "sunday-shard-epoch0-watch",
-      "title": "Watch shard epoch-0 and near-miss before forking AI",
-      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/market-sharded-learning.md",
-      "doc_anchor": "what-enter-learning-means",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-04T07:38:17.409564+00:00",
-        "fingerprint": "c00e50e4b8321435",
-        "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=34",
-          "tsx60: phase=1 ai=False knob=False holdings=10",
-          "sti: phase=0 ai=False knob=False holdings=5",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17",
-          "atx: phase=0 ai=False knob=False holdings=4",
-          "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=14"
-        ],
-        "source_keys": [
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-21T22:54:00.304576+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "445acb0f9a3f9032"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "monthly-pr-fix-common-issues",
       "title": "Review common PR check / merge fix-request reasons",
       "summary": "Run `ftse-project-traffic common-issues` (or read docs/data/pr_fix_occasions.json). Identify recurring CI or merge-conflict failure reasons from human and traffic-controller fix requests, then fix root causes (flakes, path guards, sync races) rather than one-off PR patches.",
@@ -157,10 +115,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-02T12:53:28.792130+00:00",
-        "fingerprint": "0292dc1081400dbe",
+        "updated_at": "2026-12-05T00:50:22.572781+00:00",
+        "fingerprint": "0af9fa79dfd40997",
         "bullets": [
-          "Occasions logged: 437",
+          "Occasions logged: 441",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -198,7 +156,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-11-29T14:30:52.253086+00:00",
+        "updated_at": "2026-12-04T07:56:43.695537+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -216,6 +174,46 @@
         "acked_at": "2026-10-09T15:43:43.166131+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "f765d60144146672"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "quarterly-deferred-review",
+      "title": "Deferred ideas review pass",
+      "summary": "Review deferred-review.md; move items via ftse-defer status (done / drop / promote).",
+      "automated": false,
+      "cadence": "quarterly",
+      "section_id": "quarterly",
+      "section_title": "Quarterly",
+      "doc_path": "docs/deferred-review.md",
+      "doc_anchor": null,
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/deferred-review.md",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Deferred ideas review",
+        "updated_at": null,
+        "fingerprint": "e2041a0901e38d70",
+        "bullets": [
+          "Horizon/deferred triage items: 5",
+          "hor-20261204-01: Live swap cohort completion on `ai_judgment_matched30_fair` — expected learning value: unlock **swap_rotation** closed episodes (0/10) so live rates can be compared to archive **0.4269** replacement r",
+          "hor-20261204-02: Archive hold-vs-swap probability strand using `exit_timing_near_miss` (ready, **848** swaps) — expected learning value: prior for whether early rotation beats hold recovery before live cohort matures",
+          "hor-20261204-03: Relabel `trajectory_evidence` opinion flips on **4w** realized outcomes (`within_4w_rate` **0.7489** vs 1w **0.3787**) — expected learning value: separate assessment lag from directional error without",
+          "hor-20261204-04: Produce-path audit for **`research_skipped_already_done`** — expected learning value: split `fresh_memo` dedupe from true P1 gaps (euro_depth **15** missing memos, `rememo_eligible_count: 0`) before s",
+          "hor-20261204-05: Offline family-weight stress on dividend/garp failures (`experiment_assessment` **ana-20260921-02** recommend; loser forensics + **strong_buy→buy** keys) — expected learning value: test tighter qualit"
+        ],
+        "source_keys": [
+          "horizon_tasks"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-09-29T20:33:13.832327+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "bf7419cef040b84e"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -862,7 +860,7 @@
     {
       "id": "adhoc-strategy-spike-lab",
       "title": "Run the spike lab on the US data before it is deleted",
-      "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal spike-lab (runbook section 6i), then commit docs/data/strategy_book_spike_lab.json on a branch and open a PR. Owner question (2026-12-02): can a fast rise in a held name be sold into and bought back lower, if short-term spikes tend to revert quickly to the trend? It replays the primary's closed episodes on daily closes with eight variants fixed before the first run. Each variant sells the session after a rise over 1, 3 or 5 sessions measured in the name's trailing volatility (or a plain 10% rise). It buys back after a close at or below the pre-spike reference, or after 10 sessions, and stays out if the registered exit comes first. Results are scored against the registered episode at the rehearsal's costs and at a stress cost with 0.5% stamp duty on each buy-back. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (exit and hold rules). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
+      "summary": "DONE 2026-12-03 (owner): run on both windows; no pick, because every variant lost to holding in all four halves at both costs and fewer than half its triggers reverted (results in runbook section 6i; L736 dropped). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal spike-lab (runbook section 6i), then commit docs/data/strategy_book_spike_lab.json on a branch and open a PR. Owner question (2026-12-02): can a fast rise in a held name be sold into and bought back lower, if short-term spikes tend to revert quickly to the trend? It replays the primary's closed episodes on daily closes with eight variants fixed before the first run. Each variant sells the session after a rise over 1, 3 or 5 sessions measured in the name's trailing volatility (or a plain 10% rise). It buys back after a close at or below the pre-spike reference, or after 10 sessions, and stays out if the registered exit comes first. Results are scored against the registered episode at the rehearsal's costs and at a stress cost with 0.5% stamp duty on each buy-back. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (exit and hold rules). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
@@ -1701,6 +1699,48 @@
       "ack_sufficient": false
     },
     {
+      "id": "sunday-shard-epoch0-watch",
+      "title": "Watch shard epoch-0 and near-miss before forking AI",
+      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/market-sharded-learning.md",
+      "doc_anchor": "what-enter-learning-means",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Admitted shard epoch-0 watch · 22",
+        "updated_at": "2026-12-05T00:43:20.512190+00:00",
+        "fingerprint": "445acb0f9a3f9032",
+        "bullets": [
+          "euro_depth: phase=3 ai=False knob=False holdings=34",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=4",
+          "bel20: phase=0 ai=False knob=False holdings=1",
+          "cac40: phase=1 ai=False knob=False holdings=14",
+          "dax: phase=1 ai=False knob=False holdings=4",
+          "euro_stoxx50: phase=1 ai=False knob=False holdings=9"
+        ],
+        "source_keys": [
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": false,
+        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "445acb0f9a3f9032"
+      },
+      "sort_bucket": "acked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "sunday-matched30-twins",
       "title": "Matched-30 fund twin vs matched buy-tier control (B3 shadow)",
       "summary": "Triggered / nested under sunday-assessment-scoreboard (D4): Read ai_judgment_matched30_fair vs buy_tier_matched30_fair on common marked days (fair-cost fund NAV). Construction-matched filter LQ only — do not treat unmatched gaps vs full buy_tier_level as skill. Shadow until volume/mark gates; do not crown assessment primary; do not decision-review --apply (churn-policy twins). Judgment evidence primary remains N210 episode %.",
@@ -2169,46 +2209,6 @@
         "acked_at": "2026-09-29T20:33:13.861629+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "3b112219be642600"
-      },
-      "sort_bucket": "acked",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "quarterly-deferred-review",
-      "title": "Deferred ideas review pass",
-      "summary": "Review deferred-review.md; move items via ftse-defer status (done / drop / promote).",
-      "automated": false,
-      "cadence": "quarterly",
-      "section_id": "quarterly",
-      "section_title": "Quarterly",
-      "doc_path": "docs/deferred-review.md",
-      "doc_anchor": null,
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/deferred-review.md",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Deferred ideas review",
-        "updated_at": null,
-        "fingerprint": "bf7419cef040b84e",
-        "bullets": [
-          "Horizon/deferred triage items: 5",
-          "hor-20260811-01: Archive rebalance replay for rules knob set (min_conviction 0.55, sector_cap 0.2) from first logged pass — full P&L path vs 5-entry preview; validates whether +5.98% return delta vs actual holds on lo",
-          "hor-20260811-02: Hold ai_judgment and rules knobs fixed for one epoch — accumulate ≥2 epoch marks and ≥1 epoch trade before any human decision-review apply; isolates cost/concentration effects of 2026-08-11 knob chang",
-          "hor-20260811-03: Buffered-hold counterfactual on rules/ai_judgment — replay last 7d exits (3 full_exits each track, exit_streak=1 on HIK.L/ITV.L/FGP.L) with exit_confirm_screens 1 vs 2; quantifies churn-guard sensitiv",
-          "hor-20260811-04: Extend archive near-miss to held-ticker episodes — rerun hold_recovery/swap_rotation on names that appeared in rebalance_log with buy-tier history (not only below-buy-tier gate); closes gap that 7/7 s",
-          "hor-20260811-05: Epoch-zero datum dashboard slice — surface per-track epoch NAV, post-apply trade count, and benchmark span availability (all tracks currently \"Insufficient epoch marks\"); makes stage 2b underperforman"
-        ],
-        "source_keys": [
-          "horizon_tasks"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": false,
-        "acked_at": "2026-09-29T20:33:13.832327+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "bf7419cef040b84e"
       },
       "sort_bucket": "acked",
       "auto_ackable": false,
