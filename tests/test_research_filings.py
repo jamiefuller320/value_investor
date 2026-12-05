@@ -16000,18 +16000,20 @@ def test_fetch_filings_ir_allowlist_ftse_mib_azm_mi_builtins_eng_20261107_02(
 def test_fetch_filings_ir_allowlist_ftse_mib_tit_mi_builtins_eng_20261127_01(
     tmp_path: Path,
 ):
-    """eng-20261127-01: TIT.MI buy_tier_no_key_bodies — gruppotim.it FY2025 annual + H1-2025 PDFs."""
+    """eng-20261127-01 / eng-20261130-01: TIT.MI annual, H1 semestrale, and 9M financial information."""
     allowlist_path = tmp_path / "ir.json"
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("TIT.MI", path=allowlist_path)
-    assert len(rows) == 2
+    assert len(rows) == 3
     assert all(row["source"] == "ir_allowlist" for row in rows)
     assert {row["period"] for row in rows} == {"annual", "interim"}
     annual = next(row for row in rows if row["period"] == "annual")
-    interim = next(row for row in rows if row["period"] == "interim")
+    semestrale = next(row for row in rows if "Semestrale" in row["url"])
+    nine_month = next(row for row in rows if "September" in row["url"])
     assert "Annual%20report%202025.pdf" in annual["url"]
-    assert "Semestrale" in interim["url"]
+    assert semestrale["period"] == "interim"
+    assert nine_month["period"] == "interim"
     assert "TIT.MI" in _BUILTIN_IR_URLS
 
 
@@ -16039,25 +16041,33 @@ def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
 
 
 def test_parked_source_hunter_tit_mi_ftse_mib_has_fetchable_ir():
-    """eng-20261127-01: TIT.MI gruppotim.it FY2025 annual + H1-2025 semestrale PDFs fetch and validate."""
+    """eng-20261127-01 / eng-20261130-01: TIT.MI annual, H1 semestrale, and 9M PDFs fetch and validate."""
     assert "TIT.MI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("TIT.MI")
-    assert len(rows) == 2
+    assert len(rows) == 3
     annual = [row for row in rows if row["period"] == "annual"]
-    interim = [row for row in rows if row["period"] == "interim"]
+    semestrale = [row for row in rows if "Semestrale" in row["url"]]
+    nine_month = [row for row in rows if "September" in row["url"]]
     assert len(annual) == 1
-    assert len(interim) == 1
+    assert len(semestrale) == 1 and semestrale[0]["period"] == "interim"
+    assert len(nine_month) == 1 and nine_month[0]["period"] == "interim"
     body = fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     assert "TIM" in body.upper()
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="TIT.MI")
     assert valid, reason
-    body_i = fetch_filing_body(interim[0]["url"])
+    body_i = fetch_filing_body(semestrale[0]["url"])
     assert body_i
     assert len(body_i) >= 35000
-    valid_i, reason_i = _validate_ir_allowlist_body_content(interim[0], body_i, ticker="TIT.MI")
+    valid_i, reason_i = _validate_ir_allowlist_body_content(semestrale[0], body_i, ticker="TIT.MI")
     assert valid_i, reason_i
+    body_9 = fetch_filing_body(nine_month[0]["url"])
+    assert body_9
+    assert len(body_9) >= 20000
+    assert "SEPTEMBER" in body_9.upper()
+    valid_9, reason_9 = _validate_ir_allowlist_body_content(nine_month[0], body_9, ticker="TIT.MI")
+    assert valid_9, reason_9
 
 
 def test_parked_source_hunter_krx_ir_euro_depth_has_fetchable_ir():
