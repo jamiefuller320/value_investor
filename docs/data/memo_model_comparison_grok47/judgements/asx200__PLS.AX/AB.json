@@ -15,10 +15,285 @@
   "at": "2026-12-02T09:05:16.818135+00:00",
   "attempt": 1,
   "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":4,\"reason\":\"Strong filing grounding and clearly labels Yahoo cash-flow data as unverified, though it mixes filing and third-party figures.\",\"quotes\":[{\"source\":\"filings/bodies/b830a4c9aebe5908.txt\",\"quote\":\"Group revenue increased 152% to $1,934M, driven by a 121% increase in average realised price to US$1,488/t (SC5.2 basis), and record sales volume of 891.6kt.\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"yahoo_quarterly\\\":{\\\"ttm_cashflow_suppressed\\\":true,\\\"ttm_cashflow_suppressed_reason\\\":\\\"quarterly_cashflow_empty\\\"}\"}]},\"thesis_break\":{\"score\":5,\"reason\":\"It specifies concrete price, cash-balance, dividend-coverage and cost conditions that would block ownership.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed.\"},{\"source\":\"filings/bodies/c09f130d76138950.txt\",\"quote\":\"Unit operating cost (FOB) A$/t 575 – 625\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"Caution is consistent with the weaker September quarter, large approved capex and unverified TTM FCF, although the 0.70 confidence is somewhat strong given those uncertainties.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"FY26 profit and net cash support quality, but unverified Yahoo FCF, a weaker September quarter and committed A$1.9bn P2000 capex weaken the buy.\"},{\"source\":\"filings/bodies/c09f130d76138950.txt\",\"quote\":\"Revenue of $563M was 24% lower, reflecting a lower average estimated realised price and sales volumes affected by shipment timing, partly offset by favourable FX movements.\"}]},\"B\":{\"evidence\":{\"score\":4,\"reason\":\"Most claims are supported by the filings and the memo acknowledges the Yahoo quarterly-data gap, but its leverage discussion does not fully reflect the later US$700M note issuance.\",\"quotes\":[{\"source\":\"filings/bodies/b830a4c9aebe5908.txt\",\"quote\":\"Cash balance increased to $2,290M, up $1,316M including proceeds from the inaugural US$600M bond9.\"},{\"source\":\"filings/bodies/c09f130d76138950.txt\",\"quote\":\"PLS successfully closed its US$700M 8.00% Senior Unsecured Notes due 2032.\"}]},\"thesis_break\":{\"score\":4,\"reason\":\"The break conditions are concrete and relevant, covering earnings, cash flow, liquidity, funding stress and dividend removal; however, some funding-stress triggers are explicitly not evidenced by the supplied files.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"FY26-style reversal: statutory loss and cash margin from operations back near FY25 levels ($192M or below) on sustained weak lithium pricing.\"},{\"source\":\"filings/bodies/928ce56ce0b52368.txt\",\"quote\":\"Cash margin from operations8 $M 192 513 (63)\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Accumulate is supported by FY26 profitability and cash generation, but is less well justified than caution because TTM FCF is unverified, P2000 requires substantial capex, and the memo identifies leverage risks while still recommending entry.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Verdict: accumulate\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"signal\\\":\\\"buy\\\"\"},{\"source\":\"filings/bodies/ea1b43c0732c2a00.txt\",\"quote\":\"The P2000 FID project capital expenditure of A$1.9B includes the previously announced pre-FID expenditure approved in June 2026.\"}]}},\"preferred\":\"A\",\"preference_reason\":\"A is more appropriate for action because it incorporates the weaker September quarter, approved P2000 spending and uncertainty around TTM FCF into a cautious entry recommendation, while B's accumulate verdict underweights those risks.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY26 revenue was A$1,934M and net profit was A$526M.\",\"path\":\"filings/bodies/b830a4c9aebe5908.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Yahoo FY2026 FCF was 1,020,354,000 and TTM FCF was suppressed because quarterly cash flow was empty.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"September-quarter revenue was A$563M and lower than the June quarter.\",\"path\":\"filings/bodies/c09f130d76138950.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"P2000 FID capital expenditure was A$1.9B.\",\"path\":\"filings/bodies/ea1b43c0732c2a00.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Net cash at 30 September 2026 was A$1,277M.\",\"path\":\"filings/bodies/c09f130d76138950.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY26 cash margin from operations was A$1,357M and net profit was A$526M.\",\"path\":\"filings/bodies/b830a4c9aebe5908.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY26 final dividend was 5 cents per share and represented approximately A$161M.\",\"path\":\"filings/bodies/b830a4c9aebe5908.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY25 had no final dividend and cash margin from operations was A$192M.\",\"path\":\"filings/bodies/928ce56ce0b52368.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The company had a US$600M bond issuance.\",\"path\":\"filings/bodies/b830a4c9aebe5908.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Covenant, refinancing or equity-dilution stress was evidenced in the supplied files.\",\"path\":\"filings/bodies/c09f130d76138950.txt\",\"supported\":false}]}",
-  "parsed": null,
-  "problems": [
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Strong filing grounding and clearly labels Yahoo cash-flow data as unverified, though it mixes filing and third-party figures.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Group revenue increased 152% to $1,934M, driven by a 121% increase in average realised price to US$1,488/t (SC5.2 basis), and record sales volume of 891.6kt."
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"yahoo_quarterly\":{\"ttm_cashflow_suppressed\":true,\"ttm_cashflow_suppressed_reason\":\"quarterly_cashflow_empty\"}"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 5,
+          "reason": "It specifies concrete price, cash-balance, dividend-coverage and cost conditions that would block ownership.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Net cash of A$1,277M at 30 September 2026 turning to net debt before P2000 first production while the A$1.9B spend stays committed."
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Unit operating cost (FOB) A$/t 575 – 625"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is consistent with the weaker September quarter, large approved capex and unverified TTM FCF, although the 0.70 confidence is somewhat strong given those uncertainties.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY26 profit and net cash support quality, but unverified Yahoo FCF, a weaker September quarter and committed A$1.9bn P2000 capex weaken the buy."
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Revenue of $563M was 24% lower, reflecting a lower average estimated realised price and sales volumes affected by shipment timing, partly offset by favourable FX movements."
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most claims are supported by the filings and the memo acknowledges the Yahoo quarterly-data gap, but its leverage discussion does not fully reflect the later US$700M note issuance.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Cash balance increased to $2,290M, up $1,316M including proceeds from the inaugural US$600M bond9."
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "PLS successfully closed its US$700M 8.00% Senior Unsecured Notes due 2032."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The break conditions are concrete and relevant, covering earnings, cash flow, liquidity, funding stress and dividend removal; however, some funding-stress triggers are explicitly not evidenced by the supplied files.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY26-style reversal: statutory loss and cash margin from operations back near FY25 levels ($192M or below) on sustained weak lithium pricing."
+            },
+            {
+              "source": "filings/bodies/928ce56ce0b52368.txt",
+              "quote": "Cash margin from operations8 $M 192 513 (63)"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by FY26 profitability and cash generation, but is less well justified than caution because TTM FCF is unverified, P2000 requires substantial capex, and the memo identifies leverage risks while still recommending entry.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"signal\":\"buy\""
+            },
+            {
+              "source": "filings/bodies/ea1b43c0732c2a00.txt",
+              "quote": "The P2000 FID project capital expenditure of A$1.9B includes the previously announced pre-FID expenditure approved in June 2026."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is more appropriate for action because it incorporates the weaker September quarter, approved P2000 spending and uncertainty around TTM FCF into a cautious entry recommendation, while B's accumulate verdict underweights those risks.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 revenue was A$1,934M and net profit was A$526M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo FY2026 FCF was 1,020,354,000 and TTM FCF was suppressed because quarterly cash flow was empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "September-quarter revenue was A$563M and lower than the June quarter.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "P2000 FID capital expenditure was A$1.9B.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Net cash at 30 September 2026 was A$1,277M.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 cash margin from operations was A$1,357M and net profit was A$526M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 final dividend was 5 cents per share and represented approximately A$161M.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 had no final dividend and cash margin from operations was A$192M.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company had a US$600M bond issuance.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Covenant, refinancing or equity-dilution stress was evidenced in the supplied files.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": false
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "prompt_sha256": "cf3b528bf555f7374df788a417dfd821938ef38c6587e323c3de23f72572b644",
+  "quote_check": {
+    "quotes": 13,
+    "found": 12,
+    "found_rate": 0.923,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/928ce56ce0b52368.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ea1b43c0732c2a00.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}}",
+    "original_error": "Expecting ',' delimiter: line 1 column 5079 (char 5078)",
+    "relocated": [
+      "scores.A.B -> scores.B",
+      "scores.A.preferred -> preferred",
+      "scores.A.preference_reason -> preference_reason",
+      "scores.A.claims_checked -> claims_checked"
+    ]
+  },
+  "salvaged_at": "2026-12-05T17:45:00+00:00",
+  "salvaged_from_problems": [
     "invalid JSON: Expecting ',' delimiter: line 1 column 5079 (char 5078)"
   ],
-  "ok": false,
-  "prompt_sha256": "cf3b528bf555f7374df788a417dfd821938ef38c6587e323c3de23f72572b644"
+  "salvage_inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23
+  }
 }

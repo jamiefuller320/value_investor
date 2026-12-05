@@ -144,12 +144,14 @@
     "sp500__FIS": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -173,14 +175,14 @@
           "total_tokens": null,
           "latency_seconds": 36.737
         }
-      },
-      "input_mismatch": "72c200f770ebbcefacc10a39b1f119ab57f591794ca3bca13fbf3791db2ac996"
+      }
     },
     "sp500__SNDK": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -208,8 +210,7 @@
           "total_tokens": null,
           "latency_seconds": 36.677
         }
-      },
-      "input_mismatch": "6641c4a6771dfc37a4a7f55d53db7ddf08c6b61ea7e17fd38edbba589b156be4"
+      }
     },
     "sp500__ADM": {
       "orders": {
@@ -248,8 +249,9 @@
     "asx200__PLS.AX": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -277,8 +279,7 @@
           "total_tokens": null,
           "latency_seconds": 31.18
         }
-      },
-      "input_mismatch": "e88899bc5a76a3e8ff80c102b655ea9ecb8414f6436556a3b9243bb121065aee"
+      }
     },
     "asx200__AAI.AX": {
       "orders": {
@@ -287,8 +288,9 @@
           "at": "2026-11-11T18:45:23.036998+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -312,14 +314,14 @@
           "total_tokens": null,
           "latency_seconds": 33.284
         }
-      },
-      "input_mismatch": "1605d6fbdd482db84c073490fed7bd9762e8b01d985eca4cc38a35d63c953f72"
+      }
     },
     "asx200__WDS.AX": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-11T18:45:23.036998+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -347,8 +349,7 @@
           "total_tokens": null,
           "latency_seconds": 27.86
         }
-      },
-      "input_mismatch": "91e9fa5cb05dcfafc809421484db5a2cb0808c6328da34009839a13717af8c77"
+      }
     },
     "nasdaq100__STX": {
       "orders": {
@@ -387,8 +388,9 @@
     "nasdaq100__FANG": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-12T18:37:12.391740+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -425,13 +427,7 @@
     "cap_usd": 28.0
   },
   "errors": [
-    "ftse350__KLR.L AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 1505 (char 1504))",
-    "sp500__FIS: sources changed since generation; judge refuses this pair",
-    "sp500__SNDK: sources changed since generation; judge refuses this pair",
-    "asx200__PLS.AX: sources changed since generation; judge refuses this pair",
-    "asx200__AAI.AX: sources changed since generation; judge refuses this pair",
-    "asx200__WDS.AX: sources changed since generation; judge refuses this pair",
-    "nasdaq100__FANG AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 4920 (char 4919))"
+    "ftse350__KLR.L AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 1505 (char 1504))"
   ],
   "started_at": "2026-11-11T18:45:23.036998+00:00",
   "observe_only": true,
@@ -443,6 +439,23 @@
     "judge_family": "openai",
     "available": true
   },
-  "judged_pairs": 5,
-  "ready_at": "2026-11-12T18:37:12.391740+00:00"
+  "judged_pairs": 11,
+  "ready_at": "2026-11-12T18:37:12.391740+00:00",
+  "last_salvage": {
+    "at": "2026-12-05T17:45:00+00:00",
+    "orders": [
+      "sp500__FIS AB",
+      "sp500__FIS BA",
+      "sp500__SNDK AB",
+      "asx200__PLS.AX AB",
+      "asx200__AAI.AX BA",
+      "asx200__WDS.AX AB",
+      "nasdaq100__FANG AB"
+    ]
+  },
+  "frozen_after_owner_ratings": {
+    "judged_pairs": 11,
+    "pairs_in_judge_results": 5,
+    "note": "judge_results, calibration and review stay as the owner rated them; using the extra pairs needs a fresh calibration sample (owner call)."
+  }
 }

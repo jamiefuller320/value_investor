@@ -190,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
     jud = sub.add_parser("judge", help="Judge every generated pair blind in both orders")
     jud.add_argument("--apply", action="store_true")
     jud.add_argument("--if-due", action="store_true")
+    slv = sub.add_parser("salvage", help="Re-read failed judge replies with the JSON repair")
+    slv.add_argument("--apply", action="store_true")
     dec = sub.add_parser("decide", help="Apply rule v2 after the owner calibration ratings")
     dec.add_argument("--apply", action="store_true")
     sub.add_parser("status", help="Print the ops findings")
@@ -256,6 +258,13 @@ def main(argv: list[str] | None = None) -> int:
             mmc.json_dumps({k: status.get(k) for k in ("state", "judged_pairs", "spend", "errors")})
         )
         return 1 if status.get("errors") and status.get("state") != mmc.JUDGE_STATE_DONE else 0
+
+    if args.command == "salvage":
+        result = mmc.salvage_judge_store(
+            root, now=now, store_rel=STORE_REL, work_rel=WORK_REL, apply=args.apply
+        )
+        print(mmc.json_dumps(result))
+        return 0
 
     if args.command == "decide":
         done, total = mmc.ratings_progress(mmc.load_json(store / "ratings.json"))

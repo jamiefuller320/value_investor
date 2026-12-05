@@ -80,8 +80,9 @@
           "at": "2026-12-02T09:05:16.818135+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-03T12:55:33.288800+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -114,8 +115,9 @@
           "at": "2026-12-02T09:05:16.818135+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-03T12:55:33.288800+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -144,8 +146,9 @@
     "sp500__FIS": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-12-03T12:55:33.288800+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -216,8 +219,9 @@
           "at": "2026-12-02T09:05:16.818135+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -246,8 +250,9 @@
     "asx200__PLS.AX": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -280,8 +285,9 @@
     "asx200__AAI.AX": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -318,8 +324,9 @@
           "at": "2026-12-02T09:05:16.818135+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -348,12 +355,14 @@
     "nasdaq100__STX": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-02T09:05:16.818135+00:00"
+          "ok": true,
+          "at": "2026-12-05T17:45:00+00:00",
+          "salvaged": true
         }
       },
       "attempts": {
@@ -420,9 +429,6 @@
     "cap_usd": 28.0
   },
   "errors": [
-    "ftse350__KLR.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 4956 (char 4955))",
-    "ftse350__BP.L BA: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 6304 (char 6303))",
-    "sp500__FIS AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 5214 (char 5213))",
     "stopped: judge cap $28.00 reached at $27.26"
   ],
   "started_at": "2026-12-02T09:05:16.818135+00:00",
@@ -435,9 +441,23 @@
     "judge_family": "openai",
     "available": true
   },
-  "judged_pairs": 3,
+  "judged_pairs": 11,
   "budget_stop": {
     "kind": "cap",
     "detail": "judge cap $28.00 reached at $27.26"
+  },
+  "last_salvage": {
+    "at": "2026-12-05T17:45:00+00:00",
+    "orders": [
+      "ftse350__KLR.L BA",
+      "ftse350__BP.L BA",
+      "sp500__FIS AB",
+      "sp500__ADM BA",
+      "asx200__PLS.AX AB",
+      "asx200__AAI.AX AB",
+      "asx200__WDS.AX BA",
+      "nasdaq100__STX AB",
+      "nasdaq100__STX BA"
+    ]
   }
 }

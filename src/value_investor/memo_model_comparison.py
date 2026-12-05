@@ -1381,21 +1381,127 @@ def retry_note(problems: list[str]) -> str:
     )
 
 
-def parse_judge_output(raw: str) -> tuple[dict[str, Any] | None, list[str]]:
-    """First JSON object in ``raw`` and the reasons it fails the schema (empty when valid)."""
+_CLOSER = {"{": "}", "[": "]"}
+
+
+def missing_closers(text: str) -> str | None:
+    """Closers for brackets still open at the end of ``text``.
+
+    None when the text ends inside a string, a closer does not match, or nothing is open.
+    """
+    stack: list[str] = []
+    in_string = escaped = False
+    for ch in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        elif ch == '"':
+            in_string = True
+        elif ch in _CLOSER:
+            stack.append(_CLOSER[ch])
+        elif ch in "}]":
+            if not stack or stack.pop() != ch:
+                return None
+    if in_string or not stack:
+        return None
+    return "".join(reversed(stack))
+
+
+def _decode_judge_json(body: str) -> tuple[Any, dict[str, Any] | None]:
+    """Decode ``body``; repair only a reply cut off before its final closers.
+
+    Judges sometimes drop the last ``}``. When decoding fails at the very end of
+    the text and the bracket stack is open outside any string, the matching
+    closers are appended and decoding is tried once more. Errors before the end
+    of the text are never repaired.
+    """
+    decoder = json.JSONDecoder()
+    try:
+        payload, _end = decoder.raw_decode(body)
+        return payload, None
+    except json.JSONDecodeError as exc:
+        closers = missing_closers(body) if exc.pos >= len(body.rstrip()) else None
+        if not closers:
+            raise
+        try:
+            payload, _end = decoder.raw_decode(body + closers)
+        except json.JSONDecodeError:
+            raise exc from None
+        return payload, {"appended": closers, "original_error": str(exc)}
+
+
+_JUDGE_TOP_KEYS = ("preferred", "preference_reason", "claims_checked")
+
+
+def _relocate_judge_keys(payload: dict[str, Any]) -> list[str]:
+    """Move schema keys a dropped closer left nested back to their only legal parent.
+
+    Appending the missing closers at the end of a reply puts everything after the
+    dropped one inside the object it should have closed: ``preferred`` inside
+    ``scores``, or memo ``B`` inside ``scores.A``. Each such key has exactly one
+    place in the judge schema, so it is moved there when that place is empty.
+    Returns the moves as ``"from -> to"`` paths.
+    """
+    moves: list[str] = []
+    scores = payload.get("scores")
+    if not isinstance(scores, dict):
+        return moves
+    for label, other in (("A", "B"), ("B", "A")):
+        row = scores.get(label)
+        if isinstance(row, dict) and other in row and other not in scores:
+            scores[other] = row.pop(other)
+            moves.append(f"scores.{label}.{other} -> scores.{other}")
+    parents = [("scores", scores)] + [
+        (f"scores.{label}", scores[label])
+        for label in ("A", "B")
+        if isinstance(scores.get(label), dict)
+    ]
+    for path, parent in parents:
+        for key in _JUDGE_TOP_KEYS:
+            if key in parent and key not in payload:
+                payload[key] = parent.pop(key)
+                moves.append(f"{path}.{key} -> {key}")
+    return moves
+
+
+def parse_judge_reply(
+    raw: str,
+) -> tuple[dict[str, Any] | None, list[str], dict[str, Any] | None]:
+    """``parse_judge_output`` plus the end-of-text repair applied, if any.
+
+    The repair record (``appended`` closers, ``relocated`` key moves and the
+    ``original_error``) is evidence for the judgement file; schema checks run on
+    the repaired payload unchanged.
+    """
     text = raw.strip()
     fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.DOTALL)
     if fence:
         text = fence.group(1)
     start = text.find("{")
     if start < 0:
-        return None, ["no JSON object"]
+        return None, ["no JSON object"], None
     try:
-        payload, _end = json.JSONDecoder().raw_decode(text[start:])
+        payload, repair = _decode_judge_json(text[start:])
     except ValueError as exc:
-        return None, [f"invalid JSON: {exc}"]
+        return None, [f"invalid JSON: {exc}"], None
     if not isinstance(payload, dict):
-        return None, ["top level is not an object"]
+        return None, ["top level is not an object"], repair
+    if repair is not None:
+        repair["relocated"] = _relocate_judge_keys(payload)
+    return payload, _judge_schema_problems(payload), repair
+
+
+def parse_judge_output(raw: str) -> tuple[dict[str, Any] | None, list[str]]:
+    """First JSON object in ``raw`` and the reasons it fails the schema (empty when valid)."""
+    payload, problems, _repair = parse_judge_reply(raw)
+    return payload, problems
+
+
+def _judge_schema_problems(payload: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     if payload.get("preferred") not in {"A", "B", "tie"}:
         problems.append("preferred must be A, B or tie")
@@ -1415,7 +1521,7 @@ def parse_judge_output(raw: str) -> tuple[dict[str, Any] | None, list[str]]:
             ]
             if len(usable) < JUDGE_QUOTES_PER_SCORE:
                 problems.append(f"{label}.{key}.quotes needs {JUDGE_QUOTES_PER_SCORE}+")
-    return payload, problems
+    return problems
 
 
 def check_judge_quotes(
@@ -1668,6 +1774,11 @@ def run_judge(
     if status is None or status.get("state") != STATE_GENERATED:
         judge_status["errors"].append("generation not finished; nothing to judge")
         return _persist(store, "judge_status.json", judge_status)
+    salvaged = salvage_judgements(
+        root, store, manifest, status, judge_status, moment=moment, work_rel=work_rel
+    )
+    if salvaged:
+        judge_status["last_salvage"] = {"at": moment.isoformat(), "orders": salvaged}
     try:
         available = (list_models or (lambda: runtime_models(api_key or "")))()
         check_judge_model(judge_model, manifest["models"], available=available)
@@ -1710,16 +1821,7 @@ def run_judge(
         snap_dir = work_dir(root, work_rel) / slug / "sources"
         generated_inputs = (status["pairs"][slug]).get("inputs") or {}
         expected = generated_inputs.get("sha256")
-        inputs = snapshot_digest(snap_dir) if snap_dir.is_dir() else None
-        if inputs is None or inputs["sha256"] != expected:
-            source = _sources_for(by_slug[slug], root)
-            inputs = snapshot_sources(source, snap_dir)
-            commit = str(generated_inputs.get("git_commit") or "")
-            if inputs["sha256"] != expected and commit:
-                # The judge usually runs on a later checkout than generation did.
-                restored = restore_sources(root, commit, source, snap_dir)
-                if restored is not None:
-                    inputs = {**restored, "restored_from": commit}
+        inputs = _pair_inputs(root, slug, by_slug[slug], generated_inputs, work_rel)
         if inputs["sha256"] != expected:
             jp["input_mismatch"] = inputs["sha256"]
             judge_status["errors"].append(
@@ -1782,8 +1884,16 @@ def run_judge(
                 record.update({"ok": False, "error": str(exc)[:500]})
                 judge_status["errors"].append(f"{slug} {o}: {str(exc)[:200]}")
             else:
-                parsed, problems = parse_judge_output(raw)
-                record.update({"raw_text": raw, "parsed": parsed, "problems": problems})
+                parsed, problems, repair = parse_judge_reply(raw)
+                record.update(
+                    {
+                        "raw_text": raw,
+                        "parsed": parsed,
+                        "problems": problems,
+                        "json_repaired": repair is not None,
+                        "json_repair": repair,
+                    }
+                )
                 if parsed is not None and not problems:
                     record["ok"] = True
                     record["quote_check"] = check_judge_quotes(parsed, shown, sources_dir=snap_dir)
@@ -1805,6 +1915,228 @@ def run_judge(
     if budget_stop:
         judge_status["errors"].append(f"stopped: {budget_stop['detail']}")
         judge_status["budget_stop"] = budget_stop
+    _finish_judge(root, store, manifest, judge_status, generated, moment)
+    return _persist(store, "judge_status.json", judge_status)
+
+
+def _pair_inputs(
+    root: Path,
+    slug: str,
+    entry: dict[str, Any],
+    generated_inputs: dict[str, Any],
+    work_rel: Path | None,
+    *,
+    history_until: str | None = None,
+) -> dict[str, Any]:
+    """Digest of the pair's sources in the work folder, rebuilt to match generation if git can.
+
+    ``history_until`` (salvage only): when generation recorded no commit, search the
+    source folder's history up to that time for a commit with the generation digest.
+    """
+    snap_dir = work_dir(root, work_rel) / slug / "sources"
+    expected = generated_inputs.get("sha256")
+    inputs = snapshot_digest(snap_dir) if snap_dir.is_dir() else None
+    if inputs is not None and inputs["sha256"] == expected:
+        return inputs
+    source = _sources_for(entry, root)
+    inputs = snapshot_sources(source, snap_dir)
+    if inputs["sha256"] == expected:
+        return inputs
+    commit = str(generated_inputs.get("git_commit") or "")
+    if not commit and history_until and expected:
+        commit = find_sources_commit(root, source, expected, until=history_until) or ""
+    if commit:
+        # The judge usually runs on a later checkout than generation did.
+        restored = restore_sources(root, commit, source, snap_dir)
+        if restored is not None:
+            inputs = {**restored, "restored_from": commit}
+    return inputs
+
+
+SOURCE_HISTORY_LIMIT = 40
+
+
+def find_sources_commit(root: Path, source: Path, sha256: str, *, until: str) -> str | None:
+    """Newest commit at or before ``until`` whose copy of ``source`` has digest ``sha256``."""
+    rel = _repo_rel(root, source)
+    if not rel:
+        return None
+    log = _git(
+        root, "log", f"--until={until}", f"-n{SOURCE_HISTORY_LIMIT}", "--format=%H", "--", rel
+    )
+    if log is None or log.returncode:
+        return None
+    for commit in log.stdout.decode("ascii", "replace").split():
+        with tempfile.TemporaryDirectory() as tmp:
+            restored = restore_sources(root, commit, source, Path(tmp) / "sources")
+        if restored is not None and restored["sha256"] == sha256:
+            return commit
+    return None
+
+
+def _salvage_candidates(
+    store: Path, slug: str, expected: str | None, jp: dict[str, Any]
+) -> dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]]:
+    """Failed orders whose stored reply, judged on the generation inputs, now parses."""
+    found: dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]] = {}
+    if not expected:
+        return found
+    for o in JUDGE_ORDERS:
+        if (jp.get("orders") or {}).get(o, {}).get("ok"):
+            continue
+        prior = load_json(store / "judgements" / slug / f"{o}.json") or {}
+        if prior.get("ok") or not prior.get("raw_text"):
+            continue
+        if (prior.get("inputs") or {}).get("sha256") != expected:
+            continue
+        parsed, problems, repair = parse_judge_reply(str(prior["raw_text"]))
+        if parsed is not None and not problems:
+            found[o] = (prior, parsed, repair)
+    return found
+
+
+def salvage_judgements(
+    root: Path,
+    store: Path,
+    manifest: dict[str, Any],
+    status: dict[str, Any],
+    judge_status: dict[str, Any],
+    *,
+    moment: datetime,
+    work_rel: Path | None = None,
+) -> list[str]:
+    """Mark failed judge replies already on file ok when they now parse. No model call.
+
+    A reply qualifies when its recorded inputs digest is the pair's generation
+    digest, those sources can be rebuilt for the quote check, and it passes the
+    unchanged schema (usually after the end-of-text JSON repair). Attempts and
+    spend are untouched, including for orders already at ``JUDGE_MAX_ATTEMPTS``.
+    Returns ``"<slug> <order>"`` for each recovered order.
+    """
+    by_slug = {e["slug"]: e for e in manifest.get("names") or []}
+    recovered: list[str] = []
+    for slug, pair in (status.get("pairs") or {}).items():
+        if slug not in by_slug or not _pair_done(pair):
+            continue
+        generated_inputs = pair.get("inputs") or {}
+        expected = generated_inputs.get("sha256")
+        jp = judge_status["pairs"].setdefault(slug, {"orders": {}, "attempts": {}})
+        found = _salvage_candidates(store, slug, expected, jp)
+        if not found:
+            continue
+        until = max(str(row[0].get("at") or "") for row in found.values()) or None
+        inputs = _pair_inputs(
+            root, slug, by_slug[slug], generated_inputs, work_rel, history_until=until
+        )
+        if inputs["sha256"] != expected:
+            continue
+        snap_dir = work_dir(root, work_rel) / slug / "sources"
+        memos = {label: _memo(root, slug, label, store) for label in ("A", "B")}
+        for o, (prior, parsed, repair) in found.items():
+            prior.update(
+                {
+                    "ok": True,
+                    "parsed": parsed,
+                    "problems": [],
+                    "quote_check": check_judge_quotes(
+                        parsed, _order_memos(o, memos), sources_dir=snap_dir
+                    ),
+                    "json_repaired": repair is not None,
+                    "json_repair": repair,
+                    "salvaged_at": moment.isoformat(),
+                    "salvaged_from_problems": prior.get("problems") or [],
+                    "salvage_inputs": inputs,
+                }
+            )
+            write_json(store / "judgements" / slug / f"{o}.json", prior, compact=False)
+            jp["orders"][o] = {"ok": True, "at": moment.isoformat(), "salvaged": True}
+            recovered.append(f"{slug} {o}")
+        jp.pop("input_mismatch", None)
+    return recovered
+
+
+def salvage_judge_store(
+    repo_root: Path,
+    *,
+    now: datetime | None = None,
+    store_rel: Path | None = None,
+    work_rel: Path | None = None,
+    apply: bool = True,
+) -> dict[str, Any]:
+    """Run ``salvage_judgements`` on a store without calling any model.
+
+    Clears the last run's errors for recovered orders and re-finishes the judge
+    stage; budget stops and other errors are kept. ``apply=False`` reports only.
+    """
+    root = Path(repo_root)
+    store = store_dir(root, store_rel)
+    manifest = load_json(store / "manifest.json")
+    status = load_json(store / "status.json")
+    judge_status = load_json(store / "judge_status.json")
+    if manifest is None or status is None or judge_status is None:
+        return {"recovered": [], "note": "nothing judged yet"}
+    if status.get("state") != STATE_GENERATED:
+        return {"recovered": [], "note": "generation not finished"}
+    moment = now or datetime.now(UTC)
+    before = {
+        "state": judge_status.get("state"),
+        "judged_pairs": judge_status.get("judged_pairs"),
+    }
+    if not apply:
+        candidates = [
+            f"{slug} {o}"
+            for slug, pair in (status.get("pairs") or {}).items()
+            for o in _salvage_candidates(
+                store,
+                slug,
+                (pair.get("inputs") or {}).get("sha256"),
+                (judge_status.get("pairs") or {}).get(slug) or {},
+            )
+        ]
+        return {"recovered": [], "candidates": candidates, "before": before}
+    recovered = salvage_judgements(
+        root, store, manifest, status, judge_status, moment=moment, work_rel=work_rel
+    )
+    if recovered:
+        cleared = {f"{row}:" for row in recovered}
+        pairs = {row.split(" ", 1)[0] for row in recovered}
+        judge_status["errors"] = [
+            e
+            for e in judge_status.get("errors") or []
+            if not any(str(e).startswith(prefix) for prefix in cleared)
+            and not any(str(e).startswith(f"{slug}: sources changed") for slug in pairs)
+        ]
+        judge_status["last_salvage"] = {"at": moment.isoformat(), "orders": recovered}
+        order = [e["slug"] for e in manifest["names"]]
+        generated = [s for s in order if _pair_done((status.get("pairs") or {}).get(s) or {})]
+        _finish_judge(root, store, manifest, judge_status, generated, moment)
+        _persist(store, "judge_status.json", judge_status)
+    return {
+        "recovered": recovered,
+        "before": before,
+        "after": {
+            "state": judge_status.get("state"),
+            "judged_pairs": judge_status.get("judged_pairs"),
+        },
+        "frozen_after_owner_ratings": judge_status.get("frozen_after_owner_ratings"),
+    }
+
+
+def _finish_judge(
+    root: Path,
+    store: Path,
+    manifest: dict[str, Any],
+    judge_status: dict[str, Any],
+    generated: list[str],
+    moment: datetime,
+) -> None:
+    """Settle the judge stage; write results, calibration and review once every pair settles.
+
+    Once the owner has started rating (``ratings.json``) or a decision is recorded,
+    the calibration sample and the results it was drawn from stay as they were:
+    pairs judged later are counted in ``frozen_after_owner_ratings`` only.
+    """
+    judge_model = (manifest.get("judge") or {}).get("model")
     jpairs = judge_status["pairs"]
 
     def settled(slug: str) -> bool:
@@ -1820,6 +2152,22 @@ def run_judge(
     summaries = [s for s in (summarise_pair(root, slug, store) for slug in generated) if s]
     judge_status["judged_pairs"] = len(summaries)
     if generated and all(settled(slug) for slug in generated) and summaries:
+        if (store / "ratings.json").is_file() or (store / "decision.json").is_file():
+            on_file = load_json(store / "judge_results.json") or {}
+            rated_on = len(on_file.get("pairs") or [])
+            judge_status.pop("frozen_after_owner_ratings", None)
+            if len(summaries) != rated_on:
+                judge_status["frozen_after_owner_ratings"] = {
+                    "judged_pairs": len(summaries),
+                    "pairs_in_judge_results": rated_on,
+                    "note": (
+                        "judge_results, calibration and review stay as the owner rated "
+                        "them; using the extra pairs needs a fresh calibration sample "
+                        "(owner call)."
+                    ),
+                }
+            judge_status["state"] = JUDGE_STATE_DONE if on_file else JUDGE_STATE_INCOMPLETE
+            return
         memos_by_slug = {
             s["slug"]: {label: _memo(root, s["slug"], label, store) for label in ("A", "B")}
             for s in summaries
@@ -1862,7 +2210,6 @@ def run_judge(
         judge_status["state"] = JUDGE_STATE_DONE
     else:
         judge_status["state"] = JUDGE_STATE_INCOMPLETE
-    return _persist(store, "judge_status.json", judge_status)
 
 
 def _persist(store: Path, name: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -2158,6 +2505,17 @@ def findings(
     return out
 
 
+def _frozen_note(judge: dict[str, Any]) -> str:
+    frozen = judge.get("frozen_after_owner_ratings") or {}
+    if not frozen:
+        return ""
+    return (
+        f" {frozen.get('judged_pairs')} pairs are now judged in both orders against "
+        f"{frozen.get('pairs_in_judge_results')} in the rated results (later JSON-repair "
+        "salvage); using them needs a fresh calibration sample (owner call)."
+    )
+
+
 def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, Any]]:
     store = store_dir(repo_root, rel)
     manifest = load_json(store / "manifest.json")
@@ -2244,7 +2602,7 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
                 f"judge_trusted {str(verdict['judge_trusted']).lower()}, governed by "
                 f"{verdict['governing']}; failed checks: {', '.join(failed) or 'none'}. A switch "
                 "needs owner approval and an operational_switches row on the registration. "
-                "Observe-only.",
+                "Observe-only." + _frozen_note(judge),
             )
         )
         return out
@@ -2256,7 +2614,7 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
             title,
             f"{done}/{total} calibration names rated; ready {age} days. Read {rel}/review.md, "
             "copy ratings_template.json to ratings.json and fill it (human task "
-            "adhoc-memo-model-comparison-blind-review). Observe-only.",
+            "adhoc-memo-model-comparison-blind-review). Observe-only." + _frozen_note(judge),
         )
     )
     return out
@@ -2322,7 +2680,9 @@ __all__ = [
     "findings",
     "judge_cap_usd",
     "run_generation",
+    "parse_judge_reply",
     "run_judge",
+    "salvage_judge_store",
     "score_memo",
     "select_calibration",
     "select_names",

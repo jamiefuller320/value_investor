@@ -15,10 +15,313 @@
   "at": "2026-12-02T09:05:16.818135+00:00",
   "attempt": 1,
   "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":4,\"reason\":\"Most claims are tied to supplied filings or snapshot data, but the memo relies on a source mismatch for some FY25 figures and does not fully reconcile the Yahoo and company FCF definitions.\",\"quotes\":[{\"source\":\"filings/bodies/c0645bc990f11c2d.txt\",\"quote\":\"we generated free cash flow of $1.9 billion.\"},{\"source\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"quote\":\"Free cash flow1,2 $ million 352 136 159%\"},{\"source\":\"financials_annual.json\",\"quote\":\"\\\"Free Cash Flow\\\":-782000000.0\"}]},\"thesis_break\":{\"score\":4,\"reason\":\"It gives several concrete do-not-own conditions covering dividends, persistent negative cash flow, liquidity, project delays, impairments and covenants. Some conditions are difficult to operationalize, such as what constitutes materially below liquidity levels.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Disclosure of a material cut to the interim or final dividend while gearing remains above the 10–20% target\"},{\"source\":\"memo\",\"quote\":\"H1/H2 filing free cash flow turning persistently negative alongside liquidity falling materially below the ~$8bn levels cited at HY2026\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"Caution is consistent with the positive company results, elevated gearing and unresolved FCF-definition discrepancy, and the moderate confidence is appropriately restrained. The rationale could better explain why the evidence does not warrant a blocking verdict.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Filings support earnings, dividends and liquidity, but the screen carries no model passes\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"models_passed\\\":0,\\\"model_count\\\":0\"}]}},\"B\":{\"evidence\":{\"score\":5,\"reason\":\"The memo is strongly grounded in the supplied FY25 and H1 2026 filings, correctly distinguishes company-defined FCF from Yahoo cash flow, and its key arithmetic is supported by the cited numbers.\",\"quotes\":[{\"source\":\"filings/bodies/9340a1fdbab35770.txt\",\"quote\":\"Free cash flow4,5 $ million 1,889 (293) 745%\"},{\"source\":\"filings/bodies/9340a1fdbab35770.txt\",\"quote\":\"the full-year dividend is $2.1 billion.\"},{\"source\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"quote\":\"The total amount of the interim dividend payment is $1,084 million which represents 80% of underlying NPAT\"},{\"source\":\"financials_annual.json\",\"quote\":\"\\\"Operating Cash Flow\\\":7192000000.0\"}]},\"thesis_break\":{\"score\":4,\"reason\":\"The break conditions are concrete and decision-relevant, especially dividend coverage, gearing, credit rating, project budget and schedule. The first condition depends on a future post-Scarborough observation and the memo does not specify the precise persistence or threshold for some risks.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Full-year free cash flow, on the company’s own definition, still below the cash dividend after Scarborough’s stated first LNG cargo.\"},{\"source\":\"memo\",\"quote\":\"A cut to the base dividend under the new 20–40% of adjusted operating cash flow policy.\"}]},\"verdict_justified\":{\"score\":5,\"reason\":\"The caution verdict and 0.70 confidence match the evidence: cash flow was below dividends in both cited periods, gearing was outside target, while projects and liquidity remained supportive. It appropriately avoids treating the Yahoo FCF figure as directly comparable without qualification.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Research weakens the buy: FY25 filing FCF of $1,889m did not cover the $2.1bn dividend, H1 2026 FCF of $352m did not cover the $1,084m interim\"},{\"source\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"quote\":\"Woodside’s gearing as at 30 June 2026 was 20.6%, marginally outside the target range of 10 to 20%\"}]}},\"preferred\":\"B\",\"preference_reason\":\"B is more decision-useful: it reconciles the company and screen cash-flow measures, quantifies dividend coverage shortfalls, and presents clearer evidence for its confidence and caution verdict.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY25 company-reported free cash flow was $1.9 billion.\",\"path\":\"filings/bodies/c0645bc990f11c2d.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"H1 FY2026 free cash flow was $352 million.\",\"path\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"H1 FY2026 gearing was 20.6%, above the 10–20% target range.\",\"path\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The screen reported FY2025 FCF of -$782 million and zero models passed.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The November 2026 distribution policy is 20–40% of adjusted operating cash flows.\",\"path\":\"filings/bodies/fa04f81d985fc89e.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY25 free cash flow was $1,889 million and the full-year dividend was $2.1 billion.\",\"path\":\"filings/bodies/9340a1fdbab35770.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"H1 2026 free cash flow was $352 million and the interim dividend payment was $1,084 million.\",\"path\":\"filings/bodies/9fbf9aecbbc93b03.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY25 underlying NPAT fell 8% and statutory NPAT fell 24%.\",\"path\":\"filings/bodies/9340a1fdbab35770.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The screen FCF of -$782 million is Yahoo FY2025 OCF less capex.\",\"path\":\"financials_annual.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY25 gearing was 18.2% and H1 2026 gearing was 20.6%.\",\"path\":\"filings/bodies/9340a1fdbab35770.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Woodside announced a 20–40% adjusted operating cash-flow distribution policy in November 2026.\",\"path\":\"filings/bodies/fa04f81d985fc89e.txt\",\"supported\":true}]}",
-  "parsed": null,
-  "problems": [
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most claims are tied to supplied filings or snapshot data, but the memo relies on a source mismatch for some FY25 figures and does not fully reconcile the Yahoo and company FCF definitions.",
+          "quotes": [
+            {
+              "source": "filings/bodies/c0645bc990f11c2d.txt",
+              "quote": "we generated free cash flow of $1.9 billion."
+            },
+            {
+              "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+              "quote": "Free cash flow1,2 $ million 352 136 159%"
+            },
+            {
+              "source": "financials_annual.json",
+              "quote": "\"Free Cash Flow\":-782000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It gives several concrete do-not-own conditions covering dividends, persistent negative cash flow, liquidity, project delays, impairments and covenants. Some conditions are difficult to operationalize, such as what constitutes materially below liquidity levels.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Disclosure of a material cut to the interim or final dividend while gearing remains above the 10–20% target"
+            },
+            {
+              "source": "memo",
+              "quote": "H1/H2 filing free cash flow turning persistently negative alongside liquidity falling materially below the ~$8bn levels cited at HY2026"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is consistent with the positive company results, elevated gearing and unresolved FCF-definition discrepancy, and the moderate confidence is appropriately restrained. The rationale could better explain why the evidence does not warrant a blocking verdict.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Filings support earnings, dividends and liquidity, but the screen carries no model passes"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"models_passed\":0,\"model_count\":0"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "The memo is strongly grounded in the supplied FY25 and H1 2026 filings, correctly distinguishes company-defined FCF from Yahoo cash flow, and its key arithmetic is supported by the cited numbers.",
+          "quotes": [
+            {
+              "source": "filings/bodies/9340a1fdbab35770.txt",
+              "quote": "Free cash flow4,5 $ million 1,889 (293) 745%"
+            },
+            {
+              "source": "filings/bodies/9340a1fdbab35770.txt",
+              "quote": "the full-year dividend is $2.1 billion."
+            },
+            {
+              "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+              "quote": "The total amount of the interim dividend payment is $1,084 million which represents 80% of underlying NPAT"
+            },
+            {
+              "source": "financials_annual.json",
+              "quote": "\"Operating Cash Flow\":7192000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "The break conditions are concrete and decision-relevant, especially dividend coverage, gearing, credit rating, project budget and schedule. The first condition depends on a future post-Scarborough observation and the memo does not specify the precise persistence or threshold for some risks.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Full-year free cash flow, on the company’s own definition, still below the cash dividend after Scarborough’s stated first LNG cargo."
+            },
+            {
+              "source": "memo",
+              "quote": "A cut to the base dividend under the new 20–40% of adjusted operating cash flow policy."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "The caution verdict and 0.70 confidence match the evidence: cash flow was below dividends in both cited periods, gearing was outside target, while projects and liquidity remained supportive. It appropriately avoids treating the Yahoo FCF figure as directly comparable without qualification.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Research weakens the buy: FY25 filing FCF of $1,889m did not cover the $2.1bn dividend, H1 2026 FCF of $352m did not cover the $1,084m interim"
+            },
+            {
+              "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+              "quote": "Woodside’s gearing as at 30 June 2026 was 20.6%, marginally outside the target range of 10 to 20%"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more decision-useful: it reconciles the company and screen cash-flow measures, quantifies dividend coverage shortfalls, and presents clearer evidence for its confidence and caution verdict.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY25 company-reported free cash flow was $1.9 billion.",
+        "path": "filings/bodies/c0645bc990f11c2d.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 FY2026 free cash flow was $352 million.",
+        "path": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 FY2026 gearing was 20.6%, above the 10–20% target range.",
+        "path": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screen reported FY2025 FCF of -$782 million and zero models passed.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The November 2026 distribution policy is 20–40% of adjusted operating cash flows.",
+        "path": "filings/bodies/fa04f81d985fc89e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 free cash flow was $1,889 million and the full-year dividend was $2.1 billion.",
+        "path": "filings/bodies/9340a1fdbab35770.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "H1 2026 free cash flow was $352 million and the interim dividend payment was $1,084 million.",
+        "path": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 underlying NPAT fell 8% and statutory NPAT fell 24%.",
+        "path": "filings/bodies/9340a1fdbab35770.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen FCF of -$782 million is Yahoo FY2025 OCF less capex.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 gearing was 18.2% and H1 2026 gearing was 20.6%.",
+        "path": "filings/bodies/9340a1fdbab35770.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Woodside announced a 20–40% adjusted operating cash-flow distribution policy in November 2026.",
+        "path": "filings/bodies/fa04f81d985fc89e.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "ok": true,
+  "prompt_sha256": "d686447392f310782ec270c410b419f0da77aee462e09f43a3c0f480a5f6813e",
+  "quote_check": {
+    "quotes": 15,
+    "found": 15,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/c0645bc990f11c2d.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "financials_annual.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/9340a1fdbab35770.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/9340a1fdbab35770.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "financials_annual.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/9fbf9aecbbc93b03.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}",
+    "original_error": "Expecting ',' delimiter: line 1 column 5578 (char 5577)",
+    "relocated": [
+      "scores.preferred -> preferred",
+      "scores.preference_reason -> preference_reason",
+      "scores.claims_checked -> claims_checked"
+    ]
+  },
+  "salvaged_at": "2026-12-05T17:45:00+00:00",
+  "salvaged_from_problems": [
     "invalid JSON: Expecting ',' delimiter: line 1 column 5578 (char 5577)"
   ],
-  "ok": false,
-  "prompt_sha256": "d686447392f310782ec270c410b419f0da77aee462e09f43a3c0f480a5f6813e"
+  "salvage_inputs": {
+    "sha256": "45c1a368d36de0323ba3a1b9c5d21ee3735b83b96e34933cb3eecd47c892e4b6",
+    "files": 285,
+    "filing_bodies": 186,
+    "restored_from": "8ef28aa7cbc737da26dc8c8257a7bdc3b94d2007"
+  }
 }

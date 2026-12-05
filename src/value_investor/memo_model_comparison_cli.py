@@ -2,7 +2,9 @@
 
 ``select`` freezes the names; ``amend`` records rule v2 before any memo exists;
 ``generate`` writes the memos and ``judge`` scores each pair blind in both
-orders (workflow ``memo-model-comparison.yml``); ``decide`` applies the
+orders (workflow ``memo-model-comparison.yml``); ``salvage`` re-reads failed
+judge replies already on file with the JSON repair, without a model call
+(``judge`` also does this first); ``decide`` applies the
 pre-declared rule v2 once the owner's calibration ratings are in. ops-monitor reads the store daily
 (``check_memo_model_comparison``). See docs/ops/memo-model-comparison.md.
 """
@@ -25,6 +27,7 @@ from value_investor.memo_model_comparison import (
     ratings_progress,
     run_generation,
     run_judge,
+    salvage_judge_store,
     select_names,
     store_dir,
 )
@@ -64,6 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     jud.add_argument(
         "--if-due", action="store_true", help="Exit 0 without work when nothing is due"
     )
+
+    slv = sub.add_parser(
+        "salvage", help="Re-read failed judge replies on file with the JSON repair (no model call)"
+    )
+    slv.add_argument("--apply", action="store_true", help="Write recovered judgements")
 
     dec = sub.add_parser("decide", help="Apply decision rule v2 to complete calibration ratings")
     dec.add_argument("--apply", action="store_true", help="Write decision.json")
@@ -125,6 +133,10 @@ def main(argv: list[str] | None = None) -> int:
         view = {k: status.get(k) for k in ("state", "judged_pairs", "spend", "errors")}
         print(json_dumps(view))
         return 1 if status.get("errors") and status.get("state") != "ready_for_calibration" else 0
+
+    if args.command == "salvage":
+        print(json_dumps(salvage_judge_store(root, now=now, apply=args.apply)))
+        return 0
 
     if args.command == "generate":
         if args.if_due and not due_for_generation(root):
