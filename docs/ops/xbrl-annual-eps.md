@@ -104,7 +104,9 @@ Research ingest (`ingest_research_sources`) and the statement fetch
 previous file before any vendor carry-forward, then `apply_xbrl_eps_fills` from
 the per-ticker extract. An XBRL value is therefore never kept as if the vendor
 had returned it, and a derived value is replaced once a tagged one or a vendor
-value appears. The git backfill (`ftse-vendor-rows-backfill`) strips XBRL fills
+value appears. Since 2026-12-05 the carry-forward covers every annual row
+(income statement, balance sheet, cash flow), not only the four per-share rows;
+the order strip, carry, fill is unchanged. The git backfill (`ftse-vendor-rows-backfill`) strips XBRL fills
 from each history version before restoring rows, and `vendor_row_status`
 reports an XBRL-only latest year as `filled_from_xbrl`, never as `vendor`
 ([vendor-row-carry-forward.md](vendor-row-carry-forward.md)).

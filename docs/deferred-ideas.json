@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T01:19:48+00:00",
+  "updated_at": "2026-12-05T03:01:25+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18517,6 +18517,37 @@
       "status": "open",
       "source": "xbrl-annual-eps-source PR (cursor/xbrl-annual-eps-source-5ced)",
       "added_at": "2026-12-05T00:29:10+00:00"
+    },
+    {
+      "id": "L740",
+      "category": "later",
+      "section": "research",
+      "title": "Recompute cashflow_metrics after annual cash-flow carry-forward",
+      "summary": "cashflow_metrics (latest-year scalars such as operating_cashflow, free_cashflow) is computed from the raw Yahoo fetch before vendor carry-forward, so a dropped Operating Cash Flow / Free Cash Flow row is restored in cash_flow but the scalar stays null. Recompute (or fill nulls) from the merged annual rows, with provenance, once a carried cash-flow row is seen on a holding or buy-tier name's latest year.",
+      "revisit_when": "Ops finding 'Vendor per-share rows on latest fiscal year (observe)' reports cash_flow carried rows on a latest fiscal year of a holding or buy-tier name",
+      "tags": [
+        "vendor-carry-forward",
+        "cashflow_metrics",
+        "p1"
+      ],
+      "status": "open",
+      "source": "vendor field carry-forward widening (cursor/vendor-field-carry-forward-5ced)",
+      "added_at": "2026-12-05T03:01:25+00:00"
+    },
+    {
+      "id": "L741",
+      "category": "later",
+      "section": "research",
+      "title": "Row-level carry-forward for overlapping quarterly periods",
+      "summary": "The quarterly merge keeps older periods but an overlapping period takes the new row wholesale, so a row Yahoo drops from a still-returned quarter is lost. Annual carry-forward now covers every row; quarterly was left out because Yahoo legitimately rolls quarters. Add the same per-row carry (with provenance) for overlapping quarterly periods if drops show up there.",
+      "revisit_when": "Operating-decline gate interim revenue coverage or quarterly_income readers lose a field on a still-returned quarter for a holding or buy-tier name",
+      "tags": [
+        "vendor-carry-forward",
+        "quarterly"
+      ],
+      "status": "open",
+      "source": "vendor field carry-forward widening (cursor/vendor-field-carry-forward-5ced)",
+      "added_at": "2026-12-05T03:01:25+00:00"
     }
   ],
   "fragments": [
