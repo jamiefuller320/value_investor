@@ -19,9 +19,13 @@ fetch that returned it and reason ``vendor_row_missing``.
 from the newest git-history version of each file that had them, for fiscal
 years the current file still has, and records the source commit.
 
+A fiscal year that first arrives in a refetch with none of the rows is listed
+under ``per_share_rows_missing_new_years`` (year and first fetch), so a newly
+reported year without EPS is told apart from older gaps.
+
 ``vendor_row_status`` and ``check_vendor_per_share_rows`` (ops monitor) report
-names whose latest fiscal year has no vendor-returned row: carried forward, or
-missing entirely.
+names whose latest fiscal year has no vendor-returned row: carried forward, newly
+reported without them, or an older gap.
 """
 
 from __future__ import annotations
@@ -53,6 +57,7 @@ CARRY_FORWARD_LABELS = (
     "Diluted Average Shares",
 )
 CARRY_FORWARD_KEY = "carried_forward"
+NEW_YEAR_MISSING_KEY = "per_share_rows_missing_new_years"
 CARRY_FORWARD_STATEMENT = "income_statement"
 REASON_VENDOR_ROW_MISSING = "vendor_row_missing"
 
@@ -177,11 +182,14 @@ def carry_forward_vendor_rows(
 
     Only fiscal years on ``incoming`` are considered. Vendor values on ``incoming``
     always win; a carried entry is dropped once the vendor returns that row again.
-    Inputs are not mutated.
+    A fiscal year the previous file did not have that arrives with none of the rows
+    is listed under ``NEW_YEAR_MISSING_KEY`` with the fetch that first brought it,
+    until the vendor returns a row for it. Inputs are not mutated.
     """
 
     base = dict(incoming) if isinstance(incoming, dict) else {}
     base.pop(CARRY_FORWARD_KEY, None)
+    base.pop(NEW_YEAR_MISSING_KEY, None)
     rows = _statement(base)
     if not rows:
         return base
@@ -189,7 +197,33 @@ def carry_forward_vendor_rows(
         year: dict(row) if isinstance(row, dict) else row for year, row in rows.items()
     }
     _fill_from(base, existing, labels=labels)
+    new_years = _new_years_missing(existing, base, labels=labels)
+    if new_years:
+        base[NEW_YEAR_MISSING_KEY] = new_years
     return base
+
+
+def _new_years_missing(
+    existing: Any, merged: dict[str, Any], *, labels: tuple[str, ...]
+) -> list[dict[str, Any]]:
+    previous_rows = _statement(existing)
+    if not previous_rows:
+        return []
+    previous_marks = {
+        str(row.get("year")): row
+        for row in (existing.get(NEW_YEAR_MISSING_KEY) or [])
+        if isinstance(row, dict) and row.get("year")
+    }
+    marks: list[dict[str, Any]] = []
+    for year, row in _statement(merged).items():
+        if not isinstance(row, dict) or any(_usable(row.get(label)) for label in labels):
+            continue
+        year = str(year)
+        if year in previous_marks:
+            marks.append(dict(previous_marks[year]))
+        elif year not in previous_rows:
+            marks.append({"year": year, "first_fetched_at": merged.get("fetched_at")})
+    return sorted(marks, key=lambda mark: -_year_sort(mark["year"]))
 
 
 def backfill_history_status(repo: Path) -> str:
@@ -377,12 +411,23 @@ def format_backfill_text(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+STATUSES = (
+    "vendor",
+    "carried_forward",
+    "new_year_missing",
+    "missing_after_history",
+    "never_reported",
+    "no_statement",
+)
+
+
 def vendor_row_status(payload: Any, *, labels: tuple[str, ...] = CARRY_FORWARD_LABELS) -> str:
     """Classify the latest fiscal year on one financials payload.
 
     ``vendor`` (a listed row came from the latest fetch), ``carried_forward`` (rows
-    present but all carried), ``missing_after_history`` (none on the latest year,
-    some on an earlier year), ``never_reported`` (none on any year) or
+    present but all carried), ``new_year_missing`` (none on the latest year, which
+    first arrived in a refetch without them), ``missing_after_history`` (none on the
+    latest year, some on an earlier year), ``never_reported`` (none on any year) or
     ``no_statement``.
     """
 
@@ -396,6 +441,9 @@ def vendor_row_status(payload: Any, *, labels: tuple[str, ...] = CARRY_FORWARD_L
         return "vendor"
     if present:
         return "carried_forward"
+    marks = payload.get(NEW_YEAR_MISSING_KEY) if isinstance(payload, dict) else None
+    if any(isinstance(m, dict) and str(m.get("year")) == latest for m in marks or []):
+        return "new_year_missing"
     earlier = any(
         _usable(row.get(label)) for year, row in rows.items() if year != latest for label in labels
     )
@@ -403,17 +451,12 @@ def vendor_row_status(payload: Any, *, labels: tuple[str, ...] = CARRY_FORWARD_L
 
 
 def summarize_vendor_rows(paths: list[Path]) -> dict[str, Any]:
-    counts = {
-        status: 0
-        for status in (
-            "vendor",
-            "carried_forward",
-            "missing_after_history",
-            "never_reported",
-            "no_statement",
-        )
+    counts = dict.fromkeys(STATUSES, 0)
+    examples: dict[str, set[str]] = {
+        "carried_forward": set(),
+        "new_year_missing": set(),
+        "missing_after_history": set(),
     }
-    examples: dict[str, list[str]] = {"carried_forward": [], "missing_after_history": []}
     for path in paths:
         try:
             payload = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -422,7 +465,7 @@ def summarize_vendor_rows(paths: list[Path]) -> dict[str, Any]:
         status = vendor_row_status(payload)
         counts[status] += 1
         if status in examples:
-            examples[status].append(_ticker_from_path(Path(path)))
+            examples[status].add(_ticker_from_path(Path(path)))
     return {
         "files": sum(counts.values()),
         "counts": counts,
@@ -431,13 +474,13 @@ def summarize_vendor_rows(paths: list[Path]) -> dict[str, Any]:
 
 
 def ops_findings_from_vendor_rows(summary: dict[str, Any]) -> list[dict[str, Any]]:
-    """One warn-only finding. Warn when a latest year arrived with no rows after earlier years had them."""
+    """One observe finding. Warn when a newly reported latest year arrived without the rows."""
 
     counts = summary.get("counts") or {}
     examples = summary.get("examples") or {}
     carried = int(counts.get("carried_forward") or 0)
-    missing = int(counts.get("missing_after_history") or 0)
-    if not carried and not missing:
+    new_missing = int(counts.get("new_year_missing") or 0)
+    if not carried and not new_missing:
         return []
 
     def _sample(key: str) -> str:
@@ -450,16 +493,18 @@ def ops_findings_from_vendor_rows(summary: dict[str, Any]) -> list[dict[str, Any
     summary_text = (
         f"Of {summary.get('files', 0)} research financials files, the latest fiscal year has "
         f"vendor EPS/share rows on {counts.get('vendor', 0)}, carried-forward rows only on "
-        f"{carried}{_sample('carried_forward')}, and no rows despite earlier years having them on "
-        f"{missing}{_sample('missing_after_history')}. "
-        f"{counts.get('never_reported', 0)} never had them. Yahoo stopped returning "
+        f"{carried}{_sample('carried_forward')}, and arrived newly reported without them on "
+        f"{new_missing}{_sample('new_year_missing')}. Older gaps (latest year without rows "
+        f"before this check, earlier years with them): {counts.get('missing_after_history', 0)}; "
+        f"never had them: {counts.get('never_reported', 0)}. Yahoo stopped returning "
         "Basic/Diluted EPS and average shares for non-US listings on 2026-12-01; ingest keeps "
         "prior values per fiscal year (carried_forward) but cannot fill a newly reported year. "
-        "Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md."
+        "Observe-only: no ingest or rememo from this finding. "
+        "See docs/ops/vendor-row-carry-forward.md."
     )
     return [
         {
-            "severity": "warn" if missing else "info",
+            "severity": "warn" if new_missing else "info",
             "category": "research",
             "title": OPS_TITLE,
             "summary": summary_text,

@@ -13,6 +13,7 @@ from value_investor.ops_monitor import check_vendor_per_share_rows
 from value_investor.research.ingest import ingest_research_sources
 from value_investor.vendor_row_carry_forward import (
     CARRY_FORWARD_KEY,
+    NEW_YEAR_MISSING_KEY,
     OPS_TITLE,
     REASON_VENDOR_ROW_MISSING,
     backfill_file,
@@ -125,6 +126,31 @@ def test_carry_forward_chains_provenance_and_drops_entry_when_vendor_returns():
     entries = {(row["year"], row["label"]): row for row in second[CARRY_FORWARD_KEY]}
     assert ("2025", "Basic EPS") not in entries
     assert entries[("2025", "Diluted EPS")]["source_fetched_at"] == OLD_AT
+
+
+def test_new_year_without_rows_is_marked_until_vendor_returns_them():
+    first = carry_forward_vendor_rows(_old_payload(), _new_payload())
+    assert first[NEW_YEAR_MISSING_KEY] == [{"year": "2026", "first_fetched_at": NEW_AT}]
+    assert vendor_row_status(first) == "new_year_missing"
+
+    refetch = _new_payload()
+    refetch["fetched_at"] = "2026-12-05T00:00:00+00:00"
+    second = carry_forward_vendor_rows(first, refetch)
+    assert second[NEW_YEAR_MISSING_KEY] == [{"year": "2026", "first_fetched_at": NEW_AT}]
+
+    refetch["income_statement"]["2026"]["Diluted EPS"] = 0.2
+    third = carry_forward_vendor_rows(second, refetch)
+    assert NEW_YEAR_MISSING_KEY not in third
+    assert vendor_row_status(third) == "vendor"
+
+
+def test_year_already_on_file_without_rows_is_not_marked_new():
+    existing = _old_payload()
+    existing["income_statement"]["2026"] = {"Total Revenue": 119}
+    merged = carry_forward_vendor_rows(existing, _new_payload())
+    assert NEW_YEAR_MISSING_KEY not in merged
+    assert vendor_row_status(merged) == "missing_after_history"
+    assert NEW_YEAR_MISSING_KEY not in carry_forward_vendor_rows(None, _new_payload())
 
 
 def test_carry_forward_without_previous_file_or_rows_adds_nothing():
@@ -242,6 +268,7 @@ def test_vendor_row_status_classes():
     assert vendor_row_status(_old_payload()) == "vendor"
     carried = carry_forward_vendor_rows(_old_payload(), _new_payload())
     carried["income_statement"].pop("2026")
+    carried.pop(NEW_YEAR_MISSING_KEY)
     assert vendor_row_status(carried) == "carried_forward"
     assert vendor_row_status(_new_payload()) == "missing_after_history"
     assert vendor_row_status({"income_statement": {"2025": {"Total Revenue": 1}}}) == (
@@ -259,9 +286,11 @@ def _write(root: Path, ticker: str, payload: dict) -> None:
 def test_ops_finding_info_when_only_carried_and_warn_when_new_year_missing(tmp_path: Path):
     carried = carry_forward_vendor_rows(_old_payload(), _new_payload())
     carried["income_statement"].pop("2026")
+    carried.pop(NEW_YEAR_MISSING_KEY)
     _write(tmp_path, "AAPL", _old_payload())
     _write(tmp_path, "HBR.L", carried)
     _write(tmp_path, "TRUST.L", {"income_statement": {"2025": {"Total Revenue": 1}}})
+    _write(tmp_path, "AUTO.L", _new_payload())
 
     findings = check_vendor_per_share_rows(data_dir=tmp_path)
     assert len(findings) == 1
@@ -269,11 +298,12 @@ def test_ops_finding_info_when_only_carried_and_warn_when_new_year_missing(tmp_p
     assert findings[0].severity == "info"
     assert findings[0].auto_fixable is False
     assert "carried-forward rows only on 1 (HBR.L)" in findings[0].summary
+    assert "earlier years with them): 1;" in findings[0].summary
 
-    _write(tmp_path, "TSCO.L", _new_payload())
+    _write(tmp_path, "TSCO.L", carry_forward_vendor_rows(_old_payload(), _new_payload()))
     findings = check_vendor_per_share_rows(data_dir=tmp_path)
     assert findings[0].severity == "warn"
-    assert "(TSCO.L)" in findings[0].summary
+    assert "without them on 1 (TSCO.L)" in findings[0].summary
 
 
 def test_ops_finding_silent_when_all_vendor():
