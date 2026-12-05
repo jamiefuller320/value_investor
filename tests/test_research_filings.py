@@ -7756,6 +7756,35 @@ def test_validate_ir_allowlist_sec_alias_title_gate_una_as_eng_20261120_03():
     assert valid, reason
 
 
+def test_unilever_pdf_fetch_sends_pdf_accept_eng_20261204_01():
+    """eng-20261204-01: UNA.AS unilever.com PDFs 403 without Accept: application/pdf."""
+    import urllib.error
+
+    from value_investor.research.filings import _http_get, _ir_allowlist_fetch_headers
+
+    q2 = "https://www.unilever.com/files/ir-q2-2025-full-announcement.pdf"
+    annual = "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf"
+    q4 = "https://www.unilever.com/files/ir-q4-2025-full-announcement.pdf"
+    for url in (q2, annual, q4):
+        assert _ir_allowlist_fetch_headers(url)["Accept"] == "application/pdf,*/*"
+    assert "Accept" not in _ir_allowlist_fetch_headers(
+        "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+    )
+    assert "Accept" not in _ir_allowlist_fetch_headers("https://www.unilever.com/investors/")
+
+    seen: dict[str, str | None] = {}
+
+    def _capture(request, timeout=30):
+        seen["accept"] = request.get_header("Accept")
+        raise urllib.error.URLError("stop")
+
+    with patch("urllib.request.urlopen", side_effect=_capture):
+        with pytest.raises(urllib.error.URLError):
+            _http_get(q2)
+
+    assert seen["accept"] == "application/pdf,*/*"
+
+
 def test_ir_allowlist_unfetchable_may_retry_sec_una_as_eng_20261120_03():
     """eng-20261120-03: stale SEC unfetchable flags on UNA.AS allowlist rows must retry."""
     from value_investor.research.filings import (
