@@ -1,75 +1,78 @@
 {
-  "run_at": "2026-11-18T21:36:40.093143+00:00",
+  "run_at": "2026-12-06T17:20:19.580826+00:00",
   "market_id": "dax",
   "targets": [
-    "VOW3.DE"
+    "BNR.DE"
   ],
   "target_details": [
     {
-      "ticker": "VOW3.DE",
-      "priority_score": 5.3779,
-      "filings_total": 2,
-      "filings_with_body": 2,
-      "indexed_without_body": 0,
-      "reason": "thin_bodies"
+      "ticker": "BNR.DE",
+      "priority_score": 15.056299999999998,
+      "filings_total": 27,
+      "filings_with_body": 25,
+      "indexed_without_body": 2,
+      "reason": "indexed_without_body"
     }
   ],
   "results": [
     {
-      "ticker": "VOW3.DE",
-      "reason": "thin_bodies",
+      "ticker": "BNR.DE",
+      "reason": "indexed_without_body",
       "before": {
-        "filings_total": 2,
-        "filings_with_body": 2,
-        "indexed_without_body": 0
+        "filings_total": 27,
+        "filings_with_body": 25,
+        "indexed_without_body": 2
       },
       "after": {
-        "filings_total": 3,
-        "filings_with_body": 3,
-        "indexed_without_body": 0
+        "filings_total": 27,
+        "filings_with_body": 25,
+        "indexed_without_body": 2
       },
-      "improved": true,
+      "improved": false,
       "regime": "euro_filings",
       "filings_summary": {
-        "total": 3,
-        "annual": 2,
-        "interim": 1,
+        "total": 27,
+        "annual": 9,
+        "interim": 14,
         "trading_update": 0,
-        "other": 0,
-        "with_body": 3,
+        "other": 4,
+        "with_body": 25,
         "period_coverage": {
           "annual": {
-            "total": 2,
-            "with_body": 2
+            "total": 9,
+            "with_body": 9
           },
           "interim": {
-            "total": 1,
-            "with_body": 1
+            "total": 14,
+            "with_body": 12
           },
           "trading_update": {
             "total": 0,
             "with_body": 0
           },
           "other": {
-            "total": 0,
-            "with_body": 0
+            "total": 4,
+            "with_body": 4
           }
         }
       },
       "ticker_budget_hit": false,
+      "hang_stop": null,
       "ir_exhausted": false,
       "ir_refetch": {
         "attempted": 0,
         "fetched": 0,
         "failed": 0,
-        "with_body_before": 3,
-        "with_body_after": 3,
+        "with_body_before": 25,
+        "with_body_after": 25,
         "investegate_fallbacks": 0,
         "skipped_unfetchable": 0,
         "retry_cleared": 0,
         "deadline_hit": false,
         "merge": {
           "added": 0,
+          "migrated_urls": 0,
+          "url_deduped": 0,
           "total_allowlist": 2,
           "note": "merge_ir_allowlist_filings"
         },
@@ -79,22 +82,20 @@
       }
     }
   ],
-  "improved": [
-    "VOW3.DE"
-  ],
+  "improved": [],
   "errors": [],
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-11-18T21:35:55.700654+00:00",
+    "snapshot_at": "2026-12-06T17:16:51.940326+00:00",
     "market_id": "dax",
-    "buy_tier_count": 8,
+    "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 4,
-    "indexed_without_body": 0,
+    "indexed_without_body": 2,
     "bodies_min": 1,
-    "bodies_median": 2.0,
+    "bodies_median": 3,
     "bodies_max": 50,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
@@ -102,12 +103,16 @@
     "zero_body_tickers": [],
     "thin_body_tickers": [
       "DTE.DE",
-      "DTG.DE",
       "BAS.DE",
+      "DTG.DE",
       "HEN3.DE"
     ],
-    "indexed_without_body_tickers": [],
-    "indexed_without_body_by_ticker": {},
+    "indexed_without_body_tickers": [
+      "BNR.DE"
+    ],
+    "indexed_without_body_by_ticker": {
+      "BNR.DE": 2
+    },
     "parked_tickers": [
       "BAS.DE",
       "DTE.DE",
@@ -117,20 +122,22 @@
     "parked_count": 4,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 0,
-    "effective_indexed_without_body_tickers": [],
-    "ingest_exhausted": true
+    "effective_indexed_without_body": 2,
+    "effective_indexed_without_body_tickers": [
+      "BNR.DE"
+    ],
+    "ingest_exhausted": false
   },
   "health_after": {
-    "snapshot_at": "2026-11-18T21:36:33.542582+00:00",
+    "snapshot_at": "2026-12-06T17:17:26.462026+00:00",
     "market_id": "dax",
-    "buy_tier_count": 8,
+    "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 4,
-    "indexed_without_body": 0,
+    "indexed_without_body": 2,
     "bodies_min": 1,
-    "bodies_median": 2.0,
+    "bodies_median": 3,
     "bodies_max": 50,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
@@ -138,19 +145,24 @@
     "zero_body_tickers": [],
     "thin_body_tickers": [
       "DTE.DE",
-      "DTG.DE",
       "BAS.DE",
+      "DTG.DE",
       "HEN3.DE"
     ],
-    "indexed_without_body_tickers": [],
-    "indexed_without_body_by_ticker": {},
+    "indexed_without_body_tickers": [
+      "BNR.DE"
+    ],
+    "indexed_without_body_by_ticker": {
+      "BNR.DE": 2
+    },
     "parked_tickers": [
       "BAS.DE",
+      "BNR.DE",
       "DTE.DE",
       "DTG.DE",
       "HEN3.DE"
     ],
-    "parked_count": 4,
+    "parked_count": 5,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
     "effective_indexed_without_body": 0,
@@ -163,78 +175,112 @@
   "recorded_gap_closure": false,
   "gap_closure_compiled": false,
   "gap_closure_compile": {},
-  "discovery_scan": {
-    "scanned": 8,
-    "hits": 7,
-    "new_rows_total": 0,
-    "curiosity_total": 8,
-    "errors": 0,
-    "prioritization_weights": {
-      "new_index_rows": 8.0,
-      "new_index_row_cap": 10.0,
-      "unknown_source": 4.0,
-      "unknown_host": 2.0,
-      "strong_buy": 1.0
-    },
-    "forced_by_critical_path": false,
-    "max_runtime_seconds": 900.0,
-    "prefer_tickers": [
-      "DTE.DE",
-      "DTG.DE",
-      "BAS.DE",
-      "HEN3.DE"
-    ],
-    "runtime_cutoff": false
-  },
+  "discovery_scan": null,
   "maintenance_mode": true,
   "parity_handoff": null,
   "parallel_sprint_handoff": {
-    "skipped": true,
-    "reason": "not_parallel_sprint_market",
-    "market_id": "dax"
+    "advanced": true,
+    "parallel_stream": 2,
+    "from_market": "dax",
+    "to_market": null,
+    "stream_markets_after": [],
+    "parity_event": {
+      "recorded": false,
+      "reason": "ingest_exhausted_leftover_gaps",
+      "market_id": "dax",
+      "ingest_exhausted": true,
+      "exhausted_maintenance_recorded": true,
+      "parked_tickers": [
+        "BAS.DE",
+        "BNR.DE",
+        "DTE.DE",
+        "DTG.DE",
+        "HEN3.DE"
+      ],
+      "learning_admitted_changed": false,
+      "learning_admitted": true
+    },
+    "screen_refresh": null,
+    "at": "2026-12-06T17:17:56.655056+00:00",
+    "ingest_parity_recorded": false,
+    "gap_market_id": "dax",
+    "window_days": 2,
+    "gaps_before": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 4,
+      "indexed_without_body": 2,
+      "filing_gaps": 0
+    },
+    "gaps_after": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 4,
+      "indexed_without_body": 2,
+      "filing_gaps": 0
+    },
+    "gap_delta": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 0,
+      "indexed_without_body": 0,
+      "filing_gaps": 0
+    }
   },
   "critical_path": {
     "market_id": "dax",
-    "assessed_at": "2026-11-18T21:35:56.244577+00:00",
+    "assessed_at": "2026-12-06T17:16:52.810103+00:00",
     "unmeasured": [],
     "zero_body": [],
-    "indexed_without_body": [],
+    "indexed_without_body": [
+      {
+        "ticker": "BNR.DE",
+        "indexed_without_body": 2,
+        "filings_total": 27,
+        "filings_with_body": 25
+      }
+    ],
     "thin_need_discovery": [
       "DTE.DE",
-      "DTG.DE",
       "BAS.DE",
+      "DTG.DE",
       "HEN3.DE"
     ],
     "thin_need_bodies": [],
-    "primary_blocker": "thin_need_discovery",
+    "primary_blocker": "indexed_without_body",
     "force_discovery_scan": true,
-    "auto_pin_tickers": [],
+    "auto_pin_tickers": [
+      "BNR.DE"
+    ],
     "recommended_actions": [
+      "Prefer indexed-without-body body refetch (1 tickers, top: BNR.DE(2))",
       "Discovery/IR seed for 4 thin ticker(s) that already have bodies for every indexed filing",
       "Run listing-only discovery_scan before deepen"
     ],
     "gap_counts": {
       "unmeasured": 0,
       "zero_body": 0,
-      "indexed_without_body_tickers": 0,
-      "indexed_without_body_rows": 0,
+      "indexed_without_body_tickers": 1,
+      "indexed_without_body_rows": 2,
       "thin_need_discovery": 4,
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 36.74941444599999,
-  "budget_seconds": 3600.0,
-  "leftover_seconds": 3563.250585554,
+  "used_seconds": 32.89065893299994,
+  "budget_seconds": 4693.60759305954,
+  "leftover_seconds": 4660.71693412654,
   "blocker_ticker": null,
-  "per_ticker_max_seconds": 320.0,
-  "pin_tickers": [],
+  "per_ticker_max_seconds": null,
+  "pin_tickers": [
+    "BNR.DE"
+  ],
   "ingest_deviations": null,
   "exhaustion": {
     "schema_version": 1,
     "market_id": "dax",
-    "updated_at": "2026-11-18T21:36:33.554991+00:00",
+    "updated_at": "2026-12-06T17:17:26.478136+00:00",
     "exhausted": true,
-    "complete_zero_improve_runs": 0,
+    "complete_zero_improve_runs": 2,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -284,14 +330,27 @@
         "indexed_without_body": 0,
         "thin": true,
         "source_surface": "euro_filings+ir_allowlist_direct"
+      },
+      {
+        "ticker": "BNR.DE",
+        "reason": "unfetchable_iwb",
+        "revisit_when": "New 10-K/10-Q (or equivalent statutory report) is indexed, or an IR allowlist body lands for the leftover rows",
+        "parked_at": "2026-12-06T17:17:26.478136+00:00",
+        "park_via": "straggler_soft_park",
+        "filings_total": 27,
+        "filings_with_body": 25,
+        "indexed_without_body": 2,
+        "thin": false,
+        "source_surface": "euro_filings+ir_allowlist_direct"
       }
     ],
     "note": "Leftover thin / indexed-without-body names parked after complete 0-improve sprints, or via straggler soft-park when a few leftovers starve the market-wide streak while peers still improve. Unmeasured and zero-body names are never parked.",
     "straggler_max_leftovers": 3,
     "straggler_zero_runs": 2,
-    "had_complete_targets": false,
+    "had_complete_targets": true,
     "leftover_tickers": [
       "BAS.DE",
+      "BNR.DE",
       "DTE.DE",
       "DTG.DE",
       "HEN3.DE"
@@ -334,16 +393,17 @@
   "parked_hunter_compile": {
     "compiled_count": 0,
     "reason": "no parked leftover tickers remaining for hunter",
-    "tried_count": 73,
-    "candidate_count": 53,
+    "tried_count": 77,
+    "candidate_count": 65,
     "skipped_resolved_tickers": [
       "ACKB.BR",
       "APAM.AS",
       "BAS.DE",
       "DQ7A.IR",
-      "EVN.VI",
       "UCB.BR",
       "ESSITY-B.ST",
+      "IFX.DE",
+      "UNA.AS",
       "LMT",
       "APTV",
       "BXP",
@@ -352,11 +412,15 @@
       "FOXT.L",
       "APTD.L",
       "DFS.L",
+      "ULTP.L",
+      "REC.L",
       "SU.TO",
-      "NTR.TO",
       "GIB-A.TO",
       "MFC.TO",
+      "CNQ.TO",
+      "NTR.TO",
       "BAS.DE",
+      "IFX.DE",
       "PDD",
       "BAS.DE",
       "DTE.DE",
@@ -369,8 +433,10 @@
       "0288.HK",
       "0883.HK",
       "2331.HK",
+      "5E2.SI",
       "EVN.VI"
     ],
     "wait_behind_task_id": ""
-  }
+  },
+  "not_on_t212_skipped": []
 }
