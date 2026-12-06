@@ -196,6 +196,11 @@ FCF_MAJORITY_AGREE_THRESHOLD = 0.25
 FCF_SIGN_DIVERGENCE_MIN_ABS = 50_000_000.0
 EARNINGS_GROWTH_BPS_DIVERGENCE_THRESHOLD = 0.03
 FCF_YIELD_MODEL_ID = "fcf_yield"
+FCF_YIELD_DEPENDENT_MODEL_IDS = (
+    FCF_YIELD_MODEL_ID,
+    "composite_value",
+    "quality_value",
+)
 HIGH_DIVIDEND_MODEL_ID = "high_dividend"
 DIVIDEND_GROWTH_MODEL_ID = "dividend_growth"
 DIVIDEND_FCF_BASIS_SUPPRESS_MODEL_IDS = (
@@ -2263,7 +2268,11 @@ def suppress_fcf_yield_passes(
     *,
     output_dir: Path | None = None,
 ) -> pd.DataFrame:
-    """Flip FCF Yield passes to fail when divergence exceeds company filing tolerance."""
+    """Fail-closed FCF-yield-dependent screens when FCF basis reconciliation diverges.
+
+    Suppresses ``fcf_yield``, ``composite_value``, and ``quality_value`` when filing-aligned
+    FCF disagrees materially with screen TTM (or broader basis predicates fire).
+    """
     if model_results.empty or universe.empty:
         return model_results
 
@@ -2297,17 +2306,19 @@ def suppress_fcf_yield_passes(
 
         mask = (
             (out["ticker"] == ticker)
-            & (out["model_id"] == FCF_YIELD_MODEL_ID)
+            & (out["model_id"].isin(FCF_YIELD_DEPENDENT_MODEL_IDS))
             & (out["passed"] == True)  # noqa: E712
         )
         if not mask.any():
             continue
         out.loc[mask, "passed"] = False
-        failure_message = (
-            "FCF yield suppressed: screen FCF implies unit/FX error vs filing-scale cash flow"
-            if unit_fx_error
-            else "FCF yield suppressed: canonical basis diverges from company filing definition"
-        )
+        if unit_fx_error:
+            failure_message = "FCF basis reconciliation: screen FCF implies unit/FX error vs filing-scale cash flow"
+        else:
+            failure_message = (
+                "FCF basis reconciliation: filing-aligned FCF diverges from screen TTM "
+                "(yield-dependent screen capped)"
+            )
         for index in out.index[mask]:
             out.at[index, "failed_criteria"] = _append_failed_criterion(
                 out.at[index, "failed_criteria"],
