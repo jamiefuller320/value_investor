@@ -18614,6 +18614,22 @@
       "status": "open",
       "source": "memo comparison judge JSON repair (cursor/judge-json-repair-5ced)",
       "added_at": "2026-12-05T17:26:40+00:00"
+    },
+    {
+      "id": "L742",
+      "category": "later",
+      "section": "research",
+      "title": "Fetch relay for IR hosts that block cloud IPs",
+      "summary": "Some IR hosts (www.emarketstorage.it, KPN's q4cdn tenant, ir.kpn.com) refuse every datacenter IP, so GitHub runners cannot fetch them at all. A small relay from a non-datacenter IP (or a manual upload path) would recover those bodies; today ingest skips them via docs/data/source_host_health.json and relies on alternative sources.",
+      "revisit_when": "A host in source_host_health.json stays blocked for 90+ days on a holding or buy-tier name that has no alternative source (ESEF/XBRL, Companies House, SEC)",
+      "tags": [
+        "ingest",
+        "ir-allowlist",
+        "source-host-health"
+      ],
+      "status": "open",
+      "source": "blocked source hosts (cursor/blocked-source-hosts-5ced)",
+      "added_at": "2026-12-05T17:38:56+00:00"
     }
   ],
   "fragments": [

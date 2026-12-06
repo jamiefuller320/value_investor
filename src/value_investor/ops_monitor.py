@@ -4156,6 +4156,58 @@ def check_sec_companyfacts_coverage(
     ]
 
 
+def check_source_host_health(
+    *,
+    data_dir: Path | None = None,
+    registry_path: Path | None = None,
+    fetch_status: Any = None,
+    now: datetime | None = None,
+) -> list[OpsFinding]:
+    """Observe-only: hosts that refuse cloud fetches host-wide (HTTP 401/403/451).
+
+    Probes each suspect or blocked host in ``docs/data/source_host_health.json``
+    (root plus one allowlisted URL), confirms or clears it, writes the registry,
+    and warns with the blocked hosts, affected tickers, whether any is a holding or
+    buy-tier name, the alternative source, and days blocked. No ingest or rememo
+    (``auto_fixable=False``). See docs/ops/source-host-health.md.
+    """
+    from value_investor.research import source_host_health as shh
+    from value_investor.research.filings import load_ir_url_allowlist
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        allowlist = load_ir_url_allowlist()
+        registry = shh.probe_registry(
+            allowlist=allowlist,
+            fetch_status=fetch_status or shh.probe_status,
+            now=now,
+            path=registry_path,
+        )
+        rows = shh.ops_findings(
+            registry, allowlist=allowlist, tiers=shh.investment_tiers(root), now=now
+        )
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="ingest",
+                title=shh.TITLE_FAILED,
+                summary=str(exc)[:500],
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=False,
+        )
+        for row in rows
+    ]
+
+
 def check_annual_eps_sources(*, data_dir: Path | None = None) -> list[OpsFinding]:
     """Observe-only: latest-year annual EPS source on FTSE + ESEF holdings and buy tier.
 
@@ -5878,6 +5930,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_entry_revisit_review_queue))
     findings.extend(_guarded_check(check_vendor_per_share_rows))
     findings.extend(_guarded_check(check_annual_eps_sources))
+    findings.extend(_guarded_check(check_source_host_health))
     findings.extend(_guarded_check(check_operating_decline_gate))
     findings.extend(_guarded_check(check_sector_headwind_gate))
     findings.extend(_guarded_check(check_strategy_book_memo_job))

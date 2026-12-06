@@ -37,6 +37,7 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+from value_investor.research import source_host_health
 from value_investor.research.amf_direct import amf_eligible, fetch_filings_amf_direct
 from value_investor.research.belgium_official import fetch_filings_belgium_official
 from value_investor.research.cision_direct import cision_eligible, fetch_filings_cision_direct
@@ -5978,8 +5979,16 @@ def fetch_filing_body(url: str | None, *, allow_sec_exhibits: bool = True) -> st
         headers["User-Agent"] = _sec_user_agent()
     elif "investegate.co.uk" in url or _is_lse_rns_url(url):
         headers["User-Agent"] = _INVESTEGATE_USER_AGENT
+    blocked = source_host_health.skip_reason(url)
+    if blocked:
+        logger.info("Filing body fetch skipped for %s: %s", url, blocked)
+        return None
     try:
         raw = _http_get(url, headers=headers, timeout=60)
+    except urllib.error.HTTPError as exc:
+        source_host_health.observe_block(url, exc.code)
+        logger.debug("Filing body fetch failed for %s: HTTP %s", url, exc.code)
+        return None
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         logger.debug("Filing body fetch failed for %s: %s", url, exc)
         return None
@@ -7487,7 +7496,8 @@ def refetch_ir_allowlist_filing_bodies(
             fetch_source: str | None = None
             row_url = str(item.get("url") or "")
             row_id = str(item.get("id") or "")
-            for attempt in range(max_retries + 1):
+            host_block = source_host_health.blocked_entry(row_url)
+            for attempt in range(0 if host_block else max_retries + 1):
                 if deadline_reached(deadline_monotonic):
                     deadline_hit = True
                     break
@@ -7539,7 +7549,19 @@ def refetch_ir_allowlist_filing_bodies(
                         attempt + 1,
                         max_retries + 1,
                     )
-            if not body and deadline_hit:
+            if host_block:
+                # Host-wide refusal: other sources carry the name; the row stays fetchable
+                # so it is retried once the daily probe clears the host.
+                retry_log.append(
+                    {
+                        "filing_id": row_id,
+                        "url": row_url,
+                        "attempt": 0,
+                        "outcome": "host_blocked",
+                        "source": host_block["key"],
+                    }
+                )
+            elif not body and deadline_hit:
                 retry_log.append(
                     {
                         "filing_id": row_id,
