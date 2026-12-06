@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:16:59.209649+00:00",
-  "occasion_count": 442,
+  "updated_at": "2026-12-06T23:55:09.331630+00:00",
+  "occasion_count": 443,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8034,6 +8034,25 @@
       "failed_check_names": [],
       "notes": "CI never started on 3fb18c1a8ff. Resolve the four content conflicts, then wait for the full CI suite before merge. Do not start L702.",
       "details": {}
+    },
+    {
+      "id": "prf-20261206-002",
+      "recorded_at": "2026-12-06T23:55:09.331630+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "CI test (1) failed: pound-cap test still expects 249 computable names, the screen now has 248",
+      "pr_number": 1543,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": "Only shard test (1) failed on d68b69f (validate and shards 0, 2, 3 passed). tests/test_ftse_pound_cap.py assert len(computable)==249 got 248. origin/main already pins 248 after SPI.L left the FTSE 350 screen. Merge main; do not start L702.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8283,7 +8302,7 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 233
+        "count": 234
       },
       {
         "kind": "merge_conflict",
@@ -8297,7 +8316,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 436
+        "count": 437
       },
       {
         "source": "traffic_controller",
