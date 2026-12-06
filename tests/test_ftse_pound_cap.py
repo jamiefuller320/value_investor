@@ -32,8 +32,7 @@ def test_ftse350_pound_caps_cover_priced_names():
     missing = [row for row in rows if row.cap_gbp is None]
     by_ticker = {row.ticker: row for row in rows}
 
-    # Stored 11 Oct prices currently price 248 names. The old pin of 249
-    # was already stale on main (library ingest does not restore the missing cap).
+    # SPI.L left the FTSE 350 screen; IGET.L joined with no stored price or cap.
     assert len(computable) == 248
     assert len(missing) == 102
 
