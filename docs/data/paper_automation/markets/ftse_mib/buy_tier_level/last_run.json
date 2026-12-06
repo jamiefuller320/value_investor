@@ -1,15 +1,93 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-04T07:33:42.764834+00:00",
+    "local_time": "2026-12-06T07:13:08.230904+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-04T08:00:00+00:00",
-    "settle_at": "2026-12-04T09:15:00+00:00",
+    "market_open_at": "2026-12-06T08:00:00+00:00",
+    "settle_at": "2026-12-06T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "8c08ef98-fe87-4205-a1e5-35963fa38ded",
+      "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+      "acted_at": "2026-12-06T07:13:08.230904+00:00",
+      "ticker": "LTMC.MI",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 8.153464,
+      "price": 27.94,
+      "gross": 227.81,
+      "cost": 0.4,
+      "net_cash": 227.41,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Lottomatica Group S.p.A.",
+      "avg_cost_at_exit": 26.9924,
+      "position_closed": true
+    },
+    {
+      "id": "d413d066-de2d-4a49-bdd5-31ca87a487d3",
+      "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+      "acted_at": "2026-12-06T07:13:08.230904+00:00",
+      "ticker": "ENI.MI",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 2.194033,
+      "price": 24.79,
+      "gross": 54.39,
+      "cost": 0.1,
+      "net_cash": -54.49,
+      "note": "Automated buy",
+      "name": "Eni S.p.A."
+    },
+    {
+      "id": "f0d83fa0-86a4-4019-b11c-d34bdebf1039",
+      "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+      "acted_at": "2026-12-06T07:13:08.230904+00:00",
+      "ticker": "MONC.MI",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 1.557664,
+      "price": 39.54,
+      "gross": 61.59,
+      "cost": 0.11,
+      "net_cash": -61.7,
+      "note": "Automated buy",
+      "name": "Moncler S.p.A."
+    },
+    {
+      "id": "67b0241e-6f5b-4c7e-ab03-c05673578dc6",
+      "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+      "acted_at": "2026-12-06T07:13:08.230904+00:00",
+      "ticker": "IG.MI",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 5.763849,
+      "price": 9.332,
+      "gross": 53.79,
+      "cost": 0.09,
+      "net_cash": -53.88,
+      "note": "Automated buy",
+      "name": "Italgas S.p.A."
+    },
+    {
+      "id": "20fbafaf-4988-4e9c-962e-a4864d98d2ad",
+      "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+      "acted_at": "2026-12-06T07:13:08.230904+00:00",
+      "ticker": "BZU.MI",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 1.269539,
+      "price": 45.09,
+      "gross": 57.24,
+      "cost": 0.1,
+      "net_cash": -57.34,
+      "note": "Automated buy",
+      "name": "Buzzi S.p.A."
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +101,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1094.63,
-    "cash": 0.0,
+    "nav": 1101.15,
+    "cash": -0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,100 +114,86 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 273.56,
+    "target_sleeve_value": 275.29,
     "targets": [
       {
         "ticker": "ENI.MI",
         "name": "Eni S.p.A.",
         "signal": "strong_buy",
         "conviction_score": 0.7917000000000001,
-        "price": 25.01
+        "price": 24.79
       },
       {
         "ticker": "MONC.MI",
         "name": "Moncler S.p.A.",
         "signal": "strong_buy",
-        "conviction_score": 0.6980000000000001,
-        "price": 39.59
+        "conviction_score": 0.648,
+        "price": 39.54
       },
       {
         "ticker": "IG.MI",
         "name": "Italgas S.p.A.",
         "signal": "buy",
-        "conviction_score": 0.518,
-        "price": 9.242
+        "conviction_score": 0.4947,
+        "price": 9.332
       },
       {
         "ticker": "BZU.MI",
         "name": "Buzzi S.p.A.",
         "signal": "buy",
-        "conviction_score": 0.4321,
-        "price": 45.04
+        "conviction_score": 0.4346,
+        "price": 45.09
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "LTMC.MI",
-        "name": "Lottomatica Group S.p.A.",
-        "reason": "No longer in the top conviction target set",
-        "shares": 8.153464,
-        "price": 27.06,
-        "value": 220.63
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
+    "anticipated_buys": [],
+    "anticipated_holds": [
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "ENI.MI",
         "name": "Eni S.p.A.",
-        "reason": "Top-up to equal weight",
-        "value": 50.7,
-        "price": 25.01,
-        "target_value": 273.56,
+        "reason": "Already near equal-weight target",
+        "value": 275.29,
+        "target_value": 275.29,
         "conviction_score": 0.7917000000000001,
         "signal": "strong_buy"
       },
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "MONC.MI",
         "name": "Moncler S.p.A.",
-        "reason": "Top-up to equal weight",
-        "value": 59.6,
-        "price": 39.59,
-        "target_value": 273.56,
-        "conviction_score": 0.6980000000000001,
+        "reason": "Already near equal-weight target",
+        "value": 275.28,
+        "target_value": 275.29,
+        "conviction_score": 0.648,
         "signal": "strong_buy"
       },
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "IG.MI",
         "name": "Italgas S.p.A.",
-        "reason": "Top-up to equal weight",
-        "value": 54.19,
-        "price": 9.242,
-        "target_value": 273.56,
-        "conviction_score": 0.518,
+        "reason": "Already near equal-weight target",
+        "value": 275.29,
+        "target_value": 275.29,
+        "conviction_score": 0.4947,
         "signal": "buy"
       },
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "BZU.MI",
         "name": "Buzzi S.p.A.",
-        "reason": "Top-up to equal weight",
-        "value": 55.76,
-        "price": 45.04,
-        "target_value": 273.56,
-        "conviction_score": 0.4321,
+        "reason": "Already near equal-weight target",
+        "value": 275.29,
+        "target_value": 275.29,
+        "conviction_score": 0.4346,
         "signal": "buy"
       }
     ],
-    "anticipated_holds": [],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 4 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 4 buy(s)."
+    "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 4 near-target holding(s)."
   },
   "alerts": [
     {
@@ -138,7 +202,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 25.01,
+      "mark": 24.79,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -149,7 +213,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 45.04,
+      "mark": 45.09,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -158,9 +222,9 @@
       "ticker": "MONC.MI",
       "name": "Moncler S.p.A.",
       "source": "paper",
-      "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still strong_buy",
-      "mark": 39.59,
+      "severity": "watch",
+      "message": "Underwater \u2014 re-check hypothesis: research verdict neutral; still strong_buy",
+      "mark": 39.54,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -171,18 +235,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 9.242,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "neutral"
-    },
-    {
-      "ticker": "LTMC.MI",
-      "name": "Lottomatica Group S.p.A.",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Screen signal is now hold",
-      "mark": 27.06,
+      "mark": 9.332,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -203,14 +256,14 @@
       "id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
       "created_at": "2026-09-28T07:31:07.603820+00:00"
     },
-    "cash": 0.0,
+    "cash": -0.0,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
       "ENI.MI": {
         "ticker": "ENI.MI",
-        "shares": 8.910932,
-        "avg_cost": 25.3418,
+        "shares": 11.104965,
+        "avg_cost": 25.2328,
         "name": "Eni S.p.A.",
         "sector": "Energy",
         "currency": "EUR",
@@ -220,8 +273,8 @@
       },
       "BZU.MI": {
         "ticker": "BZU.MI",
-        "shares": 4.835742,
-        "avg_cost": 41.0171,
+        "shares": 6.105281,
+        "avg_cost": 41.864,
         "name": "Buzzi S.p.A.",
         "sector": "Basic Materials",
         "currency": "EUR",
@@ -231,8 +284,8 @@
       },
       "MONC.MI": {
         "ticker": "MONC.MI",
-        "shares": 5.404387,
-        "avg_cost": 42.3451,
+        "shares": 6.962051,
+        "avg_cost": 41.7175,
         "name": "Moncler S.p.A.",
         "sector": "Consumer Cyclical",
         "currency": "EUR",
@@ -242,25 +295,14 @@
       },
       "IG.MI": {
         "ticker": "IG.MI",
-        "shares": 23.73606,
-        "avg_cost": 9.0756,
+        "shares": 29.499909,
+        "avg_cost": 9.1257,
         "name": "Italgas S.p.A.",
         "sector": "Utilities",
         "currency": "EUR",
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-01T07:13:05.585203+00:00"
-      },
-      "LTMC.MI": {
-        "ticker": "LTMC.MI",
-        "shares": 8.153464,
-        "avg_cost": 26.9924,
-        "name": "Lottomatica Group S.p.A.",
-        "sector": "Consumer Cyclical",
-        "currency": "EUR",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-11-18T14:17:25.995759+00:00"
       }
     },
     "trades": [
@@ -1819,6 +1861,83 @@
         "net_cash": -32.37,
         "note": "Automated buy",
         "name": "Buzzi S.p.A."
+      },
+      {
+        "id": "8c08ef98-fe87-4205-a1e5-35963fa38ded",
+        "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+        "acted_at": "2026-12-06T07:13:08.230904+00:00",
+        "ticker": "LTMC.MI",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 8.153464,
+        "price": 27.94,
+        "gross": 227.81,
+        "cost": 0.4,
+        "net_cash": 227.41,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Lottomatica Group S.p.A.",
+        "avg_cost_at_exit": 26.9924,
+        "position_closed": true
+      },
+      {
+        "id": "d413d066-de2d-4a49-bdd5-31ca87a487d3",
+        "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+        "acted_at": "2026-12-06T07:13:08.230904+00:00",
+        "ticker": "ENI.MI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 2.194033,
+        "price": 24.79,
+        "gross": 54.39,
+        "cost": 0.1,
+        "net_cash": -54.49,
+        "note": "Automated buy",
+        "name": "Eni S.p.A."
+      },
+      {
+        "id": "f0d83fa0-86a4-4019-b11c-d34bdebf1039",
+        "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+        "acted_at": "2026-12-06T07:13:08.230904+00:00",
+        "ticker": "MONC.MI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.557664,
+        "price": 39.54,
+        "gross": 61.59,
+        "cost": 0.11,
+        "net_cash": -61.7,
+        "note": "Automated buy",
+        "name": "Moncler S.p.A."
+      },
+      {
+        "id": "67b0241e-6f5b-4c7e-ab03-c05673578dc6",
+        "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+        "acted_at": "2026-12-06T07:13:08.230904+00:00",
+        "ticker": "IG.MI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 5.763849,
+        "price": 9.332,
+        "gross": 53.79,
+        "cost": 0.09,
+        "net_cash": -53.88,
+        "note": "Automated buy",
+        "name": "Italgas S.p.A."
+      },
+      {
+        "id": "20fbafaf-4988-4e9c-962e-a4864d98d2ad",
+        "fund_id": "a187fed1-ecd1-4d67-8b84-0a45ed945b56",
+        "acted_at": "2026-12-06T07:13:08.230904+00:00",
+        "ticker": "BZU.MI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.269539,
+        "price": 45.09,
+        "gross": 57.24,
+        "cost": 0.1,
+        "net_cash": -57.34,
+        "note": "Automated buy",
+        "name": "Buzzi S.p.A."
       }
     ],
     "equity_curve": [
@@ -2865,26 +2984,43 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-06T07:13:08.230904+00:00",
+        "portfolio_value": 918.26,
+        "cash": -0.0,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83391
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-04T07:33:42.764834+00:00",
+    "last_mark_at": "2026-12-06T07:13:08.230904+00:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "LTMC.MI": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (5 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "ftse_mib",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-04T07:33:42.781425+00:00",
+    "generated_at": "2026-12-06T07:13:08.298638+00:00",
     "observe_only": true,
-    "open_count": 13,
+    "open_count": 14,
     "closed_count": 0,
     "by_exit_kind": {
       "grace": {
@@ -2955,13 +3091,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-04T07:33:42.782600+00:00",
+    "generated_at": "2026-12-06T07:13:08.300704+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3015,36 +3151,36 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 13,
+      "hold_closed_count": 14,
       "swap_closed_count": 0,
       "hold_with_data_quality_count": 14,
       "gaps": [
-        "hold_recovery closed episodes=13 (target >=15)",
+        "hold_recovery closed episodes=14 (target >=15)",
         "swap_rotation closed rotations=0 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 5,
+        "count": 4,
         "recovered_to_breakeven": 4,
         "close_reasons": {
-          "open": 5
+          "open": 4
         }
       },
       "closed": {
-        "count": 13,
-        "recovered_to_breakeven": 13,
+        "count": 14,
+        "recovered_to_breakeven": 14,
         "close_reasons": {
-          "sold_while_recovered": 13
+          "sold_while_recovered": 14
         }
       }
     },
     "swap_rotation": {
       "open": {
-        "count": 18,
+        "count": 19,
         "verdicts": {
-          "open": 18
+          "open": 19
         }
       },
       "closed": {
@@ -3054,11 +3190,11 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     }
   },
   "hypothesis_integrity": {
@@ -3066,8 +3202,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-04T07:33:42.784761+00:00",
-    "as_of": "2026-12-04T07:33:42.764834+00:00",
+    "updated_at": "2026-12-06T07:13:08.304010+00:00",
+    "as_of": "2026-12-06T07:13:08.230904+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3079,24 +3215,24 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 5,
+    "holding_count": 4,
     "underwater_count": 1,
     "thesis_status_counts": {
-      "intact": 4,
+      "intact": 3,
       "weakening": 1,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 5,
+      "holding_count": 4,
       "loser_count": 1,
-      "loser_share": 0.2,
-      "loser_nav_share": 0.1955,
+      "loser_share": 0.25,
+      "loser_nav_share": 0.25,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
-      "intact_loser_count": 1,
-      "weakening_loser_count": 0,
+      "intact_loser_count": 0,
+      "weakening_loser_count": 1,
       "broken_loser_count": 0,
       "family_fail_rate_losers": {
         "cheapness": 0.0,
@@ -3108,30 +3244,28 @@
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
         "quality": 0.0,
-        "dividend": 0.5,
-        "garp": 0.5,
+        "dividend": 0.3333,
+        "garp": 0.6667,
         "risk": 0.0
       },
-      "selection_feedback_flags": [
-        "garp fails more often among losers (100% vs 50%)"
-      ],
-      "balancing_hint": "tolerate_intact_losers",
+      "selection_feedback_flags": [],
+      "balancing_hint": "maintain",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
     },
     "holdings": [
       {
         "ticker": "MONC.MI",
         "name": "Moncler S.p.A.",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0651,
-        "mark": 39.59,
-        "avg_cost": 42.3451,
+        "unrealized_pct": -0.0522,
+        "mark": 39.54,
+        "avg_cost": 41.7175,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.698,
+        "conviction_score": 0.648,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -3142,23 +3276,21 @@
         "failed_families": [
           "garp"
         ],
-        "research_verdict": "accumulate",
+        "research_verdict": "neutral",
         "reasons": [
-          "price drawdown alone does not invalidate value thesis",
+          "research verdict neutral",
           "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 70%"
+          "cheapness family still passes"
         ],
         "intact_reasons": [
           "still strong_buy",
-          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 70%"
+          "conviction 65%"
         ],
-        "weaken_reasons": [],
+        "weaken_reasons": [
+          "research verdict neutral"
+        ],
         "broken_reasons": []
       },
       {
@@ -3168,9 +3300,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0131,
-        "mark": 25.01,
-        "avg_cost": 25.3418,
+        "unrealized_pct": -0.0175,
+        "mark": 24.79,
+        "avg_cost": 25.2328,
         "signal": "strong_buy",
         "timing_signal": "neutral",
         "conviction_score": 0.7917,
@@ -3202,59 +3334,18 @@
         "broken_reasons": []
       },
       {
-        "ticker": "LTMC.MI",
-        "name": "Lottomatica Group S.p.A.",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0025,
-        "mark": 27.06,
-        "avg_cost": 26.9924,
-        "signal": "hold",
-        "timing_signal": "neutral",
-        "conviction_score": 0.3088,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [
-          "dividend"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "left buy tier (hold)",
-          "conviction 31% below intact floor",
-          "research accumulate",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00"
-        ],
-        "weaken_reasons": [
-          "left buy tier (hold)",
-          "conviction 31% below intact floor"
-        ],
-        "broken_reasons": []
-      },
-      {
         "ticker": "IG.MI",
         "name": "Italgas S.p.A.",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0183,
-        "mark": 9.242,
-        "avg_cost": 9.0756,
+        "unrealized_pct": 0.0226,
+        "mark": 9.332,
+        "avg_cost": 9.1257,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.518,
+        "conviction_score": 0.4947,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -3271,14 +3362,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 52%"
+          "conviction 49%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 52%"
+          "conviction 49%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -3290,12 +3381,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0981,
-        "mark": 45.04,
-        "avg_cost": 41.0171,
+        "unrealized_pct": 0.0771,
+        "mark": 45.09,
+        "avg_cost": 41.864,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4321,
+        "conviction_score": 0.4346,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -3332,27 +3423,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-04T07:33:42.787326+00:00",
+    "generated_at": "2026-12-06T07:13:08.307962+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 13,
+      "closed_total": 14,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 5,
+      "open_with_thesis": 4,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 6,
+          "closed_count": 7,
           "recovery_rate": 1.0,
           "sold_underwater_rate": 0.0,
-          "mean_peak_unrealized_pct": 0.0271,
-          "mean_trough_unrealized_pct": -0.0041,
+          "mean_peak_unrealized_pct": 0.0268,
+          "mean_trough_unrealized_pct": -0.0146,
           "outcome_labels": {
-            "recovered": 6
+            "recovered": 7
           }
         },
         "broken": {
@@ -3391,7 +3482,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 13,
+      "hold_closed_with_thesis": 14,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "swap sell legs with thesis=0 (target >=5)"
@@ -3405,15 +3496,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-04T07:33:42.792622+00:00",
-    "open_count": 1,
-    "closed_count": 17,
+    "generated_at": "2026-12-06T07:13:08.316437+00:00",
+    "open_count": 0,
+    "closed_count": 18,
     "scored_count": 14,
-    "scored_count_all": 17,
-    "recommit_scored_count": 3,
+    "scored_count_all": 18,
+    "recommit_scored_count": 4,
     "entry_kind_counts": {
       "first_entry": 14,
-      "recommit": 3
+      "recommit": 4
     },
     "any_de_risk_count": 4,
     "winning_cadence_counts": {
@@ -3462,17 +3553,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 14,
-      "recommit_scored": 3
+      "recommit_scored": 4
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
     "ingested_this_pass": 0,
     "marked_this_pass": 1,
-    "closed_this_pass": 0
+    "closed_this_pass": 1
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-04T07:33:42.764834+00:00",
+    "generated_at": "2026-12-06T07:13:08.230904+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -3499,8 +3590,8 @@
     "open_count": 10,
     "closed_count": 4,
     "open_by_capital_status": {
-      "on_book": 5,
-      "off_book": 5,
+      "on_book": 4,
+      "off_book": 6,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -3523,13 +3614,13 @@
       "opened": 0,
       "closed": 0,
       "tagged_on_book": 0,
-      "tagged_off_book": 0
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-04T07:33:42.764834+00:00",
+    "generated_at": "2026-12-06T07:13:08.230904+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -3537,39 +3628,447 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 5,
+    "card_count": 5,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 5,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "sell": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      },
+      "buy": {
+        "agree": 4,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "LTMC.MI",
+        "name": "Lottomatica Group S.p.A.",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "still_buyish is false \u2014 name no longer buy/strong_buy on the decision screen, so leaving the target set is coherent with a sell.",
+          "Effective screen_signal is hold, not buy/strong_buy, supporting a decisive exit from the buy cohort.",
+          "Algo reason cites automated exit after leaving the target set, aligned with non-buyish screen state."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "hold"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": false
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-06T07:13:08.230904+00:00",
+        "proposal_id": "buy_tier_level:LTMC.MI:sell:2026-12-06T07:13:08.230904+00:00",
+        "meta": {
+          "still_buyish": false,
+          "rank_drop": null,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "ENI.MI",
+        "name": "Eni S.p.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "still_buyish is true with screen_signal strong_buy.",
+          "conviction_rank 1 with rank_drop 0 satisfies hold-gate posture for entry.",
+          "research_verdict accumulate and overlay_bound true support the buy within the overlay framework."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 1
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-06T07:13:08.230904+00:00",
+        "proposal_id": "buy_tier_level:ENI.MI:buy:2026-12-06T07:13:08.230904+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "MONC.MI",
+        "name": "Moncler S.p.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "still_buyish is true with screen_signal strong_buy despite neutral research_verdict.",
+          "conviction_rank 2 with rank_drop 0 indicates stable top-tier buyish placement.",
+          "overlay_bound true; selection fits buyish target-set logic."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 2
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "neutral"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-06T07:13:08.230904+00:00",
+        "proposal_id": "buy_tier_level:MONC.MI:buy:2026-12-06T07:13:08.230904+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "neutral",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "IG.MI",
+        "name": "Italgas S.p.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "still_buyish is true with screen_signal buy.",
+          "conviction_rank 3 and rank_drop 0 show no rank deterioration versus entry.",
+          "research_verdict accumulate supports agreeing with automated buy."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 3
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-06T07:13:08.230904+00:00",
+        "proposal_id": "buy_tier_level:IG.MI:buy:2026-12-06T07:13:08.230904+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      },
+      {
+        "ticker": "BZU.MI",
+        "name": "Buzzi S.p.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "still_buyish is true with screen_signal buy.",
+          "conviction_rank 4 and rank_drop 0 remain within hold-gate expectations.",
+          "research_verdict accumulate aligns with buy into the buyish set."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 4
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-06T07:13:08.230904+00:00",
+        "proposal_id": "buy_tier_level:BZU.MI:buy:2026-12-06T07:13:08.230904+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null
+      "fallback": null,
+      "llm_card_count": 5
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-04T07:33:42.764834+00:00",
+      "generated_at": "2026-12-06T07:13:08.230904+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 5,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 5,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "sell": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        },
+        "buy": {
+          "agree": 4,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -3585,7 +4084,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-04T07:33:42.801195+00:00",
+  "generated_at": "2026-12-06T07:13:11.504896+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:35:38.736912+00:00",
+  "generated_at": "2026-12-06T07:15:21.124331+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -56,7 +56,7 @@
     "rules": {
       "schema_version": 1,
       "track_id": "rules",
-      "generated_at": "2026-12-04T07:34:51.283683+00:00",
+      "generated_at": "2026-12-06T07:14:32.077270+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -121,7 +121,7 @@
       "hold_recovery": {
         "open": {
           "count": 3,
-          "recovered_to_breakeven": 1,
+          "recovered_to_breakeven": 2,
           "close_reasons": {
             "open": 3
           }
@@ -159,7 +159,7 @@
     "ai_judgment": {
       "schema_version": 1,
       "track_id": "ai_judgment",
-      "generated_at": "2026-12-04T07:34:56.414280+00:00",
+      "generated_at": "2026-12-06T07:14:38.423054+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -224,7 +224,7 @@
       "hold_recovery": {
         "open": {
           "count": 3,
-          "recovered_to_breakeven": 1,
+          "recovered_to_breakeven": 2,
           "close_reasons": {
             "open": 3
           }
@@ -262,7 +262,7 @@
     "momentum_grace": {
       "schema_version": 1,
       "track_id": "momentum_grace",
-      "generated_at": "2026-12-04T07:35:21.588678+00:00",
+      "generated_at": "2026-12-06T07:15:01.436919+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -327,7 +327,7 @@
       "hold_recovery": {
         "open": {
           "count": 3,
-          "recovered_to_breakeven": 1,
+          "recovered_to_breakeven": 2,
           "close_reasons": {
             "open": 3
           }
@@ -365,7 +365,7 @@
     "graduated_allocation": {
       "schema_version": 1,
       "track_id": "graduated_allocation",
-      "generated_at": "2026-12-04T07:35:26.814161+00:00",
+      "generated_at": "2026-12-06T07:15:07.642259+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -430,7 +430,7 @@
       "hold_recovery": {
         "open": {
           "count": 3,
-          "recovered_to_breakeven": 1,
+          "recovered_to_breakeven": 2,
           "close_reasons": {
             "open": 3
           }
@@ -468,7 +468,7 @@
     "technical": {
       "schema_version": 1,
       "track_id": "technical",
-      "generated_at": "2026-12-04T07:34:46.269852+00:00",
+      "generated_at": "2026-12-06T07:14:25.955013+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -522,25 +522,29 @@
       },
       "readiness": {
         "ready_for_probability_analysis": false,
-        "hold_closed_count": 0,
+        "hold_closed_count": 2,
         "swap_closed_count": 0,
         "hold_with_data_quality_count": 5,
         "gaps": [
-          "hold_recovery closed episodes=0 (target >=15)",
+          "hold_recovery closed episodes=2 (target >=15)",
           "swap_rotation closed rotations=0 (target >=10)"
         ],
         "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
       },
       "hold_recovery": {
         "open": {
-          "count": 5,
-          "recovered_to_breakeven": 5,
+          "count": 3,
+          "recovered_to_breakeven": 3,
           "close_reasons": {
-            "open": 5
+            "open": 3
           }
         },
         "closed": {
-          "count": 0
+          "count": 2,
+          "recovered_to_breakeven": 2,
+          "close_reasons": {
+            "recovered_max_window": 2
+          }
         }
       },
       "swap_rotation": {
@@ -564,7 +568,7 @@
     "buy_tier_level": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-04T07:35:32.190704+00:00",
+      "generated_at": "2026-12-06T07:15:13.931463+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -618,41 +622,45 @@
       },
       "readiness": {
         "ready_for_probability_analysis": false,
-        "hold_closed_count": 58,
-        "swap_closed_count": 0,
-        "hold_with_data_quality_count": 82,
+        "hold_closed_count": 59,
+        "swap_closed_count": 2,
+        "hold_with_data_quality_count": 83,
         "gaps": [
-          "swap_rotation closed rotations=0 (target >=10)"
+          "swap_rotation closed rotations=2 (target >=10)"
         ],
         "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
       },
       "hold_recovery": {
         "open": {
           "count": 29,
-          "recovered_to_breakeven": 23,
+          "recovered_to_breakeven": 24,
           "close_reasons": {
             "open": 29
           }
         },
         "closed": {
-          "count": 58,
+          "count": 59,
           "recovered_to_breakeven": 51,
           "close_reasons": {
             "sold_while_recovered": 50,
             "recovered_max_window": 1,
-            "sold_while_underwater": 7
+            "sold_while_underwater": 7,
+            "underwater_max_window": 1
           }
         }
       },
       "swap_rotation": {
         "open": {
-          "count": 34,
+          "count": 33,
           "verdicts": {
-            "open": 34
+            "open": 33
           }
         },
         "closed": {
-          "count": 0
+          "count": 2,
+          "verdicts": {
+            "exit_outperformed": 2
+          }
         }
       },
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
@@ -668,7 +676,7 @@
     "buy_tier_level_dca": {
       "schema_version": 1,
       "track_id": "buy_tier_level_dca",
-      "generated_at": "2026-12-04T07:35:01.730045+00:00",
+      "generated_at": "2026-12-06T07:14:44.501545+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {
@@ -724,7 +732,7 @@
         "ready_for_probability_analysis": false,
         "hold_closed_count": 55,
         "swap_closed_count": 0,
-        "hold_with_data_quality_count": 76,
+        "hold_with_data_quality_count": 77,
         "gaps": [
           "swap_rotation closed rotations=0 (target >=10)"
         ],
@@ -732,10 +740,10 @@
       },
       "hold_recovery": {
         "open": {
-          "count": 29,
+          "count": 30,
           "recovered_to_breakeven": 25,
           "close_reasons": {
-            "open": 29
+            "open": 30
           }
         },
         "closed": {
@@ -771,7 +779,7 @@
     "still_in_buy_set": {
       "schema_version": 1,
       "track_id": "still_in_buy_set",
-      "generated_at": "2026-12-04T07:35:10.967891+00:00",
+      "generated_at": "2026-12-06T07:14:50.853807+00:00",
       "framework": {
         "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
         "hold_recovery": {

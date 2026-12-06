@@ -1,6 +1,6 @@
 # Pets at Home Group Plc (PETS.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T01:46:12.165998+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T09:24:13.016431+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.64
-Rationale: Syndicated pet-insurance and cash-flow commentary is not RNS-verified; pending H1 and unchanged FCF basis mismatch and weak liquidity keep research neutral on the hold screen.
+Confidence: 0.68
+Rationale: H1 RNS improves profit and cash, but unresolved screen FCF definitions and weak liquidity keep research neutral on the hold case rather than supporting an upgrade.
 RiskTags: cyclical, competitive, governance, leverage, liquidity, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Screen hold stable (12w); timing wait on overbought RSI; FCF definition divergen
 No trading or results RNS since the 28 Oct memo; H1 FY27 remains scheduled for 25 November 2026.  
 RNS since then is Total Voting Rights (2 Nov) only; last buyback disclosure in the index is 5 Oct—no new buyback filings captured.  
 Press is syndicated (pet insurance launch, cash-flow/value angle, buybacks)—unverified versus RNS; screen hold stable (17w), timing wait, RSI ~81; FCF mismatch and weak liquidity unchanged.
+
+### 2026-12-06T09:24:13.016431+00:00
+FY27 H1 interim results RNS (25 November) reported underlying PBT £52.2m (+44%), FCF £55.7m and adjusted net cash £0.3m, with full-year underlying PBT guided to the top end of analyst consensus.  
+No further trading or results RNS since then; December press is syndicated only (share-price retrospectives, mixed H1 headlines)—no new fundamentals.  
+Screen remains hold (22w, stable); FCF basis mismatch and weak current-ratio flags on the quantitative snapshot are unchanged.

@@ -1,6 +1,6 @@
 # OSB Group Plc (OSB.L) — Research memo
 
-_Version 7 · Updated 2026-11-29T09:06:25.961417+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-06T07:52:41.378138+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Cheapness and ~7.2% yield still fit strong buy, but with no new RNS since 25 Nov the unchanged H1 NIM/RoTE guide-down and statutory EPS decline keep research only partially supportive.
+Rationale: Cheapness and ~7.3% yield still fit strong buy; routine Nov–Dec RNS only, so unchanged H1 NIM/RoTE guide-down and statutory EPS decline keep research only partially supportive.
 RiskTags: regulatory, cyclical, leverage, competitive
 
 ## Weekly updates
@@ -42,4 +42,9 @@ Fundamental picture unchanged: 2026 guidance still as at interim, with H1 NIM/Ro
 ### 2026-11-29T09:06:25.961417+00:00
 Strong-buy screen stable at eleven weeks; cheapness, dividend and risk families still pass (~7.2% quoted yield in the latest screen snapshot).  
 Since 25 Nov the incremental news batch is empty—no new RNS, trading update or results; last material disclosure remains the 5 Nov nine-month trading update.  
+Fundamental picture unchanged: 2026 guidance as at interim, with H1 NIM/RoTE guide-down and statutory EPS decline still the main offsets to screen cheapness/yield.
+
+### 2026-12-06T07:52:41.378138+00:00
+Strong-buy screen stable at thirteen weeks; cheapness, dividend and risk families still pass (~7.3% quoted yield in the latest screen snapshot).
+Since 29 Nov, disclosures are routine only: total voting rights (30 Nov) and a CEO PSP award (1 Dec); no trading update or results—last material disclosure remains the 5 Nov nine-month update.
 Fundamental picture unchanged: 2026 guidance as at interim, with H1 NIM/RoTE guide-down and statutory EPS decline still the main offsets to screen cheapness/yield.

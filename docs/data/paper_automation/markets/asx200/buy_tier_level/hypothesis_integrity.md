@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
+Track: `buy_tier_level` · updated 2026-12-06T07:11:25.243322+00:00
 
 ## Portfolio loser feedback
 
@@ -21,7 +21,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 43%
+- conviction 51%
 
 ### RRL.AX — intact / hold_tolerate (-8.2%)
 - price drawdown alone does not invalidate value thesis
@@ -29,7 +29,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 81%
+- conviction 82%
 
 ### WHC.AX — weakening / watch_review (-7.8%)
 - research verdict neutral
@@ -58,7 +58,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 
 ### TUA.AX — weakening / watch_review (-3.9%)
 - research verdict caution
-- conviction 23% below intact floor
+- conviction 27% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -86,7 +86,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 49%
+- conviction 47%
 
 ### ZIM.AX — intact / hold_tolerate (-0.3%)
 - still buy
@@ -107,7 +107,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 38%
+- conviction 44%
 
 ### NWS.AX — weakening / watch_review (+0.4%)
 - research verdict caution
@@ -140,7 +140,7 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 37%
+- conviction 38%
 
 ### PLS.AX — weakening / watch_review (+3.9%)
 - research verdict caution
@@ -204,4 +204,4 @@ Track: `buy_tier_level` · updated 2026-12-04T07:32:34.710166+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 49%
+- conviction 48%

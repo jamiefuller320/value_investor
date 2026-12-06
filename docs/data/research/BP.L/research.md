@@ -1,6 +1,6 @@
 # BP p.l.c. (BP.L) — Research memo
 
-_Version 3 · Updated 2026-11-08T09:43:29.102222+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-06T09:21:02.401291+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.66
-Rationale: Castrol and Aker BP divestitures reinforce deleveraging and support the hold screen; timing has cooled (RSI ~37) but transition impairments, governance and FCF definition gaps still argue against adding.
+Confidence: 0.67
+Rationale: The $6.1bn Deepwater Horizon trust supports deleveraging and fits hold; softer crude and unchanged transition, FCF-definition and governance gaps still argue against adding.
 RiskTags: cyclical, governance, leverage, regulatory, key_person, litigation
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Net debt guidance improves to $13.5–14.5bn; no new governance RNS since Ian Ty
 Completed Castrol (65% to Stonepeak) and ~$1.06bn Aker BP stake sales (early Nov) reinforce balance-sheet repair and simplification in press coverage.  
 Screen remains **hold** (5/22); timing has cooled (RSI ~37, P/E 22.4, yield ~4.5%) with filing vs TTM FCF still flagged.  
 No new governance or regulatory RNS in this batch; 3Q transition impairment guidance is unchanged.
+
+### 2026-12-06T09:21:02.401291+00:00
+Press (4 Dec) reports a **$6.1bn trust** for Deepwater Horizon obligations alongside debt reduction, extending balance-sheet repair after Castrol and Aker BP sales.  
+Screen unchanged at **hold** (5/22, RSI ~49, P/E 22.7, yield ~4.5%); filing vs screen TTM FCF mismatch and statutory ~2.23× dividend cover flags are unchanged.  
+Commentary highlights softer energy and falling crude; no new governance or regulatory RNS in this batch.

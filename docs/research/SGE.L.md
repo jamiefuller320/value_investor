@@ -1,6 +1,6 @@
 # The Sage Group plc (SGE.L) — Research memo
 
-_Version 6 · Updated 2026-11-08T09:32:44.542989+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T09:10:56.340634+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.65
-Rationale: Research confirms avoid: July trading update still latest ops disclosure, FCF filing vs screen gap and leverage unchanged, and rich multiples persist—RSI eased but no fundamental offset in filings or news.
-RiskTags: competitive, leverage, key_person, regulatory, accounting
+Confidence: 0.70
+Rationale: FY26 results confirm strong recurring growth and £575m FCF, but net debt/EBITDA rose to 2.0x, ~£100m FY27 restructuring is ahead, and screen valuation/leverage gaps persist—partially weakens, not overturns, avoid.
+RiskTags: competitive, leverage, key_person, regulatory, accounting, governance
 
 ## Weekly updates
 
@@ -38,3 +38,8 @@ FCF filing vs screen mismatch, leverage and ELT succession watch unchanged; Sept
 Screen **avoid** (7 weeks, stable, conviction ~18%); timing **wait**, RSI ~58 vs ~76—still above the 200-day MA.  
 No articles since 25 October; no operational RNS since the 29 July nine-month update—only routine voting rights and a holdings notice.  
 FCF filing vs screen gap, leverage and ELT succession watch unchanged.
+
+### 2026-12-06T09:10:56.340634+00:00
+Screen **avoid** (13 weeks, stable, conviction ~22%); timing **neutral**, RSI ~55—still extended above the 200-day MA.  
+19 November FY26 results: +11% revenue, FY27 ~10% organic guide, £575m FCF; net debt/EBITDA 2.0x (from 1.7x); ~£100m FY27 restructuring flagged; annual report notice 1 December.  
+December headlines are Kalkine/TipRanks commentary and routine governance items—screen FCF basis now aligned; valuation and leverage model failures unchanged.

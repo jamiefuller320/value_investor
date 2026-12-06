@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 25 · Updated 2026-12-01T22:09:52.453046+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-05T03:37:06.607122+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Research partly confirms the buy: stable screen and favourable accumulate timing on file, but the unresolved three-way FCF gap and empty quarterly_income extract keep conviction below full quant alignment.
+Confidence: 0.68
+Rationale: Research partly confirms strong_buy via improving trend and accumulate timing, but the unresolved FCF basis gap and empty quarterly_income keep conviction below the screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -133,3 +133,53 @@ The 12 Nov half-year report remains indexed; `quarterly_income` is still empty i
 No material change since the 18:43 UTC refresh: **buy** screen with **stable** trend and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
 The 22:09 news batch has **no articles** since then—no new RNS or headlines.  
 The 12 Nov half-year report remains indexed; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-02T15:23:11.166318+00:00
+No material change since the 1 Dec 22:09 UTC refresh: **buy** screen with **stable** trend and the three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 2 Dec 15:22 news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 2 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-02T18:43:47.203276+00:00
+Quant screen is **strong_buy** again (improving trend) with **accumulate** timing on file; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 18:42 news batch has **no articles** since the 15:23 run—no new RNS or headlines.  
+Sources refreshed 2 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-02T22:23:12.643743+00:00
+No material change since the 18:43 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:22 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources were refreshed again on 2 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-03T18:33:32.545491+00:00
+No material change since the 2 Dec 22:23 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 3 Dec news batch has one Yahoo fair-value/cash-flow commentary headline only—no new RNS.  
+Sources refreshed 3 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-03T20:41:41.472754+00:00
+No material change since the 18:33 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 20:41 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 3 Dec 20:41; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-03T22:51:31.295384+00:00
+No material change since the 3 Dec 20:41 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 22:50 UTC news batch has **no articles** since then—no new headlines; filings index adds a 3 Dec **Scrip Reference Price** RNS only (routine dividend admin).  
+Sources refreshed 3 Dec 22:50; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-04T18:32:58.637710+00:00
+No material change since the 3 Dec 22:51 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 4 Dec 18:32 news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 4 Dec 18:32; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-04T22:53:48.727084+00:00
+No material change since the 4 Dec 18:32 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is still filing £35M / screen TTM £38.7M / company-adj $22.3M.  
+The 22:53 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 4 Dec 22:53; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-05T00:55:57.310944+00:00
+No material change since the 4 Dec 22:53 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is still filing £35M / screen TTM £38.7M / company-adj $22.3M.  
+The 5 Dec 00:55 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 5 Dec 00:55; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-05T03:37:06.607122+00:00
+No material change since the 5 Dec 00:55 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is still filing £35M / screen TTM £38.7M / company-adj $22.3M.  
+The 03:36 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 5 Dec 03:36; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 6 · Updated 2026-12-01T22:14:09.793429+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-05T03:44:07.240365+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.68
-Rationale: Research stays neutral on the buy: routine Dec RNS confirms buybacks, but statutory vs screen FCF gaps and unresolved leverage/health screen issues still weaken confirmation.
+Rationale: Research remains neutral on the buy: no new fundamentals in the 5 Dec batch; filing vs screen FCF gap and leverage still weaken confirmation of the persistent screen signal.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -38,3 +38,53 @@ Nov trading update and $150m buyback narrative unchanged; no new annual or inter
 News batch since the 18:49 memo is empty; sources add no disclosures beyond the indexed 1 Dec routine RNS (Transaction in Own Shares, Total Voting Rights).
 Buy screen unchanged (6w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.
 No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-02T15:29:05.851233+00:00
+News batch since the 1 Dec memo is empty; no new RNS, operating updates or accounts in sources as of 2 Dec.
+Buy screen unchanged (6w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.
+Latest indexed disclosures remain 1 Dec routine repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-02T18:50:37.307788+00:00
+News batch since the 15:29 memo is empty; no new RNS, operating updates or accounts in sources as of 18:47 UTC on 2 Dec.  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest indexed disclosures remain 1 Dec routine repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-02T22:30:01.450118+00:00
+News batch since the 18:50 memo is empty; sources add no disclosures beyond indexed 1 Dec routine repurchases and Total Voting Rights as of 22:26 UTC.  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-03T18:39:36.257094+00:00
+News batch since the 2 Dec memo is empty; sources add no new operating, RNS or accounts disclosures as of 3 Dec 18:36 UTC.  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest indexed disclosures remain 1 Dec routine repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-03T20:47:44.541898+00:00
+News batch since the 18:39 UTC memo is empty; filings index adds 3 Dec Holding(s) in Company RNS only (no body)—no new fundamentals.
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.
+Latest indexed operating items remain 1 Dec repurchases/Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-03T22:57:42.211615+00:00
+News batch since the 20:47 UTC memo is empty; sources add no operating, accounts or RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.
+Latest substantive indexed items remain 1 Dec repurchases/Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-04T18:41:32.495498+00:00
+News batch since the 3 Dec 22:57 UTC memo is empty; the 4 Dec filings refresh adds no new RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest substantive indexed items remain 1 Dec repurchases/Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-04T23:02:34.816660+00:00
+News batch since the 18:41 UTC memo is empty; the 4 Dec filings refresh adds no new RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest substantive indexed items remain 1 Dec repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-05T01:05:30.683894+00:00
+News batch since the 4 Dec 23:02 UTC memo is empty; the 5 Dec filings refresh adds no new RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest substantive indexed items remain 1 Dec repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-05T03:44:07.240365+00:00
+News batch since the 4 Dec 23:02 UTC memo is empty; the 5 Dec source refresh adds no new RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).  
+Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+Latest substantive indexed items remain 1 Dec repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.

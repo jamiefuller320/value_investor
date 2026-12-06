@@ -1,46 +1,35 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-04T07:33:42.841922+00:00
+Track: `buy_tier_level_native` · updated 2026-12-06T07:13:11.570509+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 5 (20% count, 20% NAV)
+- Losers: **1** / 4 (25% count, 25% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `tolerate_intact_losers`
-- Selection feedback:
-  - garp fails more often among losers (100% vs 50%)
+- Balancing hint: `maintain`
 
 ## Holding reviews
 
-### MONC.MI — intact / hold_tolerate (-6.5%)
-- price drawdown alone does not invalidate value thesis
+### MONC.MI — weakening / watch_review (-5.2%)
+- research verdict neutral
 - still strong_buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 70%
 
-### ENI.MI — intact / hold_tolerate (-1.3%)
+### ENI.MI — intact / hold_tolerate (-1.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 79%
 
-### LTMC.MI — weakening / watch_review (+0.2%)
-- left buy tier (hold)
-- conviction 31% below intact floor
-- research accumulate
-- cheapness family still passes
-
-### IG.MI — intact / hold_tolerate (+1.8%)
+### IG.MI — intact / hold_tolerate (+2.3%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 52%
+- conviction 49%
 
-### BZU.MI — intact / hold_tolerate (+9.8%)
+### BZU.MI — intact / hold_tolerate (+7.7%)
 - still buy
 - research accumulate
 - cheapness family still passes

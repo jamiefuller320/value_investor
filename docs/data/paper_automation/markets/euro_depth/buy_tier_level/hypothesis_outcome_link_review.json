@@ -3,13 +3,13 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-04T07:35:32.203023+00:00",
+  "generated_at": "2026-12-06T07:15:13.951084+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 58,
+    "closed_total": 59,
     "closed_unknown_thesis": 0,
     "open_with_thesis": 29,
     "by_thesis_status": {
@@ -17,14 +17,15 @@
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 40,
-        "recovery_rate": 0.9,
-        "sold_underwater_rate": 0.1,
-        "mean_peak_unrealized_pct": 0.0534,
-        "mean_trough_unrealized_pct": -0.0252,
+        "closed_count": 41,
+        "recovery_rate": 0.878,
+        "sold_underwater_rate": 0.0976,
+        "mean_peak_unrealized_pct": 0.051,
+        "mean_trough_unrealized_pct": -0.0303,
         "outcome_labels": {
           "recovered": 36,
-          "sold_underwater": 4
+          "sold_underwater": 4,
+          "stayed_underwater": 1
         }
       },
       "broken": {
@@ -44,18 +45,26 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 0,
-    "sell_legs_total": 0,
+    "closed_rotation_count": 2,
+    "sell_legs_total": 18,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 0
+        "leg_count": 17,
+        "replacement_outperformed_rate": 0.0,
+        "verdicts": {
+          "exit_outperformed": 17
+        }
       },
       "broken": {
-        "leg_count": 0
+        "leg_count": 1,
+        "replacement_outperformed_rate": 0.0,
+        "verdicts": {
+          "exit_outperformed": 1
+        }
       },
       "insufficient_data": {
         "leg_count": 0
@@ -63,13 +72,11 @@
     }
   },
   "readiness": {
-    "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 58,
-    "swap_sell_legs_with_thesis": 0,
-    "gaps": [
-      "swap sell legs with thesis=0 (target >=5)"
-    ],
-    "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
+    "ready_for_thesis_outcome_analysis": true,
+    "hold_closed_with_thesis": 59,
+    "swap_sell_legs_with_thesis": 18,
+    "gaps": [],
+    "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
   },
   "learning_hints": [],
   "note": "Links thesis_status_at_start on exit_timing cohorts to hold-recovery and swap-rotation outcomes. Does not auto-apply exit policy."

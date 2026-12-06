@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-04T07:32:34.705162+00:00",
+  "generated_at": "2026-12-06T07:11:25.234610+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,7 +55,7 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 73,
+    "hold_closed_count": 74,
     "swap_closed_count": 1,
     "hold_with_data_quality_count": 97,
     "gaps": [
@@ -65,19 +65,20 @@
   },
   "hold_recovery": {
     "open": {
-      "count": 27,
+      "count": 26,
       "recovered_to_breakeven": 21,
       "close_reasons": {
-        "open": 27
+        "open": 26
       }
     },
     "closed": {
-      "count": 73,
+      "count": 74,
       "recovered_to_breakeven": 56,
       "close_reasons": {
         "sold_while_recovered": 52,
         "recovered_max_window": 4,
-        "sold_while_underwater": 17
+        "sold_while_underwater": 17,
+        "underwater_max_window": 1
       }
     }
   },
@@ -101,7 +102,7 @@
     "swap_rotations": 0
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 0,
-    "swap_rotations": 0
+    "hold_episodes": 1,
+    "swap_rotations": 1
   }
 }

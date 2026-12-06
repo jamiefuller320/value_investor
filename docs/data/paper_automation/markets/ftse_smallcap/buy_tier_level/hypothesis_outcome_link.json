@@ -3,15 +3,15 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-04T07:33:05.713679+00:00",
+  "generated_at": "2026-12-06T07:11:56.961073+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 34,
+    "closed_total": 35,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 4,
+    "open_with_thesis": 3,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
@@ -27,13 +27,13 @@
         }
       },
       "broken": {
-        "closed_count": 25,
-        "recovery_rate": 0.96,
-        "sold_underwater_rate": 0.04,
-        "mean_peak_unrealized_pct": 0.0197,
-        "mean_trough_unrealized_pct": 0.0152,
+        "closed_count": 26,
+        "recovery_rate": 0.9615,
+        "sold_underwater_rate": 0.0385,
+        "mean_peak_unrealized_pct": 0.0198,
+        "mean_trough_unrealized_pct": 0.0144,
         "outcome_labels": {
-          "recovered": 24,
+          "recovered": 25,
           "sold_underwater": 1
         }
       },
@@ -43,22 +43,26 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 1,
-    "sell_legs_total": 4,
+    "closed_rotation_count": 2,
+    "sell_legs_total": 7,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 4,
+        "leg_count": 5,
         "replacement_outperformed_rate": 0.0,
         "verdicts": {
-          "exit_outperformed": 4
+          "exit_outperformed": 5
         }
       },
       "broken": {
-        "leg_count": 0
+        "leg_count": 2,
+        "replacement_outperformed_rate": 0.0,
+        "verdicts": {
+          "exit_outperformed": 2
+        }
       },
       "insufficient_data": {
         "leg_count": 0
@@ -66,13 +70,11 @@
     }
   },
   "readiness": {
-    "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 34,
-    "swap_sell_legs_with_thesis": 4,
-    "gaps": [
-      "swap sell legs with thesis=4 (target >=5)"
-    ],
-    "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
+    "ready_for_thesis_outcome_analysis": true,
+    "hold_closed_with_thesis": 35,
+    "swap_sell_legs_with_thesis": 7,
+    "gaps": [],
+    "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
   },
   "learning_hints": [],
   "note": "Links thesis_status_at_start on exit_timing cohorts to hold-recovery and swap-rotation outcomes. Does not auto-apply exit policy.",
@@ -1709,7 +1711,7 @@
         }
       ],
       "peak_unrealized_pct": -0.0121,
-      "trough_unrealized_pct": -0.0629,
+      "trough_unrealized_pct": -0.0686,
       "recovered_to_breakeven": null,
       "close_reason": null,
       "closed_at": null,
@@ -1721,7 +1723,7 @@
       "ticker": "SBRE.L",
       "name": "Sabre Insurance Group plc",
       "started_at": "2026-11-27T07:35:08.523252+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak",
         "signal_downgrade"
@@ -1762,9 +1764,9 @@
       "peak_unrealized_pct": 0.0209,
       "trough_unrealized_pct": -0.0058,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-06T07:11:56.928115+00:00",
+      "linked_sell_trade_id": "dc5e1c64-48a7-457f-8e45-f9f1b1bc950f"
     }
   ],
   "swap_rotations": [
@@ -1932,7 +1934,7 @@
       "rotation_id": "buy_tier_level:2026-09-13T07:49:56.535586+01:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-09-13T07:49:56.535586+01:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.003,
       "sells": [
         {
@@ -2051,20 +2053,27 @@
           "avg_sell_return": 0.1259,
           "avg_buy_return": 0.0273,
           "replacement_delta": -0.0986
+        },
+        {
+          "scored_at": "2026-12-06T07:11:56.928115+00:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0334,
+          "avg_buy_return": -0.0613,
+          "replacement_delta": -0.0946
         }
       ],
       "sell_returns_since_rotation": {
         "REC.L": -0.0337,
         "DFS.L": 0.0,
-        "CARD.L": 0.1324
+        "CARD.L": 0.1338
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0893,
-        "SBRE.L": 0.0047,
-        "GLE.L": -0.1111
+        "CAPD.L": -0.0982,
+        "SBRE.L": 0.0235,
+        "GLE.L": -0.1091
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "exit_outperformed",
+      "closed_at": "2026-12-06T07:11:56.928115+00:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-09-15T08:34:19.937778+01:00",
@@ -2144,11 +2153,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "GLE.L": -0.1388
+        "GLE.L": -0.1369
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0642,
-        "CARD.L": 0.1475,
+        "CAPD.L": -0.0734,
+        "CARD.L": 0.149,
         "FOXT.L": 0.0
       },
       "verdict": null,
@@ -2225,11 +2234,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0116
+        "SBRE.L": 0.0069
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0811,
-        "CARD.L": 0.1579
+        "CAPD.L": -0.0901,
+        "CARD.L": 0.1594
       },
       "verdict": null,
       "closed_at": null
@@ -2349,11 +2358,11 @@
       ],
       "sell_returns_since_rotation": {
         "FOXT.L": 0.0,
-        "CAPD.L": -0.0893,
-        "CARD.L": 0.1357
+        "CAPD.L": -0.0982,
+        "CARD.L": 0.1372
       },
       "buy_returns_since_rotation": {
-        "CLIG.L": 0.0722
+        "CLIG.L": 0.0474
       },
       "verdict": null,
       "closed_at": null
@@ -2456,8 +2465,8 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1207,
-        "CARD.L": 0.1
+        "CAPD.L": -0.1293,
+        "CARD.L": 0.1014
       },
       "buy_returns_since_rotation": {
         "DFS.L": 0.1115,
@@ -2537,11 +2546,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CLIG.L": 0.0277
+        "CLIG.L": 0.004
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.1169,
-        "CARD.L": 0.1192
+        "CAPD.L": -0.1255,
+        "CARD.L": 0.1206
       },
       "verdict": null,
       "closed_at": null
@@ -2637,7 +2646,7 @@
         "APTD.L": 0.0
       },
       "buy_returns_since_rotation": {
-        "CARD.L": 0.1192
+        "CARD.L": 0.1206
       },
       "verdict": null,
       "closed_at": null
@@ -2740,8 +2749,8 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1282,
-        "CARD.L": 0.1016
+        "CAPD.L": -0.1368,
+        "CARD.L": 0.103
       },
       "buy_returns_since_rotation": {
         "ULTP.L": 0.0,
@@ -2971,8 +2980,8 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.15,
-        "CARD.L": 0.0815,
+        "CAPD.L": -0.1583,
+        "CARD.L": 0.0829,
         "FOXT.L": -0.0483
       },
       "buy_returns_since_rotation": {
@@ -3048,7 +3057,7 @@
         "REC.L": 0.0238
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.15
+        "CAPD.L": -0.1583
       },
       "verdict": null,
       "closed_at": null
@@ -3144,7 +3153,7 @@
         "DFS.L": 0.0804
       },
       "buy_returns_since_rotation": {
-        "CARD.L": 0.0754
+        "CARD.L": 0.0768
       },
       "verdict": null,
       "closed_at": null
@@ -3215,10 +3224,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0116
+        "CARD.L": -0.0103
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.1535
+        "CAPD.L": -0.1618
       },
       "verdict": null,
       "closed_at": null
@@ -3314,8 +3323,8 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1464,
-        "CARD.L": -0.0633
+        "CAPD.L": -0.1548,
+        "CARD.L": -0.062
       },
       "buy_returns_since_rotation": {
         "REC.L": 0.0142
@@ -3414,11 +3423,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0633,
-        "CAPD.L": -0.1464
+        "CARD.L": -0.062,
+        "CAPD.L": -0.1548
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.0172
+        "SBRE.L": 0.0011
       },
       "verdict": null,
       "closed_at": null
@@ -3497,7 +3506,7 @@
         "REC.L": 0.0142
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.0172,
+        "SBRE.L": 0.0011,
         "ENQ.L": 0.0
       },
       "verdict": null,
@@ -3645,9 +3654,9 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0633,
-        "CAPD.L": -0.1464,
-        "SBRE.L": -0.0172,
+        "CARD.L": -0.062,
+        "CAPD.L": -0.1548,
+        "SBRE.L": 0.0011,
         "ENQ.L": 0.0
       },
       "buy_returns_since_rotation": {
@@ -3722,7 +3731,7 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1535
+        "CAPD.L": -0.1618
       },
       "buy_returns_since_rotation": {
         "REC.L": -0.0138
@@ -3811,9 +3820,9 @@
         "APTD.L": -0.0347
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.15,
-        "CARD.L": -0.1088,
-        "SBRE.L": -0.0172
+        "CAPD.L": -0.1583,
+        "CARD.L": -0.1076,
+        "SBRE.L": 0.0011
       },
       "verdict": null,
       "closed_at": null
@@ -3879,13 +3888,20 @@
           "avg_sell_return": 0.0894,
           "avg_buy_return": -0.0316,
           "replacement_delta": -0.121
+        },
+        {
+          "scored_at": "2026-12-06T07:11:56.928115+00:00",
+          "days_after": 56,
+          "avg_sell_return": -0.0138,
+          "avg_buy_return": -0.031,
+          "replacement_delta": -0.0172
         }
       ],
       "sell_returns_since_rotation": {
         "REC.L": -0.0138
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.024,
+        "SBRE.L": -0.0057,
         "ENQ.L": -0.0563
       },
       "verdict": null,
@@ -3982,11 +3998,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0931,
-        "CAPD.L": -0.1356
+        "CARD.L": -0.0919,
+        "CAPD.L": -0.1441
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.024,
+        "SBRE.L": -0.0057,
         "ENQ.L": -0.0563
       },
       "verdict": null,
@@ -4091,12 +4107,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0447,
+        "SBRE.L": -0.0268,
         "ENQ.L": -0.1625
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.125,
-        "CAPD.L": -0.1639,
+        "CARD.L": -0.1239,
+        "CAPD.L": -0.1721,
         "TPT.L": 0.0
       },
       "verdict": null,
@@ -4169,8 +4185,8 @@
         "TPT.L": 0.0
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.1612,
-        "CAPD.L": -0.1639
+        "CARD.L": -0.1601,
+        "CAPD.L": -0.1721
       },
       "verdict": null,
       "closed_at": null
@@ -4232,10 +4248,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0727
+        "SBRE.L": -0.0553
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.1639
+        "CAPD.L": -0.1721
       },
       "verdict": null,
       "closed_at": null
@@ -4299,10 +4315,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1774
+        "CAPD.L": -0.1855
       },
       "buy_returns_since_rotation": {
-        "CLIG.L": 0.1354
+        "CLIG.L": 0.1092
       },
       "verdict": null,
       "closed_at": null
@@ -4374,8 +4390,8 @@
         "ENQ.L": -0.0335
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.1807,
-        "SBRE.L": 0.0301
+        "CAPD.L": -0.1888,
+        "SBRE.L": 0.0494
       },
       "verdict": null,
       "closed_at": null
@@ -4462,11 +4478,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.163,
-        "CLIG.L": 0.1354
+        "CARD.L": -0.162,
+        "CLIG.L": 0.1092
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": 0.0301
+        "SBRE.L": 0.0494
       },
       "verdict": null,
       "closed_at": null
@@ -4562,11 +4578,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1319,
-        "SBRE.L": 0.0118
+        "CAPD.L": -0.1404,
+        "SBRE.L": 0.0308
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.1482,
+        "CARD.L": -0.1471,
         "TPT.L": 0.0029
       },
       "verdict": null,
@@ -4654,11 +4670,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.1482,
+        "CARD.L": -0.1471,
         "TPT.L": 0.0029
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": 0.0118
+        "SBRE.L": 0.0308
       },
       "verdict": null,
       "closed_at": null
@@ -4747,8 +4763,8 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.1245,
-        "SBRE.L": 0.0154
+        "CAPD.L": -0.133,
+        "SBRE.L": 0.0344
       },
       "buy_returns_since_rotation": {
         "DFS.L": 0.136
@@ -4823,8 +4839,8 @@
         "DFS.L": 0.136
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0893,
-        "SBRE.L": -0.007
+        "CAPD.L": -0.0982,
+        "SBRE.L": 0.0116
       },
       "verdict": null,
       "closed_at": null
@@ -4888,10 +4904,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CAPD.L": -0.0727
+        "CAPD.L": -0.0818
       },
       "buy_returns_since_rotation": {
-        "ZTF.L": -0.0235
+        "ZTF.L": -0.0168
       },
       "verdict": null,
       "closed_at": null
@@ -4957,15 +4973,22 @@
           "avg_sell_return": 0.0506,
           "avg_buy_return": 0.0389,
           "replacement_delta": -0.0117
+        },
+        {
+          "scored_at": "2026-12-06T07:11:56.928115+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0011,
+          "avg_buy_return": -0.1273,
+          "replacement_delta": -0.1284
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0172
+        "SBRE.L": 0.0011
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0599,
+        "CAPD.L": -0.0691,
         "REC.L": -0.0947,
-        "TRI.L": -0.2133
+        "TRI.L": -0.218
       },
       "verdict": null,
       "closed_at": null
@@ -5017,13 +5040,20 @@
           "avg_sell_return": -0.0195,
           "avg_buy_return": 0.0308,
           "replacement_delta": 0.0503
+        },
+        {
+          "scored_at": "2026-12-06T07:11:56.928115+00:00",
+          "days_after": 28,
+          "avg_sell_return": -0.0498,
+          "avg_buy_return": -0.218,
+          "replacement_delta": -0.1682
         }
       ],
       "sell_returns_since_rotation": {
-        "ZTF.L": -0.0563
+        "ZTF.L": -0.0498
       },
       "buy_returns_since_rotation": {
-        "TRI.L": -0.2133
+        "TRI.L": -0.218
       },
       "verdict": null,
       "closed_at": null
@@ -5081,7 +5111,7 @@
         "REC.L": -0.0947
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.0172
+        "SBRE.L": 0.0011
       },
       "verdict": null,
       "closed_at": null
@@ -5136,10 +5166,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "TRI.L": -0.2368
+        "TRI.L": -0.2414
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.1139
+        "CARD.L": -0.1128
       },
       "verdict": null,
       "closed_at": null
@@ -5246,12 +5276,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0941,
-        "CAPD.L": -0.0556,
-        "SBRE.L": -0.0646
+        "CARD.L": -0.0929,
+        "CAPD.L": -0.0648,
+        "SBRE.L": -0.047
       },
       "buy_returns_since_rotation": {
-        "CLIG.L": 0.0317
+        "CLIG.L": 0.0079
       },
       "verdict": null,
       "closed_at": null
@@ -5306,10 +5336,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CLIG.L": 0.0156
+        "CLIG.L": -0.0078
       },
       "buy_returns_since_rotation": {
-        "CAPD.L": -0.0467
+        "CAPD.L": -0.0561
       },
       "verdict": null,
       "closed_at": null
@@ -5396,11 +5426,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0676,
-        "CAPD.L": -0.0467
+        "SBRE.L": -0.0502,
+        "CAPD.L": -0.0561
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.0973,
+        "CARD.L": -0.0961,
         "ULTP.L": -0.0519
       },
       "verdict": null,
@@ -5497,13 +5527,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.1026,
-        "CAPD.L": -0.0423
+        "CARD.L": -0.1014,
+        "CAPD.L": -0.0516
       },
       "buy_returns_since_rotation": {
         "REC.L": -0.1468,
-        "LSL.L": -0.0679,
-        "TRI.L": -0.0514
+        "LSL.L": -0.0415,
+        "TRI.L": -0.0571
       },
       "verdict": null,
       "closed_at": null
@@ -5589,11 +5619,11 @@
         "ULTP.L": -0.0519
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.1026,
-        "CAPD.L": -0.0423,
-        "LSL.L": -0.0679,
-        "SBRE.L": -0.0532,
-        "TRI.L": -0.0514
+        "CARD.L": -0.1014,
+        "CAPD.L": -0.0516,
+        "LSL.L": -0.0415,
+        "SBRE.L": -0.0354,
+        "TRI.L": -0.0571
       },
       "verdict": null,
       "closed_at": null
@@ -5672,10 +5702,10 @@
         "REC.L": -0.1468
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.0621,
-        "CAPD.L": 0.02,
-        "LSL.L": -0.0573,
-        "TRI.L": -0.0648
+        "CARD.L": -0.0609,
+        "CAPD.L": 0.01,
+        "LSL.L": -0.0305,
+        "TRI.L": -0.0704
       },
       "verdict": null,
       "closed_at": null
@@ -5730,10 +5760,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SBRE.L": -0.0251
+        "SBRE.L": -0.0068
       },
       "buy_returns_since_rotation": {
-        "TRI.L": -0.0648
+        "TRI.L": -0.0704
       },
       "verdict": null,
       "closed_at": null
@@ -5802,12 +5832,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "LSL.L": -0.0714
+        "LSL.L": -0.0451
       },
       "buy_returns_since_rotation": {
-        "CARD.L": -0.0667,
-        "CAPD.L": 0.02,
-        "TRI.L": -0.0235
+        "CARD.L": -0.0655,
+        "CAPD.L": 0.01,
+        "TRI.L": -0.0294
       },
       "verdict": null,
       "closed_at": null
@@ -5905,14 +5935,88 @@
           "cost": 1.52
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-06T07:11:56.928115+00:00",
+          "days_after": 7,
+          "avg_sell_return": -0.0415,
+          "avg_buy_return": 0.0058,
+          "replacement_delta": 0.0473
+        }
+      ],
       "sell_returns_since_rotation": {
-        "CARD.L": -0.0541,
-        "CAPD.L": -0.0049,
-        "TRI.L": -0.0514
+        "CARD.L": -0.0528,
+        "CAPD.L": -0.0146,
+        "TRI.L": -0.0571
       },
       "buy_returns_since_rotation": {
-        "SBRE.L": -0.0127
+        "SBRE.L": 0.0058
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-06T07:11:56.928115+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-06T07:11:56.928115+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.003,
+      "sells": [
+        {
+          "ticker": "SBRE.L",
+          "price": 174.2,
+          "shares": 1.594283,
+          "gross": 277.72,
+          "cost": 0.14,
+          "avg_cost_at_exit": 173.1997,
+          "realized_pct": 0.0058,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0058
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "CARD.L",
+          "price": 77.1,
+          "shares": 1.233917,
+          "gross": 95.13,
+          "cost": 0.52
+        },
+        {
+          "ticker": "CAPD.L",
+          "price": 101.0,
+          "shares": 0.837601,
+          "gross": 84.6,
+          "cost": 0.47
+        },
+        {
+          "ticker": "TRI.L",
+          "price": 66.0,
+          "shares": 1.459609,
+          "gross": 96.33,
+          "cost": 0.53
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "SBRE.L": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "CARD.L": 0.0,
+        "CAPD.L": 0.0,
+        "TRI.L": 0.0
       },
       "verdict": null,
       "closed_at": null

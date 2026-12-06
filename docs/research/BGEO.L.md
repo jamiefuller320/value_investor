@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 8 · Updated 2026-12-02T15:44:31.252121+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-06T08:47:38.704974+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -47,4 +47,9 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 ### 2026-12-02T15:44:31.252121+00:00
 Since 25 Nov, supplied news is Kalkine dividend commentary and Yahoo quote or fair-value pages only; no new RNS or filings in the batch.  
 Strong buy screen is week twelve (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-06T08:47:38.704974+00:00
+Since 2 Dec, supplied news is Yahoo historical prices, Simply Wall St analysis, and a 4 Dec REG on dividend currency conversion only; no new RNS or company filings in the batch.  
+Strong buy screen is week thirteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.

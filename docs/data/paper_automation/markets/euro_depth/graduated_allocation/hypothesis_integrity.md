@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `graduated_allocation` · updated 2026-12-04T07:35:26.816740+00:00
+Track: `graduated_allocation` · updated 2026-12-06T07:15:07.646020+00:00
 
 ## Portfolio loser feedback
 
@@ -10,14 +10,7 @@ Track: `graduated_allocation` · updated 2026-12-04T07:35:26.816740+00:00
 
 ## Holding reviews
 
-### UMI.BR — intact / hold_tolerate (-0.8%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 91%
-
-### EG7.IR — intact / hold_tolerate (-0.5%)
+### EG7.IR — intact / hold_tolerate (-1.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -31,16 +24,23 @@ Track: `graduated_allocation` · updated 2026-12-04T07:35:26.816740+00:00
 - data_quality 1.00
 - conviction 75%
 
-### C5H.IR — intact / hold_tolerate (+2.7%)
+### C5H.IR — intact / hold_tolerate (+3.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 76%
 
-### AD.AS — intact / hold_tolerate (+3.2%)
+### AD.AS — intact / hold_tolerate (+4.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 86%
+
+### UMI.BR — intact / hold_tolerate (+5.3%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 91%

@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-06T02:48:10+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-06T10:57:59+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -80,6 +80,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261201-02 | Score lab 2026-12-01: neither 'near short-term lows' (price_position) nor its opposite (fitted scores favouring names less fallen from the 52-week high and higher in their recent range) sorted outperformance per capital-year out of sample (\|rho\| < 0.05). The short-term-low entry leg may be neutral for selection; worth checking its contribution on forward strategy-book data. | strategy-book, entry-timing, score-lab |
 | frag-20261203-01 | Spike lab 2026-12-03: in the primary's held US episodes, fast rises ran on slightly more often than they reverted (44-49% of 1/3/5-session spikes ended below the sale price; about half were missed runners). That is mild short-term continuation, which supports the registered let-rises-run-behind-a-ratcheting-floor hold rule rather than trimming into spikes. | strategy-book, spike-lab, exit-rules, us-rehearsal |
 | frag-20261203-02 | Spike lab 2026-12-03: the 1-session and plain 10% spike sales had a positive mean gain per trigger only in 2000-2006 (+1.2 to +6.2 pts), from a few large falls after a spike, while medians were negative everywhere. Selling into spikes behaved like rare crash insurance paid for by missed runners, not an edge; a forward look would only matter if a version review wants a crash hedge on held names. | strategy-book, spike-lab, tail-risk, us-rehearsal |
+| frag-20261206-01 | If `boundary_summary.pre_buy` (n=23) and `strong_buy_candidate` (n=10) names with `mean_weeks_on_boundary` ~10 precede bad 1w flip outcomes, monthly scan could test “slow boundary dwell” as a downgrade **warning** feature instead of post-flip penalties only. | hypothesis, trajectory, boundary |
+| frag-20261206-02 | **u5** shows positive `cumulative_exclusion_alpha` (+1.47%) while recommended **u2** is negative — speculative: optimize “cohort floor vs pool size” on the ladder objective rather than maximal exclude rate, and treat u2 selection rule as mis-specified for FTSE timing-wait cohort. | hypothesis, exclusion, u5 |
 
 ---
 

@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T21:40:55.180016+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-05T03:09:43.612032+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Audited HY27 and reiterated upgraded FY27 guidance still support the buy screen; this refresh adds no new disclosures—unchanged channel, margin and governance risks versus the quantitative screen.
+Rationale: No new disclosures since the 00:21 UTC refresh; the 03:07 UTC news batch is empty. HY27 results and upgraded FY27 guidance still support the buy screen, with competitive, cyclical and governance risks unchanged.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -47,3 +47,53 @@ News in the batch is syndicated Yahoo Finance UK and Kalkine growth/AI commentar
 No material change since the earlier 1 December refresh.  
 News batch since then is empty; no new trading statement, guidance or filing beyond prior routine disclosures.  
 Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.
+
+### 2026-12-02T14:49:16.220865+00:00
+No material change.  
+News batch since the last refresh is empty; no new trading statement, guidance change or RNS beyond the prior 1 December total voting rights notice.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.
+
+### 2026-12-02T18:05:50.739524+00:00
+No material change since the 2 December refresh.  
+The news batch since 14:49 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-02T21:50:37.876385+00:00
+No material change since the 18:05 UTC refresh on 2 December.  
+The news batch fetched at 21:49 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+The last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-03T17:57:52.302129+00:00
+No material change since the 2 December refresh.  
+The news batch fetched at 17:57 UTC on 3 December is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-03T19:59:11.066608+00:00
+No material change since the 17:57 UTC refresh on 3 December.  
+The news batch fetched at 19:50 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-03T22:16:45.438153+00:00
+No material change since the 19:59 UTC refresh on 3 December.  
+The news batch fetched at 22:15 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-04T17:57:33.508272+00:00
+No material change since the 3 December refresh.  
+No new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+News batch is one syndicated Yahoo Finance UK piece on valuation and key partners—nothing that alters the FY27 picture.
+
+### 2026-12-04T21:41:22.768575+00:00
+No material change since the 17:57 UTC refresh on 4 December.  
+The news batch fetched at 21:40 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-05T00:21:00.599988+00:00
+No material change since the 21:41 UTC refresh on 4 December.  
+The news batch fetched at 00:20 UTC on 5 December is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-05T03:09:43.612032+00:00
+No material change since the 00:21 UTC refresh on 5 December.  
+The news batch fetched at 03:07 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
+Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.

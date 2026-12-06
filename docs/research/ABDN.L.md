@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T21:37:13.341710+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-05T03:04:31.336660+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Q3 AUMA, interactive investor inflows and Standard Life proceeds align with the buy screen; Arriva adds pension/AUM optionality, but group outflows and FCF/dividend cover are still not resolved in filings.
+Confidence: 0.69
+Rationale: The £200m buyback and pending £210m AT1 redemption support the screen buy, but mixed Q3 flows, FCF basis mismatch and no flows or dividend-cover disclosure since October limit full alignment.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -48,3 +48,53 @@ Nov press is syndicated Kalkine/Yahoo on interactive investor momentum, cost foc
 No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS; material disclosures remain 26 Nov chair/governance (Magnusson from 1 Dec) and 1 Dec Arriva DB sponsorship (~£0.7bn assets, c.14k members).  
 1 Dec voting rights and share-plan RNS plus routine holdings/Form 8.3 notices; no other indexed filing changes.  
 News batch since the prior memo refresh is empty—no incremental press on flows, leverage or dividend cover.
+
+### 2026-12-02T14:45:13.368071+00:00
+No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS.  
+2 Dec RNS: up to £200m share buyback (Standard Life proceeds), from 3 Dec; £210m AT1 redemption on 14 Dec; pro forma total capital coverage c.225%.  
+2 Dec Form 8.3 and syndicated press on purchase of 1,434,362 Gresham House shares—fund dealing only; no new disclosure on flows, leverage or dividend cover.
+
+### 2026-12-02T18:01:21.938419+00:00
+No material change since the 2 Dec £200m buyback and AT1 redemption RNS already reflected in the prior refresh.  
+News batch since 14:45 UTC is empty.  
+Flows, leverage and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-02T21:46:31.448493+00:00
+No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
+News batch since 18:01 UTC is empty; no new substantive indexed filings beyond routine Form 8.3 and holdings notices.  
+Flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-03T17:54:07.882702+00:00
+No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
+The news batch since the prior refresh is a single generic Yahoo quote page only—no new primary disclosure on flows, leverage or dividend cover.  
+Group flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-03T19:12:31.311734+00:00
+No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
+The news batch since the 17:54 UTC refresh is empty; the afternoon filings index pull adds no new substantive RNS.  
+Flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-03T22:12:36.444300+00:00
+No material change since the 2 Dec £200m buyback and £210m AT1 redemption RNS already in the memo.  
+News batch since the 19:12 UTC refresh is empty; the 22:12 filings index pull adds no new substantive RNS.  
+Flows and dividend cover remain undisclosed since the 21 Oct Q3 AUMA and flows update.
+
+### 2026-12-04T17:53:53.093087+00:00
+No trading update or accounts since the 21 Oct 2026 Q3 AUMA and flows RNS; capital-allocation news remains the 2 Dec £200m buyback (from 3 Dec) and £210m AT1 redemption due 14 Dec.  
+The 4 Dec filings index adds only routine Form 8.3 (Rotork)—no new substantive company RNS since the prior refresh.  
+4 Dec news is a generic Yahoo quote page and syndicated chair/governance commentary—no primary disclosure on flows, leverage or dividend cover.
+
+### 2026-12-04T21:38:05.098983+00:00
+No material change since the 17:53 UTC refresh on 4 December.
+News batch since then is empty; the 21:37 filings pull adds only routine Form 8.3 (Rotork) on 4 December—no new trading update or accounts.
+Latest substantive disclosures remain the 2 December £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-05T00:17:13.595923+00:00
+No material change since the 4 December 21:38 UTC structured verdict refresh.  
+The 5 December news batch is empty; the filings index pull adds no new substantive company RNS beyond routine third-party holding notices.  
+Capital allocation remains the 2 December £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-05T03:04:31.336660+00:00
+No material change since the 5 December 00:17 UTC structured verdict refresh.  
+The news batch since then is empty; the 03:04 UTC filings index pull adds no substantive company RNS beyond routine third-party holding notices (e.g. Form 8.3 Rotork, 4 December).  
+Latest capital actions remain the 2 December £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

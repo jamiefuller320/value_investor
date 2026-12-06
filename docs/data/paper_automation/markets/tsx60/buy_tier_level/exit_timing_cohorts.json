@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-12-04T07:33:06.740163+00:00",
+  "updated_at": "2026-12-06T07:12:03.178123+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level:SAP.TO:2026-09-13T02:49:57.191830-04:00",
@@ -359,7 +359,7 @@
       "ticker": "MRU.TO",
       "name": "Metro Inc.",
       "started_at": "2026-09-13T02:49:57.191830-04:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -412,13 +412,21 @@
           "unrealized_pct": 0.0945,
           "peak_unrealized_pct": 0.104,
           "trough_unrealized_pct": -0.0215
+        },
+        {
+          "scored_at": "2026-12-06T02:12:03.051650-05:00",
+          "days_after": 84,
+          "price": 95.63,
+          "unrealized_pct": 0.0614,
+          "peak_unrealized_pct": 0.1264,
+          "trough_unrealized_pct": -0.0215
         }
       ],
       "peak_unrealized_pct": 0.1264,
       "trough_unrealized_pct": -0.0215,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
+      "close_reason": "recovered_max_window",
+      "closed_at": "2026-12-06T02:12:03.051650-05:00",
       "linked_sell_trade_id": null
     },
     {
@@ -427,7 +435,7 @@
       "ticker": "WSP.TO",
       "name": "WSP Global Inc.",
       "started_at": "2026-09-13T02:49:57.191830-04:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -480,13 +488,21 @@
           "unrealized_pct": -0.0077,
           "peak_unrealized_pct": 0.0498,
           "trough_unrealized_pct": -0.1204
+        },
+        {
+          "scored_at": "2026-12-06T02:12:03.051650-05:00",
+          "days_after": 84,
+          "price": 206.32,
+          "unrealized_pct": 0.1284,
+          "peak_unrealized_pct": 0.1284,
+          "trough_unrealized_pct": -0.1204
         }
       ],
-      "peak_unrealized_pct": 0.1271,
+      "peak_unrealized_pct": 0.1284,
       "trough_unrealized_pct": -0.1204,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
+      "close_reason": "recovered_max_window",
+      "closed_at": "2026-12-06T02:12:03.051650-05:00",
       "linked_sell_trade_id": null
     },
     {
@@ -1692,7 +1708,7 @@
           "trough_unrealized_pct": -0.0062
         }
       ],
-      "peak_unrealized_pct": -0.0062,
+      "peak_unrealized_pct": 0.0036,
       "trough_unrealized_pct": -0.0089,
       "recovered_to_breakeven": true,
       "close_reason": null,
@@ -1739,6 +1755,47 @@
       ],
       "research_verdict_at_start": null,
       "unrealized_pct_at_thesis": 0.0
+    },
+    {
+      "episode_id": "buy_tier_level:AEM.TO:2026-12-06T02:12:03.051650-05:00",
+      "track_id": "buy_tier_level",
+      "ticker": "AEM.TO",
+      "name": "Agnico Eagle Mines Limited",
+      "started_at": "2026-12-06T02:12:03.051650-05:00",
+      "status": "open",
+      "stress_triggers": [
+        "exit_streak"
+      ],
+      "entry_mark": 255.44,
+      "avg_cost": 255.44,
+      "unrealized_pct_at_start": 0.0,
+      "screen_signal": "",
+      "effective_signal": "",
+      "data_quality_score": null,
+      "conviction_score": null,
+      "exit_streak_at_start": 1,
+      "momentum_grace": false,
+      "checkpoints": [],
+      "peak_unrealized_pct": 0.0,
+      "trough_unrealized_pct": 0.0,
+      "recovered_to_breakeven": true,
+      "close_reason": null,
+      "closed_at": null,
+      "linked_sell_trade_id": null,
+      "thesis_status_at_start": "broken",
+      "recommended_action_at_start": "exit_candidate",
+      "thesis_reasons_at_start": [
+        "cheapness lost and not in buy tier"
+      ],
+      "failed_families_at_start": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "research_verdict_at_start": null,
+      "unrealized_pct_at_thesis": 0.0
     }
   ],
   "swap_rotations": [
@@ -1746,7 +1803,7 @@
       "rotation_id": "buy_tier_level:2026-09-13T02:49:57.191830-04:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-09-13T02:49:57.191830-04:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0018,
       "sells": [
         {
@@ -2131,32 +2188,39 @@
           "avg_sell_return": 0.0115,
           "avg_buy_return": 0.0348,
           "replacement_delta": 0.0233
+        },
+        {
+          "scored_at": "2026-12-06T02:12:03.051650-05:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0478,
+          "avg_buy_return": 0.0479,
+          "replacement_delta": 0.0001
         }
       ],
       "sell_returns_since_rotation": {
-        "PPL.TO": 0.1127,
-        "OTEX.TO": 0.0194,
-        "ABX.TO": -0.1257,
-        "SAP.TO": 0.133,
+        "PPL.TO": 0.113,
+        "OTEX.TO": 0.0,
+        "ABX.TO": -0.1079,
+        "SAP.TO": 0.1472,
         "K.TO": 0.0,
-        "CNR.TO": 0.0833,
-        "L.TO": 0.1585,
-        "MG.TO": 0.0051,
-        "IFC.TO": 0.0732,
-        "TECK-B.TO": -0.1118,
-        "WSP.TO": 0.1439,
-        "RCI-B.TO": 0.0002,
-        "MRU.TO": 0.0744
+        "CNR.TO": 0.0814,
+        "L.TO": 0.163,
+        "MG.TO": -0.0014,
+        "IFC.TO": 0.0864,
+        "TECK-B.TO": -0.1241,
+        "WSP.TO": 0.1451,
+        "RCI-B.TO": 0.0339,
+        "MRU.TO": 0.0847
       },
       "buy_returns_since_rotation": {
         "SU.TO": 0.0,
         "CNQ.TO": 0.0703,
         "CVE.TO": 0.0083,
-        "TRI.TO": 0.1364,
+        "TRI.TO": 0.161,
         "NTR.TO": 0.0
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "replacement_outperformed",
+      "closed_at": "2026-12-06T02:12:03.051650-05:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-09-15T03:34:20.927714-04:00",
@@ -2248,9 +2312,9 @@
         "CVE.TO": 0.0
       },
       "buy_returns_since_rotation": {
-        "OTEX.TO": -0.0207,
-        "ABX.TO": -0.1025,
-        "SAP.TO": 0.1214,
+        "OTEX.TO": -0.0393,
+        "ABX.TO": -0.0841,
+        "SAP.TO": 0.1354,
         "CNQ.TO": 0.0608
       },
       "verdict": null,
@@ -2449,15 +2513,15 @@
       ],
       "sell_returns_since_rotation": {
         "SU.TO": 0.0,
-        "TRI.TO": 0.1364,
+        "TRI.TO": 0.161,
         "NTR.TO": 0.0,
-        "OTEX.TO": -0.0094,
-        "ABX.TO": -0.1082,
-        "SAP.TO": 0.1273
+        "OTEX.TO": -0.0282,
+        "ABX.TO": -0.09,
+        "SAP.TO": 0.1414
       },
       "buy_returns_since_rotation": {
         "GIB-A.TO": 0.0,
-        "PPL.TO": 0.1202
+        "PPL.TO": 0.1205
       },
       "verdict": null,
       "closed_at": null
@@ -2591,17 +2655,17 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "L.TO": 0.1308,
+        "L.TO": 0.1352,
         "GIB-A.TO": 0.0
       },
       "buy_returns_since_rotation": {
         "CNQ.TO": 0.0474,
         "K.TO": 0.013,
-        "TECK-B.TO": -0.1037,
-        "WSP.TO": 0.1407,
-        "RCI-B.TO": 0.0207,
-        "SAP.TO": 0.1146,
-        "PPL.TO": 0.1071
+        "TECK-B.TO": -0.1161,
+        "WSP.TO": 0.142,
+        "RCI-B.TO": 0.0551,
+        "SAP.TO": 0.1286,
+        "PPL.TO": 0.1074
       },
       "verdict": null,
       "closed_at": null
@@ -2670,7 +2734,7 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "TECK-B.TO": -0.1246
+        "TECK-B.TO": -0.1367
       },
       "buy_returns_since_rotation": {
         "CVE.TO": 0.0564
@@ -2827,7 +2891,7 @@
       },
       "buy_returns_since_rotation": {
         "K.TO": 0.2247,
-        "IFC.TO": 0.1577
+        "IFC.TO": 0.172
       },
       "verdict": null,
       "closed_at": null
@@ -2931,15 +2995,15 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "PPL.TO": 0.1243
+        "PPL.TO": 0.1246
       },
       "buy_returns_since_rotation": {
-        "WSP.TO": 0.2686,
-        "ABX.TO": -0.0525,
+        "WSP.TO": 0.2701,
+        "ABX.TO": -0.0331,
         "CNQ.TO": 0.0942,
-        "CNR.TO": 0.1135,
-        "MRU.TO": 0.0582,
-        "IFC.TO": 0.1577
+        "CNR.TO": 0.1116,
+        "MRU.TO": 0.0684,
+        "IFC.TO": 0.172
       },
       "verdict": null,
       "closed_at": null
@@ -3135,16 +3199,16 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "WSP.TO": 0.261,
-        "OTEX.TO": -0.0809,
+        "WSP.TO": 0.2624,
+        "OTEX.TO": -0.0983,
         "CNQ.TO": 0.0,
-        "CNR.TO": 0.0858,
-        "MRU.TO": 0.0378,
-        "ABX.TO": -0.0827
+        "CNR.TO": 0.0839,
+        "MRU.TO": 0.0478,
+        "ABX.TO": -0.064
       },
       "buy_returns_since_rotation": {
-        "TECK-B.TO": -0.143,
-        "L.TO": 0.1104
+        "TECK-B.TO": -0.1548,
+        "L.TO": 0.1148
       },
       "verdict": null,
       "closed_at": null
@@ -3212,7 +3276,7 @@
         "K.TO": 0.1943
       },
       "buy_returns_since_rotation": {
-        "L.TO": 0.0288
+        "L.TO": 0.0329
       },
       "verdict": null,
       "closed_at": null
@@ -3334,16 +3398,16 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "RCI-B.TO": 0.1065,
+        "RCI-B.TO": 0.1437,
         "CNQ.TO": -0.038
       },
       "buy_returns_since_rotation": {
         "CVE.TO": 0.0063,
-        "TECK-B.TO": -0.0105,
-        "L.TO": 0.0338,
-        "ABX.TO": -0.0084,
-        "CNR.TO": 0.065,
-        "IFC.TO": 0.0447
+        "TECK-B.TO": -0.0242,
+        "L.TO": 0.0379,
+        "ABX.TO": 0.0118,
+        "CNR.TO": 0.0632,
+        "IFC.TO": 0.0576
       },
       "verdict": null,
       "closed_at": null
@@ -3407,7 +3471,7 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "TECK-B.TO": -0.0714
+        "TECK-B.TO": -0.0842
       },
       "buy_returns_since_rotation": {
         "CNQ.TO": -0.0337
@@ -3665,19 +3729,19 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "WSP.TO": 0.1049,
+        "WSP.TO": 0.1062,
         "CVE.TO": 0.0107,
-        "L.TO": 0.0278,
-        "ABX.TO": 0.0246,
-        "CNR.TO": 0.0631,
-        "IFC.TO": 0.0604,
-        "SAP.TO": 0.1069,
-        "MG.TO": 0.036
+        "L.TO": 0.0319,
+        "ABX.TO": 0.0455,
+        "CNR.TO": 0.0613,
+        "IFC.TO": 0.0735,
+        "SAP.TO": 0.1208,
+        "MG.TO": 0.0292
       },
       "buy_returns_since_rotation": {
         "CNQ.TO": -0.0539,
         "NTR.TO": 0.1221,
-        "CP.TO": 0.092
+        "CP.TO": 0.09
       },
       "verdict": null,
       "closed_at": null
@@ -3762,11 +3826,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "CNR.TO": 0.0631,
+        "CNR.TO": 0.0613,
         "NTR.TO": 0.1221
       },
       "buy_returns_since_rotation": {
-        "CP.TO": 0.092
+        "CP.TO": 0.09
       },
       "verdict": null,
       "closed_at": null
@@ -3852,10 +3916,10 @@
         "CVE.TO": 0.0469
       },
       "buy_returns_since_rotation": {
-        "OTEX.TO": -0.1083,
+        "OTEX.TO": -0.1252,
         "CNQ.TO": 0.0834,
-        "CP.TO": 0.0418,
-        "TECK-B.TO": -0.0253
+        "CP.TO": 0.0399,
+        "TECK-B.TO": -0.0387
       },
       "verdict": null,
       "closed_at": null
@@ -3907,13 +3971,20 @@
           "avg_sell_return": 0.0068,
           "avg_buy_return": 0.0524,
           "replacement_delta": 0.0456
+        },
+        {
+          "scored_at": "2026-12-06T02:12:03.051650-05:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0137,
+          "avg_buy_return": 0.082,
+          "replacement_delta": 0.0683
         }
       ],
       "sell_returns_since_rotation": {
-        "IFC.TO": 0.0013
+        "IFC.TO": 0.0137
       },
       "buy_returns_since_rotation": {
-        "PPL.TO": 0.0817
+        "PPL.TO": 0.082
       },
       "verdict": null,
       "closed_at": null
@@ -3982,12 +4053,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "PPL.TO": 0.0817
+        "PPL.TO": 0.082
       },
       "buy_returns_since_rotation": {
-        "WSP.TO": 0.1358,
-        "MRU.TO": -0.0394,
-        "SAP.TO": 0.0145
+        "WSP.TO": 0.1371,
+        "MRU.TO": -0.0302,
+        "SAP.TO": 0.0273
       },
       "verdict": null,
       "closed_at": null
@@ -4095,7 +4166,7 @@
       "sell_returns_since_rotation": {
         "AEM.TO": 0.0041,
         "CNQ.TO": 0.0463,
-        "SAP.TO": -0.0187
+        "SAP.TO": -0.0064
       },
       "buy_returns_since_rotation": {
         "CTC-A.TO": 0.0
@@ -4167,12 +4238,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "IFC.TO": -0.0067
+        "IFC.TO": 0.0056
       },
       "buy_returns_since_rotation": {
-        "OTEX.TO": -0.0777,
+        "OTEX.TO": -0.0953,
         "K.TO": 0.4152,
-        "TECK-B.TO": 0.0007
+        "TECK-B.TO": -0.0131
       },
       "verdict": null,
       "closed_at": null
@@ -4244,12 +4315,12 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "SAP.TO": -0.0196
+        "SAP.TO": -0.0072
       },
       "buy_returns_since_rotation": {
-        "WSP.TO": 0.133,
-        "TECK-B.TO": 0.0886,
-        "OTEX.TO": -0.01
+        "WSP.TO": 0.1342,
+        "TECK-B.TO": 0.0736,
+        "OTEX.TO": -0.0288
       },
       "verdict": null,
       "closed_at": null
@@ -4382,14 +4453,14 @@
       "sell_returns_since_rotation": {
         "K.TO": 0.1399,
         "CNQ.TO": -0.017,
-        "WSP.TO": 0.157
+        "WSP.TO": 0.1583
       },
       "buy_returns_since_rotation": {
-        "L.TO": -0.0064,
-        "MG.TO": 0.0964,
-        "ABX.TO": 0.1695,
-        "CP.TO": 0.0628,
-        "MRU.TO": -0.0382
+        "L.TO": -0.0025,
+        "MG.TO": 0.0893,
+        "ABX.TO": 0.1934,
+        "CP.TO": 0.0609,
+        "MRU.TO": -0.0289
       },
       "verdict": null,
       "closed_at": null
@@ -4548,11 +4619,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "WSP.TO": 0.0862,
-        "TECK-B.TO": 0.115,
-        "OTEX.TO": -0.032,
-        "MG.TO": 0.026,
-        "ABX.TO": 0.078
+        "WSP.TO": 0.0874,
+        "TECK-B.TO": 0.0996,
+        "OTEX.TO": -0.0504,
+        "MG.TO": 0.0193,
+        "ABX.TO": 0.1
       },
       "buy_returns_since_rotation": {
         "NTR.TO": 0.1457
@@ -4621,15 +4692,23 @@
           "cost": 0.02
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-06T02:12:03.051650-05:00",
+          "days_after": 7,
+          "avg_sell_return": 0.1457,
+          "avg_buy_return": 0.0113,
+          "replacement_delta": -0.1343
+        }
+      ],
       "sell_returns_since_rotation": {
         "NTR.TO": 0.1457
       },
       "buy_returns_since_rotation": {
-        "WSP.TO": 0.0703,
-        "OTEX.TO": -0.0473,
-        "MG.TO": 0.0362,
-        "SAP.TO": -0.0027
+        "WSP.TO": 0.0715,
+        "OTEX.TO": -0.0654,
+        "MG.TO": 0.0295,
+        "SAP.TO": 0.0098
       },
       "verdict": null,
       "closed_at": null
@@ -4730,9 +4809,9 @@
       ],
       "checkpoints": [],
       "sell_returns_since_rotation": {
-        "WSP.TO": 0.0,
-        "MG.TO": 0.0,
-        "CP.TO": 0.0
+        "WSP.TO": 0.0011,
+        "MG.TO": -0.0065,
+        "CP.TO": -0.0018
       },
       "buy_returns_since_rotation": {
         "AEM.TO": 0.0
@@ -4741,5 +4820,5 @@
       "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-12-04T02:33:06.590841-05:00"
+  "hypothesis_outcome_link_updated_at": "2026-12-06T02:12:03.051650-05:00"
 }

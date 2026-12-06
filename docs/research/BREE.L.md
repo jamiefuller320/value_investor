@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 8 · Updated 2026-12-01T21:39:42.803248+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-05T03:07:46.356397+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Nov trading update supports revenue momentum but guides FY26 underlying EBITDA to the consensus low end on H2 energy costs; research still confirms the screen buy on valuation and ~2.0x leverage, with cyclical risks unchanged.
+Rationale: The 19 Nov trading update still supports the buy screen on value and leverage, but FY26 underlying EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -47,4 +47,54 @@ Late-Nov news is third-party Kalkine/Yahoo commentary only.
 ### 2026-12-01T21:39:42.803248+00:00
 No new articles in the 21:39 news batch since the earlier 1 Dec refresh; no additional indexed RNS.  
 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-02T14:48:26.395211+00:00
+2 Dec RNS is a routine LR 6.4.6 disclosure: Clive Watson will step down from Kier NED and audit-chair roles in March 2027; his Breedon independent NED role is unchanged.  
+The 14:47 news batch since the 1 Dec refresh has no new articles; no trading update or new accounts.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.
+
+### 2026-12-02T18:04:42.139389+00:00
+The 18:04 news batch since the 14:48 refresh has no new articles; no additional indexed RNS.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-02T21:49:28.960073+00:00
+The 21:48 news batch since the 18:04 refresh has no new articles; no additional indexed RNS.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-03T17:56:47.676492+00:00
+The 17:56 news batch since the 21:49 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-03T19:49:37.657106+00:00
+The 19:36 news batch since the 17:56 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-03T22:15:28.712908+00:00
+The 22:14 news batch since the 19:49 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-04T17:56:06.208410+00:00
+The 17:55 news batch since the 22:15 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-04T21:40:16.742249+00:00
+The 21:39 news batch since the 17:56 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-05T00:19:54.517164+00:00
+The 00:19 news batch since the 21:40 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-05T03:07:46.356397+00:00
+The 03:06 news batch since the 00:19 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.

@@ -1,47 +1,15 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-04T07:34:12.404688+00:00",
+    "local_time": "2026-12-06T07:13:47.961255+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-04T08:00:00+00:00",
-    "settle_at": "2026-12-04T09:15:00+00:00",
+    "market_open_at": "2026-12-06T08:00:00+00:00",
+    "settle_at": "2026-12-06T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [
-    {
-      "id": "bdd42a1e-6fc3-434f-89fd-a7a0779dc665",
-      "fund_id": "8353f516-bffb-4ba3-b5f9-62a77ea5d75b",
-      "acted_at": "2026-12-04T07:34:12.404688+00:00",
-      "ticker": "GALP.LS",
-      "side": "sell",
-      "sizing_mode": "cash",
-      "shares": 25.412495,
-      "price": 18.83,
-      "gross": 478.52,
-      "cost": 0.12,
-      "net_cash": 478.4,
-      "note": "Automated trim",
-      "name": "Galp Energia, SGPS, S.A.",
-      "avg_cost_at_exit": 19.8463
-    },
-    {
-      "id": "6c685103-3b21-4860-aeaf-9908559ad3d4",
-      "fund_id": "8353f516-bffb-4ba3-b5f9-62a77ea5d75b",
-      "acted_at": "2026-12-04T07:34:12.404688+00:00",
-      "ticker": "COR.LS",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 71.066579,
-      "price": 6.73,
-      "gross": 478.28,
-      "cost": 0.12,
-      "net_cash": -478.4,
-      "note": "Automated buy",
-      "name": "Corticeira Amorim, S.G.P.S., S.A."
-    }
-  ],
+  "trades": [],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -55,7 +23,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 956.56,
+    "nav": 961.74,
     "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -68,21 +36,21 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 478.28,
+    "target_sleeve_value": 480.87,
     "targets": [
       {
         "ticker": "GALP.LS",
         "name": "Galp Energia, SGPS, S.A.",
         "signal": "buy",
-        "conviction_score": 0.4289,
-        "price": 18.83
+        "conviction_score": 0.42269999999999996,
+        "price": 18.95
       },
       {
         "ticker": "COR.LS",
         "name": "Corticeira Amorim, S.G.P.S., S.A.",
         "signal": "buy",
-        "conviction_score": 0.281775,
-        "price": 6.73
+        "conviction_score": 0.33813,
+        "price": 6.76
       }
     ],
     "anticipated_exits": [],
@@ -95,9 +63,9 @@
         "ticker": "GALP.LS",
         "name": "Galp Energia, SGPS, S.A.",
         "reason": "Already near equal-weight target",
-        "value": 478.28,
-        "target_value": 478.28,
-        "conviction_score": 0.4289,
+        "value": 481.33,
+        "target_value": 480.87,
+        "conviction_score": 0.42269999999999996,
         "signal": "buy"
       },
       {
@@ -105,9 +73,9 @@
         "ticker": "COR.LS",
         "name": "Corticeira Amorim, S.G.P.S., S.A.",
         "reason": "Already near equal-weight target",
-        "value": 478.28,
-        "target_value": 478.28,
-        "conviction_score": 0.281775,
+        "value": 480.41,
+        "target_value": 480.87,
+        "conviction_score": 0.33813,
         "signal": "buy"
       }
     ],
@@ -121,8 +89,8 @@
       "name": "Galp Energia, SGPS, S.A.",
       "source": "paper",
       "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 18.83,
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 18.95,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -133,10 +101,10 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 6.73,
+      "mark": 6.76,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "neutral"
+      "timing_signal": "accumulate"
     }
   ],
   "fund": {
@@ -1430,9 +1398,25 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-06T07:13:47.961255+00:00",
+        "portfolio_value": 961.74,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 2,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-04T07:34:12.404688+00:00",
+    "last_mark_at": "2026-12-06T07:13:47.961255+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -1440,12 +1424,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (2 trade(s)).",
+  "note": "Rebalanced after open settle (0 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "psi20",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:12.408339+00:00",
+    "generated_at": "2026-12-06T07:13:47.966209+00:00",
     "observe_only": true,
     "open_count": 4,
     "closed_count": 0,
@@ -1519,12 +1503,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 0
+    "checkpoints_added_this_pass": 1
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:12.408910+00:00",
+    "generated_at": "2026-12-06T07:13:47.967229+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -1616,12 +1600,12 @@
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 1
+      "hold_episodes": 0,
+      "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     }
   },
   "hypothesis_integrity": {
@@ -1629,8 +1613,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-04T07:34:12.409564+00:00",
-    "as_of": "2026-12-04T07:34:12.404688+00:00",
+    "updated_at": "2026-12-06T07:13:47.968386+00:00",
+    "as_of": "2026-12-06T07:13:47.961255+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -1643,7 +1627,7 @@
       "skip_underwater_urgency_when_intact": true
     },
     "holding_count": 2,
-    "underwater_count": 1,
+    "underwater_count": 0,
     "thesis_status_counts": {
       "intact": 1,
       "weakening": 1,
@@ -1652,33 +1636,31 @@
     },
     "portfolio_feedback": {
       "holding_count": 2,
-      "loser_count": 1,
-      "loser_share": 0.5,
-      "loser_nav_share": 0.5,
+      "loser_count": 0,
+      "loser_share": 0.0,
+      "loser_nav_share": 0.0,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
-      "within_tolerance": false,
-      "intact_loser_count": 1,
+      "within_tolerance": true,
+      "intact_loser_count": 0,
       "weakening_loser_count": 0,
       "broken_loser_count": 0,
       "family_fail_rate_losers": {
         "cheapness": 0.0,
-        "quality": 1.0,
+        "quality": 0.0,
         "dividend": 0.0,
-        "garp": 1.0,
+        "garp": 0.0,
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
         "quality": 1.0,
         "dividend": 0.0,
-        "garp": 0.0,
+        "garp": 0.5,
         "risk": 0.0
       },
-      "selection_feedback_flags": [
-        "garp fails more often among losers (100% vs 0%)"
-      ],
-      "balancing_hint": "hold_intact_review_selection",
+      "selection_feedback_flags": [],
+      "balancing_hint": "maintain",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
     },
     "holdings": [
@@ -1687,14 +1669,14 @@
         "name": "Galp Energia, SGPS, S.A.",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
-        "underwater": true,
+        "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0512,
-        "mark": 18.83,
+        "unrealized_pct": -0.0452,
+        "mark": 18.95,
         "avg_cost": 19.8463,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4289,
+        "conviction_score": 0.4227,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -1707,19 +1689,18 @@
         ],
         "research_verdict": "accumulate",
         "reasons": [
-          "price drawdown alone does not invalidate value thesis",
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 43%"
+          "conviction 42%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 43%"
+          "conviction 42%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -1731,12 +1712,12 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0,
-        "mark": 6.73,
+        "unrealized_pct": 0.0045,
+        "mark": 6.76,
         "avg_cost": 6.73,
         "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.2818,
+        "timing_signal": "accumulate",
+        "conviction_score": 0.3381,
         "data_quality_score": 0.95,
         "passed_families": [
           "cheapness",
@@ -1750,7 +1731,7 @@
         "research_verdict": "caution",
         "reasons": [
           "research verdict caution",
-          "conviction 28% below intact floor",
+          "conviction 34% below intact floor",
           "still buy",
           "cheapness family still passes"
         ],
@@ -1761,7 +1742,7 @@
         ],
         "weaken_reasons": [
           "research verdict caution",
-          "conviction 28% below intact floor"
+          "conviction 34% below intact floor"
         ],
         "broken_reasons": []
       }
@@ -1773,7 +1754,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:12.410378+00:00",
+    "generated_at": "2026-12-06T07:13:47.969907+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -1848,7 +1829,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-04T07:34:12.411723+00:00",
+    "generated_at": "2026-12-06T07:13:47.972379+00:00",
     "open_count": 1,
     "closed_count": 3,
     "scored_count": 2,
@@ -1908,14 +1889,14 @@
       "recommit_scored": 1
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 1,
-    "marked_this_pass": 0,
+    "ingested_this_pass": 0,
+    "marked_this_pass": 1,
     "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:12.404688+00:00",
+    "generated_at": "2026-12-06T07:13:47.961255+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -1965,14 +1946,14 @@
     "ingested_this_pass": {
       "opened": 0,
       "closed": 0,
-      "tagged_on_book": 1,
+      "tagged_on_book": 0,
       "tagged_off_book": 0
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:12.404688+00:00",
+    "generated_at": "2026-12-06T07:13:47.961255+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -1980,148 +1961,39 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 1,
-    "card_count": 1,
+    "proposal_count": 0,
+    "card_count": 0,
     "verdict_counts": {
       "agree": 0,
-      "veto": 1,
+      "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {
-      "buy": {
-        "agree": 0,
-        "veto": 1,
-        "abstain": 0
-      }
-    },
-    "disagree_vs_heuristic_count": 1,
-    "cards": [
-      {
-        "ticker": "COR.LS",
-        "name": "Corticeira Amorim, S.G.P.S., S.A.",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
-        "shadow_verdict": "veto",
-        "reasons": [
-          "Algo proposes buy while still_buyish is false, so the name is not buy/strong_buy on the decision screen.",
-          "Effective screen_signal is hold, which does not align with a new buy.",
-          "research_verdict is caution with overlay_bound true, weighing against adding exposure.",
-          "rank_drop is 0 (conviction_rank 2 vs entry_rank 2), so there is no rank-based excuse for buying outside the buyish cohort."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated buy"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "hold"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 2
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 2
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "caution"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": false
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-04T07:34:12.404688+00:00",
-        "proposal_id": "buy_tier_level_native:COR.LS:buy:2026-12-04T07:34:12.404688+00:00",
-        "meta": {
-          "still_buyish": false,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "caution",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "abstain",
-            "reasons": [
-              "Buy while not buyish \u2014 abstain."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      }
-    ],
+    "by_algo_action": {},
+    "disagree_vs_heuristic_count": 0,
+    "cards": [],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null,
-      "llm_card_count": 1
+      "fallback": null
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-04T07:34:12.404688+00:00",
+      "generated_at": "2026-12-06T07:13:47.961255+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 1,
+      "card_count": 0,
       "verdict_counts": {
         "agree": 0,
-        "veto": 1,
+        "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {
-        "buy": {
-          "agree": 0,
-          "veto": 1,
-          "abstain": 0
-        }
-      },
+      "by_algo_action": {},
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2137,7 +2009,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-04T07:34:18.072966+00:00",
+  "generated_at": "2026-12-06T07:13:47.976015+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

@@ -3,7 +3,7 @@
   "registration_id": "n215-soft-band-veto-v0",
   "recipe_id": "n215-soft-score-recipe-v0",
   "deferred_id": "N215",
-  "generated_at": "2026-12-05T07:51:08.275177+00:00",
+  "generated_at": "2026-12-06T07:51:25.216060+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "For each pre-registered soft-veto band threshold on sealed N200 closed episodes (charts \u2264 buy_ts), what is catch rate among deep losers (fair-cost \u2264 \u221210%) vs miss rate among large winners (\u2265 +10%)? Companion: risk_score distribution. Observe labels only \u2014 no live gate.",
@@ -64,8 +64,8 @@
   "cohort": {
     "N200_closed": 122,
     "N200_coverage": 120,
-    "N206_closed": 336,
-    "N206_coverage": 326,
+    "N206_closed": 338,
+    "N206_coverage": 328,
     "N210_closed": 8,
     "deep_losers": 8,
     "large_winners": 9,
@@ -193,8 +193,8 @@
         "live_veto": false
       },
       "N206": {
-        "closed": 336,
-        "coverage": 326,
+        "closed": 338,
+        "coverage": 328,
         "fired": 58,
         "deep_catch": "10/44",
         "deep_n": 10,
@@ -204,8 +204,8 @@
         "large_total": 57,
         "base_fc_median": 0.011615,
         "alt_fc_median": 0.016594499999999998,
-        "base_fc_sum": 7.324113,
-        "alt_fc_sum": 7.92282,
+        "base_fc_sum": 7.35966,
+        "alt_fc_sum": 7.958367,
         "delta_fc_sum": 0.598707,
         "live_veto": false,
         "role": "full_cohort_contaminated_report_only",
@@ -233,8 +233,8 @@
         "claim_set": false
       },
       "N206_post_warm": {
-        "closed": 64,
-        "coverage": 63,
+        "closed": 66,
+        "coverage": 65,
         "fired": 10,
         "deep_catch": "0/1",
         "deep_n": 0,
@@ -243,9 +243,9 @@
         "large_n": 0,
         "large_total": 6,
         "base_fc_median": 0.026592,
-        "alt_fc_median": 0.029802000000000002,
-        "base_fc_sum": 1.744616,
-        "alt_fc_sum": 1.620374,
+        "alt_fc_median": 0.029418,
+        "base_fc_sum": 1.780163,
+        "alt_fc_sum": 1.655921,
         "delta_fc_sum": -0.124242,
         "live_veto": false,
         "role": "n206_warm_claim_set",
@@ -19371,6 +19371,107 @@
       }
     },
     {
+      "ticker": "NUE",
+      "book": "N206",
+      "buy_ts": "2026-10-29T06:53:12+00:00",
+      "buy_day": "2026-10-29",
+      "fair_cost": 0.00522,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 476,
+      "risk_score": 0.520775,
+      "band": "WARN",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.5208 band=WARN",
+        "f_elev_abs=1.000\u00d7w0.15\u21920.150",
+        "f_near_high=1.000\u00d7w0.12\u21920.120",
+        "f_elev_range=1.000\u00d7w0.10\u21920.100",
+        "f_r20=1.000\u00d7w0.10\u21920.100",
+        "f_rsi_level=0.635\u00d7w0.08\u21920.051",
+        "twin_peak elev_abs=0.0 elev_range=0.0",
+        "hard_fires=I01,I02"
+      ],
+      "cited_features": {
+        "f_elev_abs": 1.0,
+        "f_elev_range": 1.0,
+        "f_near_high": 1.0,
+        "f_r20": 1.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.63469,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_elev_abs",
+          "value": 1.0,
+          "weight": 0.15,
+          "contribution": 0.15
+        },
+        {
+          "feature": "f_near_high",
+          "value": 1.0,
+          "weight": 0.12,
+          "contribution": 0.12
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_r20",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.63469,
+          "weight": 0.08,
+          "contribution": 0.050775
+        }
+      ],
+      "hard_fires": {
+        "I01": true,
+        "I02": true,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 1.0,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 275.29,
+        "dist_abs": 0.0,
+        "r20": 0.16658191372150188,
+        "rsi_t0": 69.04070554768944,
+        "mid_range_60": 1.0,
+        "twin": {
+          "i1": 415,
+          "i2": 475,
+          "peak1": 274.09,
+          "peak2": 275.29,
+          "trough": 233.75,
+          "peak_hi": 275.29,
+          "elev_abs": 0.0,
+          "elev_range": 0.0
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 476,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "ACN",
       "book": "N206",
       "buy_ts": "2026-10-30T06:53:13+00:00",
@@ -30010,6 +30111,76 @@
         "death_cross": false,
         "lost_200": false,
         "bars": 499,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "PCAR",
+      "book": "N206",
+      "buy_ts": "2026-11-29T06:24:02+00:00",
+      "buy_day": "2026-11-29",
+      "fair_cost": 0.030327,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 496,
+      "risk_score": 0.07782,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0778 band=PASS",
+        "f_r20=0.524\u00d7w0.10\u21920.052",
+        "f_rsi_level=0.317\u00d7w0.08\u21920.025",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.52444,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.317204,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_r20",
+          "value": 0.52444,
+          "weight": 0.1,
+          "contribution": 0.052444
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.317204,
+          "weight": 0.08,
+          "contribution": 0.025376
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.369718,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 109.97,
+        "dist_abs": 0.19957784409345652,
+        "r20": 0.07866601275134877,
+        "rsi_t0": 59.516115716889665,
+        "mid_range_60": 0.369718309859155,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 496,
         "lookback_used": 126
       }
     },
