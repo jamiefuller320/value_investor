@@ -71,10 +71,70 @@ def test_declare_copies_frozen_names_and_leaves_grok_46(tmp_path: Path, source_r
     assert not (tmp_path / "manifest.json").exists()
 
 
+def test_usable_data_ignores_length() -> None:
+    from value_investor.memo_usable_data import score_memo
+
+    entry = {"decline_verdict": "clear", "sector_verdict": "sound", "rsi_14": 30.01}
+
+    def memo(paths: list[str], *, fcf: bool, words: int) -> dict:
+        raw = ("word " * words) + (
+            "\nNUMBERS\n- Free cash flow | 10 | FY2026 | [sec_companyfacts.json]\n"
+            if fcf
+            else ""
+        )
+        return {
+            "raw_text": raw,
+            "checks": {
+                "evidence": [
+                    {"path": path, "filing_body": True, "quote_found": True} for path in paths
+                ],
+                "numbers": [{"metric": "Free cash flow", "found": True}] if fcf else [],
+                "thesis_breaks": [],
+                "hallucination_flag_total": 0,
+            },
+        }
+
+    short = score_memo(memo(["a.txt"], fcf=True, words=20), entry)
+    long = score_memo(memo(["a.txt"], fcf=True, words=800), entry)
+    assert short == long
+    thin = score_memo(memo(["a.txt"], fcf=False, words=20), entry)
+    assert thin["fcf_basis"] == 0
+    assert short["fcf_basis"] == 2
+    assert short["filings"] == 1
+
+
+def test_committed_usable_data_decision_keeps_composer() -> None:
+    from value_investor.memo_usable_data import decide_store
+
+    store = Path("docs/data/memo_model_comparison_grok47")
+    verdict = decide_store(store, now=datetime(2026, 12, 6, 2, 40, tzinfo=UTC))
+    committed = json.loads((store / "decision.json").read_text())
+    assert committed == verdict
+    assert verdict["outcome"] == "incumbent_better_usable_data"
+    assert verdict["better_model"] == "composer-2.5"
+    assert verdict["human_rating_used"] is False
+    assert verdict["presentation_used"] is False
+    assert verdict["judge_preference_used"] is False
+    assert verdict["pair_wins"] == {"incumbent": 7, "challenger": 1, "tie": 4}
+    assert verdict["l702"]["eligible"] is False
+    assert verdict["l702"]["started"] is False
+    assert verdict["l702"]["challenger"] == "grok-4.6"
+    assert verdict["influences_live"] is False
+    rows = g47.findings(Path("."))
+    titles = [row["title"] for row in rows]
+    assert "Grok-4.7 memo model comparison decided on usable data" in titles
+    assert not any("calibration" in title.lower() for title in titles)
+
+
 def test_committed_manifest_matches_declaration(source_root: Path) -> None:
     committed = json.loads(Path("docs/data/memo_model_comparison_grok47/manifest.json").read_text())
     fresh = g47.declare_manifest(source_root, datetime.fromisoformat(committed["generated_at"]))
-    assert committed == fresh
+    assert committed == g47.apply_owner_judge_cap(fresh)
+    assert committed["judge"]["cap_usd"] == 29.0
+    assert committed["budget"]["judge_cap_usd"] == 29.0
+    assert committed["budget"]["cap_usd"] == 22.0
+    assert committed["budget"]["comparison_cap_usd"] == 51.0
+    assert committed["judge_cap_override"]["previous_judge_cap_usd"] == 28.0
 
 
 def test_declare_refuses_once_generation_output_exists(source_root: Path) -> None:

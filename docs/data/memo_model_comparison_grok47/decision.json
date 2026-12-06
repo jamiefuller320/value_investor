@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "comparison_id": "memo-model-comparison-grok47-v1",
+  "rule": "usable-data-v1",
+  "decided_on": "2026-12-06",
+  "generated_at": "2026-12-06T02:40:00+00:00",
+  "owner_decision": "Do not ask for a calibration sample. Score which memo gives better usable data for the investment decision. Presentation is not the score.",
+  "outcome": "incumbent_better_usable_data",
+  "better_model": "composer-2.5",
+  "incumbent": "composer-2.5",
+  "challenger": "grok-4.7",
+  "human_rating_used": false,
+  "presentation_used": false,
+  "judge_preference_used": false,
+  "unused_because_presentation": [
+    "words",
+    "chars",
+    "confidence",
+    "verdict_wording",
+    "blind_judge_preference"
+  ],
+  "axes": {
+    "filings": "Distinct filing-body paths whose quote was found in the file.",
+    "fcf_basis": "2 when a found free-cash-flow figure is cited to a filing or company facts; 1 when the only found figure is a screen or snapshot; 0 when none.",
+    "overlay": "Checkable screen binds: the decline verdict, the sector verdict, and the frozen RSI. A missing bind scores 0.",
+    "action": "Thesis breaks that name a number and a cash, dividend, covenant, debt, leverage, revenue, or margin condition."
+  },
+  "thresholds": {
+    "min_pair_wins": 6,
+    "min_margin": 4
+  },
+  "pair_wins": {
+    "incumbent": 7,
+    "challenger": 1,
+    "tie": 4
+  },
+  "pairs_scored": 12,
+  "totals": {
+    "composer-2.5": {
+      "filings": 41,
+      "fcf_basis": 19,
+      "overlay": 1,
+      "action": 37
+    },
+    "grok-4.7": {
+      "filings": 35,
+      "fcf_basis": 11,
+      "overlay": 0,
+      "action": 33
+    }
+  },
+  "pairs": [
+    {
+      "slug": "ftse350__SCT.L",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 0
+      },
+      "incumbent": {
+        "filings": 3,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 5,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 2,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "ftse350__VLX.L",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 0
+      },
+      "incumbent": {
+        "filings": 2,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 1
+      },
+      "challenger": {
+        "filings": 2,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 1,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "ftse350__KLR.L",
+      "preferred": "challenger",
+      "axis_wins": {
+        "incumbent": 0,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 3,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 1
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 4,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "ftse350__BP.L",
+      "preferred": "tie",
+      "axis_wins": {
+        "incumbent": 1,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 5,
+        "fcf_basis": 1,
+        "overlay": 0,
+        "action": 2,
+        "hallucination_flag_total": 1
+      },
+      "challenger": {
+        "filings": 4,
+        "fcf_basis": 1,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "sp500__FIS",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 4,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 1,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "sp500__SNDK",
+      "preferred": "tie",
+      "axis_wins": {
+        "incumbent": 1,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 4,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 2,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 4,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "sp500__ADM",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 2,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 5,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 2,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "asx200__PLS.AX",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 0
+      },
+      "incumbent": {
+        "filings": 4,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 4,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "asx200__AAI.AX",
+      "preferred": "tie",
+      "axis_wins": {
+        "incumbent": 1,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 2,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 5,
+        "hallucination_flag_total": 1
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "asx200__WDS.AX",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 2,
+        "challenger": 0
+      },
+      "incumbent": {
+        "filings": 5,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 3,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 1,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "nasdaq100__STX",
+      "preferred": "tie",
+      "axis_wins": {
+        "incumbent": 1,
+        "challenger": 1
+      },
+      "incumbent": {
+        "filings": 2,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 2,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 2,
+        "fcf_basis": 0,
+        "overlay": 0,
+        "action": 4,
+        "hallucination_flag_total": 0
+      }
+    },
+    {
+      "slug": "nasdaq100__FANG",
+      "preferred": "incumbent",
+      "axis_wins": {
+        "incumbent": 3,
+        "challenger": 0
+      },
+      "incumbent": {
+        "filings": 5,
+        "fcf_basis": 2,
+        "overlay": 1,
+        "action": 3,
+        "hallucination_flag_total": 0
+      },
+      "challenger": {
+        "filings": 3,
+        "fcf_basis": 2,
+        "overlay": 0,
+        "action": 2,
+        "hallucination_flag_total": 0
+      }
+    }
+  ],
+  "l702": {
+    "eligible": false,
+    "started": false,
+    "challenger": "grok-4.6",
+    "note": "The 24-name run starts only if this objective result is inconclusive. grok-4.6 stays its challenger. This result is not inconclusive, so the run does not start."
+  },
+  "note": "composer-2.5 gives better usable data for the investment decision. Overlay binds are barely present (composer-2.5 1, grok-4.7 0 of 36), so they do not carry the result. Filings paths 41 vs 35; FCF basis points 19 vs 11. The live memo model is unchanged. No operational switch.",
+  "observe_only": true,
+  "influences_live": false
+}

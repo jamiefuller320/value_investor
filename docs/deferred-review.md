@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-05T17:17:00+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-06T02:48:10+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -317,7 +317,6 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N285 | **Auto-heal tests that pin live committed data** | Scheduled [skip ci] data commits repeatedly break PR CI via tests that pin values in committed live data (HBR.L EPS in gap-scan, GOOG matched_excess_pp in post-sale notes, memo grok-4.7 store emptiness, post-sale notes lag). Add a guard that flags new tests asserting literal values read from docs/data live stores, and a main-side canary that drafts the fixture fix when a data commit breaks such a test, instead of each open PR failing in turn. | Another PR CI failure caused by a scheduled data commit changing a pinned live value, or after the engineering-queue self-heal PR merges |
 | N286 | **Backfill preflight park evidence for legacy reburn parks from Actions logs** | Parks before 2026-12-05 only say 'preflight failed' (reason heredoc bug), so clash-caused reburn self-heal cannot see them. A one-shot read-only tool could parse failed engineering-agent run logs (gh run view --log-failed) into preflight_failures/reburn_cause so housekeep can classify them, instead of human list-parked triage. | Legacy reburn_loop parks without reburn_cause still hold the engineering queue pause after one human list-parked triage pass |
 | N287 | **Re-calibrate grok-4.6 memo comparison on 11 salvaged pairs** | JSON-repair salvage (2026-12-05) lifted the first memo comparison from 5 to 11 judged pairs. On 11 pairs complete_pairs (11>=10) and judge_prefers_challenger (8 vs 1) pass; the decision stays inconclusive_keep only because the rated 4-name calibration agreed 2/4. Rule v2 resampling on 11 pairs picks SCT.L, FIS, WDS.AX, STX (owner already rated SCT.L and STX). Re-deciding needs the owner to rate the two new names; judge_results/calibration are frozen until then. | Owner chooses to re-rate the resampled calibration (FIS, WDS.AX) or the grok-4.7 comparison decides first |
-| N288 | **Grok-4.7 memo comparison needs one judge call past its cap** | After salvage the grok-4.7 comparison has 11/12 pairs judged in both orders. sp500__SNDK BA failed mid-text (stray bracket, not repairable) with 1 of 2 attempts used; one more judge call (~$0.94) would settle it, but the declared $28 judge cap is at $27.26. Options: owner amends the cap by ~$1, or accepts SNDK as unjudged (needs a rule note since settled() waits on attempts). | Owner decides on the grok-4.7 judge cap or on closing SNDK as unjudged |
 
 ---
 
