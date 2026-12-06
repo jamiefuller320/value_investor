@@ -32,8 +32,9 @@ def test_ftse350_pound_caps_cover_priced_names():
     missing = [row for row in rows if row.cap_gbp is None]
     by_ticker = {row.ticker: row for row in rows}
 
-    assert len(computable) == 249
-    assert len(missing) == 101
+    # SPI.L left the FTSE 350 screen; IGET.L joined with no stored price or cap.
+    assert len(computable) == 248
+    assert len(missing) == 102
 
     shel = by_ticker["SHEL.L"]
     assert shel.method == "price_x_financials_shares"

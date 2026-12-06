@@ -7617,6 +7617,120 @@ def test_eng_20261202_04_oiz_ir_allowlist_periods():
     )
 
 
+def test_eng_20261206_05_builtin_ir_allowlist_includes_hik_fy_presentation():
+    """eng-20261206-05: HIK.L healthcare buy-tier needs FY results-presentation deck on allowlist."""
+    from value_investor.research.filings import _BUILTIN_IR_URLS, fetch_filings_ir_allowlist
+
+    fy_deck = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    assert fy_deck in (_BUILTIN_IR_URLS.get("HIK.L") or [])
+    rows = fetch_filings_ir_allowlist("HIK.L")
+    by_url = {row["url"]: row for row in rows}
+    assert fy_deck in by_url
+    assert by_url[fy_deck]["period"] == "annual"
+    assert by_url[fy_deck]["source"] == "ir_allowlist"
+
+
+def test_eng_20261206_05_ir_allowlist_results_presentation_periods_hik_megp_itv():
+    """eng-20261206-05: healthcare/media/discretion presentation decks classify as annual/interim."""
+    rows_by_ticker = {
+        ticker: {row["url"]: row["period"] for row in fetch_filings_ir_allowlist(ticker)}
+        for ticker in ("HIK.L", "MEGP.L", "ITV.L")
+    }
+    assert (
+        rows_by_ticker["HIK.L"][
+            "https://www.hikma.com/media/5nyls5gx/"
+            "hikma-2025-interim-results-presentation-07-aug-2025.pdf"
+        ]
+        == "interim"
+    )
+    assert (
+        rows_by_ticker["MEGP.L"][
+            "https://me-group.com/wp-content/uploads/2026/03/"
+            "ME-Group-2025-Annual-Results-Presentation.pdf"
+        ]
+        == "annual"
+    )
+    assert (
+        rows_by_ticker["MEGP.L"][
+            "https://me-group.com/wp-content/uploads/2026/07/"
+            "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+        ]
+        == "interim"
+    )
+    assert (
+        rows_by_ticker["ITV.L"][
+            "https://www.itvplc.com/~/media/Files/I/ITV-PLC-V2/"
+            "ITV%20Plc%202025%20FY%20Results%20Presentation.pdf"
+        ]
+        == "annual"
+    )
+    assert (
+        rows_by_ticker["ITV.L"][
+            "https://www.itvplc.com/~/media/Files/I/ITV-PLC-V2/2026-IR/"
+            "2026-half-year-results-materials/ITV-plc-2026-half-year-results-presentation.pdf"
+        ]
+        == "interim"
+    )
+
+
+def test_eng_20261206_05_refetch_ir_presentation_sources_hik_fy_deck(tmp_path: Path, monkeypatch):
+    """eng-20261206-05: HIK.L FY results-presentation refetch writes OCF bridge metrics."""
+    fy_url = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    sample_body = (
+        "Hikma Pharmaceuticals 2025 Full year results\n"
+        "Three high quality businesses\n"
+        "Injectables Branded Hikma Rx\n"
+        "Cash flow, capex, and balance sheet\n"
+        "Dec 2024 Dec 2025 Operating cash flow 564 436 Operating cash flow/revenue 18.0% 13.0%\n"
+        + ("detail " * 400)
+    )
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    sources_dir = tmp_path / "sources"
+    sources_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.load_ir_url_allowlist",
+        lambda path=None: {"HIK.L": [fy_url]},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url: sample_body if url == fy_url else None,
+    )
+    result = refetch_ir_presentation_sources(
+        filings_dir,
+        ticker="HIK.L",
+        company_name="Hikma Pharmaceuticals PLC",
+        sources_dir=sources_dir,
+        max_bodies=1,
+    )
+    assert result["note"] == "refetch_ir_presentation_sources"
+    assert result["fetched"] >= 1
+    summary = result["ir_presentation_metrics"]
+    assert summary["mandatory"] is True
+    assert summary["bridge_count"] >= 1
+    saved = json.loads((sources_dir / "ir_presentation_metrics.json").read_text(encoding="utf-8"))
+    assert saved["bridge_count"] >= 1
+    ocf_bridges = [
+        bridge
+        for bridge in saved["bridges"]
+        if bridge.get("bridge_type") == "operating_cash_flow_highlight"
+    ]
+    assert ocf_bridges
+    by_label = {line["label"]: line["amount_millions"] for line in ocf_bridges[0]["lines"]}
+    assert by_label["operating_cash_flow_current"] == 436.0
+    assert by_label["operating_cash_flow_prior"] == 564.0
+
+
 def test_builtin_ir_allowlist_includes_una_as_eng_20261011_01():
     """eng-20261011-01: UNA.AS unmeasured — empty IR allowlist blocked refetch (igc-20261005-02)."""
     from value_investor.research.filings import _BUILTIN_IR_URLS, fetch_filings_ir_allowlist
