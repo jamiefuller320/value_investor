@@ -1,10 +1,10 @@
 # Filing event unknowns (observe-only, no extra calls)
 
-- Generated: `2026-11-29T10:38:25.951644+00:00`
-- Filings walked: **8169**
-- Routine dropped: **6923**
-- Known event class: **154**
-- Leftover candidates: **1092**
+- Generated: `2026-12-06T10:37:46.535348+00:00`
+- Filings walked: **8291**
+- Routine dropped: **7001**
+- Known event class: **157**
+- Leftover candidates: **1133**
 
 ## Recurring leftover phrases
 
@@ -13,13 +13,13 @@ These are taxonomy holes — not live scores.
 
 | n tickers | n headlines | phrase |
 |---:|---:|---|
-| 9 | 11 | `capital markets` |
+| 10 | 12 | `capital markets` |
 | 8 | 10 | `capital markets event` |
 | 8 | 10 | `markets event` |
 | 8 | 9 | `non-executive director` |
 | 8 | 8 | `appointment joint` |
 | 8 | 8 | `joint corporate` |
-| 7 | 10 | `dividend declaration` |
+| 7 | 9 | `dividend declaration` |
 | 7 | 8 | `board committee` |
 | 7 | 7 | `appointment joint corporate` |
 | 7 | 7 | `corporate broker` |
@@ -29,16 +29,17 @@ These are taxonomy holes — not live scores.
 | 6 | 9 | `report payments governments` |
 | 6 | 8 | `additional listing` |
 | 6 | 6 | `joint corporate broker` |
-| 6 | 6 | `publication prospectus` |
 | 5 | 7 | `annual results` |
-| 5 | 5 | `appointment non-executive` |
-| 5 | 5 | `appointment non-executive director` |
+| 5 | 7 | `disclosure table` |
+| 5 | 6 | `committee changes` |
+| 5 | 6 | `publication prospectus` |
 
 ## Sample leftover headlines
 
 | ticker | period | headline |
 |---|---|---|
 | `ABDN.L` | other | Appointment of Chair and Governance Changes |
+| `ABDN.L` | other | Sponsorship of Arriva Pension Schemes |
 | `ABDN.L` | other | Proposed Secondary Placing in Standard Life plc |
 | `ABDN.L` | other | Result of Secondary Placing in Standard Life plc |
 | `ABDN.L` | other | Major Shareholding |
@@ -95,11 +96,12 @@ These are taxonomy holes — not live scores.
 | `BAG.L` | annual | Launch of IRN-BRU 'ZERO' |
 | `BAG.L` | interim | Launch of IRN-BRU Summer Campaign |
 | `BAG.L` | other | Appointment of New Chair |
-| `BARC.L` | other | Form8.5EPT/NonRIPOLLENSTREETGROUPLIMIT Replacement |
 | `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
-| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
+| `BARC.L` | other | Form8.5EPT/NonRIIMPERIALBRANDSPLC Replacement |
 | `BARC.L` | other | Form 38.5 B DCC ENERGY PLC |
+| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
+| `BARC.L` | other | Form8.5EPT/NonRIRHIMAGNESITAN.V.ANDRHIMAGNESITAHOL |
 | `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
@@ -116,8 +118,6 @@ These are taxonomy holes — not live scores.
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
 | `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
 | `BARC.L` | other | Publication of a Supplementary Prospectus |
-| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
-| `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
 
 ## Notes
 
