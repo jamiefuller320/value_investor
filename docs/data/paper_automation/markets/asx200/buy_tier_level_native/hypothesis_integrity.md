@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
+Track: `buy_tier_level_native` · updated 2026-12-06T07:11:31.533595+00:00
 
 ## Portfolio loser feedback
 
@@ -16,7 +16,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 43%
+- conviction 51%
 
 ### RRL.AX — intact / hold_tolerate (-12.7%)
 - price drawdown alone does not invalidate value thesis
@@ -24,7 +24,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 81%
+- conviction 82%
 
 ### AAI.AX — weakening / watch_review (-11.2%)
 - research verdict caution
@@ -46,7 +46,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 
 ### TUA.AX — weakening / watch_review (-3.9%)
 - research verdict caution
-- conviction 23% below intact floor
+- conviction 27% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -67,7 +67,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 49%
+- conviction 47%
 
 ### HVN.AX — intact / hold_tolerate (-0.5%)
 - still strong_buy
@@ -121,7 +121,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 37%
+- conviction 38%
 
 ### PLS.AX — weakening / watch_review (+3.9%)
 - research verdict caution
@@ -159,7 +159,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 38%
+- conviction 44%
 
 ### BWP.AX — intact / hold_tolerate (+10.0%)
 - still buy
@@ -193,7 +193,7 @@ Track: `buy_tier_level_native` · updated 2026-12-04T07:32:43.276128+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 49%
+- conviction 48%
 
 ### RMD.AX — intact / hold_tolerate (+12.9%)
 - still buy

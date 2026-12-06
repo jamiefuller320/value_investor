@@ -1,15 +1,31 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-04T07:34:18.488404+00:00",
+    "local_time": "2026-12-06T07:13:53.515259+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-04T08:00:00+00:00",
-    "settle_at": "2026-12-04T09:15:00+00:00",
+    "market_open_at": "2026-12-06T08:00:00+00:00",
+    "settle_at": "2026-12-06T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "6d6d317a-70b6-4fef-a0d2-da14dd61d021",
+      "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+      "acted_at": "2026-12-06T07:13:53.515259+00:00",
+      "ticker": "LOGN.SW",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.128637,
+      "price": 84.74,
+      "gross": 10.9,
+      "cost": 0.0,
+      "net_cash": -10.9,
+      "note": "Automated buy",
+      "name": "Logitech International S.A."
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +39,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1097.8,
-    "cash": 11.91,
+    "nav": 1117.91,
+    "cash": 1.01,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,42 +52,42 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 219.56,
+    "target_sleeve_value": 223.58,
     "targets": [
       {
         "ticker": "PGHN.SW",
         "name": "Partners Group Holding AG",
         "signal": "buy",
         "conviction_score": 0.5177,
-        "price": 630.6
+        "price": 634.6
+      },
+      {
+        "ticker": "AMRZ.SW",
+        "name": "Amrize AG",
+        "signal": "strong_buy",
+        "conviction_score": 0.47809999999999997,
+        "price": 37.63
       },
       {
         "ticker": "NOVN.SW",
         "name": "Novartis AG",
         "signal": "buy",
         "conviction_score": 0.4275,
-        "price": 130.76
+        "price": 133.3
       },
       {
         "ticker": "LOGN.SW",
         "name": "Logitech International S.A.",
         "signal": "buy",
-        "conviction_score": 0.4194,
-        "price": 84.46
-      },
-      {
-        "ticker": "AMRZ.SW",
-        "name": "Amrize AG",
-        "signal": "buy",
-        "conviction_score": 0.33999999999999997,
-        "price": 36.5
+        "conviction_score": 0.4201,
+        "price": 84.74
       },
       {
         "ticker": "ALC.SW",
         "name": "Alcon Inc.",
         "signal": "buy",
         "conviction_score": 0.3315,
-        "price": 63.8
+        "price": 65.82
       }
     ],
     "anticipated_exits": [],
@@ -84,8 +100,8 @@
         "ticker": "PGHN.SW",
         "name": "Partners Group Holding AG",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 214.03,
-        "target_value": 219.56,
+        "value": 215.39,
+        "target_value": 223.58,
         "conviction_score": 0.5177,
         "signal": "buy"
       },
@@ -94,8 +110,8 @@
         "ticker": "NOVN.SW",
         "name": "Novartis AG",
         "reason": "Already near equal-weight target",
-        "value": 219.71,
-        "target_value": 219.56,
+        "value": 223.97,
+        "target_value": 223.58,
         "conviction_score": 0.4275,
         "signal": "buy"
       },
@@ -103,36 +119,16 @@
         "action": "hold",
         "ticker": "LOGN.SW",
         "name": "Logitech International S.A.",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 211.98,
-        "target_value": 219.56,
-        "conviction_score": 0.4194,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "AMRZ.SW",
-        "name": "Amrize AG",
         "reason": "Already near equal-weight target",
-        "value": 220.09,
-        "target_value": 219.56,
-        "conviction_score": 0.33999999999999997,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "ALC.SW",
-        "name": "Alcon Inc.",
-        "reason": "Already near equal-weight target",
-        "value": 220.09,
-        "target_value": 219.56,
-        "conviction_score": 0.3315,
+        "value": 223.58,
+        "target_value": 223.58,
+        "conviction_score": 0.4201,
         "signal": "buy"
       }
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 5 equal-weight sleeve(s); leave 5 near-target holding(s)."
+    "summary": "Next rebalance would target 5 equal-weight sleeve(s); leave 3 near-target holding(s)."
   },
   "alerts": [
     {
@@ -141,7 +137,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 130.76,
+      "mark": 133.3,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -152,7 +148,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 84.46,
+      "mark": 84.74,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "accumulate"
@@ -163,7 +159,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 36.5,
+      "mark": 37.63,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -174,7 +170,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 630.6,
+      "mark": 634.6,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -185,7 +181,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 63.8,
+      "mark": 65.82,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -206,7 +202,7 @@
       "id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
       "created_at": "2026-10-05T07:38:16.342188+00:00"
     },
-    "cash": 11.91,
+    "cash": 1.01,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -223,8 +219,8 @@
       },
       "LOGN.SW": {
         "ticker": "LOGN.SW",
-        "shares": 2.509774,
-        "avg_cost": 83.8796,
+        "shares": 2.638411,
+        "avg_cost": 83.9215,
         "name": "Logitech International S.A.",
         "sector": "Technology",
         "currency": "CHF",
@@ -843,6 +839,21 @@
         "note": "Automated trim",
         "name": "Amrize AG",
         "avg_cost_at_exit": 31.9348
+      },
+      {
+        "id": "6d6d317a-70b6-4fef-a0d2-da14dd61d021",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-06T07:13:53.515259+00:00",
+        "ticker": "LOGN.SW",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.128637,
+        "price": 84.74,
+        "gross": 10.9,
+        "cost": 0.0,
+        "net_cash": -10.9,
+        "note": "Automated buy",
+        "name": "Logitech International S.A."
       }
     ],
     "equity_curve": [
@@ -1733,9 +1744,25 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-06T07:13:53.515259+00:00",
+        "portfolio_value": 1117.91,
+        "cash": 1.01,
+        "contributed_capital": 1000.0,
+        "positions": 5,
+        "reporting_currency": "CHF",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "CHF": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-04T07:34:18.488404+00:00",
+    "last_mark_at": "2026-12-06T07:13:53.515259+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -1743,12 +1770,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (1 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "smi",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:18.492639+00:00",
+    "generated_at": "2026-12-06T07:13:53.521502+00:00",
     "observe_only": true,
     "open_count": 2,
     "closed_count": 0,
@@ -1827,7 +1854,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:18.493205+00:00",
+    "generated_at": "2026-12-06T07:13:53.522488+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -1923,7 +1950,7 @@
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 2,
+      "hold_episodes": 0,
       "swap_rotations": 1
     }
   },
@@ -1932,8 +1959,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-04T07:34:18.494173+00:00",
-    "as_of": "2026-12-04T07:34:18.488404+00:00",
+    "updated_at": "2026-12-06T07:13:53.524037+00:00",
+    "as_of": "2026-12-06T07:13:53.515259+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -1948,8 +1975,8 @@
     "holding_count": 5,
     "underwater_count": 0,
     "thesis_status_counts": {
-      "intact": 3,
-      "weakening": 2,
+      "intact": 4,
+      "weakening": 1,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -1974,8 +2001,8 @@
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
         "quality": 0.4,
-        "dividend": 0.6,
-        "garp": 1.0,
+        "dividend": 0.4,
+        "garp": 0.8,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
@@ -1990,8 +2017,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0071,
-        "mark": 630.6,
+        "unrealized_pct": -0.0008,
+        "mark": 634.6,
         "avg_cost": 635.1291,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2031,12 +2058,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0069,
-        "mark": 84.46,
-        "avg_cost": 83.8796,
+        "unrealized_pct": 0.0098,
+        "mark": 84.74,
+        "avg_cost": 83.9215,
         "signal": "buy",
         "timing_signal": "accumulate",
-        "conviction_score": 0.4194,
+        "conviction_score": 0.4201,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2072,8 +2099,8 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0156,
-        "mark": 63.8,
+        "unrealized_pct": 0.0478,
+        "mark": 65.82,
         "avg_cost": 62.82,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2113,8 +2140,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0653,
-        "mark": 130.76,
+        "unrealized_pct": 0.0859,
+        "mark": 133.3,
         "avg_cost": 122.7499,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2150,41 +2177,42 @@
       {
         "ticker": "AMRZ.SW",
         "name": "Amrize AG",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.143,
-        "mark": 36.5,
+        "unrealized_pct": 0.1783,
+        "mark": 37.63,
         "avg_cost": 31.9348,
-        "signal": "buy",
+        "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.34,
+        "conviction_score": 0.4781,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
+          "dividend",
+          "garp",
           "risk"
         ],
         "failed_families": [
-          "quality",
-          "dividend",
-          "garp"
+          "quality"
         ],
         "research_verdict": "accumulate",
         "reasons": [
-          "conviction 34% below intact floor",
-          "still buy",
-          "research accumulate"
-        ],
-        "intact_reasons": [
-          "still buy",
+          "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
-          "data_quality 1.00"
+          "data_quality 1.00",
+          "conviction 48%"
         ],
-        "weaken_reasons": [
-          "conviction 34% below intact floor"
+        "intact_reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 48%"
         ],
+        "weaken_reasons": [],
         "broken_reasons": []
       }
     ],
@@ -2195,7 +2223,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:18.495363+00:00",
+    "generated_at": "2026-12-06T07:13:53.526054+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2263,7 +2291,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-04T07:34:18.497537+00:00",
+    "generated_at": "2026-12-06T07:13:53.529927+00:00",
     "open_count": 1,
     "closed_count": 5,
     "scored_count": 4,
@@ -2330,7 +2358,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:18.488404+00:00",
+    "generated_at": "2026-12-06T07:13:53.515259+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2387,7 +2415,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-04T07:34:18.488404+00:00",
+    "generated_at": "2026-12-06T07:13:53.515259+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2395,39 +2423,153 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "LOGN.SW",
+        "name": "Logitech International S.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Effective screen_signal is buy and still_buyish is true, so the name remains in the buyish set at decision time.",
+          "conviction_rank 4 equals entry_rank with rank_drop 0, so there is no rank deterioration relative to sleeve entry.",
+          "research_verdict accumulate with overlay_bound true aligns with initiating or adding exposure; fcf_basis_overlay false does not contradict the buy case on supplied evidence."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 4
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 4
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level_native",
+        "logged_at": "2026-12-06T07:13:53.515259+00:00",
+        "proposal_id": "buy_tier_level_native:LOGN.SW:buy:2026-12-06T07:13:53.515259+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null
+      "fallback": null,
+      "llm_card_count": 1
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-04T07:34:18.488404+00:00",
+      "generated_at": "2026-12-06T07:13:53.515259+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2443,7 +2585,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-04T07:34:18.501460+00:00",
+  "generated_at": "2026-12-06T07:13:56.506412+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (CHF reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

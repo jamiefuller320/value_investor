@@ -6442,6 +6442,10 @@
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
           "price": 98.9
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
+          "price": 100.5
         }
       ]
     },
@@ -6521,6 +6525,10 @@
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
           "price": 259.0
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
+          "price": 258.0
         }
       ]
     },
@@ -6529,7 +6537,7 @@
       "track_id": "buy_tier_level",
       "ticker": "DOTD.L",
       "started_at": "2026-11-22T07:16:48.068071+00:00",
-      "status": "open",
+      "status": "closed",
       "lifecycle_stage": "recommit",
       "entry_kind": "recommit",
       "entry_price": 53.3,
@@ -6588,8 +6596,174 @@
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
           "price": 55.9
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
+          "price": 56.1
         }
-      ]
+      ],
+      "cadence_scores": [
+        {
+          "id": "lump_sum",
+          "label": "100% at decision",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 1,
+          "avg_fill": 53.3,
+          "fill_advantage_pct": 0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": 0.0,
+          "peak_deployed_return": 0.0,
+          "end_value": 67.09,
+          "end_value_delta": 0.0,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-11-22T07:16:48.068071+00:00",
+              "price": 53.3
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_2x_weekly",
+          "label": "50/50 over 1 week",
+          "scored": true,
+          "tranches_filled": 2,
+          "tranches_target": 2,
+          "avg_fill": 54.2334,
+          "fill_advantage_pct": -0.0175,
+          "extra_cost": 0.18,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -1.1,
+          "peak_deployed_return": -0.0172,
+          "end_value": 65.75,
+          "end_value_delta": -1.34,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-11-22T07:16:48.068071+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-11-29T07:02:58.261413+00:00",
+              "price": 55.2
+            }
+          ],
+          "de_risk_gbp": -1.1
+        },
+        {
+          "id": "dca_4x_weekly",
+          "label": "25% weekly \u00d7 4",
+          "scored": true,
+          "tranches_filled": 3,
+          "tranches_target": 4,
+          "avg_fill": 54.8416,
+          "fill_advantage_pct": -0.0289,
+          "extra_cost": 0.18,
+          "leftover_cash": 15.94,
+          "peak_loss_gbp": -1.34,
+          "peak_deployed_return": -0.0281,
+          "end_value": 64.65,
+          "end_value_delta": -2.43,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-11-22T07:16:48.068071+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-11-29T07:02:58.261413+00:00",
+              "price": 55.2
+            },
+            {
+              "tranche": 3,
+              "as_of": "2026-12-06T07:12:51.296195+00:00",
+              "price": 56.1
+            }
+          ],
+          "de_risk_gbp": -1.34
+        },
+        {
+          "id": "dca_2x_biweekly",
+          "label": "50/50 over 2 weeks",
+          "scored": true,
+          "tranches_filled": 2,
+          "tranches_target": 2,
+          "avg_fill": 54.6642,
+          "fill_advantage_pct": -0.0256,
+          "extra_cost": 0.18,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -1.59,
+          "peak_deployed_return": -0.025,
+          "end_value": 65.23,
+          "end_value_delta": -1.86,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-11-22T07:16:48.068071+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-12-06T07:12:51.296195+00:00",
+              "price": 56.1
+            }
+          ],
+          "de_risk_gbp": -1.59
+        },
+        {
+          "id": "dca_5x_weekday",
+          "label": "20% over 5 weekday marks",
+          "scored": true,
+          "tranches_filled": 5,
+          "tranches_target": 5,
+          "avg_fill": 53.4189,
+          "fill_advantage_pct": -0.0022,
+          "extra_cost": 0.29,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -0.14,
+          "peak_deployed_return": -0.0022,
+          "end_value": 66.65,
+          "end_value_delta": -0.44,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-11-22T07:16:48.068071+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-11-23T15:20:06.083440+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 3,
+              "as_of": "2026-11-24T10:25:17.173735+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 4,
+              "as_of": "2026-11-25T15:21:07.748123+00:00",
+              "price": 53.3
+            },
+            {
+              "tranche": 5,
+              "as_of": "2026-11-26T07:38:24.270302+00:00",
+              "price": 53.9
+            }
+          ],
+          "de_risk_gbp": -0.14
+        }
+      ],
+      "winning_cadence": "dca_5x_weekday",
+      "winning_end_value_delta": -0.44,
+      "any_de_risk": false,
+      "closed_at": "2026-12-06T07:12:51.296195+00:00",
+      "close_reason": "sold_before_window"
     },
     {
       "id": "buy_tier_level:YNGN.L:2026-11-26T07:38:24.270302+00:00",
@@ -6638,6 +6812,10 @@
         },
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
+          "price": 780.0
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
           "price": 780.0
         }
       ]
@@ -6863,6 +7041,10 @@
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
           "price": 701.0
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
+          "price": 699.0
         }
       ]
     },
@@ -6910,6 +7092,10 @@
         {
           "as_of": "2026-12-04T07:33:33.836335+00:00",
           "price": 13.8
+        },
+        {
+          "as_of": "2026-12-06T07:12:51.296195+00:00",
+          "price": 13.98
         }
       ]
     }

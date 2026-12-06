@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-04T07:32:31.053611+00:00",
+  "generated_at": "2026-12-06T07:11:09.010830+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,30 +55,30 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 230,
-    "swap_closed_count": 0,
-    "hold_with_data_quality_count": 316,
+    "hold_closed_count": 240,
+    "swap_closed_count": 1,
+    "hold_with_data_quality_count": 319,
     "gaps": [
-      "swap_rotation closed rotations=0 (target >=10)"
+      "swap_rotation closed rotations=1 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
-      "count": 91,
-      "recovered_to_breakeven": 53,
+      "count": 84,
+      "recovered_to_breakeven": 51,
       "close_reasons": {
-        "open": 91
+        "open": 84
       }
     },
     "closed": {
-      "count": 230,
-      "recovered_to_breakeven": 182,
+      "count": 240,
+      "recovered_to_breakeven": 187,
       "close_reasons": {
-        "sold_while_recovered": 165,
-        "recovered_max_window": 17,
-        "underwater_max_window": 3,
-        "sold_while_underwater": 45
+        "sold_while_recovered": 168,
+        "recovered_max_window": 19,
+        "underwater_max_window": 7,
+        "sold_while_underwater": 46
       }
     }
   },
@@ -90,16 +90,19 @@
       }
     },
     "closed": {
-      "count": 0
+      "count": 1,
+      "verdicts": {
+        "replacement_outperformed": 1
+      }
     }
   },
   "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
   "ingested_this_pass": {
-    "hold_episodes": 18,
-    "swap_rotations": 0
+    "hold_episodes": 3,
+    "swap_rotations": 1
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 9,
-    "swap_rotations": 3
+    "hold_episodes": 10,
+    "swap_rotations": 5
   }
 }

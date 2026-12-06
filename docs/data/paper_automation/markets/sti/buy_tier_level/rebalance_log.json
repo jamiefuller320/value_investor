@@ -28726,5 +28726,978 @@
       },
       "cards": []
     }
+  },
+  {
+    "schema_version": 2,
+    "logged_at": "2026-12-06T07:13:41.651016+00:00",
+    "track_id": "buy_tier_level",
+    "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
+    "strategy_mode": "automated",
+    "screen_source": {
+      "path": "docs/data/paper_automation/markets/sti/screen_latest.json",
+      "run_at": "2026-12-06T06:24:41.689653+00:00",
+      "generated_at": "2026-12-06T07:13:37.516686+00:00"
+    },
+    "knob_epoch_started_at": null,
+    "gate": {
+      "local_time": "2026-12-06T07:13:37.535067+00:00",
+      "trading_day": true,
+      "after_settle": false,
+      "market_open_at": "2026-12-06T08:00:00+00:00",
+      "settle_at": "2026-12-06T09:15:00+00:00",
+      "can_act": false,
+      "reason": "before market open"
+    },
+    "acted": true,
+    "note": "Rebalanced after open settle (5 trade(s)).",
+    "selection": {
+      "skip_timing_wait": true,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "use_adjusted_signal": false,
+      "require_research_accumulate": false,
+      "use_momentum_grace": false,
+      "use_graduated_allocation": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "min_rebalance_notional_gbp": 10.0,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false
+    },
+    "max_positions": 120,
+    "trade_cost_pct": 0.0018,
+    "candidates": [
+      {
+        "ticker": "J36.SI",
+        "name": "Jardine Matheson Holdings Limited",
+        "signal": "strong_buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.36974999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 61.56,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "Y92.SI",
+        "name": "Thai Beverage Public Company Limited",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.7417,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Defensive",
+        "price": 0.42,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "G13.SI",
+        "name": "Genting Singapore Limited",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.30761499999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "accumulate",
+        "sector": "Consumer Cyclical",
+        "price": 0.515,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BS6.SI",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.534735,
+        "data_quality_score": 1.0,
+        "timing_signal": "accumulate",
+        "sector": "Industrials",
+        "price": 4.27,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "A17U.SI",
+        "name": "CapitaLand Ascendas REIT",
+        "signal": "hold",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.2566,
+        "data_quality_score": 0.95,
+        "timing_signal": "neutral",
+        "sector": "Real Estate",
+        "price": 2.09,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "screen_buy_tier": [
+      {
+        "ticker": "J36.SI",
+        "name": "Jardine Matheson Holdings Limited",
+        "signal": "strong_buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.36974999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 61.56,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "Y92.SI",
+        "name": "Thai Beverage Public Company Limited",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.7417,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Defensive",
+        "price": 0.42,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "G13.SI",
+        "name": "Genting Singapore Limited",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.30761499999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "accumulate",
+        "sector": "Consumer Cyclical",
+        "price": 0.515,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BS6.SI",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.534735,
+        "data_quality_score": 1.0,
+        "timing_signal": "accumulate",
+        "sector": "Industrials",
+        "price": 4.27,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "A17U.SI",
+        "name": "CapitaLand Ascendas REIT",
+        "signal": "hold",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.2566,
+        "data_quality_score": 0.95,
+        "timing_signal": "neutral",
+        "sector": "Real Estate",
+        "price": 2.09,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "gate_excluded": [],
+    "plan": {
+      "rules": [
+        "Universe: only strong_buy / buy names from the latest screen.",
+        "Timing filter: names with timing_signal=wait are excluded from new buys.",
+        "Conviction floor: min_conviction=0.00.",
+        "Sector cap: disabled.",
+        "Ranking: highest conviction_score first, keep at most 120 names.",
+        "Sizing: equal-weight sleeves of current NAV after exits; buys limited by remaining cash.",
+        "Costs: buy 0.18% / sell 0.18% (legacy symmetric slot 0.18%).",
+        "Hold buffer: full exit only after 2 consecutive rebalance(s) outside the target set.",
+        "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
+        "Dust guard: skip trim/top-up adjustments below \u00a310."
+      ],
+      "nav": 948.19,
+      "cash": 0.0,
+      "max_positions": 120,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "skip_timing_wait": true,
+      "use_momentum_grace": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false,
+      "min_rebalance_notional_gbp": 10.0,
+      "target_sleeve_value": 237.05,
+      "targets": [
+        {
+          "ticker": "Y92.SI",
+          "name": "Thai Beverage Public Company Limited",
+          "signal": "buy",
+          "conviction_score": 0.7417,
+          "price": 0.42
+        },
+        {
+          "ticker": "BS6.SI",
+          "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+          "signal": "buy",
+          "conviction_score": 0.534735,
+          "price": 4.27
+        },
+        {
+          "ticker": "J36.SI",
+          "name": "Jardine Matheson Holdings Limited",
+          "signal": "strong_buy",
+          "conviction_score": 0.36974999999999997,
+          "price": 61.56
+        },
+        {
+          "ticker": "G13.SI",
+          "name": "Genting Singapore Limited",
+          "signal": "buy",
+          "conviction_score": 0.30761499999999997,
+          "price": 0.515
+        }
+      ],
+      "anticipated_exits": [],
+      "anticipated_grace_holds": [],
+      "anticipated_trims": [],
+      "anticipated_buys": [],
+      "anticipated_holds": [
+        {
+          "action": "hold",
+          "ticker": "Y92.SI",
+          "name": "Thai Beverage Public Company Limited",
+          "reason": "Already near equal-weight target",
+          "value": 237.04,
+          "target_value": 237.05,
+          "conviction_score": 0.7417,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "BS6.SI",
+          "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+          "reason": "Already near equal-weight target",
+          "value": 237.05,
+          "target_value": 237.05,
+          "conviction_score": 0.534735,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "J36.SI",
+          "name": "Jardine Matheson Holdings Limited",
+          "reason": "Already near equal-weight target",
+          "value": 237.05,
+          "target_value": 237.05,
+          "conviction_score": 0.36974999999999997,
+          "signal": "strong_buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "G13.SI",
+          "name": "Genting Singapore Limited",
+          "reason": "Already near equal-weight target",
+          "value": 237.04,
+          "target_value": 237.05,
+          "conviction_score": 0.30761499999999997,
+          "signal": "buy"
+        }
+      ],
+      "skipped": [],
+      "waitlisted": [],
+      "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 4 near-target holding(s)."
+    },
+    "trades": [
+      {
+        "id": "b9cd42d9-e2de-4b0a-9623-96bb5b87eae6",
+        "fund_id": "48f57b59-59c4-46ca-9a0d-43ee63c1d27c",
+        "acted_at": "2026-12-06T07:13:37.535067+00:00",
+        "ticker": "A17U.SI",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 91.091722,
+        "price": 2.09,
+        "gross": 190.38,
+        "cost": 0.33,
+        "net_cash": 190.05,
+        "note": "Automated exit \u2014 left target set",
+        "name": "CapitaLand Ascendas REIT",
+        "avg_cost_at_exit": 2.1164,
+        "position_closed": true
+      },
+      {
+        "id": "05c50093-eb10-444b-896d-428430fa690f",
+        "fund_id": "48f57b59-59c4-46ca-9a0d-43ee63c1d27c",
+        "acted_at": "2026-12-06T07:13:37.535067+00:00",
+        "ticker": "Y92.SI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 119.495238,
+        "price": 0.42,
+        "gross": 50.19,
+        "cost": 0.09,
+        "net_cash": -50.28,
+        "note": "Automated buy",
+        "name": "Thai Beverage Public Company Limited"
+      },
+      {
+        "id": "5a565dc4-ccc1-40a6-aefa-e1fb3500e457",
+        "fund_id": "48f57b59-59c4-46ca-9a0d-43ee63c1d27c",
+        "acted_at": "2026-12-06T07:13:37.535067+00:00",
+        "ticker": "BS6.SI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 10.292673,
+        "price": 4.27,
+        "gross": 43.95,
+        "cost": 0.08,
+        "net_cash": -44.03,
+        "note": "Automated buy",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd."
+      },
+      {
+        "id": "60b71805-f34e-486a-ac0c-c8070f209d7a",
+        "fund_id": "48f57b59-59c4-46ca-9a0d-43ee63c1d27c",
+        "acted_at": "2026-12-06T07:13:37.535067+00:00",
+        "ticker": "J36.SI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.750239,
+        "price": 61.56,
+        "gross": 46.18,
+        "cost": 0.08,
+        "net_cash": -46.27,
+        "note": "Automated buy",
+        "name": "Jardine Matheson Holdings Limited"
+      },
+      {
+        "id": "98512d4f-1aff-4999-bc22-6c97b6fa1556",
+        "fund_id": "48f57b59-59c4-46ca-9a0d-43ee63c1d27c",
+        "acted_at": "2026-12-06T07:13:37.535067+00:00",
+        "ticker": "G13.SI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 95.910926,
+        "price": 0.515,
+        "gross": 49.39,
+        "cost": 0.09,
+        "net_cash": -49.48,
+        "note": "Automated buy",
+        "name": "Genting Singapore Limited"
+      }
+    ],
+    "nav_before": 948.86,
+    "cash_before": 0.0,
+    "contributed_capital_before": 1000.0,
+    "holdings_before": [
+      {
+        "ticker": "Y92.SI",
+        "shares": 444.892813,
+        "avg_cost": 0.4283,
+        "sector": "Consumer Defensive",
+        "name": "Thai Beverage Public Company Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "BS6.SI",
+        "shares": 45.223462,
+        "avg_cost": 4.399,
+        "sector": "Industrials",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "J36.SI",
+        "shares": 3.100476,
+        "avg_cost": 60.5176,
+        "sector": "Industrials",
+        "name": "Jardine Matheson Holdings Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "G13.SI",
+        "shares": 364.369406,
+        "avg_cost": 0.5457,
+        "sector": "Consumer Cyclical",
+        "name": "Genting Singapore Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "A17U.SI",
+        "shares": 91.091722,
+        "avg_cost": 2.1164,
+        "sector": "Real Estate",
+        "name": "CapitaLand Ascendas REIT",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_before": {
+      "exit_streak": {
+        "A17U.SI": 1
+      },
+      "reentry_cooldown": {}
+    },
+    "nav_after": 948.19,
+    "cash_after": 0.0,
+    "holdings_after": [
+      {
+        "ticker": "Y92.SI",
+        "shares": 564.388051,
+        "avg_cost": 0.4265,
+        "sector": "Consumer Defensive",
+        "name": "Thai Beverage Public Company Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "BS6.SI",
+        "shares": 55.516135,
+        "avg_cost": 4.3751,
+        "sector": "Industrials",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "J36.SI",
+        "shares": 3.850715,
+        "avg_cost": 60.7207,
+        "sector": "Industrials",
+        "name": "Jardine Matheson Holdings Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "G13.SI",
+        "shares": 460.280332,
+        "avg_cost": 0.5393,
+        "sector": "Consumer Cyclical",
+        "name": "Genting Singapore Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_after": {
+      "exit_streak": {},
+      "reentry_cooldown": {
+        "A17U.SI": 1
+      }
+    },
+    "llm_agree_veto_shadow": {
+      "observe_only": true,
+      "influences_live": false,
+      "judge_backend": "llm",
+      "judge_spec_id": "llm.v1",
+      "parent_spec_id": "heuristic.v1",
+      "verdict_counts": {
+        "agree": 3,
+        "veto": 0,
+        "abstain": 2
+      },
+      "cards": [
+        {
+          "ticker": "A17U.SI",
+          "name": "CapitaLand Ascendas REIT",
+          "algo_action": "sell",
+          "algo_reason": "Automated exit \u2014 left target set",
+          "shadow_verdict": "agree",
+          "reasons": [
+            "still_buyish is false \u2014 name no longer in buy/strong_buy cohort at decision time.",
+            "Effective screen_signal is hold, consistent with leaving the buyish target set.",
+            "Algo cites automated exit for left target set; evidence does not show residual buyish membership that would argue against exit."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated exit \u2014 left target set"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "hold"
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "neutral"
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": false
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level",
+          "logged_at": "2026-12-06T07:13:37.535067+00:00",
+          "proposal_id": "buy_tier_level:A17U.SI:sell:2026-12-06T07:13:37.535067+00:00",
+          "meta": {
+            "still_buyish": false,
+            "rank_drop": null,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "neutral",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "agree",
+              "reasons": [
+                "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        },
+        {
+          "ticker": "Y92.SI",
+          "name": "Thai Beverage Public Company Limited",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "agree",
+          "reasons": [
+            "Effective screen_signal is buy and still_buyish is true.",
+            "conviction_rank 1 with rank_drop 0 matches entry_rank 1 \u2014 no rank deterioration vs hold gate.",
+            "research_verdict accumulate and elevated conviction_score align with top-tier buy selection."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "buy"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 1
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 1
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "accumulate"
+            },
+            {
+              "kind": "conviction_score",
+              "source": "candidates",
+              "detail": "Conviction score at decision time",
+              "value": 0.7417
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": true
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level",
+          "logged_at": "2026-12-06T07:13:37.535067+00:00",
+          "proposal_id": "buy_tier_level:Y92.SI:buy:2026-12-06T07:13:37.535067+00:00",
+          "meta": {
+            "still_buyish": true,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "accumulate",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "agree",
+              "reasons": [
+                "Buy into buyish target set \u2014 agree with algo selection."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        },
+        {
+          "ticker": "BS6.SI",
+          "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "abstain",
+          "reasons": [
+            "Automated buy conflicts with still_buyish false and effective screen_signal hold.",
+            "research_verdict is caution; overlay is bound but does not restore a buy signal in supplied evidence.",
+            "Insufficient basis in memo to agree or hard-veto capacity routing without inventing target-set rules beyond cited fields."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "hold"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 2
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 2
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "caution"
+            },
+            {
+              "kind": "conviction_score",
+              "source": "candidates",
+              "detail": "Conviction score at decision time",
+              "value": 0.534735
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": false
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level",
+          "logged_at": "2026-12-06T07:13:37.535067+00:00",
+          "proposal_id": "buy_tier_level:BS6.SI:buy:2026-12-06T07:13:37.535067+00:00",
+          "meta": {
+            "still_buyish": false,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "caution",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "abstain",
+              "reasons": [
+                "Buy while not buyish \u2014 abstain."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        },
+        {
+          "ticker": "J36.SI",
+          "name": "Jardine Matheson Holdings Limited",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "agree",
+          "reasons": [
+            "Effective screen_signal is buy and still_buyish is true despite research_verdict caution.",
+            "conviction_rank 3 equals entry_rank with rank_drop 0 \u2014 stable placement among buyish names.",
+            "Research overlay_bound is true; buy aligns with buyish cohort membership on the decision screen."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "buy"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 3
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 3
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "caution"
+            },
+            {
+              "kind": "conviction_score",
+              "source": "candidates",
+              "detail": "Conviction score at decision time",
+              "value": 0.36974999999999997
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": true
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level",
+          "logged_at": "2026-12-06T07:13:37.535067+00:00",
+          "proposal_id": "buy_tier_level:J36.SI:buy:2026-12-06T07:13:37.535067+00:00",
+          "meta": {
+            "still_buyish": true,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "caution",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "agree",
+              "reasons": [
+                "Buy into buyish target set \u2014 agree with algo selection."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        },
+        {
+          "ticker": "G13.SI",
+          "name": "Genting Singapore Limited",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "abstain",
+          "reasons": [
+            "still_buyish is false while algo_action is buy.",
+            "Effective screen_signal is hold and research_verdict is caution \u2014 mixed/non-buyish screen at decision time.",
+            "Evidence is too thin to agree with buy or to veto without speculating on sleeve fill logic not stated in memo."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "hold"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 4
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 4
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "caution"
+            },
+            {
+              "kind": "conviction_score",
+              "source": "candidates",
+              "detail": "Conviction score at decision time",
+              "value": 0.30761499999999997
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": false
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level",
+          "logged_at": "2026-12-06T07:13:37.535067+00:00",
+          "proposal_id": "buy_tier_level:G13.SI:buy:2026-12-06T07:13:37.535067+00:00",
+          "meta": {
+            "still_buyish": false,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "caution",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "abstain",
+              "reasons": [
+                "Buy while not buyish \u2014 abstain."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        }
+      ]
+    }
   }
 ]
