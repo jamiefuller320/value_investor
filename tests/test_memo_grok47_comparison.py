@@ -78,9 +78,7 @@ def test_usable_data_ignores_length() -> None:
 
     def memo(paths: list[str], *, fcf: bool, words: int) -> dict:
         raw = ("word " * words) + (
-            "\nNUMBERS\n- Free cash flow | 10 | FY2026 | [sec_companyfacts.json]\n"
-            if fcf
-            else ""
+            "\nNUMBERS\n- Free cash flow | 10 | FY2026 | [sec_companyfacts.json]\n" if fcf else ""
         )
         return {
             "raw_text": raw,

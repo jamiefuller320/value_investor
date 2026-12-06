@@ -196,9 +196,7 @@ def _overlay(memo: dict[str, Any], entry: dict[str, Any]) -> int:
     decline = entry.get("decline_verdict")
     sector = entry.get("sector_verdict")
     decline_ok = (
-        "declining" in low
-        if decline == "declining"
-        else bool(_CLEAR_DECLINE_RE.search(low))
+        "declining" in low if decline == "declining" else bool(_CLEAR_DECLINE_RE.search(low))
     )
     sector_ok = "headwind" in low if sector == "headwind" else bool(_SOUND_SECTOR_RE.search(low))
     rsi = entry.get("rsi_14")
@@ -207,9 +205,7 @@ def _overlay(memo: dict[str, Any], entry: dict[str, Any]) -> int:
 
 
 def _actionable_breaks(breaks: list[str]) -> int:
-    return sum(
-        1 for line in breaks if re.search(r"\d", line) and _ACTION_TOPIC_RE.search(line)
-    )
+    return sum(1 for line in breaks if re.search(r"\d", line) and _ACTION_TOPIC_RE.search(line))
 
 
 def _values(score: dict[str, Any]) -> dict[str, int]:
