@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T14:26:16.980713+00:00",
+  "run_at": "2026-12-06T15:06:39.884190+00:00",
   "market_id": "dax",
   "targets": [
     "BNR.DE"
@@ -7,10 +7,10 @@
   "target_details": [
     {
       "ticker": "BNR.DE",
-      "priority_score": 15.4063,
+      "priority_score": 15.056299999999998,
       "filings_total": 27,
-      "filings_with_body": 24,
-      "indexed_without_body": 3,
+      "filings_with_body": 25,
+      "indexed_without_body": 2,
       "reason": "indexed_without_body"
     }
   ],
@@ -20,15 +20,15 @@
       "reason": "indexed_without_body",
       "before": {
         "filings_total": 27,
-        "filings_with_body": 24,
-        "indexed_without_body": 3
+        "filings_with_body": 25,
+        "indexed_without_body": 2
       },
       "after": {
         "filings_total": 27,
         "filings_with_body": 25,
         "indexed_without_body": 2
       },
-      "improved": true,
+      "improved": false,
       "regime": "euro_filings",
       "filings_summary": {
         "total": 27,
@@ -82,20 +82,18 @@
       }
     }
   ],
-  "improved": [
-    "BNR.DE"
-  ],
+  "improved": [],
   "errors": [],
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-12-06T14:25:17.140249+00:00",
+    "snapshot_at": "2026-12-06T15:05:26.493749+00:00",
     "market_id": "dax",
     "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 4,
-    "indexed_without_body": 3,
+    "indexed_without_body": 2,
     "bodies_min": 1,
     "bodies_median": 3,
     "bodies_max": 50,
@@ -113,7 +111,7 @@
       "BNR.DE"
     ],
     "indexed_without_body_by_ticker": {
-      "BNR.DE": 3
+      "BNR.DE": 2
     },
     "parked_tickers": [
       "BAS.DE",
@@ -124,14 +122,14 @@
     "parked_count": 4,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 3,
+    "effective_indexed_without_body": 2,
     "effective_indexed_without_body_tickers": [
       "BNR.DE"
     ],
     "ingest_exhausted": false
   },
   "health_after": {
-    "snapshot_at": "2026-12-06T14:26:09.101632+00:00",
+    "snapshot_at": "2026-12-06T15:06:30.995811+00:00",
     "market_id": "dax",
     "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
@@ -175,24 +173,24 @@
   "stalled": false,
   "micro_compiled": false,
   "micro_compile": {},
-  "recorded_gap_closure": false,
+  "recorded_gap_closure": true,
   "gap_closure_compiled": false,
   "gap_closure_compile": {},
   "discovery_scan": null,
-  "maintenance_mode": true,
+  "maintenance_mode": false,
   "parity_handoff": null,
   "parallel_sprint_handoff": null,
   "critical_path": {
     "market_id": "dax",
-    "assessed_at": "2026-12-06T14:25:17.972882+00:00",
+    "assessed_at": "2026-12-06T15:05:27.250652+00:00",
     "unmeasured": [],
     "zero_body": [],
     "indexed_without_body": [
       {
         "ticker": "BNR.DE",
-        "indexed_without_body": 3,
+        "indexed_without_body": 2,
         "filings_total": 27,
-        "filings_with_body": 24
+        "filings_with_body": 25
       }
     ],
     "thin_need_discovery": [
@@ -208,7 +206,7 @@
       "BNR.DE"
     ],
     "recommended_actions": [
-      "Prefer indexed-without-body body refetch (1 tickers, top: BNR.DE(3))",
+      "Prefer indexed-without-body body refetch (1 tickers, top: BNR.DE(2))",
       "Discovery/IR seed for 4 thin ticker(s) that already have bodies for every indexed filing",
       "Run listing-only discovery_scan before deepen"
     ],
@@ -216,14 +214,14 @@
       "unmeasured": 0,
       "zero_body": 0,
       "indexed_without_body_tickers": 1,
-      "indexed_without_body_rows": 3,
+      "indexed_without_body_rows": 2,
       "thin_need_discovery": 4,
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 50.40457856000012,
-  "budget_seconds": 4215.353531360626,
-  "leftover_seconds": 4164.948952800626,
+  "used_seconds": 62.933624778999985,
+  "budget_seconds": 2100.0,
+  "leftover_seconds": 2037.066375221,
   "blocker_ticker": null,
   "per_ticker_max_seconds": null,
   "pin_tickers": [
@@ -233,9 +231,9 @@
   "exhaustion": {
     "schema_version": 1,
     "market_id": "dax",
-    "updated_at": "2026-12-06T14:26:09.117346+00:00",
+    "updated_at": "2026-12-06T15:06:31.011914+00:00",
     "exhausted": false,
-    "complete_zero_improve_runs": 0,
+    "complete_zero_improve_runs": 1,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -290,7 +288,7 @@
     "note": "Leftover thin / indexed-without-body names parked after complete 0-improve sprints, or via straggler soft-park when a few leftovers starve the market-wide streak while peers still improve. Unmeasured and zero-body names are never parked.",
     "straggler_max_leftovers": 3,
     "straggler_zero_runs": 2,
-    "had_complete_targets": false,
+    "had_complete_targets": true,
     "leftover_tickers": [
       "BAS.DE",
       "BNR.DE",
