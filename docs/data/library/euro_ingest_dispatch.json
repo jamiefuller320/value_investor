@@ -1,88 +1,81 @@
 {
-  "market_id": "sp500",
+  "market_id": "dax",
   "focus_market": "euro_depth",
-  "mode": "exhausted",
-  "reason": "Ingest avenues exhausted — parked 6 leftover thin/IWB name(s) (APTV, BXP, EME, LH, LMT, NRG); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
+  "mode": "sprint",
+  "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=4, indexed_without_body=3)",
   "ingest_parity_met": false,
-  "ingest_exhausted": true,
-  "ingest_sprint_complete": true,
+  "ingest_exhausted": false,
+  "ingest_sprint_complete": false,
   "parked_tickers": [
-    "APTV",
-    "BXP",
-    "EME",
-    "LH",
-    "LMT",
-    "NRG"
+    "BAS.DE",
+    "DTE.DE",
+    "DTG.DE",
+    "HEN3.DE"
   ],
   "phase3_ready": false,
   "current_phase": 1,
   "next_phase": 1,
   "phase_blockers": [
-    "sp500 not in ladder.weekly_paper_shard_markets"
+    "dax not in ladder.weekly_paper_shard_markets"
   ],
   "filing_health": {
-    "snapshot_at": "2026-12-06T13:54:18.613803+00:00",
-    "market_id": "sp500",
-    "buy_tier_count": 146,
+    "snapshot_at": "2026-12-06T13:56:21.076401+00:00",
+    "market_id": "dax",
+    "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
-    "thin_body_buy_tier": 0,
-    "indexed_without_body": 9,
-    "bodies_min": 18,
-    "bodies_median": 23.0,
-    "bodies_max": 107,
-    "coverage_scope": "canonical",
-    "ftse_equivalent": true,
+    "thin_body_buy_tier": 4,
+    "indexed_without_body": 3,
+    "bodies_min": 1,
+    "bodies_median": 3,
+    "bodies_max": 50,
+    "coverage_scope": "canonical_plus_shards",
+    "ftse_equivalent": false,
     "unmeasured_tickers": [],
     "zero_body_tickers": [],
-    "thin_body_tickers": [],
+    "thin_body_tickers": [
+      "DTE.DE",
+      "BAS.DE",
+      "DTG.DE",
+      "HEN3.DE"
+    ],
     "indexed_without_body_tickers": [
-      "APTV",
-      "EME",
-      "BXP",
-      "LH",
-      "LMT",
-      "NRG"
+      "BNR.DE"
     ],
     "indexed_without_body_by_ticker": {
-      "APTV": 2,
-      "EME": 1,
-      "BXP": 3,
-      "LH": 1,
-      "LMT": 1,
-      "NRG": 1
+      "BNR.DE": 3
     },
     "parked_tickers": [
-      "APTV",
-      "BXP",
-      "EME",
-      "LH",
-      "LMT",
-      "NRG"
+      "BAS.DE",
+      "DTE.DE",
+      "DTG.DE",
+      "HEN3.DE"
     ],
-    "parked_count": 6,
+    "parked_count": 4,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 0,
-    "effective_indexed_without_body_tickers": [],
-    "ingest_exhausted": true
+    "effective_indexed_without_body": 3,
+    "effective_indexed_without_body_tickers": [
+      "BNR.DE"
+    ],
+    "ingest_exhausted": false
   },
   "filing_gaps": 0,
-  "max_daily_successes": 8,
-  "max_targets": 62,
+  "max_daily_successes": 4,
+  "max_targets": 24,
   "priority_slot_width": null,
   "priority_slot_unfilled": null,
   "priority_slot_ceiling": null,
-  "cron_morning": false,
-  "cron_afternoon": false,
-  "cron_midafternoon": false,
-  "cron_evening": false,
+  "cron_morning": true,
+  "cron_afternoon": true,
+  "cron_midafternoon": true,
+  "cron_evening": true,
   "cron_ladder_weekday": true,
   "cron_maintenance": true,
-  "should_run_sprint_ingest": false,
-  "should_run_maintenance_ingest": true,
-  "should_run_ingest": false,
-  "evaluated_at": "2026-12-06T13:54:18.618052+00:00",
+  "should_run_sprint_ingest": true,
+  "should_run_maintenance_ingest": false,
+  "should_run_ingest": true,
+  "evaluated_at": "2026-12-06T13:56:21.084059+00:00",
   "maintenance_markets": [
     "aex",
     "aim",
@@ -141,7 +134,7 @@
       "market_id": "dax",
       "focus_market": "euro_depth",
       "mode": "sprint",
-      "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=4, indexed_without_body=2)",
+      "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=4, indexed_without_body=3)",
       "ingest_parity_met": false,
       "ingest_exhausted": false,
       "ingest_sprint_complete": false,
@@ -158,13 +151,13 @@
         "dax not in ladder.weekly_paper_shard_markets"
       ],
       "filing_health": {
-        "snapshot_at": "2026-12-06T13:54:39.070380+00:00",
+        "snapshot_at": "2026-12-06T13:56:41.136353+00:00",
         "market_id": "dax",
         "buy_tier_count": 9,
         "unmeasured_buy_tier": 0,
         "zero_body_buy_tier": 0,
         "thin_body_buy_tier": 4,
-        "indexed_without_body": 2,
+        "indexed_without_body": 3,
         "bodies_min": 1,
         "bodies_median": 3,
         "bodies_max": 50,
@@ -182,7 +175,7 @@
           "BNR.DE"
         ],
         "indexed_without_body_by_ticker": {
-          "BNR.DE": 2
+          "BNR.DE": 3
         },
         "parked_tickers": [
           "BAS.DE",
@@ -193,7 +186,7 @@
         "parked_count": 4,
         "effective_thin_body_buy_tier": 0,
         "effective_thin_body_tickers": [],
-        "effective_indexed_without_body": 2,
+        "effective_indexed_without_body": 3,
         "effective_indexed_without_body_tickers": [
           "BNR.DE"
         ],
@@ -214,7 +207,7 @@
       "should_run_sprint_ingest": true,
       "should_run_maintenance_ingest": false,
       "should_run_ingest": true,
-      "evaluated_at": "2026-12-06T13:54:39.078285+00:00",
+      "evaluated_at": "2026-12-06T13:56:41.144043+00:00",
       "should_run_parallel_ingest": true
     }
   ],
@@ -248,13 +241,13 @@
   "ingest_cascade": {
     "enabled": true,
     "head_market": "euro_depth",
-    "head_at_parity": true,
-    "head_needs_fat_slot": false,
+    "head_at_parity": false,
+    "head_needs_fat_slot": true,
     "hour_utc": 13,
     "skip_stream_2_now": false,
-    "stream_1_mode": "full",
-    "stream_2_mode": "full",
-    "reason": "Head euro_depth is at ingest parity — spare streams return to full caps (priority slot may shift on the next focus advance).",
+    "stream_1_mode": "spare",
+    "stream_2_mode": "spare",
+    "reason": "Head euro_depth still has filing gaps; spare width is each strand's unfilled names capped by host budget left and time left.",
     "config": {
       "enabled": true,
       "stream_1_target_fraction": 0.5,
