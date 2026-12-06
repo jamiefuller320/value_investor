@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T18:34:42.357180+00:00",
-  "max_markets_when_crowded": 2,
+  "updated_at": "2026-12-06T23:30:44.193605+00:00",
+  "max_markets_when_crowded": 1,
   "matrix_parallel": {
     "enabled": false,
     "proposed": true,
@@ -9,22 +9,6 @@
     "reason": "sequential_cap_still_crowded"
   },
   "samples": [
-    {
-      "run_at": "2026-12-02T16:49:50.574564+00:00",
-      "configured_count": 22,
-      "selected": [],
-      "selected_count": 0,
-      "deferred_count": 0,
-      "width": 3,
-      "staggered": true,
-      "error_count": 0,
-      "runtime_cutoff_count": 0,
-      "used_seconds_total": 4161.2,
-      "used_seconds_max": 351.7,
-      "target_count_total": 188,
-      "target_count_max": 1,
-      "name_cap_hit": false
-    },
     {
       "run_at": "2026-12-02T18:56:37.028089+00:00",
       "configured_count": 22,
@@ -397,20 +381,36 @@
       "target_count_total": 271,
       "target_count_max": 1,
       "name_cap_hit": false
+    },
+    {
+      "run_at": "2026-12-06T23:30:44.192438+00:00",
+      "configured_count": 22,
+      "selected": [],
+      "selected_count": 0,
+      "deferred_count": 0,
+      "width": 2,
+      "staggered": true,
+      "error_count": 0,
+      "runtime_cutoff_count": 0,
+      "used_seconds_total": 3850.4,
+      "used_seconds_max": 345.5,
+      "target_count_total": 303,
+      "target_count_max": 1,
+      "name_cap_hit": false
     }
   ],
   "last_review": {
     "schema_version": 1,
-    "assessed_at": "2026-12-06T18:34:42.356894+00:00",
+    "assessed_at": "2026-12-06T23:30:44.193412+00:00",
     "path": "docs/data/library/maintenance_capacity.json",
-    "current_width": 1,
-    "proposed_width": 2,
-    "decision": "step_up",
-    "reason": "sequential_headroom",
-    "sample_count": 4,
+    "current_width": 2,
+    "proposed_width": 1,
+    "decision": "step_down",
+    "reason": "runtime_cutoff_or_errors",
+    "sample_count": 2,
     "sample_count_total": 24,
-    "median_used_seconds": 4000.1000000000004,
-    "runtime_cutoff_count": 0,
+    "median_used_seconds": 4033.1499999999996,
+    "runtime_cutoff_count": 4,
     "error_count": 0,
     "name_cap_hits": 0,
     "configured_markets_peak": 22,
@@ -426,9 +426,9 @@
     },
     "apply_safe": true,
     "note": "Name cap (62 targets) hits are informational — usually not binding. Matrix stays a proposal flag until a separate workflow is wired.",
-    "applied_at": "2026-12-06T18:34:42.357180+00:00",
-    "width_before": 1,
-    "width_after": 2
+    "applied_at": "2026-12-06T23:30:44.193605+00:00",
+    "width_before": 2,
+    "width_after": 1
   },
   "note": "Crowded maintenance slot width (L323/L454). Default 2 markets per cron; reviewer may step 1–3 sequential or propose matrix (flag only)."
 }
