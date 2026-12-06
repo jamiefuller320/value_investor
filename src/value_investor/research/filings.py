@@ -71,6 +71,8 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "HIK.L": [
         "https://www.hikma.com/media/wsnfgf3v/1-2025-annual-report.pdf",
         "https://www.hikma.com/media/etij3sft/hikma-pharmaceuticals-plc-2025-full-year-results-combined-press-release-vfinal.pdf",
+        # eng-20261206-05: FY results deck — segment/OCF slides missing from press-release PDF alone.
+        "https://www.hikma.com/media/d54itxkb/hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf",
         "https://www.hikma.com/media/5nyls5gx/hikma-2025-interim-results-presentation-07-aug-2025.pdf",
         "https://www.hikma.com/media/1u2besjf/april-2026-trading-update-vfinal.pdf",
     ],
