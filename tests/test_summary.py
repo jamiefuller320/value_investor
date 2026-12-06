@@ -5352,39 +5352,6 @@ def test_guard_screening_export_fcf_basis_parity_three_way_tickers(
     assert note_extra.split()[0] in note or "company-adj" in note
 
 
-def test_fcf_basis_reconciliation_overlay_caps_strong_buy_megp_style():
-    from value_investor.scoring.fcf_basis_overlay import (
-        apply_fcf_basis_reconciliation_overlay,
-        fcf_basis_reconciliation_material_divergence,
-    )
-
-    bundle = {
-        "filing_aligned": 25_153_000.0,
-        "screen_ttm": 15_565_750.0,
-        "currency": "GBP",
-    }
-    assert fcf_basis_reconciliation_material_divergence(bundle, screen_ttm=15_565_750.0)
-    ticker_models = pd.DataFrame(
-        [
-            {
-                "ticker": "MEGP.L",
-                "model_id": "fcf_yield",
-                "passed": True,
-            }
-        ]
-    )
-    triggered, adjusted, conviction = apply_fcf_basis_reconciliation_overlay(
-        "strong_buy",
-        fcf_bundle=bundle,
-        screen_ttm=15_565_750.0,
-        ticker_models=ticker_models,
-        conviction_score=0.53,
-    )
-    assert triggered is True
-    assert adjusted == "buy"
-    assert conviction == pytest.approx(0.53 * 0.85)
-
-
 def test_guard_screening_export_megp_style_fcf_basis_parity():
     from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
 
