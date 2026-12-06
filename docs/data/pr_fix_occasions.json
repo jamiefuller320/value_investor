@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:18:04.769650+00:00",
-  "occasion_count": 442,
+  "updated_at": "2026-12-06T23:47:42.155691+00:00",
+  "occasion_count": 443,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8036,6 +8036,25 @@
       ],
       "notes": "CI test (1) failed on pound-cap count 248 vs 249 while validate and engineering-path-guard were green. Branch was 1629 commits behind main; merged origin/main before retesting.",
       "details": {}
+    },
+    {
+      "id": "prf-20261206-002",
+      "recorded_at": "2026-12-06T23:47:42.155691+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "FTSE 350 pound-cap count pin is stale after SPI.L was replaced by IGET.L",
+      "pr_number": 1546,
+      "branch": "cursor/sharadar-deletion-confirm-6d8e",
+      "title": "Confirm the Sharadar files were deleted",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1546",
+      "task_id": null,
+      "head_sha": "ed12a38610dac8e4a6f27f40b13a515de1da004f",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": "Run 47715482298, CI / test (1): test_ftse350_pound_caps_cover_priced_names expected 249 computable caps and got 248. IGET.L replaced SPI.L. SPI.L still has a stored price and share count; IGET.L has neither. The deletion stamp did not change the count. The pin is already 248 on main (recorded for #1545); this occasion is for #1546.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8285,7 +8304,7 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 234
+        "count": 235
       },
       {
         "kind": "merge_conflict",
@@ -8299,7 +8318,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 436
+        "count": 437
       },
       {
         "source": "traffic_controller",
