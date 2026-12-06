@@ -1,5 +1,5 @@
 {
-  "assessed_at": "2026-11-29T10:38:36.907945+00:00",
+  "assessed_at": "2026-12-06T10:38:04.023122+00:00",
   "ready": false,
   "summary": "Phase C not ready: rebalance_log_span=fail",
   "checks": [
@@ -8,10 +8,10 @@
       "title": "Phase B structured-verdict slim in flight or done",
       "status": "pass",
       "required": true,
-      "detail": "Found 104 structured-verdict docs (legacy essay modes still present: 0).",
+      "detail": "Found 105 structured-verdict docs (legacy essay modes still present: 0).",
       "evidence": {
-        "sampled_docs": 104,
-        "structured_docs": 104,
+        "sampled_docs": 105,
+        "structured_docs": 105,
         "essay_docs": 0,
         "examples": [
           "ABDN.L:structured_verdict_update",
@@ -28,15 +28,15 @@
       "title": "Primary-track rebalance_log \u22658 weeks with buy-tier/candidates",
       "status": "fail",
       "required": true,
-      "detail": "Span 42.0 days across 40 entries (40 with buy-tier/candidates). Need \u226556 days and universe fields on \u226580% of rows.",
+      "detail": "Span 48.0 days across 42 entries (42 with buy-tier/candidates). Need \u226556 days and universe fields on \u226580% of rows.",
       "evidence": {
         "path": "docs/data/paper_automation/ai_judgment_matched30_fair/rebalance_log.json",
-        "entry_count": 40,
-        "span_days": 42.0,
+        "entry_count": 42,
+        "span_days": 48.0,
         "min_span_days": 56,
-        "with_universe_fields": 40,
+        "with_universe_fields": 42,
         "first": "2026-10-16T08:28:08.941674+00:00",
-        "last": "2026-11-27T08:28:50.732239+00:00"
+        "last": "2026-12-03T08:29:58.312561+00:00"
       }
     },
     {
@@ -44,11 +44,11 @@
       "title": "FTSE holdings/buy-tier feature flags non-trivial",
       "status": "pass",
       "required": true,
-      "detail": "69/69 sampled buy-tier/held rows show a positive filing/FCF/overlay/verdict feature (100%; need \u226525%).",
+      "detail": "70/70 sampled buy-tier/held rows show a positive filing/FCF/overlay/verdict feature (100%; need \u226525%).",
       "evidence": {
         "path": "docs/data/latest.json",
-        "sampled": 69,
-        "positive": 69,
+        "sampled": 70,
+        "positive": 70,
         "coverage": 1.0,
         "min_coverage": 0.25
       }
