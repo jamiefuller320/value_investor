@@ -9,6 +9,7 @@ import pandas as pd
 
 from value_investor.scoring.fcf import (
     ADVERTISING_REVENUE_SHARE_MEDIA_THRESHOLD,
+    FCF_YIELD_DEPENDENT_MODEL_IDS,
     MEDIA_THIN_STATUTORY_FCF_DIVIDEND_COVERAGE_MAX,
     _float_or_none,
     fcf_action_note_mismatch,
@@ -22,7 +23,6 @@ from value_investor.scoring.fcf import (
     surface_primary_fcf_on_overlay_record,
 )
 
-FCF_YIELD_DEPENDENT_MODEL_IDS = ("fcf_yield", "composite_value", "quality_value")
 FCF_BASIS_CONVICTION_MULTIPLIER = 0.85
 FCF_BASIS_MISMATCH_NOTE_MARKER = "fcf basis mismatch"
 STATUTORY_FCF_MOAT_LEVERAGE_CONVICTION_MULTIPLIER = 0.85
@@ -37,6 +37,23 @@ _SIGNAL_RANK = {
     "avoid": 1,
     "insufficient_data": 0,
 }
+
+
+def fcf_basis_reconciliation_material_divergence(
+    fcf_bundle: dict[str, Any],
+    *,
+    screen_ttm: float | None,
+) -> bool:
+    """True when filing-aligned FCF diverges materially from screen TTM for reconciliation."""
+    resolved_screen = screen_ttm or _float_or_none(fcf_bundle.get("screen_ttm"))
+    filing = _float_or_none(fcf_bundle.get("filing_aligned"))
+    if fcf_filing_screen_mismatch(
+        filing_aligned=filing,
+        screen_ttm=resolved_screen,
+        divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+    ):
+        return True
+    return resolve_universe_divergence_flagged(fcf_bundle, screen_ttm=resolved_screen)
 
 
 def fcf_yield_dependent_model_passed(ticker_models: pd.DataFrame) -> bool:
@@ -274,6 +291,47 @@ def _more_conservative_signal(current: str, candidate: str) -> str:
     return current if current_rank <= candidate_rank else candidate
 
 
+def apply_fcf_basis_reconciliation_overlay(
+    signal: str,
+    *,
+    fcf_bundle: dict[str, Any],
+    screen_ttm: float | None,
+    ticker_models: pd.DataFrame,
+    conviction_score: float,
+    adjusted_signal: str | None = None,
+    fcf_yield_unit_fx_error: bool = False,
+    action_note: str | None = None,
+) -> tuple[bool, str, float]:
+    """Cap buy-tier signals when FCF basis reconciliation diverges (filing vs screen TTM)."""
+    material = fcf_basis_reconciliation_material_divergence(
+        fcf_bundle,
+        screen_ttm=screen_ttm,
+    )
+    mismatch = bool(fcf_bundle.get("filing_screen_mismatch")) or fcf_filing_screen_mismatch(
+        filing_aligned=fcf_bundle.get("filing_aligned"),
+        screen_ttm=screen_ttm,
+        divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+    )
+    action_note_mismatch = fcf_basis_enforcement_needed(
+        action_note_mismatch=fcf_basis_action_note_mismatch(fcf_bundle, screen_ttm=screen_ttm),
+        action_note=action_note,
+    )
+    return apply_fcf_basis_overlay_to_signal(
+        signal,
+        divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+        filing_screen_mismatch=mismatch or material,
+        universe_divergence_flagged=resolve_universe_divergence_flagged(
+            fcf_bundle,
+            screen_ttm=screen_ttm,
+        ),
+        action_note_mismatch=action_note_mismatch,
+        fcf_yield_unit_fx_error=fcf_yield_unit_fx_error,
+        ticker_models=ticker_models,
+        conviction_score=conviction_score,
+        adjusted_signal=adjusted_signal,
+    )
+
+
 def apply_fcf_basis_overlay_to_signal(
     signal: str,
     *,
@@ -359,18 +417,6 @@ def enrich_signals_with_fcf_basis_overlay(
             screen_ttm=screen_ttm,
             output_dir=output_dir,
         )
-        mismatch = bool(fcf_bundle.get("filing_screen_mismatch")) or fcf_filing_screen_mismatch(
-            filing_aligned=fcf_bundle.get("filing_aligned"),
-            screen_ttm=screen_ttm,
-            divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
-        )
-        action_note_mismatch = fcf_basis_enforcement_needed(
-            action_note_mismatch=fcf_basis_action_note_mismatch(
-                fcf_bundle,
-                screen_ttm=screen_ttm,
-            ),
-            action_note=str(row.get("action_note") or ""),
-        )
         unit_fx_raw = row.get("fcf_yield_unit_fx_error")
         fcf_yield_unit_fx_error = (
             bool(unit_fx_raw)
@@ -386,20 +432,15 @@ def enrich_signals_with_fcf_basis_overlay(
             else None
         )
 
-        universe_divergence = resolve_universe_divergence_flagged(
-            fcf_bundle,
-            screen_ttm=screen_ttm,
-        )
-        triggered, new_adjusted, new_conviction = apply_fcf_basis_overlay_to_signal(
+        triggered, new_adjusted, new_conviction = apply_fcf_basis_reconciliation_overlay(
             str(row.get("signal") or "hold"),
-            divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
-            filing_screen_mismatch=mismatch,
-            universe_divergence_flagged=universe_divergence,
-            action_note_mismatch=action_note_mismatch,
-            fcf_yield_unit_fx_error=fcf_yield_unit_fx_error,
+            fcf_bundle=fcf_bundle,
+            screen_ttm=screen_ttm,
             ticker_models=ticker_models,
             conviction_score=float(row.get("conviction_score") or 0.0),
             adjusted_signal=existing_adjusted,
+            fcf_yield_unit_fx_error=fcf_yield_unit_fx_error,
+            action_note=str(row.get("action_note") or ""),
         )
         flags.append(triggered)
         adjusted.append(new_adjusted)
