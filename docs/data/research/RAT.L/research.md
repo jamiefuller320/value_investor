@@ -1,6 +1,6 @@
 # Rathbones Group Plc (RAT.L) — Research memo
 
-_Version 3 · Updated 2026-11-08T09:34:41.581704+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-06T09:15:07.930545+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.63
-Rationale: Q3 narrative is unchanged and this batch does not resolve FCA/Vision costs, Skilled Person work or the FCF basis gap—research remains neutral on the hold screen.
+Rationale: No company news resolves FCA/Vision costs, Skilled Person progress or the FCF basis gap—third-party optimism leaves research neutral on the hold screen.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Screen hold unchanged; filing vs TTM FCF mismatch and Asset Management net outfl
 No new operating or regulatory RNS since the 22 Oct Q3 update; the only news item is generic third-party dividend commentary.
 Screen signal remains **hold** (7 weeks, stable); filing vs screen TTM FCF mismatch and dividend-model suppressions are unchanged.
 Since 25 Oct, filings are routine only (total voting rights, 2 Nov; PDMR notices).
+
+### 2026-12-06T09:15:07.930545+00:00
+No new operating or regulatory RNS since the 22 October Q3 update; filings since 8 November are routine (Form 8.3 disclosures; total voting rights as at 30 November, RNS 3 December).
+Third-party RBC raised its price target to 2,000p on margin and cost-saving assumptions; it is not company disclosure and does not update the Oct regulatory narrative.
+Screen **hold** remains stable (13 weeks); filing vs screen TTM FCF mismatch and dividend-model suppressions are unchanged.

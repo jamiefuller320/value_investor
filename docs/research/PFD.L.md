@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 28 · Updated 2026-12-01T22:02:02.954301+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-05T03:30:26.111467+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: 12 Nov H1 refi and top-end FY guidance support the strong-buy screen, but FCF, ROE and liquidity optics gaps stay unresolved in sources; no filing-backed updates since that RNS.
+Rationale: Syndicated 5 Dec commentary only; no RNS after 12 Nov H1—bond refi and top-end FY guidance still modestly confirm strong buy, but FCF, ROE and liquidity optics remain unresolved.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -148,3 +148,53 @@ Strong-buy screen persists; no material change to the research overlay.
 No new RNS or indexed filings since the 18:35 UTC refresh; the 22:01 UTC news batch is empty.  
 12 Nov H1 themes (Oct bond redemption, top-end FY guidance, 1.12p interim dividend) remain the only material disclosures in sources.  
 Strong-buy screen persists (third week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-02T15:14:27.574774+00:00
+No new RNS or indexed filings since the 1 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 2 Dec news batch adds syndicated Kalkine share-price commentary plus unrelated “PFD” preferred-ticker noise—no new filing-backed facts.  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-02T18:34:31.071761+00:00
+No new RNS or indexed filings since the 15:14 UTC refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 2 Dec 18:33 UTC news batch is empty.  
+Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-02T22:15:39.998402+00:00
+No new RNS or indexed filings since the 18:34 UTC refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 2 Dec 22:15 UTC news batch is empty.  
+Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-03T18:26:28.386565+00:00
+No new RNS or indexed filings since the 2 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 3 Dec news batch is unrelated “PFD” preferred-ticker noise only—no filing-backed facts.  
+Strong-buy screen persists (fifth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-03T20:34:00.285902+00:00
+No new RNS or indexed filings since the 2 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 3 Dec 20:33 UTC news batch is empty (no incremental articles since the earlier same-day refresh).  
+Strong-buy screen persists; accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-03T22:43:52.033328+00:00
+No new RNS or indexed filings since the 20:34 UTC refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 3 Dec 22:43 UTC news batch is empty—no incremental articles.  
+Strong-buy screen persists; no material change to the accumulate overlay.
+
+### 2026-12-04T18:25:16.574766+00:00
+No new RNS or indexed filings since the 3 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 4 Dec news batch is empty—no incremental articles since the prior refresh.  
+Strong-buy screen persists; no material change to the accumulate overlay.
+
+### 2026-12-04T22:46:43.931696+00:00
+No new RNS or indexed filings since the 4 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 4 Dec 22:46 UTC news batch is empty—no incremental articles since the earlier same-day refresh.  
+Strong-buy screen persists; no material change to the accumulate overlay.
+
+### 2026-12-05T00:48:16.851305+00:00
+No new RNS or indexed filings since the 4 Dec refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 5 Dec 00:47 UTC news batch is empty—no incremental articles since the prior refresh.  
+Strong-buy screen persists; no material change to the accumulate overlay.
+
+### 2026-12-05T03:30:26.111467+00:00
+No new RNS or indexed filings since the 5 Dec 00:48 refresh; the latest material disclosure remains the 12 Nov half-year results.  
+The 5 Dec 03:30 news batch adds one syndicated yfinance cash-flow valuation article—no new filing-backed facts.  
+Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.

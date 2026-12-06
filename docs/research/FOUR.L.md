@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 29 · Updated 2026-12-01T21:48:56.116015+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-05T03:17:56.008185+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: No new disclosures; the 10 Nov trading update still supports FY26 guidance and $152m cash, but unresolved FCF/dividend definitions and tariff or cycle risks leave research neutral on the buy screen.
+Rationale: No new disclosures in the 03:17 batch; Nov guidance intact, but dual FCF/dividend definitions and tariff/cyclical risks keep research neutral on the buy screen.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -151,4 +151,47 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 ### 2026-12-01T21:48:56.116015+00:00
 No new 4imprint RNS or company-specific press in the 1 December (21:48) news batch since the 18:14 refresh (`articles` empty).
 Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch on screen).
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-02T14:58:39.020789+00:00
+No new 4imprint RNS or company-specific press since the 1 December refresh (only a false-positive Barron’s “Four Stocks” headline in the 2 December batch).  
+Quantitative **buy** unchanged (8 models, 10 weeks, stable trend; neutral timing; FCF basis mismatch).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-02T18:15:59.869903+00:00
+No new 4imprint RNS or company-specific press in the 2 December (18:15) news batch since the earlier same-day refresh (`articles` empty).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-03T18:08:37.244366+00:00
+No new 4imprint RNS or company-specific press in the 3 December news batch since the 2 December refresh (`articles` empty).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-03T20:13:52.421039+00:00
+No new 4imprint RNS or company-specific press in the 3 December (20:12) news batch since the earlier same-day refresh (`articles` empty).
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-03T22:28:25.209378+00:00
+No new 4imprint RNS or company-specific press in the 3 December (22:27) news batch since the 20:13 refresh (`articles` empty).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-04T18:07:22.946913+00:00
+No new 4imprint RNS or company-specific press in the 4 December news batch since the 3 December refresh (false-positive “four drinks” and “four rail” headlines only).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-04T22:11:43.123406+00:00
+
+
+### 2026-12-05T00:30:32.412920+00:00
+No new 4imprint RNS or company-specific press in the 5 December news batch since the 4 December refresh (`articles` empty).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).  
+Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-05T03:17:56.008185+00:00
+No new 4imprint RNS or company-specific press in the 5 December (03:17) news batch since the 00:30 refresh (`articles` empty).  
+Quantitative **buy** unchanged (8 models, 11 weeks, stable trend; accumulate timing; FCF basis mismatch on screen).  
 Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.

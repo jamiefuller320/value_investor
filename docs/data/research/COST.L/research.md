@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 15 · Updated 2026-12-02T15:57:56.013647+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-06T09:00:38.824253+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Research confirms the buy screen on unchanged H1 evidence; the 30 Nov Thames Water framework RNS supports pipeline visibility only; stable 25w buy (10/22) with neutral RSI ~48.
+Rationale: Research confirms the buy on unchanged H1 evidence; since 2 Dec only routine director RNS; stable 26w buy (10/22); water-reform media is sector policy noise, not new company filings.
 RiskTags: cyclical, regulatory, pension, competitive, customer_concentration, other
 
 ## Weekly updates
@@ -83,3 +83,8 @@ Buy signal stable at twenty-three weeks (11/22 models); neutral timing with RSI 
 No new results or trading update since H1; the filing picture is unchanged.  
 30 Nov RNS: selection for Thames Water’s £4bn Major Projects Framework adds pipeline optionality but does not alter the H1 evidence base.  
 Buy signal stable at twenty-five weeks (10/22 models); neutral timing with RSI ~48; news is mostly false-positive COST ticker noise plus Yahoo commentary.
+
+### 2026-12-06T09:00:38.824253+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+Since 2 December, RNS is limited to a 4 December director declaration; news is third-party UK water-reform commentary and generic quote pages, not new disclosures.  
+Buy signal stable at twenty-six weeks (10/22 models); neutral timing with RSI ~57 (was ~48).

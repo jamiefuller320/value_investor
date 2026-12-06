@@ -1,15 +1,15 @@
 # Halfords Group plc (HFD.L) — Research memo
 
-_Version 6 · Updated 2026-11-08T09:31:21.070630+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T09:08:37.874912+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: No new filings since Oct H1; buy screen fits cheapness/quality passes but unchanged FCF-definition gaps and weak liquidity keep research neutral on the buy case.
+Confidence: 0.72
+Rationale: HY27 upgrades FY27 PBT and net cash, partly confirming the buy screen, but weather-aided H1, FCF basis gaps and a sub-1.0 current ratio still cap conviction.
 RiskTags: cyclical, competitive, leverage, accounting, governance, liquidity
 
 ## Weekly updates
@@ -36,3 +36,8 @@ Hold screen unchanged (17 weeks); filing vs screen FCF divergence and weak curre
 Quant screen is now **Buy** (four weeks, neutral timing) versus **Hold** in the prior run; no trading update or interim results since the 21 Oct H1 RNS.  
 30 Oct RNS covered a directorate change and total voting rights only; later items are third-party commentary (e.g. board/audit chair).  
 FCF basis mismatch and sub-1.0 current ratio are unchanged; HY27 interim results remain scheduled for 26 Nov 2026.
+
+### 2026-12-06T09:08:37.874912+00:00
+26 Nov HY27 interim: underlying PBT £39.0m (+66%), FY27 guidance raised to £60–65m; £38.0m free cash flow and £40.1m net cash (ex-leases).  
+Buy screen unchanged at 10 weeks (neutral timing); filing vs company-adjusted FCF divergence and current ratio below 1.0 persist on the latest run.  
+Post-interim news is mainly major-holder notifications and executive share awards; no trading update since HY27.

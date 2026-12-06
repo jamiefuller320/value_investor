@@ -1,6 +1,6 @@
 # A.G. BARR p.l.c. (BAG.L) — Research memo
 
-_Version 5 · Updated 2026-11-08T09:44:56.950395+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-06T09:21:58.620138+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: H1 and unchanged FY guidance still support value; no material news or RNS since 25 Oct weakens that, while interim leverage and FCF definition noise align with the quantitative screen hold.
+Rationale: Unchanged H1 and FY guidance still supports the screen buy; no material RNS since 8 Nov, with interim leverage and filing vs TTM FCF noise unchanged from prior work.
 RiskTags: regulatory, competitive, customer_concentration, governance, cyclical, leverage, other
 
 ## Weekly updates
@@ -32,4 +32,9 @@ Thesis, risk set and accumulate view unchanged.
 ### 2026-11-08T09:44:56.950395+00:00
 Since the 25 Oct refresh, the news batch contains no company-relevant articles.  
 Filings index shows only a routine Director/PDMR shareholding notice (3 Nov); no new trading or results RNS.  
+No material change to thesis, risks or overlay.
+
+### 2026-12-06T09:21:58.620138+00:00
+Since the 8 Nov refresh, indexed news is non-material (Simply Wall St analysis; unrelated M&S “bag” headline).  
+Filings add routine Director/PDMR notices (9–10 Nov) and a holdings disclosure (13 Nov); no trading or results RNS.  
 No material change to thesis, risks or overlay.

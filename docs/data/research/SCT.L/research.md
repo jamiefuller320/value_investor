@@ -1,6 +1,6 @@
 # Softcat plc (SCT.L) — Research memo
 
-_Version 6 · Updated 2026-11-29T09:07:57.253363+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T07:53:13.528021+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Persistent buy screen and filing-aligned FCF £150.9m support accumulation, but rich valuation, 7.6% margin, GDT leverage, Piotroski 6/9 and weak gross FCF dividend cover stop full endorsement of the signal.
+Rationale: Persistent buy screen and filing-aligned FCF £150.9m support accumulation; GDT completion clears deal uncertainty but leaves integration/leverage risk, with rich valuation, 7.6% margin and Piotroski 6/9 limiting full buy endorsement.
 RiskTags: leverage, competitive, cyclical, accounting
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Filing-aligned FCF **£150.9m**, yield **2.7%**, net margin **7.6%** unchanged; 
 Since 25 Nov the news batch is empty: no new RNS, press or filings in scope.  
 Screen remains **buy** (7/22, stable); persistence **12 weeks** (was 11); timing **accumulate** (RSI ~42, price ~3% below SMA200).  
 Filing-aligned FCF **£150.9m**, yield **2.7%**, net margin **7.6%** unchanged; GDT/leverage and Piotroski **6/9** overlays unchanged.
+
+### 2026-12-06T07:53:13.528021+00:00
+Since 29 Nov the batch adds a 1 Dec RNS headline on **completion of the GDT acquisition** (headline only in the feed; no trading update or results in scope).  
+Screen remains **buy** (7/22, stable); persistence **14 weeks** (was 12); timing **neutral** (RSI ~58, price ~flat vs SMA200; was accumulate).  
+Filing-aligned FCF **£150.9m**, yield **2.6%**, net margin **7.6%** unchanged; post-close integration/leverage and Piotroski **6/9** overlays unchanged.

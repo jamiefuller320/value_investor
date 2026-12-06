@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 7 · Updated 2026-11-29T09:00:37.888696+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-06T07:51:59.508935+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Buy screen still fits cheapness and yield; wealth and advice headlines are supportive but thin versus no new filings, so Q3 impairment, tax and rate risks keep research at accumulate.
-RiskTags: regulatory, cyclical, leverage, litigation
+Confidence: 0.68
+Rationale: Buy screen still fits cheapness and yield; CFO transition headlines add governance watch but no new filings, so Q3 impairment, tax and rate risks keep research at accumulate.
+RiskTags: regulatory, cyclical, leverage, litigation, key_person
 
 ## Weekly updates
 
@@ -42,4 +42,9 @@ Quant screen remains **Buy** (3w, stable); timing **accumulate**, RSI ~40 (was ~
 ### 2026-11-29T09:00:37.888696+00:00
 Since 25 Nov, press only: preference-dividend notice, FCA approval for Targeted Support advice, and a £200bn wealth AUM target with higher Evelyn Partners savings; no new RNS in the batch.  
 Quant screen remains **Buy** (4w, stable); timing **neutral**, RSI ~48 (was accumulate, ~40 on 25 Nov).  
+30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.
+
+### 2026-12-06T07:51:59.508935+00:00
+Since 29 Nov: Luisa Gomez-Bravo (ex-BBVA) named incoming CFO, succeeding Katie Murray (retires early 2027); routine PDMR SAYE buys and sector-weakness press only—no new RNS in the batch.  
+Quant screen remains **Buy** (6w, stable); timing **neutral**, RSI ~43 (was ~48 on 29 Nov).  
 30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.

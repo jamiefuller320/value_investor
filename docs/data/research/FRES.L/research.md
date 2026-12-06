@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 12 · Updated 2026-12-02T15:58:39.777665+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-06T09:01:17.380475+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: The buy screen still aligns on valuation and quality, but softer composite, persistent EPS-basis warnings, cyclical leverage, and no CFO succession confirmation keep research at accumulate, not full buy confirmation.
+Rationale: Valuation and quality still support the buy screen, but EPS-basis divergence, cyclical leverage, and an unconfirmed CFO handover keep research at accumulate, not full buy confirmation.
 RiskTags: cyclical, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -68,3 +68,8 @@ News since 15 Nov is commentary on precious-metal prices and quote pages only; H
 Buy signal persists (33 weeks, ~52% composite); timing neutral (RSI ~48, marginally below the 200-day MA); the screen still flags statutory vs filing EPS divergence.
 No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull.
 News since 29 Nov is commentary only (precious-metal prices, unchanged-guidance headlines, quote pages); H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-06T09:01:17.380475+00:00
+Buy signal persists (34 weeks, ~52% composite); timing neutral (RSI ~55, marginally below the 200-day MA); the screen still flags statutory vs filing EPS divergence.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull.  
+News since 2 Dec is commentary only (precious-metal price moves, silver-miner screens, quote pages); H1 2026 interim remains the latest accounts anchor.

@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 10 · Updated 2026-12-02T14:55:52.838221+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-06T07:54:41.752006+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: BoA’s underperform cut modestly weakens the growth/valuation narrative, but Jideytro FDA review, Exdensur reimbursement and EGPA data support the buy screen; Q3 vaccine weakness and earnings-basis gaps are unchanged.
+Rationale: Shingrix phase III and HIV long-acting commentary modestly support the pipeline case; BoA caution and earnings-basis gaps still temper the buy screen, which stays persistent at 25 weeks.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Buy screen remains persistent (22 weeks) with FCF bridge resolved; Q3 vaccine we
 BoA downgraded GSK to underperform on 1–2 December, citing limited growth and few catalysts through 2028; shares sold off—these are sell-side views, not company filings.
 FDA acceptance of the Jideytro first-line ROS1 sNDA, Canadian Exdensur reimbursement, and positive Exdensur EGPA phase III headlines extend prior oncology/respiratory pipeline themes.
 Buy screen remains persistent (24 weeks) with FCF bridge resolved; statutory/adjusted earnings divergence and Q3 vaccine weakness are unchanged in supplied sources.
+
+### 2026-12-06T07:54:41.752006+00:00
+Since 2 December, headlines highlight a phase III Shingrix cardiovascular-outcomes trial and management commentary on longer-acting HIV injectables—pipeline messaging only, not new company filings or guidance.
+Early-December share-rally commentary largely follows the prior BoA-driven sell-off; supplied batches add no new guidance beyond themes already noted on 2 December.
+Buy screen remains persistent (25 weeks) with FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged in supplied sources.

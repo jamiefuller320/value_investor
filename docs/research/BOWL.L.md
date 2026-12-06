@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T10:11:29.012397+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T07:35:17.229294+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Oct FY26 trading still supports the buy screen; the 4 Nov notice only fixes the 2 Dec results date, leaving leverage and FCF-definition risks open until accounts land.
+Confidence: 0.76
+Rationale: FY26 unaudited finals match October on revenue and adj PBT; statutory EPS fell and H1 FY27 UK LFL risk tempers timing, but £49.6m FCF before investment and net cash still support accumulate on the buy screen.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ December full-year results are still the next material checkpoint; screen and th
 4 Nov RNS sets full-year results for 2 December 2026; no trading update or accounts since the 7 Oct FY26 trading statement.
 4 and 10 Nov holdings notices only among new filings; two Kalkine pieces are secondary commentary, not company disclosure.
 Thesis unchanged pending December results; cyclical and FCF-definition risks remain open.
+
+### 2026-12-06T07:35:17.229294+00:00
+2 Dec RNS (unaudited FY26 finals): revenue £261.6m (+4.4%), adj PBT £50.8m (+2.9%), £49.6m free cashflow before investment, net cash £13.5m; statutory PBT/EPS down; UK heatwave £7–8m and £7.3m impairments.
+Outlook warns UK like-for-like revenue may decline in H1 FY27; press on the share reaction is secondary to the RNS.
+Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; accounts remain unaudited pending full December reporting.

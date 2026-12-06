@@ -1,6 +1,6 @@
 # GCP Infrastructure Investments Limited (GCP.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T01:44:01.004701+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T09:23:30.958057+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research still supports the buy on 99.39p NAV, 7p dividend intent and sub-NAV buybacks, but gas-peaking marks, disposal timing and filing vs screen FCF cover are unresolved.
+Confidence: 0.70
+Rationale: Research is neutral on the hold case: sub-NAV buybacks and 99.39p NAV are unchanged, but filing–screen FCF cover and disposal timing stay unresolved, matching mixed-fundamentals caution.
 RiskTags: regulatory, cyclical, governance, liquidity, competitive, customer_concentration, accounting, other
 
 ## Weekly updates
@@ -36,3 +36,8 @@ NAV bridge mixed (power-price and generation uplift vs gas-peaking and discount-
 ### 2026-11-10T01:44:01.004701+00:00
 Since the 30 Sept NAV RNS (99.39p), filings are routine only: buybacks at ~82–83p VWAP through 4 November and treasury at ~50.6m shares (745.4m voting rights).
 Syndicated news is an LSE 15-year piece (7 November); no supported-housing disposal or other portfolio RNS in the batch.
+
+### 2026-12-06T09:23:30.958057+00:00
+16 November investor report reiterates 30 September NAV 99.39p, portfolio £739.6m, undrawn RCF; supported-housing and other disposals still in progress.  
+Daily buybacks continued at ~82.26p VWAP through 4 December; treasury ~52.5m shares and 743,516,692 voting rights at 30 November.  
+No new NAV or disposal-completion RNS in the batch; syndicated items are buyback and voting-rights recaps only.

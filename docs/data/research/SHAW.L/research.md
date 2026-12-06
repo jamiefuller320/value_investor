@@ -1,6 +1,6 @@
 # Shawbrook Group PLC (SHAW.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T14:59:44.202559+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-06T07:58:21.411804+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Q3 RNS remains latest trading view; buy cheapness intact at P/E ~7.4, while statutory vs adjusted EPS and banking FCF/health screen limits still cap conviction versus the screen signal.
+Rationale: Q3 remains the latest trading view; buy cheapness intact at P/E ~7.4, while statutory EPS decline and failed financial-health screens still cap conviction versus the screen signal.
 RiskTags: regulatory, cyclical, leverage, competitive
 
 ## Weekly updates
@@ -43,3 +43,8 @@ News since 15 Nov is mostly unrelated “Shaw” hits plus a third-party SHAW qu
 No trading RNS since 12 Nov Q3; new 26 Nov Ealbrook RMBS (~£360m) is routine securitisation for capital release, not a guidance change.  
 Buy screen stable (twelfth week at buy); P/E ~7.4, composite ~70%, timing neutral—modest composite lift vs 25 Nov.  
 News since 25 Nov is one REG RMBS headline aligned with that filing; nothing that alters the Q3 filing view.
+
+### 2026-12-06T07:58:21.411804+00:00
+No new Shawbrook RNS or filings since the 2 Dec refresh; latest disclosures remain the 12 Nov Q3 2026 trading update and 26 Nov Ealbrook RMBS securitisation.  
+Buy screen stable (thirteenth week); P/E ~7.4, composite ~69%, timing still accumulate—composite slightly lower vs 2 Dec (~70%).  
+News since 2 Dec is one irrelevant “Tracy Shaw” hit; nothing that changes the filing-based view.

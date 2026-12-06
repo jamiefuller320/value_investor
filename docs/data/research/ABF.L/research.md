@@ -1,6 +1,6 @@
 # Associated British Foods plc (ABF.L) — Research memo
 
-_Version 6 · Updated 2026-11-10T01:47:03.385625+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-06T09:24:53.947023+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.70
-Rationale: FY2026 RNS confirms a 14% adjusted operating profit fall and guides 2027 below 2026; flat dividend, but research weakens the buy screen on earnings momentum despite ongoing FCF definition tension.
+Rationale: Research still weakens the buy screen on FY2026–27 profit/EPS decline and sugar loss guidance; Deutsche Bank’s Sell is secondary only, with no change to the filing vs management FCF tension.
 RiskTags: cyclical, competitive, regulatory, pension, accounting, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ September outlook risks and the unresolved filing vs management FCF basis gap ar
 3 November FY2026 annual results: adjusted operating profit down 14%, adjusted EPS down 11%, management free cash flow £652m; total dividend unchanged at 63.0p.  
 Outlook expects 2027 adjusted operating profit and EPS below 2026, mainly from Sugar (guided adjusted operating loss £70m–£170m).  
 Annual report and accounts filed 5 November; Primark demerger still targeted for December 2027.
+
+### 2026-12-06T09:24:53.947023+00:00
+Deutsche Bank cut ABF to Sell on 4 December, citing consumer-driven earnings weakness risk in 2027.  
+4 December AGM RNS: all resolutions passed; withheld votes were elevated on two independent non-executive re-elections.  
+No trading or results RNS since FY2026; secondary media and the unresolved FCF basis gap are unchanged.
