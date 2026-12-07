@@ -99,19 +99,23 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
-      "parked_reason": "preflight blocked PR open — pytest: ........................................................................ [ 11%]\n........................................................................ [ 23%]",
-      "parked_policy": "preflight_clash",
-      "parked_at": "2026-12-06T09:57:37.754922+00:00",
-      "parked_preflight_checks": [
-        "pytest"
-      ],
-      "parked_clash_prs": [],
-      "parked_clash_kinds": [],
+      "status": "open",
       "preflight_failures": [
         {
           "at": "2026-12-06T09:57:37.754883+00:00",
           "run_id": "47634853527",
+          "checks": [
+            "pytest"
+          ],
+          "clash_prs": [],
+          "clash_kinds": [],
+          "stale_prs": [
+            1543
+          ]
+        },
+        {
+          "at": "2026-12-06T23:59:02.731158+00:00",
+          "run_id": "47718614916",
           "checks": [
             "pytest"
           ],
@@ -1077,7 +1081,18 @@
         "narrow_split_count": 2,
         "narrow_topics": [
           "fcf"
-        ]
+        ],
+        "verify_status": "passed",
+        "verify_chain_root_id": "eng-20261206-03",
+        "verified_at": "2026-12-07T00:12:44.481948+00:00",
+        "verify_pytest": {
+          "returncode": 0,
+          "paths": [
+            "tests/test_pipeline.py",
+            "tests/test_summary.py"
+          ],
+          "output_tail": "........................................................................ [ 21%]\n........................................................................ [ 43%]\n........................................................................ [ 65%]\n........................................................................ [ 86%]\n............................................                             [100%]\n=============================== warnings summary ===============================\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_adjusted_eps_growth\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_basic_eps_growth\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_diluted_eps_growth\ntests/test_pipeline.py::test_fcf_overlay_models_exclude_divergent_screen_ttm\ntests/test_pipeline.py::test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical\n  /home/runner/work/value_investor/value_investor/src/value_investor/scoring/fcf.py:3788: Pandas4Warning: Setting a value on a DataFrame via .at with a key that does not exist in the index is deprecated and will raise a KeyError in a future version. Use .loc instead.\n    out.at[index, \"earnings_growth\"] = filing_growth\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n332 passed, 5 warnings in 33.14s"
+        }
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -1102,11 +1117,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261206-03.md",
       "branch_name": "cursor/eng-20261206-03-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-06T09:54:51.073336+00:00"
+      "completed_at": "2026-12-06T09:54:51.073336+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "pr_number": 1544,
+      "merged_at": "2026-12-07T00:12:44.486978+00:00"
     },
     {
       "id": "eng-20261206-04",
@@ -2527,7 +2545,18 @@
         "narrow_cohesion_bypass": false,
         "narrow_topics": [
           "filings"
-        ]
+        ],
+        "verify_status": "passed",
+        "verify_chain_root_id": "eng-20261206-05",
+        "verified_at": "2026-12-06T23:49:53.064435+00:00",
+        "verify_pytest": {
+          "returncode": 0,
+          "paths": [
+            "tests/test_research_filings.py",
+            "tests/test_ftse_pound_cap.py"
+          ],
+          "output_tail": "........................................................................ [ 11%]\n........................................................................ [ 22%]\n........................................................................ [ 34%]\n........................................................................ [ 45%]\n........................................................................ [ 57%]\n........................................................................ [ 68%]\n........................................................................ [ 80%]\n........................................................................ [ 91%]\n....................................................                     [100%]\n=============================== warnings summary ===============================\ntests/test_research_filings.py::test_extract_filing_document_text_ocr_applies_depth_sections\n  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n628 passed, 133 deselected, 1 warning in 116.14s (0:01:56)"
+        }
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for IR",
@@ -2547,11 +2576,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261206-05.md",
       "branch_name": "cursor/eng-20261206-05-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-06T10:51:54.690823+00:00"
+      "completed_at": "2026-12-06T10:51:54.690823+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1545",
+      "pr_number": 1545,
+      "merged_at": "2026-12-06T23:49:53.071121+00:00"
     },
     {
       "id": "eng-20261206-06",
@@ -22272,15 +22304,15 @@
     }
   ],
   "ingest_health": {
-    "snapshot_at": "2026-12-06T09:26:32.044599+00:00",
-    "buy_tier_count": 69,
-    "measured_tickers": 69,
+    "snapshot_at": "2026-12-06T23:47:52.525403+00:00",
+    "buy_tier_count": 70,
+    "measured_tickers": 70,
     "unmeasured_buy_tier": 0,
     "unmeasured_tickers": [],
     "zero_body_buy_tier": 0,
     "zero_body_tickers": [],
-    "indexed_without_body": 16,
-    "filings_with_body": 6767
+    "indexed_without_body": 17,
+    "filings_with_body": 6859
   },
   "traffic_control": {
     "stuck_pr_count": 0,
@@ -22345,13 +22377,26 @@
     "resumed_at": "2026-12-04T12:34:26.201050+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 1,
-    "evaluated_at": "2026-12-06T10:42:54.454724+00:00",
+    "attention_parked_count": 0,
+    "evaluated_at": "2026-12-07T00:13:15.180004+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
       "resumed": true
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
-  }
+  },
+  "ingest_health_before": {
+    "snapshot_at": "2026-12-06T09:26:32.044599+00:00",
+    "buy_tier_count": 69,
+    "measured_tickers": 69,
+    "unmeasured_buy_tier": 0,
+    "unmeasured_tickers": [],
+    "zero_body_buy_tier": 0,
+    "zero_body_tickers": [],
+    "indexed_without_body": 16,
+    "filings_with_body": 6767
+  },
+  "reprioritized_at": "2026-12-06T23:47:52.525719+00:00",
+  "reprioritized_after_task": "eng-20261206-05"
 }

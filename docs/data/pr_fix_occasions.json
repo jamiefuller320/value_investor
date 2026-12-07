@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07T00:14:16.697628+00:00",
-  "occasion_count": 444,
+  "occasion_count": 446,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8039,6 +8039,44 @@
     },
     {
       "id": "prf-20261206-002",
+      "recorded_at": "2026-12-06T23:21:17.877350+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "pytest: test_ftse350_pound_caps_cover_priced_names expected 249 computable caps, got 248",
+      "pr_number": 1544,
+      "branch": "cursor/eng-20261206-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "task_id": "eng-20261206-03",
+      "head_sha": "10ee776c93f1eb2abab7db68582aa8ed71b7526a",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (1)"
+      ],
+      "notes": "Shard 1 failed on the feature commit. hunter-fix commit 8557c32 then reverted the FCF overlay. Restoring the overlay and updating the stale pound-cap pin (248/102 on current stored data).",
+      "details": {}
+    },
+    {
+      "id": "prf-20261206-003",
+      "recorded_at": "2026-12-06T23:45:43.397505+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge conflict with origin/main after green CI",
+      "pr_number": 1544,
+      "branch": "cursor/eng-20261206-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "task_id": "eng-20261206-03",
+      "head_sha": "55905b3180a8e0a5683e62952ca800b85f8b3e76",
+      "mergeable_state": "dirty",
+      "failed_check_names": [
+        "merge"
+      ],
+      "notes": "CI on 55905b3180a was green (validate, engineering-path-guard, test 0-3). GitHub then reported mergeable CONFLICTING against main.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261206-004",
       "recorded_at": "2026-12-06T23:47:42.155691+00:00",
       "source": "human_request",
       "kind": "ci_check",
@@ -8321,11 +8359,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 235
+        "count": 236
       },
       {
         "kind": "merge_conflict",
-        "count": 208
+        "count": 209
       },
       {
         "kind": "ci_and_merge",
@@ -8335,7 +8373,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 438
+        "count": 440
       },
       {
         "source": "traffic_controller",

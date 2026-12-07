@@ -3993,6 +3993,51 @@ def _fgp_style_research_tree(tmp_path: Path) -> None:
     )
 
 
+def test_suppress_fcf_yield_dependent_models_megp_style_reconciliation():
+    """Filing vs screen TTM gap caps fcf_yield, composite_value, and quality_value passes."""
+    from unittest.mock import patch
+
+    universe = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "free_cashflow": 25_153_000.0,
+                "free_cashflow_screen_ttm": 15_565_750.0,
+                "market_cap": 800_000_000.0,
+            }
+        ]
+    )
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "model_id": model_id,
+                "model_name": model_id,
+                "passed": True,
+                "score": 0.8,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            }
+            for model_id in ("fcf_yield", "composite_value", "quality_value")
+        ]
+    )
+    bundle = {
+        "filing_aligned": 25_153_000.0,
+        "screen_ttm": 15_565_750.0,
+        "currency": "GBP",
+        "divergence_flagged": False,
+    }
+    with patch(
+        "value_investor.scoring.fcf.reconcile_fcf_for_ticker",
+        return_value=bundle,
+    ):
+        suppressed = suppress_fcf_yield_passes(model_results, universe, output_dir=None)
+    for model_id in ("fcf_yield", "composite_value", "quality_value"):
+        row = suppressed.loc[suppressed["model_id"] == model_id].iloc[0]
+        assert bool(row["passed"]) is False
+        assert "FCF basis reconciliation" in str(row["failed_criteria"])
+
+
 def test_fcf_yield_pass_suppressed_when_divergence_exceeds_company_tolerance():
     assert (
         fcf_within_company_tolerance(
@@ -4156,7 +4201,7 @@ def test_suppress_fcf_yield_sbry_style_three_way_bases(tmp_path: Path):
     model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
     fcf_yield = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
     assert bool(fcf_yield["passed"]) is False
-    assert "FCF yield suppressed" in str(fcf_yield["failed_criteria"])
+    assert "FCF basis reconciliation" in str(fcf_yield["failed_criteria"])
 
     model_results = suppress_high_dividend_yield_passes(
         model_results,
@@ -4303,7 +4348,7 @@ def test_suppress_fcf_yield_jd_style_three_way_bases(tmp_path: Path):
     model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
     fcf_yield = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
     assert bool(fcf_yield["passed"]) is False
-    assert "FCF yield suppressed" in str(fcf_yield["failed_criteria"])
+    assert "FCF basis reconciliation" in str(fcf_yield["failed_criteria"])
 
 
 def test_extract_cashflow_metrics_use_ocf_capex_for_prior_year():
@@ -4509,7 +4554,7 @@ def test_suppress_fcf_yield_passes_fgp_style_73_8m_company_adj(tmp_path: Path):
     model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
     fcf_yield = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
     assert bool(fcf_yield["passed"]) is False
-    assert "FCF yield suppressed" in str(fcf_yield["failed_criteria"])
+    assert "FCF basis reconciliation" in str(fcf_yield["failed_criteria"])
     model_results = suppress_high_dividend_yield_passes(
         model_results,
         universe,
@@ -4638,7 +4683,7 @@ def test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical(tmp_path:
     model_results = suppress_fcf_yield_passes(model_results, universe, output_dir=tmp_path)
     fcf_yield = model_results.loc[model_results["model_id"] == "fcf_yield"].iloc[0]
     assert bool(fcf_yield["passed"]) is True
-    assert "FCF yield suppressed" not in str(fcf_yield["failed_criteria"])
+    assert "FCF basis reconciliation" not in str(fcf_yield["failed_criteria"])
 
 
 def test_enrich_universe_with_filing_metrics_canonicalizes_earnings_growth(tmp_path: Path):
@@ -5857,7 +5902,7 @@ def test_suppress_fcf_yield_and_dividend_jsg_style_divergent_bases(tmp_path: Pat
     dividend = model_results.loc[model_results["model_id"] == "dividend_growth"].iloc[0]
     assert bool(fcf_yield["passed"]) is False
     assert bool(dividend["passed"]) is False
-    assert "FCF yield suppressed" in str(fcf_yield["failed_criteria"])
+    assert "FCF basis reconciliation" in str(fcf_yield["failed_criteria"])
     assert "Dividend yield suppressed" in str(dividend["failed_criteria"])
 
 
