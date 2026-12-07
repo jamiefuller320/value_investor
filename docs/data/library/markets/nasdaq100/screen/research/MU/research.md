@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 34 · Updated 2026-12-05T03:35:11.843556+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-07T18:15:31.101552+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,5 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 No material change since the 00:53 refresh.  
 The batch is mostly Dec 2026 options quote pages, a repeated Goldman Buy/tight-DRAM headline after the pullback, and a Yahoo Micron-versus-TSMC capex piece—editorial only.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-07T18:15:31.101552+00:00

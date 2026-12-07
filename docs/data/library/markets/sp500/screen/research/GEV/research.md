@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:18:10.385918+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:00:27.231707+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -171,3 +171,5 @@ Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps
 Since the 00:30 UTC refresh, the incremental batch is one options-page headline only; no new SEC filings or sourced financial changes.  
 Filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged; sourced TTM FCF (~$17.15bn) still far exceeds annual filed cash flow behind the screen.  
 Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from 4 Dec remain unresolved.
+
+### 2026-12-07T18:00:27.231707+00:00

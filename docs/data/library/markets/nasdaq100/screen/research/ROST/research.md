@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 4 · Updated 2026-12-05T03:32:55.868128+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-07T18:14:15.914753+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,3 +28,5 @@ Prior cyclical, competitive, leverage and tariff/regulatory themes in the corpus
 Incremental news batch since the 00:51 UTC refresh is empty; filings index re-fetched at 03:32 UTC with no new SEC bodies after the 19 Nov FY26 Q3 8-K.  
 Latest interim on file remains the Aug 2026 10-Q; cyclical, competitive, leverage and tariff/regulatory themes are unchanged.  
 No material change.
+
+### 2026-12-07T18:14:15.914753+00:00

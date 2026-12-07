@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 44 · Updated 2026-12-05T03:34:43.177984+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-07T18:14:46.996121+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -228,3 +228,5 @@ Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM F
 No material change: the indexed news batch since the 5 Dec 00:53 UTC refresh (03:34 fetch) is empty.  
 On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; the structured interim extract remains empty.  
 Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-07T18:14:46.996121+00:00

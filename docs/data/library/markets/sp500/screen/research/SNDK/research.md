@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 52 · Updated 2026-12-05T03:33:54.907229+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-07T18:14:34.824559+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -251,3 +251,5 @@ Goldman target cut, Japanese NAND competition, OpenAI-led memory stress and the 
 The 5 December 03:33 batch adds no articles since the 00:52 refresh; no new SNDK issuer disclosures.  
 Financials re-fetched 5 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).  
 Goldman target cut, Japanese NAND competition and 2027 cycle debate in the file set are unchanged.
+
+### 2026-12-07T18:14:34.824559+00:00

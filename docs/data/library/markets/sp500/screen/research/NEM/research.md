@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:28:59.448637+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:10:59.298735+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -173,3 +173,5 @@ No material change versus the prior refresh; accumulate overlay unchanged versus
 News batch since the 05 Dec 00:46 refresh is empty; no new articles in the supplied sources.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-07T18:10:59.298735+00:00

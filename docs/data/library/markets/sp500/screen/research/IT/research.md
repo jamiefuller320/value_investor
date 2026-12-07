@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 34 · Updated 2026-12-05T03:21:08.582704+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-07T18:04:43.489534+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,5 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 Filings refreshed at 03:21 UTC on 5 Dec add nothing after the 19 Nov executive RSU 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest on file.  
 The 03:21 news batch returned no articles since the 00:35 update, so there is no new Gartner-specific or “IT” ticker coverage in this pull.  
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
+
+### 2026-12-07T18:04:43.489534+00:00

@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:44:24.814584+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:22:25.326576+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -171,3 +171,5 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 No material change.  
 The 5 December 03:44 news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
 Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+
+### 2026-12-07T18:22:25.326576+00:00

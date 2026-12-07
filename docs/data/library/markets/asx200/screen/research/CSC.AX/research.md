@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 40 · Updated 2026-12-05T03:10:58.968804+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-07T17:54:35.312692+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -208,3 +208,5 @@ No material change; primary interim financial disclosure gaps in the pack persis
 No new articles in the 5 Dec 03:10 incremental batch since the 00:23 refresh.  
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
 No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-07T17:54:35.312692+00:00

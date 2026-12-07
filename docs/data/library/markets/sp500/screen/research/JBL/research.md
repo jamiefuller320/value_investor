@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:24:45.035200+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:07:59.158269+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -173,3 +173,5 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 News batch since the 5 Dec 00:41 UTC refresh is empty; no new Jabil-specific headlines in this pull.  
 03:24 financial pull unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
 Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.
+
+### 2026-12-07T18:07:59.158269+00:00

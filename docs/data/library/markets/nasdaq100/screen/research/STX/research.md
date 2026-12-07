@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 15 · Updated 2026-12-05T03:36:18.244699+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-07T18:15:57.004006+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -81,3 +81,5 @@ No material change.
 No new headlines since the 00:54 UTC refresh; the incremental news batch is empty.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.  
 No material change.
+
+### 2026-12-07T18:15:57.004006+00:00

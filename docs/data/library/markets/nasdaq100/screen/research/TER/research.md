@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:36:28.099240+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:15:59.221082+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -173,3 +173,5 @@ Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior
 No material change since the 5 Dec 00:55 refresh: the 03:36 UTC news batch is empty.  
 The filings index was refreshed at 03:36 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-07T18:15:59.221082+00:00

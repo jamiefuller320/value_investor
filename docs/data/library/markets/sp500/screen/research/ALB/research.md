@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 15 · Updated 2026-12-05T03:38:42.737344+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-07T18:18:51.641546+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -83,3 +83,5 @@ No material change versus the prior caution view.
 Since the 00:58 refresh, `news_batch_20261205_033832.json` has no new ALB articles; filings index and screen inputs are unchanged.  
 FY2025 filing FCF ~$692m versus TTM ~$1.44bn, Q3 10-Q (filed 4 Nov) and FY2025 statutory loss remain on file.  
 No material change versus the prior caution view.
+
+### 2026-12-07T18:18:51.641546+00:00

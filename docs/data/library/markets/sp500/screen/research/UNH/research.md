@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 36 · Updated 2026-12-05T03:47:42.193388+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-07T18:23:40.404419+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -188,3 +188,5 @@ Screen buy metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC
 No material change.  
 The 5 Dec 03:47 news batch returned no articles since the 01:08 refresh.  
 CMS star-rating litigation, the Goldman conviction-list exit and screen buy metrics (Q3 diluted EPS $4.56) are unchanged; no new interim SEC filing body in this pack.
+
+### 2026-12-07T18:23:40.404419+00:00

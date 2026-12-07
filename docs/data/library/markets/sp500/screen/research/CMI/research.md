@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 43 · Updated 2026-12-05T03:10:19.137517+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-07T17:54:17.717323+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -223,3 +223,5 @@ Prior S29, data-centre and filing risk themes are unchanged.
 The 05 Dec 03:10 UTC news batch adds no articles since the 00:22 UTC refresh.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
 Prior S29, data-centre and filing risk themes are unchanged.
+
+### 2026-12-07T17:54:17.717323+00:00

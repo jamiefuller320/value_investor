@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 35 · Updated 2026-12-05T03:11:27.185905+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T17:54:44.474113+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -181,3 +181,5 @@ No material change to the accumulate overlay versus the 4 Dec refresh.
 Since 00:24 UTC the news batch is one duplicate Los Angeles County $6m CVS Pharmacy civil-penalty headline (news only, not filings).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed.  
 No material change versus the 00:24 refresh.
+
+### 2026-12-07T17:54:44.474113+00:00

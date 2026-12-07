@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 38 · Updated 2026-12-05T03:30:26.111467+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-07T18:11:46.435515+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -198,3 +198,5 @@ Strong-buy screen persists; no material change to the accumulate overlay.
 No new RNS or indexed filings since the 5 Dec 00:48 refresh; the latest material disclosure remains the 12 Nov half-year results.  
 The 5 Dec 03:30 news batch adds one syndicated yfinance cash-flow valuation article—no new filing-backed facts.  
 Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-07T18:11:46.435515+00:00

@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 16 · Updated 2026-12-06T08:48:13.301122+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-07T18:00:24.999295+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -88,3 +88,5 @@ Screen still **strong buy** (10/22, ~79% composite, ~45% conviction, 11w stable)
 No trading or results RNS since the 20 Oct trading update; the 6 Dec filings pull adds nothing beyond routine items already on file.  
 The 6 Dec news batch is Gen Digital noise and third-party Simply Wall St commentary—no new company guidance.  
 Screen remains **strong buy** (10/22, ~79% composite, ~45% conviction, 12w stable); Deep Value on at P/B ~0.9; RSI ~40; Oct ~£84m profit guide unchanged.
+
+### 2026-12-07T18:00:24.999295+00:00

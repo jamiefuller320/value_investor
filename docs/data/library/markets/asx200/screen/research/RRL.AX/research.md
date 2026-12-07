@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 27 · Updated 2026-12-05T03:33:26.724657+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-07T18:14:31.334212+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -142,3 +142,5 @@ Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly 
 No articles in the incremental news batch since the 5 Dec 00:52 UTC refresh; the filing index was re-fetched at 03:33 UTC with no new ASX disclosures.  
 Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
 Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.
+
+### 2026-12-07T18:14:31.334212+00:00

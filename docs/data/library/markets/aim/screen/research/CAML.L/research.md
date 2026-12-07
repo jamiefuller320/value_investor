@@ -1,6 +1,6 @@
 # Central Asia Metals plc (CAML.L) — Research memo
 
-_Version 5 · Updated 2026-12-05T03:40:45.217909+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-07T18:19:59.696321+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -33,3 +33,5 @@ Screen inputs unchanged (Yahoo FCF $42.9m versus H1 2026 filing cash); accumulat
 News batch since the 05 Dec 01:00 refresh is empty; no new third-party or verified fundamentals.  
 Filings re-fetched 05 Dec; latest RNS remains 27 Nov TR-1, with no trading update or results since 13 Nov.  
 Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.
+
+### 2026-12-07T18:19:59.696321+00:00

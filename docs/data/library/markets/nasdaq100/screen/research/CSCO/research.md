@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:11:09.261767+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T17:54:38.116362+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -171,3 +171,5 @@ Post-quantum rally, uncorroborated layoff and governance themes from earlier pas
 The 03:11 UTC news batch has no CSCO articles since the 00:23 pass; no new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the screening snapshot.  
 Post-quantum rally colour, uncorroborated layoff talk and governance themes from earlier passes are unchanged.
+
+### 2026-12-07T17:54:38.116362+00:00

@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:36:01.870783+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:15:53.286704+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -173,3 +173,5 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 Since the 5 Dec 00:54 refresh, one commentary listicle names Nike among Dow stocks to avoid—no new SEC filings.  
 Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-07T18:15:53.286704+00:00

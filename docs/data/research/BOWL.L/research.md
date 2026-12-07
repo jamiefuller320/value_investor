@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 7 · Updated 2026-12-06T07:35:17.229294+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-07T17:53:19.815445+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -43,3 +43,5 @@ Thesis unchanged pending December results; cyclical and FCF-definition risks rem
 2 Dec RNS (unaudited FY26 finals): revenue £261.6m (+4.4%), adj PBT £50.8m (+2.9%), £49.6m free cashflow before investment, net cash £13.5m; statutory PBT/EPS down; UK heatwave £7–8m and £7.3m impairments.
 Outlook warns UK like-for-like revenue may decline in H1 FY27; press on the share reaction is secondary to the RNS.
 Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; accounts remain unaudited pending full December reporting.
+
+### 2026-12-07T17:53:19.815445+00:00

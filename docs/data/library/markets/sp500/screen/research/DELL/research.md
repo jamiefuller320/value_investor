@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 39 · Updated 2026-12-05T03:12:52.025529+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-07T17:55:34.746755+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -201,3 +201,5 @@ Screen remains **hold**; cyclical press noise continues without filing corrobora
 The 03:12 UTC news batch adds no articles since the 00:25 UTC refresh.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
+
+### 2026-12-07T17:55:34.746755+00:00

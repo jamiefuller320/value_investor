@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 33 · Updated 2026-12-05T03:31:30.183848+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-07T18:12:16.898935+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -171,3 +171,5 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 Incremental news batch since the 00:49 UTC refresh is empty; filing index re-fetched at 03:31 UTC (33 items) unchanged.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM; no new ASX operating filings.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-07T18:12:16.898935+00:00

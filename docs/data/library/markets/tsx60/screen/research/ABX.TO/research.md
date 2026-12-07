@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 41 · Updated 2026-12-05T03:04:46.280018+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-07T17:51:53.754072+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -213,3 +213,5 @@ No new Barrick regulatory filings with fundamentals in this pull.
 No material change: the 03:04 UTC news batch since the prior refresh returned zero Barrick articles.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-07T17:51:53.754072+00:00

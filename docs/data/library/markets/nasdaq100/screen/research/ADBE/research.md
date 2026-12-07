@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 37 · Updated 2026-12-05T03:04:59.204202+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-07T17:52:31.473096+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -193,3 +193,5 @@ Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR an
 No material change since the 5 Dec 00:17 UTC refresh.  
 The 03:04 news batch returned zero articles; no new SEC filings beyond the Q3 FY2026 10-Q and the 1 Dec 8-K/A.  
 Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR and cash flow are unchanged.
+
+### 2026-12-07T17:52:31.473096+00:00

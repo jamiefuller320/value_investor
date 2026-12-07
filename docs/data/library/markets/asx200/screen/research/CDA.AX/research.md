@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 19 · Updated 2026-12-05T03:09:58.105757+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-07T17:54:13.197716+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -102,3 +102,5 @@ No material change to research conviction versus the prior accumulate verdict.
 The 03:09 UTC news batch adds no articles since the 4 Dec 21:41 refresh; the 30 Nov H1 FY27 trading update remains the latest ASX disclosure.  
 Financials and filings were re-fetched on 5 Dec; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF remains unverified.  
 No material change to research conviction versus the prior accumulate verdict.
+
+### 2026-12-07T17:54:13.197716+00:00

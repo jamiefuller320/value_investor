@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 34 · Updated 2026-12-05T03:20:59.723431+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-07T18:03:36.012326+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,5 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 00:35 run, headlines cite a reported ~9% one-day rebound and long-run dividend continuity (Buffett exit anecdote), alongside a third-party “worst Dow” list ranking IBM tenth; neither adds filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-07T18:03:36.012326+00:00

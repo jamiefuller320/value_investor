@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 46 · Updated 2026-12-05T03:10:38.968396+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-07T17:54:21.219419+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -233,3 +233,5 @@ No new primary filings since the 2 Dec 8-K; FY26 FCF (~$14.4bn) and Strong Buy s
 The 03:10 UTC batch adds one Yahoo Dow-index listicle since 00:22 UTC; the supplied summary carries no verified CRM-specific disclosure.  
 Post-earnings cRPO/Q4 guidance, analyst target cuts and the 2 Dec 8-K narrative are unchanged; FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
 No new primary filings; leverage and competitive themes persist.
+
+### 2026-12-07T17:54:21.219419+00:00

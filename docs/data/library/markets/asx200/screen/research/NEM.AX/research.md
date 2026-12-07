@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 27 · Updated 2026-12-05T03:35:41.353875+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-07T18:15:50.074639+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -143,3 +143,5 @@ Filings index refreshed at 00:54 on 5 Dec with 20 items; no new company-specific
 News batch since the 5 Dec 00:54 refresh is empty; no new articles in the supplied sources.  
 Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
 Filings index refreshed at 03:35 on 5 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-07T18:15:50.074639+00:00

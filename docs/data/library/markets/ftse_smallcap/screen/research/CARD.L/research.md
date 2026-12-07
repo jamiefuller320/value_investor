@@ -1,6 +1,6 @@
 # Card Factory plc (CARD.L) — Research memo
 
-_Version 12 · Updated 2026-12-05T03:41:50.269111+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-07T18:20:26.042435+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -68,3 +68,5 @@ No material change; filing-backed accumulate view unchanged.
 The 5 December 03:40 news batch has no Card Factory articles.  
 Filings and annual financials refresh since 01:02 adds no trading statement since HY27 interim; routine notices only.  
 No material change; filing-backed accumulate view unchanged.
+
+### 2026-12-07T18:20:26.042435+00:00

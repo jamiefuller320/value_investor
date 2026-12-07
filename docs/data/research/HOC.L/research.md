@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 3 · Updated 2026-11-15T09:32:17.636181+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-07T18:03:33.330968+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -23,3 +23,5 @@ No new company filings since that RNS; news flow otherwise thin (Mining Forum Am
 No new RNS or regulatory filings since the 21 Oct Q3/9M production update; Monte Do Carmo FID and regulatory milestones are not updated in supplied sources.  
 News since the prior refresh is thin (12 Nov Kalkine share-price commentary; generic Yahoo listicles); no material company disclosures.  
 Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity on health models are unchanged.
+
+### 2026-12-07T18:03:33.330968+00:00

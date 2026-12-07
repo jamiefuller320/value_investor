@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 12 · Updated 2026-12-05T03:28:41.549244+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-07T18:10:56.160188+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -68,3 +68,5 @@ The September filing-based picture is unchanged; prior OpenAI and customer-conce
 A CoreWeave credit piece flags lender unease tied to a major customer, echoing backlog-concentration themes from prior coverage; an MSFT options quote page is immaterial.  
 No new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged; OpenAI and customer-concentration overhangs from 4 December coverage still stand.
+
+### 2026-12-07T18:10:56.160188+00:00
