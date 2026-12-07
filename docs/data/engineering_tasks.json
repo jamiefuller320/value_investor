@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-06T09:26:32.067121+00:00",
+  "compiled_at": "2026-12-07T02:47:40.322243+00:00",
   "run_at": null,
   "task_count": 342,
   "tasks": [
@@ -2660,7 +2660,32 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "parked",
+      "parked_reason": "automation waste reburn — 8 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_policy": "reburn_loop",
+      "parked_at": "2026-12-07T02:45:21.296703+00:00",
+      "reburn_cause": {
+        "cause": "mixed",
+        "clash_prs": [],
+        "clash_run_ids": [],
+        "other_run_ids": [
+          "47720957298",
+          "47718614916"
+        ],
+        "unknown_run_ids": [
+          "47734816911",
+          "47728486395",
+          "47725557939",
+          "47724948587",
+          "47724124496",
+          "47721628556"
+        ],
+        "failure_checks": {
+          "pytest": 2
+        },
+        "failure_count": 8,
+        "at": "2026-12-07T02:45:21.263709+00:00"
+      }
     },
     {
       "id": "eng-20261202-02",
@@ -5926,6 +5951,268 @@
       "merged_at": "2026-09-15T17:28:46.479225+00:00"
     },
     {
+      "id": "eng-20261130-02",
+      "area": "ingest",
+      "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
+      "summary": "Ingest gap-closure run igc-20261126-04 (chain root igc-20261126-04, round 1) targeted 5E2.SI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261126-04",
+        "trial_id": "igc-20261126-04",
+        "chain_root_id": "igc-20261126-04",
+        "chain_round": 1,
+        "tickers": [
+          "5E2.SI"
+        ],
+        "ticker": "5E2.SI",
+        "market_id": "sti",
+        "library_market": "sti",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "5E2.SI"
+          ],
+          "market_id": "sti",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "5E2.SI"
+          ],
+          "market_id": "sti",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_refetch"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for 5E2.SI",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "cancelled",
+      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-11-30T12:34:48.764126+00:00",
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "already done: igc-20261126-04 was unmeasured (0 filings, no allowlist, refetch 0/0). PR 1490 (merged 2026-11-28) allowlisted Seatrium SGX FY2025 annual report and 1H2026 interim financial statements. The sti index fetched 2026-11-30 has both bodies (annual ~78k chars, interim ~63k chars). eng-20261127-02 was cancelled the same day as already allowlisted. The only indexed row without a body is a Simply Wall St forecast page, which is not a statutory filing to fetch. The generic thin-body floor still counts two bodies as short of three; that is not a missing source from this pin.",
+      "cancelled_at": "2026-12-05T18:57:56+00:00",
+      "cancelled_policy": "already_done"
+    },
+    {
+      "id": "eng-20261130-01",
+      "area": "ingest",
+      "title": "Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
+      "summary": "Ingest gap-closure run igc-20261126-03 (chain root igc-20261126-03, round 1) targeted TIT.MI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261126-03",
+        "trial_id": "igc-20261126-03",
+        "chain_root_id": "igc-20261126-03",
+        "chain_round": 1,
+        "tickers": [
+          "TIT.MI"
+        ],
+        "ticker": "TIT.MI",
+        "market_id": "ftse_mib",
+        "library_market": "ftse_mib",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "TIT.MI"
+          ],
+          "market_id": "ftse_mib",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "TIT.MI"
+          ],
+          "market_id": "ftse_mib",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_refetch"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for TIT.MI",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "cancelled",
+      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-11-30T12:02:23.368266+00:00",
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "fetch path added: igc-20261126-03 was unmeasured (0 filings, no allowlist, refetch 0/0). eng-20261127-01 (PR 1488) already landed FY2025 annual and H1 semestrale bodies. The thin-body floor still wants a third body (2 < 3). This change allowlists gruppotim.it Financial Information at 30 September 2025 as interim so the next pinned ingest can fetch it. The 30 Nov unpublished diff never opened a PR (preflight) and only retuned the %20/20f period matcher; the semestrale URL was already overridden.",
+      "cancelled_at": "2026-12-05T18:34:03+00:00",
+      "cancelled_policy": "manual"
+    },
+    {
+      "id": "eng-20261023-04",
+      "area": "ingest",
+      "title": "Close library ingest gaps for ftse_mib / TEN.MI (chain 2/3: 0/0 improved, run igc-20261005-01)",
+      "summary": "Ingest gap-closure run igc-20261005-01 (chain root igc-20261005-01, round 2) targeted TEN.MI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261005-01",
+        "trial_id": "igc-20261005-01",
+        "chain_root_id": "igc-20261005-01",
+        "chain_round": 2,
+        "tickers": [
+          "TEN.MI"
+        ],
+        "ticker": "TEN.MI",
+        "market_id": "ftse_mib",
+        "library_market": "ftse_mib",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "TEN.MI"
+          ],
+          "market_id": "ftse_mib",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "TEN.MI"
+          ],
+          "market_id": "ftse_mib",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_refetch"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for TEN.MI",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "cancelled",
+      "parked_reason": "preflight blocked PR open — preflight failed",
+      "parked_at": "2026-10-23T08:08:31.416812+00:00",
+      "parked_policy": "duplicate",
+      "duplicate_of": "eng-20261010-02",
+      "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261010-02",
+      "cancelled_at": "2026-10-23T08:18:26.756856+00:00",
+      "cancelled_policy": "superseded_gap_closure"
+    },
+    {
       "id": "eng-20261204-01",
       "area": "ingest",
       "title": "Close library ingest gaps for euro_depth / UNA.AS (chain 1/3: 0/3 improved, run igc-20261129-01)",
@@ -5976,9 +6263,7 @@
           "universe": "library",
           "critical_path_blocker": "indexed_without_body"
         },
-        "compile_reason": "zero_yield_refetch",
-        "resolution": "fetch_path_added",
-        "resolution_note": "unilever.com /files/*.pdf 403s unless Accept is application/pdf. The ingest client now sends that header. Live extracts passed the IR body gate: Q2 interim, Q4 full-year, and the 2025 annual report. SEC annual and half-year bodies were already on disk. No rememo."
+        "compile_reason": "zero_yield_refetch"
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for UNA.AS",
@@ -6278,270 +6563,6 @@
       "duplicate_of": "eng-20261111-01",
       "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261111-01",
       "cancelled_at": "2026-11-12T03:17:31.862476+00:00",
-      "cancelled_policy": "superseded_gap_closure"
-    },
-    {
-      "id": "eng-20261130-02",
-      "area": "ingest",
-      "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
-      "summary": "Ingest gap-closure run igc-20261126-04 (chain root igc-20261126-04, round 1) targeted 5E2.SI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261126-04",
-        "trial_id": "igc-20261126-04",
-        "chain_root_id": "igc-20261126-04",
-        "chain_round": 1,
-        "tickers": [
-          "5E2.SI"
-        ],
-        "ticker": "5E2.SI",
-        "market_id": "sti",
-        "library_market": "sti",
-        "universe": "library",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": true,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "5E2.SI"
-          ],
-          "market_id": "sti",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "5E2.SI"
-          ],
-          "market_id": "sti",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "compile_reason": "gaps_remain_without_refetch",
-        "resolution": "already_done",
-        "resolution_note": "igc-20261126-04 was unmeasured (no allowlist, refetch 0/0). PR 1490 seeded the SGX FY2025 annual report and 1H2026 interim statements; both bodies are on the sti index (fetched 2026-11-30). The only row without a body is a Simply Wall St forecast page. No further fetch change."
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for 5E2.SI",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "cancelled",
-      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
-      "parked_at": "2026-11-30T12:34:48.764126+00:00",
-      "parked_policy": "reburn_loop",
-      "cancelled_reason": "already done: igc-20261126-04 was unmeasured (0 filings, no allowlist, refetch 0/0). PR 1490 (merged 2026-11-28) allowlisted Seatrium SGX FY2025 annual report and 1H2026 interim financial statements. The sti index fetched 2026-11-30 has both bodies (annual ~78k chars, interim ~63k chars). eng-20261127-02 was cancelled the same day as already allowlisted. The only indexed row without a body is a Simply Wall St forecast page, which is not a statutory filing to fetch. The generic thin-body floor still counts two bodies as short of three; that is not a missing source from this pin.",
-      "cancelled_at": "2026-12-05T18:57:56+00:00",
-      "cancelled_policy": "already_done"
-    },
-    {
-      "id": "eng-20261130-01",
-      "area": "ingest",
-      "title": "Close library ingest gaps for ftse_mib / TIT.MI (chain 1/3: 0/0 improved, run igc-20261126-03)",
-      "summary": "Ingest gap-closure run igc-20261126-03 (chain root igc-20261126-03, round 1) targeted TIT.MI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261126-03",
-        "trial_id": "igc-20261126-03",
-        "chain_root_id": "igc-20261126-03",
-        "chain_round": 1,
-        "tickers": [
-          "TIT.MI"
-        ],
-        "ticker": "TIT.MI",
-        "market_id": "ftse_mib",
-        "library_market": "ftse_mib",
-        "universe": "library",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": true,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "TIT.MI"
-          ],
-          "market_id": "ftse_mib",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "TIT.MI"
-          ],
-          "market_id": "ftse_mib",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "compile_reason": "gaps_remain_without_refetch"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for TIT.MI",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "cancelled",
-      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
-      "parked_at": "2026-11-30T12:02:23.368266+00:00",
-      "parked_policy": "reburn_loop",
-      "cancelled_reason": "fetch path added: igc-20261126-03 was unmeasured (0 filings, no allowlist, refetch 0/0). eng-20261127-01 (PR 1488) already landed FY2025 annual and H1 semestrale bodies. The thin-body floor still wants a third body (2 < 3). This change allowlists gruppotim.it Financial Information at 30 September 2025 as interim so the next pinned ingest can fetch it. The 30 Nov unpublished diff never opened a PR (preflight) and only retuned the %20/20f period matcher; the semestrale URL was already overridden.",
-      "cancelled_at": "2026-12-05T18:34:03+00:00",
-      "cancelled_policy": "manual"
-    },
-    {
-      "id": "eng-20261023-04",
-      "area": "ingest",
-      "title": "Close library ingest gaps for ftse_mib / TEN.MI (chain 2/3: 0/0 improved, run igc-20261005-01)",
-      "summary": "Ingest gap-closure run igc-20261005-01 (chain root igc-20261005-01, round 2) targeted TEN.MI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261005-01",
-        "trial_id": "igc-20261005-01",
-        "chain_root_id": "igc-20261005-01",
-        "chain_round": 2,
-        "tickers": [
-          "TEN.MI"
-        ],
-        "ticker": "TEN.MI",
-        "market_id": "ftse_mib",
-        "library_market": "ftse_mib",
-        "universe": "library",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": true,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "TEN.MI"
-          ],
-          "market_id": "ftse_mib",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "TEN.MI"
-          ],
-          "market_id": "ftse_mib",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "compile_reason": "gaps_remain_without_refetch"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for TEN.MI",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "cancelled",
-      "parked_reason": "preflight blocked PR open — preflight failed",
-      "parked_at": "2026-10-23T08:08:31.416812+00:00",
-      "parked_policy": "duplicate",
-      "duplicate_of": "eng-20261010-02",
-      "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261010-02",
-      "cancelled_at": "2026-10-23T08:18:26.756856+00:00",
       "cancelled_policy": "superseded_gap_closure"
     },
     {
@@ -22347,18 +22368,18 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-05T07:51:35.671645+00:00",
-    "pause_active": false,
-    "automation_waste_active": false,
+    "evaluated_at": "2026-12-07T02:45:21.263709+00:00",
+    "pause_active": true,
+    "automation_waste_active": true,
     "automation_waste_signals": [
       {
         "kind": "eng_agent_reburn",
         "title": "Automation waste: engineering agent reburn",
         "severity": "fail",
-        "summary": "8 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261204-01) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+        "summary": "8 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261206-06) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
         "workflow": "engineering-agent.yml",
         "task_ids": [
-          "eng-20261204-01"
+          "eng-20261206-06"
         ],
         "failure_count": 8,
         "window_hours": 6.0,
@@ -22366,12 +22387,15 @@
         "evidence": {
           "open_count": 1,
           "in_flight_pr": null,
-          "fail_threshold": 3
+          "fail_threshold": 3,
+          "clash_failure_count": 0,
+          "counted_failure_count": 8,
+          "reburn_cause": "mixed"
         }
       }
     ],
     "automation_waste_parked_task_ids": [
-      "eng-20261204-01"
+      "eng-20261206-06"
     ],
     "automation_waste_cleared_at": "2026-12-04T12:34:26.201050+00:00",
     "last_change": {
@@ -22403,12 +22427,15 @@
         "last_head_sha": null
       }
     },
-    "last_action_at": "2026-12-04T12:34:26.201050+00:00",
-    "resumed_at": "2026-12-04T12:34:26.201050+00:00"
+    "last_action_at": "2026-12-07T02:45:21.263709+00:00",
+    "pause_reasons": [
+      "automation_waste"
+    ],
+    "pause_started_at": "2026-12-07T02:45:21.263709+00:00"
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-07T02:19:11.835247+00:00",
+    "evaluated_at": "2026-12-07T02:39:53.858182+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -22433,5 +22460,9 @@
     "last_fingerprint": "parallel_cap|engineering-agent workflow(s) already running (2 active; max_parallel=2)",
     "last_sent_at": "2026-12-07T00:19:37.787644+00:00",
     "cooldown_hours": 12.0
-  }
+  },
+  "micro_compile_source": "ingest_gap_closure",
+  "source_gap_closure_run_id": "igc-20261126-04",
+  "source_trial_id": "igc-20261126-04",
+  "source_chain_root_id": "igc-20261126-04"
 }
