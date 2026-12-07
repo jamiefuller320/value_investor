@@ -1181,7 +1181,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open",
+      "status": "parked",
       "preflight_failures": [
         {
           "at": "2026-12-07T00:20:44.460049+00:00",
@@ -1196,7 +1196,28 @@
             1546
           ]
         }
-      ]
+      ],
+      "parked_reason": "automation waste reburn — 7 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_policy": "reburn_loop",
+      "parked_at": "2026-12-07T12:35:52.059299+00:00",
+      "reburn_cause": {
+        "cause": "unknown",
+        "clash_prs": [],
+        "clash_run_ids": [],
+        "other_run_ids": [],
+        "unknown_run_ids": [
+          "47819189187",
+          "47819182483",
+          "47817070165",
+          "47816292565",
+          "47799216181",
+          "47788906170",
+          "47776091067"
+        ],
+        "failure_checks": {},
+        "failure_count": 7,
+        "at": "2026-12-07T12:35:49.175104+00:00"
+      }
     },
     {
       "id": "eng-20261129-02",
@@ -5640,7 +5661,28 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "parked",
+      "parked_reason": "automation waste reburn — 7 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_policy": "reburn_loop",
+      "parked_at": "2026-12-07T12:35:52.947131+00:00",
+      "reburn_cause": {
+        "cause": "unknown",
+        "clash_prs": [],
+        "clash_run_ids": [],
+        "other_run_ids": [],
+        "unknown_run_ids": [
+          "47819189187",
+          "47819182483",
+          "47817070165",
+          "47816292565",
+          "47799216181",
+          "47788906170",
+          "47776091067"
+        ],
+        "failure_checks": {},
+        "failure_count": 7,
+        "at": "2026-12-07T12:35:49.175104+00:00"
+      }
     },
     {
       "id": "eng-20261110-09",
@@ -22399,34 +22441,36 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-07T07:51:16.422944+00:00",
-    "pause_active": false,
-    "automation_waste_active": false,
+    "evaluated_at": "2026-12-07T12:35:49.175104+00:00",
+    "pause_active": true,
+    "automation_waste_active": true,
     "automation_waste_signals": [
       {
         "kind": "eng_agent_reburn",
         "title": "Automation waste: engineering agent reburn",
         "severity": "fail",
-        "summary": "8 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261206-06) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+        "summary": "7 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261206-04, eng-20261207-01) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
         "workflow": "engineering-agent.yml",
         "task_ids": [
-          "eng-20261206-06"
+          "eng-20261206-04",
+          "eng-20261207-01"
         ],
-        "failure_count": 8,
+        "failure_count": 7,
         "window_hours": 6.0,
         "auto_remediable": true,
         "evidence": {
-          "open_count": 1,
+          "open_count": 2,
           "in_flight_pr": null,
           "fail_threshold": 3,
           "clash_failure_count": 0,
-          "counted_failure_count": 8,
-          "reburn_cause": "mixed"
+          "counted_failure_count": 7,
+          "reburn_cause": "unknown"
         }
       }
     ],
     "automation_waste_parked_task_ids": [
-      "eng-20261206-06"
+      "eng-20261206-04",
+      "eng-20261207-01"
     ],
     "automation_waste_cleared_at": "2026-12-07T07:51:16.422944+00:00",
     "last_change": {
@@ -22458,8 +22502,11 @@
         "last_head_sha": null
       }
     },
-    "last_action_at": "2026-12-07T07:51:16.422944+00:00",
-    "resumed_at": "2026-12-07T07:51:16.422944+00:00"
+    "last_action_at": "2026-12-07T12:35:49.175104+00:00",
+    "pause_reasons": [
+      "automation_waste"
+    ],
+    "pause_started_at": "2026-12-07T12:35:49.175104+00:00"
   },
   "queue_clearing": {
     "attention_parked_count": 1,
