@@ -19834,3 +19834,119 @@ def test_eng_20261129_05_library_rememo_reconciles_fresh_memo_index_gap(tmp_path
         body_lag_threshold=10,
     )
     assert eligible["GAP.DE"] == "stale_adequate_grade_index_body_gap_8_of_30"
+
+
+def test_eng_20261206_01_google_news_investegate_not_index_noise():
+    """eng-20261206-01: UK RNS Google News wrappers stay fetchable until decoded."""
+    from value_investor.research.filings import _is_index_noise_row, filing_lacks_material_body
+
+    row = {
+        "has_body": False,
+        "source": "google_news_investegate",
+        "headline": "International Consolidated Airlines Group SA Full Year Results - Investegate",
+        "url": "https://news.google.com/rss/articles/CBMiIAGabc?oc=5",
+        "period": "annual",
+    }
+    assert _is_index_noise_row(row) is False
+    assert filing_lacks_material_body(row) is True
+
+    euro_noise = {
+        **row,
+        "source": "google_news_euro",
+        "headline": "CAIRN HOMES PLC - Euronext Markets",
+    }
+    assert _is_index_noise_row(euro_noise) is True
+
+
+def test_eng_20261206_01_classify_preliminary_results_headline():
+    """eng-20261206-01: Preliminary Results headlines classify as annual before index."""
+    assert classify_rns_headline("Preliminary Results") == "annual"
+    assert classify_rns_headline("Origin Enterprises plc Preliminary Results FY26") == "annual"
+
+
+def test_eng_20261206_01_sanitize_rewrites_google_news_wrapper(tmp_path, monkeypatch):
+    """eng-20261206-01: sanitize persists direct Investegate/LSE URL after Google News decode."""
+    from value_investor.research.filings import sanitize_filings_index
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    gnews = "https://news.google.com/rss/articles/CBMiIAGabc?oc=5"
+    direct = (
+        "https://www.investegate.co.uk/announcement/rns/"
+        "international-consolidated-airlines--iag/full-year-results/12345"
+    )
+    index = {
+        "ticker": "IAG.L",
+        "filings": [
+            {
+                "id": "iag_fy",
+                "source": "google_news_investegate",
+                "headline": (
+                    "International Consolidated Airlines Group SA Full Year Results - Investegate"
+                ),
+                "url": gnews,
+                "period": "other",
+                "has_body": False,
+            }
+        ],
+        "summary": {"total": 1, "with_body": 0},
+    }
+    (filings_dir / "filings_index.json").write_text(json.dumps(index), encoding="utf-8")
+    monkeypatch.setattr(
+        "value_investor.research.filings.resolve_google_news_publisher_url",
+        lambda url: direct if "news.google.com" in url else url,
+    )
+    sanitize_filings_index(
+        filings_dir,
+        company_name="International Consolidated Airlines Group SA",
+        ticker="IAG.L",
+        regime="uk_rns",
+    )
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    row = saved["filings"][0]
+    assert row["url"] == direct
+    assert row["source"] == "investegate_resolved"
+    assert row["period"] == "annual"
+
+
+def test_eng_20261206_01_write_bodies_fetches_rns_google_news_wrapper(tmp_path, monkeypatch):
+    """eng-20261206-01: initial ingest unified fetch decodes Google News and persists FY body."""
+    from value_investor.research.filings import _write_bodies
+
+    bodies_dir = tmp_path / "bodies"
+    gnews = "https://news.google.com/rss/articles/CBMiIAGabc?oc=5"
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/6879T_1-2026-9-7.pdf"
+    filings = [
+        {
+            "id": "iag_fy_gnews",
+            "source": "google_news_investegate",
+            "headline": "Full Year Results 2025",
+            "published_at": "2026-03-01T00:00:00+00:00",
+            "url": gnews,
+            "period": "annual",
+            "has_body": False,
+            "priority": 200,
+        }
+    ]
+    pdf_body = (
+        "International Consolidated Airlines Group SA full year results revenue operating profit. "
+        + ("x" * 220)
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.resolve_google_news_publisher_url",
+        lambda url: lse_pdf if "news.google.com" in url else url,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url, **kwargs: pdf_body if url == lse_pdf else None,
+    )
+    updated = _write_bodies(
+        filings,
+        bodies_dir,
+        max_bodies=5,
+        ticker="IAG.L",
+        company_name="International Consolidated Airlines Group SA",
+    )
+    assert updated[0]["has_body"] is True
+    assert updated[0]["url"] == lse_pdf
+    assert (bodies_dir / "iag_fy_gnews.txt").exists()
