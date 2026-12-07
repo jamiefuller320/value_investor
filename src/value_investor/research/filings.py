@@ -1719,6 +1719,7 @@ _sec_ticker_cik_cache: dict[str, int] | None = None
 _ANNUAL_PATTERNS = (
     r"\bfull[- ]year\b",
     r"\bfinal results\b",
+    r"\bpreliminary results\b",
     r"\bresults for the year ended\b",
     r"\bannual report\b",
     r"\bannual results\b",
@@ -2498,7 +2499,17 @@ def _is_index_noise_row(row: dict[str, Any]) -> bool:
     if row.get("has_body"):
         return False
     url = str(row.get("url") or "").lower()
+    headline = str(row.get("headline") or "").lower()
+    source = str(row.get("source") or "")
     if "news.google.com" in url:
+        # UK RNS ingest rows keep Google News wrappers until unified fetch decodes them;
+        # still drop share-price / chart shells (eng-20261206-01).
+        if source in _RNS_BODY_FETCH_SOURCES:
+            if any(marker in headline for marker in _INDEX_NOISE_HEADLINE_MARKERS):
+                return True
+            if "share price" in headline and "investegate" in headline:
+                return True
+            return False
         return True
     # ASX code listing pages (year=2008 etc.), not downloadable announcements.
     if "asx.com.au/asx/v2/statistics/announcements.do" in url:
@@ -2506,8 +2517,6 @@ def _is_index_noise_row(row: dict[str, Any]) -> bool:
     # Euronext ESG / equity product shells from Google News (e.g. C5H.IR).
     if _is_euronext_non_filing_product_url(url):
         return True
-    headline = str(row.get("headline") or "").lower()
-    source = str(row.get("source") or "")
     if source.startswith("google_news"):
         return any(marker in headline for marker in _INDEX_NOISE_HEADLINE_MARKERS)
     if "share price" in headline and (
@@ -5657,6 +5666,28 @@ def standardise_investegate_lse_fetch_url(url: str | None) -> str | None:
     if _is_lse_rns_url(url) and not _is_lse_rns_pdf_url(url):
         return resolve_lse_rns_document_url(url) or url
     return url
+
+
+def _normalize_rns_wrapper_index_url(row: dict[str, Any]) -> dict[str, Any]:
+    """
+    Rewrite Google News wrappers to publisher URLs without live Investegate page fetches.
+
+    Used during ``sanitize_filings_index`` so ingest-improvement indexes direct URLs
+    before body refetch. Full PDF upgrade stays in :func:`standardise_investegate_lse_fetch_url`.
+    """
+    url = str(row.get("url") or "")
+    if not url or not url.startswith("http"):
+        return row
+    item = dict(row)
+    url = _sanitize_investegate_announcement_url(url)
+    if "news.google.com" in url:
+        resolved = resolve_google_news_publisher_url(url)
+        if resolved and "news.google.com" not in resolved:
+            url = resolved
+            if item.get("source") == "google_news_investegate":
+                item["source"] = "investegate_resolved"
+    item["url"] = url
+    return item
 
 
 def _standardise_rns_index_row_url(row: dict[str, Any]) -> dict[str, Any]:
@@ -12580,6 +12611,8 @@ def sanitize_filings_index(
         regime=regime,
     )
     filtered, _noise_dropped = drop_index_noise_filing_rows(filtered)
+    if regime == "uk_rns":
+        filtered = [_normalize_rns_wrapper_index_url(row) for row in filtered]
     reclassified = normalize_companies_house_index_rows(
         [
             _apply_headline_period(
