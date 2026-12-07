@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:46:31.767011+00:00",
-  "occasion_count": 444,
+  "updated_at": "2026-12-07T00:14:16.697628+00:00",
+  "occasion_count": 446,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8074,6 +8074,42 @@
       ],
       "notes": "CI on 55905b3180a was green (validate, engineering-path-guard, test 0-3). GitHub then reported mergeable CONFLICTING against main.",
       "details": {}
+    },
+    {
+      "id": "prf-20261206-004",
+      "recorded_at": "2026-12-06T23:47:42.155691+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "FTSE 350 pound-cap count pin is stale after SPI.L was replaced by IGET.L",
+      "pr_number": 1546,
+      "branch": "cursor/sharadar-deletion-confirm-6d8e",
+      "title": "Confirm the Sharadar files were deleted",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1546",
+      "task_id": null,
+      "head_sha": "ed12a38610dac8e4a6f27f40b13a515de1da004f",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": "Run 47715482298, CI / test (1): test_ftse350_pound_caps_cover_priced_names expected 249 computable caps and got 248. IGET.L replaced SPI.L. SPI.L still has a stored price and share count; IGET.L has neither. The deletion stamp did not change the count. The pin is already 248 on main (recorded for #1545); this occasion is for #1546.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-001",
+      "recorded_at": "2026-12-07T00:14:16.697628+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "pr_fix_occasions.json conflict with main",
+      "pr_number": 1546,
+      "branch": "cursor/sharadar-deletion-confirm-6d8e",
+      "title": "Confirm the Sharadar files were deleted",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1546",
+      "task_id": null,
+      "head_sha": "d478a58b58e56d1f1cbe7d582e6622c4a56792ce",
+      "mergeable_state": "CONFLICTING",
+      "failed_check_names": [],
+      "notes": "Full CI on d478a58 was green. Main then added prf-20261206-002 and prf-20261206-003 for #1544 in docs/data/pr_fix_occasions.json, which collides with this branch's prf-20261206-002 for the #1546 pound-cap failure.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8323,11 +8359,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 235
+        "count": 236
       },
       {
         "kind": "merge_conflict",
-        "count": 208
+        "count": 209
       },
       {
         "kind": "ci_and_merge",
@@ -8337,7 +8373,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 438
+        "count": 440
       },
       {
         "source": "traffic_controller",
