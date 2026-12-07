@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-06T07:12:16.651664+00:00
+Track: `buy_tier_level` · updated 2026-12-07T15:21:17.574521+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **14** / 36 (39% count, 37% NAV)
+- Losers: **13** / 35 (37% count, 37% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -35,14 +35,6 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:16.651664+00:00
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
-
-### CPRT — intact / hold_tolerate (-14.4%)
-- price drawdown alone does not invalidate value thesis
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 46%
 
 ### TER — weakening / watch_review (-14.1%)
 - research verdict caution
@@ -115,6 +107,13 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:16.651664+00:00
 - data_quality 1.00
 - conviction 66%
 
+### CPRT — intact / hold_tolerate (-4.5%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 46%
+
 ### TMUS — intact / hold_tolerate (-3.6%)
 - still buy
 - research accumulate
@@ -159,7 +158,7 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:16.651664+00:00
 - still buy
 - data_quality 1.00
 
-### AMAT — weakening / watch_review (+2.2%)
+### AMAT — weakening / watch_review (+1.5%)
 - research verdict neutral
 - cheapness family no longer passes
 - still buy
@@ -192,13 +191,6 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:16.651664+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 79%
-
-### MAR — intact / hold_tolerate (+4.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.90
-- conviction 56%
 
 ### CEG — weakening / watch_review (+4.5%)
 - research verdict neutral

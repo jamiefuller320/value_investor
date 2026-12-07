@@ -1,17 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-06T07:12:03.183589+00:00
+Track: `buy_tier_level` · updated 2026-12-07T15:21:15.192959+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 10 (10% count, 11% NAV)
+- Losers: **1** / 9 (11% count, 11% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
-
-### AEM.TO — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
 
 ### TECK-B.TO — intact / hold_tolerate (-5.7%)
 - price drawdown alone does not invalidate value thesis
@@ -38,7 +35,7 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:03.183589+00:00
 - data_quality 1.00
 - conviction 44%
 
-### MG.TO — weakening / watch_review (+3.0%)
+### MG.TO — weakening / watch_review (+2.7%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
@@ -55,13 +52,13 @@ Track: `buy_tier_level` · updated 2026-12-06T07:12:03.183589+00:00
 - data_quality 1.00
 - conviction 61%
 
-### CP.TO — weakening / watch_review (+7.9%)
+### CP.TO — weakening / watch_review (+7.1%)
 - research verdict neutral
 - cheapness family no longer passes
 - still buy
 - data_quality 1.00
 
-### WSP.TO — intact / hold_tolerate (+13.8%)
+### WSP.TO — intact / hold_tolerate (+12.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
