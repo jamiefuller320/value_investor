@@ -1,26 +1,29 @@
 {
   "ticker": "BTRW.L",
-  "run_at": "2026-09-15T07:43:57.741887+00:00",
-  "attached_at": "2026-09-15T13:39:13.376991+00:00",
-  "history_run_path": "docs/data/history/run_20260915_074357.json.gz",
-  "history_models_path": "docs/data/history/models_20260915_074357.json.gz",
+  "run_at": "2026-12-06T07:24:30.768489+00:00",
+  "attached_at": "2026-12-07T13:02:22.486557+00:00",
+  "history_run_path": "docs/data/history/run_20261206_072430.json.gz",
+  "history_models_path": "docs/data/history/models_20261206_072430.json.gz",
   "universe_meta": {
-    "company_count": 248,
+    "company_count": 247,
     "signal_counts": {
-      "strong_buy": 17,
-      "buy": 45,
-      "hold": 144,
-      "avoid": 42
+      "strong_buy": 19,
+      "buy": 51,
+      "hold": 113,
+      "avoid": 64
     },
-    "strong_buy_count": 17,
+    "strong_buy_count": 19,
     "universe": "ftse350",
     "universe_label": "FTSE 350",
-    "excluded_investment_vehicles": 102,
+    "excluded_investment_vehicles": 103,
     "include_investment_trusts": false,
     "screen_trusts": true,
-    "trust_count": 102,
+    "trust_count": 103,
     "trust_signal_counts": {
-      "insufficient_data": 102
+      "strong_buy": 14,
+      "buy": 33,
+      "hold": 46,
+      "avoid": 10
     },
     "broker_overlay": "trading212",
     "t212_overlay": true,
@@ -30,45 +33,68 @@
   "ticker_signal": {
     "ticker": "BTRW.L",
     "signal": "buy",
-    "conviction_score": 0.34716125,
+    "conviction_score": 0.18994525,
     "data_quality_score": 1.0,
     "name": "Barratt Redrow plc",
     "sector": "Consumer Cyclical",
     "timing_signal": "neutral",
     "timing_score": 0.625,
-    "action_note": "Buy — neutral timing",
-    "models_passed": 7.0,
-    "weighted_model_score": 0.6007136363636364,
-    "research_verdict": null,
+    "action_note": "Buy — neutral timing | FCF basis mismatch: filing £422.7M | screen TTM £239.0M | FCF definition divergence",
+    "models_passed": 6.0,
+    "weighted_model_score": 0.6254000000000001,
+    "research_verdict": "caution",
     "adjusted_signal": "hold",
-    "research_as_of": null,
-    "research_confidence": null,
+    "research_as_of": "2026-11-25T11:55:34.362258+00:00",
+    "research_confidence": 0.64,
     "fcf_basis_overlay": true,
+    "media_cyclical_thin_fcf_overlay": false,
+    "advertising_revenue_share": NaN,
+    "dividend_sustainability_overlay": false,
+    "statutory_fcf_moat_leverage_overlay": false,
+    "interim_dividend_cut_flagged": false,
+    "interim_dividend_cut_pct": NaN,
     "interim_quality_overlay": false,
     "earnings_basis_overlay": false,
-    "interim_eps_decline_pct": null,
-    "adjusted_eps_growth_pct": 0.6336546888694128,
+    "interim_eps_decline_pct": NaN,
+    "adjusted_eps_growth_pct": NaN,
+    "yahoo_normalized_income_growth_pct": 0.30472103004291845,
     "signal_trend": "stable",
-    "weeks_at_signal": 13,
-    "passed_families": "cheapness,dividend,garp,risk",
-    "price_vs_sma200_pct": -0.12115919459547837,
+    "weeks_at_signal": 2,
+    "passed_families": "cheapness,quality,risk",
+    "price_vs_sma200_pct": -0.008520792076633215,
     "core_order": "limit",
-    "core_limit": 271.46,
+    "core_limit": 287.0,
     "core_allocation_pct": 0.6,
-    "tactical_limit": 260.49,
+    "tactical_limit": 275.4,
     "tactical_allocation_pct": 0.4,
-    "tactical_stop_loss": 244.7,
-    "tactical_take_profit": 301.81,
-    "trade_plan_summary": "Trade plan: core 60% limit £271.46; tactical 40% limit £260.49; tactical stop £244.70, target £301.81.",
-    "atr_14": 8.25,
-    "volume_ratio_20": 0.042,
-    "operating_cashflow": 29300000.0,
-    "operating_cashflow_gross": null,
-    "fcf_dividend_coverage_gross": null,
-    "fcf_dividend_coverage_net": 0.03489771359807461,
-    "fcf_definition_divergence": false,
+    "tactical_stop_loss": 258.71,
+    "tactical_take_profit": 314.9,
+    "trade_plan_summary": "Trade plan: core 60% limit £287.00; tactical 40% limit £275.40; tactical stop £258.71, target £314.90.",
+    "atr_14": 10.6943,
+    "volume_ratio_20": 0.8253,
+    "operating_cashflow": 436400000.0,
+    "operating_cashflow_gross": NaN,
+    "fcf_dividend_coverage_gross": NaN,
+    "fcf_dividend_coverage_net": 1.745251857968621,
+    "fcf_definition_divergence": true,
     "fcf_divergence_flagged": true,
-    "fcf_dividend_coverage": null
+    "fcf_dividend_coverage": {
+      "statutory_ocf_minus_capex": {
+        "label": "Statutory OCF−CapEx",
+        "ratio": 1.745251857968621
+      },
+      "management_cash_generated_minus_capex": {
+        "label": "Management cash-generated−CapEx",
+        "ratio": null
+      }
+    },
+    "research_prompts": [
+      "Report dual FCF/dividend cover explicitly: statutory OCF−CapEx vs management cash-generated−CapEx (do not conflate the two definitions). Screen baseline: statutory 1.75×."
+    ],
+    "fcf_three_way_conviction_overlay": false,
+    "profit_to_cash_current_pct": NaN,
+    "profit_to_cash_prior_pct": NaN,
+    "profit_to_cash_yoy_decline_pp": NaN
   },
   "ticker_models": [
     {
@@ -105,37 +131,37 @@
       "ticker": "BTRW.L",
       "model_id": "earnings_yield",
       "passed": false,
-      "score": 0.455
+      "score": 0.4887
     },
     {
       "ticker": "BTRW.L",
       "model_id": "fcf_yield",
       "passed": false,
-      "score": 0.0229
+      "score": 1.0
     },
     {
       "ticker": "BTRW.L",
       "model_id": "low_pe_high_yield",
       "passed": false,
-      "score": 0.5
+      "score": 0.0
     },
     {
       "ticker": "BTRW.L",
       "model_id": "lynch_peg",
-      "passed": true,
-      "score": 0.711
+      "passed": false,
+      "score": 0.3516
     },
     {
       "ticker": "BTRW.L",
       "model_id": "neff_pegy",
-      "passed": true,
-      "score": 0.9724
+      "passed": false,
+      "score": 0.3989
     },
     {
       "ticker": "BTRW.L",
       "model_id": "quality_value",
       "passed": false,
-      "score": 0.4
+      "score": 0.6
     },
     {
       "ticker": "BTRW.L",
@@ -152,50 +178,50 @@
     {
       "ticker": "BTRW.L",
       "model_id": "high_dividend",
-      "passed": true,
-      "score": 0.8843
+      "passed": false,
+      "score": 0.3429
     },
     {
       "ticker": "BTRW.L",
       "model_id": "dividend_growth",
-      "passed": true,
+      "passed": false,
       "score": 1.0
     },
     {
       "ticker": "BTRW.L",
       "model_id": "magic_formula",
       "passed": false,
-      "score": 0.2874
+      "score": 0.4778
     },
     {
       "ticker": "BTRW.L",
       "model_id": "acquirers_multiple",
-      "passed": false,
-      "score": 0.4252
+      "passed": true,
+      "score": 0.7773
     },
     {
       "ticker": "BTRW.L",
       "model_id": "dreman_contrarian",
       "passed": false,
-      "score": 0.7703
+      "score": 0.6169
     },
     {
       "ticker": "BTRW.L",
       "model_id": "piotroski_f",
-      "passed": false,
-      "score": 0.5556
+      "passed": true,
+      "score": 0.7778
     },
     {
       "ticker": "BTRW.L",
       "model_id": "composite_value",
       "passed": false,
-      "score": 0.5983
+      "score": 0.6269
     },
     {
       "ticker": "BTRW.L",
       "model_id": "earnings_quality",
-      "passed": false,
-      "score": 0.3333
+      "passed": true,
+      "score": 1.0
     },
     {
       "ticker": "BTRW.L",
@@ -204,6 +230,6 @@
       "score": 1.0
     }
   ],
-  "models_passed": 7,
+  "models_passed": 6,
   "models_total": 22
 }
