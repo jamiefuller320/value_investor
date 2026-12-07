@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-06T07:15:13.939830+00:00
+Track: `buy_tier_level` · updated 2026-12-07T08:47:45.469096+00:00
 
 ## Portfolio loser feedback
 
@@ -95,7 +95,7 @@ Track: `buy_tier_level` · updated 2026-12-06T07:15:13.939830+00:00
 - still buy
 - cheapness family still passes
 
-### MIO.IR — weakening / watch_review (-0.0%)
+### MIO.IR — weakening / watch_review (+0.0%)
 - research verdict caution
 - still buy
 - cheapness family still passes
