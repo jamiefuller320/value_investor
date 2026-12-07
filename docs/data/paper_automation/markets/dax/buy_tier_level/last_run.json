@@ -1,7 +1,7 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-07T14:18:15.001547+00:00",
+    "local_time": "2026-12-07T19:35:31.073021+00:00",
     "trading_day": true,
     "after_settle": true,
     "market_open_at": "2026-12-07T08:00:00+00:00",
@@ -11,19 +11,66 @@
   },
   "trades": [
     {
-      "id": "a7a59559-0821-4fb6-af8a-52d016642385",
+      "id": "ee7825ed-67fb-4e6d-9532-d8e22fa1b0d6",
       "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
-      "acted_at": "2026-12-07T14:18:15.001547+00:00",
+      "acted_at": "2026-12-07T19:35:31.073021+00:00",
+      "ticker": "BNR.DE",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 4.696577,
+      "price": 56.74,
+      "gross": 266.48,
+      "cost": 0.47,
+      "net_cash": 266.02,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Brenntag SE",
+      "avg_cost_at_exit": 56.74,
+      "position_closed": true
+    },
+    {
+      "id": "76e6f85c-eb4e-410a-8afc-4725aba26d0c",
+      "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+      "acted_at": "2026-12-07T19:35:31.073021+00:00",
       "ticker": "DHL.DE",
       "side": "buy",
       "sizing_mode": "cash",
-      "shares": 0.036558,
-      "price": 59.8,
-      "gross": 2.19,
-      "cost": 0.0,
-      "net_cash": -2.19,
+      "shares": 1.419211,
+      "price": 60.16,
+      "gross": 85.38,
+      "cost": 0.15,
+      "net_cash": -85.53,
       "note": "Automated buy",
       "name": "DHL AG"
+    },
+    {
+      "id": "baaa0026-82e3-4163-93c3-d94eadedde42",
+      "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+      "acted_at": "2026-12-07T19:35:31.073021+00:00",
+      "ticker": "FME.DE",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 2.341885,
+      "price": 38.32,
+      "gross": 89.74,
+      "cost": 0.16,
+      "net_cash": -89.9,
+      "note": "Automated buy",
+      "name": "Fresenius Medical Care AG"
+    },
+    {
+      "id": "d101f280-4cb1-4309-8e97-caa287b19f36",
+      "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+      "acted_at": "2026-12-07T19:35:31.073021+00:00",
+      "ticker": "VOW3.DE",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 1.419654,
+      "price": 63.7,
+      "gross": 90.43,
+      "cost": 0.16,
+      "net_cash": -90.59,
+      "note": "Automated buy",
+      "name": "Volkswagen AG"
     }
   ],
   "plan": {
@@ -39,7 +86,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1067.28,
+    "nav": 1068.32,
     "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -52,90 +99,77 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 355.61,
+    "target_sleeve_value": 356.11,
     "targets": [
       {
         "ticker": "DHL.DE",
         "name": "DHL AG",
         "signal": "strong_buy",
         "conviction_score": 0.7075,
-        "price": 59.8
+        "price": 60.16
       },
       {
         "ticker": "FME.DE",
         "name": "Fresenius Medical Care AG",
         "signal": "strong_buy",
         "conviction_score": 0.575195,
-        "price": 38.09
+        "price": 38.32
       },
       {
         "ticker": "VOW3.DE",
         "name": "Volkswagen AG",
         "signal": "buy",
-        "conviction_score": 0.32121500000000003,
-        "price": 64.0
+        "conviction_score": 0.33575,
+        "price": 63.7
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "BNR.DE",
-        "name": "Brenntag SE",
-        "reason": "No longer in the top conviction target set",
-        "shares": 4.696577,
-        "price": 56.74,
-        "value": 266.48
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
+    "anticipated_buys": [],
+    "anticipated_holds": [
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "DHL.DE",
         "name": "DHL AG",
-        "reason": "Top-up to equal weight",
-        "value": 86.49,
-        "price": 59.8,
-        "target_value": 355.61,
+        "reason": "Already near equal-weight target",
+        "value": 356.11,
+        "target_value": 356.11,
         "conviction_score": 0.7075,
         "signal": "strong_buy"
       },
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "FME.DE",
         "name": "Fresenius Medical Care AG",
-        "reason": "Top-up to equal weight",
-        "value": 90.84,
-        "price": 38.09,
-        "target_value": 355.61,
+        "reason": "Already near equal-weight target",
+        "value": 356.1,
+        "target_value": 356.11,
         "conviction_score": 0.575195,
         "signal": "strong_buy"
       },
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "VOW3.DE",
         "name": "Volkswagen AG",
-        "reason": "Top-up to equal weight",
-        "value": 88.68,
-        "price": 64.0,
-        "target_value": 355.61,
-        "conviction_score": 0.32121500000000003,
+        "reason": "Already near equal-weight target",
+        "value": 356.1,
+        "target_value": 356.11,
+        "conviction_score": 0.33575,
         "signal": "buy"
       }
     ],
-    "anticipated_holds": [],
     "skipped": [],
     "waitlisted": [
       {
         "ticker": "HEI.DE",
         "name": "Heidelberg Materials AG",
         "signal": "buy",
-        "conviction_score": 0.4063,
+        "conviction_score": 0.43629999999999997,
         "reason": "timing_signal=wait \u2014 skipped until timing improves"
       }
     ],
-    "summary": "Next rebalance would target 3 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 3 buy(s)."
+    "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 3 near-target holding(s)."
   },
   "alerts": [
     {
@@ -144,7 +178,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 38.09,
+      "mark": 38.32,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -155,7 +189,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 59.8,
+      "mark": 60.16,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -166,21 +200,10 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 64.0,
+      "mark": 63.7,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
-    },
-    {
-      "ticker": "BNR.DE",
-      "name": "Brenntag SE",
-      "source": "paper",
-      "severity": "info",
-      "message": "No stop/target breach; continue monitoring",
-      "mark": 56.74,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": null
     }
   ],
   "fund": {
@@ -204,8 +227,8 @@
     "holdings": {
       "FME.DE": {
         "ticker": "FME.DE",
-        "shares": 6.951016,
-        "avg_cost": 39.4289,
+        "shares": 9.292901,
+        "avg_cost": 39.1494,
         "name": "Fresenius Medical Care AG",
         "sector": "Healthcare",
         "currency": "EUR",
@@ -215,8 +238,8 @@
       },
       "DHL.DE": {
         "ticker": "DHL.DE",
-        "shares": 4.500197,
-        "avg_cost": 58.7978,
+        "shares": 5.919408,
+        "avg_cost": 59.1244,
         "name": "DHL AG",
         "sector": "Industrials",
         "currency": "EUR",
@@ -226,25 +249,14 @@
       },
       "VOW3.DE": {
         "ticker": "VOW3.DE",
-        "shares": 4.170656,
-        "avg_cost": 65.1653,
+        "shares": 5.59031,
+        "avg_cost": 64.7932,
         "name": "Volkswagen AG",
         "sector": "Consumer Cyclical",
         "currency": "EUR",
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-26T07:38:06.667918+00:00"
-      },
-      "BNR.DE": {
-        "ticker": "BNR.DE",
-        "shares": 4.696577,
-        "avg_cost": 56.74,
-        "name": "Brenntag SE",
-        "sector": "Basic Materials",
-        "currency": "EUR",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-12-06T07:12:39.665057+00:00"
       }
     },
     "trades": [
@@ -1720,6 +1732,68 @@
         "net_cash": -2.19,
         "note": "Automated buy",
         "name": "DHL AG"
+      },
+      {
+        "id": "ee7825ed-67fb-4e6d-9532-d8e22fa1b0d6",
+        "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+        "acted_at": "2026-12-07T19:35:31.073021+00:00",
+        "ticker": "BNR.DE",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 4.696577,
+        "price": 56.74,
+        "gross": 266.48,
+        "cost": 0.47,
+        "net_cash": 266.02,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Brenntag SE",
+        "avg_cost_at_exit": 56.74,
+        "position_closed": true
+      },
+      {
+        "id": "76e6f85c-eb4e-410a-8afc-4725aba26d0c",
+        "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+        "acted_at": "2026-12-07T19:35:31.073021+00:00",
+        "ticker": "DHL.DE",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.419211,
+        "price": 60.16,
+        "gross": 85.38,
+        "cost": 0.15,
+        "net_cash": -85.53,
+        "note": "Automated buy",
+        "name": "DHL AG"
+      },
+      {
+        "id": "baaa0026-82e3-4163-93c3-d94eadedde42",
+        "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+        "acted_at": "2026-12-07T19:35:31.073021+00:00",
+        "ticker": "FME.DE",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 2.341885,
+        "price": 38.32,
+        "gross": 89.74,
+        "cost": 0.16,
+        "net_cash": -89.9,
+        "note": "Automated buy",
+        "name": "Fresenius Medical Care AG"
+      },
+      {
+        "id": "d101f280-4cb1-4309-8e97-caa287b19f36",
+        "fund_id": "fcd539c9-28ad-4d96-8490-06270b109456",
+        "acted_at": "2026-12-07T19:35:31.073021+00:00",
+        "ticker": "VOW3.DE",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.419654,
+        "price": 63.7,
+        "gross": 90.43,
+        "cost": 0.16,
+        "net_cash": -90.59,
+        "note": "Automated buy",
+        "name": "Volkswagen AG"
       }
     ],
     "equity_curve": [
@@ -2851,26 +2925,43 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-07T19:35:31.073021+00:00",
+        "portfolio_value": 893.39,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83626
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-07T14:18:15.001547+00:00",
+    "last_mark_at": "2026-12-07T19:35:31.073021+00:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "BNR.DE": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (1 trade(s)).",
+  "note": "Rebalanced after open settle (4 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "dax",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-07T14:18:15.087970+00:00",
+    "generated_at": "2026-12-07T19:35:31.107504+00:00",
     "observe_only": true,
-    "open_count": 21,
+    "open_count": 22,
     "closed_count": 0,
     "by_exit_kind": {
       "grace": {
@@ -2941,13 +3032,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-07T14:18:15.090107+00:00",
+    "generated_at": "2026-12-07T19:35:31.109716+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3001,7 +3092,7 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 21,
+      "hold_closed_count": 22,
       "swap_closed_count": 0,
       "hold_with_data_quality_count": 15,
       "gaps": [
@@ -3011,26 +3102,26 @@
     },
     "hold_recovery": {
       "open": {
-        "count": 4,
-        "recovered_to_breakeven": 4,
+        "count": 3,
+        "recovered_to_breakeven": 3,
         "close_reasons": {
-          "open": 4
+          "open": 3
         }
       },
       "closed": {
-        "count": 21,
-        "recovered_to_breakeven": 20,
+        "count": 22,
+        "recovered_to_breakeven": 21,
         "close_reasons": {
-          "sold_while_recovered": 20,
+          "sold_while_recovered": 21,
           "sold_while_underwater": 1
         }
       }
     },
     "swap_rotation": {
       "open": {
-        "count": 19,
+        "count": 20,
         "verdicts": {
-          "open": 19
+          "open": 20
         }
       },
       "closed": {
@@ -3040,7 +3131,7 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
@@ -3052,8 +3143,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-07T14:18:15.093344+00:00",
-    "as_of": "2026-12-07T14:18:15.001547+00:00",
+    "updated_at": "2026-12-07T19:35:31.112881+00:00",
+    "as_of": "2026-12-07T19:35:31.073021+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3065,16 +3156,16 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 4,
+    "holding_count": 3,
     "underwater_count": 0,
     "thesis_status_counts": {
       "intact": 1,
       "weakening": 2,
-      "broken": 1,
+      "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 4,
+      "holding_count": 3,
       "loser_count": 0,
       "loser_share": 0.0,
       "loser_nav_share": 0.0,
@@ -3092,11 +3183,11 @@
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
-        "cheapness": 0.25,
-        "quality": 0.5,
-        "dividend": 0.25,
+        "cheapness": 0.0,
+        "quality": 0.3333,
+        "dividend": 0.0,
         "garp": 1.0,
-        "risk": 0.25
+        "risk": 0.0
       },
       "selection_feedback_flags": [],
       "balancing_hint": "maintain",
@@ -3104,47 +3195,15 @@
     },
     "holdings": [
       {
-        "ticker": "BNR.DE",
-        "name": "BNR.DE",
-        "thesis_status": "broken",
-        "recommended_action": "exit_candidate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0,
-        "mark": 56.74,
-        "avg_cost": 56.74,
-        "signal": null,
-        "timing_signal": null,
-        "conviction_score": null,
-        "data_quality_score": null,
-        "passed_families": [],
-        "failed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "research_verdict": null,
-        "reasons": [
-          "cheapness lost and not in buy tier"
-        ],
-        "intact_reasons": [],
-        "weaken_reasons": [],
-        "broken_reasons": [
-          "cheapness lost and not in buy tier"
-        ]
-      },
-      {
         "ticker": "FME.DE",
         "name": "Fresenius Medical Care AG",
         "thesis_status": "weakening",
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.034,
-        "mark": 38.09,
-        "avg_cost": 39.4289,
+        "unrealized_pct": -0.0212,
+        "mark": 38.32,
+        "avg_cost": 39.1494,
         "signal": "strong_buy",
         "timing_signal": "neutral",
         "conviction_score": 0.5752,
@@ -3182,12 +3241,12 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0179,
-        "mark": 64.0,
-        "avg_cost": 65.1653,
+        "unrealized_pct": -0.0169,
+        "mark": 63.7,
+        "avg_cost": 64.7932,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.3212,
+        "conviction_score": 0.3357,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -3201,7 +3260,7 @@
         "research_verdict": "caution",
         "reasons": [
           "research verdict caution",
-          "conviction 32% below intact floor",
+          "conviction 34% below intact floor",
           "still buy",
           "cheapness family still passes"
         ],
@@ -3212,7 +3271,7 @@
         ],
         "weaken_reasons": [
           "research verdict caution",
-          "conviction 32% below intact floor"
+          "conviction 34% below intact floor"
         ],
         "broken_reasons": []
       },
@@ -3223,9 +3282,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.017,
-        "mark": 59.8,
-        "avg_cost": 58.7978,
+        "unrealized_pct": 0.0175,
+        "mark": 60.16,
+        "avg_cost": 59.1244,
         "signal": "strong_buy",
         "timing_signal": "neutral",
         "conviction_score": 0.7075,
@@ -3265,27 +3324,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-07T14:18:15.097229+00:00",
+    "generated_at": "2026-12-07T19:35:31.117120+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 21,
+      "closed_total": 22,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 4,
+      "open_with_thesis": 3,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 8,
+          "closed_count": 9,
           "recovery_rate": 1.0,
           "sold_underwater_rate": 0.0,
-          "mean_peak_unrealized_pct": 0.0149,
-          "mean_trough_unrealized_pct": -0.0117,
+          "mean_peak_unrealized_pct": 0.0234,
+          "mean_trough_unrealized_pct": -0.0003,
           "outcome_labels": {
-            "recovered": 8
+            "recovered": 9
           }
         },
         "broken": {
@@ -3325,7 +3384,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 21,
+      "hold_closed_with_thesis": 22,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "swap sell legs with thesis=0 (target >=5)"
@@ -3339,15 +3398,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-07T14:18:15.105740+00:00",
-    "open_count": 2,
-    "closed_count": 23,
+    "generated_at": "2026-12-07T19:35:31.125951+00:00",
+    "open_count": 1,
+    "closed_count": 24,
     "scored_count": 15,
-    "scored_count_all": 23,
-    "recommit_scored_count": 8,
+    "scored_count_all": 24,
+    "recommit_scored_count": 9,
     "entry_kind_counts": {
       "first_entry": 15,
-      "recommit": 8
+      "recommit": 9
     },
     "any_de_risk_count": 5,
     "winning_cadence_counts": {
@@ -3398,17 +3457,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 15,
-      "recommit_scored": 8
+      "recommit_scored": 9
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
     "ingested_this_pass": 0,
     "marked_this_pass": 2,
-    "closed_this_pass": 0
+    "closed_this_pass": 1
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-07T14:18:15.001547+00:00",
+    "generated_at": "2026-12-07T19:35:31.073021+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -3435,8 +3494,8 @@
     "open_count": 8,
     "closed_count": 7,
     "open_by_capital_status": {
-      "on_book": 4,
-      "off_book": 4,
+      "on_book": 3,
+      "off_book": 5,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -3459,13 +3518,13 @@
       "opened": 0,
       "closed": 0,
       "tagged_on_book": 0,
-      "tagged_off_book": 0
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-07T14:18:15.001547+00:00",
+    "generated_at": "2026-12-07T19:35:31.073021+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "evidence_heuristic",
@@ -3473,22 +3532,74 @@
     "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 1,
-    "card_count": 1,
+    "proposal_count": 4,
+    "card_count": 4,
     "verdict_counts": {
-      "agree": 1,
+      "agree": 3,
       "veto": 0,
-      "abstain": 0
+      "abstain": 1
     },
     "by_algo_action": {
-      "buy": {
+      "sell": {
         "agree": 1,
         "veto": 0,
         "abstain": 0
+      },
+      "buy": {
+        "agree": 2,
+        "veto": 0,
+        "abstain": 1
       }
     },
     "disagree_vs_heuristic_count": 0,
     "cards": [
+      {
+        "ticker": "BNR.DE",
+        "name": "Brenntag SE",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": false
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-07T19:35:31.073021+00:00",
+        "proposal_id": "buy_tier_level:BNR.DE:sell:2026-12-07T19:35:31.073021+00:00",
+        "meta": {
+          "still_buyish": false,
+          "rank_drop": null,
+          "rank_drop_exit_min": 3,
+          "research_verdict": null,
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": null,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": null,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
+      },
       {
         "ticker": "DHL.DE",
         "name": "DHL AG",
@@ -3564,8 +3675,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-07T14:18:15.001547+00:00",
-        "proposal_id": "buy_tier_level:DHL.DE:buy:2026-12-07T14:18:15.001547+00:00",
+        "logged_at": "2026-12-07T19:35:31.073021+00:00",
+        "proposal_id": "buy_tier_level:DHL.DE:buy:2026-12-07T19:35:31.073021+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -3583,30 +3694,231 @@
           }
         },
         "schema_version": 1
+      },
+      {
+        "ticker": "FME.DE",
+        "name": "Fresenius Medical Care AG",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Buy into buyish target set \u2014 agree with algo selection."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 2
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 2
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "caution"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.575195
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-07T19:35:31.073021+00:00",
+        "proposal_id": "buy_tier_level:FME.DE:buy:2026-12-07T19:35:31.073021+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "caution",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
+      },
+      {
+        "ticker": "VOW3.DE",
+        "name": "Volkswagen AG",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "abstain",
+        "reasons": [
+          "Buy while not buyish \u2014 abstain."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "hold"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 4
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 4
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "caution"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.33575
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-07T19:35:31.073021+00:00",
+        "proposal_id": "buy_tier_level:VOW3.DE:buy:2026-12-07T19:35:31.073021+00:00",
+        "meta": {
+          "still_buyish": false,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "caution",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. LLM judge attempted but failed closed to heuristic baseline.",
+    "llm_judge": {
+      "attempted": true,
+      "ok": false,
+      "fallback": "heuristic",
+      "error": "ValueError: No JSON object found in agent output"
+    },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-07T14:18:15.001547+00:00",
+      "generated_at": "2026-12-07T19:35:31.073021+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 1,
+      "card_count": 4,
       "verdict_counts": {
-        "agree": 1,
+        "agree": 3,
         "veto": 0,
-        "abstain": 0
+        "abstain": 1
       },
       "by_algo_action": {
-        "buy": {
+        "sell": {
           "agree": 1,
           "veto": 0,
           "abstain": 0
+        },
+        "buy": {
+          "agree": 2,
+          "veto": 0,
+          "abstain": 1
         }
       },
       "veto_sell_count": 0,
@@ -3621,10 +3933,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. LLM judge attempted but failed closed to heuristic baseline."
     }
   },
-  "generated_at": "2026-12-07T14:18:15.116022+00:00",
+  "generated_at": "2026-12-07T19:35:31.504939+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

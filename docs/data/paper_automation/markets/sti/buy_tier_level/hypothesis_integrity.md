@@ -1,16 +1,19 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T14:18:24.761951+00:00
+Track: `buy_tier_level` · updated 2026-12-07T19:35:47.203939+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **0** / 4 (0% count, 0% NAV)
+- Losers: **1** / 4 (25% count, 25% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
+- Selection feedback:
+  - quality fails more often among losers (100% vs 33%)
+  - garp fails more often among losers (100% vs 33%)
 
 ## Holding reviews
 
-### G13.SI — weakening / watch_review (-4.5%)
+### G13.SI — weakening / watch_review (-6.4%)
 - research verdict caution
 - conviction 31% below intact floor
 - still buy
@@ -28,7 +31,7 @@ Track: `buy_tier_level` · updated 2026-12-07T14:18:24.761951+00:00
 - data_quality 1.00
 - conviction 74%
 
-### J36.SI — weakening / watch_review (+1.4%)
+### J36.SI — weakening / watch_review (+0.6%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes

@@ -1,13 +1,13 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-06T07:14:11.727479+00:00",
+    "local_time": "2026-12-07T19:35:53.809018+00:00",
     "trading_day": true,
-    "after_settle": false,
-    "market_open_at": "2026-12-06T08:00:00+00:00",
-    "settle_at": "2026-12-06T09:15:00+00:00",
-    "can_act": false,
-    "reason": "before market open"
+    "after_settle": true,
+    "market_open_at": "2026-12-07T08:00:00+00:00",
+    "settle_at": "2026-12-07T09:15:00+00:00",
+    "can_act": true,
+    "reason": "ok"
   },
   "trades": [],
   "plan": {
@@ -23,7 +23,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1083.29,
+    "nav": 1092.49,
     "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -36,75 +36,82 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 270.82,
+    "target_sleeve_value": 364.14,
     "targets": [
       {
         "ticker": "GL9.IR",
         "name": "Glanbia plc",
         "signal": "buy",
         "conviction_score": 0.7333000000000001,
-        "price": 18.49
+        "price": 18.74
       },
       {
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
         "signal": "buy",
         "conviction_score": 0.6574000000000001,
-        "price": 2.86
+        "price": 2.855
       },
       {
         "ticker": "OIZ.IR",
         "name": "Origin Enterprises plc",
-        "signal": "buy",
-        "conviction_score": 0.4682,
-        "price": 4.21
-      },
-      {
-        "ticker": "MIO.IR",
-        "name": "Mincon Group plc",
-        "signal": "buy",
-        "conviction_score": 0.36652,
-        "price": 0.84
+        "signal": "strong_buy",
+        "conviction_score": 0.4059,
+        "price": 4.1
       }
     ],
-    "anticipated_exits": [],
+    "anticipated_exits": [
+      {
+        "action": "sell",
+        "ticker": "MIO.IR",
+        "name": "Mincon Group plc",
+        "reason": "No longer in the top conviction target set",
+        "shares": 321.77235,
+        "price": 0.88,
+        "value": 283.16
+      }
+    ],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [],
-    "anticipated_holds": [
+    "anticipated_buys": [
       {
-        "action": "hold",
+        "action": "buy",
+        "ticker": "GL9.IR",
+        "name": "Glanbia plc",
+        "reason": "Top-up to equal weight",
+        "value": 83.16,
+        "price": 18.74,
+        "target_value": 364.14,
+        "conviction_score": 0.7333000000000001,
+        "signal": "buy"
+      },
+      {
+        "action": "buy",
         "ticker": "C5H.IR",
         "name": "Cairn Homes plc",
-        "reason": "Already near equal-weight target",
-        "value": 269.86,
-        "target_value": 270.82,
+        "reason": "Top-up to equal weight",
+        "value": 94.75,
+        "price": 2.855,
+        "target_value": 364.14,
         "conviction_score": 0.6574000000000001,
         "signal": "buy"
       },
       {
-        "action": "hold",
-        "ticker": "MIO.IR",
-        "name": "Mincon Group plc",
-        "reason": "Already near equal-weight target",
-        "value": 270.29,
-        "target_value": 270.82,
-        "conviction_score": 0.36652,
-        "signal": "buy"
-      }
-    ],
-    "skipped": [
-      {
+        "action": "buy",
         "ticker": "OIZ.IR",
         "name": "Origin Enterprises plc",
-        "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 270.82,
-        "conviction_score": 0.4682,
-        "signal": "buy"
+        "reason": "Top-up to equal weight",
+        "value": 105.18,
+        "price": 4.1,
+        "target_value": 364.14,
+        "conviction_score": 0.4059,
+        "signal": "strong_buy"
       }
     ],
+    "anticipated_holds": [],
+    "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 2 near-target holding(s)."
+    "summary": "Next rebalance would target 3 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 3 buy(s)."
   },
   "alerts": [
     {
@@ -113,7 +120,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 4.21,
+      "mark": 4.1,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -124,7 +131,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 2.86,
+      "mark": 2.855,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -135,7 +142,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 18.49,
+      "mark": 18.74,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -144,9 +151,9 @@
       "ticker": "MIO.IR",
       "name": "Mincon Group plc",
       "source": "paper",
-      "severity": "info",
-      "message": "No stop/target breach; continue monitoring",
-      "mark": 0.84,
+      "severity": "watch",
+      "message": "Screen signal is now hold",
+      "mark": 0.88,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -2073,11 +2080,45 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-07T14:18:28.545970+00:00",
+        "portfolio_value": 1083.29,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-07T19:35:53.809018+00:00",
+        "portfolio_value": 1092.49,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-06T07:14:11.727479+00:00",
+    "last_mark_at": "2026-12-07T19:35:53.809018+00:00",
     "rebalance_state": {
-      "exit_streak": {},
+      "exit_streak": {
+        "MIO.IR": 1
+      },
       "reentry_cooldown": {}
     },
     "settled_corporate_actions": [],
@@ -2088,7 +2129,7 @@
     "schema_version": 2,
     "market_id": "iseq20",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-06T07:14:11.734462+00:00",
+    "generated_at": "2026-12-07T19:35:53.815183+00:00",
     "observe_only": true,
     "open_count": 8,
     "closed_count": 0,
@@ -2167,7 +2208,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-06T07:14:11.735851+00:00",
+    "generated_at": "2026-12-07T19:35:53.816454+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2265,7 +2306,7 @@
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 1
+      "swap_rotations": 0
     }
   },
   "hypothesis_integrity": {
@@ -2273,8 +2314,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-06T07:14:11.737693+00:00",
-    "as_of": "2026-12-06T07:14:11.727479+00:00",
+    "updated_at": "2026-12-07T19:35:53.818224+00:00",
+    "as_of": "2026-12-07T19:35:53.809018+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2290,8 +2331,8 @@
     "underwater_count": 0,
     "thesis_status_counts": {
       "intact": 3,
-      "weakening": 1,
-      "broken": 0,
+      "weakening": 0,
+      "broken": 1,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
@@ -2313,7 +2354,7 @@
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
-        "cheapness": 0.0,
+        "cheapness": 0.25,
         "quality": 0.25,
         "dividend": 0.0,
         "garp": 0.0,
@@ -2325,14 +2366,53 @@
     },
     "holdings": [
       {
+        "ticker": "MIO.IR",
+        "name": "Mincon Group plc",
+        "thesis_status": "broken",
+        "recommended_action": "exit_candidate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0476,
+        "mark": 0.88,
+        "avg_cost": 0.84,
+        "signal": "hold",
+        "timing_signal": "neutral",
+        "conviction_score": 0.2231,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "quality",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "failed_families": [
+          "cheapness"
+        ],
+        "research_verdict": "caution",
+        "reasons": [
+          "cheapness lost and not in buy tier"
+        ],
+        "intact_reasons": [
+          "data_quality 1.00"
+        ],
+        "weaken_reasons": [
+          "left buy tier (hold)",
+          "research verdict caution",
+          "conviction 22% below intact floor"
+        ],
+        "broken_reasons": [
+          "cheapness lost and not in buy tier"
+        ]
+      },
+      {
         "ticker": "GL9.IR",
         "name": "Glanbia plc",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0329,
-        "mark": 18.49,
+        "unrealized_pct": -0.0198,
+        "mark": 18.74,
         "avg_cost": 19.119,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2365,57 +2445,18 @@
         "broken_reasons": []
       },
       {
-        "ticker": "MIO.IR",
-        "name": "Mincon Group plc",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0,
-        "mark": 0.84,
-        "avg_cost": 0.84,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.3665,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "caution",
-        "reasons": [
-          "research verdict caution",
-          "still buy",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 37%"
-        ],
-        "weaken_reasons": [
-          "research verdict caution"
-        ],
-        "broken_reasons": []
-      },
-      {
         "ticker": "OIZ.IR",
         "name": "Origin Enterprises plc",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0286,
-        "mark": 4.21,
+        "unrealized_pct": 0.0017,
+        "mark": 4.1,
         "avg_cost": 4.0929,
-        "signal": "buy",
+        "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4682,
+        "conviction_score": 0.4059,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2428,18 +2469,18 @@
         ],
         "research_verdict": "accumulate",
         "reasons": [
-          "still buy",
+          "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 47%"
+          "conviction 41%"
         ],
         "intact_reasons": [
-          "still buy",
+          "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 47%"
+          "conviction 41%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -2451,8 +2492,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0457,
-        "mark": 2.86,
+        "unrealized_pct": 0.0439,
+        "mark": 2.855,
         "avg_cost": 2.735,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2492,7 +2533,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-06T07:14:11.740051+00:00",
+    "generated_at": "2026-12-07T19:35:53.820521+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2568,7 +2609,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-06T07:14:11.743654+00:00",
+    "generated_at": "2026-12-07T19:35:53.824147+00:00",
     "open_count": 1,
     "closed_count": 5,
     "scored_count": 2,
@@ -2635,7 +2676,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-06T07:14:11.727479+00:00",
+    "generated_at": "2026-12-07T19:35:53.809018+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2692,7 +2733,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-06T07:14:11.727479+00:00",
+    "generated_at": "2026-12-07T19:35:53.809018+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2700,147 +2741,39 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 1,
-    "card_count": 1,
+    "proposal_count": 0,
+    "card_count": 0,
     "verdict_counts": {
-      "agree": 1,
+      "agree": 0,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {
-      "rebuy_skip": {
-        "agree": 1,
-        "veto": 0,
-        "abstain": 0
-      }
-    },
+    "by_algo_action": {},
     "disagree_vs_heuristic_count": 0,
-    "cards": [
-      {
-        "ticker": "OIZ.IR",
-        "name": "Origin Enterprises plc",
-        "algo_action": "rebuy_skip",
-        "algo_reason": "Insufficient cash after higher-conviction fills",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "algo_reason cites insufficient cash after higher-conviction fills \u2014 a portfolio capital constraint, not deterioration of the name.",
-          "still_buyish is true with screen_signal buy, rank_drop 0, and conviction_rank equal to entry_rank \u2014 no decisive leave-buy-cohort case for disagreeing with skip.",
-          "research_verdict accumulate with overlay_bound supports continued buyish stance; skipping rebuy under cash priority is consistent with low-churn intent."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Insufficient cash after higher-conviction fills"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 3
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 3
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "accumulate"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-06T07:14:11.727479+00:00",
-        "proposal_id": "buy_tier_level_native:OIZ.IR:rebuy_skip:2026-12-06T07:14:11.727479+00:00",
-        "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "accumulate",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      }
-    ],
+    "cards": [],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null,
-      "llm_card_count": 1
+      "fallback": null
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-06T07:14:11.727479+00:00",
+      "generated_at": "2026-12-07T19:35:53.809018+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 1,
+      "card_count": 0,
       "verdict_counts": {
-        "agree": 1,
+        "agree": 0,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {
-        "rebuy_skip": {
-          "agree": 1,
-          "veto": 0,
-          "abstain": 0
-        }
-      },
+      "by_algo_action": {},
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2856,7 +2789,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-06T07:14:15.638764+00:00",
+  "generated_at": "2026-12-07T19:35:53.829401+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

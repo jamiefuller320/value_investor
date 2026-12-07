@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T14:18:19.272045+00:00
+Track: `buy_tier_level` · updated 2026-12-07T19:35:38.782095+00:00
 
 ## Portfolio loser feedback
 
@@ -10,26 +10,26 @@ Track: `buy_tier_level` · updated 2026-12-07T14:18:19.272045+00:00
 
 ## Holding reviews
 
-### MONC.MI — weakening / watch_review (-5.2%)
+### MONC.MI — weakening / watch_review (-7.6%)
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes
 
-### ENI.MI — intact / hold_tolerate (-1.8%)
+### ENI.MI — intact / hold_tolerate (-2.9%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 79%
 
-### IG.MI — intact / hold_tolerate (+2.3%)
+### IG.MI — intact / hold_tolerate (+2.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 49%
 
-### BZU.MI — intact / hold_tolerate (+7.7%)
+### BZU.MI — intact / hold_tolerate (+6.9%)
 - still buy
 - research accumulate
 - cheapness family still passes

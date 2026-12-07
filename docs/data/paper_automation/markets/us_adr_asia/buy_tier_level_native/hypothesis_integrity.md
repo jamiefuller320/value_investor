@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-06T07:13:36.651924+00:00
+Track: `buy_tier_level_native` · updated 2026-12-07T19:35:46.283763+00:00
 
 ## Portfolio loser feedback
 
@@ -10,14 +10,14 @@ Track: `buy_tier_level_native` · updated 2026-12-06T07:13:36.651924+00:00
 
 ## Holding reviews
 
-### SONY — intact / hold_tolerate (-3.8%)
+### SONY — intact / hold_tolerate (-2.8%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 70%
 
-### WIT — weakening / watch_review (+8.9%)
+### WIT — weakening / watch_review (+10.2%)
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-07T10:21:11.473391-05:00",
+  "generated_at": "2026-12-07T14:35:03.248796-05:00",
   "observe_only": true,
   "influences_live": false,
   "judge_backend": "evidence_heuristic",
@@ -10,25 +10,26 @@
   "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
   "card_count": 5,
   "verdict_counts": {
-    "agree": 4,
-    "veto": 1,
-    "abstain": 0
+    "agree": 1,
+    "veto": 2,
+    "abstain": 2
   },
   "by_algo_action": {
     "sell": {
-      "agree": 2,
-      "veto": 1,
+      "agree": 0,
+      "veto": 2,
       "abstain": 0
     },
     "buy": {
-      "agree": 2,
+      "agree": 1,
       "veto": 0,
-      "abstain": 0
+      "abstain": 2
     }
   },
-  "veto_sell_count": 1,
+  "veto_sell_count": 2,
   "veto_sell_tickers": [
-    "QCOM"
+    "MAS",
+    "OTIS"
   ],
   "promotion_gate": {
     "ready_for_hard_veto": false,
@@ -40,5 +41,5 @@
     ],
     "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
   },
-  "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
+  "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. LLM judge attempted but failed closed to heuristic baseline."
 }

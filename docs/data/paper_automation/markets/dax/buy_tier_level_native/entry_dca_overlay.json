@@ -1957,6 +1957,10 @@
         {
           "as_of": "2026-12-06T07:12:44.638529+00:00",
           "price": 64.0
+        },
+        {
+          "as_of": "2026-12-07T19:35:31.543704+00:00",
+          "price": 63.7
         }
       ]
     },
@@ -2156,7 +2160,7 @@
       "track_id": "buy_tier_level_native",
       "ticker": "BNR.DE",
       "started_at": "2026-12-06T07:12:44.638529+00:00",
-      "status": "open",
+      "status": "closed",
       "lifecycle_stage": "recommit",
       "entry_kind": "recommit",
       "entry_price": 56.74,
@@ -2171,8 +2175,139 @@
         {
           "as_of": "2026-12-06T07:12:44.638529+00:00",
           "price": 56.74
+        },
+        {
+          "as_of": "2026-12-07T19:35:31.543704+00:00",
+          "price": 61.9
         }
-      ]
+      ],
+      "cadence_scores": [
+        {
+          "id": "lump_sum",
+          "label": "100% at decision",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 1,
+          "avg_fill": 56.74,
+          "fill_advantage_pct": -0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -0.0,
+          "peak_deployed_return": -0.0,
+          "end_value": 300.09,
+          "end_value_delta": 0.0,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-06T07:12:44.638529+00:00",
+              "price": 56.74
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_2x_weekly",
+          "label": "50/50 over 1 week",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 2,
+          "avg_fill": 56.74,
+          "fill_advantage_pct": -0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 137.53,
+          "peak_loss_gbp": -0.0,
+          "peak_deployed_return": -0.0,
+          "end_value": 287.58,
+          "end_value_delta": -12.51,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-06T07:12:44.638529+00:00",
+              "price": 56.74
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_4x_weekly",
+          "label": "25% weekly \u00d7 4",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 4,
+          "avg_fill": 56.74,
+          "fill_advantage_pct": -0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 206.3,
+          "peak_loss_gbp": -0.0,
+          "peak_deployed_return": -0.0,
+          "end_value": 281.32,
+          "end_value_delta": -18.76,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-06T07:12:44.638529+00:00",
+              "price": 56.74
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_2x_biweekly",
+          "label": "50/50 over 2 weeks",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 2,
+          "avg_fill": 56.74,
+          "fill_advantage_pct": -0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 137.53,
+          "peak_loss_gbp": -0.0,
+          "peak_deployed_return": -0.0,
+          "end_value": 287.58,
+          "end_value_delta": -12.51,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-06T07:12:44.638529+00:00",
+              "price": 56.74
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_5x_weekday",
+          "label": "20% over 5 weekday marks",
+          "scored": true,
+          "tranches_filled": 2,
+          "tranches_target": 5,
+          "avg_fill": 59.2078,
+          "fill_advantage_pct": -0.0435,
+          "extra_cost": 0.01,
+          "leftover_cash": 165.04,
+          "peak_loss_gbp": -4.59,
+          "peak_deployed_return": -0.0417,
+          "end_value": 280.06,
+          "end_value_delta": -20.03,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-06T07:12:44.638529+00:00",
+              "price": 56.74
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-12-07T19:35:31.543704+00:00",
+              "price": 61.9
+            }
+          ],
+          "de_risk_gbp": -4.59
+        }
+      ],
+      "winning_cadence": "dca_2x_weekly",
+      "winning_end_value_delta": -12.51,
+      "any_de_risk": false,
+      "closed_at": "2026-12-07T19:35:31.543704+00:00",
+      "close_reason": "sold_before_window"
     }
   ]
 }
