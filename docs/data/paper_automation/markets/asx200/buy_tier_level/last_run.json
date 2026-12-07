@@ -1,11 +1,11 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-06T18:11:25.052572+11:00",
+    "local_time": "2026-12-07T11:47:31.319041+11:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-12-06T10:00:00+11:00",
-    "settle_at": "2026-12-06T10:30:00+11:00",
+    "market_open_at": "2026-12-07T10:00:00+11:00",
+    "settle_at": "2026-12-07T10:30:00+11:00",
     "can_act": true,
     "reason": "ok"
   },
@@ -6185,9 +6185,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-07T11:47:31.319041+11:00",
+        "portfolio_value": 509.87,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 31,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "AUD": 0.5063
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-06T18:11:25.052572+11:00",
+    "last_mark_at": "2026-12-07T11:47:31.319041+11:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -6200,25 +6217,25 @@
     "schema_version": 2,
     "market_id": "asx200",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:11:25.226755+00:00",
+    "generated_at": "2026-12-07T00:47:31.989841+00:00",
     "observe_only": true,
-    "open_count": 65,
-    "closed_count": 5,
+    "open_count": 64,
+    "closed_count": 6,
     "by_exit_kind": {
       "grace": {
         "count": 0,
         "verdicts": {}
       },
       "screen_rotation": {
-        "count": 5,
+        "count": 6,
         "verdicts": {
           "early_exit": 1,
           "good_exit": 3,
-          "neutral": 1
+          "neutral": 2
         },
-        "avg_peak_since_exit_pct": 0.1253,
-        "avg_trough_since_exit_pct": -0.1569,
-        "avg_final_return_since_exit_pct": -0.0182
+        "avg_peak_since_exit_pct": 0.1312,
+        "avg_trough_since_exit_pct": -0.1308,
+        "avg_final_return_since_exit_pct": 0.0116
       },
       "stop": {
         "count": 0,
@@ -6239,15 +6256,15 @@
         "verdicts": {}
       },
       "screen_rotation_closed": {
-        "count": 5,
+        "count": 6,
         "verdicts": {
           "early_exit": 1,
           "good_exit": 3,
-          "neutral": 1
+          "neutral": 2
         },
-        "avg_peak_since_exit_pct": 0.1253,
-        "avg_trough_since_exit_pct": -0.1569,
-        "avg_final_return_since_exit_pct": -0.0182
+        "avg_peak_since_exit_pct": 0.1312,
+        "avg_trough_since_exit_pct": -0.1308,
+        "avg_final_return_since_exit_pct": 0.0116
       }
     },
     "first_episode": {
@@ -6302,12 +6319,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 1
+    "checkpoints_added_this_pass": 4
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:11:25.234610+00:00",
+    "generated_at": "2026-12-07T00:47:31.992806+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -6361,9 +6378,9 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 74,
+      "hold_closed_count": 76,
       "swap_closed_count": 1,
-      "hold_with_data_quality_count": 97,
+      "hold_with_data_quality_count": 98,
       "gaps": [
         "swap_rotation closed rotations=1 (target >=10)"
       ],
@@ -6371,20 +6388,20 @@
     },
     "hold_recovery": {
       "open": {
-        "count": 26,
-        "recovered_to_breakeven": 21,
+        "count": 25,
+        "recovered_to_breakeven": 20,
         "close_reasons": {
-          "open": 26
+          "open": 25
         }
       },
       "closed": {
-        "count": 74,
-        "recovered_to_breakeven": 56,
+        "count": 76,
+        "recovered_to_breakeven": 57,
         "close_reasons": {
           "sold_while_recovered": 52,
-          "recovered_max_window": 4,
+          "recovered_max_window": 5,
           "sold_while_underwater": 17,
-          "underwater_max_window": 1
+          "underwater_max_window": 2
         }
       }
     },
@@ -6404,12 +6421,12 @@
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 0,
+      "hold_episodes": 1,
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 1
+      "hold_episodes": 6,
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -6417,8 +6434,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-06T07:11:25.243322+00:00",
-    "as_of": "2026-12-06T18:11:25.052572+11:00",
+    "updated_at": "2026-12-07T00:47:31.997072+00:00",
+    "as_of": "2026-12-07T11:47:31.319041+11:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -7732,29 +7749,29 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:11:25.253849+00:00",
+    "generated_at": "2026-12-07T00:47:32.002820+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 74,
+      "closed_total": 76,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 26,
+      "open_with_thesis": 25,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 61,
-          "recovery_rate": 0.7705,
-          "sold_underwater_rate": 0.2131,
-          "mean_peak_unrealized_pct": 0.0203,
-          "mean_trough_unrealized_pct": -0.0562,
+          "closed_count": 63,
+          "recovery_rate": 0.7619,
+          "sold_underwater_rate": 0.2063,
+          "mean_peak_unrealized_pct": 0.0194,
+          "mean_trough_unrealized_pct": -0.0613,
           "outcome_labels": {
-            "recovered": 47,
+            "recovered": 48,
             "sold_underwater": 13,
-            "stayed_underwater": 1
+            "stayed_underwater": 2
           }
         },
         "broken": {
@@ -7798,7 +7815,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 74,
+      "hold_closed_with_thesis": 76,
       "swap_sell_legs_with_thesis": 1,
       "gaps": [
         "swap sell legs with thesis=1 (target >=5)"
@@ -7812,7 +7829,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-06T07:11:25.280708+00:00",
+    "generated_at": "2026-12-07T00:47:32.015118+00:00",
     "open_count": 14,
     "closed_count": 58,
     "scored_count": 14,
@@ -7881,7 +7898,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T18:11:25.052572+11:00",
+    "generated_at": "2026-12-07T11:47:31.319041+11:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -7930,7 +7947,7 @@
     "note": "Observe-only \u2014 does not change paper capital allocation. Stratify sleeve returns by capital_status; do not mix into NAV vs ^FTSE.",
     "ingested_this_pass": {
       "opened": 0,
-      "closed": 1,
+      "closed": 0,
       "tagged_on_book": 0,
       "tagged_off_book": 0
     }
@@ -7938,12 +7955,12 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T18:11:25.052572+11:00",
+    "generated_at": "2026-12-07T11:47:31.319041+11:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "llm",
-    "judge_spec_id": "llm.v1",
-    "parent_spec_id": "heuristic.v1",
+    "judge_backend": "evidence_heuristic",
+    "judge_spec_id": "heuristic.v1",
+    "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
     "proposal_count": 11,
@@ -7969,8 +7986,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason states insufficient cash after higher-conviction fills; skipping rebuy is consistent with capital priority, not a thesis exit.",
-          "still_buyish true with rank_drop 0 and conviction_rank matching entry_rank \u2014 hold gate intact; skip defers size rather than signaling leave-buy-cohort."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8009,19 +8025,37 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.8246
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:RRL.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:RRL.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8036,18 +8070,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "CQR.AX",
@@ -8056,8 +8081,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Explicit rebuy block via algo_reason (insufficient cash); agree with deferring rebuy under cash constraint.",
-          "still_buyish true, rank_drop 0, strong_buy and accumulate overlay \u2014 no decisive exit signal; skip aligns with low-churn rebuy discipline."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8096,19 +8120,37 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.799
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:CQR.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:CQR.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8123,18 +8165,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "RMD.AX",
@@ -8143,8 +8176,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Insufficient cash per algo_reason justifies rebuy_skip versus higher-conviction fills.",
-          "still_buyish true with rank_drop 0; mid-tier conviction_rank relative to sleeve entry \u2014 agree skip without leave-cohort evidence."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8177,19 +8209,43 @@
             "value": 0
           },
           {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.5205
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:RMD.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:RMD.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8204,18 +8260,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "PMV.AX",
@@ -8224,8 +8271,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Cash constraint in algo_reason is sufficient to agree with rebuy_skip.",
-          "still_buyish true and rank_drop 0; lower conviction_rank vs top names supports prioritizing other fills."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8246,10 +8292,22 @@
             "value": 12
           },
           {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 12
+          },
+          {
             "kind": "rank_drop",
             "source": "derived",
             "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
             "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
           },
           {
             "kind": "conviction_score",
@@ -8262,15 +8320,27 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:PMV.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:PMV.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8285,18 +8355,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "AAI.AX",
@@ -8305,8 +8366,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Agree rebuy_skip driven by algo_reason insufficient cash.",
-          "still_buyish true but research_verdict caution and lower conviction_score \u2014 no veto basis to force rebuy over higher-conviction names; rank_drop 0 does not override cash gate."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8319,6 +8379,18 @@
             "source": "candidates",
             "detail": "Effective signal at decision time",
             "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 13
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 13
           },
           {
             "kind": "rank_drop",
@@ -8343,15 +8415,27 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:AAI.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:AAI.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8366,18 +8450,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "GGP.AX",
@@ -8386,14 +8461,19 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Operational algo_reason supports agreeing with rebuy_skip.",
-          "still_buyish true, rank_drop 0; conviction_rank 15 consistent with deferral when cash is scarce."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
             "kind": "algo_reason",
             "source": "plan_or_trade",
             "detail": "Insufficient cash after higher-conviction fills"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
           },
           {
             "kind": "conviction_rank",
@@ -8420,19 +8500,37 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.4755
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:GGP.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:GGP.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8447,18 +8545,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "NWS.AX",
@@ -8467,8 +8556,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "still_buyish false and screen_signal hold \u2014 leave-buy-cohort posture; rebuy_skip is aligned regardless of cash narrative.",
-          "research_verdict caution reinforces not forcing rebuy; algo_reason cash constraint is consistent with skip."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8489,6 +8577,12 @@
             "value": 20
           },
           {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 20
+          },
+          {
             "kind": "rank_drop",
             "source": "derived",
             "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
@@ -8501,19 +8595,37 @@
             "value": "caution"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.41267499999999996
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:NWS.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:NWS.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": false,
           "rank_drop": 0,
@@ -8528,18 +8640,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "WGX.AX",
@@ -8548,8 +8651,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Agree with rebuy_skip per insufficient cash algo_reason.",
-          "still_buyish true but rank_drop 0 and lower conviction_rank \u2014 no sell-side veto pattern; skip is capacity-appropriate."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8570,10 +8672,22 @@
             "value": 22
           },
           {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 22
+          },
+          {
             "kind": "rank_drop",
             "source": "derived",
             "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
             "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
           },
           {
             "kind": "conviction_score",
@@ -8586,15 +8700,27 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:WGX.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:WGX.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8609,18 +8735,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "PRN.AX",
@@ -8629,14 +8746,19 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason documents cash shortfall after higher-conviction fills; agree skip.",
-          "still_buyish true, rank_drop 0; tail conviction_rank supports deferring rebuy."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
             "kind": "algo_reason",
             "source": "plan_or_trade",
             "detail": "Insufficient cash after higher-conviction fills"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
           },
           {
             "kind": "conviction_rank",
@@ -8663,19 +8785,37 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.37579999999999997
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:PRN.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:PRN.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8690,18 +8830,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "TUA.AX",
@@ -8710,8 +8841,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "still_buyish false, screen_signal hold, research_verdict caution \u2014 decisive agree to skip rebuy.",
-          "rank_drop 0 and weak conviction_score; algo_reason cash block consistent with not reallocating."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8724,6 +8854,18 @@
             "source": "candidates",
             "detail": "Effective signal at decision time",
             "value": "hold"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 29
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 29
           },
           {
             "kind": "rank_drop",
@@ -8748,15 +8890,27 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:TUA.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:TUA.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": false,
           "rank_drop": 0,
@@ -8771,18 +8925,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "WHC.AX",
@@ -8791,8 +8936,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Insufficient cash algo_reason warrants agreeing with rebuy_skip.",
-          "still_buyish true with research_verdict neutral and lowest conviction_score in set \u2014 deferral under cash priority is reasonable; rank_drop 0."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -8810,6 +8954,12 @@
             "kind": "conviction_rank",
             "source": "candidates",
             "detail": "1-based conviction rank among buyish names",
+            "value": 30
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
             "value": 30
           },
           {
@@ -8835,15 +8985,27 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T18:11:25.052572+11:00",
-        "proposal_id": "buy_tier_level:WHC.AX:rebuy_skip:2026-12-06T18:11:25.052572+11:00",
+        "logged_at": "2026-12-07T11:47:31.319041+11:00",
+        "proposal_id": "buy_tier_level:WHC.AX:rebuy_skip:2026-12-07T11:47:31.319041+11:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -8858,36 +9020,21 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
-    "llm_judge": {
-      "attempted": true,
-      "ok": true,
-      "fallback": null,
-      "llm_card_count": 11
-    },
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-06T18:11:25.052572+11:00",
+      "generated_at": "2026-12-07T11:47:31.319041+11:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "llm",
-      "judge_spec_id": "llm.v1",
-      "parent_spec_id": "heuristic.v1",
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
       "card_count": 11,
       "verdict_counts": {
@@ -8914,10 +9061,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-06T07:11:31.252819+00:00",
+  "generated_at": "2026-12-07T00:47:32.036387+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,
