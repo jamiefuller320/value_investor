@@ -30,6 +30,8 @@ from value_investor.agent_model_policy import (
     GROK_47_MODEL_ID,
     GROK_47_OUTPUT_PER_M,
 )
+from value_investor.memo_usable_data import RULE as USABLE_DATA_RULE
+from value_investor.memo_usable_data import decide_store as decide_usable_data
 from value_investor.storage import write_json
 
 COMPARISON_ID = "memo-model-comparison-grok47-v1"
@@ -41,6 +43,9 @@ DECLARED_ON = "2026-12-01"
 JOB = "memo_model_comparison_grok47"
 TITLE_PREFIX = "Grok-4.7 "
 OPS_DOC = "docs/ops/memo-model-comparison.md#grok-47-comparison-l701"
+# Owner, 2026-12-06: one more judge call for sp500 SNDK BA. $29 covers
+# $27.26 + $0.94 and does not cover a second call ($29.14). Not a new weekly budget.
+JUDGE_CAP_USD = 29.0
 NAMES_NOTE = (
     "The 12 names frozen on 2026-11-10 for the first comparison. Not re-selected. "
     "The L702 shadow-pair comparison is a different run and stays on grok-4.6."
@@ -49,6 +54,35 @@ NAMES_NOTE = (
 
 def store_dir(repo_root: Path) -> Path:
     return Path(repo_root) / STORE_REL
+
+
+def apply_owner_judge_cap(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Raise only this comparison's judge cap. The memo cap and weekly reserve stay."""
+    updated = dict(manifest)
+    budget = dict(updated.get("budget") or {})
+    previous = float(budget.get("judge_cap_usd") or mmc.JUDGE_BUDGET_CAP_USD)
+    memo_cap = float(budget.get("cap_usd") or 0.0)
+    budget["judge_cap_usd"] = JUDGE_CAP_USD
+    budget["comparison_cap_usd"] = round(memo_cap + JUDGE_CAP_USD, 2)
+    updated["budget"] = budget
+    judge = dict(updated.get("judge") or {})
+    judge["cap_usd"] = JUDGE_CAP_USD
+    updated["judge"] = judge
+    updated["judge_cap_override"] = {
+        "amended_on": "2026-12-06",
+        "owner": "James Fuller",
+        "previous_judge_cap_usd": previous,
+        "judge_cap_usd": JUDGE_CAP_USD,
+        "comparison_cap_usd": budget["comparison_cap_usd"],
+        "reason": (
+            "Spend stopped at $27.26. One more sp500 SNDK BA judge call is about $0.94. "
+            f"The cap is ${JUDGE_CAP_USD:.0f}, one dollar over $28, enough for that call and not "
+            "a second one after it. The memo cap stays $22. The weekly_ops reserve is unchanged. "
+            "Does not rememo. Does not start L702."
+        ),
+        "doc": OPS_DOC,
+    }
+    return updated
 
 
 def rate_card() -> dict[str, Any]:
@@ -168,12 +202,42 @@ def due_for_judge(repo_root: Path) -> bool:
 
 
 def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any]]:
-    """Read-only lifecycle findings. No finding when this comparison was never declared."""
+    """Read-only lifecycle findings. No finding when this comparison was never declared.
+
+    This comparison does not ask for a calibration sample. A usable-data decision
+    on file is reported instead.
+    """
     root = Path(repo_root)
     store = store_dir(root)
     if mmc.load_json(store / "manifest.json") is None and not store.exists():
         return []
-    return mmc.findings(root, now, store_rel=STORE_REL, title_prefix=TITLE_PREFIX)
+    rows = [
+        row
+        for row in mmc.findings(root, now, store_rel=STORE_REL, title_prefix=TITLE_PREFIX)
+        if "calibration" not in row["title"].lower()
+    ]
+    decision = mmc.load_json(store / "decision.json") or {}
+    if decision.get("rule") == USABLE_DATA_RULE:
+        wins = decision.get("pair_wins") or {}
+        l702 = decision.get("l702") or {}
+        rows.append(
+            {
+                "severity": "info",
+                "category": "research",
+                "title": "Grok-4.7 memo model comparison decided on usable data",
+                "summary": (
+                    f"Outcome {decision.get('outcome')} "
+                    f"({decision.get('better_model') or 'neither'}). "
+                    f"Pairs {wins.get('incumbent', 0)} incumbent, "
+                    f"{wins.get('challenger', 0)} challenger, {wins.get('tie', 0)} ties. "
+                    "Human calibration is not used. Presentation is not the score. "
+                    f"L702 eligible {str(bool(l702.get('eligible'))).lower()}, started false. "
+                    "Observe-only. The live memo model is unchanged."
+                ),
+                "auto_fixable": False,
+            }
+        )
+    return rows
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -192,7 +256,10 @@ def main(argv: list[str] | None = None) -> int:
     jud.add_argument("--if-due", action="store_true")
     slv = sub.add_parser("salvage", help="Re-read failed judge replies with the JSON repair")
     slv.add_argument("--apply", action="store_true")
-    dec = sub.add_parser("decide", help="Apply rule v2 after the owner calibration ratings")
+    dec = sub.add_parser(
+        "decide",
+        help="Record the usable-data decision. Does not ask for a calibration sample",
+    )
     dec.add_argument("--apply", action="store_true")
     sub.add_parser("status", help="Print the ops findings")
     args = parser.parse_args(argv)
@@ -267,16 +334,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "decide":
-        done, total = mmc.ratings_progress(mmc.load_json(store / "ratings.json"))
-        if not total or done < total:
-            print(f"Calibration ratings incomplete: {done}/{total}")
-            return 1
         try:
-            verdict = mmc.decide_from_store(store)
+            verdict = decide_usable_data(store, now=now)
         except FileNotFoundError as exc:
             print(str(exc))
             return 1
-        verdict["generated_at"] = now.isoformat()
         if args.apply:
             write_json(store / "decision.json", verdict, compact=False)
         print(mmc.json_dumps(verdict))

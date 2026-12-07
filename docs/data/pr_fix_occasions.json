@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:14:16.697628+00:00",
-  "occasion_count": 446,
+  "updated_at": "2026-12-07T00:43:44.049303+00:00",
+  "occasion_count": 450,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8110,6 +8110,76 @@
       "failed_check_names": [],
       "notes": "Full CI on d478a58 was green. Main then added prf-20261206-002 and prf-20261206-003 for #1544 in docs/data/pr_fix_occasions.json, which collides with this branch's prf-20261206-002 for the #1546 pound-cap failure.",
       "details": {}
+    },
+    {
+      "id": "prf-20261207-002",
+      "recorded_at": "2026-12-07T00:43:43.893745+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "PR 1543 conflicts with main in daily_focus, human_tasks_board, deferred-ideas, and deferred-review",
+      "pr_number": 1543,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "Resolved before d68b69f.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-003",
+      "recorded_at": "2026-12-07T00:43:43.947831+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "CI test (1) failed: pound-cap test still expects 249 computable names, the screen now has 248",
+      "pr_number": 1543,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": "Only shard test (1) failed on d68b69f. Main pins 248.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-004",
+      "recorded_at": "2026-12-07T00:43:43.997949+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "PR 1543 cannot merge: pr_fix_occasions.json conflicts with main",
+      "pr_number": 1543,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "CI on 3bac42f6d6d was green.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-005",
+      "recorded_at": "2026-12-07T00:43:44.049303+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "PR 1543 cannot merge after green CI: pr_fix_occasions.json conflicts with main again",
+      "pr_number": 1543,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "CI on b51436f4260 was green. Main moved to 202219dbd0f.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8359,11 +8429,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 236
+        "count": 237
       },
       {
         "kind": "merge_conflict",
-        "count": 209
+        "count": 212
       },
       {
         "kind": "ci_and_merge",
@@ -8373,7 +8443,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 440
+        "count": 444
       },
       {
         "source": "traffic_controller",

@@ -1764,6 +1764,8 @@ def run_judge(
     judge_status["last_run_at"] = moment.isoformat()
     judge_status["errors"] = []
     judge_status.pop("budget_stop", None)
+    if isinstance(judge_status.get("spend"), dict):
+        judge_status["spend"]["cap_usd"] = judge_cap_usd(manifest)
     judge_model = (manifest.get("judge") or {}).get("model")
 
     if manifest.get("decision_rule_version") != DECISION_RULE_VERSION or not judge_model:
@@ -2151,8 +2153,14 @@ def _finish_judge(
 
     summaries = [s for s in (summarise_pair(root, slug, store) for slug in generated) if s]
     judge_status["judged_pairs"] = len(summaries)
+    recorded_decision = load_json(store / "decision.json") or {}
+    # A usable-data decision is not an owner rating. It must not freeze the judge
+    # before the last order is written up.
+    owner_locked = (store / "ratings.json").is_file() or (
+        bool(recorded_decision) and recorded_decision.get("rule") != "usable-data-v1"
+    )
     if generated and all(settled(slug) for slug in generated) and summaries:
-        if (store / "ratings.json").is_file() or (store / "decision.json").is_file():
+        if owner_locked:
             on_file = load_json(store / "judge_results.json") or {}
             rated_on = len(on_file.get("pairs") or [])
             judge_status.pop("frozen_after_owner_ratings", None)
@@ -2640,7 +2648,12 @@ def due_for_generation(repo_root: Path, store_rel: Path | None = None) -> bool:
 
 
 def due_for_judge(repo_root: Path, store_rel: Path | None = None) -> bool:
-    """True once generation is done while some judge order has attempts left and no cap stop."""
+    """True once generation is done while some judge order can still be called.
+
+    A recorded cap stop stays final only while the next call would still exceed
+    the manifest's current judge cap. Raising that cap makes the stopped order
+    due again. A headroom stop stays due.
+    """
     store = store_dir(Path(repo_root), store_rel)
     status = load_json(store / "status.json")
     if status is None or status.get("state") != STATE_GENERATED:
@@ -2650,7 +2663,12 @@ def due_for_judge(repo_root: Path, store_rel: Path | None = None) -> bool:
         return True
     if judge.get("state") == JUDGE_STATE_DONE:
         return False
-    return (judge.get("budget_stop") or {}).get("kind") != "cap"
+    if (judge.get("budget_stop") or {}).get("kind") != "cap":
+        return True
+    manifest = load_json(store / "manifest.json") or {}
+    spent = float((judge.get("spend") or {}).get("estimated_usd") or 0.0)
+    judge_model = (manifest.get("judge") or {}).get("model") or JUDGE_MODEL
+    return spent + estimated_memo_usd(judge_model) <= judge_cap_usd(manifest)
 
 
 __all__ = [

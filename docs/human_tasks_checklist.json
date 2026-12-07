@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -634,14 +634,6 @@
           "automated": false,
           "doc_path": "docs/ops/memo-model-comparison.md",
           "doc_anchor": "second-comparison-l703-shadow-pairs-owner-2026-11-29"
-        },
-        {
-          "id": "adhoc-memo-grok47-comparison-blind-review",
-          "title": "Rate the grok-4.7 memo comparison calibration sample",
-          "summary": "L701 (owner, 2026-12-01): composer-2.5 against grok-4.7 on the same 12 names frozen on 2026-11-10, rule v2 unchanged (at least 10 of 12 complete, grok-4.7 preferred on at least 8 and composer-2.5 on at most 3, calibration sample of at least 4). The grok-4.6 runs are separate. When ops shows 'Grok-4.7 memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_grok47/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_grok47. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
-          "automated": false,
-          "doc_path": "docs/ops/memo-model-comparison.md",
-          "doc_anchor": "grok-47-comparison-l701"
         },
         {
           "id": "adhoc-strategy-phase-gate",

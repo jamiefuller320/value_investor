@@ -191,7 +191,7 @@ Before every memo or judge call the run checks two things:
 - that stage's cap;
 - that `weekly_ops` would keep at least **$22.00** after the call. That is the strategy-book memo job's weekly high estimate (35 × $0.40 = $14) plus the shared $8 minimum headroom.
 
-A headroom stop is retried on a later weekday. A cap stop is final. A failed memo is retried once (two attempts). On 2026-11-10 `weekly_ops` had $112.50 left of $124.50.
+A headroom stop is retried on a later weekday. A cap stop stays final while the next call would still exceed the manifest's current judge cap. Raising that cap (`judge.cap_usd`) makes the stopped order due again on the next weekday run. A failed memo is retried once (two attempts). On 2026-11-10 `weekly_ops` had $112.50 left of $124.50.
 
 ## How to run
 
@@ -318,8 +318,18 @@ Memos written before 2026-11-29 have no stored text, so they are not eligible. A
 
 **Rate (owner, 2026-12-01).** $2 input, $0.50 cache read, $6 output per million tokens. Fast mode or a 500k-token context is double. Fast and a 500k context together is triple. The comparison calls the base id `grok-4.7` and prices the pre-call estimate from the base input and output ($2 and $6), the same way the first comparison priced `grok-4.6`. It does not request fast mode. A call whose context reaches 500k tokens, or that is served as fast, is charged at the multiplier; the $22 memo cap still stops the run when the estimate would cross it. Cache read is on the rate card (`grok_47_usd`). The pre-call estimate has no cache share, so it does not assume one.
 
-**Budget.** Same caps as the first comparison: memos $22 (estimate 12 × ($0.40 + $1.04) = $17.28), judge $28 (estimate $22.56), total cap $50. The same `weekly_ops` reserve applies. Observe-only. `influences_live` is false.
+**Budget.** Memos stay capped at $22 (estimate 12 × ($0.40 + $1.04) = $17.28). The judge cap was $28 (estimate $22.56). On 2026-12-06 the owner raised only this comparison's judge cap to **$29** so the one remaining sp500 SNDK BA call (~$0.94, spend already $27.26) can run. $29 does not pay a second extra call. The comparison ceiling moves with that dollar, from $50 to $51. The `weekly_ops` reserve is unchanged. This is not a new weekly budget. Observe-only. `influences_live` is false.
 
-**Runs.** The weekday slot of `memo-model-comparison.yml` runs `ftse-memo-grok47-comparison generate --apply --if-due` and then `judge --apply --if-due` after the grok-4.6 runs. Both write only `docs/data/memo_model_comparison_grok47/`. The owner rates its `review.md` sample (human task `adhoc-memo-grok47-comparison-blind-review`), commits `ratings.json`, then runs `gh workflow run memo-model-comparison.yml -f action=decide_grok47`. A switch needs the same owner approval and an `operational_switches` row. Otherwise `composer-2.5` stays.
+**Decision (owner, 2026-12-06).** Do not ask for a calibration sample. The human comparison cannot separate useful information from presentation, so presentation is not the score. `ftse-memo-grok47-comparison decide --apply` writes `decision.json` with rule `usable-data-v1`. Each pair is scored on four checks: distinct filing-body paths whose quote was found, FCF basis (a found free-cash-flow figure cited to a filing or company facts ranks above a screen-only figure), the checkable screen overlay (decline verdict, sector verdict, and the frozen RSI), and thesis breaks that name a number plus a cash, dividend, covenant, debt, leverage, revenue, or margin condition. Word count, confidence, verdict wording, and the blind judge's preference are not inputs. One side is ahead when it wins at least 6 pairs and at least 4 more pairs than the other, and it is not behind on filings or FCF basis in total. Otherwise the result is inconclusive.
+
+**L702.** The 24-name run does not start from this comparison. `grok-4.6` stays its challenger. That run becomes eligible only when this objective result is inconclusive. A conclusive result leaves it unstarted.
+
+**Runs.** The weekday slot of `memo-model-comparison.yml` runs `ftse-memo-grok47-comparison generate --apply --if-due` and then `judge --apply --if-due` after the grok-4.6 runs. Both write only `docs/data/memo_model_comparison_grok47/`. Generate does nothing once the 12 memos exist, so the slot does not rememo the set. After the cap raise, the judge slot is due for the one SNDK BA call that still fits under $29. One-shot, from a checkout that has `CURSOR_API_KEY_V2`:
+
+```bash
+ftse-memo-grok47-comparison --repo-root . judge --apply
+```
+
+Do not pass `generate`. The usable-data decision does not need that call: `ftse-memo-grok47-comparison --repo-root . decide --apply`. There is no owner rating step. A switch of the live memo model still needs owner approval and an `operational_switches` row. This decision does not write one. `composer-2.5` stays.
 
 Ops-monitor reports this store through `check_memo_model_comparison` with the prefix **Grok-4.7** (for example **Grok-4.7 memo model comparison awaiting generation**). Every finding is `auto_fixable=false`.

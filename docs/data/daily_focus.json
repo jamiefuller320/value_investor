@@ -3252,176 +3252,6 @@
       }
     },
     {
-      "task_ref": "human:adhoc-memo-grok47-comparison-blind-review",
-      "source": "human_tasks",
-      "work_class": "ops_gate",
-      "task_family": "adhoc-memo-grok47-comparison-blind-review",
-      "priority": 27,
-      "title": "Rate the grok-4.7 memo comparison calibration sample",
-      "summary": "L701 (owner, 2026-12-01): composer-2.5 against grok-4.7 on the same 12 names frozen on 2026-11-10, rule v2 unchanged (at least 10 of 12 complete, grok-4.7 preferred on at least 8 and composer-2.5 on at most 3, calibration sample of at least 4). The grok-4.6 runs are separate. When ops shows 'Grok-4.7 memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_grok47/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_grok47. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
-      "sort_bucket": "unacked",
-      "closeable": true,
-      "close_action": "human-task-ack",
-      "close_payload": {
-        "task_id": "adhoc-memo-grok47-comparison-blind-review",
-        "decision": "ack_observe",
-        "finding_fingerprint": "5e9d47fd06a8004f"
-      },
-      "href": "#automation/human",
-      "recommendation_id": "rec-ac03ac7c8780",
-      "status": {
-        "state": "ready",
-        "label": "Proposed",
-        "next_steps": [
-          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
-        ],
-        "waiting_on": [
-          {
-            "kind": "external",
-            "ref": null,
-            "detail": "operator Acknowledge (observe-only) or Discuss"
-          }
-        ],
-        "ready": true,
-        "ready_reason": "proposal present · no blockers",
-        "blocked_reason": null,
-        "updated_at": "2026-12-06T07:55:26.819053Z",
-        "updated_by": "morning_builder",
-        "assessment": {
-          "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
-          "stage_label": "ops_gate:unacked",
-          "stage_state": "ready",
-          "stage_since": null,
-          "days_in_stage": null,
-          "stage_duration": "duration unknown",
-          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
-          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
-          "provenance": [
-            "observe:where",
-            "observe:stage_label",
-            "observe:waiting_for",
-            "observe:how"
-          ],
-          "incomplete_fields": [
-            "stage_duration"
-          ],
-          "observe_only": true
-        }
-      },
-      "human_task": {
-        "id": "adhoc-memo-grok47-comparison-blind-review",
-        "sort_bucket": "unacked",
-        "analysis": {
-          "headline": "See runbook for analysis inputs",
-          "updated_at": null,
-          "fingerprint": "5e9d47fd06a8004f",
-          "bullets": [],
-          "source_keys": []
-        },
-        "ack": {
-          "acked": false,
-          "stale": false,
-          "acked_at": null,
-          "decision": null,
-          "finding_fingerprint": null
-        },
-        "approval_gate": false,
-        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#grok-47-comparison-l701",
-        "cadence": "ad_hoc"
-      },
-      "closed": false,
-      "review_detail": {
-        "headline": "See runbook for analysis inputs",
-        "updated_at": null,
-        "fingerprint": "5e9d47fd06a8004f",
-        "bullets": [],
-        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#grok-47-comparison-l701",
-        "cadence": "ad_hoc",
-        "source_keys": [],
-        "observe_only": true
-      },
-      "assessment": {
-        "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
-        "stage_label": "ops_gate:unacked",
-        "stage_state": "ready",
-        "stage_since": null,
-        "days_in_stage": null,
-        "stage_duration": "duration unknown",
-        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
-        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
-        "provenance": [
-          "observe:where",
-          "observe:stage_label",
-          "observe:waiting_for",
-          "observe:how"
-        ],
-        "incomplete_fields": [
-          "stage_duration"
-        ],
-        "observe_only": true
-      },
-      "recommendation": {
-        "id": "rec-ac03ac7c8780",
-        "task_id": "human:adhoc-memo-grok47-comparison-blind-review",
-        "summary": "Open human gate “Rate the grok-4.7 memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.",
-        "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
-        "accept_action": {
-          "kind": "human-task-ack",
-          "payload": {
-            "task_id": "adhoc-memo-grok47-comparison-blind-review",
-            "decision": "ack_observe",
-            "finding_fingerprint": "5e9d47fd06a8004f"
-          }
-        },
-        "discuss_prompt": "Discuss daily recommendation `rec-ac03ac7c8780` (human task `adhoc-memo-grok47-comparison-blind-review`):\nTitle: Rate the grok-4.7 memo comparison calibration sample\nSummary: Open human gate “Rate the grok-4.7 memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ac03ac7c8780` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 27,
-        "options": [
-          {
-            "id": "accept",
-            "label": "Accept → Acknowledge (observe-only)",
-            "action": {
-              "kind": "human-task-ack",
-              "payload": {
-                "task_id": "adhoc-memo-grok47-comparison-blind-review",
-                "decision": "ack_observe",
-                "finding_fingerprint": "5e9d47fd06a8004f"
-              }
-            }
-          },
-          {
-            "id": "defer",
-            "label": "Defer / rewrite runbook expectation",
-            "action": {
-              "kind": "human-task-ack",
-              "payload": {
-                "task_id": "adhoc-memo-grok47-comparison-blind-review",
-                "decision": "defer",
-                "finding_fingerprint": "5e9d47fd06a8004f"
-              }
-            }
-          },
-          {
-            "id": "runbook",
-            "label": "Open runbook",
-            "action": {
-              "kind": "link_only",
-              "payload": {
-                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#grok-47-comparison-l701"
-              }
-            }
-          },
-          {
-            "id": "discuss",
-            "label": "Discuss in Project chat",
-            "action": {
-              "kind": "discuss",
-              "payload": {}
-            }
-          }
-        ]
-      }
-    },
-    {
       "task_ref": "human:adhoc-memo-model-comparison-blind-review",
       "source": "human_tasks",
       "work_class": "ops_gate",
@@ -8926,7 +8756,7 @@
       }
     }
   ],
-  "open_task_count": 51,
+  "open_task_count": 50,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -9797,66 +9627,6 @@
             "kind": "link_only",
             "payload": {
               "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-observe.md#ceiling-review"
-            }
-          }
-        },
-        {
-          "id": "discuss",
-          "label": "Discuss in Project chat",
-          "action": {
-            "kind": "discuss",
-            "payload": {}
-          }
-        }
-      ]
-    },
-    {
-      "id": "rec-ac03ac7c8780",
-      "task_id": "human:adhoc-memo-grok47-comparison-blind-review",
-      "summary": "Open human gate “Rate the grok-4.7 memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.",
-      "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
-      "accept_action": {
-        "kind": "human-task-ack",
-        "payload": {
-          "task_id": "adhoc-memo-grok47-comparison-blind-review",
-          "decision": "ack_observe",
-          "finding_fingerprint": "5e9d47fd06a8004f"
-        }
-      },
-      "discuss_prompt": "Discuss daily recommendation `rec-ac03ac7c8780` (human task `adhoc-memo-grok47-comparison-blind-review`):\nTitle: Rate the grok-4.7 memo comparison calibration sample\nSummary: Open human gate “Rate the grok-4.7 memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ac03ac7c8780` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 27,
-      "options": [
-        {
-          "id": "accept",
-          "label": "Accept → Acknowledge (observe-only)",
-          "action": {
-            "kind": "human-task-ack",
-            "payload": {
-              "task_id": "adhoc-memo-grok47-comparison-blind-review",
-              "decision": "ack_observe",
-              "finding_fingerprint": "5e9d47fd06a8004f"
-            }
-          }
-        },
-        {
-          "id": "defer",
-          "label": "Defer / rewrite runbook expectation",
-          "action": {
-            "kind": "human-task-ack",
-            "payload": {
-              "task_id": "adhoc-memo-grok47-comparison-blind-review",
-              "decision": "defer",
-              "finding_fingerprint": "5e9d47fd06a8004f"
-            }
-          }
-        },
-        {
-          "id": "runbook",
-          "label": "Open runbook",
-          "action": {
-            "kind": "link_only",
-            "payload": {
-              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#grok-47-comparison-l701"
             }
           }
         },
@@ -11805,7 +11575,7 @@
     "market_warnings": 5,
     "gha_failures": 0,
     "human_new_info": 7,
-    "human_unacked": 36,
+    "human_unacked": 35,
     "progress": 0,
     "reconcile": 0,
     "push": 1,
@@ -11822,7 +11592,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=51"
+        "open_tasks=50"
       ]
     },
     "automation.human": {

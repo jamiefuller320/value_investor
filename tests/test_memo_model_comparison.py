@@ -741,6 +741,24 @@ def test_judge_budget_guards(repo: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     assert mmc.due_for_judge(repo) is False
 
 
+def test_raised_judge_cap_reopens_a_cap_stop(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _generate(repo, FakeRunner())
+    judge = FakeJudge()
+    monkeypatch.setattr(mmc, "JUDGE_BUDGET_CAP_USD", 1.0)
+    status = _judge(repo, judge)
+    assert status["budget_stop"]["kind"] == "cap"
+    assert mmc.due_for_judge(repo) is False
+    store = mmc.store_dir(repo)
+    manifest = json.loads((store / "manifest.json").read_text())
+    manifest["judge"]["cap_usd"] = 3.0
+    (store / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert mmc.due_for_judge(repo) is True
+    before = len(judge.calls)
+    status = _judge(repo, judge)
+    assert len(judge.calls) > before
+    assert status["spend"]["cap_usd"] == 3.0
+
+
 def test_judge_refuses_changed_sources(repo: Path, tmp_path: Path) -> None:
     _generate(repo, FakeRunner())
     (tmp_path / "src_sources" / "filings" / "bodies" / "late.txt").write_text("x", encoding="utf-8")
