@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-07T15:36:14.536651+00:00",
+  "generated_at": "2026-12-07T18:37:58.653625+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -70,7 +70,7 @@
       "us_adr_asia"
     ],
     "spare_sprint": {},
-    "equal_support_generated_at": "2026-12-07T15:21:22.124749+00:00"
+    "equal_support_generated_at": "2026-12-07T14:18:33.271262+00:00"
   },
   "markets": [
     {
@@ -995,6 +995,20 @@
               "buy_tier_level_dca_market": 2049.79
             },
             "market": 1042.16
+          },
+          {
+            "date": "2026-12-07",
+            "held": 992.97,
+            "nav": 992.97,
+            "held_stock": 992.97,
+            "cash": 0.0,
+            "positions": 64,
+            "contributed_capital": null,
+            "branches": {
+              "buy_tier_level_dca": 2373.11,
+              "buy_tier_level_dca_market": 2549.79
+            },
+            "market": 1042.16
           }
         ],
         "series": [
@@ -1054,16 +1068,16 @@
               "monthly_deposit": 500.0,
               "kind": "deposit_matched_index"
             },
-            "point_count": 52
+            "point_count": 53
           }
         ],
         "last": {
-          "date": "2026-12-04",
-          "held": 987.22,
+          "date": "2026-12-07",
+          "held": 992.97,
           "market": 1042.16,
-          "nav": 987.22,
+          "nav": 992.97,
           "positions": 64,
-          "excess_pct": -0.052717
+          "excess_pct": -0.0472
         }
       },
       "learning_depth": null,
@@ -7398,7 +7412,7 @@
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
         "timing_signal_present": false,
-        "buy_tier_not_now_count": 0,
+        "buy_tier_not_now_count": 2,
         "hold_near_buy_count": 9,
         "not_buy_tier_count": 31,
         "never_buy_tier_count": 24,
@@ -7407,15 +7421,18 @@
         "exclusion_ready_for_priors": null
       },
       "near_miss": {
-        "buy_tier_not_now_count": 0,
+        "buy_tier_not_now_count": 2,
         "hold_near_buy_count": 9,
         "not_buy_tier_count": 31,
         "never_buy_tier_count": 24,
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "observe_only": true,
         "watch_cut": "buy_not_now + hold_near_buy",
         "census_groups": "not_buy_tier + never_buy_tier",
-        "buy_tier_not_now_sample": [],
+        "buy_tier_not_now_sample": [
+          "HEI.DE",
+          "HEN3.DE"
+        ],
         "hold_near_buy_sample": [
           "SIE.DE",
           "ENR.DE",
@@ -17731,7 +17748,7 @@
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
         "timing_signal_present": false,
-        "buy_tier_not_now_count": 3,
+        "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 125,
         "not_buy_tier_count": 357,
         "never_buy_tier_count": 291,
@@ -17740,19 +17757,15 @@
         "exclusion_ready_for_priors": null
       },
       "near_miss": {
-        "buy_tier_not_now_count": 3,
+        "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 125,
         "not_buy_tier_count": 357,
         "never_buy_tier_count": 291,
-        "timing_signal_present": true,
+        "timing_signal_present": false,
         "observe_only": true,
         "watch_cut": "buy_not_now + hold_near_buy",
         "census_groups": "not_buy_tier + never_buy_tier",
-        "buy_tier_not_now_sample": [
-          "OTIS",
-          "MAS",
-          "PNR"
-        ],
+        "buy_tier_not_now_sample": [],
         "hold_near_buy_sample": [
           "UHS",
           "HCA",
