@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 16 · Updated 2026-12-07T18:18:51.641546+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-07T22:11:40.401711+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -85,3 +85,6 @@ FY2025 filing FCF ~$692m versus TTM ~$1.44bn, Q3 10-Q (filed 4 Nov) and FY2025 s
 No material change versus the prior caution view.
 
 ### 2026-12-07T18:18:51.641546+00:00
+
+
+### 2026-12-07T22:11:40.401711+00:00

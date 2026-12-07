@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 18 · Updated 2026-12-07T18:11:29.750998+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-07T22:02:26.023209+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -95,3 +95,6 @@ No company RNS since the 19 Nov AGM; news since 29 Nov is one third-party Simply
 19 Nov governance overlay (failed special resolution 18, material dissent) is unchanged context.
 
 ### 2026-12-07T18:11:29.750998+00:00
+
+
+### 2026-12-07T22:02:26.023209+00:00

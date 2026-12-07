@@ -1,6 +1,6 @@
 # CK Hutchison Holdings Limited (0001.HK) — Research memo
 
-_Version 29 · Updated 2026-12-07T17:50:15.336748+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-07T21:35:21.138465+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -150,3 +150,6 @@ Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listi
 Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow is still empty, so TTM FCF remains unverified.
 
 ### 2026-12-07T17:50:15.336748+00:00
+
+
+### 2026-12-07T21:35:21.138465+00:00

@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 4 · Updated 2026-12-07T18:03:33.330968+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-07T21:52:16.117857+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -25,3 +25,6 @@ News since the prior refresh is thin (12 Nov Kalkine share-price commentary; gen
 Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity on health models are unchanged.
 
 ### 2026-12-07T18:03:33.330968+00:00
+
+
+### 2026-12-07T21:52:16.117857+00:00

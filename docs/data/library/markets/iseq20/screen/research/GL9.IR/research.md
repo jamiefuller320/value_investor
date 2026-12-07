@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 35 · Updated 2026-12-07T18:01:08.058623+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T21:48:37.050220+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -178,3 +178,6 @@ FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged; Yahoo quarterly cash
 Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.
 
 ### 2026-12-07T18:01:08.058623+00:00
+
+
+### 2026-12-07T21:48:37.050220+00:00

@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 35 · Updated 2026-12-07T18:04:43.489534+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T21:54:05.884852+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -178,3 +178,6 @@ The 03:21 news batch returned no articles since the 00:35 update, so there is no
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical and litigation themes.
 
 ### 2026-12-07T18:04:43.489534+00:00
+
+
+### 2026-12-07T21:54:05.884852+00:00

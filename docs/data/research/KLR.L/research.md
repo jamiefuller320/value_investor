@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 20 · Updated 2026-12-07T18:15:20.549736+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-07T22:09:29.535457+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -105,3 +105,6 @@ News since 2 December is a mis-tagged ASX “KLR” piece and a generic Yahoo qu
 Buy screen is two weeks and stable; RSI ~43 with accumulate timing (improved from neutral).
 
 ### 2026-12-07T18:15:20.549736+00:00
+
+
+### 2026-12-07T22:09:29.535457+00:00

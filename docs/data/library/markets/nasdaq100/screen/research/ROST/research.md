@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 5 · Updated 2026-12-07T18:14:15.914753+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-07T22:07:13.669811+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -30,3 +30,6 @@ Latest interim on file remains the Aug 2026 10-Q; cyclical, competitive, leverag
 No material change.
 
 ### 2026-12-07T18:14:15.914753+00:00
+
+
+### 2026-12-07T22:07:13.669811+00:00

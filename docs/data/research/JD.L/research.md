@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 25 · Updated 2026-12-07T18:08:04.642272+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-07T21:58:27.080625+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -130,3 +130,6 @@ News batch since 03:25 UTC returned no articles; filings index refresh (02:34 UT
 Strong Buy screen (4 weeks; neutral timing); FCF definition/basis overlay unchanged.
 
 ### 2026-12-07T18:08:04.642272+00:00
+
+
+### 2026-12-07T21:58:27.080625+00:00

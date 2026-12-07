@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 2 · Updated 2026-12-07T18:22:36.252567+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-07T22:17:19.237210+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -15,3 +15,6 @@ RiskTags: cyclical, accounting, other
 ## Weekly updates
 
 ### 2026-12-07T18:22:36.252567+00:00
+
+
+### 2026-12-07T22:17:19.237210+00:00

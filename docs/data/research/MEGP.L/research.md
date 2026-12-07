@@ -1,6 +1,6 @@
 # ME Group International plc (MEGP.L) — Research memo
 
-_Version 53 · Updated 2026-12-07T18:08:42.573470+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-07T21:59:25.018182+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -270,3 +270,6 @@ Quantitative screen remains **strong buy** (37 weeks, stable); statutory FCF cov
 H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
 
 ### 2026-12-07T18:08:42.573470+00:00
+
+
+### 2026-12-07T21:59:25.018182+00:00

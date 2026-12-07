@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 36 · Updated 2026-12-07T18:16:17.433602+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-07T22:10:32.806323+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -185,3 +185,6 @@ The 03:36 UTC news batch has **no articles** since then—no new RNS or headline
 Sources refreshed 5 Dec 03:36; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
 
 ### 2026-12-07T18:16:17.433602+00:00
+
+
+### 2026-12-07T22:10:32.806323+00:00

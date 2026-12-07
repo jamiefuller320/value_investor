@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 34 · Updated 2026-12-07T18:07:59.158269+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-07T22:08:41.816079+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -175,3 +175,6 @@ News batch since the 5 Dec 00:41 UTC refresh is empty; no new Jabil-specific hea
 Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.
 
 ### 2026-12-07T18:07:59.158269+00:00
+
+
+### 2026-12-07T22:08:41.816079+00:00

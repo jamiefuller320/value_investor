@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 35 · Updated 2026-12-07T18:16:20.273493+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T22:10:35.929755+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -180,3 +180,6 @@ Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-07T18:16:20.273493+00:00
+
+
+### 2026-12-07T22:10:35.929755+00:00

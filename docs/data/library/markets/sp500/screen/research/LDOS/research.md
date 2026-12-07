@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 34 · Updated 2026-12-07T18:15:24.056187+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-07T22:09:33.181855+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -174,3 +174,6 @@ Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96b
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
 
 ### 2026-12-07T18:15:24.056187+00:00
+
+
+### 2026-12-07T22:09:33.181855+00:00

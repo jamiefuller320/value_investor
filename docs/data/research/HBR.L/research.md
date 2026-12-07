@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 17 · Updated 2026-12-07T18:22:22.149390+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-07T22:17:01.032915+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -90,3 +90,6 @@ Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) v
 Latest substantive indexed items remain 1 Dec repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
 
 ### 2026-12-07T18:22:22.149390+00:00
+
+
+### 2026-12-07T22:17:01.032915+00:00

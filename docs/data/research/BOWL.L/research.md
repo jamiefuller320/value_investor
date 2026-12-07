@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 8 · Updated 2026-12-07T17:53:19.815445+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-07T21:39:25.506653+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -45,3 +45,6 @@ Outlook warns UK like-for-like revenue may decline in H1 FY27; press on the shar
 Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; accounts remain unaudited pending full December reporting.
 
 ### 2026-12-07T17:53:19.815445+00:00
+
+
+### 2026-12-07T21:39:25.506653+00:00

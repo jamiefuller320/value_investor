@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 35 · Updated 2026-12-07T18:10:53.642106+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T22:01:36.929410+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -180,3 +180,6 @@ Filings fetch at ~03:27 UTC shows no RNS after 4 Dec “transaction in own share
 Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
 
 ### 2026-12-07T18:10:53.642106+00:00
+
+
+### 2026-12-07T22:01:36.929410+00:00

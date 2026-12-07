@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 7 · Updated 2026-12-07T18:08:06.903462+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-07T21:58:29.821000+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -40,3 +40,6 @@ Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged
 No material change.
 
 ### 2026-12-07T18:08:06.903462+00:00
+
+
+### 2026-12-07T21:58:29.821000+00:00

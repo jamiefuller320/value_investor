@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 20 · Updated 2026-12-07T18:14:41.524748+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-07T22:07:46.058044+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -105,3 +105,6 @@ Buy screen persists at 20 weeks with 10 models; FCF filing vs screen TTM gap and
 No filing-verified change; earlier unverified Autumn-demand press themes stand.
 
 ### 2026-12-07T18:14:41.524748+00:00
+
+
+### 2026-12-07T22:07:46.058044+00:00

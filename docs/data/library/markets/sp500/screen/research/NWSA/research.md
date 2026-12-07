@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 24 · Updated 2026-12-07T18:11:05.214239+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-07T22:01:51.657354+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -125,3 +125,6 @@ Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and 
 Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-07T18:11:05.214239+00:00
+
+
+### 2026-12-07T22:01:51.657354+00:00

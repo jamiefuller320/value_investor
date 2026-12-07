@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 47 · Updated 2026-12-07T17:55:41.943689+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-07T21:42:34.143442+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -237,3 +237,6 @@ No material change versus the prior update.
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
 
 ### 2026-12-07T17:55:41.943689+00:00
+
+
+### 2026-12-07T21:42:34.143442+00:00

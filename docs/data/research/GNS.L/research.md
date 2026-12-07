@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 19 · Updated 2026-12-07T18:03:17.108922+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-07T21:51:53.253200+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -98,3 +98,6 @@ Supplied filings include no RNS after completion of the £60m share buyback prog
 No material change to FY27 outlook or screen inputs in the supplied sources.
 
 ### 2026-12-07T18:03:17.108922+00:00
+
+
+### 2026-12-07T21:51:53.253200+00:00

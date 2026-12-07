@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 45 · Updated 2026-12-07T17:59:28.595305+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-07T21:45:35.571720+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -228,3 +228,6 @@ Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note is
 No material change; no new indexed filing bodies in the pack.
 
 ### 2026-12-07T17:59:28.595305+00:00
+
+
+### 2026-12-07T21:45:35.571720+00:00

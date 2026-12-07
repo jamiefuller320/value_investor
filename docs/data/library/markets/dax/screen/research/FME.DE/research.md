@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 37 · Updated 2026-12-07T17:58:17.561707+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-07T21:44:18.183830+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -188,3 +188,6 @@ One AktienCheck note (5 Dec) flags a cautious outlook but cites a Berenberg buy 
 Q3 US reimbursement, Fresenius SE versus CEO buying, and broader broker caution persist; Investegate bodies remain Future Metals NL and the annual extract is still empty.
 
 ### 2026-12-07T17:58:17.561707+00:00
+
+
+### 2026-12-07T21:44:18.183830+00:00

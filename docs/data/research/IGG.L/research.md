@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 10 · Updated 2026-12-07T18:04:41.101497+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-07T21:54:02.578460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -55,3 +55,6 @@ News since 29 Nov is a Yahoo Finance UK quote page only; no corroborated new hea
 Buy screen unchanged on filing-backed FCF and yield (14 weeks, neutral timing); statutory vs adjusted EPS divergence warnings persist.
 
 ### 2026-12-07T18:04:41.101497+00:00
+
+
+### 2026-12-07T21:54:02.578460+00:00

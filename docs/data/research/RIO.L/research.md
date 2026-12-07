@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 7 · Updated 2026-12-07T18:14:13.495647+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-07T22:07:08.318686+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -40,3 +40,6 @@ Batch news is secondary only—$144m Resolution Copper spend and copper-demand c
 Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
 
 ### 2026-12-07T18:14:13.495647+00:00
+
+
+### 2026-12-07T22:07:08.318686+00:00

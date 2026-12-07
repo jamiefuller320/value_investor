@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 14 · Updated 2026-12-07T18:00:04.514098+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-07T21:46:28.355214+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -75,3 +75,6 @@ No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CF
 News since 2 Dec is commentary only (precious-metal price moves, silver-miner screens, quote pages); H1 2026 interim remains the latest accounts anchor.
 
 ### 2026-12-07T18:00:04.514098+00:00
+
+
+### 2026-12-07T21:46:28.355214+00:00

@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 39 · Updated 2026-12-07T18:11:46.435515+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-07T22:03:16.003703+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Syndicated 5 Dec commentary only; no RNS after 12 Nov H1—bond refi and top-end FY guidance still modestly confirm strong buy, but FCF, ROE and liquidity optics remain unresolved.
+Rationale: 7 Dec Openway RNS (£84m, 10× EBITDA, cash/facilities) modestly confirms the strong-buy growth/M&A case; screen FCF, ROE and liquidity optics remain unresolved.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -200,3 +200,9 @@ The 5 Dec 03:30 news batch adds one syndicated yfinance cash-flow valuation arti
 Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
 
 ### 2026-12-07T18:11:46.435515+00:00
+
+
+### 2026-12-07T22:03:16.003703+00:00
+7 Dec RNS agrees acquisition of Openway Food Group for c.£84m (10.0× EV/EBITDA), ~£56m revenue; completion expected 8 Dec, funded from cash and committed facilities with contingent consideration.  
+Pro forma net debt/EBITDA expected below 1.0× and adjusted EPS accretive in the first full year per the RNS; international scale step-up after Oct bond redemption and 12 Nov H1 themes.  
+7 Dec 22:02 UTC news batch is empty since the 18:11 refresh; strong-buy screen persists (fifth week); accumulate overlay unchanged pending integration detail and FCF reconciliation.

@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 28 · Updated 2026-12-07T18:23:21.794588+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-07T22:17:26.757022+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -145,3 +145,6 @@ On-file Q3 2026 revenue €8.96bn, quarterly free cash flow €1.43bn and TTM fr
 Strong_buy screen and accumulate overlay stand.
 
 ### 2026-12-07T18:23:21.794588+00:00
+
+
+### 2026-12-07T22:17:26.757022+00:00

@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 19 · Updated 2026-12-07T17:51:49.752161+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-07T21:37:23.703851+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -100,3 +100,6 @@ The news batch since then is empty; the 03:04 UTC filings index pull adds no sub
 Latest capital actions remain the 2 December £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
 
 ### 2026-12-07T17:51:49.752161+00:00
+
+
+### 2026-12-07T21:37:23.703851+00:00

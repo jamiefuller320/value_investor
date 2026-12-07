@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 20 · Updated 2026-12-07T18:07:55.730057+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-07T21:58:20.372603+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -105,3 +105,6 @@ News batch since the 00:40 refresh (03:21 fetch) is empty; no new trading or res
 11 Nov Q3 trading update remains indexed with a body path, but filing text is still absent on disk; ad-softness and FCF/dividend gaps are unchanged.
 
 ### 2026-12-07T18:07:55.730057+00:00
+
+
+### 2026-12-07T21:58:20.372603+00:00

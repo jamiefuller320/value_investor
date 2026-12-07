@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 48 · Updated 2026-12-07T17:50:59.313317+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-07T21:36:08.188621+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -245,3 +245,6 @@ HKEX index refreshed at 03:03 UTC on 5 Dec—2026 Q3 still cites 9M equity-adjus
 Screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
 
 ### 2026-12-07T17:50:59.313317+00:00
+
+
+### 2026-12-07T21:36:08.188621+00:00

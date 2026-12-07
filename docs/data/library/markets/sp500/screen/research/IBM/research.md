@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 35 · Updated 2026-12-07T18:03:36.012326+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-07T21:52:19.912968+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -178,3 +178,6 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 ### 2026-12-07T18:03:36.012326+00:00
+
+
+### 2026-12-07T21:52:19.912968+00:00

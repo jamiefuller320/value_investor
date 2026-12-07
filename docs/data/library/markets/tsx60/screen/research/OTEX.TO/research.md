@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 9 · Updated 2026-12-07T18:11:09.195221+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-07T22:01:58.350298+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -50,3 +50,6 @@ Financials refetched at 03:29 are unchanged: FY26 FCF ~$808m, total debt ~$6.0bn
 The filings index still lists zero issuer bodies; no new issuer-side evidence in the pack.
 
 ### 2026-12-07T18:11:09.195221+00:00
+
+
+### 2026-12-07T22:01:58.350298+00:00

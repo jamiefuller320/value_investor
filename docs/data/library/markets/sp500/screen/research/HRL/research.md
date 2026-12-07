@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 7 · Updated 2026-12-07T18:22:28.368097+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-07T22:17:08.105460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -39,3 +39,6 @@ Coverage also cites tighter analyst fair-value bands (roughly US$23–28), inclu
 No new SEC filings beyond the 3 Dec FY26 10-K.
 
 ### 2026-12-07T18:22:28.368097+00:00
+
+
+### 2026-12-07T22:17:08.105460+00:00
