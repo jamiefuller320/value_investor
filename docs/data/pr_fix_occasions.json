@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:13:26.592497+00:00",
-  "occasion_count": 445,
+  "updated_at": "2026-12-07T00:13:36.053525+00:00",
+  "occasion_count": 447,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8039,7 +8039,45 @@
     },
     {
       "id": "prf-20261206-002",
-      "recorded_at": "2026-12-06T23:55:30.157125+00:00",
+      "recorded_at": "2026-12-06T23:21:17.877350+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "pytest: test_ftse350_pound_caps_cover_priced_names expected 249 computable caps, got 248",
+      "pr_number": 1544,
+      "branch": "cursor/eng-20261206-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "task_id": "eng-20261206-03",
+      "head_sha": "10ee776c93f1eb2abab7db68582aa8ed71b7526a",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (1)"
+      ],
+      "notes": "Shard 1 failed on the feature commit. hunter-fix commit 8557c32 then reverted the FCF overlay. Restoring the overlay and updating the stale pound-cap pin (248/102 on current stored data).",
+      "details": {}
+    },
+    {
+      "id": "prf-20261206-003",
+      "recorded_at": "2026-12-06T23:45:43.397505+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge conflict with origin/main after green CI",
+      "pr_number": 1544,
+      "branch": "cursor/eng-20261206-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "task_id": "eng-20261206-03",
+      "head_sha": "55905b3180a8e0a5683e62952ca800b85f8b3e76",
+      "mergeable_state": "dirty",
+      "failed_check_names": [
+        "merge"
+      ],
+      "notes": "CI on 55905b3180a was green (validate, engineering-path-guard, test 0-3). GitHub then reported mergeable CONFLICTING against main.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-001",
+      "recorded_at": "2026-12-07T00:13:35.952139+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "PR 1543 conflicts with main in daily_focus, human_tasks_board, deferred-ideas, and deferred-review",
@@ -8051,12 +8089,12 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "Resolved before d68b69f. Re-recorded after main used prf-20261206-001 for PR 1545.",
+      "notes": "Resolved before d68b69f. Re-recorded because main used the same daily ids for other PRs.",
       "details": {}
     },
     {
-      "id": "prf-20261206-003",
-      "recorded_at": "2026-12-06T23:55:30.208581+00:00",
+      "id": "prf-20261207-002",
+      "recorded_at": "2026-12-07T00:13:36.004652+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "CI test (1) failed: pound-cap test still expects 249 computable names, the screen now has 248",
@@ -8070,12 +8108,12 @@
       "failed_check_names": [
         "CI / test (1)"
       ],
-      "notes": "Only shard test (1) failed on d68b69f. Main now pins 248. Merging main.",
+      "notes": "Only shard test (1) failed on d68b69f. Main pins 248. Merged main.",
       "details": {}
     },
     {
-      "id": "prf-20261207-001",
-      "recorded_at": "2026-12-07T00:13:26.592497+00:00",
+      "id": "prf-20261207-003",
+      "recorded_at": "2026-12-07T00:13:36.053525+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "PR 1543 cannot merge: pr_fix_occasions.json conflicts with main",
@@ -8087,7 +8125,7 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "CI on 3bac42f6d6d was green (validate, path guard, test shards 0-3). Main moved during the suite. Only the fix-occasion log conflicts.",
+      "notes": "CI on 3bac42f6d6d was green. Main moved during the suite. Only the fix-occasion log conflicts.",
       "details": {}
     }
   ],
@@ -8338,11 +8376,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 235
+        "count": 236
       },
       {
         "kind": "merge_conflict",
-        "count": 209
+        "count": 210
       },
       {
         "kind": "ci_and_merge",
@@ -8352,7 +8390,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 439
+        "count": 441
       },
       {
         "source": "traffic_controller",
