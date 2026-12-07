@@ -36920,5 +36920,383 @@
         }
       ]
     }
+  },
+  {
+    "schema_version": 2,
+    "logged_at": "2026-12-07T14:18:19.301802+00:00",
+    "track_id": "buy_tier_level",
+    "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
+    "strategy_mode": "automated",
+    "screen_source": {
+      "path": "docs/data/paper_automation/markets/ftse_mib/screen_latest.json",
+      "run_at": "2026-12-06T06:24:41.689653+00:00",
+      "generated_at": "2026-12-07T14:18:19.228591+00:00"
+    },
+    "knob_epoch_started_at": null,
+    "gate": {
+      "local_time": "2026-12-07T14:18:19.244238+00:00",
+      "trading_day": true,
+      "after_settle": true,
+      "market_open_at": "2026-12-07T08:00:00+00:00",
+      "settle_at": "2026-12-07T09:15:00+00:00",
+      "can_act": true,
+      "reason": "ok"
+    },
+    "acted": true,
+    "note": "Rebalanced after open settle (0 trade(s)).",
+    "selection": {
+      "skip_timing_wait": true,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "use_adjusted_signal": false,
+      "require_research_accumulate": false,
+      "use_momentum_grace": false,
+      "use_graduated_allocation": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "min_rebalance_notional_gbp": 10.0,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false
+    },
+    "max_positions": 120,
+    "trade_cost_pct": 0.0018,
+    "candidates": [
+      {
+        "ticker": "MONC.MI",
+        "name": "Moncler S.p.A.",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.648,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 39.54,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ENI.MI",
+        "name": "Eni S.p.A.",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.7917000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Energy",
+        "price": 24.79,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BZU.MI",
+        "name": "Buzzi S.p.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4346,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 45.09,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "IG.MI",
+        "name": "Italgas S.p.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4947,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Utilities",
+        "price": 9.332,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "screen_buy_tier": [
+      {
+        "ticker": "MONC.MI",
+        "name": "Moncler S.p.A.",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.648,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 39.54,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ENI.MI",
+        "name": "Eni S.p.A.",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.7917000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Energy",
+        "price": 24.79,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BZU.MI",
+        "name": "Buzzi S.p.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4346,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 45.09,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "IG.MI",
+        "name": "Italgas S.p.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4947,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Utilities",
+        "price": 9.332,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "gate_excluded": [],
+    "plan": {
+      "rules": [
+        "Universe: only strong_buy / buy names from the latest screen.",
+        "Timing filter: names with timing_signal=wait are excluded from new buys.",
+        "Conviction floor: min_conviction=0.00.",
+        "Sector cap: disabled.",
+        "Ranking: highest conviction_score first, keep at most 120 names.",
+        "Sizing: equal-weight sleeves of current NAV after exits; buys limited by remaining cash.",
+        "Costs: buy 0.18% / sell 0.18% (legacy symmetric slot 0.18%).",
+        "Hold buffer: full exit only after 2 consecutive rebalance(s) outside the target set.",
+        "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
+        "Dust guard: skip trim/top-up adjustments below \u00a310."
+      ],
+      "nav": 1101.15,
+      "cash": 0.0,
+      "max_positions": 120,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "skip_timing_wait": true,
+      "use_momentum_grace": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false,
+      "min_rebalance_notional_gbp": 10.0,
+      "target_sleeve_value": 275.29,
+      "targets": [
+        {
+          "ticker": "ENI.MI",
+          "name": "Eni S.p.A.",
+          "signal": "strong_buy",
+          "conviction_score": 0.7917000000000001,
+          "price": 24.79
+        },
+        {
+          "ticker": "MONC.MI",
+          "name": "Moncler S.p.A.",
+          "signal": "strong_buy",
+          "conviction_score": 0.648,
+          "price": 39.54
+        },
+        {
+          "ticker": "IG.MI",
+          "name": "Italgas S.p.A.",
+          "signal": "buy",
+          "conviction_score": 0.4947,
+          "price": 9.332
+        },
+        {
+          "ticker": "BZU.MI",
+          "name": "Buzzi S.p.A.",
+          "signal": "buy",
+          "conviction_score": 0.4346,
+          "price": 45.09
+        }
+      ],
+      "anticipated_exits": [],
+      "anticipated_grace_holds": [],
+      "anticipated_trims": [],
+      "anticipated_buys": [],
+      "anticipated_holds": [
+        {
+          "action": "hold",
+          "ticker": "ENI.MI",
+          "name": "Eni S.p.A.",
+          "reason": "Already near equal-weight target",
+          "value": 275.29,
+          "target_value": 275.29,
+          "conviction_score": 0.7917000000000001,
+          "signal": "strong_buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "MONC.MI",
+          "name": "Moncler S.p.A.",
+          "reason": "Already near equal-weight target",
+          "value": 275.28,
+          "target_value": 275.29,
+          "conviction_score": 0.648,
+          "signal": "strong_buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "IG.MI",
+          "name": "Italgas S.p.A.",
+          "reason": "Already near equal-weight target",
+          "value": 275.29,
+          "target_value": 275.29,
+          "conviction_score": 0.4947,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "BZU.MI",
+          "name": "Buzzi S.p.A.",
+          "reason": "Already near equal-weight target",
+          "value": 275.29,
+          "target_value": 275.29,
+          "conviction_score": 0.4346,
+          "signal": "buy"
+        }
+      ],
+      "skipped": [],
+      "waitlisted": [],
+      "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 4 near-target holding(s)."
+    },
+    "trades": [],
+    "nav_before": 1101.15,
+    "cash_before": 0.0,
+    "contributed_capital_before": 1000.0,
+    "holdings_before": [
+      {
+        "ticker": "ENI.MI",
+        "shares": 11.104965,
+        "avg_cost": 25.2328,
+        "sector": "Energy",
+        "name": "Eni S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "BZU.MI",
+        "shares": 6.105281,
+        "avg_cost": 41.864,
+        "sector": "Basic Materials",
+        "name": "Buzzi S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "MONC.MI",
+        "shares": 6.962051,
+        "avg_cost": 41.7175,
+        "sector": "Consumer Cyclical",
+        "name": "Moncler S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "IG.MI",
+        "shares": 29.499909,
+        "avg_cost": 9.1257,
+        "sector": "Utilities",
+        "name": "Italgas S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_before": {
+      "exit_streak": {},
+      "reentry_cooldown": {
+        "LTMC.MI": 1
+      }
+    },
+    "nav_after": 1101.15,
+    "cash_after": 0.0,
+    "holdings_after": [
+      {
+        "ticker": "ENI.MI",
+        "shares": 11.104965,
+        "avg_cost": 25.2328,
+        "sector": "Energy",
+        "name": "Eni S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "BZU.MI",
+        "shares": 6.105281,
+        "avg_cost": 41.864,
+        "sector": "Basic Materials",
+        "name": "Buzzi S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "MONC.MI",
+        "shares": 6.962051,
+        "avg_cost": 41.7175,
+        "sector": "Consumer Cyclical",
+        "name": "Moncler S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "IG.MI",
+        "shares": 29.499909,
+        "avg_cost": 9.1257,
+        "sector": "Utilities",
+        "name": "Italgas S.p.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_after": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "llm_agree_veto_shadow": {
+      "observe_only": true,
+      "influences_live": false,
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
+      "verdict_counts": {
+        "agree": 0,
+        "veto": 0,
+        "abstain": 0
+      },
+      "cards": []
+    }
   }
 ]

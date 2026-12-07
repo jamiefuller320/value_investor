@@ -1,30 +1,29 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-06T07:13:15.826201+00:00",
+    "local_time": "2026-12-07T14:18:20.142757+00:00",
     "trading_day": true,
-    "after_settle": false,
-    "market_open_at": "2026-12-06T08:00:00+00:00",
-    "settle_at": "2026-12-06T09:15:00+00:00",
-    "can_act": false,
-    "reason": "before market open"
+    "after_settle": true,
+    "market_open_at": "2026-12-07T08:00:00+00:00",
+    "settle_at": "2026-12-07T09:15:00+00:00",
+    "can_act": true,
+    "reason": "ok"
   },
   "trades": [
     {
-      "id": "74a93639-6682-4d13-b09a-875cd52e0cea",
+      "id": "d9c645fd-715a-4fcc-bb88-e6b4a60a1fa8",
       "fund_id": "af324a71-e4f3-4ff7-b2ad-98db75dee080",
-      "acted_at": "2026-12-06T07:13:15.826201+00:00",
-      "ticker": "ASML.AS",
-      "side": "sell",
+      "acted_at": "2026-12-07T14:18:20.142757+00:00",
+      "ticker": "AD.AS",
+      "side": "buy",
       "sizing_mode": "cash",
-      "shares": 0.009674,
-      "price": 1235.0,
-      "gross": 11.95,
+      "shares": 0.333777,
+      "price": 35.68,
+      "gross": 11.91,
       "cost": 0.02,
-      "net_cash": 11.93,
-      "note": "Automated trim",
-      "name": "ASML Holding N.V.",
-      "avg_cost_at_exit": 1328.6355
+      "net_cash": -11.93,
+      "note": "Automated buy",
+      "name": "Koninklijke Ahold Delhaize N.V."
     }
   ],
   "plan": {
@@ -40,8 +39,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1106.87,
-    "cash": 11.93,
+    "nav": 1106.86,
+    "cash": -0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -53,7 +52,7 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 122.99,
+    "target_sleeve_value": 122.98,
     "targets": [
       {
         "ticker": "AD.AS",
@@ -122,19 +121,7 @@
     "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
-      {
-        "action": "buy",
-        "ticker": "AD.AS",
-        "name": "Koninklijke Ahold Delhaize N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 11.93,
-        "price": 35.68,
-        "target_value": 122.99,
-        "conviction_score": 0.8917,
-        "signal": "strong_buy"
-      }
-    ],
+    "anticipated_buys": [],
     "anticipated_holds": [
       {
         "action": "hold",
@@ -142,7 +129,7 @@
         "name": "ASML Holding N.V.",
         "reason": "Already near equal-weight target",
         "value": 122.97,
-        "target_value": 122.99,
+        "target_value": 122.98,
         "conviction_score": 0.5563,
         "signal": "buy"
       },
@@ -152,17 +139,25 @@
         "name": "Koninklijke KPN N.V.",
         "reason": "Already near equal-weight target",
         "value": 123.31,
-        "target_value": 122.99,
+        "target_value": 122.98,
         "conviction_score": 0.5317000000000001,
         "signal": "buy"
       }
     ],
     "skipped": [
       {
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "reason": "Insufficient cash after higher-conviction fills",
+        "target_value": 122.98,
+        "conviction_score": 0.8917,
+        "signal": "strong_buy"
+      },
+      {
         "ticker": "RAND.AS",
         "name": "Randstad N.V.",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 122.99,
+        "target_value": 122.98,
         "conviction_score": 0.6333,
         "signal": "buy"
       },
@@ -170,7 +165,7 @@
         "ticker": "PRX.AS",
         "name": "Prosus N.V.",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 122.99,
+        "target_value": 122.98,
         "conviction_score": 0.561935,
         "signal": "buy"
       },
@@ -178,13 +173,13 @@
         "ticker": "ADYEN.AS",
         "name": "Adyen N.V.",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 122.99,
+        "target_value": 122.98,
         "conviction_score": 0.39499999999999996,
         "signal": "buy"
       }
     ],
     "waitlisted": [],
-    "summary": "Next rebalance would target 9 equal-weight sleeve(s); deploy cash into 1 buy(s); leave 2 near-target holding(s)."
+    "summary": "Next rebalance would target 9 equal-weight sleeve(s); leave 2 near-target holding(s)."
   },
   "alerts": [
     {
@@ -302,7 +297,7 @@
       "id": "af324a71-e4f3-4ff7-b2ad-98db75dee080",
       "created_at": "2026-09-29T15:06:07.496770+00:00"
     },
-    "cash": 11.93,
+    "cash": -0.0,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -396,8 +391,8 @@
       },
       "AD.AS": {
         "ticker": "AD.AS",
-        "shares": 3.076621,
-        "avg_cost": 35.9798,
+        "shares": 3.410398,
+        "avg_cost": 35.9505,
         "name": "Koninklijke Ahold Delhaize N.V.",
         "sector": "Consumer Defensive",
         "currency": "EUR",
@@ -2608,6 +2603,21 @@
         "note": "Automated trim",
         "name": "ASML Holding N.V.",
         "avg_cost_at_exit": 1328.6355
+      },
+      {
+        "id": "d9c645fd-715a-4fcc-bb88-e6b4a60a1fa8",
+        "fund_id": "af324a71-e4f3-4ff7-b2ad-98db75dee080",
+        "acted_at": "2026-12-07T14:18:20.142757+00:00",
+        "ticker": "AD.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.333777,
+        "price": 35.68,
+        "gross": 11.91,
+        "cost": 0.02,
+        "net_cash": -11.93,
+        "note": "Automated buy",
+        "name": "Koninklijke Ahold Delhaize N.V."
       }
     ],
     "equity_curve": [
@@ -3654,9 +3664,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-07T14:18:20.142757+00:00",
+        "portfolio_value": 925.86,
+        "cash": -0.0,
+        "contributed_capital": 1000.0,
+        "positions": 9,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83648
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-06T07:13:15.826201+00:00",
+    "last_mark_at": "2026-12-07T14:18:20.142757+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -3669,7 +3696,7 @@
     "schema_version": 2,
     "market_id": "aex",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:13:15.852704+00:00",
+    "generated_at": "2026-12-07T14:18:20.167493+00:00",
     "observe_only": true,
     "open_count": 18,
     "closed_count": 0,
@@ -3743,12 +3770,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 1
+    "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:13:15.854951+00:00",
+    "generated_at": "2026-12-07T14:18:20.169510+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3845,7 +3872,7 @@
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 1
+      "swap_rotations": 0
     }
   },
   "hypothesis_integrity": {
@@ -3853,8 +3880,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-06T07:13:15.858809+00:00",
-    "as_of": "2026-12-06T07:13:15.826201+00:00",
+    "updated_at": "2026-12-07T14:18:20.173081+00:00",
+    "as_of": "2026-12-07T14:18:20.142757+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3878,7 +3905,7 @@
       "holding_count": 9,
       "loser_count": 3,
       "loser_share": 0.3333,
-      "loser_nav_share": 0.3356,
+      "loser_nav_share": 0.332,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -4069,9 +4096,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0083,
+        "unrealized_pct": -0.0075,
         "mark": 35.68,
-        "avg_cost": 35.9798,
+        "avg_cost": 35.9505,
         "signal": "strong_buy",
         "timing_signal": "neutral",
         "conviction_score": 0.8917,
@@ -4272,7 +4299,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:13:15.863413+00:00",
+    "generated_at": "2026-12-07T14:18:20.177516+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -4346,15 +4373,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-06T07:13:15.873865+00:00",
-    "open_count": 5,
-    "closed_count": 22,
+    "generated_at": "2026-12-07T14:18:20.188417+00:00",
+    "open_count": 2,
+    "closed_count": 25,
     "scored_count": 12,
-    "scored_count_all": 22,
-    "recommit_scored_count": 10,
+    "scored_count_all": 25,
+    "recommit_scored_count": 13,
     "entry_kind_counts": {
       "first_entry": 12,
-      "recommit": 10
+      "recommit": 13
     },
     "any_de_risk_count": 8,
     "winning_cadence_counts": {
@@ -4404,17 +4431,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 12,
-      "recommit_scored": 10
+      "recommit_scored": 13
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
     "ingested_this_pass": 0,
     "marked_this_pass": 5,
-    "closed_this_pass": 0
+    "closed_this_pass": 3
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:13:15.826201+00:00",
+    "generated_at": "2026-12-07T14:18:20.142757+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -4471,24 +4498,29 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-06T07:13:15.826201+00:00",
+    "generated_at": "2026-12-07T14:18:20.142757+00:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "llm",
-    "judge_spec_id": "llm.v1",
-    "parent_spec_id": "heuristic.v1",
+    "judge_backend": "evidence_heuristic",
+    "judge_spec_id": "heuristic.v1",
+    "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 3,
-    "card_count": 3,
+    "proposal_count": 5,
+    "card_count": 5,
     "verdict_counts": {
-      "agree": 3,
+      "agree": 5,
       "veto": 0,
       "abstain": 0
     },
     "by_algo_action": {
       "rebuy_skip": {
-        "agree": 3,
+        "agree": 4,
+        "veto": 0,
+        "abstain": 0
+      },
+      "buy": {
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       }
@@ -4496,15 +4528,108 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "algo_action": "rebuy_skip",
+        "algo_reason": "Insufficient cash after higher-conviction fills",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Insufficient cash after higher-conviction fills"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 1
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 1
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.8917
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-07T14:18:20.142757+00:00",
+        "proposal_id": "buy_tier_level:AD.AS:rebuy_skip:2026-12-07T14:18:20.142757+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
+      },
+      {
         "ticker": "RAND.AS",
         "name": "Randstad N.V.",
         "algo_action": "rebuy_skip",
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason cites insufficient cash after higher-conviction fills, an explicit rebuy block rather than a thesis exit.",
-          "still_buyish is true with screen_signal buy and rank_drop 0 versus entry_rank 3, so skipping rebuy avoids churn while conviction ordering is unchanged.",
-          "conviction_rank 3 keeps the name in a high-priority bucket; deferring rebuy under cash priority is consistent with low-churn hold semantics."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -4537,19 +4662,43 @@
             "value": 0
           },
           {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "neutral"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.6333
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T07:13:15.826201+00:00",
-        "proposal_id": "buy_tier_level:RAND.AS:rebuy_skip:2026-12-06T07:13:15.826201+00:00",
+        "logged_at": "2026-12-07T14:18:20.142757+00:00",
+        "proposal_id": "buy_tier_level:RAND.AS:rebuy_skip:2026-12-07T14:18:20.142757+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -4564,18 +4713,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "PRX.AS",
@@ -4584,9 +4724,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason cites insufficient cash after higher-conviction fills as the blocking constraint.",
-          "still_buyish is false with effective screen_signal hold and research_verdict caution, so skipping rebuy aligns with leaving the buy cohort rather than forcing adds.",
-          "rank_drop 0 with unchanged entry_rank and conviction_rank 6 does not show a hold-gate rank deterioration that would argue for a discretionary rebuy override."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -4625,9 +4763,21 @@
             "value": "caution"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.561935
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
             "value": false
           },
           {
@@ -4637,13 +4787,13 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T07:13:15.826201+00:00",
-        "proposal_id": "buy_tier_level:PRX.AS:rebuy_skip:2026-12-06T07:13:15.826201+00:00",
+        "logged_at": "2026-12-07T14:18:20.142757+00:00",
+        "proposal_id": "buy_tier_level:PRX.AS:rebuy_skip:2026-12-07T14:18:20.142757+00:00",
         "meta": {
           "still_buyish": false,
           "rank_drop": 0,
@@ -4658,18 +4808,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "ADYEN.AS",
@@ -4678,9 +4819,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason cites insufficient cash after higher-conviction fills; rebuy_skip is operational, not a sell or leave-cohort call.",
-          "still_buyish is true with screen_signal buy, research_verdict accumulate, and rank_drop 0 at conviction_rank 9 versus entry_rank 9.",
-          "No evidence of decisive leave-buy-cohort; overlay_bound is true and fcf_basis_overlay is false, supporting agree with cash-prioritized skip over veto."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -4719,6 +4858,12 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.39499999999999996
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
@@ -4737,13 +4882,13 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-06T07:13:15.826201+00:00",
-        "proposal_id": "buy_tier_level:ADYEN.AS:rebuy_skip:2026-12-06T07:13:15.826201+00:00",
+        "logged_at": "2026-12-07T14:18:20.142757+00:00",
+        "proposal_id": "buy_tier_level:ADYEN.AS:rebuy_skip:2026-12-07T14:18:20.142757+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -4758,46 +4903,131 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
+      },
+      {
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Buy into buyish target set \u2014 agree with algo selection."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 1
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 1
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.8917
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-07T14:18:20.142757+00:00",
+        "proposal_id": "buy_tier_level:AD.AS:buy:2026-12-07T14:18:20.142757+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
-    "llm_judge": {
-      "attempted": true,
-      "ok": true,
-      "fallback": null,
-      "llm_card_count": 3
-    },
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-06T07:13:15.826201+00:00",
+      "generated_at": "2026-12-07T14:18:20.142757+00:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "llm",
-      "judge_spec_id": "llm.v1",
-      "parent_spec_id": "heuristic.v1",
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 3,
+      "card_count": 5,
       "verdict_counts": {
-        "agree": 3,
+        "agree": 5,
         "veto": 0,
         "abstain": 0
       },
       "by_algo_action": {
         "rebuy_skip": {
-          "agree": 3,
+          "agree": 4,
+          "veto": 0,
+          "abstain": 0
+        },
+        "buy": {
+          "agree": 1,
           "veto": 0,
           "abstain": 0
         }
@@ -4814,10 +5044,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-06T07:13:20.355018+00:00",
+  "generated_at": "2026-12-07T14:18:20.203641+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,
