@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-07",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-07T07:53:28.649453Z",
+  "generated_at": "2026-12-07T12:00:34.000071Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -237,7 +237,7 @@
     "engineering_open": [
       {
         "id": "eng-20261206-04",
-        "status": "open",
+        "status": "parked",
         "title": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se"
       },
       {
@@ -246,7 +246,7 @@
         "title": "Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak"
       }
     ],
-    "queue_health_headline": "Agent lane active.",
+    "queue_health_headline": "Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation",
     "post_run_clearance": {
       "evaluated_at": "2026-12-06T10:38:01.460428+00:00",
       "trigger": "analysis_review_follow_up",
@@ -330,12 +330,12 @@
           ]
         }
       ],
-      "generated_at": "2026-12-07T07:50:53.224248+00:00"
+      "generated_at": "2026-12-07T11:57:47.200594+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-07T07:48:27.013509+00:00",
+      "generated_at": "2026-12-07T11:55:21.786623+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -358,7 +358,7 @@
       {
         "id": "eng",
         "label": "Eng queue",
-        "value": "open:eng-20261206-04, parked:eng-20261206-06"
+        "value": "parked:eng-20261206-04, parked:eng-20261206-06"
       },
       {
         "id": "post_run",
@@ -424,21 +424,6 @@
         "href": "#automation/human",
         "doc_path": "docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
         "leverage": "Human judgment on existing gate — not a new strand"
-      },
-      {
-        "id": "push:eng:eng-20261206-04",
-        "lane": "push",
-        "priority": 3,
-        "title": "Confirm eng open still P1-aligned: eng-20261206-04",
-        "why_now": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-        "cite": {
-          "kind": "engineering_task",
-          "ref": "eng-20261206-04",
-          "status": "open"
-        },
-        "checklist_task_id": "",
-        "href": "#automation/queue",
-        "leverage": "Clash-aware eng head — cancel/merge/unpark; no spray"
       }
     ],
     "mapped_warns_open": [
@@ -528,7 +513,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -651,7 +636,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -774,7 +759,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -864,55 +849,55 @@
       }
     },
     {
-      "task_ref": "human:weekday-engineering-parked-backlog-clear",
-      "source": "human_tasks",
-      "work_class": "ops_gate",
-      "task_family": "weekday-engineering-parked-backlog-clear",
-      "priority": 13,
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
-      "sort_bucket": "new_info",
+      "task_ref": "gha:workflow-ci-failures",
+      "source": "gha_failure_triage",
+      "work_class": "surface",
+      "task_family": "workflow-ci-failures",
+      "priority": 8,
+      "title": "Workflow/CI failures needing a proposed fix",
+      "summary": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
+      "sort_bucket": "gha_triage",
       "closeable": true,
-      "close_action": "human-task-ack",
+      "close_action": "daily-focus-ack",
       "close_payload": {
-        "task_id": "weekday-engineering-parked-backlog-clear",
-        "decision": "ack_observe",
-        "finding_fingerprint": "48e5d69e63ab348a"
+        "focus_id": "gha:workflow-ci-failures",
+        "decision": "accept"
       },
-      "href": "#automation/human",
-      "recommendation_id": "rec-0af13df33dd9",
+      "href": "#automation/daily",
+      "recommendation_id": "rec-e3f0668a22fa",
       "status": {
-        "state": "ready",
-        "label": "Proposed",
+        "state": "waiting",
+        "label": "Discuss or observe-ack this failure bundle",
         "next_steps": [
-          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
+          "Review proposed solutions in the card",
+          "Discuss if the fix is unclear"
         ],
         "waiting_on": [
           {
-            "kind": "external",
-            "ref": null,
-            "detail": "operator Acknowledge (observe-only) or Discuss"
+            "kind": "human",
+            "ref": "gha-triage",
+            "detail": "one Daily-hub bundle until acked for local_date"
           }
         ],
-        "ready": true,
-        "ready_reason": "proposal present · no blockers",
-        "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "ready": false,
+        "ready_reason": null,
+        "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
-          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 1 attention-parked eng tasks",
-          "stage_label": "ops_gate:new_info",
-          "stage_state": "ready",
+          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (1 type(s): unmatched:ingest-loop.yml). Not on the ci-fix allowlist.",
+          "stage_label": "gha:triage_bundle",
+          "stage_state": "waiting",
           "stage_since": null,
           "days_in_stage": null,
           "stage_duration": "duration unknown",
-          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
-          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+          "waiting_for": "one Daily-hub bundle until acked for local_date",
+          "how_achieved": "Review proposed solutions in the card",
           "provenance": [
+            "status:waiting_on",
+            "status:next_steps",
             "observe:where",
-            "observe:stage_label",
-            "observe:waiting_for",
-            "observe:how"
+            "observe:stage_label"
           ],
           "incomplete_fields": [
             "stage_duration"
@@ -920,69 +905,39 @@
           "observe_only": true
         }
       },
-      "human_task": {
-        "id": "weekday-engineering-parked-backlog-clear",
-        "sort_bucket": "new_info",
-        "analysis": {
-          "headline": "1 attention-parked eng tasks",
-          "updated_at": "2026-12-07T07:51:16.382589+00:00",
-          "fingerprint": "48e5d69e63ab348a",
-          "bullets": [
-            "Parked tasks: 1 (attention ~1)",
-            "Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00",
-            "Traffic pause active: False",
-            "eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak"
-          ],
-          "source_keys": [
-            "engineering_tasks"
-          ],
-          "ack_sufficient": false,
-          "auto_ackable": false,
-          "ack_reason": "attention_parked_remaining"
-        },
-        "ack": {
-          "acked": true,
-          "stale": true,
-          "acked_at": "2026-12-06T02:42:01.613686+00:00",
-          "decision": "ack_observe",
-          "finding_fingerprint": "c0c3ee56f97eb146"
-        },
-        "approval_gate": false,
-        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-        "cadence": "weekday"
-      },
       "closed": false,
-      "review_detail": {
-        "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-07T07:51:16.382589+00:00",
-        "fingerprint": "48e5d69e63ab348a",
-        "bullets": [
-          "Parked tasks: 1 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00",
-          "Traffic pause active: False",
-          "eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak"
+      "prefer_discuss": true,
+      "gha_failure": {
+        "local_date": "2026-12-07",
+        "failure_count": 1,
+        "kinds": [
+          "unmatched:ingest-loop.yml"
         ],
-        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-        "cadence": "weekday",
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "observe_only": true
+        "failures": [
+          {
+            "kind": "unmatched:ingest-loop.yml",
+            "workflow": "ingest-loop.yml",
+            "run_id": "47769003389",
+            "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/47769003389",
+            "proposed_solution": "Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
+            "first_seen_at": "2026-12-07T08:08:45.190361Z"
+          }
+        ]
       },
       "assessment": {
-        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 1 attention-parked eng tasks",
-        "stage_label": "ops_gate:new_info",
-        "stage_state": "ready",
+        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (1 type(s): unmatched:ingest-loop.yml). Not on the ci-fix allowlist.",
+        "stage_label": "gha:triage_bundle",
+        "stage_state": "waiting",
         "stage_since": null,
         "days_in_stage": null,
         "stage_duration": "duration unknown",
-        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
-        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+        "waiting_for": "one Daily-hub bundle until acked for local_date",
+        "how_achieved": "Review proposed solutions in the card",
         "provenance": [
+          "status:waiting_on",
+          "status:next_steps",
           "observe:where",
-          "observe:stage_label",
-          "observe:waiting_for",
-          "observe:how"
+          "observe:stage_label"
         ],
         "incomplete_fields": [
           "stage_duration"
@@ -990,64 +945,26 @@
         "observe_only": true
       },
       "recommendation": {
-        "id": "rec-0af13df33dd9",
-        "task_id": "human:weekday-engineering-parked-backlog-clear",
-        "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00; Traffic pause active: False; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+        "id": "rec-e3f0668a22fa",
+        "task_id": "gha:workflow-ci-failures",
+        "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
+        "rationale": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
         "accept_action": {
-          "kind": "human-task-ack",
+          "kind": "focus-ack",
           "payload": {
-            "task_id": "weekday-engineering-parked-backlog-clear",
-            "decision": "ack_observe",
-            "finding_fingerprint": "48e5d69e63ab348a"
+            "focus_id": "gha:workflow-ci-failures",
+            "decision": "accept"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-0af13df33dd9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00; Traffic pause active: False; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00\n- Traffic pause active: False\n- eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-0af13df33dd9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 13,
+        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+        "priority": 8,
         "options": [
-          {
-            "id": "accept",
-            "label": "Accept → Acknowledge (observe-only)",
-            "action": {
-              "kind": "human-task-ack",
-              "payload": {
-                "task_id": "weekday-engineering-parked-backlog-clear",
-                "decision": "ack_observe",
-                "finding_fingerprint": "48e5d69e63ab348a"
-              }
-            }
-          },
-          {
-            "id": "defer",
-            "label": "Defer / rewrite runbook expectation",
-            "action": {
-              "kind": "human-task-ack",
-              "payload": {
-                "task_id": "weekday-engineering-parked-backlog-clear",
-                "decision": "defer",
-                "finding_fingerprint": "48e5d69e63ab348a"
-              }
-            }
-          },
-          {
-            "id": "runbook",
-            "label": "Open runbook",
-            "action": {
-              "kind": "link_only",
-              "payload": {
-                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing"
-              }
-            }
-          },
-          {
-            "id": "discuss",
-            "label": "Discuss in Project chat",
-            "action": {
-              "kind": "discuss",
-              "payload": {}
-            }
-          }
-        ]
+          "Accept — observe-ack this bundle for today (does not patch CI)",
+          "Discuss — proposed solution looks wrong or needs a signature",
+          "Do not open a second Daily-hub rec for the same local date"
+        ],
+        "work_class": "surface",
+        "task_family": "workflow-ci-failures"
       }
     },
     {
@@ -1055,7 +972,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "sunday-assessment-scoreboard",
-      "priority": 14,
+      "priority": 13,
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
       "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records, knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
       "sort_bucket": "new_info",
@@ -1084,7 +1001,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1112,7 +1029,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-07T07:50:53.193802+00:00",
+          "updated_at": "2026-12-07T11:57:47.179657+00:00",
           "fingerprint": "653b9f9ca8ea3ac7",
           "bullets": [
             "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1141,7 +1058,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-07T07:50:53.193802+00:00",
+        "updated_at": "2026-12-07T11:57:47.179657+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1193,7 +1110,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f278fa3e5852` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-1.0457, 0.3712] · excess at 3% stress -0.1272; vs control buy_tier_matched30_fair: difference 0.0126 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-1.0457, 0.3712] · excess at 3% stress -0.1272\n- vs control buy_tier_matched30_fair: difference 0.0126 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0416 over 22 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-f278fa3e5852` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 14,
+        "priority": 13,
         "options": [
           {
             "id": "accept",
@@ -1253,6 +1170,195 @@
       }
     },
     {
+      "task_ref": "human:weekday-engineering-parked-backlog-clear",
+      "source": "human_tasks",
+      "work_class": "ops_gate",
+      "task_family": "weekday-engineering-parked-backlog-clear",
+      "priority": 14,
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "sort_bucket": "new_info",
+      "closeable": true,
+      "close_action": "human-task-ack",
+      "close_payload": {
+        "task_id": "weekday-engineering-parked-backlog-clear",
+        "decision": "ack_observe",
+        "finding_fingerprint": "073641ae55d13dc8"
+      },
+      "href": "#automation/human",
+      "recommendation_id": "rec-19ca637f9abb",
+      "status": {
+        "state": "ready",
+        "label": "Proposed",
+        "next_steps": [
+          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
+        ],
+        "waiting_on": [
+          {
+            "kind": "external",
+            "ref": null,
+            "detail": "operator Acknowledge (observe-only) or Discuss"
+          }
+        ],
+        "ready": true,
+        "ready_reason": "proposal present · no blockers",
+        "blocked_reason": null,
+        "updated_at": "2026-12-07T12:00:34.000071Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 1 attention-parked eng tasks",
+          "stage_label": "ops_gate:new_info",
+          "stage_state": "ready",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+          "provenance": [
+            "observe:where",
+            "observe:stage_label",
+            "observe:waiting_for",
+            "observe:how"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "human_task": {
+        "id": "weekday-engineering-parked-backlog-clear",
+        "sort_bucket": "new_info",
+        "analysis": {
+          "headline": "1 attention-parked eng tasks",
+          "updated_at": "2026-12-07T11:54:47.206285+00:00",
+          "fingerprint": "073641ae55d13dc8",
+          "bullets": [
+            "Parked tasks: 2 (attention ~1)",
+            "Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00",
+            "Traffic pause active: True",
+            "eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+            "eng-20261206-04: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se"
+          ],
+          "source_keys": [
+            "engineering_tasks"
+          ],
+          "ack_sufficient": false,
+          "auto_ackable": false,
+          "ack_reason": "attention_parked_remaining"
+        },
+        "ack": {
+          "acked": true,
+          "stale": true,
+          "acked_at": "2026-12-06T02:42:01.613686+00:00",
+          "decision": "ack_observe",
+          "finding_fingerprint": "c0c3ee56f97eb146"
+        },
+        "approval_gate": false,
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+        "cadence": "weekday"
+      },
+      "closed": false,
+      "review_detail": {
+        "headline": "1 attention-parked eng tasks",
+        "updated_at": "2026-12-07T11:54:47.206285+00:00",
+        "fingerprint": "073641ae55d13dc8",
+        "bullets": [
+          "Parked tasks: 2 (attention ~1)",
+          "Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00",
+          "Traffic pause active: True",
+          "eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+          "eng-20261206-04: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se"
+        ],
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+        "cadence": "weekday",
+        "source_keys": [
+          "engineering_tasks"
+        ],
+        "observe_only": true
+      },
+      "assessment": {
+        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 1 attention-parked eng tasks",
+        "stage_label": "ops_gate:new_info",
+        "stage_state": "ready",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+        "provenance": [
+          "observe:where",
+          "observe:stage_label",
+          "observe:waiting_for",
+          "observe:how"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-19ca637f9abb",
+        "task_id": "human:weekday-engineering-parked-backlog-clear",
+        "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 2 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00; Traffic pause active: True; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+        "accept_action": {
+          "kind": "human-task-ack",
+          "payload": {
+            "task_id": "weekday-engineering-parked-backlog-clear",
+            "decision": "ack_observe",
+            "finding_fingerprint": "073641ae55d13dc8"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-19ca637f9abb` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 2 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00; Traffic pause active: True; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nReview detail:\n- Parked tasks: 2 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00\n- Traffic pause active: True\n- eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\n- eng-20261206-04: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-19ca637f9abb` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "priority": 14,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept → Acknowledge (observe-only)",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "weekday-engineering-parked-backlog-clear",
+                "decision": "ack_observe",
+                "finding_fingerprint": "073641ae55d13dc8"
+              }
+            }
+          },
+          {
+            "id": "defer",
+            "label": "Defer / rewrite runbook expectation",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "weekday-engineering-parked-backlog-clear",
+                "decision": "defer",
+                "finding_fingerprint": "073641ae55d13dc8"
+              }
+            }
+          },
+          {
+            "id": "runbook",
+            "label": "Open runbook",
+            "action": {
+              "kind": "link_only",
+              "payload": {
+                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss in Project chat",
+            "action": {
+              "kind": "discuss",
+              "payload": {}
+            }
+          }
+        ]
+      }
+    },
+    {
       "task_ref": "human:monthly-pr-fix-common-issues",
       "source": "human_tasks",
       "work_class": "ops_gate",
@@ -1286,7 +1392,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: PR fix common issues",
@@ -1476,7 +1582,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1660,7 +1766,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Deferred ideas review",
@@ -1848,7 +1954,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 21 open",
@@ -2036,7 +2142,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 12 open",
@@ -2224,7 +2330,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2394,7 +2500,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2564,7 +2670,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2734,7 +2840,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2904,7 +3010,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3074,7 +3180,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3244,7 +3350,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3414,7 +3520,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3584,7 +3690,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3754,7 +3860,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3924,7 +4030,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4094,7 +4200,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4264,7 +4370,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4434,7 +4540,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4604,7 +4710,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4774,7 +4880,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4944,7 +5050,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5114,7 +5220,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5284,7 +5390,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5454,7 +5560,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5624,7 +5730,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5794,7 +5900,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5964,7 +6070,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6134,7 +6240,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6304,7 +6410,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6474,7 +6580,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6644,7 +6750,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6814,7 +6920,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6984,7 +7090,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7154,7 +7260,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7324,7 +7430,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7494,7 +7600,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7664,7 +7770,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7834,7 +7940,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8004,7 +8110,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8174,7 +8280,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -8310,7 +8416,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -8413,145 +8519,11 @@
       }
     },
     {
-      "task_ref": "push:eng:eng-20261206-04",
-      "source": "daily_push",
-      "work_class": "ops_gate",
-      "task_family": "daily-push",
-      "priority": 57,
-      "title": "Confirm eng open still P1-aligned: eng-20261206-04",
-      "summary": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-      "sort_bucket": "push",
-      "lane": "push",
-      "closeable": true,
-      "close_action": "daily-focus-ack",
-      "close_payload": {
-        "focus_id": "push:eng:eng-20261206-04",
-        "decision": "accept"
-      },
-      "href": "#automation/queue",
-      "recommendation_id": "rec-981a11380329",
-      "status": {
-        "state": "ready",
-        "label": "Push",
-        "next_steps": [
-          "Discuss or observe-ack after acting"
-        ],
-        "waiting_on": [
-          {
-            "kind": "external",
-            "ref": null,
-            "detail": "operator Discuss or observe-ack (Explore = park/defer only)"
-          }
-        ],
-        "ready": true,
-        "ready_reason": "cited push suggestion",
-        "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
-        "updated_by": "morning_builder",
-        "assessment": {
-          "where_we_are": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-          "stage_label": "ready",
-          "stage_state": "ready",
-          "stage_since": null,
-          "days_in_stage": null,
-          "stage_duration": "duration unknown",
-          "waiting_for": "operator Discuss or observe-ack (Explore = park/defer only)",
-          "how_achieved": "Discuss or observe-ack after acting",
-          "provenance": [
-            "status:next_steps",
-            "observe:where",
-            "observe:waiting_for"
-          ],
-          "incomplete_fields": [
-            "stage_duration"
-          ],
-          "observe_only": true
-        }
-      },
-      "closed": false,
-      "push": {
-        "id": "push:eng:eng-20261206-04",
-        "lane": "push",
-        "priority": 3,
-        "title": "Confirm eng open still P1-aligned: eng-20261206-04",
-        "why_now": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-        "cite": {
-          "kind": "engineering_task",
-          "ref": "eng-20261206-04",
-          "status": "open"
-        },
-        "checklist_task_id": "",
-        "href": "#automation/queue",
-        "leverage": "Clash-aware eng head — cancel/merge/unpark; no spray"
-      },
-      "assessment": {
-        "where_we_are": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-        "stage_label": "ready",
-        "stage_state": "ready",
-        "stage_since": null,
-        "days_in_stage": null,
-        "stage_duration": "duration unknown",
-        "waiting_for": "operator Discuss or observe-ack (Explore = park/defer only)",
-        "how_achieved": "Discuss or observe-ack after acting",
-        "provenance": [
-          "status:next_steps",
-          "observe:where",
-          "observe:waiting_for"
-        ],
-        "incomplete_fields": [
-          "stage_duration"
-        ],
-        "observe_only": true
-      },
-      "recommendation": {
-        "id": "rec-981a11380329",
-        "task_id": "push:eng:eng-20261206-04",
-        "summary": "Confirm eng open still P1-aligned: eng-20261206-04",
-        "rationale": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-        "accept_action": {
-          "kind": "focus-ack",
-          "payload": {
-            "focus_id": "push:eng:eng-20261206-04",
-            "decision": "accept",
-            "lane": "push"
-          }
-        },
-        "discuss_prompt": "Discuss daily recommendation `rec-981a11380329` (push `push:eng:eng-20261206-04`):\nConfirm eng open still P1-aligned: eng-20261206-04\nWhy now: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se\nCite: engineering_task eng-20261206-04\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 57,
-        "options": [
-          {
-            "id": "accept",
-            "label": "Accept — reviewed for today (observe-only)",
-            "action": {
-              "kind": "focus-ack",
-              "payload": {
-                "focus_id": "push:eng:eng-20261206-04",
-                "decision": "accept"
-              }
-            }
-          },
-          {
-            "id": "discuss",
-            "label": "Discuss in Project chat",
-            "action": {
-              "kind": "discuss",
-              "payload": {
-                "recommendation_id": "rec-981a11380329"
-              }
-            }
-          }
-        ],
-        "lane": "push",
-        "work_class": "ops_gate",
-        "task_family": "daily-push"
-      }
-    },
-    {
       "task_ref": "explore:post_sell:n200_entry_exit_levers",
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 58,
+      "priority": 57,
       "title": "Explore · N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)",
       "summary": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
       "sort_bucket": "explore",
@@ -8581,7 +8553,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -8650,7 +8622,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 58,
+        "priority": 57,
         "options": [
           {
             "id": "accept",
@@ -8685,7 +8657,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 59,
+      "priority": 58,
       "title": "Explore · FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)",
       "summary": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
       "sort_bucket": "explore",
@@ -8715,7 +8687,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-07T07:53:28.649453Z",
+        "updated_at": "2026-12-07T12:00:34.000071Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -8784,7 +8756,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 59,
+        "priority": 58,
         "options": [
           {
             "id": "accept",
@@ -8908,64 +8880,26 @@
       "task_family": "market-warning-triage"
     },
     {
-      "id": "rec-0af13df33dd9",
-      "task_id": "human:weekday-engineering-parked-backlog-clear",
-      "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00; Traffic pause active: False; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+      "id": "rec-e3f0668a22fa",
+      "task_id": "gha:workflow-ci-failures",
+      "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
+      "rationale": "1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
       "accept_action": {
-        "kind": "human-task-ack",
+        "kind": "focus-ack",
         "payload": {
-          "task_id": "weekday-engineering-parked-backlog-clear",
-          "decision": "ack_observe",
-          "finding_fingerprint": "48e5d69e63ab348a"
+          "focus_id": "gha:workflow-ci-failures",
+          "decision": "accept"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-0af13df33dd9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00; Traffic pause active: False; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-07T07:51:16.382589+00:00\n- Traffic pause active: False\n- eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-0af13df33dd9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 13,
+      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n1 distinct failure type(s) this local date:\n- unmatched:ingest-loop.yml (ingest-loop.yml): Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+      "priority": 8,
       "options": [
-        {
-          "id": "accept",
-          "label": "Accept → Acknowledge (observe-only)",
-          "action": {
-            "kind": "human-task-ack",
-            "payload": {
-              "task_id": "weekday-engineering-parked-backlog-clear",
-              "decision": "ack_observe",
-              "finding_fingerprint": "48e5d69e63ab348a"
-            }
-          }
-        },
-        {
-          "id": "defer",
-          "label": "Defer / rewrite runbook expectation",
-          "action": {
-            "kind": "human-task-ack",
-            "payload": {
-              "task_id": "weekday-engineering-parked-backlog-clear",
-              "decision": "defer",
-              "finding_fingerprint": "48e5d69e63ab348a"
-            }
-          }
-        },
-        {
-          "id": "runbook",
-          "label": "Open runbook",
-          "action": {
-            "kind": "link_only",
-            "payload": {
-              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing"
-            }
-          }
-        },
-        {
-          "id": "discuss",
-          "label": "Discuss in Project chat",
-          "action": {
-            "kind": "discuss",
-            "payload": {}
-          }
-        }
-      ]
+        "Accept — observe-ack this bundle for today (does not patch CI)",
+        "Discuss — proposed solution looks wrong or needs a signature",
+        "Do not open a second Daily-hub rec for the same local date"
+      ],
+      "work_class": "surface",
+      "task_family": "workflow-ci-failures"
     },
     {
       "id": "rec-f278fa3e5852",
@@ -8981,7 +8915,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f278fa3e5852` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-1.0457, 0.3712] · excess at 3% stress -0.1272; vs control buy_tier_matched30_fair: difference 0.0126 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -4.5% vs FTAL.L +0.0% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.3% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-1.0457, 0.3712] · excess at 3% stress -0.1272\n- vs control buy_tier_matched30_fair: difference 0.0126 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0416 over 22 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-f278fa3e5852` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 14,
+      "priority": 13,
       "options": [
         {
           "id": "accept",
@@ -9026,6 +8960,66 @@
             "kind": "link_only",
             "payload": {
               "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/assessment-scoreboard.md#assessment-scoreboard"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss in Project chat",
+          "action": {
+            "kind": "discuss",
+            "payload": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec-19ca637f9abb",
+      "task_id": "human:weekday-engineering-parked-backlog-clear",
+      "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 2 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00; Traffic pause active: True; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
+      "accept_action": {
+        "kind": "human-task-ack",
+        "payload": {
+          "task_id": "weekday-engineering-parked-backlog-clear",
+          "decision": "ack_observe",
+          "finding_fingerprint": "073641ae55d13dc8"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-19ca637f9abb` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 2 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00; Traffic pause active: True; eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\nReview detail:\n- Parked tasks: 2 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-07T11:54:47.206285+00:00\n- Traffic pause active: True\n- eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak\n- eng-20261206-04: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-19ca637f9abb` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "priority": 14,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept → Acknowledge (observe-only)",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "weekday-engineering-parked-backlog-clear",
+              "decision": "ack_observe",
+              "finding_fingerprint": "073641ae55d13dc8"
+            }
+          }
+        },
+        {
+          "id": "defer",
+          "label": "Defer / rewrite runbook expectation",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "weekday-engineering-parked-backlog-clear",
+              "decision": "defer",
+              "finding_fingerprint": "073641ae55d13dc8"
+            }
+          }
+        },
+        {
+          "id": "runbook",
+          "label": "Open runbook",
+          "action": {
+            "kind": "link_only",
+            "payload": {
+              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing"
             }
           }
         },
@@ -11524,48 +11518,6 @@
       "task_family": "daily-push"
     },
     {
-      "id": "rec-981a11380329",
-      "task_id": "push:eng:eng-20261206-04",
-      "summary": "Confirm eng open still P1-aligned: eng-20261206-04",
-      "rationale": "dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-      "accept_action": {
-        "kind": "focus-ack",
-        "payload": {
-          "focus_id": "push:eng:eng-20261206-04",
-          "decision": "accept",
-          "lane": "push"
-        }
-      },
-      "discuss_prompt": "Discuss daily recommendation `rec-981a11380329` (push `push:eng:eng-20261206-04`):\nConfirm eng open still P1-aligned: eng-20261206-04\nWhy now: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se\nCite: engineering_task eng-20261206-04\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 57,
-      "options": [
-        {
-          "id": "accept",
-          "label": "Accept — reviewed for today (observe-only)",
-          "action": {
-            "kind": "focus-ack",
-            "payload": {
-              "focus_id": "push:eng:eng-20261206-04",
-              "decision": "accept"
-            }
-          }
-        },
-        {
-          "id": "discuss",
-          "label": "Discuss in Project chat",
-          "action": {
-            "kind": "discuss",
-            "payload": {
-              "recommendation_id": "rec-981a11380329"
-            }
-          }
-        }
-      ],
-      "lane": "push",
-      "work_class": "ops_gate",
-      "task_family": "daily-push"
-    },
-    {
       "id": "rec-a3d3266888ef",
       "task_id": "explore:post_sell:n200_entry_exit_levers",
       "summary": "N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)",
@@ -11579,7 +11531,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 58,
+      "priority": 57,
       "options": [
         {
           "id": "accept",
@@ -11622,7 +11574,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 59,
+      "priority": 58,
       "options": [
         {
           "id": "accept",
@@ -11656,18 +11608,18 @@
   "counts": {
     "focus": 0,
     "market_warnings": 3,
-    "gha_failures": 0,
+    "gha_failures": 1,
     "human_new_info": 7,
     "human_unacked": 35,
     "progress": 0,
     "reconcile": 0,
-    "push": 3,
+    "push": 2,
     "explore": 2,
     "later": 0
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-07T07:53:28.649453Z",
+    "synced_at": "2026-12-07T12:00:34.000071Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {

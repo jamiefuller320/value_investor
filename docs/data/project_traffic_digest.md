@@ -1,8 +1,8 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-07T07:53:28.752195+00:00`
-Trajectory: **on_track**
-Dispatch pause: **inactive** (stuck PRs: 0)
+Generated: `2026-12-07T12:00:34.118896+00:00`
+Trajectory: **blocked_by_pr_queue**
+Dispatch pause: **active** (stuck PRs: 0)
 
 ## Achieved (grounded)
 - Infrastructure and offline library are ahead of schedule; the primary AI learning track is running but not yet beating the market.
@@ -25,13 +25,13 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=fail at 2026-12-07T02:32:57.362202+00:00 _(source: docs/data/ops_status.json)_
-- [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
+- [ok] Queue health overall=idle; headline=Queue and hunter idle. _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=fail at 2026-12-07T07:47:48.995377+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Traffic pause_active=True; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `stop_automation_waste` — cleared automation-waste hold — no remediable signal (applied)
-- `resume_dispatch` — resumed — no stuck monitored PRs and idle window elapsed (applied)
+- `stop_automation_waste` — signals=1; parked=eng-20261206-04; pause=True (applied)
+- `pause_dispatch` — paused — 0 stuck PR(s); reasons=['automation_waste'] (applied)
 
 ## Merges today (monitor independent verify)
 - `human`/human PR #1547 `eng-20261206-01` — Harden RNS body pipeline: classify headlines (Full Year / Half Year / Trading Update), resolve Investegate/LSE direct URLs, reject Google News wrappers, and bac
@@ -50,7 +50,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 
 ## Ops-monitor email handoff
 - Email subject: `FTSE Ops Monitor — FAIL`
-- Findings: 18 (open=18, resolved=0)
+- Findings: 22 (open=22, resolved=0)
 - [open] WARN Ingest loop hit runtime cutoff — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN New buy-tier not yet usable — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)

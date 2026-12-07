@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-07T07:47:48.995377+00:00",
+  "run_at": "2026-12-07T11:51:05.785400+00:00",
   "overall": "fail",
   "findings": [
     {
       "severity": "warn",
       "category": "ingest",
       "title": "Ingest loop hit runtime cutoff",
-      "summary": "Last run deferred 11 ticker(s) after completing 14 (per_ticker_budget) — backlog resume or chained chunk should drain remainder.",
+      "summary": "Last run deferred 50 ticker(s) after completing 12 (per_ticker_budget) — backlog resume or chained chunk should drain remainder.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -42,7 +42,7 @@
       "severity": "warn",
       "category": "ingest",
       "title": "New buy-tier not yet usable",
-      "summary": "1 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across nasdaq100: nasdaq100/CEG (no_index, 31.8h since flip). Blocking: no_index=1.",
+      "summary": "1 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across nasdaq100: nasdaq100/CEG (no_index, 35.91h since flip). Blocking: no_index=1.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -87,7 +87,7 @@
       "severity": "info",
       "category": "ingest",
       "title": "Ingest post-run review",
-      "summary": "Reviewed catalogue_walker: last ZYTl_EQ outcome miss; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-07T00:49:00.620690+00:00; deepen_slot_2: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-07T00:49:00.620690+00:00; ftse_ingest_loop: ftse last run 2026-12-06T05:41:32.040898+00:00, improved 0, stalled False, runtime cutoff left with the next slot; seated_maintenance: dax last run 2026-12-06T17:20:19.580826+00:00, improved 0, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 21 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
+      "summary": "Reviewed catalogue_walker: last ZYTl_EQ outcome miss; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-07T11:17:33.743535+00:00; deepen_slot_2: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-07T11:17:33.743535+00:00; ftse_ingest_loop: ftse last run 2026-12-07T11:04:12.177676+00:00, improved 0, stalled False, runtime cutoff left with the next slot; seated_maintenance: dax last run 2026-12-06T17:20:19.580826+00:00, improved 0, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 21 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -123,7 +123,7 @@
       "severity": "info",
       "category": "research",
       "title": "Post-sale review queue (observe)",
-      "summary": "Active uncommented post-sale reviews: 18; actioned history=139; candidates sealed+control=88. Accept/Comment/Duplicate observe-only (influences_live=false).",
+      "summary": "Active uncommented post-sale reviews: 17; actioned history=139; candidates sealed+control=85. Accept/Comment/Duplicate observe-only (influences_live=false).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -186,7 +186,7 @@
       "severity": "info",
       "category": "research",
       "title": "Vendor per-share rows on latest fiscal year (observe)",
-      "summary": "Of 1024 research financials files, the latest fiscal year has vendor EPS/share rows on 896, carried-forward rows only on 63 (A17U.SI, ABDN.L, ABF.L, AEM.TO, AEP.L, ALFA.L, BAG.L, BARC.L +55 more), filled from XBRL filings only on 8, and arrived newly reported without them on 0. Older gaps (latest year without rows before this check, earlier years with them): 56; never had them: 1. Carried-forward annual rows (any field): 1129 on 74 files (income_statement 1118, balance_sheet 4, cash_flow 7; oldest fetched year 52); top labels: income_statement:Basic Average Shares 279, income_statement:Basic EPS 278, income_statement:Diluted EPS 278, income_statement:Diluted Average Shares 278, income_statement:Selling And Marketing Expense 4, balance_sheet:Working Capital 4, cash_flow:Change In Other Current Assets 3, cash_flow:Cash Flow From Continuing Operating Activities 3. Bulk drops (>60% of a year's rows at once, likely vendor outage): 1 (BWY.L income_statement FY2025). Years where the vendor returned new labels while others went missing (possible rename, old label kept): 0. Ingest keeps prior values per fiscal year for every annual row the vendor drops (carried_forward); a newly reported year is filled from ESEF/UKSEF filings where tagged (docs/ops/xbrl-annual-eps.md). Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
+      "summary": "Of 1024 research financials files, the latest fiscal year has vendor EPS/share rows on 893, carried-forward rows only on 66 (A17U.SI, ABDN.L, ABF.L, AEM.TO, AEP.L, ALFA.L, BAG.L, BARC.L +58 more), filled from XBRL filings only on 8, and arrived newly reported without them on 0. Older gaps (latest year without rows before this check, earlier years with them): 56; never had them: 1. Carried-forward annual rows (any field): 1177 on 77 files (income_statement 1166, balance_sheet 4, cash_flow 7; oldest fetched year 52); top labels: income_statement:Basic Average Shares 291, income_statement:Basic EPS 290, income_statement:Diluted EPS 290, income_statement:Diluted Average Shares 290, income_statement:Selling And Marketing Expense 4, balance_sheet:Working Capital 4, cash_flow:Change In Other Current Assets 3, cash_flow:Cash Flow From Continuing Operating Activities 3. Bulk drops (>60% of a year's rows at once, likely vendor outage): 1 (BWY.L income_statement FY2025). Years where the vendor returned new labels while others went missing (possible rename, old label kept): 0. Ingest keeps prior values per fiscal year for every annual row the vendor drops (carried_forward); a newly reported year is filled from ESEF/UKSEF filings where tagged (docs/ops/xbrl-annual-eps.md). Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -195,7 +195,7 @@
       "severity": "info",
       "category": "research",
       "title": "Annual EPS sources on holdings and buy tier (observe)",
-      "summary": "162 FTSE + ESEF-market holdings / buy-tier names. Latest fiscal year EPS from vendor 103, vendor carry-forward 45, XBRL tagged 8, XBRL derived 0, missing 6. Rows filled from XBRL: 22 on 12 names; carried forward: 801 on 50 names. Observe-only; see docs/ops/xbrl-annual-eps.md.",
+      "summary": "162 FTSE + ESEF-market holdings / buy-tier names. Latest fiscal year EPS from vendor 100, vendor carry-forward 48, XBRL tagged 8, XBRL derived 0, missing 6. Rows filled from XBRL: 22 on 12 names; carried forward: 849 on 53 names. Observe-only; see docs/ops/xbrl-annual-eps.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -213,7 +213,7 @@
       "severity": "warn",
       "category": "ingest",
       "title": "Source hosts blocking cloud fetches",
-      "summary": "Investment-used names affected: KPN.AS (library buy tier (aex); alternative: filings.xbrl.org ESEF annual report (annual EPS via the XBRL source, PR #1529) and the ESEF/OAM filing sources). 2 host(s) refuse cloud fetches host-wide: s202.q4cdn.com/886546970: HTTP 403 for 6 days (6 probe(s) in a row); tickers: KPN.AS [library buy tier (aex)] | www.emarketstorage.it: HTTP 403 for 6 days (6 probe(s) in a row); tickers: AZM.MI. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
+      "summary": "Investment-used names affected: KPN.AS (library buy tier (aex); alternative: filings.xbrl.org ESEF annual report (annual EPS via the XBRL source, PR #1529) and the ESEF/OAM filing sources). 2 host(s) refuse cloud fetches host-wide: s202.q4cdn.com/886546970: HTTP 403 for 6 days (8 probe(s) in a row); tickers: KPN.AS [library buy tier (aex)] | www.emarketstorage.it: HTTP 403 for 6 days (8 probe(s) in a row); tickers: AZM.MI. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -582,7 +582,7 @@
       "severity": "info",
       "category": "research",
       "title": "Trading 212 catalogue fresh",
-      "summary": "Catalogue age 6.63 days (fetched 2026-11-30T16:45:52.973479+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
+      "summary": "Catalogue age 6.8 days (fetched 2026-11-30T16:45:52.973479+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -592,6 +592,15 @@
       "category": "research",
       "title": "Chart highs and lows incomplete",
       "summary": "1205 of 1312 charts (92%) store daily highs and lows. Channel columns (N254) use closes in place of missing highs/lows and label them hl_basis=closes. Charts gain highs/lows on their next rebuild (publish schema refresh or the strategy-book close refresh).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
+      "title": "GHA failure needs Daily-hub triage",
+      "summary": "1 distinct unmatched workflow/CI failure type(s) on 2026-12-07: unmatched:ingest-loop.yml. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -716,11 +725,38 @@
     {
       "severity": "warn",
       "category": "workflows",
+      "title": "Recent workflow failure: FTSE Library Ladder",
+      "summary": "1 unresolved failure(s) since last success (runs: 47767296604).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
+      "title": "Recent workflow failure: FTSE Paper Automation",
+      "summary": "2 unresolved failure(s) since last success (runs: 47814737791, 47784695304).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "fail",
+      "category": "workflows",
+      "title": "Workflow overdue: FTSE Paper Automation",
+      "summary": "No successful run within 28h (last: 2026-12-03T08:27:45+00:00).",
+      "auto_fixable": true,
+      "fixed": true,
+      "action_taken": "dispatched paper-auto.yml recovery run"
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
       "title": "Recent workflow failure: FTSE Ops Monitor",
-      "summary": "1 unresolved failure(s) since last success (runs: 47736104026).",
+      "summary": "2 unresolved failure(s) since last success (runs: 47774452711, 47736104026).",
       "auto_fixable": false,
       "fixed": true,
-      "action_taken": "Recovery run in flight (#47774452711); suppressed from alert"
+      "action_taken": "Recovery run in flight (#47813813852); suppressed from alert"
     },
     {
       "severity": "warn",
@@ -735,26 +771,49 @@
       "severity": "fail",
       "category": "engineering",
       "title": "Engineering agent sync failures",
-      "summary": "1 engineering-agent failure(s) in the last 6h while open tasks remain and no engineering PR is in flight.",
+      "summary": "3 engineering-agent failure(s) in the last 6h while open tasks remain and no engineering PR is in flight.",
       "auto_fixable": true,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "fail",
+      "category": "automation_waste",
+      "title": "Automation waste: engineering agent reburn",
+      "summary": "3 engineering-agent failure(s) in 6h while open task(s) remain (eng-20261206-04) and no engineering PR is in flight. Likely park-not-committed / preflight reburn — pause dispatch and park.",
+      "auto_fixable": true,
+      "fixed": true,
+      "action_taken": "signals=1; parked=eng-20261206-04; pause=True"
+    },
+    {
+      "severity": "warn",
+      "category": "engineering",
+      "title": "Project traffic pause active",
+      "summary": "Dispatch pause still active (reasons=['automation_waste']) but no stuck monitored PRs on this run — project-traffic should resume on the next controller pass unless automation-waste hold applies.",
+      "auto_fixable": false,
       "fixed": false,
       "action_taken": null
     }
   ],
   "auto_fixes": [
     {
-      "action": "traffic_stop_automation_waste",
-      "detail": "cleared automation-waste hold — no remediable signal"
+      "action": "dispatch_overdue_workflow",
+      "workflow": "paper-auto.yml",
+      "detail": "dispatched paper-auto.yml recovery run"
     },
     {
       "action": "traffic_stop_automation_waste",
-      "detail": "cleared automation-waste hold — no remediable signal",
+      "detail": "signals=1; parked=eng-20261206-04; pause=True"
+    },
+    {
+      "action": "traffic_stop_automation_waste",
+      "detail": "signals=1; parked=eng-20261206-04; pause=True",
       "pr_number": null,
       "branch": null
     },
     {
-      "action": "traffic_resume_dispatch",
-      "detail": "resumed — no stuck monitored PRs and idle window elapsed",
+      "action": "traffic_pause_dispatch",
+      "detail": "paused — 0 stuck PR(s); reasons=['automation_waste']",
       "pr_number": null,
       "branch": null
     }
@@ -765,13 +824,13 @@
       "workflow": "ingest-loop.yml",
       "name": "FTSE Ingest Loop",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 30,
-      "last_success_at": "2026-12-06T04:40:07+00:00",
-      "last_success_run_id": 47609327942,
-      "age_hours": 27.2,
+      "last_success_at": "2026-12-07T10:05:27+00:00",
+      "last_success_run_id": 47796584373,
+      "age_hours": 1.9,
       "stale": false,
-      "recent_failures_24h": 0,
+      "recent_failures_24h": 1,
       "unresolved_failures_12h": 0
     },
     {
@@ -780,9 +839,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-06T20:36:24+00:00",
-      "last_success_run_id": 47698680658,
-      "age_hours": 11.2,
+      "last_success_at": "2026-12-07T08:25:22+00:00",
+      "last_success_run_id": 47780196787,
+      "age_hours": 3.5,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -791,11 +850,11 @@
       "workflow": "engineering-queue.yml",
       "name": "FTSE Engineering Queue",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 3,
-      "last_success_at": "2026-12-07T07:15:38+00:00",
-      "last_success_run_id": 47770386377,
-      "age_hours": 0.6,
+      "last_success_at": "2026-12-07T11:15:37+00:00",
+      "last_success_run_id": 47808290856,
+      "age_hours": 0.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -806,9 +865,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 1,
-      "last_success_at": "2026-12-07T07:40:37+00:00",
-      "last_success_run_id": 47773761721,
-      "age_hours": 0.2,
+      "last_success_at": "2026-12-07T11:50:37+00:00",
+      "last_success_run_id": 47814070475,
+      "age_hours": 0.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -817,11 +876,11 @@
       "workflow": "ci-main-nightly.yml",
       "name": "CI main nightly",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-06T07:30:54+00:00",
-      "last_success_run_id": 47623234660,
-      "age_hours": 24.3,
+      "last_success_at": "2026-12-07T07:30:56+00:00",
+      "last_success_run_id": 47772420425,
+      "age_hours": 4.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -830,11 +889,11 @@
       "workflow": "analysis-review.yml",
       "name": "Modelling analysis review",
       "expected_today": false,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 36,
       "last_success_at": "2026-12-06T17:18:04+00:00",
       "last_success_run_id": 47678268717,
-      "age_hours": 14.5,
+      "age_hours": 18.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -843,24 +902,24 @@
       "workflow": "library-grow.yml",
       "name": "FTSE Library Ladder",
       "expected_today": false,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 36,
       "last_success_at": "2026-12-06T06:22:44+00:00",
       "last_success_run_id": 47617610086,
-      "age_hours": 25.5,
+      "age_hours": 29.6,
       "stale": false,
-      "recent_failures_24h": 0,
-      "unresolved_failures_12h": 0
+      "recent_failures_24h": 1,
+      "unresolved_failures_12h": 1
     },
     {
       "workflow": "library-model-review.yml",
       "name": "Library model review",
       "expected_today": false,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 36,
       "last_success_at": "2026-12-06T07:22:24+00:00",
       "last_success_run_id": 47622541461,
-      "age_hours": 24.5,
+      "age_hours": 28.6,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -869,11 +928,11 @@
       "workflow": "email-report.yml",
       "name": "Email report",
       "expected_today": false,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 36,
       "last_success_at": "2026-12-06T07:22:25+00:00",
       "last_success_run_id": 47622542976,
-      "age_hours": 24.5,
+      "age_hours": 28.6,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -886,7 +945,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-06T20:44:43+00:00",
       "last_success_run_id": 47699525337,
-      "age_hours": 11.1,
+      "age_hours": 15.2,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -895,27 +954,27 @@
       "workflow": "paper-auto.yml",
       "name": "FTSE Paper Automation",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
       "last_success_at": "2026-12-03T08:27:45+00:00",
       "last_success_run_id": 47066719612,
-      "age_hours": 95.4,
-      "stale": false,
-      "recent_failures_24h": 0,
-      "unresolved_failures_12h": 0
+      "age_hours": 99.5,
+      "stale": true,
+      "recent_failures_24h": 2,
+      "unresolved_failures_12h": 2
     },
     {
       "workflow": "ops-monitor.yml",
       "name": "FTSE Ops Monitor",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
       "last_success_at": "2026-12-06T21:15:24+00:00",
       "last_success_run_id": 47702731840,
-      "age_hours": 10.6,
+      "age_hours": 14.7,
       "stale": false,
-      "recent_failures_24h": 1,
-      "unresolved_failures_12h": 1
+      "recent_failures_24h": 2,
+      "unresolved_failures_12h": 2
     }
   ],
   "queue_status": {
