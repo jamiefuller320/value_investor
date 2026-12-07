@@ -99,7 +99,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "pr_open",
       "preflight_failures": [
         {
           "at": "2026-12-06T09:57:37.754883+00:00",
@@ -126,14 +126,10 @@
           ]
         }
       ],
-      "parked_reason": "preflight blocked PR open — pytest: ........................................................................ [ 11%]\n........................................................................ [ 22%]",
-      "parked_policy": "preflight_clash",
-      "parked_at": "2026-12-06T23:59:02.731211+00:00",
-      "parked_preflight_checks": [
-        "pytest"
-      ],
-      "parked_clash_prs": [],
-      "parked_clash_kinds": []
+      "result_path": "output/engineering_result_eng-20261206-01.md",
+      "branch_name": "cursor/eng-20261206-01-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-07T00:23:33.535192+00:00"
     },
     {
       "id": "eng-20261202-01",
@@ -1089,7 +1085,18 @@
         "narrow_split_count": 2,
         "narrow_topics": [
           "fcf"
-        ]
+        ],
+        "verify_status": "passed",
+        "verify_chain_root_id": "eng-20261206-03",
+        "verified_at": "2026-12-07T00:12:44.481948+00:00",
+        "verify_pytest": {
+          "returncode": 0,
+          "paths": [
+            "tests/test_pipeline.py",
+            "tests/test_summary.py"
+          ],
+          "output_tail": "........................................................................ [ 21%]\n........................................................................ [ 43%]\n........................................................................ [ 65%]\n........................................................................ [ 86%]\n............................................                             [100%]\n=============================== warnings summary ===============================\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_adjusted_eps_growth\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_basic_eps_growth\ntests/test_pipeline.py::test_enrich_universe_with_filing_metrics_extracts_diluted_eps_growth\ntests/test_pipeline.py::test_fcf_overlay_models_exclude_divergent_screen_ttm\ntests/test_pipeline.py::test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical\n  /home/runner/work/value_investor/value_investor/src/value_investor/scoring/fcf.py:3788: Pandas4Warning: Setting a value on a DataFrame via .at with a key that does not exist in the index is deprecated and will raise a KeyError in a future version. Use .loc instead.\n    out.at[index, \"earnings_growth\"] = filing_growth\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n332 passed, 5 warnings in 33.14s"
+        }
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -1114,11 +1121,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261206-03.md",
       "branch_name": "cursor/eng-20261206-03-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-06T09:54:51.073336+00:00"
+      "completed_at": "2026-12-06T09:54:51.073336+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1544",
+      "pr_number": 1544,
+      "merged_at": "2026-12-07T00:12:44.486978+00:00"
     },
     {
       "id": "eng-20261206-04",
@@ -1168,7 +1178,30 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "parked",
+      "parked_reason": "preflight blocked PR open — pytest: ...F..........................................................F......... [ 39%]\n....F....F.....F........................................................ [ 79%]",
+      "parked_policy": "preflight_clash",
+      "parked_at": "2026-12-07T00:20:44.460102+00:00",
+      "parked_preflight_checks": [
+        "pytest"
+      ],
+      "parked_clash_prs": [],
+      "parked_clash_kinds": [],
+      "preflight_failures": [
+        {
+          "at": "2026-12-07T00:20:44.460049+00:00",
+          "run_id": "47720957298",
+          "checks": [
+            "pytest"
+          ],
+          "clash_prs": [],
+          "clash_kinds": [],
+          "stale_prs": [
+            1543,
+            1546
+          ]
+        }
+      ]
     },
     {
       "id": "eng-20261129-02",
@@ -22371,8 +22404,8 @@
     "resumed_at": "2026-12-04T12:34:26.201050+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 0,
-    "evaluated_at": "2026-12-06T23:50:23.906494+00:00",
+    "attention_parked_count": 1,
+    "evaluated_at": "2026-12-07T00:41:41.662110+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -22392,5 +22425,10 @@
     "filings_with_body": 6767
   },
   "reprioritized_at": "2026-12-06T23:47:52.525719+00:00",
-  "reprioritized_after_task": "eng-20261206-05"
+  "reprioritized_after_task": "eng-20261206-05",
+  "queue_block_notify": {
+    "last_fingerprint": "parallel_cap|engineering-agent workflow(s) already running (2 active; max_parallel=2)",
+    "last_sent_at": "2026-12-07T00:19:37.787644+00:00",
+    "cooldown_hours": 12.0
+  }
 }

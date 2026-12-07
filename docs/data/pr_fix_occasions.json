@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:43:32.706704+00:00",
-  "occasion_count": 448,
+  "updated_at": "2026-12-07T00:43:44.049303+00:00",
+  "occasion_count": 450,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8076,8 +8076,44 @@
       "details": {}
     },
     {
+      "id": "prf-20261206-004",
+      "recorded_at": "2026-12-06T23:47:42.155691+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "FTSE 350 pound-cap count pin is stale after SPI.L was replaced by IGET.L",
+      "pr_number": 1546,
+      "branch": "cursor/sharadar-deletion-confirm-6d8e",
+      "title": "Confirm the Sharadar files were deleted",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1546",
+      "task_id": null,
+      "head_sha": "ed12a38610dac8e4a6f27f40b13a515de1da004f",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": "Run 47715482298, CI / test (1): test_ftse350_pound_caps_cover_priced_names expected 249 computable caps and got 248. IGET.L replaced SPI.L. SPI.L still has a stored price and share count; IGET.L has neither. The deletion stamp did not change the count. The pin is already 248 on main (recorded for #1545); this occasion is for #1546.",
+      "details": {}
+    },
+    {
       "id": "prf-20261207-001",
-      "recorded_at": "2026-12-07T00:13:35.952139+00:00",
+      "recorded_at": "2026-12-07T00:14:16.697628+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "pr_fix_occasions.json conflict with main",
+      "pr_number": 1546,
+      "branch": "cursor/sharadar-deletion-confirm-6d8e",
+      "title": "Confirm the Sharadar files were deleted",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1546",
+      "task_id": null,
+      "head_sha": "d478a58b58e56d1f1cbe7d582e6622c4a56792ce",
+      "mergeable_state": "CONFLICTING",
+      "failed_check_names": [],
+      "notes": "Full CI on d478a58 was green. Main then added prf-20261206-002 and prf-20261206-003 for #1544 in docs/data/pr_fix_occasions.json, which collides with this branch's prf-20261206-002 for the #1546 pound-cap failure.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261207-002",
+      "recorded_at": "2026-12-07T00:43:43.893745+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "PR 1543 conflicts with main in daily_focus, human_tasks_board, deferred-ideas, and deferred-review",
@@ -8089,12 +8125,12 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "Resolved before d68b69f. Re-recorded because main used the same daily ids for other PRs.",
+      "notes": "Resolved before d68b69f.",
       "details": {}
     },
     {
-      "id": "prf-20261207-002",
-      "recorded_at": "2026-12-07T00:13:36.004652+00:00",
+      "id": "prf-20261207-003",
+      "recorded_at": "2026-12-07T00:43:43.947831+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "CI test (1) failed: pound-cap test still expects 249 computable names, the screen now has 248",
@@ -8108,12 +8144,12 @@
       "failed_check_names": [
         "CI / test (1)"
       ],
-      "notes": "Only shard test (1) failed on d68b69f. Main pins 248. Merged main.",
+      "notes": "Only shard test (1) failed on d68b69f. Main pins 248.",
       "details": {}
     },
     {
-      "id": "prf-20261207-003",
-      "recorded_at": "2026-12-07T00:13:36.053525+00:00",
+      "id": "prf-20261207-004",
+      "recorded_at": "2026-12-07T00:43:43.997949+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "PR 1543 cannot merge: pr_fix_occasions.json conflicts with main",
@@ -8125,12 +8161,12 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "CI on 3bac42f6d6d was green. Main moved during the suite. Only the fix-occasion log conflicts.",
+      "notes": "CI on 3bac42f6d6d was green.",
       "details": {}
     },
     {
-      "id": "prf-20261207-004",
-      "recorded_at": "2026-12-07T00:43:32.706704+00:00",
+      "id": "prf-20261207-005",
+      "recorded_at": "2026-12-07T00:43:44.049303+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "PR 1543 cannot merge after green CI: pr_fix_occasions.json conflicts with main again",
@@ -8142,7 +8178,7 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "CI on b51436f4260 was green. Main moved to 202219dbd0f during the suite. Only the fix-occasion log conflicts.",
+      "notes": "CI on b51436f4260 was green. Main moved to 202219dbd0f.",
       "details": {}
     }
   ],
@@ -8393,11 +8429,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 236
+        "count": 237
       },
       {
         "kind": "merge_conflict",
-        "count": 211
+        "count": 212
       },
       {
         "kind": "ci_and_merge",
@@ -8407,7 +8443,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 442
+        "count": 444
       },
       {
         "source": "traffic_controller",
