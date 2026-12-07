@@ -20,6 +20,7 @@ from value_investor.scoring.fcf import (
 HIGH_DIVIDEND_MODEL_ID = "high_dividend"
 FCF_YIELD_MODEL_ID = "fcf_yield"
 EARNINGS_QUALITY_MODEL_ID = "earnings_quality"
+_BUY_TIER_SIGNALS = frozenset({"strong_buy", "buy"})
 
 _SIGNAL_RANK = {
     "strong_buy": 4,
@@ -261,6 +262,113 @@ def enforce_dividend_yield_family_in_snapshot(
     return updated
 
 
+def suppress_dividend_family_fcf_basis_passes(
+    model_results: pd.DataFrame,
+    universe: pd.DataFrame,
+    *,
+    output_dir: Path | None = None,
+) -> pd.DataFrame:
+    """Fail-closed dividend-family model passes when FCF basis reconciliation diverges."""
+    from value_investor.scoring.fcf import suppress_high_dividend_yield_passes
+
+    return suppress_high_dividend_yield_passes(
+        model_results,
+        universe,
+        output_dir=output_dir,
+    )
+
+
+def apply_dividend_fcf_basis_reconciliation_to_signal(
+    signal: str,
+    *,
+    row: pd.Series | dict[str, Any] | None = None,
+    ticker_models: pd.DataFrame,
+    conviction_score: float,
+    adjusted_signal: str | None = None,
+    output_dir: Path | None = None,
+    action_note: str | None = None,
+) -> tuple[bool, str, float]:
+    """Cap buy-tier signals when dividend-family screens lack a reconciled FCF basis."""
+    base_adjusted = adjusted_signal or signal
+    base_conviction = float(conviction_score or 0.0)
+    if signal not in _BUY_TIER_SIGNALS:
+        return False, base_adjusted, base_conviction
+
+    series = _row_as_series(row)
+    ticker = _ticker_from_row(series)
+    if not dividend_yield_family_fcf_basis_suppressed(
+        ticker=ticker,
+        row=series,
+        output_dir=output_dir,
+    ):
+        return False, base_adjusted, base_conviction
+
+    from value_investor.scoring.fcf_basis_overlay import apply_fcf_basis_reconciliation_overlay
+
+    bundle = fcf_bundle_for_dividend_overlay_row(series, ticker=ticker, output_dir=output_dir)
+    screen_ttm = bundle.get("screen_ttm")
+    if screen_ttm is None:
+        screen_ttm = screen_ttm_from_row(series)
+    note = action_note if action_note is not None else str(series.get("action_note") or "")
+    return apply_fcf_basis_reconciliation_overlay(
+        signal,
+        fcf_bundle=bundle,
+        screen_ttm=screen_ttm,
+        ticker_models=ticker_models,
+        conviction_score=base_conviction,
+        adjusted_signal=base_adjusted,
+        action_note=note,
+    )
+
+
+def enforce_dividend_fcf_basis_reconciliation_in_snapshot(
+    snapshot: dict[str, Any],
+    *,
+    model_results: pd.DataFrame | None = None,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Strip dividend-family credit and cap buy-tier signals on FCF basis reconciliation."""
+    updated = enforce_dividend_yield_family_in_snapshot(snapshot, output_dir=output_dir)
+    signal = str(updated.get("signal") or "hold")
+    if signal not in _BUY_TIER_SIGNALS:
+        return updated
+    if not dividend_yield_family_fcf_basis_suppressed(
+        ticker=str(updated.get("ticker") or ""),
+        row=updated,
+        output_dir=output_dir,
+    ):
+        return updated
+
+    ticker = str(updated.get("ticker") or "")
+    ticker_models = pd.DataFrame()
+    if model_results is not None and not model_results.empty and ticker:
+        ticker_models = model_results[model_results["ticker"] == ticker]
+
+    existing = updated.get("adjusted_signal")
+    existing_adjusted = (
+        str(existing)
+        if existing is not None and not (isinstance(existing, float) and pd.isna(existing))
+        else signal
+    )
+    triggered, merged_adjusted, conviction = apply_dividend_fcf_basis_reconciliation_to_signal(
+        signal,
+        row=updated,
+        ticker_models=ticker_models,
+        conviction_score=float(updated.get("conviction_score") or 0.0),
+        adjusted_signal=existing_adjusted,
+        output_dir=output_dir,
+        action_note=str(updated.get("action_note") or ""),
+    )
+    if not triggered:
+        return updated
+    updated["dividend_fcf_basis_reconciliation"] = True
+    updated["fcf_basis_overlay"] = True
+    updated["fcf_basis_bound"] = True
+    updated["adjusted_signal"] = merged_adjusted
+    updated["conviction_score"] = conviction
+    return updated
+
+
 def high_dividend_screen_passed(ticker_models: pd.DataFrame) -> bool:
     """True when the High Dividend Yield screen passes for the ticker."""
     return _model_passed(ticker_models, HIGH_DIVIDEND_MODEL_ID) is True
@@ -367,15 +475,29 @@ def enrich_signals_with_dividend_yield_overlay(
             else None
         )
 
+        screen_signal = str(row.get("signal") or "hold")
         triggered, new_adjusted = apply_dividend_yield_overlay_to_signal(
-            str(row.get("signal") or "hold"),
+            screen_signal,
             ticker_models=ticker_models,
             adjusted_signal=existing_adjusted,
             row=row,
             output_dir=output_dir,
         )
-        flags.append(triggered)
-        adjusted.append(new_adjusted)
+        recon_triggered, recon_adjusted, _ = apply_dividend_fcf_basis_reconciliation_to_signal(
+            screen_signal,
+            row=row,
+            ticker_models=ticker_models,
+            conviction_score=float(row.get("conviction_score") or 0.0),
+            adjusted_signal=new_adjusted,
+            output_dir=output_dir,
+            action_note=str(row.get("action_note") or ""),
+        )
+        flags.append(triggered or recon_triggered)
+        adjusted.append(
+            _more_conservative_signal(new_adjusted, recon_adjusted)
+            if recon_triggered
+            else new_adjusted
+        )
 
     out["dividend_yield_overlay"] = flags
     out["adjusted_signal"] = adjusted

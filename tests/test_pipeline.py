@@ -5768,6 +5768,8 @@ def test_write_screening_snapshot_jsg_style_strips_dividend_family_credit(tmp_pa
     snapshot = {
         "ticker": "JSG.L",
         "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.8,
         "passed_families": "cheapness,quality,dividend,garp,risk",
         "families_passed": 5,
         "free_cashflow": 100_600_000.0,
@@ -5784,6 +5786,156 @@ def test_write_screening_snapshot_jsg_style_strips_dividend_family_credit(tmp_pa
     assert written.get("fcf_dividend_coverage") in (None, {})
     assert written.get("fcf_dividend_coverage_net") is None
     assert written.get("fcf_dividend_coverage_gross") is None
+    assert written.get("adjusted_signal") == "buy"
+    assert written.get("fcf_basis_overlay") is True
+    assert written.get("dividend_fcf_basis_reconciliation") is True
+
+
+def test_apply_dividend_fcf_basis_reconciliation_caps_jsg_strong_buy():
+    from value_investor.scoring.dividend_yield_overlay import (
+        apply_dividend_fcf_basis_reconciliation_to_signal,
+    )
+
+    row = {
+        "ticker": "JSG.L",
+        "free_cashflow": 100_600_000.0,
+        "free_cashflow_screen_ttm": 27_400_000.0,
+    }
+    triggered, adjusted, conviction = apply_dividend_fcf_basis_reconciliation_to_signal(
+        "strong_buy",
+        row=row,
+        ticker_models=pd.DataFrame(columns=["ticker", "model_id", "passed"]),
+        conviction_score=0.8,
+    )
+    assert triggered is True
+    assert adjusted == "buy"
+    assert conviction == pytest.approx(0.8 * 0.85)
+
+
+def test_enforce_dividend_fcf_basis_reconciliation_in_snapshot_jsg_style():
+    from value_investor.scoring.dividend_yield_overlay import (
+        enforce_dividend_fcf_basis_reconciliation_in_snapshot,
+    )
+
+    snapshot = {
+        "ticker": "JSG.L",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.8,
+        "passed_families": "cheapness,quality,dividend,garp,risk",
+        "families_passed": 5,
+        "free_cashflow": 100_600_000.0,
+        "free_cashflow_screen_ttm": 27_400_000.0,
+    }
+    enforced = enforce_dividend_fcf_basis_reconciliation_in_snapshot(snapshot)
+    assert "dividend" not in str(enforced.get("passed_families") or "")
+    assert enforced.get("families_passed") == 4
+    assert enforced.get("adjusted_signal") == "buy"
+    assert enforced.get("dividend_fcf_basis_reconciliation") is True
+
+
+def test_enrich_signals_with_dividend_yield_overlay_applies_fcf_basis_reconciliation():
+    from value_investor.scoring.dividend_yield_overlay import (
+        enrich_signals_with_dividend_yield_overlay,
+    )
+
+    signals = pd.DataFrame(
+        [
+            {
+                "ticker": "JSG.L",
+                "signal": "strong_buy",
+                "conviction_score": 0.8,
+                "free_cashflow": 100_600_000.0,
+                "free_cashflow_screen_ttm": 27_400_000.0,
+                "passed_families": "cheapness,quality,dividend,garp,risk",
+            }
+        ]
+    )
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "JSG.L",
+                "model_id": "high_dividend",
+                "passed": True,
+                "score": 0.9,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            },
+            {
+                "ticker": "JSG.L",
+                "model_id": "fcf_yield",
+                "passed": False,
+                "score": 0.3,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            },
+            {
+                "ticker": "JSG.L",
+                "model_id": "earnings_quality",
+                "passed": False,
+                "score": 0.5,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            },
+        ]
+    )
+    enriched = enrich_signals_with_dividend_yield_overlay(signals, model_results)
+    row = enriched.iloc[0]
+    assert row["adjusted_signal"] == "buy"
+    assert bool(row["dividend_yield_overlay"]) is True
+
+
+def test_suppress_dividend_family_fcf_basis_passes_megp_style():
+    """Dividend wrapper fail-closes high_dividend / dividend_growth when bases diverge."""
+    from unittest.mock import patch
+
+    from value_investor.scoring.dividend_yield_overlay import (
+        suppress_dividend_family_fcf_basis_passes,
+    )
+
+    universe = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "free_cashflow": 25_153_000.0,
+                "free_cashflow_screen_ttm": 15_565_750.0,
+                "market_cap": 800_000_000.0,
+            }
+        ]
+    )
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "model_id": model_id,
+                "model_name": model_id,
+                "passed": True,
+                "score": 0.8,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            }
+            for model_id in ("high_dividend", "dividend_growth")
+        ]
+    )
+    bundle = {
+        "filing_aligned": 25_153_000.0,
+        "screen_ttm": 15_565_750.0,
+        "currency": "GBP",
+        "divergence_flagged": False,
+    }
+    with patch(
+        "value_investor.scoring.fcf.reconcile_fcf_for_ticker",
+        return_value=bundle,
+    ):
+        suppressed = suppress_dividend_family_fcf_basis_passes(
+            model_results,
+            universe,
+            output_dir=None,
+        )
+    for model_id in ("high_dividend", "dividend_growth"):
+        row = suppressed.loc[suppressed["model_id"] == model_id].iloc[0]
+        assert bool(row["passed"]) is False
+        assert "Dividend yield suppressed" in str(row["failed_criteria"])
 
 
 def test_enrich_screening_snapshot_dividend_dual_fcf_attaches_labelled_coverage():

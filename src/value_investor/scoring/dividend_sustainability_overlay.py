@@ -212,11 +212,20 @@ def _dividend_fcf_bundle_overlay_kwargs(
     screen_ttm = bundle.get("screen_ttm")
     if screen_ttm is None:
         screen_ttm = screen_ttm_from_row(series)
+    from value_investor.scoring.fcf_basis_overlay import (
+        fcf_basis_reconciliation_material_divergence,
+    )
+
+    material_reconciliation = fcf_basis_reconciliation_material_divergence(
+        bundle if isinstance(bundle, dict) else {},
+        screen_ttm=screen_ttm,
+    )
     return {
         "filing_aligned": filing_aligned,
         "screen_ttm": screen_ttm,
         "divergence_flagged": bool(bundle.get("divergence_flagged"))
-        or bool(bundle.get("fcf_divergence_flagged")),
+        or bool(bundle.get("fcf_divergence_flagged"))
+        or material_reconciliation,
         "fcf_definition_divergence": bool(bundle.get("fcf_definition_divergence"))
         or bool(series.get("fcf_definition_divergence")),
     }
