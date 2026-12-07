@@ -8966,28 +8966,10 @@
     "ZOYOL_EQ",
     "ZPHRL_EQ",
     "ZYTL_EQ",
-    "CDLR1_US_EQ"
+    "CDLR1_US_EQ",
+    "SMDS_US_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WCHl_EQ",
-      "venue": "LSE",
-      "yahoo": "WCH.L",
-      "isin": "JE00BZBYC658",
-      "name": "450",
-      "seconds": 4.073,
-      "outcome": "miss",
-      "at": "2026-12-02T06:54:51.277521+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.072
-      },
-      "screen_seconds": 4.072,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "WGBl_EQ",
       "venue": "LSE",
@@ -9727,6 +9709,25 @@
         "seconds": 4.085
       },
       "screen_seconds": 4.085,
+      "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SMDS_US_EQ",
+      "venue": "US",
+      "yahoo": "SMDS",
+      "isin": "US23335X2045",
+      "name": "SMDS",
+      "seconds": 3.028,
+      "outcome": "saved",
+      "at": "2026-12-07T18:00:47.662567+00:00",
+      "rows": 1,
+      "screen": {
+        "signal": "insufficient_data",
+        "fits": false,
+        "data_quality_score": 0.3,
+        "seconds": 2.619
+      },
+      "screen_seconds": 2.619,
       "signal": "insufficient_data"
     }
   ],
@@ -107734,43 +107735,50 @@
     }
   ],
   "last": {
-    "t212_ticker": "CDLR1_US_EQ",
+    "t212_ticker": "SMDS_US_EQ",
     "venue": "US",
-    "yahoo": "CDLR1",
-    "isin": "GB00BN49H029",
-    "name": "CDLR",
-    "seconds": 4.143,
-    "outcome": "miss",
-    "at": "2026-12-07T18:00:37.294234+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "SMDS",
+    "isin": "US23335X2045",
+    "name": "SMDS",
+    "seconds": 3.028,
+    "outcome": "saved",
+    "at": "2026-12-07T18:00:47.662567+00:00",
+    "rows": 1,
+    "filings": [
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/2145470/000162828026076611/dssmith-6xk.htm",
+        "has_body": true
+      }
+    ],
     "screen": {
       "signal": "insufficient_data",
       "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.085
+      "data_quality_score": 0.3,
+      "seconds": 2.619
     },
-    "screen_seconds": 4.085,
+    "screen_seconds": 2.619,
     "signal": "insufficient_data"
   },
-  "updated_at": "2026-12-07T18:00:42.505802+00:00",
+  "updated_at": "2026-12-07T18:00:47.662567+00:00",
   "totals": {
-    "screened": 8965,
+    "screened": 8966,
     "signals": {
       "buy": 2292,
       "avoid": 1902,
       "hold": 1702,
-      "insufficient_data": 3027,
+      "insufficient_data": 3028,
       "strong_buy": 42
     },
-    "signals_n": 8965,
-    "screen_seconds_sum": 136580.7400000009,
-    "screen_seconds_n": 8965,
+    "signals_n": 8966,
+    "screen_seconds_sum": 136583.3590000009,
+    "screen_seconds_n": 8966,
     "outcomes": {
       "miss": 5145,
-      "saved": 3820
+      "saved": 3821
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
-  "skipped_held": 1638
+  "skipped_held": 1632
 }
