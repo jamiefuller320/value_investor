@@ -999,7 +999,8 @@ def test_commit_lists_use_shard_dir_not_the_old_log() -> None:
     for path in commit_paths[:4]:
         assert "docs/data/agent_usage" in path.read_text(encoding="utf-8")
     paper = (_REPO / ".github/workflows/paper-auto.yml").read_text(encoding="utf-8")
-    assert "file_pattern: docs/data/**" in paper
+    owned = paper.split("GHA_COMMIT_OWNED:", 1)[1].split("run:", 1)[0]
+    assert "docs/data" in owned
     email = (_REPO / ".github/workflows/email-report.yml").read_text(encoding="utf-8")
     assert "docs/data/agent_usage_cost_backfill.json" in email
     assert "docs/data/agent_usage_weekly.json" in email

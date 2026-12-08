@@ -5653,7 +5653,9 @@
           "ftse-paper",
           "paper_automation",
           "surveillance"
-        ]
+        ],
+        "resolution": "push_retry",
+        "resolution_note": "Monday 11:54 UTC run 47814737791 and Tuesday 08:28 UTC run 48019840870 both finished the pass, then git-auto-commit-action was rejected (fetch first) because ingest moved main. Monday 13:22 UTC run 47829794383 succeeded and is the post-settle rebalance. Tuesday's lost commit was pre-settle (trades=0); the next orchestrator dispatch recomputes it. paper-auto now commits the dirty docs/data delta with scripts/gha_commit_artifacts.sh (30 attempts). Park history kept. Queue not unparked."
       },
       "acceptance_criteria": [
         "Prompt or export change is covered by a parser/unit test",
@@ -5673,7 +5675,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "merged",
       "parked_reason": "automation waste reburn — 7 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_policy": "reburn_loop",
       "parked_at": "2026-12-07T12:35:52.947131+00:00",
@@ -5694,7 +5696,12 @@
         "failure_checks": {},
         "failure_count": 7,
         "at": "2026-12-07T12:35:49.175104+00:00"
-      }
+      },
+      "branch_name": "cursor/paper-auto-push-retry-6e8e",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1552",
+      "pr_number": 1552,
+      "completed_at": "2026-12-08T13:32:33+00:00",
+      "merged_at": "2026-12-08T13:32:33+00:00"
     },
     {
       "id": "eng-20261110-09",

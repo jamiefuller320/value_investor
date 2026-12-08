@@ -1,6 +1,7 @@
 """Tests for independent paper automation and session settle gating."""
 
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from value_investor.paper_automation import (
@@ -328,3 +329,18 @@ def test_run_daily_automation_skips_duplicate_rebalance_same_day(tmp_path, monke
     )
     assert second.acted is False
     assert "Already rebalanced today" in second.note
+
+
+def test_paper_auto_workflow_retries_rejected_main_push():
+    """Ingest can move main after the pass is committed; one push drops it."""
+    text = Path(".github/workflows/paper-auto.yml").read_text(encoding="utf-8")
+    assert "scripts/gha_commit_artifacts.sh" in text
+    assert "stefanzweifel/git-auto-commit-action" not in text
+    assert "git pull --rebase --autostash" not in text
+    assert "id: paper_commit" in text
+    assert "steps.paper_commit.outputs.changes_detected == 'true'" in text
+    assert "bash scripts/dispatch_pages.sh" in text
+    owned = text.split("GHA_COMMIT_OWNED:", 1)[1].split("run:", 1)[0]
+    assert "docs/data" in owned
+    assert 'GHA_COMMIT_ATTEMPTS: "30"' in text
+    assert 'GHA_COMMIT_SLEEP_CAP: "5"' in text
