@@ -9,9 +9,12 @@ usable (index → key bodies → memo) only — AI eligibility stays FTSE-scoped
 Universe: FTSE live ``latest.json`` ∪ ``ladder.admitted_learning_markets``.
 Does not deepen ingest, rememo, or dispatch engineering. Library shard
 ``has_memo`` joins a sibling ``research_home_market`` (exact Yahoo ticker)
-when the local home is empty; FTSE live stays on ``docs/data/research``.
-Does not copy or symlink memos. Persists ``docs/data/buy_tier_flip_lag.json``
-so cohorts are comparable by ``market_id``.
+when the local home is empty. A missing local filings index joins the same
+universe: the first sibling ``markets/*/screen/research`` index for that exact
+ticker, preferring one that already has key bodies (``index_home_market``).
+FTSE live stays on ``docs/data/research``. Does not copy or symlink memos or
+filings indexes. Persists ``docs/data/buy_tier_flip_lag.json`` so cohorts are
+comparable by ``market_id``.
 """
 
 from __future__ import annotations
@@ -251,7 +254,7 @@ class FlipMarketSource:
     memo_dir: Path
     usable_mode: UsableMode
     screen_source: str
-    # Library shards only: enable observe-only sibling ``research.md`` join.
+    # Library shards only: enable observe-only sibling memo and filings-index join.
     library_root: Path | None = None
 
 
@@ -283,6 +286,7 @@ class FlipLagSnapshot:
     status: str = "open"  # open | usable
     stages: dict[str, bool] = field(default_factory=dict)
     memo_home_market: str | None = None
+    index_home_market: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -294,6 +298,7 @@ class FlipLagSnapshot:
             "flip_at": self.flip_at,
             "first_surfaced_at": self.first_surfaced_at,
             "has_index": self.has_index,
+            "index_home_market": self.index_home_market,
             "index_at": self.index_at,
             "key_bodies": self.key_bodies,
             "has_memo": self.has_memo,
@@ -354,6 +359,50 @@ def _sibling_library_memo(
     if home:
         return True, home
     return False, None
+
+
+def _market_id_of_research_root(research_root: Path) -> str | None:
+    """``markets/<id>/screen/research`` → ``<id>``."""
+    screen = research_root.parent
+    market = screen.parent
+    if screen.name != "screen" or research_root.name != "research":
+        return None
+    mid = str(market.name or "").strip()
+    return mid or None
+
+
+def _sibling_filing_index(
+    ticker: str,
+    *,
+    market_id: str,
+    usable_mode: UsableMode,
+    library_root: Path | None,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Observe-only: local index missing → exact-ticker sibling filings index.
+
+    Walks ``library_research_dirs`` (focus market, then other library shards).
+    Prefers a sibling whose index already has key bodies. Does not copy the
+    index, and does not read FTSE live ``docs/data/research``.
+    """
+    if usable_mode != "factory_path" or library_root is None:
+        return None, None
+    from value_investor.research.market_store import library_research_dirs
+
+    best: tuple[dict[str, Any], str] | None = None
+    for root in library_research_dirs(Path(library_root), market_id):
+        mid = _market_id_of_research_root(root)
+        if not mid or mid == market_id:
+            continue
+        meta = _index_meta(ticker, research_root=root)
+        if not meta.get("has_index"):
+            continue
+        if meta.get("key_bodies"):
+            return meta, mid
+        if best is None:
+            best = (meta, mid)
+    if best is None:
+        return None, None
+    return best
 
 
 def _blocking_stage(
@@ -562,6 +611,17 @@ def snapshot_flip_name(
     effective = _effective_buy_signal(signal, adjusted_str)
 
     index_meta = _index_meta(ticker, research_root=research_root)
+    index_home_market: str | None = mid if index_meta["has_index"] else None
+    if not index_meta["has_index"]:
+        sibling_meta, sibling_home = _sibling_filing_index(
+            ticker,
+            market_id=mid,
+            usable_mode=mode,
+            library_root=library_root,
+        )
+        if sibling_meta is not None:
+            index_meta = sibling_meta
+            index_home_market = sibling_home
     has_index = bool(index_meta["has_index"])
     key_bodies = bool(index_meta["key_bodies"])
     index_at = _parse_dt(index_meta.get("index_at"))
@@ -669,6 +729,7 @@ def snapshot_flip_name(
         status="usable" if usable else "open",
         stages=stages,
         memo_home_market=memo_home_market,
+        index_home_market=index_home_market,
     )
 
 

@@ -690,6 +690,13 @@ def test_factory_path_dual_suffix_does_not_join(tmp_path: Path):
 def test_ftse_live_does_not_join_library_sibling(tmp_path: Path):
     library = tmp_path / "library"
     _library_research_md(library, "sp500", "LAG.L")
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "LAG.L",
+        fetched_at="2026-09-21T10:00:00+00:00",
+        annual_bodies=1,
+        interim_bodies=1,
+    )
     latest = tmp_path / "latest.json"
     research = tmp_path / "research"
     research.mkdir()
@@ -726,4 +733,227 @@ def test_ftse_live_does_not_join_library_sibling(tmp_path: Path):
     payload = json.loads(store.read_text(encoding="utf-8"))
     row = payload["open"][0]
     assert row["has_memo"] is False
+    assert row["has_index"] is False
+    assert row["index_home_market"] is None
     assert row["blocking_stage"] == "no_index"
+
+
+def test_factory_path_missing_local_index_binds_sibling_index(tmp_path: Path):
+    """nasdaq100/CEG shape: exact-ticker filings index lives on the research home."""
+    library = tmp_path / "library"
+    local_research = library / "markets" / "nasdaq100" / "screen" / "research"
+    local_research.mkdir(parents=True)
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "CEG",
+        fetched_at="2026-11-22T13:51:15+00:00",
+        annual_bodies=2,
+        interim_bodies=1,
+    )
+    _library_research_md(library, "sp500", "CEG", created_at="2026-11-22T07:00:21+00:00")
+    store = tmp_path / "flip_lag.json"
+    now = datetime(2026, 12, 8, 8, 0, tzinfo=UTC)
+    sources = [
+        FlipMarketSource(
+            market_id="nasdaq100",
+            reports=[
+                {
+                    "ticker": "CEG",
+                    "name": "Constellation Energy Corporation",
+                    "signal": "buy",
+                    "signal_since": "2026-12-06",
+                }
+            ],
+            research_root=local_research,
+            memo_dir=local_research,
+            usable_mode="factory_path",
+            screen_source="test://nasdaq100",
+            library_root=library,
+        )
+    ]
+    payload = update_buy_tier_flip_lag(sources=sources, store_path=store, now=now, persist=True)
+    assert payload["open"] == []
+    assert ops_finding_from_flip_lag(payload) is None
+    row = payload["recently_usable"][0]
+    assert row["has_index"] is True
+    assert row["key_bodies"] is True
+    assert row["has_memo"] is True
+    assert row["index_home_market"] == "sp500"
+    assert row["memo_home_market"] == "sp500"
+    assert row["usable"] is True
+    assert row["blocking_stage"] is None
+    assert not (local_research / "CEG" / "sources" / "filings" / "filings_index.json").exists()
+
+
+def test_factory_path_sibling_index_without_key_bodies(tmp_path: Path):
+    library = tmp_path / "library"
+    local_research = library / "markets" / "nasdaq100" / "screen" / "research"
+    local_research.mkdir(parents=True)
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "CEG",
+        fetched_at="2026-11-22T13:51:15+00:00",
+        annual_bodies=0,
+        interim_bodies=0,
+        interim_total=0,
+    )
+    store = tmp_path / "flip_lag.json"
+    now = datetime(2026, 12, 8, 8, 0, tzinfo=UTC)
+    sources = [
+        FlipMarketSource(
+            market_id="nasdaq100",
+            reports=[
+                {
+                    "ticker": "CEG",
+                    "name": "Constellation Energy Corporation",
+                    "signal": "buy",
+                    "signal_since": "2026-12-06",
+                }
+            ],
+            research_root=local_research,
+            memo_dir=local_research,
+            usable_mode="factory_path",
+            screen_source="test://nasdaq100",
+            library_root=library,
+        )
+    ]
+    payload = update_buy_tier_flip_lag(sources=sources, store_path=store, now=now, persist=True)
+    row = payload["open"][0]
+    assert row["has_index"] is True
+    assert row["key_bodies"] is False
+    assert row["index_home_market"] == "sp500"
+    assert row["blocking_stage"] == "no_key_bodies"
+    assert not (local_research / "CEG").exists()
+
+
+def test_factory_path_different_suffix_index_stays_unbound(tmp_path: Path):
+    library = tmp_path / "library"
+    local_research = library / "markets" / "ftse_smallcap" / "screen" / "research"
+    local_research.mkdir(parents=True)
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "SHEL",
+        fetched_at="2026-09-21T10:00:00+00:00",
+        annual_bodies=1,
+        interim_bodies=1,
+    )
+    store = tmp_path / "flip_lag.json"
+    now = datetime(2026, 9, 24, 12, 0, tzinfo=UTC)
+    sources = [
+        FlipMarketSource(
+            market_id="ftse_smallcap",
+            reports=[
+                {
+                    "ticker": "SHEL.L",
+                    "name": "Shell UK",
+                    "signal": "buy",
+                    "signal_since": "2026-09-20",
+                }
+            ],
+            research_root=local_research,
+            memo_dir=local_research,
+            usable_mode="factory_path",
+            screen_source="test://ftse_smallcap",
+            library_root=library,
+        )
+    ]
+    payload = update_buy_tier_flip_lag(sources=sources, store_path=store, now=now, persist=True)
+    row = payload["open"][0]
+    assert row["has_index"] is False
+    assert row["index_home_market"] is None
+    assert row["blocking_stage"] == "no_index"
+    assert not (local_research / "SHEL.L").exists()
+
+
+def test_factory_path_prefers_sibling_index_with_key_bodies(tmp_path: Path):
+    library = tmp_path / "library"
+    local_research = library / "markets" / "nasdaq100" / "screen" / "research"
+    local_research.mkdir(parents=True)
+    _write_index(
+        library / "markets" / "aex" / "screen" / "research",
+        "CEG",
+        fetched_at="2026-11-01T00:00:00+00:00",
+        annual_bodies=0,
+        interim_bodies=0,
+        interim_total=0,
+    )
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "CEG",
+        fetched_at="2026-11-22T13:51:15+00:00",
+        annual_bodies=1,
+        interim_bodies=1,
+    )
+    store = tmp_path / "flip_lag.json"
+    now = datetime(2026, 12, 8, 8, 0, tzinfo=UTC)
+    sources = [
+        FlipMarketSource(
+            market_id="nasdaq100",
+            reports=[
+                {
+                    "ticker": "CEG",
+                    "name": "Constellation Energy Corporation",
+                    "signal": "buy",
+                    "signal_since": "2026-12-06",
+                }
+            ],
+            research_root=local_research,
+            memo_dir=local_research,
+            usable_mode="factory_path",
+            screen_source="test://nasdaq100",
+            library_root=library,
+        )
+    ]
+    payload = update_buy_tier_flip_lag(sources=sources, store_path=store, now=now, persist=True)
+    row = payload["open"][0]
+    assert row["has_index"] is True
+    assert row["key_bodies"] is True
+    assert row["has_memo"] is False
+    assert row["index_home_market"] == "sp500"
+    assert row["blocking_stage"] == "no_memo"
+
+
+def test_factory_path_local_index_is_not_replaced_by_sibling(tmp_path: Path):
+    library = tmp_path / "library"
+    local_research = library / "markets" / "nasdaq100" / "screen" / "research"
+    _write_index(
+        local_research,
+        "CEG",
+        fetched_at="2026-12-07T00:00:00+00:00",
+        annual_bodies=0,
+        interim_bodies=0,
+        interim_total=0,
+    )
+    _write_index(
+        library / "markets" / "sp500" / "screen" / "research",
+        "CEG",
+        fetched_at="2026-11-22T13:51:15+00:00",
+        annual_bodies=1,
+        interim_bodies=1,
+    )
+    store = tmp_path / "flip_lag.json"
+    now = datetime(2026, 12, 8, 8, 0, tzinfo=UTC)
+    sources = [
+        FlipMarketSource(
+            market_id="nasdaq100",
+            reports=[
+                {
+                    "ticker": "CEG",
+                    "name": "Constellation Energy Corporation",
+                    "signal": "buy",
+                    "signal_since": "2026-12-06",
+                }
+            ],
+            research_root=local_research,
+            memo_dir=local_research,
+            usable_mode="factory_path",
+            screen_source="test://nasdaq100",
+            library_root=library,
+        )
+    ]
+    payload = update_buy_tier_flip_lag(sources=sources, store_path=store, now=now, persist=True)
+    row = payload["open"][0]
+    assert row["has_index"] is True
+    assert row["key_bodies"] is False
+    assert row["index_home_market"] == "nasdaq100"
+    assert row["blocking_stage"] == "no_key_bodies"

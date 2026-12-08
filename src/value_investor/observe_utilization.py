@@ -459,6 +459,8 @@ def _flip_lag_instrument(
             "blocking_stage": row.get("blocking_stage"),
             "has_memo": row.get("has_memo"),
             "memo_home_market": row.get("memo_home_market"),
+            "has_index": row.get("has_index"),
+            "index_home_market": row.get("index_home_market"),
             "hours_since_flip": row.get("hours_since_flip"),
         }
 
