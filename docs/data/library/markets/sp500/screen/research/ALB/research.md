@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 19 · Updated 2026-12-08T07:43:58.650547+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-08T18:48:31.029136+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.60
-Rationale: Empty news since last refresh; on-file FY2025 statutory loss, filing FCF ~$692m versus TTM ~$1.44bn and leverage still weaken the buy case; no new filing evidence.
+Confidence: 0.65
+Rationale: New 8-K on Kemerton exit and $2.3–2.6bn expected Q4 charges sits alongside FY2025 statutory loss, the filing-to-TTM FCF gap and leverage—filing evidence further weakens the buy case.
 RiskTags: cyclical, leverage, accounting
 
 ## Weekly updates
@@ -94,3 +94,9 @@ No material change versus the prior caution view.
 
 
 ### 2026-12-08T07:43:58.650547+00:00
+
+
+### 2026-12-08T18:48:31.029136+00:00
+Indexed 8-K (filed 7 Dec, event 4 Dec): Kemerton will not restart; expected charges ~$2.3bn–$2.6bn, largely impairment, to be recognised in Q4 2026.  
+Two Yahoo pieces repeat the charge narrative; FY2025 filing FCF ~$692m vs TTM ~$1.44bn and ~$3.3bn debt are unchanged on screen inputs.  
+Material versus the morning refresh: filing-backed asset write-down and exit cost risk reinforce caution on the buy signal.

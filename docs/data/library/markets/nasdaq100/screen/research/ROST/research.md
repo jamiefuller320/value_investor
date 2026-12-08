@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 8 · Updated 2026-12-08T07:40:26.996348+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-08T18:37:27.835377+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Empty 03:32 UTC news batch; on-file 19 Nov FY26 Q3 8-K still modestly confirms the buy screen, while IEEPA-related EPS lift and cyclical risks limit conviction.
+Confidence: 0.74
+Rationale: 7 Dec FY26 Q3 10-Q aligns with the 19 Nov 8-K and modestly confirms the buy screen; IEEPA-related EPS lift and cyclical, competitive and tariff risks still limit conviction.
 RiskTags: cyclical, competitive, leverage, regulatory
 
 ## Weekly updates
@@ -39,3 +39,9 @@ No material change.
 
 
 ### 2026-12-08T07:40:26.996348+00:00
+
+
+### 2026-12-08T18:37:27.835377+00:00
+7 Dec FY26 Q3 10-Q filed (period end 31 Oct): sales +12%, comps +8%, diluted EPS $1.91; nine-month EPS includes ~$0.60 IEEPA benefit per the filing.  
+18:37 UTC news batch is ETF flows, TJX/HomeGoods peer commentary and quote pages—no new issuer disclosures after the 10-Q.  
+Cyclical, competitive, leverage and tariff/regulatory themes in filings are unchanged.

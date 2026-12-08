@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 10 · Updated 2026-12-08T07:47:54.951590+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-08T18:53:51.990084+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.75
-Rationale: Follow-on commentary reaffirms subdued FY27 guidance and analyst target trims; the filing set is unchanged—research still weakens the quantitative buy case.
+Rationale: Post-earnings coverage cites a Barclays downgrade alongside earlier target cuts; filings are unchanged since the miss—research still weakens the quantitative buy case.
 RiskTags: cyclical, competitive, customer_concentration, key_person, litigation, pension, leverage
 
 ## Weekly updates
@@ -48,3 +48,9 @@ No new SEC filings beyond the 3 Dec FY26 10-K.
 
 
 ### 2026-12-08T07:47:54.951590+00:00
+
+
+### 2026-12-08T18:53:51.990084+00:00
+MarketBeat (8 Dec) reports a Barclays downgrade, adding to post–FY27-guidance analyst caution after JPMorgan’s target cut.  
+No new SEC filings since the 3 Dec FY26 10-K and earnings 8-K.  
+The other batch item is an options quote page, not substantive company news.

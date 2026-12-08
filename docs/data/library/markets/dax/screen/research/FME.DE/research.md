@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 40 · Updated 2026-12-08T07:23:56.820553+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-08T18:07:13.395752+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.44
-Rationale: Research still weakens strong buy: 5 Dec news mixes Berenberg buy with cautious outlook; Q3 reimbursement and parent–CEO themes persist; TTM FCF ~€1.79bn; Investegate wrong-ticker.
+Rationale: Research still weakens strong buy: 8 Dec commentary flags sub-€38 trading and US policy risk; Q3 reimbursement and governance themes persist; TTM FCF ~€1.72bn; Investegate remains wrong-ticker.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -197,3 +197,9 @@ Q3 US reimbursement, Fresenius SE versus CEO buying, and broader broker caution 
 
 
 ### 2026-12-08T07:23:56.820553+00:00
+
+
+### 2026-12-08T18:07:13.395752+00:00
+Two AktienCheck pieces (8 Dec): midday trade below €38 with cancelled treasury shares, and US government policy framed as a risk—no new operating figures.  
+18:06 UTC financials unchanged (Q3 revenue ~€4.9bn, TTM FCF ~€1.72bn); Q3 US reimbursement, broker caution and parent-versus-CEO themes persist.  
+Investegate bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.

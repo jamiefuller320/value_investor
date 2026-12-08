@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 22 · Updated 2026-12-08T07:20:18.611378+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-08T17:59:14.182762+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: No new disclosures since the 00:21 UTC refresh; the 03:07 UTC news batch is empty. HY27 results and upgraded FY27 guidance still support the buy screen, with competitive, cyclical and governance risks unchanged.
+Rationale: HY27 and upgraded FY27 guidance still underpin the buy screen; the 7 December CFO succession RNS is neutral on earnings but key-person and governance transition remain in focus.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -108,3 +108,9 @@ Last substantive disclosure remains the 13 October audited HY27 results, CyberOn
 
 
 ### 2026-12-08T07:20:18.611378+00:00
+
+
+### 2026-12-08T17:59:14.182762+00:00
+On 7 December an RNS appointed Andrew Kelly as CFO from no later than 7 June 2027; Andrew Holden will move to a dedicated COO role, as flagged in May.  
+No trading statement or FY27 guidance change since the 13 October audited HY27 results and CyberOne acquisition.  
+The 17:58 UTC news batch is three syndicated Kalkine pieces on the CFO appointment, governance and prior H1 themes—nothing beyond the RNS that alters the FY27 picture.

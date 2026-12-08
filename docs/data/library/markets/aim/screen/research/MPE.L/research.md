@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 38 · Updated 2026-12-08T07:37:01.694658+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T18:29:15.316781+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: Empty 5 Dec 03:26 news batch and no RNS after 4 Dec buyback; 27 Nov crop growth still supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate.
+Rationale: 8 Dec Kalkine buyback pieces and 7–8 Dec own-share RNS only; 27 Nov crop growth still supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -189,3 +189,9 @@ Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumu
 
 
 ### 2026-12-08T07:37:01.694658+00:00
+
+
+### 2026-12-08T18:29:15.316781+00:00
+Filings add 7 Dec and 8 Dec “transaction in own shares” only (VWAP ~1,907.81p and ~1,892.28p); last substantive disclosure remains 27 Nov crop and production update.  
+News adds two third-party Kalkine pieces on the buyback programme; no new operating fundamentals in the supplied batch.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

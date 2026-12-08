@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 40 · Updated 2026-12-08T07:50:11.602905+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-08T18:56:46.395284+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Empty 5 Dec news fetch; unresolved CMS star-rating suit and Medicare Advantage stress still weaken the quantitative buy case.
+Rationale: Cheapness and rising estimates in headlines do not offset unresolved CMS star-rating litigation and Medicare Advantage stress, so research still weakens the strong-buy screen case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -199,3 +199,9 @@ CMS star-rating litigation, the Goldman conviction-list exit and screen buy metr
 
 
 ### 2026-12-08T07:50:11.602905+00:00
+
+
+### 2026-12-08T18:56:46.395284+00:00
+8 Dec news adds valuation-below-median and rising earnings-estimate headlines, plus medical-cost and technical sentiment pieces; Humana, CVS and PBM items are sector colour only.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen strong_buy cash metrics are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

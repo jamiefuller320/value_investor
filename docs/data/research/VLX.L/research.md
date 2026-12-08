@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 39 · Updated 2026-12-08T07:42:38.995176+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-08T18:43:58.876930+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly confirms strong_buy via improving trend and accumulate timing, but the unresolved FCF basis gap and empty quarterly_income keep conviction below the screen.
+Rationale: Research partly confirms strong_buy via accumulate timing, but stable trend, the unresolved FCF basis gap and empty quarterly_income still cap conviction below the screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -194,3 +194,9 @@ Sources refreshed 5 Dec 03:36; `quarterly_income` is still empty in the financia
 
 
 ### 2026-12-08T07:42:38.995176+00:00
+
+
+### 2026-12-08T18:43:58.876930+00:00
+No material change since the 07:42 UTC refresh: **strong_buy** screen with **stable** trend and **accumulate** timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 18:43 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 8 Dec 18:43; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 15 · Updated 2026-12-08T07:37:03.793148+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-08T18:29:44.234245+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Thin 5 Dec news adds indirect CoreWeave–customer credit colour only; filing-backed research still modestly confirms the buy screen while OpenAI and backlog-concentration overhangs persist.
+Rationale: Cited AI-safety legislation advocacy adds regulatory positioning colour only; September filing-backed research still modestly confirms the buy screen amid OpenAI and backlog-concentration overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -76,3 +76,9 @@ The September filing-based picture is unchanged; OpenAI and customer-concentrati
 
 
 ### 2026-12-08T07:37:03.793148+00:00
+
+
+### 2026-12-08T18:29:44.234245+00:00
+Coverage highlights Brad Smith’s call for US AI-safety legislation and limits on dangerous AI capabilities, with a modest intraday share rebound tied partly to that messaging.  
+Opinion pieces recycle OpenAI revenue-stall and drawdown-from-peak themes; cited holder and price-target headlines are commentary, not new fundamentals.  
+Reported alignment with Meta on ending data-centre contract NDAs is peripheral; no new SEC filings or sourced financials in this batch—the September filing-based picture is unchanged.

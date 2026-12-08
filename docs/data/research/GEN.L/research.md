@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 20 · Updated 2026-12-08T07:25:56.699640+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-08T18:10:51.195165+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Screen cheapness holds (10/22, P/B ~0.9) but no RNS since Oct; the ~£84m underlying profit guide on soft Heating still caps research versus the strong buy signal.
+Rationale: Screen cheapness holds (10/22, price ~11% below 200-day MA) but no RNS since Oct; Oct ~£84m underlying profit guide on soft Heating still caps research versus the strong buy signal.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -99,3 +99,9 @@ Screen remains **strong buy** (10/22, ~79% composite, ~45% conviction, 12w stabl
 
 
 ### 2026-12-08T07:25:56.699640+00:00
+
+
+### 2026-12-08T18:10:51.195165+00:00
+No trading or results RNS since the 20 Oct trading update; the 8 Dec afternoon news batch is empty and the filings pull adds nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 12w stable); price ~11% below the 200-day MA; timing neutral per screen.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.

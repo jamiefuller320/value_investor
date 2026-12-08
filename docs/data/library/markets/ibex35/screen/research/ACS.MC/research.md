@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 5 · Updated 2026-12-08T07:18:33.706008+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-08T17:55:15.467128+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: The buy rests on Yahoo-led GARP/FCF-yield metrics (35.5% statutory growth, ~$2.3bn FY2025 FCF); ESEF FY2024–25 fragments support scale and unqualified audit but omit headline cash flows, while leverage, pensions and seasonally weak quart...
+Rationale: Research partly confirms the buy on FY2025 FCF and revenue, but negative quarterly TTM FCF, high debt and Hochtief pension underfunding in filings temper alignment with the screen.
 RiskTags: leverage, cyclical, pension, governance
 
 ## Weekly updates
@@ -24,3 +24,9 @@ RiskTags: leverage, cyclical, pension, governance
 
 
 ### 2026-12-08T07:18:33.706008+00:00
+
+
+### 2026-12-08T17:55:15.467128+00:00
+Eight Dec news adds JPM’s 2027 European construction outlook (sector lagged STOXX 600) and a Rankia dividend-calendar piece; neither discloses new ACS fundamentals.  
+Yahoo financials refreshed at 17:53 UTC; ~€2.3bn FY2025 FCF and the quarterly revenue path are unchanged in substance.  
+ESEF fragments still show leverage, pension underfunding and weak quarterly TTM cash flow; no new CNMV filing bodies in this pull.

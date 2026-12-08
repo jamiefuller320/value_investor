@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 23 · Updated 2026-12-08T07:41:49.881417+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-08T18:40:27.533937+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -114,3 +114,9 @@ Buy screen is two weeks and stable; RSI ~43 with accumulate timing (improved fro
 
 
 ### 2026-12-08T07:41:49.881417+00:00
+
+
+### 2026-12-08T18:40:27.533937+00:00
+No trading update or full-year results since the 12 November statement; no RNS indexed after the 1 December total voting rights filing.  
+Afternoon news pull since the morning refresh returned no articles.  
+Buy screen remains two weeks and stable with accumulate timing; full-year results date not in the files.

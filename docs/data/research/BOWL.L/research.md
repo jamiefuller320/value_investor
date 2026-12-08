@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 11 · Updated 2026-12-08T07:19:27.219445+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-08T17:57:38.188278+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: FY26 unaudited finals match October on revenue and adj PBT; statutory EPS fell and H1 FY27 UK LFL risk tempers timing, but £49.6m FCF before investment and net cash still support accumulate on the buy screen.
+Rationale: FY26 unaudited finals confirm revenue and adj PBT growth with strong pre-investment FCF and net cash; statutory EPS fell and H1 FY27 UK LFL risk tempers timing but still supports accumulate on the buy screen.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -54,3 +54,9 @@ Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; ac
 
 
 ### 2026-12-08T07:19:27.219445+00:00
+
+
+### 2026-12-08T17:57:38.188278+00:00
+No new trading or results RNS since the 2 December unaudited FY26 finals already reflected in the memo.  
+7 December director/PDMR shareholding is the only new filing; one 8 December Yahoo Finance piece on the post-results share move is secondary commentary, not company disclosure.  
+Accumulate timing on the buy screen is unchanged.

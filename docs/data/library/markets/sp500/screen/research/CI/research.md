@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 40 · Updated 2026-12-08T07:20:25.822444+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-08T17:59:59.460309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 SEC data still supports cheap adjusted earnings, but Evernorth PBM margin compression and CMS fraud-rule sector pressure modestly weaken the strong-buy research overlay.
+Rationale: Q3 2026 filings still support cheap adjusted earnings; routine Neville retirement 8-K and BofA sector commentary add no metrics; Evernorth margin and CMS risks still modestly weaken the strong-buy overlay.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -198,3 +198,9 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 
 
 ### 2026-12-08T07:20:25.822444+00:00
+
+
+### 2026-12-08T17:59:59.460309+00:00
+Since the 07:20 refresh, an 8-K (filed 7 Dec) reports EVP Everett Neville retiring 31 Dec 2026 with a paid advisory role through 2027; no earnings metrics in the filing.  
+8 Dec Yahoo cites BofA’s view that CI and managed care look well positioned despite policy risks; no new CI figures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.

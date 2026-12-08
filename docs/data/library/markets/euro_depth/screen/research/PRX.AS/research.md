@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 43 · Updated 2026-12-08T07:38:35.642461+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-08T18:34:32.081715+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Empty 03:31 UTC news batch and unchanged filings; research still weakens the buy case on H1 profit/cash-flow pressure, Tencent disposal reliance, and unverified screen TTM FCF.
+Rationale: 8 Dec Goldman EU media headlines are thin colour and do not name Prosus; research still weakens the buy on H1 profit/cash-flow pressure, Tencent disposal reliance, and unverified screen TTM FCF.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -214,3 +214,9 @@ Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty af
 
 
 ### 2026-12-08T07:38:35.642461+00:00
+
+
+### 2026-12-08T18:34:32.081715+00:00
+The 8 Dec batch adds Goldman Sachs headlines on EU media and internet upside into 2027; Prosus is not named in the pack summaries.  
+A European equities piece is macro-only; filings index unchanged on re-fetch.  
+Yahoo `quarterly_cashflow` is still empty after the 18:33 financials pull, so screen TTM FCF remains unverified.

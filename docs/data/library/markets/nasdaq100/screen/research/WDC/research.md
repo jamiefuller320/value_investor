@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 38 · Updated 2026-12-08T07:42:41.074139+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T18:44:21.371448+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.66
-Rationale: Empty news since the last refresh; on-file Q1 FY26 revenue and ~$4.29bn TTM FCF partly confirm the buy case while cyclical and concentration risks remain unresolved.
+Confidence: 0.67
+Rationale: Bernstein-cited multi-quarter HDD orders and on-file Q1 FY26 revenue and ~$4.29bn TTM FCF partly confirm buy; peer memory-peak warnings leave cyclical risks unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -189,3 +189,9 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 
 ### 2026-12-08T07:42:41.074139+00:00
+
+
+### 2026-12-08T18:44:21.371448+00:00
+Monday’s batch adds Bernstein purchase-order commentary (four to five quarters out) for WDC and Seagate, plus third-party neocloud/HDD demand pieces; peer Micron peak-cycle warnings add cyclical colour.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 37 · Updated 2026-12-08T07:42:16.814469+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T18:42:19.321515+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.64
-Rationale: Research still weakens the buy: one bearish Dow listicle adds no filings; Aug 10-Q, Belgian, reset and dividend themes are unchanged ahead of 17 Dec Q2.
-RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance
+Confidence: 0.65
+Rationale: Research still weakens the buy: pre-results commentary cites China weakness, BofA underperform, Moody's downgrade and flat dividend; no new SEC filings in the batch.
+RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
 
@@ -184,3 +184,9 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 
 
 ### 2026-12-08T07:42:16.814469+00:00
+
+
+### 2026-12-08T18:42:19.321515+00:00
+Since the 07:42 refresh, the batch is commentary only ahead of Q2; no new SEC filings in the supplied set.  
+Headlines cite China weakness, BofA underperform versus UBS-neutral Q2 expectations, wholesale-reset debate, cited Moody's downgrade and flat-dividend pressure.  
+Aug-2026 10-Q pressure and Belgian duty/VAT and franchise-reset themes are unchanged; Q2 FY27 on 17 Dec remains outside sources.

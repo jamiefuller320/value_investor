@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 37 · Updated 2026-12-08T07:44:09.925248+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T18:49:00.745615+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -184,3 +184,9 @@ No material change versus the prior structured verdict update.
 
 
 ### 2026-12-08T07:44:09.925248+00:00
+
+
+### 2026-12-08T18:49:00.745615+00:00
+News batch since the 07:44 refresh is empty; no new indexed articles in the supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+The binding Santos southern Taroom Trough agreement remains the latest ASX disclosure; no material change versus the prior structured verdict.

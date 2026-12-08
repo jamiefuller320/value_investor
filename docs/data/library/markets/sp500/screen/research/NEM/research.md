@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 37 · Updated 2026-12-08T07:37:07.945330+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T18:30:05.485612+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Unchanged ~$10.1bn TTM FCF still supports the strong-buy screen; empty news window—prior governance, cyclical and site-risk offsets unchanged.
+Rationale: ~$10.1bn TTM FCF still supports the strong-buy screen; new headlines are macro, peer and third-party sentiment only—prior cyclical and governance offsets unchanged.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -184,3 +184,9 @@ No material change versus the prior refresh; accumulate overlay unchanged versus
 
 
 ### 2026-12-08T07:37:07.945330+00:00
+
+
+### 2026-12-08T18:30:05.485612+00:00
+Since the 08 Dec morning refresh, the batch adds Kalkine on NEM slipping despite cited ~USD 3.24bn net cash, a Trefis portfolio-risk piece, macro gold/Fed coverage, peer-only Gold Fields/Northern Star headlines, and options quote pages.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+Headlines are cyclical, competitive and sentiment colour only; accumulate overlay unchanged versus the strong-buy screen.

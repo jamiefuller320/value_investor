@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 7 · Updated 2026-12-08T07:29:22.712986+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-08T18:17:18.313309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Latest filing remains 21 Oct Q3 RNS; screen buy still aligns on quality/GARP but FCF definition mismatch and cyclical Peru/Brazil risk leave research short of a full buy confirmation.
+Rationale: Latest filing remains the 21 Oct Q3 RNS; the buy screen still fits quality/GARP, but dual FCF definitions and Peru/Brazil cyclical/regulatory risk keep research shy of full buy confirmation.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -34,3 +34,9 @@ Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity o
 
 
 ### 2026-12-08T07:29:22.712986+00:00
+
+
+### 2026-12-08T18:17:18.313309+00:00
+No new RNS or regulatory filings since the 21 October Q3/9M production report; Monte Do Carmo FID status is not updated in supplied sources.  
+Today’s news batch is unrelated Google hits (Lloyds, Persimmon, Thales) plus a generic Yahoo Finance quote page—no Hochschild-specific disclosure.  
+No material change to screen inputs; FCF filing vs TTM mismatch and liquidity/leverage flags are unchanged.

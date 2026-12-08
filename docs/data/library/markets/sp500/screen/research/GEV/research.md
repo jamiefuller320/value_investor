@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 37 · Updated 2026-12-08T07:25:59.352967+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T18:11:12.773251+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below sourced TTM ~$17.15bn; prior Redburn downgrade and offshore-wind retrenchment keep cycle and execution risk, so research still weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below sourced TTM ~$17.15bn; Dec press adds JPMorgan and BMO target cuts on peaking power orders atop Redburn—research still weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
@@ -182,3 +182,9 @@ Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps
 
 
 ### 2026-12-08T07:25:59.352967+00:00
+
+
+### 2026-12-08T18:11:12.773251+00:00
+8 Dec batch adds BMO target cut to $1,075 and Yahoo recap of JPMorgan “peaking power orders” after Redburn; press cites 2026 FCF guidance $16–17bn—unverified beyond commentary.  
+18:10 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from 4 Dec remain unresolved.

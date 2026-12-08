@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 42 · Updated 2026-12-08T07:37:59.327520+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-08T18:32:27.783621+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -211,3 +211,9 @@ Pro forma net debt/EBITDA expected below 1.0× and adjusted EPS accretive in the
 
 
 ### 2026-12-08T07:37:59.327520+00:00
+
+
+### 2026-12-08T18:32:27.783621+00:00
+No material RNS since the 7 Dec Openway agreement; the 8 Dec index adds only a routine non-executive PDMR purchase.  
+The 8 Dec afternoon news batch is empty; Openway completion is not separately confirmed in indexed filings.  
+Strong-buy screen persists (fifth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.

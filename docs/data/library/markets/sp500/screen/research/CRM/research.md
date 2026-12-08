@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 50 · Updated 2026-12-08T07:20:31.148648+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-08T18:00:46.460809+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Thin post-00:22 news and unchanged softer cRPO/Q4 guidance still weaken the Strong Buy case; the 2 Dec 8-K and screen FCF (~$14.4bn) support accumulate, with no new filings.
+Confidence: 0.71
+Rationale: Softer cRPO/Q4 guidance and AI scepticism still weaken the Strong Buy case; the 3 Dec 10-Q and screen FCF (~$14.4bn) support accumulate rather than full confirmation.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -244,3 +244,9 @@ No new primary filings; leverage and competitive themes persist.
 
 
 ### 2026-12-08T07:20:31.148648+00:00
+
+
+### 2026-12-08T18:00:46.460809+00:00
+8 Dec headlines add SaaSpocalypse positioning, Q3 margin expansion versus higher AI spend, and ValueAct portfolio concentration; the 3 Dec 10-Q confirms ~$39.3bn noncurrent debt and a pending ~$5.7bn Braze deal.  
+Post-earnings softer cRPO/Q4 guidance and AI-scepticism remain the dominant narrative; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
+No new primary filings since the 3 Dec 10-Q.

@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 31 · Updated 2026-12-08T07:49:54.103925+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-08T18:55:58.835404+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: On-file Q3 EPS €3.14 and ~€2.53bn TTM FCF still confirm the strong-buy screen; the 03:44 news batch adds no filing-backed change.
+Rationale: On-file Q3 revenue €8.96bn and ~€2.53bn TTM FCF still confirm the strong-buy screen; the 18:55 news batch adds no filing-backed change.
 RiskTags: cyclical, governance, regulatory, key_person
 
 ## Weekly updates
@@ -154,3 +154,9 @@ Strong_buy screen and accumulate overlay stand.
 
 
 ### 2026-12-08T07:49:54.103925+00:00
+
+
+### 2026-12-08T18:55:58.835404+00:00
+`news_batch_20261208_185505` adds two items: boerse.de on OMV trading above its 20-day line (8 Dec) and a Neste BofA-upgrade peer headline; bodies are not in sources.  
+On-file Q3 2026 revenue €8.96bn, quarterly free cash flow €1.43bn and TTM free cash flow ~€2.53bn are unchanged; indexed filings remain three bodies, unchanged since September.  
+Strong_buy screen and accumulate overlay stand.

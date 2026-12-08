@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 38 · Updated 2026-12-08T07:38:01.748694+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T18:32:55.750334+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new issuer filings since Q3; patent-cliff, dividend–FCF strain and LNP litigation still outweigh press-only Prevnar/LITFULO noise and weaken the screen buy case.
+Rationale: Press on 2027 outlook and oncology/obesity pipeline does not offset the Q3 filing picture; patent cliff, dividend–FCF strain and LNP litigation still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -185,3 +185,9 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press
 
 
 ### 2026-12-08T07:38:01.748694+00:00
+
+
+### 2026-12-08T18:32:55.750334+00:00
+The 8 Dec batch adds dividend-yield and five-year return debate, a BMY comparison noting lighter Pfizer debt, oncology/obesity pipeline commentary, and press that Pfizer will discuss its 2027 financial outlook publicly.  
+Options quote pages only; no new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation and press-only LITFULO/HYMPAVZI themes are unchanged in the file set.

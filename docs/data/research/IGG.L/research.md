@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 13 · Updated 2026-12-08T07:30:42.556028+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-08T18:19:38.005426+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Filing-backed FCF and yield still underpin the buy screen; since redomiciliation the filing set is quiet but statutory vs adjusted EPS divergence and Jersey governance remain on watch.
+Rationale: Research modestly confirms the buy screen on unchanged filing-backed FCF; Dec TR-1 5% stakes add support but EPS-basis divergence and Jersey governance watches are unchanged.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -64,3 +64,9 @@ Buy screen unchanged on filing-backed FCF and yield (14 weeks, neutral timing); 
 
 
 ### 2026-12-08T07:30:42.556028+00:00
+
+
+### 2026-12-08T18:19:38.005426+00:00
+7 Dec RNS: TR-1 filings show Capital Group and Janus Henderson each above 5% voting rights (crossed 1–2 Dec); no trading statements or accounts.  
+News since the 07:30 refresh is empty; buy screen unchanged (15 weeks, neutral timing; FCF £486m).  
+Statutory vs adjusted EPS divergence warnings and Jersey governance watch items persist.

@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 38 · Updated 2026-12-08T07:30:46.848640+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T18:20:01.119450+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 2026 remains the latest filing set after the 03:21 refresh; an empty news batch adds nothing, so research stays neutral on the strong buy with prior risk themes unchanged.
-RiskTags: competitive, leverage, cyclical, litigation
+Rationale: A 7 Dec 8-K records voluntary EVP Global Services departure without disagreement; filed Q3 economics are unchanged, so research stays neutral on the strong buy.
+RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
 
@@ -187,3 +187,9 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 
 
 ### 2026-12-08T07:30:46.848640+00:00
+
+
+### 2026-12-08T18:20:01.119450+00:00
+Filings refreshed at 18:19 UTC on 8 Dec add an 8-K (filed 7 Dec): EVP Global Services & Delivery Scott Hensel steps down on 31 Dec, with no disagreement on financials or operations.  
+The 8 Dec afternoon news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Anthropic, broad market commentary).  
+Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures; prior risk themes are unchanged.

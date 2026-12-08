@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 23 · Updated 2026-12-08T07:40:52.931391+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-08T18:38:42.475892+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: The 5 Dec overnight pull adds no news; annual-only filings still leave softer-demand themes unverified—screen cheapness/risk fits, so research neither strengthens nor weakens the buy case.
+Rationale: The 8 Dec evening pull adds no news; annual-only filings still leave softer-demand themes unverified—screen cheapness/risk fits, so research neither strengthens nor weakens the buy case.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -114,3 +114,9 @@ No filing-verified change; earlier unverified Autumn-demand press themes stand.
 
 
 ### 2026-12-08T07:40:52.931391+00:00
+
+
+### 2026-12-08T18:38:42.475892+00:00
+Since the 08 Dec morning refresh, the evening news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen persists at 21 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged; price ~12% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.

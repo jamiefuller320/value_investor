@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 43 · Updated 2026-12-08T07:21:49.598219+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-08T18:04:04.456694+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.60
-Rationale: The 03:12 UTC batch adds no articles since the 00:25 refresh; on-file Q3 8-K is unchanged, so research stays neutral on the hold screen.
-RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation
+Confidence: 0.59
+Rationale: The 18:03 UTC batch adds dividend and peak-AI-cycle press plus Nvidia supplier headlines; on-file Q3 8-K is unchanged, so research still mildly weakens the hold screen.
+RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
 
@@ -212,3 +212,9 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 
 
 ### 2026-12-08T07:21:49.598219+00:00
+
+
+### 2026-12-08T18:04:04.456694+00:00
+The 18:03 UTC batch adds press on a $0.63 dividend and a ~5% rally, Josh Brown peak-AI-buildout scepticism after record Q3, Michael Dell foundation 13F exit copy, and bullish interest-coverage/value headlines; Nvidia counsel’s blocked-deal testimony is peer context.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; cyclical and supplier-concentration press is louder without filing corroboration.

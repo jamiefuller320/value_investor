@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 14 · Updated 2026-12-08T07:48:05.703704+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-08T18:55:04.130723+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.50
-Rationale: Filed FCF ~$97B still supports the screen, but released House testimony and ongoing Oct-25 10-Q delay press weaken strong buy; no new quarterly filing body in the pack.
-RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting
+Rationale: Filed ~$97B FCF still supports the buy screen, but governance and regulatory overhang—including delayed 10-Q press—weakens the case; no new interim 10-Q body in the supplied pack.
+RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
 
@@ -65,3 +65,14 @@ No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existin
 
 
 ### 2026-12-08T07:48:05.703704+00:00
+
+
+### 2026-12-08T18:30:31.093687+00:00
+8 Dec coverage adds a DOJ indictment over alleged Megaspeed-linked Nvidia chip smuggling and press that US intelligence is reviewing Megaspeed; shares remained under pressure after a four-day losing streak before stabilising.  
+Headlines repeat delayed Oct-quarter 10-Q and internal-controls themes, counsel–CEO testimony gaps and Beijing-deal claims; Vance said Huang was told he is not under investigation and Trump publicly defended the firm.  
+No new SEC interim filing body in the supplied pack; filed OCF/FCF remain ~$103B/~$97B on the existing file set.
+
+### 2026-12-08T18:55:04.130723+00:00
+The post-18:30 batch is two Market Hang panel segments on Huang’s accountability and reported “divergence” inside Nvidia, alongside broader AI-limitation and Fed-rate commentary—not new disclosures.  
+No new SEC filing bodies in the pack; filed OCF/FCF remain ~$103B/~$97B on the existing file set.  
+Regulatory, governance and delayed 10-Q press themes from earlier 8 Dec coverage are unchanged.

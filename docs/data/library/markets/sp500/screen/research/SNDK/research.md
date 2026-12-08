@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 56 · Updated 2026-12-08T07:40:45.976782+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-08T18:38:25.390434+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Empty news slice; on-file cash flow stays very strong, but cyclical, regulatory and NAND-competition stress still weakens the strong-buy case without fresh issuer guidance.
+Rationale: Research weakens the strong-buy case: exceptional on-file cash flow is offset by memory-trade scepticism, a sharp two-day slide, and no fresh issuer guidance.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -262,3 +262,9 @@ Goldman target cut, Japanese NAND competition and 2027 cycle debate in the file 
 
 
 ### 2026-12-08T07:40:45.976782+00:00
+
+
+### 2026-12-08T18:38:25.390434+00:00
+8 December press reports a sharp two-day ~15% slide (including ~11% Monday), framing SNDK as harder hit than memory peers amid wider AI-chip pressure.  
+Stifel and Bernstein Micron target cuts feed memory-trade scepticism; bargain-versus-peak-earnings debate continues beside a bullish AI supercycle note.  
+No new SNDK issuer filings in the batch; financials re-fetched 8 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).

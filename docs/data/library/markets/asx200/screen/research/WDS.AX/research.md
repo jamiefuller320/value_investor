@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 9 · Updated 2026-12-08T07:50:37.932951+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-08T18:57:43.518566+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -44,3 +44,9 @@ No material change to filing evidence or fundamentals since the prior caution ov
 
 
 ### 2026-12-08T07:50:37.932951+00:00
+
+
+### 2026-12-08T18:57:43.518566+00:00
+18:56 news batch since 07:50 has no new articles; no Woodside disclosures in the refresh window.  
+Screen cash inputs unchanged: FY25 OCF $7.2bn and FCF −$0.8bn; Yahoo quarterly cash flow still empty.  
+No material change to filing evidence or fundamentals since the prior caution overlay.
