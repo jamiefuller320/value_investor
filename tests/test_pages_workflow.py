@@ -28,9 +28,7 @@ def test_pages_deploy_runs_after_artifact_upload() -> None:
     assert all("upload-pages-artifact" not in use for use in deploy_uses)
 
     upload = next(
-        step
-        for step in jobs["build"]["steps"]
-        if "upload-pages-artifact" in step.get("uses", "")
+        step for step in jobs["build"]["steps"] if "upload-pages-artifact" in step.get("uses", "")
     )
     assert upload["with"]["path"] == "docs"
     deploy = next(
