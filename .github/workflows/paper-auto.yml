@@ -217,18 +217,26 @@ jobs:
             --paper-root docs/data/paper_automation \
             --sync-task-status || true
 
-      - name: Sync main before commit
-        run: |
-          git pull --rebase --autostash origin main
-          python3 scripts/check_committed_data_json.py --changed
+      # Fetch+reset overlay with push retry (L348). A pull --rebase and then
+      # git-auto-commit-action still pushes once, and ingest moved main in that
+      # window (fetch first) on runs 47814737791 and 48019840870, so the pass
+      # never landed. Catalogue-explorer commits during the euro slot every few
+      # seconds; retry the short dirty-file commit the way email-report does.
+      - name: Check automation JSON
+        run: python3 scripts/check_committed_data_json.py --changed
 
       - name: Commit automation artifacts
         id: paper_commit
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          commit_message: "chore: daily paper automation [skip ci]"
-          file_pattern: docs/data/**
-          skip_fetch: false
+        env:
+          COMMIT_MESSAGE: "chore: daily paper automation [skip ci]"
+          GHA_COMMIT_LABEL: "Paper automation"
+          GHA_COMMIT_ATTEMPTS: "30"
+          GHA_COMMIT_SLEEP_CAP: "5"
+          # Same scope as the old file_pattern docs/data/**. The helper
+          # snapshots only files this job changed, then retries onto origin/main.
+          GHA_COMMIT_OWNED: |
+            docs/data
+        run: bash scripts/gha_commit_artifacts.sh
 
       - name: Deploy dashboard after paper-auto
         if: steps.paper_commit.outputs.changes_detected == 'true'
