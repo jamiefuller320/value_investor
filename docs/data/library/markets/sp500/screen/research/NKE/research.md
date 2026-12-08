@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 36 · Updated 2026-12-08T06:19:55.472475+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-08T07:42:16.814469+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -181,3 +181,6 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 
 
 ### 2026-12-08T06:19:55.472475+00:00
+
+
+### 2026-12-08T07:42:16.814469+00:00

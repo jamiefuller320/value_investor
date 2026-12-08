@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 9 · Updated 2026-12-08T06:27:42.197992+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-08T07:47:54.951590+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -45,3 +45,6 @@ No new SEC filings beyond the 3 Dec FY26 10-K.
 
 
 ### 2026-12-08T06:27:42.197992+00:00
+
+
+### 2026-12-08T07:47:54.951590+00:00

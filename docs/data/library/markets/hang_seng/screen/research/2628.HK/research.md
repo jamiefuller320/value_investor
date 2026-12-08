@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 50 · Updated 2026-12-08T05:51:15.159389+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-08T07:17:08.412266+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -251,3 +251,6 @@ Screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unc
 
 
 ### 2026-12-08T05:51:15.159389+00:00
+
+
+### 2026-12-08T07:17:08.412266+00:00

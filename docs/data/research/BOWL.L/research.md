@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 10 · Updated 2026-12-08T05:54:04.734411+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-08T07:19:27.219445+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -51,3 +51,6 @@ Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; ac
 
 
 ### 2026-12-08T05:54:04.734411+00:00
+
+
+### 2026-12-08T07:19:27.219445+00:00

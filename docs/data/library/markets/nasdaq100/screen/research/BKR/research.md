@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 38 · Updated 2026-12-08T05:53:32.371858+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T07:19:01.865622+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -191,3 +191,6 @@ Normalised post-Chart BKR earnings remain unverified in supplied primary filings
 
 
 ### 2026-12-08T05:53:32.371858+00:00
+
+
+### 2026-12-08T07:19:01.865622+00:00

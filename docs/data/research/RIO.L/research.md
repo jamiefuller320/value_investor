@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 9 · Updated 2026-12-08T06:17:19.441184+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-08T07:40:22.019976+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -46,3 +46,6 @@ Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earni
 
 
 ### 2026-12-08T06:17:19.441184+00:00
+
+
+### 2026-12-08T07:40:22.019976+00:00

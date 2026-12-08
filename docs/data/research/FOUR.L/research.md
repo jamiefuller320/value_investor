@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 41 · Updated 2026-12-08T05:59:52.919123+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-08T07:25:18.083794+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -203,3 +203,6 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 
 
 ### 2026-12-08T05:59:52.919123+00:00
+
+
+### 2026-12-08T07:25:18.083794+00:00

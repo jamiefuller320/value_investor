@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 41 · Updated 2026-12-08T06:14:03.688624+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-08T07:37:59.327520+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -208,3 +208,6 @@ Pro forma net debt/EBITDA expected below 1.0× and adjusted EPS accretive in the
 7 Dec 22:02 UTC news batch is empty since the 18:11 refresh; strong-buy screen persists (fifth week); accumulate overlay unchanged pending integration detail and FCF reconciliation.
 
 ### 2026-12-08T06:14:03.688624+00:00
+
+
+### 2026-12-08T07:37:59.327520+00:00

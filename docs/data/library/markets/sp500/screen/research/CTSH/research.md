@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 38 · Updated 2026-12-08T05:55:44.885438+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T07:20:51.754619+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -189,3 +189,6 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 
 
 ### 2026-12-08T05:55:44.885438+00:00
+
+
+### 2026-12-08T07:20:51.754619+00:00

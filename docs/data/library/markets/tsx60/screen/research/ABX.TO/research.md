@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 44 · Updated 2026-12-08T05:52:25.722931+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-08T07:18:08.032968+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -221,3 +221,6 @@ No new Barrick regulatory filings with fundamentals in this pull.
 
 
 ### 2026-12-08T05:52:25.722931+00:00
+
+
+### 2026-12-08T07:18:08.032968+00:00

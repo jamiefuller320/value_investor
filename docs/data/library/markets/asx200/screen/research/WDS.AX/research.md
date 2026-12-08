@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 8 · Updated 2026-12-08T06:29:05.321604+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-08T07:50:37.932951+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -41,3 +41,6 @@ No material change to filing evidence or fundamentals since the prior caution ov
 
 
 ### 2026-12-08T06:29:05.321604+00:00
+
+
+### 2026-12-08T07:50:37.932951+00:00

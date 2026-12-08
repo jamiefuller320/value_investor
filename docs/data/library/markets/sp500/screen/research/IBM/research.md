@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 37 · Updated 2026-12-08T06:04:31.105586+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T07:29:25.582923+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -184,3 +184,6 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 
 
 ### 2026-12-08T06:04:31.105586+00:00
+
+
+### 2026-12-08T07:29:25.582923+00:00

@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 27 · Updated 2026-12-08T06:10:10.238354+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-08T07:34:30.217125+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -136,3 +136,6 @@ Strong Buy screen (4 weeks; neutral timing); FCF definition/basis overlay unchan
 
 
 ### 2026-12-08T06:10:10.238354+00:00
+
+
+### 2026-12-08T07:34:30.217125+00:00

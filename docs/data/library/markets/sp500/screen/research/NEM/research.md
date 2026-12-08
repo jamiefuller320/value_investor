@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 36 · Updated 2026-12-08T06:13:02.026425+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-08T07:37:07.945330+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -181,3 +181,6 @@ No material change versus the prior refresh; accumulate overlay unchanged versus
 
 
 ### 2026-12-08T06:13:02.026425+00:00
+
+
+### 2026-12-08T07:37:07.945330+00:00

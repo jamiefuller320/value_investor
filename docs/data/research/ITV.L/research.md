@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 22 · Updated 2026-12-08T06:10:03.301567+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-08T07:34:24.753015+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -111,3 +111,6 @@ News batch since the 00:40 refresh (03:21 fetch) is empty; no new trading or res
 
 
 ### 2026-12-08T06:10:03.301567+00:00
+
+
+### 2026-12-08T07:34:24.753015+00:00

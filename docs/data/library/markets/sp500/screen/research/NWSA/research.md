@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 26 · Updated 2026-12-08T06:13:07.655042+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-08T07:37:15.757913+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -131,3 +131,6 @@ Screen buy signal and accumulate research overlay unchanged.
 
 
 ### 2026-12-08T06:13:07.655042+00:00
+
+
+### 2026-12-08T07:37:15.757913+00:00

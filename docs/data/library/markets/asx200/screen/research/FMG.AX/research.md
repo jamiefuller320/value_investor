@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 47 · Updated 2026-12-08T05:59:27.613900+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-08T07:24:54.677188+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -234,3 +234,6 @@ No material change; no new indexed filing bodies in the pack.
 
 
 ### 2026-12-08T05:59:27.613900+00:00
+
+
+### 2026-12-08T07:24:54.677188+00:00

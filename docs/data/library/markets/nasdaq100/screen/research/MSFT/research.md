@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 14 · Updated 2026-12-08T06:12:58.421571+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-08T07:37:03.793148+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -73,3 +73,6 @@ The September filing-based picture is unchanged; OpenAI and customer-concentrati
 
 
 ### 2026-12-08T06:12:58.421571+00:00
+
+
+### 2026-12-08T07:37:03.793148+00:00

@@ -1,6 +1,6 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 38 · Updated 2026-12-08T06:22:55.074662+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-08T07:43:56.097178+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -191,3 +191,6 @@ On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash
 
 
 ### 2026-12-08T06:22:55.074662+00:00
+
+
+### 2026-12-08T07:43:56.097178+00:00

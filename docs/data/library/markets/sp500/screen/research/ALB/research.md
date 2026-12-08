@@ -1,6 +1,6 @@
 # Albemarle Corporation (ALB) — Research memo
 
-_Version 18 · Updated 2026-12-08T06:22:57.529034+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-08T07:43:58.650547+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -91,3 +91,6 @@ No material change versus the prior caution view.
 
 
 ### 2026-12-08T06:22:57.529034+00:00
+
+
+### 2026-12-08T07:43:58.650547+00:00

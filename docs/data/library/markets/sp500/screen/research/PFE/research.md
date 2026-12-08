@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 37 · Updated 2026-12-08T06:14:07.045637+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T07:38:01.748694+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -182,3 +182,6 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation, press
 
 
 ### 2026-12-08T06:14:07.045637+00:00
+
+
+### 2026-12-08T07:38:01.748694+00:00

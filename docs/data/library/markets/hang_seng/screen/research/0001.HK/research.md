@@ -1,6 +1,6 @@
 # CK Hutchison Holdings Limited (0001.HK) — Research memo
 
-_Version 31 · Updated 2026-12-08T05:50:11.146956+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-08T07:16:18.296828+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -156,3 +156,6 @@ Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow 
 
 
 ### 2026-12-08T05:50:11.146956+00:00
+
+
+### 2026-12-08T07:16:18.296828+00:00

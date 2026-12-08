@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 30 · Updated 2026-12-08T06:19:52.640623+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-08T07:42:13.885790+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -151,3 +151,6 @@ Filings index refreshed at 03:35 on 5 Dec with 20 items; no new company-specific
 
 
 ### 2026-12-08T06:19:52.640623+00:00
+
+
+### 2026-12-08T07:42:13.885790+00:00

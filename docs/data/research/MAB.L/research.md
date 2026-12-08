@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 25 · Updated 2026-12-08T06:10:42.222517+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-08T07:34:54.360158+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -126,3 +126,6 @@ No material change to FY26 trading, leverage or post-amortisation cash-flow in s
 
 
 ### 2026-12-08T06:10:42.222517+00:00
+
+
+### 2026-12-08T07:34:54.360158+00:00

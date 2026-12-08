@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 7 · Updated 2026-12-08T05:56:56.318896+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-08T07:21:54.300005+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -34,3 +34,6 @@ Screen remains **buy**; leverage, CRA concentration and regulatory pricing debat
 
 
 ### 2026-12-08T05:56:56.318896+00:00
+
+
+### 2026-12-08T07:21:54.300005+00:00

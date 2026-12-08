@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 37 · Updated 2026-12-08T06:20:27.699487+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T07:42:41.074139+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -186,3 +186,6 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 
 ### 2026-12-08T06:20:27.699487+00:00
+
+
+### 2026-12-08T07:42:41.074139+00:00

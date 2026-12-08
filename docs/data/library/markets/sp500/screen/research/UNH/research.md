@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 39 · Updated 2026-12-08T06:28:40.408132+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-08T07:50:11.602905+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -196,3 +196,6 @@ CMS star-rating litigation, the Goldman conviction-list exit and screen buy metr
 
 
 ### 2026-12-08T06:28:40.408132+00:00
+
+
+### 2026-12-08T07:50:11.602905+00:00

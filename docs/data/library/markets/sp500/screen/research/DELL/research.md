@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 42 · Updated 2026-12-08T05:56:51.052194+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-08T07:21:49.598219+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -209,3 +209,6 @@ Screen remains **hold**; leverage, cyclical and regulatory risks are unchanged.
 
 
 ### 2026-12-08T05:56:51.052194+00:00
+
+
+### 2026-12-08T07:21:49.598219+00:00

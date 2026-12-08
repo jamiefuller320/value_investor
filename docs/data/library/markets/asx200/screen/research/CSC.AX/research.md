@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 43 · Updated 2026-12-08T05:55:39.505219+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-08T07:20:46.723358+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -216,3 +216,6 @@ No material change; primary interim financial disclosure gaps in the pack persis
 
 
 ### 2026-12-08T05:55:39.505219+00:00
+
+
+### 2026-12-08T07:20:46.723358+00:00

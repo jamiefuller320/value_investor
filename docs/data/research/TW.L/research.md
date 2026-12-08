@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 22 · Updated 2026-12-08T06:17:50.423736+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-08T07:40:52.931391+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -111,3 +111,6 @@ No filing-verified change; earlier unverified Autumn-demand press themes stand.
 
 
 ### 2026-12-08T06:17:50.423736+00:00
+
+
+### 2026-12-08T07:40:52.931391+00:00

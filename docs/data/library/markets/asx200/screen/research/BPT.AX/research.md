@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 36 · Updated 2026-12-08T06:23:10.628842+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-08T07:44:09.925248+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -181,3 +181,6 @@ No material change versus the prior structured verdict update.
 
 
 ### 2026-12-08T06:23:10.628842+00:00
+
+
+### 2026-12-08T07:44:09.925248+00:00

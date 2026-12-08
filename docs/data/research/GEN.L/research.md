@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 19 · Updated 2026-12-08T06:00:48.883340+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-08T07:25:56.699640+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -96,3 +96,6 @@ Screen remains **strong buy** (10/22, ~79% composite, ~45% conviction, 12w stabl
 
 
 ### 2026-12-08T06:00:48.883340+00:00
+
+
+### 2026-12-08T07:25:56.699640+00:00

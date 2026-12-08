@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 12 · Updated 2026-12-08T06:27:55.587100+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-08T07:48:05.703704+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -59,3 +59,9 @@ No new SEC filing bodies in the pack; OCF/FCF remain ~$103B/~$97B on the existin
 
 
 ### 2026-12-08T06:27:55.587100+00:00
+
+
+### 2026-12-08T07:37:11.466402+00:00
+
+
+### 2026-12-08T07:48:05.703704+00:00

@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 36 · Updated 2026-12-08T05:55:42.335738+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-08T07:20:48.674056+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -179,3 +179,6 @@ Post-quantum rally colour, uncorroborated layoff talk and governance themes from
 
 
 ### 2026-12-08T05:55:42.335738+00:00
+
+
+### 2026-12-08T07:20:48.674056+00:00
