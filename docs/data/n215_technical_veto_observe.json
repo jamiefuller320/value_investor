@@ -3,7 +3,7 @@
   "registration_id": "n215-soft-band-veto-v0",
   "recipe_id": "n215-soft-score-recipe-v0",
   "deferred_id": "N215",
-  "generated_at": "2026-12-08T03:03:32.700596+00:00",
+  "generated_at": "2026-12-08T07:52:54.542837+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "For each pre-registered soft-veto band threshold on sealed N200 closed episodes (charts \u2264 buy_ts), what is catch rate among deep losers (fair-cost \u2264 \u221210%) vs miss rate among large winners (\u2265 +10%)? Companion: risk_score distribution. Observe labels only \u2014 no live gate.",
@@ -64,8 +64,8 @@
   "cohort": {
     "N200_closed": 123,
     "N200_coverage": 121,
-    "N206_closed": 342,
-    "N206_coverage": 332,
+    "N206_closed": 343,
+    "N206_coverage": 333,
     "N210_closed": 8,
     "deep_losers": 8,
     "large_winners": 9,
@@ -193,20 +193,20 @@
         "live_veto": false
       },
       "N206": {
-        "closed": 342,
-        "coverage": 332,
-        "fired": 58,
+        "closed": 343,
+        "coverage": 333,
+        "fired": 59,
         "deep_catch": "10/44",
         "deep_n": 10,
         "deep_total": 44,
         "large_miss": "4/57",
         "large_n": 4,
         "large_total": 57,
-        "base_fc_median": 0.011615,
+        "base_fc_median": 0.011998,
         "alt_fc_median": 0.016594499999999998,
-        "base_fc_sum": 7.430444,
+        "base_fc_sum": 7.465339,
         "alt_fc_sum": 8.029151,
-        "delta_fc_sum": 0.598707,
+        "delta_fc_sum": 0.563812,
         "live_veto": false,
         "role": "full_cohort_contaminated_report_only",
         "claim_set": false,
@@ -233,20 +233,20 @@
         "claim_set": false
       },
       "N206_post_warm": {
-        "closed": 70,
-        "coverage": 69,
-        "fired": 10,
+        "closed": 71,
+        "coverage": 70,
+        "fired": 11,
         "deep_catch": "0/1",
         "deep_n": 0,
         "deep_total": 1,
         "large_miss": "0/6",
         "large_n": 0,
         "large_total": 6,
-        "base_fc_median": 0.026592,
+        "base_fc_median": 0.027768,
         "alt_fc_median": 0.029418,
-        "base_fc_sum": 1.850947,
+        "base_fc_sum": 1.885842,
         "alt_fc_sum": 1.726705,
-        "delta_fc_sum": -0.124242,
+        "delta_fc_sum": -0.159137,
         "live_veto": false,
         "role": "n206_warm_claim_set",
         "buy_day_range": "buy_day >= 2026-10-23",
@@ -24998,6 +24998,120 @@
         "death_cross": false,
         "lost_200": true,
         "bars": 502,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "EBO.AX",
+      "book": "N206",
+      "buy_ts": "2026-11-30T06:54:00+00:00",
+      "buy_day": "2026-11-30",
+      "fair_cost": 0.034895,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 501,
+      "risk_score": 0.298431,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.2984 band=PASS",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_elev_abs=0.468\u00d7w0.15\u21920.070",
+        "f_elev_range=0.242\u00d7w0.10\u21920.024",
+        "f_r20=0.160\u00d7w0.10\u21920.016",
+        "f_near_high=0.056\u00d7w0.12\u21920.007",
+        "twin_peak elev_abs=0.053174172544763997 elev_range=0.22737819025522057",
+        "failed_breakout_structure",
+        "hard_fires=I05",
+        "companion=n215-grind-mid60-pass-v0 mid_range_60=0.7709>=0.5"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.468258,
+        "f_elev_range": 0.242073,
+        "f_near_high": 0.055527,
+        "f_r20": 0.160407,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.016018,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 0.468258,
+          "weight": 0.15,
+          "contribution": 0.070239
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.242073,
+          "weight": 0.1,
+          "contribution": 0.024207
+        },
+        {
+          "feature": "f_r20",
+          "value": 0.160407,
+          "weight": 0.1,
+          "contribution": 0.016041
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.055527,
+          "weight": 0.12,
+          "contribution": 0.006663
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.016018,
+          "weight": 0.08,
+          "contribution": 0.001281
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.770898,
+      "grind_mid60_fire": true,
+      "raw": {
+        "t0": 17.45,
+        "dist_abs": 0.09444732745199794,
+        "r20": 0.02406103286384975,
+        "rsi_t0": 50.48054757208637,
+        "mid_range_60": 0.7708978328173369,
+        "twin": {
+          "i1": 412,
+          "i2": 497,
+          "peak1": 18.43,
+          "peak2": 18.19,
+          "trough": 14.96,
+          "peak_hi": 18.43,
+          "elev_abs": 0.053174172544763997,
+          "elev_range": 0.22737819025522057
+        },
+        "failed_bo": {
+          "break_i": 497,
+          "level": 18.09,
+          "spike": 18.19,
+          "t0": 17.45
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 501,
         "lookback_used": 126
       }
     },
