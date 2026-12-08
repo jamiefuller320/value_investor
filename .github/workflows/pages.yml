@@ -23,11 +23,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # deploy-pages lists run artifacts the moment it starts. An artifact just
+  # finalized in the same job is often still invisible, so deploy fails with
+  # "No artifacts named github-pages were found" (actions/deploy-pages#451;
+  # run 48031393221). Upload here; deploy only after this job has finished.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -40,6 +41,13 @@ jobs:
         with:
           path: docs
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
