@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `ai_judgment` · updated 2026-12-07T19:36:17.821918+00:00
+Track: `ai_judgment` · updated 2026-12-08T07:34:50.795804+00:00
 
 ## Portfolio loser feedback
 
@@ -17,30 +17,30 @@ Track: `ai_judgment` · updated 2026-12-07T19:36:17.821918+00:00
 - data_quality 0.95
 - conviction 75%
 
-### DTE.DE — intact / hold_tolerate (+0.3%)
+### DTE.DE — intact / hold_tolerate (+0.4%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 75%
 
-### C5H.IR — intact / hold_tolerate (+2.9%)
+### C5H.IR — intact / hold_tolerate (+3.1%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 76%
 
-### UMI.BR — intact / hold_tolerate (+3.6%)
+### AD.AS — intact / hold_tolerate (+4.1%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 85%
+
+### UMI.BR — intact / hold_tolerate (+4.7%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 91%
-
-### AD.AS — intact / hold_tolerate (+5.4%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 86%

@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-07T19:35:53.766516+00:00",
+  "generated_at": "2026-12-08T07:34:27.616311+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 8,
+    "closed_total": 9,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 3,
+    "open_with_thesis": 2,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 5,
-        "recovery_rate": 0.8,
-        "sold_underwater_rate": 0.2,
-        "mean_peak_unrealized_pct": 0.0308,
-        "mean_trough_unrealized_pct": 0.0102,
+        "closed_count": 6,
+        "recovery_rate": 0.8333,
+        "sold_underwater_rate": 0.1667,
+        "mean_peak_unrealized_pct": 0.0336,
+        "mean_trough_unrealized_pct": 0.0164,
         "outcome_labels": {
-          "recovered": 4,
+          "recovered": 5,
           "sold_underwater": 1
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 8,
+    "hold_closed_with_thesis": 9,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -579,7 +579,7 @@
       "ticker": "MIO.IR",
       "name": "Mincon Group plc",
       "started_at": "2026-12-04T07:34:30.161127+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -613,9 +613,9 @@
       "peak_unrealized_pct": 0.0476,
       "trough_unrealized_pct": 0.0476,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-08T07:34:27.546060+00:00",
+      "linked_sell_trade_id": "cc90c553-6a39-43a9-8cc8-3ceb63a6a3d6"
     }
   ],
   "swap_rotations": [
@@ -778,6 +778,13 @@
           "avg_sell_return": -0.0784,
           "avg_buy_return": 0.0469,
           "replacement_delta": 0.1253
+        },
+        {
+          "scored_at": "2026-12-08T07:34:27.546060+00:00",
+          "days_after": 56,
+          "avg_sell_return": -0.1373,
+          "avg_buy_return": 0.0594,
+          "replacement_delta": 0.1967
         }
       ],
       "sell_returns_since_rotation": {
@@ -1790,6 +1797,72 @@
       },
       "buy_returns_since_rotation": {
         "MIO.IR": 0.0476
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-08T07:34:27.546060+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-08T07:34:27.546060+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "MIO.IR",
+          "price": 0.88,
+          "shares": 316.85419,
+          "gross": 278.83,
+          "cost": 0.49,
+          "avg_cost_at_exit": 0.84,
+          "realized_pct": 0.0476,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.0476
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "GL9.IR",
+          "price": 18.74,
+          "shares": 4.354877,
+          "gross": 81.61,
+          "cost": 0.14
+        },
+        {
+          "ticker": "C5H.IR",
+          "price": 2.855,
+          "shares": 32.568823,
+          "gross": 92.98,
+          "cost": 0.16
+        },
+        {
+          "ticker": "OIZ.IR",
+          "price": 4.1,
+          "shares": 25.186123,
+          "gross": 103.26,
+          "cost": 0.18
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "MIO.IR": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "GL9.IR": 0.0,
+        "C5H.IR": 0.0,
+        "OIZ.IR": 0.0
       },
       "verdict": null,
       "closed_at": null

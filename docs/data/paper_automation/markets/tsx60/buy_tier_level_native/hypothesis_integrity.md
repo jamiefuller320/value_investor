@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-07T19:35:22.151383+00:00
+Track: `buy_tier_level_native` · updated 2026-12-08T07:33:56.556805+00:00
 
 ## Portfolio loser feedback
 
@@ -10,7 +10,7 @@ Track: `buy_tier_level_native` · updated 2026-12-07T19:35:22.151383+00:00
 
 ## Holding reviews
 
-### TECK-B.TO — intact / hold_tolerate (-7.0%)
+### TECK-B.TO — intact / hold_tolerate (-6.7%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
@@ -18,12 +18,12 @@ Track: `buy_tier_level_native` · updated 2026-12-07T19:35:22.151383+00:00
 - data_quality 1.00
 - conviction 76%
 
-### OTEX.TO — weakening / watch_review (-4.0%)
+### OTEX.TO — weakening / watch_review (-3.8%)
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes
 
-### ABX.TO — intact / hold_tolerate (-3.9%)
+### ABX.TO — intact / hold_tolerate (-3.3%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -35,30 +35,30 @@ Track: `buy_tier_level_native` · updated 2026-12-07T19:35:22.151383+00:00
 - still buy
 - cheapness family still passes
 
-### MRU.TO — weakening / watch_review (+2.4%)
+### MRU.TO — weakening / watch_review (+2.0%)
 - conviction 29% below intact floor
 - still buy
 - research accumulate
 
-### MG.TO — weakening / watch_review (+3.6%)
+### MG.TO — weakening / watch_review (+2.8%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### L.TO — intact / hold_tolerate (+5.4%)
+### CP.TO — weakening / watch_review (+5.1%)
+- research verdict neutral
+- cheapness family no longer passes
+- still buy
+- data_quality 1.00
+
+### L.TO — intact / hold_tolerate (+5.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
 
-### CP.TO — weakening / watch_review (+5.9%)
-- research verdict neutral
-- cheapness family no longer passes
-- still buy
-- data_quality 1.00
-
-### WSP.TO — intact / hold_tolerate (+10.0%)
+### WSP.TO — intact / hold_tolerate (+10.1%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

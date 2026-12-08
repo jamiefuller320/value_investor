@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-07T19:35:30.049659+00:00
+Track: `buy_tier_level_native` · updated 2026-12-08T07:34:04.272511+00:00
 
 ## Portfolio loser feedback
 
@@ -61,7 +61,7 @@ Track: `buy_tier_level_native` · updated 2026-12-07T19:35:30.049659+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 74%
+- conviction 73%
 
 ### DG.PA — intact / hold_tolerate (+8.0%)
 - still strong_buy

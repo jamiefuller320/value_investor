@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T19:35:35.795953+00:00
+Track: `buy_tier_level` · updated 2026-12-08T07:34:07.977319+00:00
 
 ## Portfolio loser feedback
 
@@ -61,11 +61,11 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:35.795953+00:00
 - cheapness family still passes
 
 ### MPE.L — intact / hold_tolerate (-3.5%)
-- still buy
+- still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 44%
+- conviction 48%
 
 ### ASY.L — intact / hold_tolerate (-3.2%)
 - still buy

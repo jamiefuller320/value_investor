@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T19:35:29.917026+00:00
+Track: `buy_tier_level` · updated 2026-12-08T07:34:04.143303+00:00
 
 ## Portfolio loser feedback
 
@@ -73,7 +73,7 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:29.917026+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 74%
+- conviction 73%
 
 ### SGO.PA — intact / hold_tolerate (+10.0%)
 - still buy

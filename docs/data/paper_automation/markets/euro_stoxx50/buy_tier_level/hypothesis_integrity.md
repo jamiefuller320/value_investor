@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T19:35:23.423577+00:00
+Track: `buy_tier_level` · updated 2026-12-08T07:33:57.829855+00:00
 
 ## Portfolio loser feedback
 
@@ -37,7 +37,7 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:23.423577+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 58%
 
 ### TTE.PA — intact / hold_tolerate (+2.5%)
 - still strong_buy

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-08T07:25:27.386250+00:00",
+  "generated_at": "2026-12-08T07:40:20.748326+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -31,17 +31,19 @@
     "market_count": 24,
     "ingest_counts": {
       "live": 1,
-      "maintenance": 22,
+      "maintenance": 21,
+      "sprint": 1,
       "queued": 1
     },
     "role_counts": {
       "live": 1,
       "focus": 1,
-      "admitted": 21,
+      "sprint": 1,
+      "admitted": 20,
       "queue": 1
     },
-    "sprint_count": 0,
-    "maintenance_count": 22,
+    "sprint_count": 1,
+    "maintenance_count": 21,
     "live_count": 1,
     "admitted_count": 22,
     "should_run_library_maintenance": true,
@@ -69,8 +71,10 @@
       "tsx60",
       "us_adr_asia"
     ],
-    "spare_sprint": {},
-    "equal_support_generated_at": "2026-12-08T04:27:50.408128+00:00"
+    "spare_sprint": {
+      "1": "sp500"
+    },
+    "equal_support_generated_at": "2026-12-08T07:33:27.498043+00:00"
   },
   "markets": [
     {
@@ -1006,9 +1010,9 @@
             "contributed_capital": null,
             "branches": {
               "buy_tier_level_dca": 2373.11,
-              "buy_tier_level_dca_market": 2549.91
+              "buy_tier_level_dca_market": 2549.9
             },
-            "market": 1042.22
+            "market": 1042.21
           }
         ],
         "series": [
@@ -1074,10 +1078,10 @@
         "last": {
           "date": "2026-12-07",
           "held": 992.97,
-          "market": 1042.22,
+          "market": 1042.21,
           "nav": 992.97,
           "positions": 64,
-          "excess_pct": -0.047255
+          "excess_pct": -0.047246
         }
       },
       "learning_depth": null,
@@ -1177,9 +1181,9 @@
       "stale": 0,
       "fresh": 0,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:17:04.408675+00:00",
-      "last_constituents_refresh": "2026-12-07T17:33:34.988028+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:15:52.627704+00:00",
+      "last_constituents_refresh": "2026-12-08T06:55:10.621599+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 116,
         "avoid": 35,
@@ -1207,8 +1211,8 @@
           "need 8 closed exit-shadow episodes (have 1)"
         ],
         "phase1": {
-          "screen_archives": 74,
-          "observe_snapshot_count": 74
+          "screen_archives": 75,
+          "observe_snapshot_count": 75
         },
         "phase2": {
           "weekly_batch_count": 52,
@@ -1257,9 +1261,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:18.545661+00:00",
+        "last_run_at": "2026-12-08T07:33:52.967555+00:00",
         "holdings": 35,
-        "nav": 738.51,
+        "nav": 737.98,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -1270,18 +1274,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
-        "buy_tier_not_now_count": 3,
-        "hold_near_buy_count": 54,
+        "timing_signal_present": true,
+        "buy_tier_not_now_count": 2,
+        "hold_near_buy_count": 55,
         "not_buy_tier_count": 151,
         "never_buy_tier_count": 121,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": true
       },
       "near_miss": {
-        "buy_tier_not_now_count": 3,
-        "hold_near_buy_count": 54,
+        "buy_tier_not_now_count": 2,
+        "hold_near_buy_count": 55,
         "not_buy_tier_count": 151,
         "never_buy_tier_count": 121,
         "timing_signal_present": true,
@@ -1290,8 +1294,7 @@
         "census_groups": "not_buy_tier + never_buy_tier",
         "buy_tier_not_now_sample": [
           "SAN.PA",
-          "UCB.BR",
-          "PHIA.AS"
+          "UCB.BR"
         ],
         "hold_near_buy_sample": [
           "NOS.LS",
@@ -2150,6 +2153,19 @@
               "buy_tier_level_gbp_fx_warped": 738.51
             },
             "market": 896.34
+          },
+          {
+            "date": "2026-12-08",
+            "held": 901.93,
+            "nav": 901.93,
+            "held_stock": 901.93,
+            "cash": 0.0,
+            "positions": 32,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 737.98
+            },
+            "market": 896.34
           }
         ],
         "series": [
@@ -2189,16 +2205,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 78
+            "point_count": 79
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 902.0,
+          "date": "2026-12-08",
+          "held": 901.93,
           "market": 896.34,
-          "nav": 902.0,
+          "nav": 901.93,
           "positions": 32,
-          "excess_pct": 0.006315
+          "excess_pct": 0.006236
         }
       },
       "learning_depth": null,
@@ -2273,6 +2289,1157 @@
       }
     },
     {
+      "market_id": "sp500",
+      "label": "S&P 500",
+      "exchange": "US",
+      "currency": "USD",
+      "role": "sprint",
+      "is_live": false,
+      "is_focus": false,
+      "is_graduated": true,
+      "is_queue": true,
+      "is_admitted": true,
+      "is_ftse_equivalent": true,
+      "ingest": "sprint",
+      "ingest_stream": 1,
+      "ingest_reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=0, indexed_without_body=10)",
+      "ingest_parity_met": false,
+      "ingest_exhausted": true,
+      "queue_rank": 1,
+      "shared_maintenance": true,
+      "health": "ok",
+      "coverage_pct": 1.0,
+      "honest_coverage_pct": 1.0,
+      "ticker_count": 503,
+      "stale": 0,
+      "fresh": 503,
+      "failed_fetch_count": 0,
+      "last_metrics_refresh": "2026-12-08T07:02:58.721782+00:00",
+      "last_constituents_refresh": "2026-12-08T06:57:24.430435+00:00",
+      "last_screen_at": "2026-12-08T07:36:47.924760+00:00",
+      "signal_counts": {
+        "hold": 262,
+        "avoid": 96,
+        "buy": 91,
+        "strong_buy": 54
+      },
+      "shortlist_count": 145,
+      "strong_buy": 54,
+      "buy": 91,
+      "learning_phase": 1,
+      "learning_phase_label": "Epoch-0 level",
+      "phase_blockers": [
+        "sp500 not in ladder.weekly_paper_shard_markets"
+      ],
+      "expected_epoch0_blockers": [
+        "sp500 not in ladder.weekly_paper_shard_markets"
+      ],
+      "learning": {
+        "current_phase": 1,
+        "next_phase": 1,
+        "phase1_ready": true,
+        "phase2_ready": false,
+        "phase3_ready": false,
+        "weekly_paper_enabled": false,
+        "weekday_paper_enabled": true,
+        "blockers": [
+          "sp500 not in ladder.weekly_paper_shard_markets"
+        ],
+        "phase1": {
+          "screen_archives": 102,
+          "observe_snapshot_count": 102
+        },
+        "phase2": {
+          "weekly_batch_count": 0,
+          "min_weekly_batches": 4
+        }
+      },
+      "filing_health": {
+        "buy_tier_count": 145,
+        "unmeasured_buy_tier": 0,
+        "zero_body_buy_tier": 0,
+        "thin_body_buy_tier": 0,
+        "indexed_without_body": 10,
+        "bodies_median": 23.0,
+        "coverage_scope": "canonical",
+        "ftse_equivalent": true,
+        "ingest_exhausted": false,
+        "parked_count": 6,
+        "zero_body_tickers": [],
+        "thin_body_tickers": [],
+        "unmeasured_tickers": [],
+        "parked_tickers": [
+          "APTV",
+          "BXP",
+          "EME",
+          "LH",
+          "LMT",
+          "NRG"
+        ]
+      },
+      "filing_gaps": 0,
+      "paper_instrument": "buy_tier_level_native",
+      "ai_judgment": false,
+      "knob_apply": false,
+      "epoch0": {
+        "present": true,
+        "paper_instrument": "buy_tier_level",
+        "ai_judgment": false,
+        "knob_apply": false,
+        "acted": true,
+        "last_run_at": "2026-12-08T07:33:41.884142+00:00",
+        "holdings": 120,
+        "nav": 774.4,
+        "cash": 26.85,
+        "contributed_capital": 1000.0,
+        "weekday_batch_count": 52,
+        "epoch0_batch_count": 32
+      },
+      "equal_support": {
+        "present": true,
+        "ai_judgment": false,
+        "knob_apply": false,
+        "paper_instrument": "buy_tier_level",
+        "timing_signal_present": true,
+        "buy_tier_not_now_count": 3,
+        "hold_near_buy_count": 126,
+        "not_buy_tier_count": 358,
+        "never_buy_tier_count": 293,
+        "rememo_eligible_count": 0,
+        "first_time_memo_count": 0,
+        "exclusion_ready_for_priors": true
+      },
+      "near_miss": {
+        "buy_tier_not_now_count": 3,
+        "hold_near_buy_count": 126,
+        "not_buy_tier_count": 358,
+        "never_buy_tier_count": 293,
+        "timing_signal_present": true,
+        "observe_only": true,
+        "watch_cut": "buy_not_now + hold_near_buy",
+        "census_groups": "not_buy_tier + never_buy_tier",
+        "buy_tier_not_now_sample": [
+          "PNR",
+          "MAS",
+          "LOW"
+        ],
+        "hold_near_buy_sample": [
+          "UHS",
+          "HCA",
+          "EIX",
+          "COP",
+          "MSFT",
+          "WRB",
+          "HAL",
+          "ROST"
+        ]
+      },
+      "sprint_progress": {
+        "window_days": 2,
+        "run_count": 1,
+        "targets": 1,
+        "improved": 1,
+        "improved_tickers": [
+          "KR"
+        ],
+        "last_run_at": "2026-12-06T14:20:39.031405+00:00",
+        "runtime_cutoff_runs": 0,
+        "error_runs": 0,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 17,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 9,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": -8,
+          "filing_gaps": 0
+        },
+        "remaining": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "admission_ready": true,
+        "admission_gate": "sprint_ingest_complete",
+        "admission_warnings": [],
+        "sprint_entered_at": "2026-12-08T07:36:47.923353+00:00"
+      },
+      "held_vs_market": {
+        "schema_version": 1,
+        "status": "ok",
+        "reason": null,
+        "market_id": "sp500",
+        "source": "paper_fund",
+        "paper_instrument": "buy_tier_level_native",
+        "currency": "USD",
+        "benchmark_ticker": "^GSPC",
+        "held_path": "equity_marks",
+        "market_path": "index_levels",
+        "branch_ready": true,
+        "note": "Held-stock value vs the same capital in the local index. Knob-changed branches overlay on this chart when applied — do not spawn a twin book per knob.",
+        "points": [
+          {
+            "date": "2026-09-25",
+            "held": 999.75,
+            "nav": 999.75,
+            "held_stock": 999.75,
+            "cash": 0.0,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 708.9
+            },
+            "market": 999.75
+          },
+          {
+            "date": "2026-09-27",
+            "held": 1003.39,
+            "nav": 1003.39,
+            "held_stock": 1003.39,
+            "cash": 0.0,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 709.69
+            },
+            "market": 999.75
+          },
+          {
+            "date": "2026-09-28",
+            "held": 1003.08,
+            "nav": 1003.39,
+            "held_stock": 1003.08,
+            "cash": 0.31,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 710.04
+            },
+            "market": 992.04
+          },
+          {
+            "date": "2026-09-29",
+            "held": 997.52,
+            "nav": 997.57,
+            "held_stock": 997.52,
+            "cash": 0.05,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 706.46
+            },
+            "market": 990.38
+          },
+          {
+            "date": "2026-09-30",
+            "held": 994.46,
+            "nav": 994.51,
+            "held_stock": 994.46,
+            "cash": 0.05,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 702.29
+            },
+            "market": 990.38
+          },
+          {
+            "date": "2026-10-01",
+            "held": 994.34,
+            "nav": 994.5,
+            "held_stock": 994.34,
+            "cash": 0.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 704.82
+            },
+            "market": 990.38
+          },
+          {
+            "date": "2026-10-02",
+            "held": 994.33,
+            "nav": 994.49,
+            "held_stock": 994.33,
+            "cash": 0.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 703.83
+            },
+            "market": 997.08
+          },
+          {
+            "date": "2026-10-04",
+            "held": 994.96,
+            "nav": 995.12,
+            "held_stock": 994.96,
+            "cash": 0.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 704.68
+            },
+            "market": 997.08
+          },
+          {
+            "date": "2026-10-05",
+            "held": 995.1,
+            "nav": 995.1,
+            "held_stock": 995.1,
+            "cash": 0.0,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 705.75
+            },
+            "market": 997.08
+          },
+          {
+            "date": "2026-10-06",
+            "held": 994.55,
+            "nav": 995.08,
+            "held_stock": 994.55,
+            "cash": 0.53,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 703.55
+            },
+            "market": 997.08
+          },
+          {
+            "date": "2026-10-07",
+            "held": 994.58,
+            "nav": 995.11,
+            "held_stock": 994.58,
+            "cash": 0.53,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 706.36
+            },
+            "market": 1007.28
+          },
+          {
+            "date": "2026-10-08",
+            "held": 993.99,
+            "nav": 994.19,
+            "held_stock": 993.99,
+            "cash": 0.2,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 705.23
+            },
+            "market": 1002.58
+          },
+          {
+            "date": "2026-10-09",
+            "held": 1008.91,
+            "nav": 1009.06,
+            "held_stock": 1008.91,
+            "cash": 0.15,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 713.37
+            },
+            "market": 1008.55
+          },
+          {
+            "date": "2026-10-11",
+            "held": 1005.76,
+            "nav": 1007.59,
+            "held_stock": 1005.76,
+            "cash": 1.83,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 711.86
+            },
+            "market": 1008.55
+          },
+          {
+            "date": "2026-10-12",
+            "held": 1005.12,
+            "nav": 1007.59,
+            "held_stock": 1005.12,
+            "cash": 2.47,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 709.17
+            },
+            "market": 1008.55
+          },
+          {
+            "date": "2026-10-13",
+            "held": 1003.99,
+            "nav": 1007.57,
+            "held_stock": 1003.99,
+            "cash": 3.58,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 708.43
+            },
+            "market": 1007.76
+          },
+          {
+            "date": "2026-10-14",
+            "held": 1015.03,
+            "nav": 1018.61,
+            "held_stock": 1015.03,
+            "cash": 3.58,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 715.27
+            },
+            "market": 996.59
+          },
+          {
+            "date": "2026-10-15",
+            "held": 1017.62,
+            "nav": 1021.95,
+            "held_stock": 1017.62,
+            "cash": 4.33,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 717.9
+            },
+            "market": 999.83
+          },
+          {
+            "date": "2026-10-16",
+            "held": 1040.17,
+            "nav": 1043.63,
+            "held_stock": 1040.17,
+            "cash": 3.46,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 729.43
+            },
+            "market": 988.91
+          },
+          {
+            "date": "2026-10-18",
+            "held": 1040.87,
+            "nav": 1045.51,
+            "held_stock": 1040.87,
+            "cash": 4.64,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 729.7
+            },
+            "market": 988.91
+          },
+          {
+            "date": "2026-10-19",
+            "held": 1040.72,
+            "nav": 1045.49,
+            "held_stock": 1040.72,
+            "cash": 4.77,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 730.19
+            },
+            "market": 992.95
+          },
+          {
+            "date": "2026-10-20",
+            "held": 1037.58,
+            "nav": 1042.16,
+            "held_stock": 1037.58,
+            "cash": 4.58,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 726.33
+            },
+            "market": 995.77
+          },
+          {
+            "date": "2026-10-21",
+            "held": 1053.17,
+            "nav": 1057.75,
+            "held_stock": 1053.17,
+            "cash": 4.58,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 735.63
+            },
+            "market": 1001.53
+          },
+          {
+            "date": "2026-10-23",
+            "held": 1075.93,
+            "nav": 1082.69,
+            "held_stock": 1075.93,
+            "cash": 6.76,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 751.37
+            },
+            "market": 984.29
+          },
+          {
+            "date": "2026-10-25",
+            "held": 1063.0,
+            "nav": 1070.92,
+            "held_stock": 1063.0,
+            "cash": 7.92,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 741.41
+            },
+            "market": 984.29
+          },
+          {
+            "date": "2026-10-26",
+            "held": 1064.66,
+            "nav": 1070.89,
+            "held_stock": 1064.66,
+            "cash": 6.23,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 744.99
+            },
+            "market": 984.29
+          },
+          {
+            "date": "2026-10-27",
+            "held": 1063.69,
+            "nav": 1070.89,
+            "held_stock": 1063.69,
+            "cash": 7.2,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 744.61
+            },
+            "market": 984.29
+          },
+          {
+            "date": "2026-10-28",
+            "held": 1062.57,
+            "nav": 1070.87,
+            "held_stock": 1062.57,
+            "cash": 8.3,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 746.49
+            },
+            "market": 999.82
+          },
+          {
+            "date": "2026-10-29",
+            "held": 1057.12,
+            "nav": 1066.36,
+            "held_stock": 1057.12,
+            "cash": 9.24,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 741.04
+            },
+            "market": 996.78
+          },
+          {
+            "date": "2026-10-30",
+            "held": 1073.57,
+            "nav": 1084.49,
+            "held_stock": 1073.57,
+            "cash": 10.92,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 747.91
+            },
+            "market": 978.66
+          },
+          {
+            "date": "2026-11-01",
+            "held": 1076.04,
+            "nav": 1086.52,
+            "held_stock": 1076.04,
+            "cash": 10.48,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 749.58
+            },
+            "market": 978.66
+          },
+          {
+            "date": "2026-11-02",
+            "held": 1076.08,
+            "nav": 1086.47,
+            "held_stock": 1076.08,
+            "cash": 10.39,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 748.81
+            },
+            "market": 978.66
+          },
+          {
+            "date": "2026-11-03",
+            "held": 1076.68,
+            "nav": 1086.47,
+            "held_stock": 1076.68,
+            "cash": 9.79,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 749.14
+            },
+            "market": 978.66
+          },
+          {
+            "date": "2026-11-04",
+            "held": 1075.93,
+            "nav": 1086.47,
+            "held_stock": 1075.93,
+            "cash": 10.54,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 745.99
+            },
+            "market": 978.66
+          },
+          {
+            "date": "2026-11-05",
+            "held": 1073.71,
+            "nav": 1086.44,
+            "held_stock": 1073.71,
+            "cash": 12.73,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 744.31
+            },
+            "market": 949.44
+          },
+          {
+            "date": "2026-11-06",
+            "held": 1073.64,
+            "nav": 1089.19,
+            "held_stock": 1073.64,
+            "cash": 15.55,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 749.56
+            },
+            "market": 952.42
+          },
+          {
+            "date": "2026-11-07",
+            "held": 1058.96,
+            "nav": 1078.1,
+            "held_stock": 1058.96,
+            "cash": 19.14,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 735.72
+            },
+            "market": 952.42
+          },
+          {
+            "date": "2026-11-08",
+            "held": 1056.63,
+            "nav": 1078.07,
+            "held_stock": 1056.63,
+            "cash": 21.44,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 733.87
+            },
+            "market": 952.42
+          },
+          {
+            "date": "2026-11-10",
+            "held": 1056.63,
+            "nav": 1078.07,
+            "held_stock": 1056.63,
+            "cash": 21.44,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 738.36
+            },
+            "market": 952.42
+          },
+          {
+            "date": "2026-11-11",
+            "held": 1055.42,
+            "nav": 1078.06,
+            "held_stock": 1055.42,
+            "cash": 22.64,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 742.23
+            },
+            "market": 983.74
+          },
+          {
+            "date": "2026-11-12",
+            "held": 1085.27,
+            "nav": 1108.03,
+            "held_stock": 1085.27,
+            "cash": 22.76,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 764.57
+            },
+            "market": 980.25
+          },
+          {
+            "date": "2026-11-13",
+            "held": 1072.69,
+            "nav": 1096.89,
+            "held_stock": 1072.69,
+            "cash": 24.2,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 757.34
+            },
+            "market": 976.29
+          },
+          {
+            "date": "2026-11-15",
+            "held": 1075.33,
+            "nav": 1100.57,
+            "held_stock": 1075.33,
+            "cash": 25.24,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 760.67
+            },
+            "market": 976.29
+          },
+          {
+            "date": "2026-11-16",
+            "held": 1075.83,
+            "nav": 1100.54,
+            "held_stock": 1075.83,
+            "cash": 24.71,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 762.9
+            },
+            "market": 957.55
+          },
+          {
+            "date": "2026-11-17",
+            "held": 1064.38,
+            "nav": 1090.06,
+            "held_stock": 1064.38,
+            "cash": 25.68,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 755.21
+            },
+            "market": 957.55
+          },
+          {
+            "date": "2026-11-18",
+            "held": 1052.76,
+            "nav": 1090.03,
+            "held_stock": 1052.76,
+            "cash": 37.27,
+            "positions": 119,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 748.33
+            },
+            "market": 945.55
+          },
+          {
+            "date": "2026-11-19",
+            "held": 1036.21,
+            "nav": 1064.61,
+            "held_stock": 1036.21,
+            "cash": 28.4,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 737.31
+            },
+            "market": 945.55
+          },
+          {
+            "date": "2026-11-20",
+            "held": 1030.74,
+            "nav": 1064.55,
+            "held_stock": 1030.74,
+            "cash": 33.81,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 735.53
+            },
+            "market": 892.2
+          },
+          {
+            "date": "2026-11-22",
+            "held": 988.72,
+            "nav": 1022.53,
+            "held_stock": 988.72,
+            "cash": 33.81,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 707.26
+            },
+            "market": 892.2
+          },
+          {
+            "date": "2026-11-23",
+            "held": 986.0,
+            "nav": 1022.49,
+            "held_stock": 986.0,
+            "cash": 36.49,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 707.52
+            },
+            "market": 892.2
+          },
+          {
+            "date": "2026-11-24",
+            "held": 984.97,
+            "nav": 1022.47,
+            "held_stock": 984.97,
+            "cash": 37.5,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 702.9
+            },
+            "market": 892.2
+          },
+          {
+            "date": "2026-11-25",
+            "held": 984.1,
+            "nav": 1022.47,
+            "held_stock": 984.1,
+            "cash": 38.37,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 704.87
+            },
+            "market": 927.37
+          },
+          {
+            "date": "2026-11-26",
+            "held": 1023.51,
+            "nav": 1062.12,
+            "held_stock": 1023.51,
+            "cash": 38.61,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 729.98
+            },
+            "market": 927.37
+          },
+          {
+            "date": "2026-11-27",
+            "held": 1022.29,
+            "nav": 1062.1,
+            "held_stock": 1022.29,
+            "cash": 39.81,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 728.09
+            },
+            "market": 942.18
+          },
+          {
+            "date": "2026-11-29",
+            "held": 1038.09,
+            "nav": 1074.05,
+            "held_stock": 1038.09,
+            "cash": 35.96,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 740.48
+            },
+            "market": 942.18
+          },
+          {
+            "date": "2026-11-30",
+            "held": 1038.87,
+            "nav": 1074.03,
+            "held_stock": 1038.87,
+            "cash": 35.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 742.31
+            },
+            "market": 942.18
+          },
+          {
+            "date": "2026-12-01",
+            "held": 1038.88,
+            "nav": 1074.04,
+            "held_stock": 1038.88,
+            "cash": 35.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 745.76
+            },
+            "market": 942.18
+          },
+          {
+            "date": "2026-12-02",
+            "held": 1038.88,
+            "nav": 1074.04,
+            "held_stock": 1038.88,
+            "cash": 35.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 745.23
+            },
+            "market": 942.18
+          },
+          {
+            "date": "2026-12-03",
+            "held": 1038.88,
+            "nav": 1074.04,
+            "held_stock": 1038.88,
+            "cash": 35.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 748.06
+            },
+            "market": 956.18
+          },
+          {
+            "date": "2026-12-04",
+            "held": 1040.86,
+            "nav": 1076.02,
+            "held_stock": 1040.86,
+            "cash": 35.16,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 751.7
+            },
+            "market": 942.12
+          },
+          {
+            "date": "2026-12-06",
+            "held": 1051.49,
+            "nav": 1078.09,
+            "held_stock": 1051.49,
+            "cash": 26.6,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 756.47
+            },
+            "market": 942.12
+          },
+          {
+            "date": "2026-12-07",
+            "held": 1041.7,
+            "nav": 1067.82,
+            "held_stock": 1041.7,
+            "cash": 26.12,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 748.68
+            },
+            "market": 932.5
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1040.29,
+            "nav": 1065.68,
+            "held_stock": 1040.29,
+            "cash": 25.39,
+            "positions": 120,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 747.55
+            },
+            "market": 932.5
+          }
+        ],
+        "series": [
+          {
+            "id": "held",
+            "label": "Held book",
+            "kind": "held",
+            "color": "#2b6cb0"
+          },
+          {
+            "id": "market",
+            "label": "^GSPC equivalent",
+            "kind": "market",
+            "color": "#64748b"
+          },
+          {
+            "id": "branch:buy_tier_level_gbp_fx_warped",
+            "label": "GBP book (FX-warped archive)",
+            "kind": "branch",
+            "status": "active",
+            "color": "#7c3aed",
+            "knobs": {
+              "reporting_currency": "GBP",
+              "capital_epoch": "contaminated_gbp_unit_mismatch",
+              "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
+            }
+          }
+        ],
+        "branches": [
+          {
+            "id": "buy_tier_level_gbp_fx_warped",
+            "label": "GBP book (FX-warped archive)",
+            "kind": "branch",
+            "status": "active",
+            "knobs": {
+              "reporting_currency": "GBP",
+              "capital_epoch": "contaminated_gbp_unit_mismatch",
+              "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
+            },
+            "point_count": 78
+          }
+        ],
+        "last": {
+          "date": "2026-12-08",
+          "held": 1040.29,
+          "market": 932.5,
+          "nav": 1065.68,
+          "positions": 120,
+          "excess_pct": 0.115592
+        }
+      },
+      "learning_depth": {
+        "filing_ready": false,
+        "trajectory_ready": true,
+        "learning_ready": false,
+        "span_weeks": 20.43,
+        "unique_days": 75,
+        "assessed_at": "2026-12-08T07:18:30.127632+00:00"
+      },
+      "learning_gate": {
+        "schema_version": 2,
+        "observe_only": true,
+        "current_id": "ftse_parity_learning",
+        "start_complete": true,
+        "bodies_complete": true,
+        "sprint_complete": true,
+        "admit_complete": true,
+        "epoch0_complete": true,
+        "trajectory_ready": true,
+        "learning_ready": false,
+        "live_ready": false,
+        "filing_ready": false,
+        "span_weeks": 20.43,
+        "unique_days": 75,
+        "leftover": 10,
+        "steps": [
+          {
+            "id": "start",
+            "label": "Start",
+            "gate": "ingest_clock",
+            "status": "done"
+          },
+          {
+            "id": "bodies",
+            "label": "Bodies",
+            "gate": "unmeasured_zero_clear",
+            "status": "done"
+          },
+          {
+            "id": "sprint_complete",
+            "label": "Sprint",
+            "gate": "sprint_ingest_complete",
+            "status": "done"
+          },
+          {
+            "id": "admit",
+            "label": "Admit",
+            "gate": "l322_admit",
+            "status": "done"
+          },
+          {
+            "id": "epoch0",
+            "label": "Epoch-0",
+            "gate": "epoch0_marks",
+            "status": "done"
+          },
+          {
+            "id": "ftse_parity_learning",
+            "label": "Parity",
+            "gate": "learning_ready",
+            "status": "current"
+          },
+          {
+            "id": "live_ready",
+            "label": "Live",
+            "gate": "phase_4_live_screen",
+            "status": "pending"
+          }
+        ],
+        "next_gate": {
+          "id": "ftse_parity_learning",
+          "name": "FTSE-parity learning",
+          "gate": "learning_ready",
+          "criteria": "learning_ready = filing_ready and ≥12 weeks / 12 unique screen days (canonical filings). Now 20.43w / 75 unique days.",
+          "timeframe": "Sunday archive clock: ~0w and 0 unique day(s) remaining. Extra deepen jobs do not shorten the calendar."
+        },
+        "annotation": "Next: FTSE-parity learning — learning_ready = filing_ready and ≥12 weeks / 12 unique screen days (canonical filings). Now 20.43w / 75 unique days. Timeframe: Sunday archive clock: ~0w and 0 unique day(s) remaining. Extra deepen jobs do not shorten the calendar."
+      }
+    },
+    {
       "market_id": "aex",
       "label": "AEX",
       "exchange": "Euronext Amsterdam",
@@ -2298,9 +3465,9 @@
       "stale": 0,
       "fresh": 25,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:09:14.835051+00:00",
-      "last_constituents_refresh": "2026-12-07T19:09:00.978994+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:12:37.486311+00:00",
+      "last_constituents_refresh": "2026-12-08T07:12:25.224282+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 13,
         "buy": 7,
@@ -2328,7 +3495,7 @@
           "no benchmark configured for aex"
         ],
         "phase1": {
-          "screen_archives": 65,
+          "screen_archives": 66,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -2347,9 +3514,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:40.732476+00:00",
+        "last_run_at": "2026-12-08T07:34:16.294395+00:00",
         "holdings": 9,
-        "nav": 927.67,
+        "nav": 927.94,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -2360,18 +3527,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 5,
+        "hold_near_buy_count": 6,
         "not_buy_tier_count": 15,
         "never_buy_tier_count": 13,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 5,
+        "hold_near_buy_count": 6,
         "not_buy_tier_count": 15,
         "never_buy_tier_count": 13,
         "timing_signal_present": true,
@@ -2384,7 +3551,8 @@
           "ASRNL.AS",
           "NN.AS",
           "MT.AS",
-          "UNA.AS"
+          "UNA.AS",
+          "PHIA.AS"
         ]
       },
       "sprint_progress": null,
@@ -3181,6 +4349,19 @@
               "buy_tier_level_gbp_fx_warped": 927.67
             },
             "market": 979.05
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1125.15,
+            "nav": 1125.15,
+            "held_stock": 1125.15,
+            "cash": 0.0,
+            "positions": 9,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 927.94
+            },
+            "market": 979.05
           }
         ],
         "series": [
@@ -3220,11 +4401,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 60
+            "point_count": 61
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1125.15,
           "market": 979.05,
           "nav": 1125.15,
@@ -3329,18 +4510,18 @@
       "stale": 0,
       "fresh": 99,
       "failed_fetch_count": 42,
-      "last_metrics_refresh": "2026-12-07T19:08:12.820788+00:00",
-      "last_constituents_refresh": "2026-12-07T18:08:04.103946+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:11:43.005843+00:00",
+      "last_constituents_refresh": "2026-12-08T07:08:36.644775+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 27,
-        "avoid": 14,
-        "buy": 12,
-        "strong_buy": 4
+        "hold": 28,
+        "avoid": 13,
+        "buy": 11,
+        "strong_buy": 5
       },
       "shortlist_count": 16,
-      "strong_buy": 4,
-      "buy": 12,
+      "strong_buy": 5,
+      "buy": 11,
       "learning_phase": 0,
       "learning_phase_label": "Epoch-0 level",
       "phase_blockers": [
@@ -3359,7 +4540,7 @@
           "no benchmark configured for aim"
         ],
         "phase1": {
-          "screen_archives": 62,
+          "screen_archives": 63,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -3378,7 +4559,7 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:35.994140+00:00",
+        "last_run_at": "2026-12-08T07:34:08.186558+00:00",
         "holdings": 16,
         "nav": 934.06,
         "cash": 36.81,
@@ -3391,18 +4572,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 8,
+        "hold_near_buy_count": 9,
         "not_buy_tier_count": 41,
         "never_buy_tier_count": 34,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": true
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 8,
+        "hold_near_buy_count": 9,
         "not_buy_tier_count": 41,
         "never_buy_tier_count": 34,
         "timing_signal_present": true,
@@ -3411,9 +4592,9 @@
         "census_groups": "not_buy_tier + never_buy_tier",
         "buy_tier_not_now_sample": [],
         "hold_near_buy_sample": [
+          "DOTD.L",
           "YNGA.L",
           "DATA.L",
-          "DOTD.L",
           "GAMA.L",
           "FDEV.L",
           "UPR.L",
@@ -4138,7 +5319,18 @@
             "positions": 16,
             "contributed_capital": 1000.0,
             "branches": {},
-            "market": 1019.42
+            "market": 1019.41
+          },
+          {
+            "date": "2026-12-08",
+            "held": 897.25,
+            "nav": 934.06,
+            "held_stock": 897.25,
+            "cash": 36.81,
+            "positions": 16,
+            "contributed_capital": 1000.0,
+            "branches": {},
+            "market": 1019.41
           }
         ],
         "series": [
@@ -4157,12 +5349,12 @@
         ],
         "branches": [],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 897.25,
-          "market": 1019.42,
+          "market": 1019.41,
           "nav": 934.06,
           "positions": 16,
-          "excess_pct": -0.119843
+          "excess_pct": -0.119834
         }
       },
       "learning_depth": null,
@@ -4262,13 +5454,13 @@
       "stale": 0,
       "fresh": 19,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:14:12.894313+00:00",
-      "last_constituents_refresh": "2026-12-07T19:13:58.445881+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:14:37.666003+00:00",
+      "last_constituents_refresh": "2026-12-08T07:14:25.051783+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 11,
+        "hold": 10,
+        "avoid": 4,
         "buy": 3,
-        "avoid": 3,
         "strong_buy": 2
       },
       "shortlist_count": 5,
@@ -4292,7 +5484,7 @@
           "no benchmark configured for atx"
         ],
         "phase1": {
-          "screen_archives": 41,
+          "screen_archives": 42,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -4311,9 +5503,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:48.818231+00:00",
+        "last_run_at": "2026-12-08T07:34:23.345527+00:00",
         "holdings": 4,
-        "nav": 849.49,
+        "nav": 849.74,
         "cash": 10.41,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -4324,14 +5516,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 4,
         "not_buy_tier_count": 14,
         "never_buy_tier_count": 11,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -5105,6 +6297,19 @@
               "buy_tier_level_gbp_fx_warped": 839.08
             },
             "market": 991.72
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1013.71,
+            "nav": 1024.23,
+            "held_stock": 1013.71,
+            "cash": 10.52,
+            "positions": 4,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 839.33
+            },
+            "market": 991.72
           }
         ],
         "series": [
@@ -5144,11 +6349,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 57
+            "point_count": 58
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1013.71,
           "market": 991.72,
           "nav": 1024.23,
@@ -5253,9 +6458,9 @@
       "stale": 0,
       "fresh": 20,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:09:28.617748+00:00",
-      "last_constituents_refresh": "2026-12-07T19:09:14.976397+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:12:50.878265+00:00",
+      "last_constituents_refresh": "2026-12-08T07:12:37.623921+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 15,
         "avoid": 3,
@@ -5283,7 +6488,7 @@
           "no benchmark configured for bel20"
         ],
         "phase1": {
-          "screen_archives": 55,
+          "screen_archives": 56,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -5302,9 +6507,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:41.395410+00:00",
+        "last_run_at": "2026-12-08T07:34:16.890589+00:00",
         "holdings": 1,
-        "nav": 837.21,
+        "nav": 837.46,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -5315,14 +6520,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 8,
         "not_buy_tier_count": 18,
         "never_buy_tier_count": 13,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -6126,6 +7331,19 @@
               "buy_tier_level_gbp_fx_warped": 837.21
             },
             "market": 975.14
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1015.9,
+            "nav": 1015.9,
+            "held_stock": 1015.9,
+            "cash": 0.0,
+            "positions": 1,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 837.46
+            },
+            "market": 975.14
           }
         ],
         "series": [
@@ -6165,11 +7383,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 59
+            "point_count": 60
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1015.9,
           "market": 975.14,
           "nav": 1015.9,
@@ -6274,9 +7492,9 @@
       "stale": 0,
       "fresh": 40,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T18:07:18.035651+00:00",
-      "last_constituents_refresh": "2026-12-07T18:05:32.980640+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:07:57.612583+00:00",
+      "last_constituents_refresh": "2026-12-08T07:07:40.637197+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 18,
         "buy": 8,
@@ -6306,8 +7524,8 @@
           "cac40 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 67,
-          "observe_snapshot_count": 67
+          "screen_archives": 68,
+          "observe_snapshot_count": 68
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -6325,9 +7543,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:30.225827+00:00",
+        "last_run_at": "2026-12-08T07:34:04.447402+00:00",
         "holdings": 13,
-        "nav": 899.24,
+        "nav": 899.5,
         "cash": 9.65,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -6338,14 +7556,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 1,
         "hold_near_buy_count": 5,
         "not_buy_tier_count": 26,
         "never_buy_tier_count": 26,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 1,
@@ -7200,6 +8418,19 @@
               "buy_tier_level_gbp_fx_warped": 889.59
             },
             "market": 981.6
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1083.94,
+            "nav": 1094.21,
+            "held_stock": 1083.94,
+            "cash": 10.27,
+            "positions": 13,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 889.85
+            },
+            "market": 981.6
           }
         ],
         "series": [
@@ -7239,11 +8470,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 66
+            "point_count": 67
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1083.94,
           "market": 981.6,
           "nav": 1094.21,
@@ -7348,9 +8579,9 @@
       "stale": 0,
       "fresh": 40,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T18:05:32.837178+00:00",
-      "last_constituents_refresh": "2026-12-07T18:05:14.750671+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:07:40.487898+00:00",
+      "last_constituents_refresh": "2026-12-08T07:07:25.520182+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 25,
         "avoid": 7,
@@ -7380,8 +8611,8 @@
           "dax not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 76,
-          "observe_snapshot_count": 76
+          "screen_archives": 77,
+          "observe_snapshot_count": 77
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -7399,9 +8630,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:33.399716+00:00",
+        "last_run_at": "2026-12-08T07:34:05.559091+00:00",
         "holdings": 3,
-        "nav": 893.39,
+        "nav": 893.65,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -7412,18 +8643,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 2,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 32,
         "never_buy_tier_count": 24,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 2,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 32,
         "never_buy_tier_count": 24,
         "timing_signal_present": true,
@@ -7441,8 +8672,8 @@
           "MUV2.DE",
           "QIA.DE",
           "HNR1.DE",
-          "DBK.DE",
-          "MTX.DE"
+          "BNR.DE",
+          "DBK.DE"
         ]
       },
       "sprint_progress": null,
@@ -8278,6 +9509,19 @@
               "buy_tier_level_gbp_fx_warped": 893.39
             },
             "market": 981.6
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1102.36,
+            "nav": 1102.36,
+            "held_stock": 1102.36,
+            "cash": 0.0,
+            "positions": 3,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 893.65
+            },
+            "market": 981.6
           }
         ],
         "series": [
@@ -8317,11 +9561,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 64
+            "point_count": 65
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1102.36,
           "market": 981.6,
           "nav": 1102.36,
@@ -8426,9 +9670,9 @@
       "stale": 0,
       "fresh": 50,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T17:44:42.537148+00:00",
-      "last_constituents_refresh": "2026-12-07T17:44:02.599452+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:03:31.746484+00:00",
+      "last_constituents_refresh": "2026-12-08T07:02:58.887186+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 33,
         "strong_buy": 7,
@@ -8458,8 +9702,8 @@
           "euro_stoxx50 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 78,
-          "observe_snapshot_count": 78
+          "screen_archives": 79,
+          "observe_snapshot_count": 79
         },
         "phase2": {
           "weekly_batch_count": 1,
@@ -8477,9 +9721,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:24.500160+00:00",
+        "last_run_at": "2026-12-08T07:33:58.833930+00:00",
         "holdings": 8,
-        "nav": 923.41,
+        "nav": 923.61,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -8490,14 +9734,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 1,
         "hold_near_buy_count": 18,
         "not_buy_tier_count": 40,
         "never_buy_tier_count": 33,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 1,
@@ -9368,6 +10612,19 @@
               "buy_tier_level_gbp_fx_warped": 923.41
             },
             "market": 981.6
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1121.26,
+            "nav": 1121.26,
+            "held_stock": 1121.26,
+            "cash": 0.0,
+            "positions": 8,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 923.61
+            },
+            "market": 981.6
           }
         ],
         "series": [
@@ -9407,11 +10664,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 72
+            "point_count": 73
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1121.26,
           "market": 981.6,
           "nav": 1121.26,
@@ -9516,9 +10773,9 @@
       "stale": 0,
       "fresh": 38,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:09:00.835612+00:00",
-      "last_constituents_refresh": "2026-12-07T19:08:36.207644+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:12:25.084057+00:00",
+      "last_constituents_refresh": "2026-12-08T07:12:03.284829+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 20,
         "avoid": 11,
@@ -9546,7 +10803,7 @@
           "no benchmark configured for ftse_mib"
         ],
         "phase1": {
-          "screen_archives": 65,
+          "screen_archives": 66,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -9565,9 +10822,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:38.994677+00:00",
+        "last_run_at": "2026-12-08T07:34:13.945105+00:00",
         "holdings": 4,
-        "nav": 910.29,
+        "nav": 910.55,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -9578,17 +10835,17 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
-        "buy_tier_not_now_count": 1,
+        "timing_signal_present": true,
+        "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 11,
         "not_buy_tier_count": 31,
         "never_buy_tier_count": 23,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
-        "buy_tier_not_now_count": 1,
+        "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 11,
         "not_buy_tier_count": 31,
         "never_buy_tier_count": 23,
@@ -9596,18 +10853,16 @@
         "observe_only": true,
         "watch_cut": "buy_not_now + hold_near_buy",
         "census_groups": "not_buy_tier + never_buy_tier",
-        "buy_tier_not_now_sample": [
-          "BZU.MI"
-        ],
+        "buy_tier_not_now_sample": [],
         "hold_near_buy_sample": [
           "TEN.MI",
           "RACE.MI",
           "UCG.MI",
+          "LTMC.MI",
           "INW.MI",
           "LDO.MI",
-          "LTMC.MI",
-          "ISP.MI",
-          "A2A.MI"
+          "A2A.MI",
+          "ISP.MI"
         ]
       },
       "sprint_progress": null,
@@ -10417,6 +11672,19 @@
               "buy_tier_level_gbp_fx_warped": 910.29
             },
             "market": 982.01
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1103.27,
+            "nav": 1103.27,
+            "held_stock": 1103.27,
+            "cash": 0.0,
+            "positions": 4,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 910.55
+            },
+            "market": 982.01
           }
         ],
         "series": [
@@ -10456,11 +11724,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 61
+            "point_count": 62
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1103.27,
           "market": 982.01,
           "nav": 1103.27,
@@ -10565,19 +11833,19 @@
       "stale": 0,
       "fresh": 83,
       "failed_fetch_count": 8,
-      "last_metrics_refresh": "2026-12-07T18:05:02.686042+00:00",
-      "last_constituents_refresh": "2026-12-07T17:52:49.895914+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:07:14.753427+00:00",
+      "last_constituents_refresh": "2026-12-08T07:05:58.121183+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 37,
-        "avoid": 21,
-        "insufficient_data": 8,
+        "hold": 36,
+        "avoid": 23,
+        "insufficient_data": 6,
         "strong_buy": 5,
-        "buy": 4
+        "buy": 5
       },
-      "shortlist_count": 9,
+      "shortlist_count": 10,
       "strong_buy": 5,
-      "buy": 4,
+      "buy": 5,
       "learning_phase": 1,
       "learning_phase_label": "Epoch-0 level",
       "phase_blockers": [
@@ -10598,8 +11866,8 @@
           "ftse_smallcap not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 87,
-          "observe_snapshot_count": 87
+          "screen_archives": 88,
+          "observe_snapshot_count": 88
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -10617,7 +11885,7 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:20.477766+00:00",
+        "last_run_at": "2026-12-08T07:33:54.876689+00:00",
         "holdings": 3,
         "nav": 1053.07,
         "cash": 0.0,
@@ -10630,19 +11898,19 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 1,
-        "hold_near_buy_count": 17,
-        "not_buy_tier_count": 66,
+        "hold_near_buy_count": 16,
+        "not_buy_tier_count": 65,
         "never_buy_tier_count": 57,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 1,
-        "hold_near_buy_count": 17,
-        "not_buy_tier_count": 66,
+        "hold_near_buy_count": 16,
+        "not_buy_tier_count": 65,
         "never_buy_tier_count": 57,
         "timing_signal_present": true,
         "observe_only": true,
@@ -11523,6 +12791,17 @@
             "contributed_capital": 1000.0,
             "branches": {},
             "market": 1009.73
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1053.07,
+            "nav": 1053.07,
+            "held_stock": 1053.07,
+            "cash": 0.0,
+            "positions": 3,
+            "contributed_capital": 1000.0,
+            "branches": {},
+            "market": 1009.73
           }
         ],
         "series": [
@@ -11541,7 +12820,7 @@
         ],
         "branches": [],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1053.07,
           "market": 1009.73,
           "nav": 1053.07,
@@ -11646,18 +12925,18 @@
       "stale": 0,
       "fresh": 85,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:10:32.023342+00:00",
-      "last_constituents_refresh": "2026-12-07T19:09:28.770211+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:13:47.266805+00:00",
+      "last_constituents_refresh": "2026-12-08T07:12:51.028916+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 53,
-        "buy": 18,
-        "avoid": 9,
-        "strong_buy": 5
+        "hold": 54,
+        "buy": 19,
+        "avoid": 8,
+        "strong_buy": 4
       },
       "shortlist_count": 23,
-      "strong_buy": 5,
-      "buy": 18,
+      "strong_buy": 4,
+      "buy": 19,
       "learning_phase": 0,
       "learning_phase_label": "Epoch-0 level",
       "phase_blockers": [
@@ -11676,7 +12955,7 @@
           "no benchmark configured for hang_seng"
         ],
         "phase1": {
-          "screen_archives": 63,
+          "screen_archives": 64,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -11695,10 +12974,10 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:45.577139+00:00",
+        "last_run_at": "2026-12-08T07:34:19.921457+00:00",
         "holdings": 15,
-        "nav": 105.24,
-        "cash": 13.29,
+        "nav": 94.18,
+        "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
         "epoch0_batch_count": 32
@@ -11708,17 +12987,17 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
-        "buy_tier_not_now_count": 0,
+        "timing_signal_present": true,
+        "buy_tier_not_now_count": 1,
         "hold_near_buy_count": 28,
         "not_buy_tier_count": 62,
         "never_buy_tier_count": 48,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": true
       },
       "near_miss": {
-        "buy_tier_not_now_count": 0,
+        "buy_tier_not_now_count": 1,
         "hold_near_buy_count": 28,
         "not_buy_tier_count": 62,
         "never_buy_tier_count": 48,
@@ -11726,15 +13005,17 @@
         "observe_only": true,
         "watch_cut": "buy_not_now + hold_near_buy",
         "census_groups": "not_buy_tier + never_buy_tier",
-        "buy_tier_not_now_sample": [],
+        "buy_tier_not_now_sample": [
+          "2382.HK"
+        ],
         "hold_near_buy_sample": [
           "2688.HK",
           "2359.HK",
           "2020.HK",
           "1929.HK",
           "0762.HK",
-          "0175.HK",
           "0267.HK",
+          "2313.HK",
           "0322.HK"
         ]
       },
@@ -12506,6 +13787,19 @@
               "buy_tier_level_gbp_fx_warped": 91.95
             },
             "market": 904.19
+          },
+          {
+            "date": "2026-12-08",
+            "held": 968.44,
+            "nav": 968.44,
+            "held_stock": 968.44,
+            "cash": 0.0,
+            "positions": 15,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 94.18
+            },
+            "market": 917.04
           }
         ],
         "series": [
@@ -12545,16 +13839,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 58
+            "point_count": 59
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 946.04,
-          "market": 904.19,
-          "nav": 959.32,
+          "date": "2026-12-08",
+          "held": 968.44,
+          "market": 917.04,
+          "nav": 968.44,
           "positions": 15,
-          "excess_pct": 0.046285
+          "excess_pct": 0.05605
         }
       },
       "learning_depth": null,
@@ -12654,9 +13948,9 @@
       "stale": 0,
       "fresh": 35,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:08:35.887532+00:00",
-      "last_constituents_refresh": "2026-12-07T19:08:12.965668+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:12:02.964494+00:00",
+      "last_constituents_refresh": "2026-12-08T07:11:43.185271+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 26,
         "avoid": 6,
@@ -12684,7 +13978,7 @@
           "no benchmark configured for ibex35"
         ],
         "phase1": {
-          "screen_archives": 57,
+          "screen_archives": 58,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -12703,9 +13997,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:37.957437+00:00",
+        "last_run_at": "2026-12-08T07:34:12.195574+00:00",
         "holdings": 3,
-        "nav": 838.18,
+        "nav": 838.42,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -12716,18 +14010,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 32,
         "never_buy_tier_count": 27,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 32,
         "never_buy_tier_count": 27,
         "timing_signal_present": true,
@@ -13566,6 +14860,19 @@
               "buy_tier_level_gbp_fx_warped": 838.18
             },
             "market": 981.6
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1014.86,
+            "nav": 1014.86,
+            "held_stock": 1014.86,
+            "cash": 0.0,
+            "positions": 3,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 838.42
+            },
+            "market": 981.6
           }
         ],
         "series": [
@@ -13605,11 +14912,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 62
+            "point_count": 63
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1014.86,
           "market": 981.6,
           "nav": 1014.86,
@@ -13714,9 +15021,9 @@
       "stale": 0,
       "fresh": 20,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:16:45.067033+00:00",
-      "last_constituents_refresh": "2026-12-07T19:16:29.723522+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:15:39.151291+00:00",
+      "last_constituents_refresh": "2026-12-08T07:15:26.117431+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 14,
         "avoid": 3,
@@ -13746,8 +15053,8 @@
           "iseq20 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 41,
-          "observe_snapshot_count": 41
+          "screen_archives": 42,
+          "observe_snapshot_count": 42
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -13765,9 +15072,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:53.901310+00:00",
-        "holdings": 4,
-        "nav": 900.31,
+        "last_run_at": "2026-12-08T07:34:28.458845+00:00",
+        "holdings": 3,
+        "nav": 899.74,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -13778,18 +15085,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 4,
+        "hold_near_buy_count": 5,
         "not_buy_tier_count": 17,
         "never_buy_tier_count": 11,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 4,
+        "hold_near_buy_count": 5,
         "not_buy_tier_count": 17,
         "never_buy_tier_count": 11,
         "timing_signal_present": true,
@@ -13801,6 +15108,7 @@
           "EG7.IR",
           "IRES.IR",
           "KRX.IR",
+          "MIO.IR",
           "A5G.IR"
         ]
       },
@@ -14533,6 +15841,19 @@
               "buy_tier_level_gbp_fx_warped": 900.31
             },
             "market": 990.06
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1092.35,
+            "nav": 1092.35,
+            "held_stock": 1092.35,
+            "cash": 0.0,
+            "positions": 3,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 899.74
+            },
+            "market": 990.06
           }
         ],
         "series": [
@@ -14572,16 +15893,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 55
+            "point_count": 56
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 1092.49,
+          "date": "2026-12-08",
+          "held": 1092.35,
           "market": 990.06,
-          "nav": 1092.49,
-          "positions": 4,
-          "excess_pct": 0.103458
+          "nav": 1092.35,
+          "positions": 3,
+          "excess_pct": 0.103317
         }
       },
       "learning_depth": null,
@@ -14681,9 +16002,9 @@
       "stale": 0,
       "fresh": 101,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T18:05:14.598854+00:00",
-      "last_constituents_refresh": "2026-12-07T18:05:02.836382+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:07:25.366859+00:00",
+      "last_constituents_refresh": "2026-12-08T07:07:14.912327+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 42,
         "buy": 22,
@@ -14713,8 +16034,8 @@
           "nasdaq100 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 78,
-          "observe_snapshot_count": 78
+          "screen_archives": 79,
+          "observe_snapshot_count": 79
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -14732,9 +16053,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:28.834509+00:00",
+        "last_run_at": "2026-12-08T07:34:02.919155+00:00",
         "holdings": 35,
-        "nav": 755.9,
+        "nav": 756.21,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -14745,18 +16066,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 20,
+        "hold_near_buy_count": 22,
         "not_buy_tier_count": 62,
         "never_buy_tier_count": 47,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": true
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 20,
+        "hold_near_buy_count": 22,
         "not_buy_tier_count": 62,
         "never_buy_tier_count": 47,
         "timing_signal_present": true,
@@ -14765,8 +16086,8 @@
         "census_groups": "not_buy_tier + never_buy_tier",
         "buy_tier_not_now_sample": [],
         "hold_near_buy_sample": [
-          "LRCX",
           "STX",
+          "LRCX",
           "META",
           "SBUX",
           "AAPL",
@@ -15594,7 +16915,20 @@
             "branches": {
               "buy_tier_level_gbp_fx_warped": 755.9
             },
-            "market": 931.59
+            "market": 932.5
+          },
+          {
+            "date": "2026-12-08",
+            "held": 998.13,
+            "nav": 998.13,
+            "held_stock": 998.13,
+            "cash": 0.0,
+            "positions": 36,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 756.21
+            },
+            "market": 932.5
           }
         ],
         "series": [
@@ -15634,16 +16968,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 69
+            "point_count": 70
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 997.69,
-          "market": 931.59,
-          "nav": 997.69,
+          "date": "2026-12-08",
+          "held": 998.13,
+          "market": 932.5,
+          "nav": 998.13,
           "positions": 36,
-          "excess_pct": 0.070954
+          "excess_pct": 0.070381
         }
       },
       "learning_depth": null,
@@ -15743,13 +17077,13 @@
       "stale": 0,
       "fresh": 30,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:16:29.592189+00:00",
-      "last_constituents_refresh": "2026-12-07T19:16:06.292709+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:15:25.987913+00:00",
+      "last_constituents_refresh": "2026-12-08T07:15:05.836677+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 13,
+        "hold": 14,
         "buy": 7,
-        "avoid": 6,
+        "avoid": 5,
         "strong_buy": 4
       },
       "shortlist_count": 11,
@@ -15773,7 +17107,7 @@
           "no benchmark configured for omxs30"
         ],
         "phase1": {
-          "screen_archives": 46,
+          "screen_archives": 47,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -15792,9 +17126,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:53.241533+00:00",
+        "last_run_at": "2026-12-08T07:34:27.096597+00:00",
         "holdings": 11,
-        "nav": 79.49,
+        "nav": 79.53,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -15805,14 +17139,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 3,
         "not_buy_tier_count": 19,
         "never_buy_tier_count": 17,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -16559,6 +17893,19 @@
               "buy_tier_level_gbp_fx_warped": 79.49
             },
             "market": 990.06
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1077.04,
+            "nav": 1077.04,
+            "held_stock": 1077.04,
+            "cash": 0.0,
+            "positions": 11,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 79.53
+            },
+            "market": 990.06
           }
         ],
         "series": [
@@ -16598,11 +17945,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 55
+            "point_count": 56
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1077.04,
           "market": 990.06,
           "nav": 1077.04,
@@ -16707,9 +18054,9 @@
       "stale": 0,
       "fresh": 18,
       "failed_fetch_count": 1,
-      "last_metrics_refresh": "2026-12-07T19:15:51.025207+00:00",
-      "last_constituents_refresh": "2026-12-07T19:14:13.072805+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:14:52.459406+00:00",
+      "last_constituents_refresh": "2026-12-08T07:14:37.798636+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 12,
         "avoid": 3,
@@ -16736,7 +18083,7 @@
           "no benchmark configured for psi20"
         ],
         "phase1": {
-          "screen_archives": 42,
+          "screen_archives": 43,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -16755,9 +18102,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:49.339126+00:00",
+        "last_run_at": "2026-12-08T07:34:23.875749+00:00",
         "holdings": 2,
-        "nav": 797.54,
+        "nav": 797.77,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -16768,14 +18115,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 5,
         "not_buy_tier_count": 15,
         "never_buy_tier_count": 14,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -17537,6 +18884,19 @@
               "buy_tier_level_gbp_fx_warped": 797.54
             },
             "market": 991.72
+          },
+          {
+            "date": "2026-12-08",
+            "held": 966.51,
+            "nav": 966.51,
+            "held_stock": 966.51,
+            "cash": 0.0,
+            "positions": 2,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 797.77
+            },
+            "market": 991.72
           }
         ],
         "series": [
@@ -17576,11 +18936,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 56
+            "point_count": 57
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 966.51,
           "market": 991.72,
           "nav": 966.51,
@@ -17660,1079 +19020,6 @@
       }
     },
     {
-      "market_id": "sp500",
-      "label": "S&P 500",
-      "exchange": "US",
-      "currency": "USD",
-      "role": "admitted",
-      "is_live": false,
-      "is_focus": false,
-      "is_graduated": true,
-      "is_queue": true,
-      "is_admitted": true,
-      "is_ftse_equivalent": true,
-      "ingest": "maintenance",
-      "ingest_stream": null,
-      "ingest_reason": null,
-      "ingest_parity_met": null,
-      "ingest_exhausted": true,
-      "queue_rank": 1,
-      "shared_maintenance": true,
-      "health": "ok",
-      "coverage_pct": 1.0,
-      "honest_coverage_pct": 1.0,
-      "ticker_count": 503,
-      "stale": 0,
-      "fresh": 503,
-      "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T17:44:02.433261+00:00",
-      "last_constituents_refresh": "2026-12-07T17:37:35.004843+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
-      "signal_counts": {
-        "hold": 261,
-        "avoid": 98,
-        "buy": 93,
-        "strong_buy": 51
-      },
-      "shortlist_count": 144,
-      "strong_buy": 51,
-      "buy": 93,
-      "learning_phase": 1,
-      "learning_phase_label": "Epoch-0 level",
-      "phase_blockers": [
-        "sp500 not in ladder.weekly_paper_shard_markets"
-      ],
-      "expected_epoch0_blockers": [
-        "sp500 not in ladder.weekly_paper_shard_markets"
-      ],
-      "learning": {
-        "current_phase": 1,
-        "next_phase": 1,
-        "phase1_ready": true,
-        "phase2_ready": false,
-        "phase3_ready": false,
-        "weekly_paper_enabled": false,
-        "weekday_paper_enabled": true,
-        "blockers": [
-          "sp500 not in ladder.weekly_paper_shard_markets"
-        ],
-        "phase1": {
-          "screen_archives": 101,
-          "observe_snapshot_count": 101
-        },
-        "phase2": {
-          "weekly_batch_count": 0,
-          "min_weekly_batches": 4
-        }
-      },
-      "filing_health": null,
-      "filing_gaps": null,
-      "paper_instrument": "buy_tier_level_native",
-      "ai_judgment": false,
-      "knob_apply": false,
-      "epoch0": {
-        "present": true,
-        "paper_instrument": "buy_tier_level",
-        "ai_judgment": false,
-        "knob_apply": false,
-        "acted": true,
-        "last_run_at": "2026-12-07T19:35:06.780119+00:00",
-        "holdings": 120,
-        "nav": 776.23,
-        "cash": 27.55,
-        "contributed_capital": 1000.0,
-        "weekday_batch_count": 52,
-        "epoch0_batch_count": 32
-      },
-      "equal_support": {
-        "present": true,
-        "ai_judgment": false,
-        "knob_apply": false,
-        "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
-        "buy_tier_not_now_count": 3,
-        "hold_near_buy_count": 128,
-        "not_buy_tier_count": 359,
-        "never_buy_tier_count": 293,
-        "rememo_eligible_count": 0,
-        "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
-      },
-      "near_miss": {
-        "buy_tier_not_now_count": 3,
-        "hold_near_buy_count": 128,
-        "not_buy_tier_count": 359,
-        "never_buy_tier_count": 293,
-        "timing_signal_present": true,
-        "observe_only": true,
-        "watch_cut": "buy_not_now + hold_near_buy",
-        "census_groups": "not_buy_tier + never_buy_tier",
-        "buy_tier_not_now_sample": [
-          "MAS",
-          "OTIS",
-          "PNR"
-        ],
-        "hold_near_buy_sample": [
-          "UHS",
-          "HCA",
-          "EIX",
-          "TT",
-          "COP",
-          "MSFT",
-          "WRB",
-          "HAL"
-        ]
-      },
-      "sprint_progress": null,
-      "held_vs_market": {
-        "schema_version": 1,
-        "status": "ok",
-        "reason": null,
-        "market_id": "sp500",
-        "source": "paper_fund",
-        "paper_instrument": "buy_tier_level_native",
-        "currency": "USD",
-        "benchmark_ticker": "^GSPC",
-        "held_path": "equity_marks",
-        "market_path": "index_levels",
-        "branch_ready": true,
-        "note": "Held-stock value vs the same capital in the local index. Knob-changed branches overlay on this chart when applied — do not spawn a twin book per knob.",
-        "points": [
-          {
-            "date": "2026-09-25",
-            "held": 999.75,
-            "nav": 999.75,
-            "held_stock": 999.75,
-            "cash": 0.0,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 708.9
-            },
-            "market": 999.75
-          },
-          {
-            "date": "2026-09-27",
-            "held": 1003.39,
-            "nav": 1003.39,
-            "held_stock": 1003.39,
-            "cash": 0.0,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 709.69
-            },
-            "market": 999.75
-          },
-          {
-            "date": "2026-09-28",
-            "held": 1003.08,
-            "nav": 1003.39,
-            "held_stock": 1003.08,
-            "cash": 0.31,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 710.04
-            },
-            "market": 992.04
-          },
-          {
-            "date": "2026-09-29",
-            "held": 997.52,
-            "nav": 997.57,
-            "held_stock": 997.52,
-            "cash": 0.05,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 706.46
-            },
-            "market": 990.38
-          },
-          {
-            "date": "2026-09-30",
-            "held": 994.46,
-            "nav": 994.51,
-            "held_stock": 994.46,
-            "cash": 0.05,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 702.29
-            },
-            "market": 990.38
-          },
-          {
-            "date": "2026-10-01",
-            "held": 994.34,
-            "nav": 994.5,
-            "held_stock": 994.34,
-            "cash": 0.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 704.82
-            },
-            "market": 990.38
-          },
-          {
-            "date": "2026-10-02",
-            "held": 994.33,
-            "nav": 994.49,
-            "held_stock": 994.33,
-            "cash": 0.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 703.83
-            },
-            "market": 997.08
-          },
-          {
-            "date": "2026-10-04",
-            "held": 994.96,
-            "nav": 995.12,
-            "held_stock": 994.96,
-            "cash": 0.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 704.68
-            },
-            "market": 997.08
-          },
-          {
-            "date": "2026-10-05",
-            "held": 995.1,
-            "nav": 995.1,
-            "held_stock": 995.1,
-            "cash": 0.0,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 705.75
-            },
-            "market": 997.08
-          },
-          {
-            "date": "2026-10-06",
-            "held": 994.55,
-            "nav": 995.08,
-            "held_stock": 994.55,
-            "cash": 0.53,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 703.55
-            },
-            "market": 997.08
-          },
-          {
-            "date": "2026-10-07",
-            "held": 994.58,
-            "nav": 995.11,
-            "held_stock": 994.58,
-            "cash": 0.53,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 706.36
-            },
-            "market": 1007.28
-          },
-          {
-            "date": "2026-10-08",
-            "held": 993.99,
-            "nav": 994.19,
-            "held_stock": 993.99,
-            "cash": 0.2,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 705.23
-            },
-            "market": 1002.58
-          },
-          {
-            "date": "2026-10-09",
-            "held": 1008.91,
-            "nav": 1009.06,
-            "held_stock": 1008.91,
-            "cash": 0.15,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 713.37
-            },
-            "market": 1008.55
-          },
-          {
-            "date": "2026-10-11",
-            "held": 1005.76,
-            "nav": 1007.59,
-            "held_stock": 1005.76,
-            "cash": 1.83,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 711.86
-            },
-            "market": 1008.55
-          },
-          {
-            "date": "2026-10-12",
-            "held": 1005.12,
-            "nav": 1007.59,
-            "held_stock": 1005.12,
-            "cash": 2.47,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 709.17
-            },
-            "market": 1008.55
-          },
-          {
-            "date": "2026-10-13",
-            "held": 1003.99,
-            "nav": 1007.57,
-            "held_stock": 1003.99,
-            "cash": 3.58,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 708.43
-            },
-            "market": 1007.76
-          },
-          {
-            "date": "2026-10-14",
-            "held": 1015.03,
-            "nav": 1018.61,
-            "held_stock": 1015.03,
-            "cash": 3.58,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 715.27
-            },
-            "market": 996.59
-          },
-          {
-            "date": "2026-10-15",
-            "held": 1017.62,
-            "nav": 1021.95,
-            "held_stock": 1017.62,
-            "cash": 4.33,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 717.9
-            },
-            "market": 999.83
-          },
-          {
-            "date": "2026-10-16",
-            "held": 1040.17,
-            "nav": 1043.63,
-            "held_stock": 1040.17,
-            "cash": 3.46,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 729.43
-            },
-            "market": 988.91
-          },
-          {
-            "date": "2026-10-18",
-            "held": 1040.87,
-            "nav": 1045.51,
-            "held_stock": 1040.87,
-            "cash": 4.64,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 729.7
-            },
-            "market": 988.91
-          },
-          {
-            "date": "2026-10-19",
-            "held": 1040.72,
-            "nav": 1045.49,
-            "held_stock": 1040.72,
-            "cash": 4.77,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 730.19
-            },
-            "market": 992.95
-          },
-          {
-            "date": "2026-10-20",
-            "held": 1037.58,
-            "nav": 1042.16,
-            "held_stock": 1037.58,
-            "cash": 4.58,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 726.33
-            },
-            "market": 995.77
-          },
-          {
-            "date": "2026-10-21",
-            "held": 1053.17,
-            "nav": 1057.75,
-            "held_stock": 1053.17,
-            "cash": 4.58,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 735.63
-            },
-            "market": 1001.53
-          },
-          {
-            "date": "2026-10-23",
-            "held": 1075.93,
-            "nav": 1082.69,
-            "held_stock": 1075.93,
-            "cash": 6.76,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 751.37
-            },
-            "market": 984.29
-          },
-          {
-            "date": "2026-10-25",
-            "held": 1063.0,
-            "nav": 1070.92,
-            "held_stock": 1063.0,
-            "cash": 7.92,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 741.41
-            },
-            "market": 984.29
-          },
-          {
-            "date": "2026-10-26",
-            "held": 1064.66,
-            "nav": 1070.89,
-            "held_stock": 1064.66,
-            "cash": 6.23,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 744.99
-            },
-            "market": 984.29
-          },
-          {
-            "date": "2026-10-27",
-            "held": 1063.69,
-            "nav": 1070.89,
-            "held_stock": 1063.69,
-            "cash": 7.2,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 744.61
-            },
-            "market": 984.29
-          },
-          {
-            "date": "2026-10-28",
-            "held": 1062.57,
-            "nav": 1070.87,
-            "held_stock": 1062.57,
-            "cash": 8.3,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 746.49
-            },
-            "market": 999.82
-          },
-          {
-            "date": "2026-10-29",
-            "held": 1057.12,
-            "nav": 1066.36,
-            "held_stock": 1057.12,
-            "cash": 9.24,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 741.04
-            },
-            "market": 996.78
-          },
-          {
-            "date": "2026-10-30",
-            "held": 1073.57,
-            "nav": 1084.49,
-            "held_stock": 1073.57,
-            "cash": 10.92,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 747.91
-            },
-            "market": 978.66
-          },
-          {
-            "date": "2026-11-01",
-            "held": 1076.04,
-            "nav": 1086.52,
-            "held_stock": 1076.04,
-            "cash": 10.48,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 749.58
-            },
-            "market": 978.66
-          },
-          {
-            "date": "2026-11-02",
-            "held": 1076.08,
-            "nav": 1086.47,
-            "held_stock": 1076.08,
-            "cash": 10.39,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 748.81
-            },
-            "market": 978.66
-          },
-          {
-            "date": "2026-11-03",
-            "held": 1076.68,
-            "nav": 1086.47,
-            "held_stock": 1076.68,
-            "cash": 9.79,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 749.14
-            },
-            "market": 978.66
-          },
-          {
-            "date": "2026-11-04",
-            "held": 1075.93,
-            "nav": 1086.47,
-            "held_stock": 1075.93,
-            "cash": 10.54,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 745.99
-            },
-            "market": 978.66
-          },
-          {
-            "date": "2026-11-05",
-            "held": 1073.71,
-            "nav": 1086.44,
-            "held_stock": 1073.71,
-            "cash": 12.73,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 744.31
-            },
-            "market": 949.44
-          },
-          {
-            "date": "2026-11-06",
-            "held": 1073.64,
-            "nav": 1089.19,
-            "held_stock": 1073.64,
-            "cash": 15.55,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 749.56
-            },
-            "market": 952.42
-          },
-          {
-            "date": "2026-11-07",
-            "held": 1058.96,
-            "nav": 1078.1,
-            "held_stock": 1058.96,
-            "cash": 19.14,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 735.72
-            },
-            "market": 952.42
-          },
-          {
-            "date": "2026-11-08",
-            "held": 1056.63,
-            "nav": 1078.07,
-            "held_stock": 1056.63,
-            "cash": 21.44,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 733.87
-            },
-            "market": 952.42
-          },
-          {
-            "date": "2026-11-10",
-            "held": 1056.63,
-            "nav": 1078.07,
-            "held_stock": 1056.63,
-            "cash": 21.44,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 738.36
-            },
-            "market": 952.42
-          },
-          {
-            "date": "2026-11-11",
-            "held": 1055.42,
-            "nav": 1078.06,
-            "held_stock": 1055.42,
-            "cash": 22.64,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 742.23
-            },
-            "market": 983.74
-          },
-          {
-            "date": "2026-11-12",
-            "held": 1085.27,
-            "nav": 1108.03,
-            "held_stock": 1085.27,
-            "cash": 22.76,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 764.57
-            },
-            "market": 980.25
-          },
-          {
-            "date": "2026-11-13",
-            "held": 1072.69,
-            "nav": 1096.89,
-            "held_stock": 1072.69,
-            "cash": 24.2,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 757.34
-            },
-            "market": 976.29
-          },
-          {
-            "date": "2026-11-15",
-            "held": 1075.33,
-            "nav": 1100.57,
-            "held_stock": 1075.33,
-            "cash": 25.24,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 760.67
-            },
-            "market": 976.29
-          },
-          {
-            "date": "2026-11-16",
-            "held": 1075.83,
-            "nav": 1100.54,
-            "held_stock": 1075.83,
-            "cash": 24.71,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 762.9
-            },
-            "market": 957.55
-          },
-          {
-            "date": "2026-11-17",
-            "held": 1064.38,
-            "nav": 1090.06,
-            "held_stock": 1064.38,
-            "cash": 25.68,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 755.21
-            },
-            "market": 957.55
-          },
-          {
-            "date": "2026-11-18",
-            "held": 1052.76,
-            "nav": 1090.03,
-            "held_stock": 1052.76,
-            "cash": 37.27,
-            "positions": 119,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 748.33
-            },
-            "market": 945.55
-          },
-          {
-            "date": "2026-11-19",
-            "held": 1036.21,
-            "nav": 1064.61,
-            "held_stock": 1036.21,
-            "cash": 28.4,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 737.31
-            },
-            "market": 945.55
-          },
-          {
-            "date": "2026-11-20",
-            "held": 1030.74,
-            "nav": 1064.55,
-            "held_stock": 1030.74,
-            "cash": 33.81,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 735.53
-            },
-            "market": 892.2
-          },
-          {
-            "date": "2026-11-22",
-            "held": 988.72,
-            "nav": 1022.53,
-            "held_stock": 988.72,
-            "cash": 33.81,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 707.26
-            },
-            "market": 892.2
-          },
-          {
-            "date": "2026-11-23",
-            "held": 986.0,
-            "nav": 1022.49,
-            "held_stock": 986.0,
-            "cash": 36.49,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 707.52
-            },
-            "market": 892.2
-          },
-          {
-            "date": "2026-11-24",
-            "held": 984.97,
-            "nav": 1022.47,
-            "held_stock": 984.97,
-            "cash": 37.5,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 702.9
-            },
-            "market": 892.2
-          },
-          {
-            "date": "2026-11-25",
-            "held": 984.1,
-            "nav": 1022.47,
-            "held_stock": 984.1,
-            "cash": 38.37,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 704.87
-            },
-            "market": 927.37
-          },
-          {
-            "date": "2026-11-26",
-            "held": 1023.51,
-            "nav": 1062.12,
-            "held_stock": 1023.51,
-            "cash": 38.61,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 729.98
-            },
-            "market": 927.37
-          },
-          {
-            "date": "2026-11-27",
-            "held": 1022.29,
-            "nav": 1062.1,
-            "held_stock": 1022.29,
-            "cash": 39.81,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 728.09
-            },
-            "market": 942.18
-          },
-          {
-            "date": "2026-11-29",
-            "held": 1038.09,
-            "nav": 1074.05,
-            "held_stock": 1038.09,
-            "cash": 35.96,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 740.48
-            },
-            "market": 942.18
-          },
-          {
-            "date": "2026-11-30",
-            "held": 1038.87,
-            "nav": 1074.03,
-            "held_stock": 1038.87,
-            "cash": 35.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 742.31
-            },
-            "market": 942.18
-          },
-          {
-            "date": "2026-12-01",
-            "held": 1038.88,
-            "nav": 1074.04,
-            "held_stock": 1038.88,
-            "cash": 35.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 745.76
-            },
-            "market": 942.18
-          },
-          {
-            "date": "2026-12-02",
-            "held": 1038.88,
-            "nav": 1074.04,
-            "held_stock": 1038.88,
-            "cash": 35.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 745.23
-            },
-            "market": 942.18
-          },
-          {
-            "date": "2026-12-03",
-            "held": 1038.88,
-            "nav": 1074.04,
-            "held_stock": 1038.88,
-            "cash": 35.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 748.06
-            },
-            "market": 956.18
-          },
-          {
-            "date": "2026-12-04",
-            "held": 1040.86,
-            "nav": 1076.02,
-            "held_stock": 1040.86,
-            "cash": 35.16,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 751.7
-            },
-            "market": 942.12
-          },
-          {
-            "date": "2026-12-06",
-            "held": 1051.49,
-            "nav": 1078.09,
-            "held_stock": 1051.49,
-            "cash": 26.6,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 756.47
-            },
-            "market": 942.12
-          },
-          {
-            "date": "2026-12-07",
-            "held": 1041.7,
-            "nav": 1067.82,
-            "held_stock": 1041.7,
-            "cash": 26.12,
-            "positions": 120,
-            "contributed_capital": 1000.0,
-            "branches": {
-              "buy_tier_level_gbp_fx_warped": 748.68
-            },
-            "market": 931.59
-          }
-        ],
-        "series": [
-          {
-            "id": "held",
-            "label": "Held book",
-            "kind": "held",
-            "color": "#2b6cb0"
-          },
-          {
-            "id": "market",
-            "label": "^GSPC equivalent",
-            "kind": "market",
-            "color": "#64748b"
-          },
-          {
-            "id": "branch:buy_tier_level_gbp_fx_warped",
-            "label": "GBP book (FX-warped archive)",
-            "kind": "branch",
-            "status": "active",
-            "color": "#7c3aed",
-            "knobs": {
-              "reporting_currency": "GBP",
-              "capital_epoch": "contaminated_gbp_unit_mismatch",
-              "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
-            }
-          }
-        ],
-        "branches": [
-          {
-            "id": "buy_tier_level_gbp_fx_warped",
-            "label": "GBP book (FX-warped archive)",
-            "kind": "branch",
-            "status": "active",
-            "knobs": {
-              "reporting_currency": "GBP",
-              "capital_epoch": "contaminated_gbp_unit_mismatch",
-              "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
-            },
-            "point_count": 77
-          }
-        ],
-        "last": {
-          "date": "2026-12-07",
-          "held": 1041.7,
-          "market": 931.59,
-          "nav": 1067.82,
-          "positions": 120,
-          "excess_pct": 0.118196
-        }
-      },
-      "learning_depth": {
-        "filing_ready": true,
-        "trajectory_ready": true,
-        "learning_ready": true,
-        "span_weeks": 20.29,
-        "unique_days": 74,
-        "assessed_at": "2026-12-07T19:19:45.302480+00:00"
-      },
-      "learning_gate": {
-        "schema_version": 2,
-        "observe_only": true,
-        "current_id": "live_ready",
-        "start_complete": true,
-        "bodies_complete": true,
-        "sprint_complete": true,
-        "admit_complete": true,
-        "epoch0_complete": true,
-        "trajectory_ready": true,
-        "learning_ready": true,
-        "live_ready": false,
-        "filing_ready": true,
-        "span_weeks": 20.29,
-        "unique_days": 74,
-        "leftover": 0,
-        "steps": [
-          {
-            "id": "start",
-            "label": "Start",
-            "gate": "ingest_clock",
-            "status": "done"
-          },
-          {
-            "id": "bodies",
-            "label": "Bodies",
-            "gate": "unmeasured_zero_clear",
-            "status": "done"
-          },
-          {
-            "id": "sprint_complete",
-            "label": "Sprint",
-            "gate": "sprint_ingest_complete",
-            "status": "done"
-          },
-          {
-            "id": "admit",
-            "label": "Admit",
-            "gate": "l322_admit",
-            "status": "done"
-          },
-          {
-            "id": "epoch0",
-            "label": "Epoch-0",
-            "gate": "epoch0_marks",
-            "status": "done"
-          },
-          {
-            "id": "ftse_parity_learning",
-            "label": "Parity",
-            "gate": "learning_ready",
-            "status": "done"
-          },
-          {
-            "id": "live_ready",
-            "label": "Live",
-            "gate": "phase_4_live_screen",
-            "status": "current"
-          }
-        ],
-        "next_gate": {
-          "id": "live_ready",
-          "name": "Live screen inclusion",
-          "gate": "phase_4_live_screen",
-          "criteria": "Phase 2 (≥8 weekly paper batches + beat control) then Phase 3 weekday pilot (8–12 weeks, capacity 1) then project stage 4: persistent FTSE AI-track excess vs ^FTSE and one shard through Phase 3. Do not fork shard AI or apply knobs yet.",
-          "timeframe": "~2 months Phase 2 + 8–12 weeks Phase 3, then stage 4 is not calendar-driven. Live screen stays FTSE 350."
-        },
-        "annotation": "Next: Live screen inclusion — Phase 2 (≥8 weekly paper batches + beat control) then Phase 3 weekday pilot (8–12 weeks, capacity 1) then project stage 4: persistent FTSE AI-track excess vs ^FTSE and one shard through Phase 3. Do not fork shard AI or apply knobs yet. Timeframe: ~2 months Phase 2 + 8–12 weeks Phase 3, then stage 4 is not calendar-driven. Live screen stays FTSE 350."
-      }
-    },
-    {
       "market_id": "asx200",
       "label": "S&P/ASX 200",
       "exchange": "ASX",
@@ -18758,12 +19045,12 @@
       "stale": 0,
       "fresh": 200,
       "failed_fetch_count": 4,
-      "last_metrics_refresh": "2026-12-07T17:52:49.521952+00:00",
-      "last_constituents_refresh": "2026-12-07T17:44:42.697910+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:05:57.946525+00:00",
+      "last_constituents_refresh": "2026-12-08T07:03:31.912398+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 108,
-        "avoid": 52,
+        "hold": 107,
+        "avoid": 53,
         "buy": 27,
         "strong_buy": 6,
         "insufficient_data": 3
@@ -18791,8 +19078,8 @@
           "asx200 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 97,
-          "observe_snapshot_count": 97
+          "screen_archives": 98,
+          "observe_snapshot_count": 98
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -18810,31 +19097,31 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:12.109474+00:00",
+        "last_run_at": "2026-12-08T07:33:46.954291+00:00",
         "holdings": 31,
-        "nav": 513.65,
+        "nav": 515.98,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
-        "epoch0_batch_count": 21
+        "epoch0_batch_count": 22
       },
       "equal_support": {
         "present": true,
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 49,
+        "hold_near_buy_count": 48,
         "not_buy_tier_count": 163,
         "never_buy_tier_count": 137,
         "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": true
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 49,
+        "hold_near_buy_count": 48,
         "not_buy_tier_count": 163,
         "never_buy_tier_count": 137,
         "timing_signal_present": true,
@@ -18850,7 +19137,7 @@
           "SPK.AX",
           "SHL.AX",
           "MND.AX",
-          "EVN.AX"
+          "SUL.AX"
         ]
       },
       "sprint_progress": null,
@@ -19702,16 +19989,16 @@
           },
           {
             "date": "2026-12-08",
-            "held": 1050.9,
-            "nav": 1061.01,
-            "held_stock": 1050.9,
-            "cash": 10.11,
+            "held": 1066.46,
+            "nav": 1066.46,
+            "held_stock": 1066.46,
+            "cash": 0.0,
             "positions": 31,
             "contributed_capital": 1000.0,
             "branches": {
-              "buy_tier_level_gbp_fx_warped": 513.65
+              "buy_tier_level_gbp_fx_warped": 515.98
             },
-            "market": 1039.56
+            "market": 1038.85
           }
         ],
         "series": [
@@ -19756,11 +20043,11 @@
         ],
         "last": {
           "date": "2026-12-08",
-          "held": 1050.9,
-          "market": 1039.56,
-          "nav": 1061.01,
+          "held": 1066.46,
+          "market": 1038.85,
+          "nav": 1066.46,
           "positions": 31,
-          "excess_pct": 0.010908
+          "excess_pct": 0.026577
         }
       },
       "learning_depth": null,
@@ -19860,18 +20147,18 @@
       "stale": 0,
       "fresh": 59,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T18:08:03.925639+00:00",
-      "last_constituents_refresh": "2026-12-07T18:07:18.170790+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:08:36.508858+00:00",
+      "last_constituents_refresh": "2026-12-08T07:07:57.746424+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 32,
-        "buy": 11,
-        "avoid": 9,
+        "buy": 10,
+        "avoid": 10,
         "strong_buy": 7
       },
-      "shortlist_count": 18,
+      "shortlist_count": 17,
       "strong_buy": 7,
-      "buy": 11,
+      "buy": 10,
       "learning_phase": 1,
       "learning_phase_label": "Epoch-0 level",
       "phase_blockers": [
@@ -19892,8 +20179,8 @@
           "tsx60 not in ladder.weekly_paper_shard_markets"
         ],
         "phase1": {
-          "screen_archives": 80,
-          "observe_snapshot_count": 80
+          "screen_archives": 81,
+          "observe_snapshot_count": 81
         },
         "phase2": {
           "weekly_batch_count": 0,
@@ -19911,9 +20198,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:22.346511+00:00",
+        "last_run_at": "2026-12-08T07:33:56.755002+00:00",
         "holdings": 9,
-        "nav": 558.59,
+        "nav": 558.41,
         "cash": 34.25,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -19924,19 +20211,19 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 1,
-        "hold_near_buy_count": 11,
-        "not_buy_tier_count": 41,
+        "hold_near_buy_count": 13,
+        "not_buy_tier_count": 42,
         "never_buy_tier_count": 35,
         "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 1,
-        "hold_near_buy_count": 11,
-        "not_buy_tier_count": 41,
+        "hold_near_buy_count": 13,
+        "not_buy_tier_count": 42,
         "never_buy_tier_count": 35,
         "timing_signal_present": true,
         "observe_only": true,
@@ -19948,12 +20235,12 @@
         "hold_near_buy_sample": [
           "FFH.TO",
           "PPL.TO",
+          "IMO.TO",
           "WN.TO",
           "ENB.TO",
-          "IMO.TO",
           "BAM.TO",
-          "QSR.TO",
-          "BNS.TO"
+          "BNS.TO",
+          "CLS.TO"
         ]
       },
       "sprint_progress": null,
@@ -20775,7 +21062,20 @@
             "branches": {
               "buy_tier_level_gbp_fx_warped": 524.34
             },
-            "market": 985.37
+            "market": 985.71
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1019.41,
+            "nav": 1042.57,
+            "held_stock": 1019.41,
+            "cash": 23.16,
+            "positions": 9,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 524.16
+            },
+            "market": 985.71
           }
         ],
         "series": [
@@ -20815,16 +21115,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 75
+            "point_count": 76
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 1020.14,
-          "market": 985.37,
-          "nav": 1043.3,
+          "date": "2026-12-08",
+          "held": 1019.41,
+          "market": 985.71,
+          "nav": 1042.57,
           "positions": 9,
-          "excess_pct": 0.035286
+          "excess_pct": 0.034189
         }
       },
       "learning_depth": null,
@@ -20924,9 +21224,9 @@
       "stale": 0,
       "fresh": 20,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:16:06.156693+00:00",
-      "last_constituents_refresh": "2026-12-07T19:15:51.166356+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:15:05.702940+00:00",
+      "last_constituents_refresh": "2026-12-08T07:14:52.604497+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 12,
         "buy": 4,
@@ -20954,7 +21254,7 @@
           "no benchmark configured for smi"
         ],
         "phase1": {
-          "screen_archives": 42,
+          "screen_archives": 43,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -20973,10 +21273,10 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:51.034105+00:00",
+        "last_run_at": "2026-12-08T07:34:25.237315+00:00",
         "holdings": 5,
-        "nav": 996.44,
-        "cash": -0.0,
+        "nav": 995.67,
+        "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
         "epoch0_batch_count": 32
@@ -20986,14 +21286,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 4,
         "not_buy_tier_count": 15,
         "never_buy_tier_count": 14,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -21741,6 +22041,19 @@
               "buy_tier_level_gbp_fx_warped": 996.44
             },
             "market": 990.06
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1110.76,
+            "nav": 1110.76,
+            "held_stock": 1110.76,
+            "cash": 0.0,
+            "positions": 5,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 995.67
+            },
+            "market": 990.06
           }
         ],
         "series": [
@@ -21780,11 +22093,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 55
+            "point_count": 56
           }
         ],
         "last": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "held": 1110.76,
           "market": 990.06,
           "nav": 1110.76,
@@ -21889,9 +22202,9 @@
       "stale": 0,
       "fresh": 30,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:13:40.717709+00:00",
-      "last_constituents_refresh": "2026-12-07T19:10:32.171431+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:14:09.288519+00:00",
+      "last_constituents_refresh": "2026-12-08T07:13:47.403206+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
         "hold": 18,
         "buy": 6,
@@ -21919,7 +22232,7 @@
           "no benchmark configured for sti"
         ],
         "phase1": {
-          "screen_archives": 65,
+          "screen_archives": 66,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -21938,9 +22251,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:48.158424+00:00",
+        "last_run_at": "2026-12-08T07:34:22.675783+00:00",
         "holdings": 4,
-        "nav": 560.23,
+        "nav": 564.58,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -21951,18 +22264,18 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 23,
         "never_buy_tier_count": 19,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
-        "hold_near_buy_count": 9,
+        "hold_near_buy_count": 10,
         "not_buy_tier_count": 23,
         "never_buy_tier_count": 19,
         "timing_signal_present": true,
@@ -21973,12 +22286,12 @@
         "hold_near_buy_sample": [
           "N2IU.SI",
           "H78.SI",
-          "J69U.SI",
           "F34.SI",
+          "J69U.SI",
           "C09.SI",
           "BUOU.SI",
-          "S58.SI",
-          "A17U.SI"
+          "C6L.SI",
+          "S58.SI"
         ]
       },
       "sprint_progress": null,
@@ -22736,6 +23049,19 @@
               "buy_tier_level_gbp_fx_warped": 560.23
             },
             "market": 928.86
+          },
+          {
+            "date": "2026-12-08",
+            "held": 966.4,
+            "nav": 966.4,
+            "held_stock": 966.4,
+            "cash": 0.0,
+            "positions": 4,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 564.58
+            },
+            "market": 942.06
           }
         ],
         "series": [
@@ -22775,16 +23101,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 57
+            "point_count": 58
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 959.15,
-          "market": 928.86,
-          "nav": 959.15,
+          "date": "2026-12-08",
+          "held": 966.4,
+          "market": 942.06,
+          "nav": 966.4,
           "positions": 4,
-          "excess_pct": 0.03261
+          "excess_pct": 0.025837
         }
       },
       "learning_depth": null,
@@ -22884,12 +23210,12 @@
       "stale": 0,
       "fresh": 24,
       "failed_fetch_count": 0,
-      "last_metrics_refresh": "2026-12-07T19:13:58.348679+00:00",
-      "last_constituents_refresh": "2026-12-07T19:13:40.814648+00:00",
-      "last_screen_at": "2026-12-07T17:33:34.229121+00:00",
+      "last_metrics_refresh": "2026-12-08T07:14:24.957122+00:00",
+      "last_constituents_refresh": "2026-12-08T07:14:09.383320+00:00",
+      "last_screen_at": "2026-12-08T06:55:09.928509+00:00",
       "signal_counts": {
-        "hold": 11,
-        "avoid": 7,
+        "hold": 10,
+        "avoid": 8,
         "buy": 4,
         "strong_buy": 2
       },
@@ -22914,7 +23240,7 @@
           "no benchmark configured for us_adr_asia"
         ],
         "phase1": {
-          "screen_archives": 59,
+          "screen_archives": 60,
           "observe_snapshot_count": 0
         },
         "phase2": {
@@ -22933,9 +23259,9 @@
         "ai_judgment": false,
         "knob_apply": false,
         "acted": true,
-        "last_run_at": "2026-12-07T19:35:46.378943+00:00",
+        "last_run_at": "2026-12-08T07:34:20.720956+00:00",
         "holdings": 2,
-        "nav": 975.3,
+        "nav": 972.16,
         "cash": 0.01,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -22946,14 +23272,14 @@
         "ai_judgment": false,
         "knob_apply": false,
         "paper_instrument": "buy_tier_level",
-        "timing_signal_present": false,
+        "timing_signal_present": true,
         "buy_tier_not_now_count": 0,
         "hold_near_buy_count": 2,
         "not_buy_tier_count": 18,
         "never_buy_tier_count": 16,
         "rememo_eligible_count": 0,
         "first_time_memo_count": 0,
-        "exclusion_ready_for_priors": null
+        "exclusion_ready_for_priors": false
       },
       "near_miss": {
         "buy_tier_not_now_count": 0,
@@ -23724,7 +24050,20 @@
             "branches": {
               "buy_tier_level_gbp_fx_warped": 975.29
             },
-            "market": 934.08
+            "market": 935.0
+          },
+          {
+            "date": "2026-12-08",
+            "held": 1286.14,
+            "nav": 1286.14,
+            "held_stock": 1286.14,
+            "cash": 0.0,
+            "positions": 2,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 972.15
+            },
+            "market": 935.0
           }
         ],
         "series": [
@@ -23764,16 +24103,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 57
+            "point_count": 58
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 1290.12,
-          "market": 934.08,
-          "nav": 1290.12,
+          "date": "2026-12-08",
+          "held": 1286.14,
+          "market": 935.0,
+          "nav": 1286.14,
           "positions": 2,
-          "excess_pct": 0.381166
+          "excess_pct": 0.375551
         }
       },
       "learning_depth": null,

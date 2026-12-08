@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-07T19:35:53.820521+00:00",
+  "generated_at": "2026-12-08T07:34:27.972659+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 7,
+    "closed_total": 8,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 3,
+    "open_with_thesis": 2,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 4,
-        "recovery_rate": 0.75,
-        "sold_underwater_rate": 0.25,
-        "mean_peak_unrealized_pct": 0.0444,
-        "mean_trough_unrealized_pct": 0.0054,
+        "closed_count": 5,
+        "recovery_rate": 0.8,
+        "sold_underwater_rate": 0.2,
+        "mean_peak_unrealized_pct": 0.0451,
+        "mean_trough_unrealized_pct": 0.0138,
         "outcome_labels": {
-          "recovered": 3,
+          "recovered": 4,
           "sold_underwater": 1
         }
       },
@@ -64,10 +64,9 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 7,
+    "hold_closed_with_thesis": 8,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
-      "hold closed with thesis=7 (target >=8)",
       "swap sell legs with thesis=0 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
@@ -536,7 +535,7 @@
       "ticker": "MIO.IR",
       "name": "Mincon Group plc",
       "started_at": "2026-12-04T07:34:34.753446+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -570,9 +569,9 @@
       "peak_unrealized_pct": 0.0476,
       "trough_unrealized_pct": 0.0476,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-08T07:34:27.960497+00:00",
+      "linked_sell_trade_id": "4b5e78b6-2d45-4d3e-bbbe-f100152bb9db"
     }
   ],
   "swap_rotations": [
@@ -1482,6 +1481,72 @@
       },
       "buy_returns_since_rotation": {
         "MIO.IR": 0.0476
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-12-08T07:34:27.960497+00:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-12-08T07:34:27.960497+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "MIO.IR",
+          "price": 0.88,
+          "shares": 321.77235,
+          "gross": 283.16,
+          "cost": 0.07,
+          "avg_cost_at_exit": 0.84,
+          "realized_pct": 0.0476,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.0476
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "GL9.IR",
+          "price": 18.74,
+          "shares": 4.436652,
+          "gross": 83.14,
+          "cost": 0.02
+        },
+        {
+          "ticker": "C5H.IR",
+          "price": 2.855,
+          "shares": 33.178508,
+          "gross": 94.72,
+          "cost": 0.02
+        },
+        {
+          "ticker": "OIZ.IR",
+          "price": 4.1,
+          "shares": 25.646494,
+          "gross": 105.15,
+          "cost": 0.03
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "MIO.IR": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "GL9.IR": 0.0,
+        "C5H.IR": 0.0,
+        "OIZ.IR": 0.0
       },
       "verdict": null,
       "closed_at": null

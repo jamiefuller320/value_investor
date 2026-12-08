@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-07T19:35:21.997865+00:00
+Track: `buy_tier_level` · updated 2026-12-08T07:33:56.402575+00:00
 
 ## Portfolio loser feedback
 
@@ -10,7 +10,7 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:21.997865+00:00
 
 ## Holding reviews
 
-### TECK-B.TO — intact / hold_tolerate (-7.4%)
+### TECK-B.TO — intact / hold_tolerate (-7.1%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
@@ -18,12 +18,12 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:21.997865+00:00
 - data_quality 1.00
 - conviction 76%
 
-### OTEX.TO — weakening / watch_review (-5.3%)
+### OTEX.TO — weakening / watch_review (-5.1%)
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes
 
-### ABX.TO — intact / hold_tolerate (-2.2%)
+### ABX.TO — intact / hold_tolerate (-1.7%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -35,30 +35,30 @@ Track: `buy_tier_level` · updated 2026-12-07T19:35:21.997865+00:00
 - still buy
 - cheapness family still passes
 
-### MG.TO — weakening / watch_review (+2.1%)
+### MG.TO — weakening / watch_review (+1.3%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### MRU.TO — weakening / watch_review (+3.5%)
+### MRU.TO — weakening / watch_review (+3.1%)
 - conviction 29% below intact floor
 - still buy
 - research accumulate
 
-### L.TO — intact / hold_tolerate (+4.9%)
+### L.TO — intact / hold_tolerate (+5.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
 
-### CP.TO — weakening / watch_review (+6.4%)
+### CP.TO — weakening / watch_review (+5.6%)
 - research verdict neutral
 - cheapness family no longer passes
 - still buy
 - data_quality 1.00
 
-### WSP.TO — intact / hold_tolerate (+9.9%)
+### WSP.TO — intact / hold_tolerate (+10.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
