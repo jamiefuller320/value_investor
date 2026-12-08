@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-08T07:52:42.098505+00:00",
+  "run_at": "2026-12-08T09:10:32.620492+00:00",
   "market_id": "sp500",
   "targets": [
     "COR"
@@ -8,8 +8,8 @@
     {
       "ticker": "COR",
       "priority_score": 14.5976,
-      "filings_total": 69,
-      "filings_with_body": 68,
+      "filings_total": 70,
+      "filings_with_body": 69,
       "indexed_without_body": 1,
       "reason": "indexed_without_body"
     }
@@ -19,8 +19,8 @@
       "ticker": "COR",
       "reason": "indexed_without_body",
       "before": {
-        "filings_total": 69,
-        "filings_with_body": 68,
+        "filings_total": 70,
+        "filings_with_body": 69,
         "indexed_without_body": 1
       },
       "after": {
@@ -85,7 +85,7 @@
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-12-08T07:52:04.147253+00:00",
+    "snapshot_at": "2026-12-08T09:06:58.110321+00:00",
     "market_id": "sp500",
     "buy_tier_count": 145,
     "unmeasured_buy_tier": 0,
@@ -136,7 +136,7 @@
     "ingest_exhausted": false
   },
   "health_after": {
-    "snapshot_at": "2026-12-08T07:52:36.163706+00:00",
+    "snapshot_at": "2026-12-08T09:07:36.927080+00:00",
     "market_id": "sp500",
     "buy_tier_count": 145,
     "unmeasured_buy_tier": 0,
@@ -172,33 +172,82 @@
     "parked_tickers": [
       "APTV",
       "BXP",
+      "COR",
       "EME",
       "LH",
       "LMT",
       "NRG"
     ],
-    "parked_count": 6,
+    "parked_count": 7,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 1,
-    "effective_indexed_without_body_tickers": [
-      "COR"
-    ],
-    "ingest_exhausted": false
+    "effective_indexed_without_body": 0,
+    "effective_indexed_without_body_tickers": [],
+    "ingest_exhausted": true
   },
   "stalled": false,
   "micro_compiled": false,
   "micro_compile": {},
-  "recorded_gap_closure": false,
+  "recorded_gap_closure": true,
   "gap_closure_compiled": false,
   "gap_closure_compile": {},
   "discovery_scan": null,
   "maintenance_mode": false,
   "parity_handoff": null,
-  "parallel_sprint_handoff": null,
+  "parallel_sprint_handoff": {
+    "advanced": true,
+    "parallel_stream": 1,
+    "from_market": "sp500",
+    "to_market": null,
+    "stream_markets_after": [],
+    "parity_event": {
+      "recorded": false,
+      "reason": "ingest_exhausted_leftover_gaps",
+      "market_id": "sp500",
+      "ingest_exhausted": true,
+      "exhausted_maintenance_recorded": true,
+      "parked_tickers": [
+        "APTV",
+        "BXP",
+        "COR",
+        "EME",
+        "LH",
+        "LMT",
+        "NRG"
+      ],
+      "learning_admitted_changed": false,
+      "learning_admitted": true
+    },
+    "screen_refresh": null,
+    "at": "2026-12-08T09:07:58.114664+00:00",
+    "ingest_parity_recorded": false,
+    "gap_market_id": "sp500",
+    "window_days": 2,
+    "gaps_before": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 0,
+      "indexed_without_body": 17,
+      "filing_gaps": 0
+    },
+    "gaps_after": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 0,
+      "indexed_without_body": 10,
+      "filing_gaps": 0
+    },
+    "gap_delta": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 0,
+      "indexed_without_body": -7,
+      "filing_gaps": 0
+    }
+  },
   "critical_path": {
     "market_id": "sp500",
-    "assessed_at": "2026-12-08T07:52:09.752799+00:00",
+    "assessed_at": "2026-12-08T09:07:09.087715+00:00",
     "unmeasured": [],
     "zero_body": [],
     "indexed_without_body": [
@@ -217,8 +266,8 @@
       {
         "ticker": "COR",
         "indexed_without_body": 1,
-        "filings_total": 69,
-        "filings_with_body": 68
+        "filings_total": 70,
+        "filings_with_body": 69
       },
       {
         "ticker": "EME",
@@ -270,9 +319,9 @@
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 20.97634177399999,
-  "budget_seconds": 4148.436096906662,
-  "leftover_seconds": 4127.459755132662,
+  "used_seconds": 16.174349468999992,
+  "budget_seconds": 2100.0,
+  "leftover_seconds": 2083.825650531,
   "blocker_ticker": null,
   "per_ticker_max_seconds": null,
   "pin_tickers": [
@@ -282,9 +331,9 @@
   "exhaustion": {
     "schema_version": 1,
     "market_id": "sp500",
-    "updated_at": "2026-12-08T07:52:36.171795+00:00",
-    "exhausted": false,
-    "complete_zero_improve_runs": 1,
+    "updated_at": "2026-12-08T09:07:36.939200+00:00",
+    "exhausted": true,
+    "complete_zero_improve_runs": 2,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -358,6 +407,18 @@
         "indexed_without_body": 1,
         "thin": false,
         "source_surface": "sec_edgar"
+      },
+      {
+        "ticker": "COR",
+        "reason": "unfetchable_iwb",
+        "revisit_when": "New 10-K/10-Q (or equivalent statutory report) is indexed, or an IR allowlist body lands for the leftover rows",
+        "parked_at": "2026-12-08T09:07:36.939200+00:00",
+        "park_via": "straggler_soft_park",
+        "filings_total": 70,
+        "filings_with_body": 69,
+        "indexed_without_body": 1,
+        "thin": false,
+        "source_surface": "sec_edgar"
       }
     ],
     "note": "Leftover thin / indexed-without-body names parked after complete 0-improve sprints, or via straggler soft-park when a few leftovers starve the market-wide streak while peers still improve. Unmeasured and zero-body names are never parked.",
@@ -373,22 +434,46 @@
       "LMT",
       "NRG"
     ],
-    "unparked_leftover": [
-      "COR"
-    ],
+    "unparked_leftover": [],
     "surface_released": [],
     "path": "docs/data/library/markets/sp500/ingest_exhaustion.json"
   },
   "exhausted_maintenance": {
-    "skipped": true,
-    "reason": "not_exhausted",
-    "market_id": "sp500"
+    "recorded": true,
+    "first_time": false,
+    "market_id": "sp500",
+    "ingest_exhausted_markets": [
+      "aex",
+      "aim",
+      "asx200",
+      "atx",
+      "bel20",
+      "cac40",
+      "dax",
+      "euro_depth",
+      "euro_stoxx50",
+      "ftse_mib",
+      "ftse_smallcap",
+      "hang_seng",
+      "ibex35",
+      "iseq20",
+      "nasdaq100",
+      "omxs30",
+      "psi20",
+      "smi",
+      "sp500",
+      "sti",
+      "tsx60",
+      "us_adr_asia"
+    ],
+    "learning_admitted": true,
+    "learning_admitted_changed": false
   },
   "parked_hunter_compile": {
     "compiled_count": 0,
     "reason": "no parked leftover tickers remaining for hunter",
     "tried_count": 77,
-    "candidate_count": 65,
+    "candidate_count": 66,
     "skipped_resolved_tickers": [
       "ACKB.BR",
       "APAM.AS",
