@@ -2657,7 +2657,9 @@
         "narrow_cohesion_bypass": false,
         "narrow_topics": [
           "healthcare"
-        ]
+        ],
+        "resolution": "already_implemented",
+        "resolution_note": "AEP.L plantation map and the healthcare negative-trailing-FCF plus Piotroski<=4 caution cap are already on main. This 6 Dec plan line (plan_index 5) restates that work. HIK.L F-score 6 stays outside the healthcare cap."
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -2680,7 +2682,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 8 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_policy": "reburn_loop",
       "parked_at": "2026-12-07T02:45:21.296703+00:00",
@@ -2705,7 +2707,10 @@
         },
         "failure_count": 8,
         "at": "2026-12-07T02:45:21.263709+00:00"
-      }
+      },
+      "cancelled_reason": "already implemented: TICKER_SECTOR_OVERRIDES maps AEP.L to Agriculture/Commodities, and resolve_scoring_sector remaps Consumer Defensive names containing plantation, plantations, palm oil, or palm-oil. apply_sector_overrides runs in the screen pipeline (landed 27 Jul 2026; PR 1477 persisted scoring_sector and peer_group_override). The healthcare caution overlay caps strong_buy to buy and buy to hold when the sector is healthcare, trailing FCF is negative (screen TTM, including when canonical FCF is positive), and the Piotroski F-score is at most 4. It is wired through pipeline enrich, the post-primary-FCF refresh, and snapshot export. The same healthcare slice shipped in PR 1416 (eng-20261115-06, merged 15 Nov 2026). eng-20261202-03 closed the sector map as already implemented on 5 Dec 2026. The HIK.L sample on this plan line has F-score 6, which the overlay tests leave uncapped; cash-conversion and FCF-basis overlays cover that profile. This row is the 6 Dec post-run plan line (plan_index 5) recompiled after that work, then parked on reburn_loop after engineering-agent failures with no PR. No new map or overlay.",
+      "cancelled_at": "2026-12-08T12:53:08+00:00",
+      "cancelled_policy": "already_implemented"
     },
     {
       "id": "eng-20261202-02",
