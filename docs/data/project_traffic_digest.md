@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-08T12:36:16.528686+00:00`
+Generated: `2026-12-08T17:36:23.974107+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,10 +33,11 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- _(none merged today)_
+- `human`/human PR #1552 `eng-20261207-01` — Workflow fix: paper automation failure
+- `human`/human PR #1548 `eng-20261206-04` — dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 450
+- Occasion count: 451
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
