@@ -1160,7 +1160,9 @@
         "narrow_split_count": 2,
         "narrow_topics": [
           "dividend"
-        ]
+        ],
+        "resolution": "implemented",
+        "resolution_note": "When filing-aligned FCF diverges from screen TTM and dividend-family credit is withdrawn, adjusted_signal is capped one step (strong_buy to buy, buy to hold) and is not stepped again if already capped. Park history kept. Queue pause left unchanged."
       },
       "acceptance_criteria": [
         "Export or overlay behaviour is covered by a unit test",
@@ -1181,7 +1183,8 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "merged",
+      "branch_name": "cursor/dividend-fcf-reconciliation-68f6",
       "preflight_failures": [
         {
           "at": "2026-12-07T00:20:44.460049+00:00",

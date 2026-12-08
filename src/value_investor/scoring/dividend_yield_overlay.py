@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 
 from value_investor.scoring.fcf import (
+    DIVIDEND_FCF_BASIS_SUPPRESS_MODEL_IDS,
     _float_or_none,
     build_fcf_basis_registry,
     fcf_yield_pass_suppressed,
@@ -185,6 +186,45 @@ def dividend_yield_family_fcf_basis_suppressed(
     )
 
 
+_DIVIDEND_PASS_CAPPED_MARKER = "Dividend yield suppressed"
+
+
+def _criterion_text(raw: Any) -> str:
+    if raw is None or (isinstance(raw, float) and pd.isna(raw)):
+        return ""
+    if isinstance(raw, list):
+        return " ".join(str(item) for item in raw)
+    return str(raw)
+
+
+def dividend_family_credit_for_reconciliation(
+    ticker_models: pd.DataFrame,
+    row: pd.Series | dict[str, Any] | None = None,
+) -> bool:
+    """True when a dividend-family pass is still credited or was withdrawn for FCF basis."""
+    series = _row_as_series(row)
+    families = series.get("passed_families")
+    if families is not None and not (isinstance(families, float) and pd.isna(families)):
+        if "dividend" in str(families).lower():
+            return True
+    if ticker_models is None or ticker_models.empty or "model_id" not in ticker_models.columns:
+        return False
+    rows = ticker_models[ticker_models["model_id"].isin(DIVIDEND_FCF_BASIS_SUPPRESS_MODEL_IDS)]
+    if rows.empty:
+        return False
+    for _, model_row in rows.iterrows():
+        passed = model_row.get("passed")
+        if (
+            passed is not None
+            and not (isinstance(passed, float) and pd.isna(passed))
+            and bool(passed)
+        ):
+            return True
+        if _DIVIDEND_PASS_CAPPED_MARKER in _criterion_text(model_row.get("failed_criteria")):
+            return True
+    return False
+
+
 def strip_dividend_from_passed_families(passed_families: Any) -> str | None:
     """Remove dividend from comma-separated family labels when yield basis is unresolved."""
     if passed_families is None or (isinstance(passed_families, float) and pd.isna(passed_families)):
@@ -225,7 +265,7 @@ def enforce_dividend_yield_family_in_snapshot(
     *,
     output_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Drop dividend-family credit when FCF yield basis is unresolved on export rows."""
+    """Drop dividend-family credit and cap adjusted signal when the FCF basis is unresolved."""
     updated = dict(snapshot)
     fcf_raw = updated.get("fcf")
     if isinstance(fcf_raw, dict):
@@ -241,6 +281,24 @@ def enforce_dividend_yield_family_in_snapshot(
         output_dir=output_dir,
     ):
         return updated
+    screen_signal = str(updated.get("signal") or "hold")
+    existing_adjusted = updated.get("adjusted_signal")
+    existing_adjusted_str = (
+        str(existing_adjusted)
+        if existing_adjusted is not None
+        and not (isinstance(existing_adjusted, float) and pd.isna(existing_adjusted))
+        else None
+    )
+    recon, recon_adjusted = apply_dividend_basis_reconciliation_overlay(
+        screen_signal,
+        ticker_models=pd.DataFrame(),
+        adjusted_signal=existing_adjusted_str,
+        row=updated,
+        output_dir=output_dir,
+    )
+    if recon:
+        updated["adjusted_signal"] = recon_adjusted
+        updated["dividend_basis_reconciliation"] = True
     updated["research_prompts"] = _strip_dual_fcf_dividend_research_prompts(
         updated.get("research_prompts")
     )
@@ -325,6 +383,34 @@ def _more_conservative_signal(current: str, candidate: str) -> str:
     return current if current_rank <= candidate_rank else candidate
 
 
+def apply_dividend_basis_reconciliation_overlay(
+    signal: str,
+    *,
+    ticker_models: pd.DataFrame,
+    adjusted_signal: str | None = None,
+    row: pd.Series | dict[str, Any] | None = None,
+    output_dir: Path | None = None,
+) -> tuple[bool, str]:
+    """Set adjusted signal when filing FCF diverges and dividend-family credit is capped.
+
+    Sibling FCF reconciliation (eng-20261206-03) caps yield-dependent screens. This
+    dividend slice caps the adjusted signal one step from the raw screen signal when
+    the same filing-vs-screen gap withdraws High Dividend or Dividend Growth credit.
+    It does not stack a second step onto an adjusted signal that is already capped.
+    """
+    base_adjusted = adjusted_signal or signal
+    if not dividend_yield_family_fcf_basis_suppressed(
+        ticker=_ticker_from_row(row),
+        row=row,
+        output_dir=output_dir,
+    ):
+        return False, base_adjusted
+    if not dividend_family_credit_for_reconciliation(ticker_models, row):
+        return False, base_adjusted
+    capped = cap_signal_for_dividend_yield_overlay(signal)
+    return True, _more_conservative_signal(base_adjusted, capped)
+
+
 def apply_dividend_yield_overlay_to_signal(
     signal: str,
     *,
@@ -354,6 +440,7 @@ def enrich_signals_with_dividend_yield_overlay(
     """Add dividend-yield overlay flag and cap ``adjusted_signal`` when triggered."""
     out = signals.copy()
     flags: list[bool] = []
+    recon_flags: list[bool] = []
     adjusted: list[str] = []
 
     for _, row in out.iterrows():
@@ -367,17 +454,29 @@ def enrich_signals_with_dividend_yield_overlay(
             else None
         )
 
+        screen_signal = str(row.get("signal") or "hold")
         triggered, new_adjusted = apply_dividend_yield_overlay_to_signal(
-            str(row.get("signal") or "hold"),
+            screen_signal,
             ticker_models=ticker_models,
             adjusted_signal=existing_adjusted,
             row=row,
             output_dir=output_dir,
         )
+        recon, recon_adjusted = apply_dividend_basis_reconciliation_overlay(
+            screen_signal,
+            ticker_models=ticker_models,
+            adjusted_signal=new_adjusted,
+            row=row,
+            output_dir=output_dir,
+        )
+        if recon:
+            new_adjusted = recon_adjusted
         flags.append(triggered)
+        recon_flags.append(recon)
         adjusted.append(new_adjusted)
 
     out["dividend_yield_overlay"] = flags
+    out["dividend_basis_reconciliation"] = recon_flags
     out["adjusted_signal"] = adjusted
     from value_investor.scoring.dividend_sustainability_overlay import (
         enrich_signals_with_dividend_dual_fcf_research_prompts,

@@ -5761,6 +5761,151 @@ def test_dividend_yield_family_suppressed_from_fcf_basis_registry_only():
     assert enforced.get("families_passed") == 4
 
 
+def test_dividend_basis_reconciliation_sets_adjusted_when_filing_diverges():
+    """Filing vs screen TTM withdraws dividend credit and caps adjusted one step."""
+    from value_investor.scoring.dividend_yield_overlay import (
+        apply_dividend_basis_reconciliation_overlay,
+        enforce_dividend_yield_family_in_snapshot,
+    )
+
+    divergent = {
+        "ticker": "MEGP.L",
+        "signal": "strong_buy",
+        "passed_families": "cheapness,quality,dividend,garp,risk",
+        "families_passed": 5,
+        "free_cashflow": 25_153_000.0,
+        "free_cashflow_screen_ttm": 15_565_750.0,
+        "fcf": {
+            "filing_aligned": 25_153_000.0,
+            "screen_ttm": 15_565_750.0,
+            "currency": "GBP",
+        },
+    }
+    still_passing = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "model_id": model_id,
+                "model_name": model_id,
+                "passed": True,
+                "score": 0.8,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            }
+            for model_id in ("high_dividend", "fcf_yield", "earnings_quality")
+        ]
+    )
+    enriched = enrich_signals_with_dividend_yield_overlay(
+        pd.DataFrame([divergent]),
+        still_passing,
+    )
+    assert enriched.iloc[0]["signal"] == "strong_buy"
+    assert bool(enriched.iloc[0]["dividend_yield_overlay"]) is False
+    assert bool(enriched.iloc[0]["dividend_basis_reconciliation"]) is True
+    assert enriched.iloc[0]["adjusted_signal"] == "buy"
+
+    already_capped = dict(divergent)
+    already_capped["adjusted_signal"] = "buy"
+    triggered, adjusted = apply_dividend_basis_reconciliation_overlay(
+        "strong_buy",
+        ticker_models=still_passing,
+        adjusted_signal="buy",
+        row=already_capped,
+    )
+    assert triggered is True
+    assert adjusted == "buy"
+
+    buy_row = dict(divergent)
+    buy_row["signal"] = "buy"
+    triggered, adjusted = apply_dividend_basis_reconciliation_overlay(
+        "buy",
+        ticker_models=still_passing,
+        row=buy_row,
+    )
+    assert triggered is True
+    assert adjusted == "hold"
+
+    suppressed_models = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "model_id": "high_dividend",
+                "model_name": "High Dividend Yield",
+                "passed": False,
+                "score": 0.2,
+                "reasons": "[]",
+                "failed_criteria": (
+                    "['Dividend yield suppressed: FCF basis unresolved "
+                    "(state filing vs screen TTM and buyback-inclusive cover)']"
+                ),
+            },
+            {
+                "ticker": "MEGP.L",
+                "model_id": "earnings_quality",
+                "model_name": "Earnings Quality",
+                "passed": True,
+                "score": 0.7,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            },
+        ]
+    )
+    withdrawn = dict(divergent)
+    withdrawn["passed_families"] = "cheapness,quality,garp,risk"
+    withdrawn["families_passed"] = 4
+    triggered, adjusted = apply_dividend_basis_reconciliation_overlay(
+        "strong_buy",
+        ticker_models=suppressed_models,
+        row=withdrawn,
+    )
+    assert triggered is True
+    assert adjusted == "buy"
+
+    no_dividend = dict(divergent)
+    no_dividend["passed_families"] = "cheapness,quality"
+    no_credit = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "model_id": "high_dividend",
+                "model_name": "High Dividend Yield",
+                "passed": False,
+                "score": 0.2,
+                "reasons": "[]",
+                "failed_criteria": "['yield below threshold']",
+            }
+        ]
+    )
+    triggered, adjusted = apply_dividend_basis_reconciliation_overlay(
+        "strong_buy",
+        ticker_models=no_credit,
+        row=no_dividend,
+    )
+    assert triggered is False
+    assert adjusted == "strong_buy"
+
+    agreed = dict(divergent)
+    agreed["free_cashflow_screen_ttm"] = 25_153_000.0
+    agreed["fcf"] = {
+        "filing_aligned": 25_153_000.0,
+        "screen_ttm": 25_153_000.0,
+        "currency": "GBP",
+    }
+    triggered, adjusted = apply_dividend_basis_reconciliation_overlay(
+        "strong_buy",
+        ticker_models=still_passing,
+        row=agreed,
+    )
+    assert triggered is False
+    assert adjusted == "strong_buy"
+
+    enforced = enforce_dividend_yield_family_in_snapshot(divergent)
+    assert enforced["adjusted_signal"] == "buy"
+    assert enforced["dividend_basis_reconciliation"] is True
+    assert "dividend" not in str(enforced.get("passed_families") or "")
+    assert enforced.get("families_passed") == 4
+
+
 def test_write_screening_snapshot_jsg_style_strips_dividend_family_credit(tmp_path: Path):
     """Export must not keep dividend family when filing FCF and screen TTM disagree."""
     _jsg_style_research_sources(tmp_path)
@@ -5780,6 +5925,8 @@ def test_write_screening_snapshot_jsg_style_strips_dividend_family_credit(tmp_pa
     written = json.loads((sources / "screening_snapshot.json").read_text(encoding="utf-8"))
     assert "dividend" not in str(written.get("passed_families") or "")
     assert written.get("families_passed") == 4
+    assert written.get("adjusted_signal") == "buy"
+    assert written.get("dividend_basis_reconciliation") is True
     assert written.get("research_prompts") in (None, [])
     assert written.get("fcf_dividend_coverage") in (None, {})
     assert written.get("fcf_dividend_coverage_net") is None
