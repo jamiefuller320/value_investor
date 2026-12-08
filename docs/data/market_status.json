@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-08T18:37:14.025305+00:00",
+  "generated_at": "2026-12-08T21:47:07.608656+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -70,7 +70,7 @@
       "us_adr_asia"
     ],
     "spare_sprint": {},
-    "equal_support_generated_at": "2026-12-08T14:17:46.967734+00:00"
+    "equal_support_generated_at": "2026-12-08T20:54:43.292729+00:00"
   },
   "markets": [
     {
@@ -1009,6 +1009,19 @@
               "buy_tier_level_dca_market": 2549.9
             },
             "market": 1042.21
+          },
+          {
+            "date": "2026-12-08",
+            "held": 990.23,
+            "nav": 990.23,
+            "held_stock": 990.23,
+            "cash": 0.0,
+            "positions": 64,
+            "contributed_capital": null,
+            "branches": {
+              "buy_tier_level_dca_market": 2549.9
+            },
+            "market": 1042.21
           }
         ],
         "series": [
@@ -1068,16 +1081,16 @@
               "monthly_deposit": 500.0,
               "kind": "deposit_matched_index"
             },
-            "point_count": 53
+            "point_count": 54
           }
         ],
         "last": {
-          "date": "2026-12-07",
-          "held": 992.97,
+          "date": "2026-12-08",
+          "held": 990.23,
           "market": 1042.21,
-          "nav": 992.97,
+          "nav": 990.23,
           "positions": 64,
-          "excess_pct": -0.047246
+          "excess_pct": -0.049875
         }
       },
       "learning_depth": null,
