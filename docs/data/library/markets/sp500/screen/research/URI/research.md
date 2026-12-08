@@ -1,6 +1,6 @@
 # United Rentals, Inc. (URI) — Research memo
 
-_Version 35 · Updated 2026-12-07T22:10:10.461837+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-08T06:20:05.016448+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -178,3 +178,6 @@ No material change to capex-heavy FCF versus the screen hold tension.
 
 
 ### 2026-12-07T22:10:10.461837+00:00
+
+
+### 2026-12-08T06:20:05.016448+00:00

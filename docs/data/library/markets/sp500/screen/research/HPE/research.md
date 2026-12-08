@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 35 · Updated 2026-12-07T22:17:04.819344+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-08T06:27:38.688875+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,6 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 
 
 ### 2026-12-07T22:17:04.819344+00:00
+
+
+### 2026-12-08T06:27:38.688875+00:00

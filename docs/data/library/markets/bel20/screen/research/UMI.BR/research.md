@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 46 · Updated 2026-12-07T22:08:38.505839+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-08T06:18:39.582933+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -233,3 +233,6 @@ Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM F
 
 
 ### 2026-12-07T22:08:38.505839+00:00
+
+
+### 2026-12-08T06:18:39.582933+00:00

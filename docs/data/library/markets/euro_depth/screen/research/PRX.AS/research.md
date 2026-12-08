@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 41 · Updated 2026-12-07T22:04:44.323203+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-08T06:15:13.685030+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -208,3 +208,6 @@ Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty af
 
 
 ### 2026-12-07T22:04:44.323203+00:00
+
+
+### 2026-12-08T06:15:13.685030+00:00

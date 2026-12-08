@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 21 · Updated 2026-12-07T22:09:29.535457+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-08T06:19:27.048538+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -108,3 +108,6 @@ Buy screen is two weeks and stable; RSI ~43 with accumulate timing (improved fro
 
 
 ### 2026-12-07T22:09:29.535457+00:00
+
+
+### 2026-12-08T06:19:27.048538+00:00

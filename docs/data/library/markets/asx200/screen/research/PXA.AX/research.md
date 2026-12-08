@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 18 · Updated 2026-12-07T22:05:04.956816+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-08T06:15:31.263199+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -93,3 +93,6 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 
 
 ### 2026-12-07T22:05:04.956816+00:00
+
+
+### 2026-12-08T06:15:31.263199+00:00

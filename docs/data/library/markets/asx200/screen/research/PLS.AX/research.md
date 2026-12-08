@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 35 · Updated 2026-12-07T22:03:48.310385+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-08T06:14:32.663496+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,6 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 
 
 ### 2026-12-07T22:03:48.310385+00:00
+
+
+### 2026-12-08T06:14:32.663496+00:00

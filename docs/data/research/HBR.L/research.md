@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 18 · Updated 2026-12-07T22:17:01.032915+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-08T06:27:35.661556+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -93,3 +93,6 @@ Latest substantive indexed items remain 1 Dec repurchases and Total Voting Right
 
 
 ### 2026-12-07T22:17:01.032915+00:00
+
+
+### 2026-12-08T06:27:35.661556+00:00

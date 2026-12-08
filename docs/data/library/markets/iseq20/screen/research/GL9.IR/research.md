@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 36 · Updated 2026-12-07T21:48:37.050220+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-08T06:01:18.676371+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -181,3 +181,6 @@ Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-co
 
 
 ### 2026-12-07T21:48:37.050220+00:00
+
+
+### 2026-12-08T06:01:18.676371+00:00

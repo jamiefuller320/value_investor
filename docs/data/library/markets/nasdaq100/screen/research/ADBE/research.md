@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 39 · Updated 2026-12-07T21:38:16.909448+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-08T06:20:30.516092+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -198,3 +198,9 @@ Quantitative screen signal remains **strong buy**; filing-backed revenue, ARR an
 
 
 ### 2026-12-07T21:38:16.909448+00:00
+
+
+### 2026-12-08T05:53:01.926961+00:00
+
+
+### 2026-12-08T06:20:30.516092+00:00

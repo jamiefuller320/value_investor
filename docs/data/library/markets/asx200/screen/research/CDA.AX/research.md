@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 21 · Updated 2026-12-07T21:40:41.791996+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-08T05:55:16.263575+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -107,3 +107,6 @@ No material change to research conviction versus the prior accumulate verdict.
 
 
 ### 2026-12-07T21:40:41.791996+00:00
+
+
+### 2026-12-08T05:55:16.263575+00:00

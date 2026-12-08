@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 35 · Updated 2026-12-07T21:46:59.837017+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-08T06:00:51.980777+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,3 +176,6 @@ Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps
 
 
 ### 2026-12-07T21:46:59.837017+00:00
+
+
+### 2026-12-08T06:00:51.980777+00:00

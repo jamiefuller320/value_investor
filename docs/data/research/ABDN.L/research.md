@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 20 · Updated 2026-12-07T21:37:23.703851+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-08T05:52:21.720995+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -103,3 +103,6 @@ Latest capital actions remain the 2 December £200m buyback (from 3 December) an
 
 
 ### 2026-12-07T21:37:23.703851+00:00
+
+
+### 2026-12-08T05:52:21.720995+00:00

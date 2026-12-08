@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 35 · Updated 2026-12-07T22:09:33.181855+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-08T06:19:29.916675+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -177,3 +177,6 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 
 
 ### 2026-12-07T22:09:33.181855+00:00
+
+
+### 2026-12-08T06:19:29.916675+00:00

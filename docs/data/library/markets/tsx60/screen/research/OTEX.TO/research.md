@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 10 · Updated 2026-12-07T22:01:58.350298+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-08T06:13:12.754401+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -53,3 +53,6 @@ The filings index still lists zero issuer bodies; no new issuer-side evidence in
 
 
 ### 2026-12-07T22:01:58.350298+00:00
+
+
+### 2026-12-08T06:13:12.754401+00:00

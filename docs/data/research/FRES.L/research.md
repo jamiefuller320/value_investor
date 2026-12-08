@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 15 · Updated 2026-12-07T21:46:28.355214+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-08T06:00:17.199999+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -78,3 +78,6 @@ News since 2 Dec is commentary only (precious-metal price moves, silver-miner sc
 
 
 ### 2026-12-07T21:46:28.355214+00:00
+
+
+### 2026-12-08T06:00:17.199999+00:00

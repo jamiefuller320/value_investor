@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 29 · Updated 2026-12-07T22:07:32.532908+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-08T06:17:38.462089+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -147,3 +147,6 @@ Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly 
 
 
 ### 2026-12-07T22:07:32.532908+00:00
+
+
+### 2026-12-08T06:17:38.462089+00:00

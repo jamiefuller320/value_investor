@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 37 · Updated 2026-12-07T21:41:14.749779+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-08T05:55:47.483639+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -186,3 +186,6 @@ No material change versus the 00:24 refresh.
 
 
 ### 2026-12-07T21:41:14.749779+00:00
+
+
+### 2026-12-08T05:55:47.483639+00:00

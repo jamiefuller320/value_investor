@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 17 · Updated 2026-12-07T22:09:36.421380+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-08T06:19:32.595357+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -86,3 +86,6 @@ No material change.
 
 
 ### 2026-12-07T22:09:36.421380+00:00
+
+
+### 2026-12-08T06:19:32.595357+00:00

@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 21 · Updated 2026-12-07T22:17:44.605456+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-08T06:28:37.479868+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -108,3 +108,9 @@ No new SEC filings after the 10 November 8-K; latest interim remains the 30 Sept
 
 
 ### 2026-12-07T22:17:44.605456+00:00
+
+
+### 2026-12-08T06:28:37.479868+00:00
+No material change.  
+The 8 December news batch since the 7 December refresh returned no articles.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.

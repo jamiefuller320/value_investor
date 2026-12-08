@@ -1,6 +1,6 @@
 # Yangzijiang Shipbuilding (Holdings) Ltd. (BS6.SI) — Research memo
 
-_Version 48 · Updated 2026-12-07T21:39:57.357277+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-08T05:54:31.727040+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -243,3 +243,6 @@ Screen still shows zero filed metrics; filing corpus unchanged (five bodies)—n
 
 
 ### 2026-12-07T21:39:57.357277+00:00
+
+
+### 2026-12-08T05:54:31.727040+00:00

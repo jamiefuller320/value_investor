@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 29 · Updated 2026-12-07T22:17:26.757022+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-08T06:28:09.348106+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,3 +148,6 @@ Strong_buy screen and accumulate overlay stand.
 
 
 ### 2026-12-07T22:17:26.757022+00:00
+
+
+### 2026-12-08T06:28:09.348106+00:00

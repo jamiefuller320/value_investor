@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 20 · Updated 2026-12-07T21:40:35.924095+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-08T05:55:07.787700+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -102,3 +102,6 @@ Last substantive disclosure remains the 13 October audited HY27 results, CyberOn
 
 
 ### 2026-12-07T21:40:35.924095+00:00
+
+
+### 2026-12-08T05:55:07.787700+00:00

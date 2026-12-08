@@ -1,6 +1,6 @@
 # Moncler S.p.A. (MONC.MI) — Research memo
 
-_Version 7 · Updated 2026-12-07T21:59:39.092912+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-08T06:11:17.392955+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -38,3 +38,6 @@ No material change.
 
 
 ### 2026-12-07T21:59:39.092912+00:00
+
+
+### 2026-12-08T06:11:17.392955+00:00

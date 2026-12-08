@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 48 · Updated 2026-12-07T21:40:51.111459+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-08T05:55:24.942516+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -238,3 +238,6 @@ No new primary filings; leverage and competitive themes persist.
 
 
 ### 2026-12-07T21:40:51.111459+00:00
+
+
+### 2026-12-08T05:55:24.942516+00:00

@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 45 · Updated 2026-12-07T21:40:47.030393+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-08T05:55:21.378137+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -228,3 +228,6 @@ Prior S29, data-centre and filing risk themes are unchanged.
 
 
 ### 2026-12-07T21:40:47.030393+00:00
+
+
+### 2026-12-08T05:55:21.378137+00:00

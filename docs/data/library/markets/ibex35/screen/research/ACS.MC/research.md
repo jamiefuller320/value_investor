@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 3 · Updated 2026-12-07T21:38:14.223443+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-08T05:52:59.188340+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -18,3 +18,6 @@ RiskTags: leverage, cyclical, pension, governance
 
 
 ### 2026-12-07T21:38:14.223443+00:00
+
+
+### 2026-12-08T05:52:59.188340+00:00

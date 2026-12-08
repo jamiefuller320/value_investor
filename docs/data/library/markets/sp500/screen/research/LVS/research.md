@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 8 · Updated 2026-12-07T21:58:29.821000+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-08T06:10:12.750867+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -43,3 +43,6 @@ No material change.
 
 
 ### 2026-12-07T21:58:29.821000+00:00
+
+
+### 2026-12-08T06:10:12.750867+00:00

@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 5 · Updated 2026-12-07T21:52:16.117857+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-08T06:04:27.939321+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,3 +28,6 @@ Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity o
 
 
 ### 2026-12-07T21:52:16.117857+00:00
+
+
+### 2026-12-08T06:04:27.939321+00:00
