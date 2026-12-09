@@ -19995,6 +19995,38 @@ def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Pat
     assert gate["reason"] == "overlay_stale_adjusted_buy_vs_verdict_accumulate"
 
 
+def test_eng_20261209_03_overlay_rememo_ignores_live_adjusted_without_snapshot(
+    tmp_path: Path,
+):
+    """eng-20261209-03: buy + accumulate without a stored overlay stays ineligible.
+
+    ``compute_adjusted_signal`` keeps the screen signal for accumulate, so a live
+    buy-vs-accumulate comparison would admit every buy-tier accumulate memo.
+    """
+    from value_investor.research.filings import rememo_eligibility_from_research_meta
+
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {"total": 0, "with_body": 0}}),
+        encoding="utf-8",
+    )
+    meta = {
+        "signal": "buy",
+        "research_verdict": "accumulate",
+        "updated_at": "2026-07-01T00:00:00+00:00",
+        "memo_quality": {
+            "grade": "adequate",
+            "filings_with_body": 0,
+            "filings_total": 0,
+        },
+        "source_counts": {"filings_with_body": 0, "filings_total": 0},
+    }
+    gate = rememo_eligibility_from_research_meta(meta, filings_dir)
+    assert gate["eligible"] is False
+
+
 def test_eng_20261209_03_refresh_sources_fcf_syncs_screen_snapshot_ttm(tmp_path: Path):
     """eng-20261209-03: Yahoo cashflow refresh updates FCF TTM on screening_snapshot."""
     sources = tmp_path / "research" / "MEGP.L" / "sources"

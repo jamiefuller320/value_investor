@@ -12382,8 +12382,9 @@ def _supplemental_overlay_stale_rememo_reason(
     has_verdict: bool,
 ) -> str | None:
     """
-    Rememo buy-tier memos skipped as ``fresh_memo`` when the screen overlay
-    does not match the committed research verdict or FCF/Yahoo TTM inputs refresh.
+    Rememo buy-tier memos skipped as ``fresh_memo`` when a stored screening
+    snapshot overlay does not match the committed research verdict, or when
+    FCF/Yahoo TTM inputs refresh.
 
     Does not widen ``market_store.rememo_reason`` body-lag thresholds.
     """
@@ -12396,17 +12397,14 @@ def _supplemental_overlay_stale_rememo_reason(
     screen_signal = str((snapshot or meta).get("signal") or "").strip().lower()
     if screen_signal not in BUY_TIER_SCREEN_SIGNALS:
         return None
+    # Compare only a stored snapshot overlay. Recomputing adjusted_signal from the
+    # current verdict keeps the screen signal for accumulate/neutral, so buy !=
+    # accumulate is not evidence the overlay is stale.
     if snapshot:
         adjusted = str(snapshot.get("adjusted_signal") or "").strip().lower()
         snap_verdict = str(snapshot.get("research_verdict") or verdict).strip().lower()
-    else:
-        from value_investor.research.verdict import coerce_research_verdict, compute_adjusted_signal
-
-        parsed = coerce_research_verdict(verdict)
-        adjusted = str(compute_adjusted_signal(screen_signal, parsed)).strip().lower()
-        snap_verdict = verdict
-    if adjusted and snap_verdict and adjusted != snap_verdict:
-        return f"overlay_stale_adjusted_{adjusted}_vs_verdict_{snap_verdict}"
+        if adjusted and snap_verdict and adjusted != snap_verdict:
+            return f"overlay_stale_adjusted_{adjusted}_vs_verdict_{snap_verdict}"
     if _screen_fcf_inputs_changed_since_memo(meta, sources_dir):
         return "overlay_stale_screen_fcf_inputs"
     return None
