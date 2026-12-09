@@ -1875,7 +1875,7 @@ def build_fcf_basis_registry(fcf_bundle: dict[str, Any]) -> dict[str, Any]:
         elif "screen_ttm" in source:
             selected_basis = "screen_ttm"
 
-    return {
+    registry = {
         "selected_basis": selected_basis,
         "selected_fcf": selected_fcf,
         "primary_fcf": _float_or_none(fcf_bundle.get("primary_fcf")),
@@ -1891,6 +1891,24 @@ def build_fcf_basis_registry(fcf_bundle: dict[str, Any]) -> dict[str, Any]:
         "bridge_resolved": bool(fcf_bundle.get("bridge_resolved")),
         "auto_policy_method": fcf_bundle.get("auto_policy_method"),
     }
+    primary = registry.get("primary_fcf")
+    primary_basis = registry.get("primary_fcf_basis")
+    if primary is not None and primary_basis:
+        registry["selected_fcf"] = float(primary)
+        registry["selected_basis"] = str(primary_basis)
+    else:
+        filing_precedence, filing_basis = fcf_filing_precedence_when_majority_discarded_filing(
+            filing_aligned=registry.get("filing_aligned"),
+            screen_ttm=registry.get("screen_ttm"),
+            auto_policy={
+                "resolved": bool(fcf_bundle.get("auto_policy_resolved")),
+                "discarded": list(fcf_bundle.get("auto_policy_discarded") or []),
+            },
+        )
+        if filing_precedence is not None and filing_basis:
+            registry["selected_fcf"] = filing_precedence
+            registry["selected_basis"] = filing_basis
+    return registry
 
 
 def finalize_fcf_basis_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
@@ -2639,16 +2657,28 @@ def reconcile_fcf(
         canonical = float(policy_fcf)
         source = f"policy_{policy_basis or 'fcf_bridge'}"
     elif auto_policy_resolved:
-        canonical = float(auto_policy["policy_fcf"])
         basis = str(auto_policy.get("policy_basis") or "filing_aligned")
         method = str(auto_policy.get("method") or "auto")
-        # Avoid redundant labels like auto_fallback_filing_aligned_filing_aligned.
-        if method.startswith("fallback_"):
-            source = f"auto_{method}"
-        elif method == "majority_discard_outlier":
-            source = f"auto_majority_{basis}"
+        filing_precedence, filing_precedence_basis = (
+            fcf_filing_precedence_when_majority_discarded_filing(
+                filing_aligned=filing_aligned,
+                screen_ttm=screen_ttm,
+                auto_policy=auto_policy,
+            )
+        )
+        if filing_precedence is not None:
+            canonical = filing_precedence
+            basis = filing_precedence_basis or "filing_aligned"
+            source = "auto_filing_precedence_screen_mismatch"
         else:
-            source = f"auto_{method}_{basis}"
+            canonical = float(auto_policy["policy_fcf"])
+            # Avoid redundant labels like auto_fallback_filing_aligned_filing_aligned.
+            if method.startswith("fallback_"):
+                source = f"auto_{method}"
+            elif method == "majority_discard_outlier":
+                source = f"auto_majority_{basis}"
+            else:
+                source = f"auto_{method}_{basis}"
         if basis == "company_adjusted":
             currency = str(company_adjusted_currency or currency)
         policy_fcf = canonical
@@ -3018,6 +3048,28 @@ def fcf_values_diverge(
     return abs_gap / denominator > threshold
 
 
+def fcf_filing_precedence_when_majority_discarded_filing(
+    *,
+    filing_aligned: float | None,
+    screen_ttm: float | None,
+    auto_policy: dict[str, Any],
+    threshold: float = FCF_FILING_SCREEN_DIVERGENCE_THRESHOLD,
+) -> tuple[float | None, str | None]:
+    """Prefer filing OCF−CapEx when majority policy discarded it but filing vs screen exceeds ratio."""
+    if not auto_policy.get("resolved") or filing_aligned is None or screen_ttm is None:
+        return None, None
+    discarded = list(auto_policy.get("discarded") or [])
+    if "filing_aligned" not in discarded:
+        return None, None
+    if not fcf_filing_screen_mismatch(
+        filing_aligned=filing_aligned,
+        screen_ttm=screen_ttm,
+        threshold=threshold,
+    ):
+        return None, None
+    return float(filing_aligned), "filing_aligned"
+
+
 def fcf_filing_screen_mismatch(
     *,
     filing_aligned: float | None,
@@ -3188,6 +3240,20 @@ def resolve_primary_fcf_for_overlay(
     ):
         return float(policy_fcf), policy_basis or "policy_fcf"
 
+    discarded_bases = list(fcf_bundle.get("auto_policy_discarded") or [])
+    filing_precedence, filing_precedence_basis = (
+        fcf_filing_precedence_when_majority_discarded_filing(
+            filing_aligned=filing_aligned,
+            screen_ttm=screen_ttm,
+            auto_policy={
+                "resolved": bool(fcf_bundle.get("auto_policy_resolved")) or bool(discarded_bases),
+                "discarded": discarded_bases,
+            },
+        )
+    )
+    if filing_precedence is not None and filing_precedence_basis:
+        return filing_precedence, filing_precedence_basis
+
     if company_adjusted is not None:
         if screen_ttm is None or not fcf_basis_values_diverge(
             screen_ttm,
@@ -3196,6 +3262,15 @@ def resolve_primary_fcf_for_overlay(
             right_currency=company_adjusted_currency or filing_currency,
             threshold=FCF_UNIVERSE_DIVERGENCE_THRESHOLD,
         ):
+            if (
+                fcf_filing_screen_mismatch(
+                    filing_aligned=filing_aligned,
+                    screen_ttm=screen_ttm,
+                    divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+                )
+                and filing_aligned is not None
+            ):
+                return filing_aligned, "filing_aligned"
             return company_adjusted, "company_adjusted"
 
     mismatched = (

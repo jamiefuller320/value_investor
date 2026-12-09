@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T14:45:32+00:00",
+  "updated_at": "2026-12-09T14:34:31+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18657,6 +18657,32 @@
             "path": "state",
             "op": "==",
             "value": "awaiting_judge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N290",
+      "category": "not_now",
+      "section": "learning",
+      "title": "Overlapping observe book from early exits",
+      "summary": "An overlapping second strategy book that applies early-exit lessons would not speed the primary book's 48-mature count. The count is 63 sessions from each fill, capped at 6 per entry week. Keep the idea as one observe-only challenger for the version review. It does not replace the sealed exit. Exit labs including round 3 made no pick.",
+      "revisit_when": "Owner strategy book mature_count reaches 48, then a version review can consider one observe challenger.",
+      "tags": [
+        "strategy-book",
+        "exit",
+        "observe"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a1c5b3-8ce9-71c6-ac2a-63ff57b7044b",
+      "added_at": "2026-12-09T14:34:31+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_forward_status.json",
+            "path": "mature_count",
+            "op": ">=",
+            "value": 48
           }
         ]
       }
