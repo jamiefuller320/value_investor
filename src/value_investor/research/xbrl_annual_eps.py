@@ -33,6 +33,8 @@ Basis:
   over the Yahoo balance-sheet ``Ordinary Shares Number`` for the same year
   (``derived_basis`` names which). Otherwise left missing. Derived rows fill
   ``Basic EPS`` only; share-count rows are filled only from tagged facts.
+* ``results_text_validated`` — no XBRL EPS for the year; ``Basic EPS`` read from
+  stored results text and cross-checked (``results_text_eps``).
 
 Units follow Yahoo's convention: reporting currency per share (Tesco FY2026
 0.275 GBP, not 27.5p). A filing tagged in pence (``GBX``) is divided by 100.
@@ -88,6 +90,8 @@ REPORTING_CURRENCY_KEYS = ("reporting_currency", "financialCurrency", "currency"
 
 BASIS_TAGGED = "xbrl_tagged"
 BASIS_DERIVED = "xbrl_derived_profit_over_shares"
+BASIS_RESULTS_TEXT = "results_text_validated"
+RESULTS_TEXT_KEY = "results_text"
 DERIVED_FROM_XBRL_SHARES = "xbrl_weighted_average_shares"
 DERIVED_FROM_BALANCE_SHEET = "yahoo_balance_sheet_ordinary_shares_year_end"
 
@@ -451,7 +455,7 @@ def merge_annual_view(filings: Iterable[dict[str, Any]]) -> dict[str, dict[str, 
 # --------------------------------------------------------------------------- source file
 
 
-def load_xbrl_eps_source(sources_dir: Path) -> dict[str, Any] | None:
+def _load_xbrl_file(sources_dir: Path) -> dict[str, Any] | None:
     resolved = resolve_json_path(Path(sources_dir) / SOURCE_FILENAME)
     if resolved is None:
         return None
@@ -460,6 +464,18 @@ def load_xbrl_eps_source(sources_dir: Path) -> dict[str, Any] | None:
     except (OSError, ValueError, TypeError):
         return None
     return payload if isinstance(payload, dict) else None
+
+
+def load_xbrl_eps_source(sources_dir: Path) -> dict[str, Any] | None:
+    """XBRL extract plus ``results_text`` (``sources/results_text_eps.json`` annual)."""
+    from value_investor.research.results_text_eps import load_results_text_eps
+
+    payload = _load_xbrl_file(sources_dir)
+    text = load_results_text_eps(sources_dir)
+    text_annual = (text or {}).get("annual")
+    if not isinstance(text_annual, dict) or not text_annual:
+        return payload
+    return {**(payload or {}), RESULTS_TEXT_KEY: text_annual}
 
 
 def _write_source(sources_dir: Path, payload: dict[str, Any]) -> Path:
@@ -620,6 +636,32 @@ def xbrl_fill_values(
     return out
 
 
+def _results_text_fills(rows: dict[str, Any], text_annual: dict[str, Any]) -> list[dict[str, Any]]:
+    """Fill ``Basic EPS`` in ``rows`` (in place) where no EPS row is usable yet."""
+    entries: list[dict[str, Any]] = []
+    for year, found in text_annual.items():
+        row = rows.get(str(year))
+        if not isinstance(row, dict) or not isinstance(found, dict):
+            continue
+        value = _num(found.get("value"))
+        if value is None or any(_usable(row.get(label)) for label in EPS_LABELS):
+            continue
+        row[BASIC_EPS] = value
+        entries.append(
+            {
+                "year": str(year),
+                "label": BASIC_EPS,
+                "value": value,
+                "basis": BASIS_RESULTS_TEXT,
+                "body": found.get("body"),
+                "quote": found.get("quote"),
+                "prior_vendor_eps": found.get("prior_vendor_eps"),
+                "estimate": found.get("estimate"),
+            }
+        )
+    return entries
+
+
 def apply_xbrl_eps_fills(
     financials: Any,
     source: dict[str, Any] | None,
@@ -637,7 +679,10 @@ def apply_xbrl_eps_fills(
     base = strip_xbrl_fills(financials)
     rows = _statement(base)
     annual = (source or {}).get("annual") if isinstance(source, dict) else None
-    if not rows or not isinstance(annual, dict) or not annual:
+    annual = annual if isinstance(annual, dict) else {}
+    text_annual = (source or {}).get(RESULTS_TEXT_KEY) if isinstance(source, dict) else None
+    text_annual = text_annual if isinstance(text_annual, dict) else {}
+    if not rows or not (annual or text_annual):
         return base
     balance = _statement(base, BALANCE_SHEET)
     reporting = _reporting_currency(base)
@@ -703,6 +748,8 @@ def apply_xbrl_eps_fills(
                 entry["xbrl_value"] = fill["value"]
                 entry["scaled_to_vendor_units"] = factor
             entries.append(entry)
+    if BASIC_EPS in labels:
+        entries.extend(_results_text_fills(copied, text_annual))
     order = {label: i for i, label in enumerate(FILL_LABELS)}
     if entries:
         entries.sort(key=lambda e: (-_year_sort(e["year"]), order.get(e["label"], 99)))
@@ -1261,6 +1308,29 @@ class XbrlEpsRunResult:
         }
 
 
+def _refresh_results_text(sources_dir: Path) -> dict[str, Any] | None:
+    """Re-read results text for years vendor and XBRL leave without EPS; re-apply."""
+    from value_investor.quarterly_history_backfill import load_financials_dict
+    from value_investor.research.results_text_eps import SOURCE_FILENAME as TEXT_FILENAME
+    from value_investor.research.results_text_eps import refresh_results_text_eps
+
+    sources_dir = Path(sources_dir)
+    financials = load_financials_dict(sources_dir / FINANCIALS_FILENAME)
+    rows = _statement(financials)
+    xbrl_years = {
+        str(e.get("year"))
+        for e in financials.get(FILL_KEY) or []
+        if isinstance(e, dict)
+        and e.get("label") in EPS_LABELS
+        and e.get("basis") != BASIS_RESULTS_TEXT
+    }
+    years = [y for y in years_missing_eps(financials) if y not in xbrl_years and y in rows]
+    if not years and not (sources_dir / TEXT_FILENAME).exists():
+        return None
+    refresh_results_text_eps(sources_dir, years)
+    return reapply_from_source(sources_dir)
+
+
 def run_xbrl_annual_eps(
     *,
     scope: str = "all",
@@ -1305,6 +1375,13 @@ def run_xbrl_annual_eps(
             continue
         if meta.get("network"):
             result.network.append(target.ticker)
+        try:
+            text_meta = _refresh_results_text(target.sources_dir)
+        except Exception as exc:  # noqa: BLE001 — one name must not stop the batch
+            result.errors.append(f"{target.ticker}: results_text: {exc}")
+        else:
+            if text_meta is not None:
+                meta.update(text_meta)
         result.filled[target.ticker] = int(meta.get("filled") or 0)
         result.notes[target.ticker] = str(meta.get("note") or "")
     result.requests = client.requests
@@ -1367,7 +1444,10 @@ def latest_year_eps_source(financials: Any) -> dict[str, Any]:
         key = (year, label)
         if key in xbrl:
             basis = str(xbrl[key].get("basis") or BASIS_TAGGED)
-            out["source"] = "xbrl_derived" if basis == BASIS_DERIVED else "xbrl_tagged"
+            out["source"] = {
+                BASIS_DERIVED: "xbrl_derived",
+                BASIS_RESULTS_TEXT: "results_text",
+            }.get(basis, "xbrl_tagged")
         elif key in carried:
             out["source"] = "carried_forward"
         else:
@@ -1445,7 +1525,8 @@ def ops_findings_from_eps_coverage(summary: dict[str, Any]) -> list[dict[str, An
                 f"Latest fiscal year EPS from vendor {by_source.get('vendor', 0)}, vendor "
                 f"carry-forward {by_source.get('carried_forward', 0)}, XBRL tagged "
                 f"{by_source.get('xbrl_tagged', 0)}, XBRL derived "
-                f"{by_source.get('xbrl_derived', 0)}, missing {by_source.get('missing', 0)}. "
+                f"{by_source.get('xbrl_derived', 0)}, results text "
+                f"{by_source.get('results_text', 0)}, missing {by_source.get('missing', 0)}. "
                 f"Rows filled from XBRL: {summary.get('xbrl_rows', 0)} on "
                 f"{summary.get('xbrl_names', 0)} names; carried forward: "
                 f"{summary.get('carried_rows', 0)} on {summary.get('carried_names', 0)} names. "
@@ -1471,7 +1552,7 @@ def ops_findings_from_eps_coverage(summary: dict[str, Any]) -> list[dict[str, An
                 "title": OPS_MISSING_TITLE,
                 "summary": (
                     f"{len(missing)} holding / buy-tier name(s) have no EPS on their latest "
-                    f"fiscal year from vendor, carry-forward or XBRL: {listed}"
+                    f"fiscal year from vendor, carry-forward, XBRL or results text: {listed}"
                     + (f" and {more} more" if more > 0 else "")
                     + ". Operating-decline gate and fair value read EPS as missing (fail "
                     "closed). The scheduled XBRL pass (ingest loop / library maintenance) "
