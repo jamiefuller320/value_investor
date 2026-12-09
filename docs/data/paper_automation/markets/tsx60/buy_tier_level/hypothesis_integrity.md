@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-08T07:33:56.402575+00:00
+Track: `buy_tier_level` · updated 2026-12-09T15:22:00.834527+00:00
 
 ## Portfolio loser feedback
 
@@ -19,7 +19,7 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:56.402575+00:00
 - conviction 76%
 
 ### OTEX.TO — weakening / watch_review (-5.1%)
-- research verdict neutral
+- research verdict caution
 - still strong_buy
 - cheapness family still passes
 

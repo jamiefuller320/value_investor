@@ -69,6 +69,7 @@ Module `src/value_investor/research/xbrl_annual_eps.py`, CLI `ftse-xbrl-eps`.
 | `basis` | Meaning |
 |---------|---------|
 | `xbrl_tagged` | The filing tags the value as a plain numeric fact (Tesco, Barclays). |
+| `results_text_validated` | No usable XBRL EPS for the year. `Basic EPS` read from the company's results text (see [Results-text fallback](#results-text-fallback)). The entry adds `body`, `quote`, `prior_vendor_eps` and `estimate`. |
 | `xbrl_derived_profit_over_shares` | EPS not tagged (Harbour Energy tags it only inside the EPS note text). `Basic EPS` = profit to ordinary equity holders of the parent (else to all owners of the parent) ÷ weighted average shares. `derived_basis` says which share count: `xbrl_weighted_average_shares` (tagged) or `yahoo_balance_sheet_ordinary_shares_year_end` (Yahoo balance-sheet `Ordinary Shares Number`, a year-end count, so an approximation). With neither, the row stays missing. Derived rows fill `Basic EPS` only; share-count rows are filled only from tagged facts. |
 
 ### Units
@@ -96,6 +97,46 @@ A year is skipped (listed under `xbrl_fill_skipped`) when:
 - the file records a reporting currency that differs from the filing's, or
 - XBRL profit and Yahoo net income for the same year differ by more than a
   factor of 2.5 (or have opposite signs).
+
+### Results-text fallback
+
+Added 2026-12-09 for names with no ESEF / UKSEF filing (AIM: Pan African
+Resources, Kingswood) or whose newest annual report is not indexed yet
+(Barratt Redrow FY2026). Module
+`src/value_investor/research/results_text_eps.py`; no network. It reads the
+results announcements the research ingest already stored in
+`sources/filings/bodies/*.txt`:
+
+- the sentence form "Earnings per share (EPS) up 145.8% to US 17.60 cents per
+  share (FY25: US 7.16 cents per share)" and
+- the table-row form "Basic earnings per share (pence) 17.1 13.6".
+
+Labels with adjusted, headline, underlying, diluted, core, normalised,
+pro forma, comparable, recurring or cash are ignored. A reading is kept only
+when both checks pass:
+
+1. The quoted prior-year figure is within 1.5% of the vendor's own prior-year
+   `Basic EPS`. This also sets the unit (pence and cents ÷100, then the file's
+   vendor scale).
+2. The current figure is within 20% of vendor current-year net income ÷ shares.
+   Shares are the balance-sheet `Ordinary Shares Number`, otherwise the prior
+   year's `Basic Average Shares`. This check rejects half-year figures.
+
+If the readings for a year disagree by more than 1%, nothing is kept. Kept and
+skipped years (with a `reason`) go to `sources/results_text_eps.json`, which
+is rewritten only when its content changes and deleted once no year needs it.
+`load_xbrl_eps_source` merges it as `results_text`. `apply_xbrl_eps_fills`
+fills `Basic EPS` from it only when no EPS row (vendor, carry-forward or XBRL)
+is usable for that year. The fill goes under `filled_from_xbrl` with basis
+`results_text_validated`, so every rewrite strips it and re-applies it like an
+XBRL fill. `years_missing_eps` still counts the year, so a tagged XBRL value or
+a vendor value replaces it once one appears. The scheduled `ftse-xbrl-eps run`
+re-reads the bodies for every attempted name after its XBRL step.
+
+Back-test on 2026-12-09 against the 30 P1 names whose latest year has vendor
+EPS and a kept reading: 29 match within 2%. CAP.PA FY2025 reads 9.70 (the
+company's figure) against Yahoo's 9.46; the prior year matches. First fills:
+PAF.L FY2026 0.176, BTRW.L FY2026 0.171, KGH.L FY2026 0.054.
 
 ### Rewrites keep fills honest
 
@@ -127,7 +168,8 @@ extract is kept and the name is retried next run.
 network):
 
 - **Annual EPS sources on holdings and buy tier (observe)**, info: latest-year
-  EPS by source (vendor, carry-forward, XBRL tagged, XBRL derived, missing) and
+  EPS by source (vendor, carry-forward, XBRL tagged, XBRL derived, results
+  text, missing) and
   the number of rows filled from XBRL or carried forward.
 - **Annual EPS missing on latest fiscal year (holdings / buy tier)**, warn: a
   target name with no EPS on its latest fiscal year from any source. The gate
@@ -146,8 +188,12 @@ finding. The scheduled pass already retries daily.
 3. `ok` but still missing: the newest annual report is not indexed yet (UK
    filers appear weeks after publication), or it tags neither EPS nor profit
    with a share count. Wait for the index; check `filings` in the source file.
-4. AIM and non-EEA names usually have no ESEF filing. They stay missing until
-   Yahoo returns the rows again.
+4. AIM and non-EEA names usually have no ESEF filing. The results-text
+   fallback fills them when a stored results announcement passes both checks;
+   `sources/results_text_eps.json` → `skipped` gives the reason otherwise
+   (`no_net_income_estimate`: Yahoo has no net income for the year either;
+   `no_validated_reading`: no stored announcement states the year with a
+   matching prior year).
 
 ## CLI
 

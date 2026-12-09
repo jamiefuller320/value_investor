@@ -11,6 +11,26 @@ second live crawler or a fourth equal sprint stream.
 **L521** thin Ops status panel shipped (outcome / clash / stage ladder / next widen); full achievement metrics still later. **L499** writers resolve caps from committed `stage_ladder`.
 **Source:** [Project conversation](https://cursor.com/agents/bc-01a0d034-3cd4-71bc-88ad-5088afa3424a)
 
+## Role in the Data pillar
+
+The cold store is a long-term Data resource: names that rotate into the buy
+tier should arrive with filing bodies already held, which shortens the time to
+a complete name ([objective](../PROJECT_OBJECTIVE.md#machinery-variables-ingest-schedule-and-cold-store)).
+The complete-names scoreboard scores it on pack retention and the entry miss
+rate, and warns **Data pillar cold store not retaining packs**
+([runbook](complete-names-scoreboard.md#the-cold-store)).
+
+**Retention gap (found 2026-12-09).** Packs are written to the runner's disk
+and discarded with it; only the run, review and status JSON are committed.
+Every apply run since 9 November has rewritten the same first names of the
+current week (for example `ABN.AS`, `ADYEN.AS`, `EBS.VI` on 3, 5 and 7
+December), so the store has not accumulated, and the stage-ladder widen
+multiplies fetches without growing it. The nightly trigger is GitHub
+`schedule` only, and its 22:00 UTC slot has fired between about 01:30 and
+07:30 UTC; since 8 December the starts have landed after the quiet window
+closes at 05:00 (`quiet_only`, nothing written). Persistent
+storage is an owner decision (human task `adhoc-cold-store-retention`).
+
 ## Learning question
 
 When names rotate into buy-tier, what is the **miss rate** of first-memo / body-lag because no prior archive bodies existed — vs buy-tier-only deepen catching up in time?

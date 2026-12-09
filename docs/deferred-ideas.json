@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T05:33:13+00:00",
+  "updated_at": "2026-12-09T17:49:11+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18660,6 +18660,96 @@
           }
         ]
       }
+    },
+    {
+      "id": "N290",
+      "category": "not_now",
+      "section": "learning",
+      "title": "Overlapping observe book from early exits",
+      "summary": "An overlapping second strategy book that applies early-exit lessons would not speed the primary book's 48-mature count. The count is 63 sessions from each fill, capped at 6 per entry week. Keep the idea as one observe-only challenger for the version review. It does not replace the sealed exit. Exit labs including round 3 made no pick.",
+      "revisit_when": "Owner strategy book mature_count reaches 48, then a version review can consider one observe challenger.",
+      "tags": [
+        "strategy-book",
+        "exit",
+        "observe"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a1c5b3-8ce9-71c6-ac2a-63ff57b7044b",
+      "added_at": "2026-12-09T14:34:31+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_forward_status.json",
+            "path": "mature_count",
+            "op": ">=",
+            "value": 48
+          }
+        ]
+      }
+    },
+    {
+      "id": "L743",
+      "category": "later",
+      "section": "ops",
+      "title": "Archive pack saves each finished slice",
+      "summary": "The nightly universe filing archive commits only after the whole apply. A 30-minute kill drops bodies already fetched, and the next night starts again at the same tickers because the pack index lives only on that runner. Successive sub-30-minute runs should commit each finished slice before the next hunt. Raising the timeout does not fix a kill before the single end commit.",
+      "revisit_when": "The next scheduled universe-filing-archive-pack run is killed at 30 minutes before the commit step",
+      "tags": [
+        "archive",
+        "cold-store",
+        "timeout"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a1ed9d-a2fc-7630-9c94-3bb15663ea28",
+      "added_at": "2026-12-09T14:45:32+00:00"
+    },
+    {
+      "id": "L744",
+      "category": "later",
+      "section": "research",
+      "title": "Checked-defect accuracy audit for complete names",
+      "summary": "Sample complete names and check each input against its source to count real defects, so the Data pillar's accuracy goal gets an automatic improvement target. Today the scoreboard only reports cross-source signals (screen vs filing FCF disagreement on 188 of 373 library names), which say two sources differ, not which is wrong.",
+      "revisit_when": "The complete-names improvement loop has closed or escalated the completeness targets, or the owner asks for an accuracy target",
+      "tags": [
+        "data-pillar",
+        "accuracy",
+        "complete-names"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-09T17:23:29+00:00"
+    },
+    {
+      "id": "L745",
+      "category": "later",
+      "section": "ops",
+      "title": "Dashboard panel for the complete-names scoreboard",
+      "summary": "Show complete names, speed trend, top gaps and the active improvement task from docs/data/complete_names.json on the dashboard. Today it is visible through the ops-monitor finding and email only.",
+      "revisit_when": "After 30 days of scoreboard history, so the trend line has something to show",
+      "tags": [
+        "data-pillar",
+        "dashboard",
+        "complete-names"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-09T17:23:29+00:00"
+    },
+    {
+      "id": "L746",
+      "category": "later",
+      "section": "ops",
+      "title": "Per-slot ingest yield ledger for schedule tuning",
+      "summary": "Record names improved and bodies added per ingest run for every lane (sprint, sprint 2, maintenance, euro, weekday loop), so the ingest-schedule target can be tuned on yield per slot rather than only on lost runs and late starts. Today only the weekday loop and maintenance capacity samples carry per-run outcomes.",
+      "revisit_when": "The ingest_schedule improvement target has been improved or escalated once, or the owner asks to retime slots on yield",
+      "tags": [
+        "data-pillar",
+        "ingest-schedule",
+        "complete-names"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-09T17:49:11+00:00"
     }
   ],
   "fragments": [

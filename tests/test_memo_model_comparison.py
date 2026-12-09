@@ -1079,12 +1079,27 @@ def test_parse_judge_reply_never_repairs_inside_a_string() -> None:
 
 def test_parse_judge_reply_never_repairs_mid_text_errors() -> None:
     whole = json.dumps(_judge_reply())
-    stray = whole.replace('"preferred"', ']"preferred"', 1)
-    payload, problems, repair = mmc.parse_judge_reply(stray)
+    colon = whole.replace('"preferred":', '"preferred"', 1)
+    payload, problems, repair = mmc.parse_judge_reply(colon)
     assert payload is None and repair is None and problems[0].startswith("invalid JSON")
     trailing = _drop_scores_closer(whole) + " Hope this helps."
     assert mmc.parse_judge_reply(trailing)[0] is None
     assert mmc.missing_closers('{"a": [1}') is None
+
+
+def test_parse_judge_reply_repairs_a_stray_closer_only_into_a_valid_reply() -> None:
+    whole = json.dumps(_judge_reply())
+    reasons = whole.index('"preference_reason"')
+    stray = whole[:reasons] + "]" + whole[reasons:]
+    payload, problems, repair = mmc.parse_judge_reply(stray)
+    assert problems == [] and payload == _judge_reply()
+    assert repair["dropped"] == [{"at": reasons, "found": "]", "used": ""}]
+    assert repair["appended"] == ""
+    # KLR.L 2026-11-12: an extra "]" after B's last quote list and the scores closer lost.
+    klr = _drop_scores_closer(whole).replace("}]}}", "}]}]}", 1)
+    payload, problems, repair = mmc.parse_judge_reply(klr)
+    assert problems == [] and payload == _judge_reply()
+    assert repair["dropped"][0]["found"] == "]" and repair["appended"] == "}"
 
 
 def test_new_judge_reply_records_the_repair(repo: Path) -> None:
@@ -1107,7 +1122,7 @@ def _break_judgement(store: Path, slug: str, order: str, *, mid_text: bool = Fal
     path = store / "judgements" / slug / f"{order}.json"
     record = json.loads(path.read_text())
     body = json.dumps(record["parsed"])
-    raw = body.replace('"preferred"', ']"preferred"', 1) if mid_text else _drop_scores_closer(body)
+    raw = body.replace('"preferred":', '"preferred"', 1) if mid_text else _drop_scores_closer(body)
     record.update(
         {
             "ok": False,
@@ -1226,3 +1241,38 @@ def test_salvage_finds_generation_sources_in_git_history(
     assert result["recovered"] == ["sp500__T0 AB"]
     record = json.loads((store / "judgements" / "sp500__T0" / "AB.json").read_text())
     assert record["salvage_inputs"]["restored_from"] == generation_commit
+
+
+def test_empty_judge_replies_earn_one_extra_call(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+
+    class Silent(FakeJudge):
+        def __call__(self, **kw: Any) -> str:
+            text = super().__call__(**kw)
+            return "" if "sp500__T0" in kw["cwd"] else text
+
+    silent = Silent()
+    _judge(repo, silent)
+    _judge(repo, silent)
+    status = _judge(repo, silent)
+    row = status["pairs"]["sp500__T0"]
+    assert row["attempts"] == {"AB": 3, "BA": 3}
+    assert row["empty_replies"] == {"AB": 3, "BA": 3}
+    assert mmc.judge_attempt_cap(row, "AB") == mmc.JUDGE_MAX_ATTEMPTS + 1
+    calls = len(silent.calls)
+    _judge(repo, silent)
+    assert len(silent.calls) == calls
+
+
+def test_a_stored_empty_reply_at_the_cap_gets_its_extra_call(repo: Path) -> None:
+    store = _stored_failure(repo)
+    record_path = store / "judgements" / "sp500__T1" / "BA.json"
+    record = json.loads(record_path.read_text())
+    record.update({"raw_text": "", "problems": ["no JSON object"]})
+    record_path.write_text(json.dumps(record), encoding="utf-8")
+    judge = FakeJudge()
+    status = _judge(repo, judge)
+    assert [c["cwd"] for c in judge.calls if "sp500__T1" in c["cwd"]]
+    row = status["pairs"]["sp500__T1"]
+    assert row["orders"]["BA"]["ok"] is True
+    assert row["attempts"]["BA"] == mmc.JUDGE_MAX_ATTEMPTS + 1

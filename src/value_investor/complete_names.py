@@ -1,0 +1,1665 @@
+"""Data-pillar scoreboard: complete, usable names for the strategy.
+
+Guiding objective (owner, 2026-12-09): the Data pillar produces complete,
+usable names for the strategy book. A name in scope (buy tier on the FTSE 350
+screen or a graduated library screen, or an open strategy-book position) is
+complete on a day when every input the book checks is usable that day: a
+current screen row, decidable decline and sector verdicts, a current chart,
+filing bodies, an FCF basis and a research overlay. The memo is delivered on
+demand at the fill and is scored separately as memo delivery.
+
+Supporting goals: speed (complete names per day) and quality (accuracy, and
+differentiation between similar names).
+
+Two machinery variables sit beside the name counts. The ingest schedule is
+scored from GitHub Actions run history (runner hours, runs lost, scheduled
+starts that drifted) against names made complete, and is an improvement
+target like any input gap. The cold store (universe filing archive) is scored
+on whether its packs are retained from run to run and on the buy-tier entry
+miss rate it exists to lower.
+
+The daily check joins stores that other checks already refresh. It never
+fetches, rememos, ingests or edits a gate. The improvement loop
+(``draft_complete_names_improvement_task``) runs only in the ops-monitor apply
+pass: it queues at most one engineering task at a time, for a target that
+existing automation has not moved for ``STALL_DAYS``, measures it
+``MEASURE_DAYS`` after the task closes, retries up to ``MAX_ROUNDS``, then
+escalates to the owner. Tasks may only add or correct inputs; gate
+thresholds and registration parameters belong to the Strategy pillar.
+
+Definition and baseline: ``docs/PROJECT_OBJECTIVE.md#data-pillar``.
+Runbook: ``docs/ops/complete-names-scoreboard.md``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import statistics
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from value_investor.storage import read_json, write_json
+
+DEFAULT_STORE_PATH = Path("docs/data/complete_names.json")
+DEFAULT_FTSE_INVENTORY_PATH = Path("docs/data/decision_input_inventory.json")
+DEFAULT_LIBRARY_INVENTORY_PATH = Path("docs/data/library_decision_input_inventory.json")
+DEFAULT_DECLINE_PATH = Path("docs/data/operating_decline_gate.json")
+DEFAULT_SECTOR_PATH = Path("docs/data/sector_headwind_gate.json")
+DEFAULT_STRATEGY_BOOK_PATH = Path("docs/data/strategy_book_observe.json")
+DEFAULT_CHARTS_DIR = Path("docs/data/charts")
+DEFAULT_TASKS_PATH = Path("docs/data/engineering_tasks.json")
+DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
+DEFAULT_ARCHIVE_STATUS_PATH = Path("docs/data/universe_filing_archive_status.json")
+DEFAULT_ARCHIVE_RUN_PATH = Path("docs/data/universe_filing_archive_pack_run.json")
+DEFAULT_ARCHIVE_MISS_RATE_PATH = Path("docs/data/universe_filing_archive_miss_rate.json")
+
+INGEST_WORKFLOWS = (
+    "ingest-loop.yml",
+    "euro-ingest-loop.yml",
+    "library-ingest-sprint.yml",
+    "library-ingest-sprint-2.yml",
+    "library-ingest-maintenance.yml",
+    "universe-filing-archive-pack.yml",
+)
+SCHEDULE_WINDOW_DAYS = 7
+LATE_START_MINUTES = 60
+LOST_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out", "startup_failure"})
+COLD_STORE_WINDOW_DAYS = 28
+COLD_STORE_KEEP_DAYS = 120
+COLD_STORE_MIN_APPLY_RUNS = 2
+COLD_STORE_REWRITE_SHARE = 0.5
+
+SCHEMA_VERSION = 1
+FTSE_MARKET = "ftse350"
+PRIMARY_COLUMN = "primary"
+
+SCREEN_MAX_AGE_DAYS = 14
+CHART_MAX_AGE_DAYS = 5
+CHART_MIN_SESSIONS = 30
+MEMO_WINDOW_DAYS = 28
+HISTORY_KEEP_DAYS = 400
+COMPLETIONS_KEEP_DAYS = 90
+EXAMPLES_PER_TARGET = 15
+
+MIN_TARGET_COUNT = 3
+STALL_DAYS = 7
+MEASURE_DAYS = 7
+MAX_ROUNDS = 2
+IMPROVED_SHARE = 0.25
+REGRESSION_SHARE = 0.05
+TASK_PRIORITY_SCORE = 60.0
+TASK_SOURCE = "complete_names"
+
+FINDING_TITLE = "Data pillar complete names"
+REGRESSION_TITLE = "Data pillar complete names falling"
+ESCALATION_TITLE = "Data pillar improvement target needs owner decision"
+STORE_FAILED_TITLE = "Data pillar complete names scoreboard failed"
+COLD_STORE_TITLE = "Data pillar cold store not retaining packs"
+
+GUIDING_OBJECTIVE = (
+    "Produce complete, usable names for the strategy. Supporting goals: speed "
+    "(complete names per day) and quality (accuracy, and differentiation "
+    "between similar names)."
+)
+
+INPUTS = (
+    "bind_inventory_row",
+    "screen_row",
+    "decline_verdict",
+    "sector_verdict",
+    "price_chart",
+    "filing_bodies",
+    "fcf_basis",
+    "research_overlay",
+)
+DIFFERENTIATION_FLAGS = (
+    "sector_earnings_fallback",
+    "sector_regional_basis",
+    "decline_annual_only",
+)
+
+DOC_PATH = "docs/PROJECT_OBJECTIVE.md"
+RUNBOOK_PATH = "docs/ops/complete-names-scoreboard.md"
+
+NO_RULE_CHANGE = (
+    "The fix adds or corrects inputs only: no change to gate thresholds, verdict "
+    "rules, screen signal thresholds, memo age limits or any strategy-book "
+    "registration parameter. Those belong to the Strategy pillar's version review."
+)
+
+_LIB_INVENTORY = [
+    "src/value_investor/library_decision_input_inventory.py",
+    "src/value_investor/decision_input_inventory.py",
+    "tests/test_library_decision_input_inventory.py",
+    "tests/test_decision_input_inventory.py",
+    "docs/ops/decision-input-inventory.md",
+]
+_LIB_SCREEN = [
+    "src/value_investor/library_screen.py",
+    "src/value_investor/library_ladder.py",
+    "src/value_investor/data_library.py",
+    "tests/test_library_screen.py",
+    "tests/test_data_library.py",
+]
+_DECLINE = [
+    "src/value_investor/operating_decline_gate.py",
+    "tests/test_operating_decline_gate.py",
+    "docs/ops/operating-decline-gate.md",
+]
+_SECTOR = [
+    "src/value_investor/sector_headwind_gate.py",
+    "tests/test_sector_headwind_gate.py",
+    "docs/ops/sector-headwind-gate.md",
+]
+_INGEST = [
+    "src/value_investor/research/filings.py",
+    "src/value_investor/research/gap_fill_sources.py",
+    "src/value_investor/research/ingest.py",
+    "src/value_investor/research/ingest_improvement.py",
+    "tests/test_research_filings.py",
+    "tests/test_research_ingest.py",
+    "tests/test_ingest_improvement.py",
+]
+
+TARGETS: dict[str, dict[str, Any]] = {
+    "bind_inventory_row": {
+        "kind": "completeness",
+        "label": "open positions with no decision-input row",
+        "lever": (
+            "Open strategy-book positions outside the buy tier have no F9-B row, so "
+            "their binds are unmeasured. Extend the inventory to cover open positions."
+        ),
+        "paths": _LIB_INVENTORY,
+    },
+    "screen_row": {
+        "kind": "completeness",
+        "label": "screen row missing or stale",
+        "lever": (
+            f"No signal, or the screen run is older than {SCREEN_MAX_AGE_DAYS} days. "
+            "Find why the market's weekly screen did not run or dropped the name."
+        ),
+        "paths": _LIB_SCREEN,
+    },
+    "decline_verdict": {
+        "kind": "completeness",
+        "label": "operating-decline verdict not decidable",
+        "lever": (
+            "Verdict is insufficient_data or missing. Supply the statement inputs "
+            "the gate reads (annual and interim revenue, margin, EPS, FCF)."
+        ),
+        "paths": _DECLINE,
+    },
+    "sector_verdict": {
+        "kind": "completeness",
+        "label": "sector verdict not decidable",
+        "lever": (
+            "Verdict is insufficient_data or missing. Raise member coverage (charts, "
+            "earnings inputs, sector labels) so the sector can be scored. Do not "
+            "lower the member-count or coverage thresholds."
+        ),
+        "paths": _SECTOR + ["src/value_investor/price_charts.py"],
+    },
+    "price_chart": {
+        "kind": "completeness",
+        "label": "price chart missing or stale",
+        "lever": (
+            f"No chart, fewer than {CHART_MIN_SESSIONS} sessions, or last close older "
+            f"than {CHART_MAX_AGE_DAYS} days. Check the daily close refresh covers it."
+        ),
+        "paths": [
+            "src/value_investor/price_charts.py",
+            "src/value_investor/strategy_book_prices.py",
+            "tests/test_price_charts.py",
+            "tests/test_strategy_book_prices.py",
+        ],
+    },
+    "filing_bodies": {
+        "kind": "completeness",
+        "label": "filing bodies missing",
+        "lever": "No key filing body text. Fix the fetch path for these names.",
+        "paths": _INGEST,
+    },
+    "fcf_basis": {
+        "kind": "completeness",
+        "label": "FCF basis not bound",
+        "lever": (
+            "The screen-versus-filing free-cash-flow check cannot be evaluated: one "
+            "side is missing. Supply the filing-side figure or the screen value."
+        ),
+        "paths": _LIB_INVENTORY
+        + ["src/value_investor/scoring/fcf.py", "tests/test_fcf_bridges.py"],
+    },
+    "research_overlay": {
+        "kind": "completeness",
+        "label": "research overlay not bound",
+        "lever": (
+            "No research verdict or no adjusted_signal. Where a memo verdict exists "
+            "but the screen run has no row for the name, fix the join so the overlay "
+            "is applied."
+        ),
+        "paths": _LIB_INVENTORY
+        + _LIB_SCREEN
+        + [
+            "src/value_investor/research/overlay_refresh.py",
+            "tests/test_overlay_refresh.py",
+            "tests/test_research_overlay.py",
+        ],
+    },
+    "memo_delivery": {
+        "kind": "memo_delivery",
+        "label": "signal-day memo not ready by the fill",
+        "lever": (
+            "Primary signals that reached the fill with no memo under 21 days. Find "
+            "why the memo job missed them (timing, budget skip, other bind)."
+        ),
+        "paths": [
+            "src/value_investor/strategy_book_memo_job.py",
+            "src/value_investor/strategy_book_memo_catchup.py",
+            "tests/test_strategy_book_memo_job.py",
+            "docs/ops/strategy-book-memo-job.md",
+        ],
+    },
+    "sector_earnings_fallback": {
+        "kind": "differentiation",
+        "label": "sector verdict leans on the screen earnings fallback",
+        "lever": (
+            "Sector members have no decline-store verdict, so earnings breadth uses "
+            "the screen's earnings_growth. Give members their own decline verdicts. "
+            "Do not remove the registered fallback."
+        ),
+        "paths": _SECTOR + _DECLINE,
+    },
+    "sector_regional_basis": {
+        "kind": "differentiation",
+        "label": "sector verdict from the regional pool",
+        "lever": (
+            "The own-market sector has too few covered members. Raise own-market "
+            "coverage so the verdict is local. Do not change the pooling rule."
+        ),
+        "paths": _SECTOR + ["src/value_investor/price_charts.py"],
+    },
+    "decline_annual_only": {
+        "kind": "differentiation",
+        "label": "decline verdict from annual figures only",
+        "lever": (
+            "No evaluable interim revenue or EPS. Supply half-year or quarterly "
+            "figures from filings."
+        ),
+        "paths": _DECLINE + _INGEST,
+    },
+    "ingest_schedule": {
+        "kind": "capacity",
+        "label": "ingest runs lost or started late",
+        "lever": (
+            f"Ingest workflow runs in the last {SCHEDULE_WINDOW_DAYS} days that failed, "
+            "were cancelled or timed out, or whose scheduled start landed more than "
+            f"{LATE_START_MINUTES} minutes after its cron slot. Refine the schedule: "
+            "stagger slots that collide, move a lane whose GitHub schedule drifts onto "
+            "the external cron path, gate or drop a GitHub backup that fires hours "
+            "after its external primary already ran, merge slots that find nothing to "
+            "do, or resize slot timeouts. Keep the owner's P2 cascade order, FTSE-volume maintenance "
+            "for every admitted slice, the cold-store quiet window and single archive "
+            "run, and no fourth equal sprint stream. Re-import cron-job.org once after "
+            "merge and respect its 429 cool-off. Report runner hours per newly complete "
+            "name before and after."
+        ),
+        "paths": [
+            *(f".github/workflows/{name}" for name in INGEST_WORKFLOWS),
+            ".github/workflows/import-ingest-crons.yml",
+            "scripts/import_cron_jobs.py",
+            "src/value_investor/euro_ingest_cron_sync.py",
+            "src/value_investor/library_ingest_scheduler.py",
+            "src/value_investor/library_ingest_budget.py",
+            "tests/test_import_cron_jobs.py",
+            "tests/test_library_ingest_scheduler.py",
+            "tests/test_library_ingest_budget.py",
+            "docs/ops/orchestrator-cron.md",
+        ],
+    },
+}
+_KIND_ORDER = {"completeness": 0, "memo_delivery": 1, "capacity": 2, "differentiation": 3}
+_COUNT_UNAVAILABLE_TARGETS = frozenset({"ingest_schedule"})
+_OPEN_STATUSES = frozenset({"open", "pr_open", "running", "in_progress", "queued"})
+
+
+def _as_date(value: Any) -> date | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return date.fromisoformat(text[:10])
+    except ValueError:
+        return None
+
+
+def _read(path: Path) -> dict[str, Any]:
+    path = Path(path)
+    if not path.exists():
+        return {}
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def _key(market: str, ticker: str) -> str:
+    return f"{market}:{ticker}"
+
+
+def _open_positions(book: dict[str, Any]) -> set[tuple[str, str]]:
+    out: set[tuple[str, str]] = set()
+    for episode in book.get("episodes") or []:
+        if not isinstance(episode, dict) or episode.get("column") != PRIMARY_COLUMN:
+            continue
+        if str(episode.get("status") or "") != "open" or episode.get("exit_session"):
+            continue
+        if not episode.get("fill_session"):
+            continue
+        market = str(episode.get("market") or "").strip()
+        ticker = str(episode.get("ticker") or "").strip().upper()
+        if market and ticker:
+            out.add((market, ticker))
+    return out
+
+
+def _chart_usable(charts_dir: Path, ticker: str, as_of: date) -> bool:
+    payload = _read(Path(charts_dir) / f"{ticker}.json")
+    dates = payload.get("dates") or []
+    if len(dates) < CHART_MIN_SESSIONS:
+        return False
+    last = _as_date(dates[-1])
+    return last is not None and (as_of - last).days <= CHART_MAX_AGE_DAYS
+
+
+def _decline_annual_only(decline_row: dict[str, Any]) -> bool:
+    checks = decline_row.get("checks") or {}
+    return not any(
+        bool((checks.get(name) or {}).get("evaluable"))
+        for name in checks
+        if str(name).startswith(("interim", "eps_interim"))
+    )
+
+
+def _scope_rows(
+    ftse_inventory: dict[str, Any],
+    library_inventory: dict[str, Any],
+    book: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """One entry per in-scope name with its bind row (or None) and screen time."""
+    entries: dict[str, dict[str, Any]] = {}
+    ftse_screen_at = ftse_inventory.get("screen_run_at")
+    for row in ftse_inventory.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        if not (row.get("in_buy_tier") or row.get("in_strategy_book")):
+            continue
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if ticker:
+            entries[_key(FTSE_MARKET, ticker)] = {
+                "market": FTSE_MARKET,
+                "ticker": ticker,
+                "bind_row": row,
+                "screen_at": ftse_screen_at,
+            }
+    for row in library_inventory.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        market = str(row.get("market_id") or "").strip()
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if market and ticker:
+            entries[_key(market, ticker)] = {
+                "market": market,
+                "ticker": ticker,
+                "bind_row": row,
+                "screen_at": row.get("signal_as_of") or row.get("screen_run_at"),
+            }
+    for market, ticker in sorted(_open_positions(book)):
+        entries.setdefault(
+            _key(market, ticker),
+            {"market": market, "ticker": ticker, "bind_row": None, "screen_at": None},
+        )
+    return [entries[key] for key in sorted(entries)]
+
+
+def evaluate_name(
+    entry: dict[str, Any],
+    *,
+    decline_names: dict[str, Any],
+    sector_by_market: dict[str, Any],
+    charts_dir: Path,
+    as_of: date,
+) -> dict[str, Any]:
+    """Score one in-scope name: which inputs are usable, plus quality flags."""
+    market = entry["market"]
+    ticker = entry["ticker"]
+    bind = entry.get("bind_row")
+    gaps: list[str] = []
+
+    if bind is None:
+        gaps.append("bind_inventory_row")
+    else:
+        screen_at = _as_date(entry.get("screen_at"))
+        if (
+            not str(bind.get("signal") or "").strip()
+            or screen_at is None
+            or (as_of - screen_at).days > SCREEN_MAX_AGE_DAYS
+        ):
+            gaps.append("screen_row")
+
+    decline_row = decline_names.get(ticker) or {}
+    if decline_row.get("verdict") not in {"clear", "declining"}:
+        gaps.append("decline_verdict")
+
+    sector_row = (sector_by_market.get(market) or {}).get(ticker) or {}
+    if sector_row.get("sector_verdict") not in {"sound", "headwind"}:
+        gaps.append("sector_verdict")
+
+    if not _chart_usable(charts_dir, ticker, as_of):
+        gaps.append("price_chart")
+
+    if bind is not None:
+        if not bind.get("key_filing_bodies"):
+            gaps.append("filing_bodies")
+        if not bind.get("fcf_basis_bound"):
+            gaps.append("fcf_basis")
+        if not bind.get("overlay_bound"):
+            gaps.append("research_overlay")
+
+    flags: list[str] = []
+    if sector_row.get("earnings_fallback_used"):
+        flags.append("sector_earnings_fallback")
+    if sector_row.get("sector_basis") == "regional":
+        flags.append("sector_regional_basis")
+    if decline_row and _decline_annual_only(decline_row):
+        flags.append("decline_annual_only")
+
+    overlay_flag = (bind or {}).get("fcf_basis_overlay")
+    return {
+        "key": _key(market, ticker),
+        "market": market,
+        "ticker": ticker,
+        "complete": not gaps,
+        "gaps": gaps,
+        "differentiation_flags": flags,
+        "fcf_source_disagreement": overlay_flag if isinstance(overlay_flag, bool) else None,
+        "memo_recent": bool((bind or {}).get("memo_recent")),
+    }
+
+
+def memo_delivery(book: dict[str, Any], *, as_of: date) -> dict[str, Any]:
+    """Primary fills versus memo_not_ready / memo_blocked over the trailing window."""
+    start = as_of - timedelta(days=MEMO_WINDOW_DAYS)
+    counts = {"filled": 0, "memo_not_ready": 0, "memo_blocked": 0}
+    examples: list[str] = []
+    for event in book.get("events") or []:
+        if not isinstance(event, dict) or event.get("column") != PRIMARY_COLUMN:
+            continue
+        kind = str(event.get("kind") or "")
+        if kind not in counts:
+            continue
+        moment = _as_date(event.get("fill_session") or event.get("session"))
+        if moment is None or moment < start or moment > as_of:
+            continue
+        counts[kind] += 1
+        if kind == "memo_not_ready" and len(examples) < EXAMPLES_PER_TARGET:
+            examples.append(_key(str(event.get("market") or ""), str(event.get("ticker") or "")))
+    decided = sum(counts.values())
+    return {
+        "window_days": MEMO_WINDOW_DAYS,
+        "primary_fills": counts["filled"],
+        "memo_not_ready": counts["memo_not_ready"],
+        "memo_blocked": counts["memo_blocked"],
+        "not_ready_share": round(counts["memo_not_ready"] / decided, 4) if decided else None,
+        "examples": examples,
+    }
+
+
+def _parse_time(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
+
+
+def _cron_field(field: str, low: int, high: int) -> set[int]:
+    values: set[int] = set()
+    for part in field.split(","):
+        step = 1
+        if "/" in part:
+            part, step_text = part.split("/", 1)
+            step = int(step_text)
+        if part == "*":
+            start, stop = low, high
+        elif "-" in part:
+            start_text, stop_text = part.split("-", 1)
+            start, stop = int(start_text), int(stop_text)
+        else:
+            start = stop = int(part)
+        values.update(range(start, stop + 1, step))
+    return values
+
+
+def workflow_crons(workflow: str, *, workflows_dir: Path = DEFAULT_WORKFLOWS_DIR) -> list[str]:
+    """``schedule`` cron expressions declared in a workflow file."""
+    path = Path(workflows_dir) / workflow
+    if not path.exists():
+        return []
+    return re.findall(r"cron:\s*[\"']([^\"']+)[\"']", path.read_text(encoding="utf-8"))
+
+
+def _last_cron_slot(crons: list[str], moment: datetime) -> datetime | None:
+    """Latest slot at or before ``moment`` for plain ``M H * * DOW`` crons (UTC)."""
+    best: datetime | None = None
+    for expr in crons:
+        fields = expr.split()
+        if len(fields) != 5 or fields[2] != "*" or fields[3] != "*":
+            continue
+        try:
+            minutes = _cron_field(fields[0], 0, 59)
+            hours = _cron_field(fields[1], 0, 23)
+            dows = {value % 7 for value in _cron_field(fields[4], 0, 7)}
+        except ValueError:
+            continue
+        for back in range(8):
+            day = (moment - timedelta(days=back)).date()
+            if (day.weekday() + 1) % 7 not in dows:
+                continue
+            for hour in sorted(hours, reverse=True):
+                for minute in sorted(minutes, reverse=True):
+                    slot = datetime(day.year, day.month, day.day, hour, minute, tzinfo=UTC)
+                    if slot <= moment and (best is None or slot > best):
+                        best = slot
+            if best is not None and best.date() == day:
+                break
+    return best
+
+
+def ingest_schedule_stats(
+    runs_by_workflow: dict[str, list[dict[str, Any]]] | None,
+    *,
+    crons_by_workflow: dict[str, list[str]],
+    now: datetime,
+) -> dict[str, Any]:
+    """Runner hours, lost runs and late scheduled starts per ingest workflow."""
+    if runs_by_workflow is None:
+        return {
+            "available": False,
+            "reason": "GitHub Actions run history not fetched (no token, or a local run)",
+            "window_days": SCHEDULE_WINDOW_DAYS,
+        }
+    start = now - timedelta(days=SCHEDULE_WINDOW_DAYS)
+    by_workflow: dict[str, dict[str, Any]] = {}
+    examples: list[str] = []
+    for workflow in INGEST_WORKFLOWS:
+        runs = [
+            run
+            for run in runs_by_workflow.get(workflow) or []
+            if (_parse_time(run.get("created_at")) or datetime.min.replace(tzinfo=UTC)) >= start
+        ]
+        crons = crons_by_workflow.get(workflow) or []
+        minutes = 0.0
+        lost = 0
+        late = 0
+        lateness: list[float] = []
+        for run in runs:
+            started = _parse_time(run.get("run_started_at") or run.get("created_at"))
+            ended = _parse_time(run.get("updated_at"))
+            if run.get("status") == "completed" and started and ended and ended >= started:
+                minutes += (ended - started).total_seconds() / 60
+            if str(run.get("conclusion") or "") in LOST_CONCLUSIONS:
+                lost += 1
+            created = _parse_time(run.get("created_at"))
+            if run.get("event") == "schedule" and created is not None:
+                slot = _last_cron_slot(crons, created)
+                if slot is not None:
+                    delay = (created - slot).total_seconds() / 60
+                    lateness.append(delay)
+                    if delay > LATE_START_MINUTES:
+                        late += 1
+        by_workflow[workflow] = {
+            "runs": len(runs),
+            "runner_hours": round(minutes / 60, 1),
+            "lost": lost,
+            "late_scheduled_starts": late,
+            "scheduled_runs": len(lateness),
+            "median_schedule_delay_minutes": (
+                round(statistics.median(lateness)) if lateness else None
+            ),
+            "fetch_error": (runs_by_workflow.get("_errors") or {}).get(workflow),
+        }
+        if lost or late:
+            examples.append(f"{workflow}: {lost} lost, {late} late of {len(runs)} runs")
+    return {
+        "available": True,
+        "window_days": SCHEDULE_WINDOW_DAYS,
+        "late_start_minutes": LATE_START_MINUTES,
+        "runs_7d": sum(row["runs"] for row in by_workflow.values()),
+        "runner_hours_7d": round(sum(row["runner_hours"] for row in by_workflow.values()), 1),
+        "lost_7d": sum(row["lost"] for row in by_workflow.values()),
+        "late_scheduled_starts_7d": sum(
+            row["late_scheduled_starts"] for row in by_workflow.values()
+        ),
+        "issues_7d": sum(
+            row["lost"] + row["late_scheduled_starts"] for row in by_workflow.values()
+        ),
+        "by_workflow": by_workflow,
+        "examples": examples,
+    }
+
+
+def fetch_ingest_workflow_runs(*, now: datetime | None = None) -> dict[str, Any] | None:
+    """Recent runs per ingest workflow from the GitHub API, or None without credentials."""
+    from value_investor.ops_monitor import _github_repo, _github_token, github_api_get
+
+    repo = _github_repo()
+    token = _github_token()
+    if not repo or not token:
+        return None
+    since = ((now or datetime.now(UTC)) - timedelta(days=SCHEDULE_WINDOW_DAYS)).date()
+    out: dict[str, Any] = {"_errors": {}}
+    for workflow in INGEST_WORKFLOWS:
+        runs: list[dict[str, Any]] = []
+        try:
+            for page in (1, 2, 3):
+                payload = github_api_get(
+                    f"/repos/{repo}/actions/workflows/{workflow}/runs"
+                    f"?per_page=100&page={page}&created=%3E%3D{since.isoformat()}",
+                    token=token,
+                )
+                batch = list((payload or {}).get("workflow_runs") or [])
+                runs.extend(batch)
+                if len(batch) < 100:
+                    break
+        except Exception as exc:  # noqa: BLE001 - one workflow must not sink the rest
+            out["_errors"][workflow] = str(exc)[:200]
+        out[workflow] = runs
+    return out
+
+
+def cold_store_stats(
+    *,
+    status: dict[str, Any],
+    last_run: dict[str, Any],
+    miss_rate: dict[str, Any],
+    ledger: dict[str, Any],
+    as_of: date,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Cold-store retention and miss rate. Returns (section, updated ledger).
+
+    Every apply run's written (ISO-week unit, ticker) pairs go into the ledger.
+    A pair written again by a later run means the earlier pack was not kept.
+    """
+    keys = {
+        key: seen
+        for key, seen in (ledger.get("keys") or {}).items()
+        if (_as_date(seen) or date.min) >= as_of - timedelta(days=COLD_STORE_KEEP_DAYS)
+    }
+    runs = [
+        row
+        for row in ledger.get("runs") or []
+        if (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=COLD_STORE_KEEP_DAYS)
+    ]
+    run_id = str(last_run.get("run_id") or "")
+    applied = (
+        bool(run_id)
+        and not last_run.get("dry_run")
+        and int(last_run.get("units_completed") or 0) > 0
+    )
+    if applied and run_id not in {row.get("run_id") for row in runs}:
+        written = {
+            f"{unit.get('unit_id')}|{ticker}"
+            for unit in last_run.get("unit_results") or []
+            if isinstance(unit, dict) and unit.get("status") == "completed"
+            for ticker in unit.get("tickers") or []
+        }
+        rewrites = written & set(keys)
+        run_day = _as_date(last_run.get("generated_at")) or as_of
+        for key in written - rewrites:
+            keys[key] = run_day.isoformat()
+        runs.append(
+            {
+                "run_id": run_id,
+                "date": run_day.isoformat(),
+                "writes": len(written),
+                "rewrites": len(rewrites),
+                "compared": bool(runs),
+                "objects_written": int(last_run.get("objects_written") or 0),
+            }
+        )
+    window = [
+        row
+        for row in runs
+        if (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=COLD_STORE_WINDOW_DAYS)
+    ]
+    compared = [row for row in window if row.get("compared") and row.get("writes")]
+    writes = sum(int(row.get("writes") or 0) for row in compared)
+    rewrites_total = sum(int(row.get("rewrites") or 0) for row in compared)
+    share = round(rewrites_total / writes, 4) if writes else None
+    retained: bool | None = None
+    if len(window) >= COLD_STORE_MIN_APPLY_RUNS and share is not None:
+        retained = share < COLD_STORE_REWRITE_SHARE
+    summary = miss_rate.get("summary") or {}
+    ladder = status.get("stage_ladder") or {}
+    section = {
+        "available": bool(status or last_run),
+        "runbook": "docs/ops/universe-filing-archive-pack.md",
+        "last_run": {
+            "at": last_run.get("generated_at"),
+            "outcome": last_run.get("outcome"),
+            "objects_written": last_run.get("objects_written"),
+            "stage": ladder.get("current_stage", last_run.get("stage")),
+            "max_units": last_run.get("max_units"),
+        },
+        "apply_runs_28d": len(window),
+        "pairs_written_28d": sum(int(row.get("writes") or 0) for row in window),
+        "pairs_compared_28d": writes,
+        "pairs_rewritten_28d": rewrites_total,
+        "rewrite_share_28d": share,
+        "distinct_pairs_seen": len(keys),
+        "retained": retained,
+        "entry_miss_rate": summary.get("miss_rate"),
+        "entry_miss_count": summary.get("enter_body_miss_count"),
+        "entry_cohort": summary.get("cohort_count"),
+        "note": (
+            "A (week, ticker) pair written again by a later run was not kept between "
+            "runs. Only the last pack run before each ops-monitor run is seen."
+        ),
+    }
+    return section, {"keys": keys, "runs": runs[-200:]}
+
+
+def _history_entry_on_or_before(history: list[dict[str, Any]], day: date) -> dict[str, Any] | None:
+    best: dict[str, Any] | None = None
+    for entry in history:
+        entry_day = _as_date(entry.get("date"))
+        if entry_day is None or entry_day > day:
+            continue
+        if best is None or entry_day > (_as_date(best.get("date")) or date.min):
+            best = entry
+    return best
+
+
+def target_counts(entry: dict[str, Any]) -> dict[str, int | None]:
+    """Counts per improvement target from one history entry (or today's snapshot).
+
+    ``ingest_schedule`` is None on a day the run history was not fetched.
+    """
+    out: dict[str, int | None] = {
+        name: int((entry.get("gap_counts") or {}).get(name) or 0) for name in INPUTS
+    }
+    for name in DIFFERENTIATION_FLAGS:
+        out[name] = int((entry.get("differentiation") or {}).get(name) or 0)
+    out["memo_delivery"] = int(entry.get("memo_not_ready") or 0)
+    issues = entry.get("ingest_schedule_issues")
+    out["ingest_schedule"] = int(issues) if issues is not None else None
+    return out
+
+
+def _ranked_targets(
+    today: dict[str, int | None],
+    history: list[dict[str, Any]],
+    *,
+    as_of: date,
+) -> list[dict[str, Any]]:
+    week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
+    before = target_counts(week_ago) if week_ago else None
+    rows: list[dict[str, Any]] = []
+    for target_id, spec in TARGETS.items():
+        count = int(today.get(target_id) or 0)
+        if count < MIN_TARGET_COUNT:
+            continue
+        prior = before.get(target_id) if before is not None else None
+        rows.append(
+            {
+                "id": target_id,
+                "kind": spec["kind"],
+                "label": spec["label"],
+                "count": count,
+                "count_7d_ago": prior,
+                "stalled": prior is not None and count >= prior,
+            }
+        )
+    rows.sort(key=lambda row: (_KIND_ORDER[row["kind"]], -row["count"], row["id"]))
+    return rows
+
+
+def _update_tracking(
+    tracking: dict[str, Any],
+    *,
+    as_of: date,
+    scope_keys: set[str],
+    complete_keys: set[str],
+) -> dict[str, Any]:
+    """Day-over-day speed numbers. Reruns on the same day compare to the prior day."""
+    today = as_of.isoformat()
+    last = tracking.get("last_day") or {}
+    prior = tracking.get("prior_day") or {}
+    if last.get("date") and last["date"] < today:
+        prior = last
+    bootstrap = tracking.get("bootstrap_date") or today
+
+    first_in_scope = {
+        key: value
+        for key, value in (tracking.get("first_in_scope") or {}).items()
+        if key in scope_keys
+    }
+    first_complete = {
+        key: value
+        for key, value in (tracking.get("first_complete") or {}).items()
+        if key in scope_keys
+    }
+    for key in scope_keys:
+        first_in_scope.setdefault(key, today)
+
+    completions = [
+        row
+        for row in tracking.get("completions") or []
+        if (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=COMPLETIONS_KEEP_DAYS)
+        and row.get("date") != today
+    ]
+
+    if prior.get("date"):
+        prior_complete = set(prior.get("complete_keys") or [])
+        newly = sorted(complete_keys - prior_complete)
+        dropped = sorted((prior_complete - complete_keys) & scope_keys)
+        left_scope = sorted(prior_complete - scope_keys)
+    else:
+        newly, dropped, left_scope = [], [], []
+
+    for key in newly:
+        entered = _as_date(first_in_scope.get(key))
+        known = entered is not None and first_in_scope.get(key) != bootstrap
+        completions.append(
+            {
+                "key": key,
+                "date": today,
+                "days": (as_of - entered).days if known and entered else None,
+            }
+        )
+    for key in complete_keys:
+        first_complete.setdefault(key, today)
+
+    return {
+        "bootstrap_date": bootstrap,
+        "prior_day": prior,
+        "last_day": {"date": today, "complete_keys": sorted(complete_keys)},
+        "first_in_scope": first_in_scope,
+        "first_complete": first_complete,
+        "completions": completions,
+        "today_delta": {
+            "has_prior_day": bool(prior.get("date")),
+            "prior_date": prior.get("date"),
+            "newly_complete": newly,
+            "dropped": dropped,
+            "left_scope_while_complete": left_scope,
+        },
+    }
+
+
+def _speed(
+    history: list[dict[str, Any]], completions: list[dict[str, Any]], *, as_of: date
+) -> dict[str, Any]:
+    week_start = as_of - timedelta(days=6)
+    week = [
+        entry
+        for entry in history
+        if (_as_date(entry.get("date")) or date.min) >= week_start
+        and entry.get("newly_complete") is not None
+    ]
+    newly_7d = sum(int(entry.get("newly_complete") or 0) for entry in week)
+    dropped_7d = sum(int(entry.get("dropped") or 0) for entry in week)
+    recent_days = [
+        int(row["days"])
+        for row in completions
+        if row.get("days") is not None
+        and (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=MEMO_WINDOW_DAYS)
+    ]
+    return {
+        "days_measured_7d": len(week),
+        "newly_complete_7d": newly_7d,
+        "dropped_7d": dropped_7d,
+        "net_7d": newly_7d - dropped_7d,
+        "newly_complete_per_day_7d": round(newly_7d / len(week), 2) if week else None,
+        "median_days_to_complete_28d": statistics.median(recent_days) if recent_days else None,
+        "completions_with_known_entry_28d": len(recent_days),
+    }
+
+
+def run_complete_names(
+    *,
+    store_path: Path = DEFAULT_STORE_PATH,
+    ftse_inventory_path: Path = DEFAULT_FTSE_INVENTORY_PATH,
+    library_inventory_path: Path = DEFAULT_LIBRARY_INVENTORY_PATH,
+    decline_path: Path = DEFAULT_DECLINE_PATH,
+    sector_path: Path = DEFAULT_SECTOR_PATH,
+    strategy_book_path: Path = DEFAULT_STRATEGY_BOOK_PATH,
+    charts_dir: Path = DEFAULT_CHARTS_DIR,
+    workflow_runs: dict[str, Any] | None = None,
+    workflows_dir: Path = DEFAULT_WORKFLOWS_DIR,
+    archive_status_path: Path = DEFAULT_ARCHIVE_STATUS_PATH,
+    archive_run_path: Path = DEFAULT_ARCHIVE_RUN_PATH,
+    archive_miss_rate_path: Path = DEFAULT_ARCHIVE_MISS_RATE_PATH,
+    as_of: date | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> dict[str, Any]:
+    """Build today's scoreboard, append to history and optionally persist.
+
+    ``workflow_runs`` is GitHub Actions run history per ingest workflow (see
+    ``fetch_ingest_workflow_runs``); without it the schedule is marked unavailable.
+    """
+    now = now or datetime.now(UTC)
+    day = as_of or now.date()
+    previous = _read(store_path)
+    book = _read(strategy_book_path)
+    decline = _read(decline_path)
+    sector = _read(sector_path)
+
+    entries = _scope_rows(_read(ftse_inventory_path), _read(library_inventory_path), book)
+    rows = [
+        evaluate_name(
+            entry,
+            decline_names=decline.get("names") or {},
+            sector_by_market=sector.get("names_by_market") or {},
+            charts_dir=charts_dir,
+            as_of=day,
+        )
+        for entry in entries
+    ]
+
+    scope_keys = {row["key"] for row in rows}
+    complete_keys = {row["key"] for row in rows if row["complete"]}
+    gap_counts = {name: 0 for name in INPUTS}
+    gap_examples: dict[str, list[str]] = {name: [] for name in INPUTS}
+    flag_counts = {name: 0 for name in DIFFERENTIATION_FLAGS}
+    flag_examples: dict[str, list[str]] = {name: [] for name in DIFFERENTIATION_FLAGS}
+    by_market: dict[str, dict[str, int]] = {}
+    for row in rows:
+        market = by_market.setdefault(row["market"], {"scope": 0, "complete": 0})
+        market["scope"] += 1
+        market["complete"] += int(row["complete"])
+        for gap in row["gaps"]:
+            gap_counts[gap] += 1
+            if len(gap_examples[gap]) < EXAMPLES_PER_TARGET:
+                gap_examples[gap].append(row["key"])
+        for flag in row["differentiation_flags"]:
+            flag_counts[flag] += 1
+            if len(flag_examples[flag]) < EXAMPLES_PER_TARGET:
+                flag_examples[flag].append(row["key"])
+
+    memo = memo_delivery(book, as_of=day)
+    disagree = [row for row in rows if row["fcf_source_disagreement"] is not None]
+
+    tracking = _update_tracking(
+        previous.get("tracking") or {},
+        as_of=day,
+        scope_keys=scope_keys,
+        complete_keys=complete_keys,
+    )
+    delta = tracking.pop("today_delta")
+    has_prior = delta["has_prior_day"]
+
+    schedule = ingest_schedule_stats(
+        workflow_runs,
+        crons_by_workflow={
+            name: workflow_crons(name, workflows_dir=workflows_dir) for name in INGEST_WORKFLOWS
+        },
+        now=now,
+    )
+    cold_store, cold_ledger = cold_store_stats(
+        status=_read(archive_status_path),
+        last_run=_read(archive_run_path),
+        miss_rate=_read(archive_miss_rate_path),
+        ledger=(previous.get("tracking") or {}).get("cold_store") or {},
+        as_of=day,
+    )
+    tracking["cold_store"] = cold_ledger
+
+    history = [
+        entry for entry in previous.get("history") or [] if entry.get("date") != day.isoformat()
+    ]
+    snapshot = {
+        "date": day.isoformat(),
+        "scope": len(rows),
+        "complete": len(complete_keys),
+        "newly_complete": len(delta["newly_complete"]) if has_prior else None,
+        "dropped": len(delta["dropped"]) if has_prior else None,
+        "gap_counts": gap_counts,
+        "differentiation": flag_counts,
+        "memo_not_ready": memo["memo_not_ready"],
+        "ingest_schedule_issues": schedule.get("issues_7d"),
+        "ingest_runner_hours_7d": schedule.get("runner_hours_7d"),
+    }
+    history.append(snapshot)
+    history = [
+        entry
+        for entry in history
+        if (_as_date(entry.get("date")) or date.min) >= day - timedelta(days=HISTORY_KEEP_DAYS)
+    ]
+    history.sort(key=lambda entry: str(entry.get("date")))
+
+    week_ago = _history_entry_on_or_before(history, day - timedelta(days=STALL_DAYS))
+    targets = _ranked_targets(target_counts(snapshot), history, as_of=day)
+    speed = _speed(history, tracking["completions"], as_of=day)
+    if schedule.get("available"):
+        newly_7d = int(speed.get("newly_complete_7d") or 0)
+        schedule["newly_complete_7d"] = newly_7d if speed.get("days_measured_7d") else None
+        schedule["runner_hours_per_newly_complete_7d"] = (
+            round(float(schedule["runner_hours_7d"]) / newly_7d, 1)
+            if newly_7d and speed.get("days_measured_7d")
+            else None
+        )
+
+    payload: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": now.isoformat(),
+        "as_of": day.isoformat(),
+        "observe_only": True,
+        "influences_live": False,
+        "guiding_objective": GUIDING_OBJECTIVE,
+        "definition_doc": f"{DOC_PATH}#what-counts-as-a-complete-name",
+        "runbook": RUNBOOK_PATH,
+        "today": {
+            "scope": len(rows),
+            "complete": len(complete_keys),
+            "complete_share": round(len(complete_keys) / len(rows), 4) if rows else None,
+            "complete_7d_ago": int(week_ago["complete"]) if week_ago else None,
+            "prior_date": delta["prior_date"],
+            "newly_complete": delta["newly_complete"] if has_prior else None,
+            "dropped": delta["dropped"] if has_prior else None,
+            "left_scope_while_complete": delta["left_scope_while_complete"],
+            "by_market": dict(sorted(by_market.items())),
+            "gap_counts": gap_counts,
+            "gap_examples": gap_examples,
+            "complete_with_fresh_memo": sum(
+                1 for row in rows if row["complete"] and row["memo_recent"]
+            ),
+        },
+        "speed": speed,
+        "ingest_schedule": schedule,
+        "cold_store": cold_store,
+        "quality": {
+            "accuracy": {
+                "fcf_source_disagreement": sum(
+                    1 for row in disagree if row["fcf_source_disagreement"]
+                ),
+                "fcf_source_evaluated": len(disagree),
+                "provenance_missing_episodes": int(
+                    (book.get("counts") or {}).get("provenance_missing") or 0
+                ),
+                "note": (
+                    "Cross-source signals only. FCF disagreement is the screen figure "
+                    "against the filing figure on library rows that carry both. No "
+                    "checked-defect audit exists yet."
+                ),
+            },
+            "differentiation": {
+                "scope": len(rows),
+                "counts": flag_counts,
+                "examples": flag_examples,
+            },
+        },
+        "memo_delivery": memo,
+        "targets": targets,
+        "history": history,
+        "tracking": tracking,
+        "improvement": previous.get("improvement") or {},
+        "rows": rows,
+    }
+    if persist:
+        path = Path(store_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, payload, compact=False)
+    return payload
+
+
+def _pct(value: float | None) -> str:
+    return "n/a" if value is None else f"{value * 100:.0f}%"
+
+
+def _schedule_text(schedule: dict[str, Any]) -> str:
+    if not schedule.get("available"):
+        return "Ingest schedule: run history not fetched."
+    per_name = schedule.get("runner_hours_per_newly_complete_7d")
+    return (
+        f"Ingest schedule (7d): {schedule.get('runs_7d')} runs, "
+        f"{schedule.get('runner_hours_7d')} runner hours, {schedule.get('lost_7d')} lost, "
+        f"{schedule.get('late_scheduled_starts_7d')} scheduled starts over "
+        f"{schedule.get('late_start_minutes')} min late"
+        + (f", {per_name} runner hours per newly complete name." if per_name else ".")
+    )
+
+
+def _cold_store_text(cold: dict[str, Any]) -> str:
+    if not cold.get("available"):
+        return "Cold store: no archive status."
+    last = cold.get("last_run") or {}
+    retained = {True: "yes", False: "no"}.get(cold.get("retained"), "not measured yet")
+    miss = cold.get("entry_miss_rate")
+    return (
+        f"Cold store: last run {last.get('outcome')} at stage {last.get('stage')}, "
+        f"{cold.get('apply_runs_28d')} apply runs seen in 28d, packs retained: {retained}, "
+        f"buy-tier entry miss rate {_pct(miss) if miss is not None else 'n/a'}."
+    )
+
+
+def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Summary info, a regression warn, and an owner-escalation warn. Never auto-fixable."""
+    today = payload.get("today") or {}
+    speed = payload.get("speed") or {}
+    memo = payload.get("memo_delivery") or {}
+    diff = ((payload.get("quality") or {}).get("differentiation") or {}).get("counts") or {}
+    gaps = today.get("gap_counts") or {}
+    top_gaps = sorted(
+        ((name, count) for name, count in gaps.items() if count), key=lambda item: -item[1]
+    )[:3]
+    newly = today.get("newly_complete")
+    dropped = today.get("dropped")
+    day_text = (
+        f"+{len(newly)} newly complete, -{len(dropped)} dropped since {today.get('prior_date')}"
+        if newly is not None and dropped is not None
+        else "first day: no day-over-day change yet"
+    )
+    per_day = speed.get("newly_complete_per_day_7d")
+    speed_text = (
+        f"7-day: {speed.get('newly_complete_7d')} newly complete, net {speed.get('net_7d')}, "
+        f"{per_day}/day over {speed.get('days_measured_7d')} measured day(s)"
+        if speed.get("days_measured_7d")
+        else "7-day speed: not measured yet"
+    )
+    accuracy = (payload.get("quality") or {}).get("accuracy") or {}
+    active = (payload.get("improvement") or {}).get("active") or {}
+    summary = (
+        f"{today.get('complete')} of {today.get('scope')} in-scope names complete "
+        f"({_pct(today.get('complete_share'))}); {day_text}. {speed_text}. Top gaps: "
+        + (", ".join(f"{name}={count}" for name, count in top_gaps) or "none")
+        + f". Memo delivery ({memo.get('window_days')}d): {memo.get('memo_not_ready')} "
+        f"not ready vs {memo.get('primary_fills')} primary fills. Differentiation: "
+        + ", ".join(f"{name}={diff.get(name, 0)}" for name in DIFFERENTIATION_FLAGS)
+        + f". Accuracy: screen FCF disagrees with filings on "
+        f"{accuracy.get('fcf_source_disagreement')} of {accuracy.get('fcf_source_evaluated')}."
+        + f" {_schedule_text(payload.get('ingest_schedule') or {})}"
+        + f" {_cold_store_text(payload.get('cold_store') or {})}"
+        + (
+            f" Improvement task {active.get('task_id')} on {active.get('target_id')} "
+            f"(round {active.get('round')})."
+            if active.get("task_id")
+            else ""
+        )
+        + " Observe-only; the improvement loop queues engineering in the apply pass. "
+        "See docs/data/complete_names.json."
+    )
+    findings = [
+        {
+            "severity": "info",
+            "category": "research",
+            "title": FINDING_TITLE,
+            "summary": summary,
+            "auto_fixable": False,
+        }
+    ]
+
+    before = today.get("complete_7d_ago")
+    complete = int(today.get("complete") or 0)
+    if before and complete < before * (1 - REGRESSION_SHARE):
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": REGRESSION_TITLE,
+                "summary": (
+                    f"Complete names fell from {before} to {complete} over 7 days. "
+                    "Top gaps: "
+                    + (", ".join(f"{name}={count}" for name, count in top_gaps) or "none")
+                    + ". Check which input store went stale before queuing work."
+                ),
+                "auto_fixable": False,
+            }
+        )
+
+    cold = payload.get("cold_store") or {}
+    if cold.get("retained") is False:
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": COLD_STORE_TITLE,
+                "summary": (
+                    f"{cold.get('pairs_rewritten_28d')} of {cold.get('pairs_compared_28d')} "
+                    "(ISO week, ticker) packs written by recent archive runs had already "
+                    f"been written by an earlier run ({cold.get('apply_runs_28d')} apply runs "
+                    "in 28 days), so packs are not kept between runs and the cold store is "
+                    "not accumulating. Packs live on the runner's disk; give them persistent "
+                    "storage before widening the stage ladder. See "
+                    "docs/ops/universe-filing-archive-pack.md."
+                ),
+                "auto_fixable": False,
+            }
+        )
+
+    escalated = (payload.get("improvement") or {}).get("escalated") or {}
+    if escalated:
+        parts = [
+            f"{target_id} ({row.get('count')} names after {row.get('rounds')} rounds)"
+            for target_id, row in sorted(escalated.items())
+        ]
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": ESCALATION_TITLE,
+                "summary": (
+                    "Engineering rounds did not move these targets: "
+                    + "; ".join(parts)
+                    + ". The loop has moved on. Owner decides: accept the gap, fund an "
+                    "input source, or ask Strategy for a rule change at the version "
+                    "review. Clear with `python -m value_investor.complete_names "
+                    "--clear-escalation <target>`."
+                ),
+                "auto_fixable": False,
+            }
+        )
+    return findings
+
+
+def _task_title(target_id: str, round_no: int) -> str:
+    return f"Data pillar: raise complete names - {TARGETS[target_id]['label']} (round {round_no})"
+
+
+def _examples_for(payload: dict[str, Any], target_id: str) -> list[str]:
+    if target_id == "memo_delivery":
+        return list((payload.get("memo_delivery") or {}).get("examples") or [])
+    if target_id == "ingest_schedule":
+        return list((payload.get("ingest_schedule") or {}).get("examples") or [])
+    if target_id in DIFFERENTIATION_FLAGS:
+        return list(
+            ((payload.get("quality") or {}).get("differentiation") or {})
+            .get("examples", {})
+            .get(target_id)
+            or []
+        )
+    return list(((payload.get("today") or {}).get("gap_examples") or {}).get(target_id) or [])
+
+
+def build_improvement_task(
+    payload: dict[str, Any],
+    target: dict[str, Any],
+    *,
+    round_no: int,
+    task_id: str,
+) -> dict[str, Any]:
+    """Engineering task row for one target. Inputs only; never a rule change."""
+    from value_investor.engineering_tasks import BLOCKED_PATHS, EngineeringTask
+
+    spec = TARGETS[target["id"]]
+    examples = _examples_for(payload, target["id"])
+    by_market: dict[str, int] = {}
+    for row in payload.get("rows") or []:
+        hit = target["id"] in row.get("gaps", []) or target["id"] in row.get(
+            "differentiation_flags", []
+        )
+        if hit:
+            by_market[row["market"]] = by_market.get(row["market"], 0) + 1
+    unit = "names"
+    if target["id"] == "ingest_schedule":
+        unit = "runs"
+        by_market = {
+            workflow: int(row.get("lost") or 0) + int(row.get("late_scheduled_starts") or 0)
+            for workflow, row in (
+                (payload.get("ingest_schedule") or {}).get("by_workflow") or {}
+            ).items()
+            if row.get("lost") or row.get("late_scheduled_starts")
+        }
+    summary = (
+        f"Data pillar improvement ({spec['kind']}): {spec['label']} on {target['count']} "
+        f"{unit} (7 days ago: {target.get('count_7d_ago')}). Existing automation has not "
+        f"reduced it. {spec['lever']} Examples: {', '.join(examples[:8]) or 'see evidence'}. "
+        f"{NO_RULE_CHANGE}"
+    )
+    task = EngineeringTask(
+        id=task_id,
+        area="coverage",
+        title=_task_title(target["id"], round_no),
+        summary=summary[:900],
+        priority="high",
+        priority_score=TASK_PRIORITY_SCORE,
+        source=TASK_SOURCE,
+        evidence={
+            "target_id": target["id"],
+            "kind": spec["kind"],
+            "count": target["count"],
+            "count_7d_ago": target.get("count_7d_ago"),
+            "round": round_no,
+            "examples": examples,
+            "by_market": dict(sorted(by_market.items(), key=lambda item: -item[1])),
+            "ingest_schedule": {
+                key: (payload.get("ingest_schedule") or {}).get(key)
+                for key in (
+                    "runs_7d",
+                    "runner_hours_7d",
+                    "lost_7d",
+                    "late_scheduled_starts_7d",
+                    "runner_hours_per_newly_complete_7d",
+                )
+            },
+            "store": str(DEFAULT_STORE_PATH),
+            "doc": f"{DOC_PATH}#data-pillar",
+            "runbook": RUNBOOK_PATH,
+            "as_of": payload.get("as_of"),
+        },
+        acceptance_criteria=[
+            "Identify the root cause for the example names and fix it within allowed_paths",
+            "Add a regression test on a constructed fixture that fails before the fix",
+            NO_RULE_CHANGE,
+            "The report states the expected change in the target count; the scoreboard "
+            f"measures it {MEASURE_DAYS} days after the task closes",
+            "No edits under blocked_paths",
+        ],
+        allowed_paths=list(dict.fromkeys(spec["paths"])),
+        blocked_paths=list(BLOCKED_PATHS),
+    )
+    return task.to_dict()
+
+
+def _next_task_id(rows: list[dict[str, Any]], day: date) -> str:
+    stamp = day.strftime("%Y%m%d")
+    prefix = f"eng-{stamp}-"
+    used = [
+        int(str(row.get("id") or "").removeprefix(prefix))
+        for row in rows
+        if str(row.get("id") or "").startswith(prefix)
+        and str(row.get("id") or "").removeprefix(prefix).isdigit()
+    ]
+    return f"{prefix}{max(used, default=0) + 1:02d}"
+
+
+def _norm_title(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "").strip().lower())
+
+
+def draft_complete_names_improvement_task(
+    *,
+    store_path: Path = DEFAULT_STORE_PATH,
+    tasks_path: Path = DEFAULT_TASKS_PATH,
+    as_of: date | None = None,
+) -> dict[str, Any]:
+    """Advance the improvement loop by one step. Writes the store and, when due, the queue.
+
+    Returns ``{"action": ..., ...}``. Actions: ``none``, ``waiting``, ``drafted``,
+    ``improved``, ``escalated``, ``cleared_escalation``.
+    """
+    payload = _read(store_path)
+    if not payload:
+        return {"action": "none", "reason": "scoreboard store missing"}
+    day = as_of or _as_date(payload.get("as_of")) or datetime.now(UTC).date()
+    counts = target_counts(
+        {
+            "gap_counts": (payload.get("today") or {}).get("gap_counts") or {},
+            "differentiation": ((payload.get("quality") or {}).get("differentiation") or {}).get(
+                "counts"
+            )
+            or {},
+            "memo_not_ready": (payload.get("memo_delivery") or {}).get("memo_not_ready"),
+            "ingest_schedule_issues": (payload.get("ingest_schedule") or {}).get("issues_7d"),
+        }
+    )
+    improvement = dict(payload.get("improvement") or {})
+    escalated = dict(improvement.get("escalated") or {})
+    log = list(improvement.get("log") or [])
+    active = dict(improvement.get("active") or {})
+    result: dict[str, Any] = {"action": "none"}
+
+    for target_id, row in list(escalated.items()):
+        at = int(row.get("count") or 0)
+        current = counts.get(target_id)
+        if current is None and target_id in _COUNT_UNAVAILABLE_TARGETS:
+            continue
+        if (current or 0) <= at * (1 - IMPROVED_SHARE):
+            escalated.pop(target_id)
+            log.append(
+                {"date": day.isoformat(), "target_id": target_id, "event": "escalation_cleared"}
+            )
+            result = {"action": "cleared_escalation", "target_id": target_id}
+
+    tasks_payload = _read(tasks_path)
+    task_rows = list(tasks_payload.get("tasks") or [])
+    next_round: tuple[str, int] | None = None
+
+    if active.get("task_id"):
+        task_row = next(
+            (row for row in task_rows if str(row.get("id")) == active["task_id"]), None
+        ) or next(
+            (
+                row
+                for row in task_rows
+                if _norm_title(row.get("title")) == _norm_title(active.get("task_title"))
+            ),
+            None,
+        )
+        status = str((task_row or {}).get("status") or ("missing" if task_row is None else "open"))
+        if status in _OPEN_STATUSES:
+            result = {"action": "waiting", "task_id": active["task_id"], "status": status}
+        else:
+            active.setdefault("closed_on", day.isoformat())
+            active["closed_status"] = status
+            closed = _as_date(active["closed_on"]) or day
+            target_id = active["target_id"]
+            now_count = counts.get(target_id)
+            if now_count is None and target_id not in _COUNT_UNAVAILABLE_TARGETS:
+                now_count = 0
+            if now_count is None:
+                result = {
+                    "action": "waiting",
+                    "task_id": active["task_id"],
+                    "status": status,
+                    "reason": "target not measured today",
+                }
+            elif (day - closed).days < MEASURE_DAYS:
+                result = {
+                    "action": "waiting",
+                    "task_id": active["task_id"],
+                    "status": status,
+                    "measure_on": (closed + timedelta(days=MEASURE_DAYS)).isoformat(),
+                }
+            elif now_count <= int(active.get("count_at_draft") or 0) * (1 - IMPROVED_SHARE):
+                log.append(
+                    {
+                        "date": day.isoformat(),
+                        "target_id": target_id,
+                        "event": "improved",
+                        "task_id": active["task_id"],
+                        "round": active.get("round"),
+                        "count_at_draft": active.get("count_at_draft"),
+                        "count_after": now_count,
+                    }
+                )
+                result = {"action": "improved", "target_id": target_id, "count": now_count}
+                active = {}
+            elif int(active.get("round") or 1) < MAX_ROUNDS:
+                log.append(
+                    {
+                        "date": day.isoformat(),
+                        "target_id": target_id,
+                        "event": "no_effect",
+                        "task_id": active["task_id"],
+                        "round": active.get("round"),
+                        "count_at_draft": active.get("count_at_draft"),
+                        "count_after": now_count,
+                    }
+                )
+                next_round = (target_id, int(active.get("round") or 1) + 1)
+                active = {}
+            else:
+                escalated[target_id] = {
+                    "on": day.isoformat(),
+                    "rounds": int(active.get("round") or 1),
+                    "count": now_count,
+                    "last_task_id": active["task_id"],
+                }
+                log.append(
+                    {
+                        "date": day.isoformat(),
+                        "target_id": target_id,
+                        "event": "escalated",
+                        "task_id": active["task_id"],
+                        "count_after": now_count,
+                    }
+                )
+                result = {"action": "escalated", "target_id": target_id, "count": now_count}
+                active = {}
+
+    concluded = result.get("action") in {"improved", "escalated"}
+    if not active and not concluded:
+        targets = {row["id"]: row for row in payload.get("targets") or []}
+        chosen: tuple[dict[str, Any], int] | None = None
+        if next_round is not None and next_round[0] in targets:
+            chosen = (targets[next_round[0]], next_round[1])
+        elif next_round is None:
+            for row in payload.get("targets") or []:
+                if row["id"] in escalated or not row.get("stalled"):
+                    continue
+                chosen = (row, 1)
+                break
+        if chosen is not None:
+            target, round_no = chosen
+            title_key = _norm_title(_task_title(target["id"], round_no))
+            existing = next(
+                (row for row in task_rows if _norm_title(row.get("title")) == title_key), None
+            )
+            if existing is not None:
+                task_id = str(existing.get("id"))
+            else:
+                task_id = _next_task_id(task_rows, day)
+                task_rows.append(
+                    build_improvement_task(payload, target, round_no=round_no, task_id=task_id)
+                )
+                task_rows.sort(key=lambda row: -float(row.get("priority_score") or 0.0))
+                write_json(
+                    Path(tasks_path),
+                    {
+                        **tasks_payload,
+                        "compiled_at": datetime.now(UTC).isoformat(),
+                        "task_count": len(task_rows),
+                        "tasks": task_rows,
+                    },
+                    compact=False,
+                )
+            active = {
+                "target_id": target["id"],
+                "round": round_no,
+                "task_id": task_id,
+                "task_title": _task_title(target["id"], round_no),
+                "drafted_on": day.isoformat(),
+                "count_at_draft": target["count"],
+            }
+            log.append(
+                {
+                    "date": day.isoformat(),
+                    "target_id": target["id"],
+                    "event": "drafted",
+                    "task_id": task_id,
+                    "round": round_no,
+                    "count_at_draft": target["count"],
+                }
+            )
+            result = {
+                "action": "drafted",
+                "target_id": target["id"],
+                "task_id": task_id,
+                "round": round_no,
+                "reused_existing": existing is not None,
+            }
+
+    payload["improvement"] = {
+        "active": active or None,
+        "escalated": escalated,
+        "log": log[-200:],
+        "rules": {
+            "one_task_at_a_time": True,
+            "stall_days": STALL_DAYS,
+            "measure_days": MEASURE_DAYS,
+            "max_rounds": MAX_ROUNDS,
+            "improved_share": IMPROVED_SHARE,
+            "min_target_count": MIN_TARGET_COUNT,
+        },
+    }
+    write_json(Path(store_path), payload, compact=False)
+    return result
+
+
+def clear_escalation(target_id: str, *, store_path: Path = DEFAULT_STORE_PATH) -> bool:
+    """Owner action: put an escalated target back in the loop."""
+    payload = _read(store_path)
+    improvement = dict(payload.get("improvement") or {})
+    escalated = dict(improvement.get("escalated") or {})
+    if target_id not in escalated:
+        return False
+    escalated.pop(target_id)
+    improvement["escalated"] = escalated
+    log = list(improvement.get("log") or [])
+    log.append(
+        {
+            "date": datetime.now(UTC).date().isoformat(),
+            "target_id": target_id,
+            "event": "escalation_cleared_by_owner",
+        }
+    )
+    improvement["log"] = log[-200:]
+    payload["improvement"] = improvement
+    write_json(Path(store_path), payload, compact=False)
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Data-pillar complete-names scoreboard")
+    parser.add_argument("--store", type=Path, default=DEFAULT_STORE_PATH)
+    parser.add_argument("--refresh", action="store_true", help="rebuild and persist the store")
+    parser.add_argument("--clear-escalation", metavar="TARGET")
+    args = parser.parse_args(argv)
+    if args.clear_escalation:
+        ok = clear_escalation(args.clear_escalation, store_path=args.store)
+        print("cleared" if ok else f"{args.clear_escalation} is not escalated")
+        return 0 if ok else 1
+    payload = run_complete_names(store_path=args.store) if args.refresh else _read(args.store)
+    for finding in ops_findings_from_complete_names(payload):
+        print(f"[{finding['severity']}] {finding['title']}: {finding['summary']}")
+    for target in payload.get("targets") or []:
+        print(
+            f"  target {target['id']} ({target['kind']}): {target['count']} "
+            f"(7d ago {target['count_7d_ago']}, stalled={target['stalled']})"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+__all__ = [
+    "COLD_STORE_TITLE",
+    "DEFAULT_STORE_PATH",
+    "ESCALATION_TITLE",
+    "INGEST_WORKFLOWS",
+    "FINDING_TITLE",
+    "REGRESSION_TITLE",
+    "STORE_FAILED_TITLE",
+    "TARGETS",
+    "build_improvement_task",
+    "clear_escalation",
+    "cold_store_stats",
+    "draft_complete_names_improvement_task",
+    "evaluate_name",
+    "fetch_ingest_workflow_runs",
+    "ingest_schedule_stats",
+    "memo_delivery",
+    "ops_findings_from_complete_names",
+    "run_complete_names",
+    "target_counts",
+]
