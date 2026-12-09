@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-09T05:33:13+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-09T14:45:32+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -804,6 +804,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L730 | **Non-gating retry for live_network tests in nightly CI** | Nightly CI keeps live IR/SEC/ASX fetch tests; a third-party outage (e.g. test_parked_source_hunter_pebb_l_aim_has_fetchable_ir on 2026-11-28 07:30 UTC) turns main red and raises an ops-monitor workflow-failure finding. Retry on network errors or move them to a separate non-gating job. | A second live_network-only nightly failure inside 30 days, or the engineering queue is idle |
 | L731 | **Split oversized modules and runbooks for agent edit safety** | research/filings.py (13.6k lines), tests/test_research_filings.py (19.4k), ops_monitor.py (6.5k) and docs/ops/ops-monitor.md (112 KB) are read piecemeal by agents and raise merge-clash risk under the two-agent cap. Split by concern with no behaviour change; keep ops-monitor.md as a short index. | Engineering queue idle with no P1/P2 work, or a merge clash traced to one of these files |
 | L737 | **Skip demo orders the practice-account cash cannot cover** | The demo mirror now stores account_cash (availableToTrade) before sending and warns 'Strategy book demo cash short' after insufficient-funds rejections. It still POSTs orders it cannot afford. A pre-send check could mark them not_mirrored/insufficient_funds without a POST and keep exits first. | If 'Strategy book demo cash short' fires again within 4 weeks after the owner tops up the practice account |
+| L743 | **Archive pack saves each finished slice** | The nightly universe filing archive commits only after the whole apply. A 30-minute kill drops bodies already fetched, and the next night starts again at the same tickers because the pack index lives only on that runner. Successive sub-30-minute runs should commit each finished slice before the next hunt. Raising the timeout does not fix a kill before the single end commit. | The next scheduled universe-filing-archive-pack run is killed at 30 minutes before the commit step |
 
 ---
 

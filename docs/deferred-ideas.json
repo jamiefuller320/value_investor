@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T05:33:13+00:00",
+  "updated_at": "2026-12-09T14:45:32+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18660,6 +18660,22 @@
           }
         ]
       }
+    },
+    {
+      "id": "L743",
+      "category": "later",
+      "section": "ops",
+      "title": "Archive pack saves each finished slice",
+      "summary": "The nightly universe filing archive commits only after the whole apply. A 30-minute kill drops bodies already fetched, and the next night starts again at the same tickers because the pack index lives only on that runner. Successive sub-30-minute runs should commit each finished slice before the next hunt. Raising the timeout does not fix a kill before the single end commit.",
+      "revisit_when": "The next scheduled universe-filing-archive-pack run is killed at 30 minutes before the commit step",
+      "tags": [
+        "archive",
+        "cold-store",
+        "timeout"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a1ed9d-a2fc-7630-9c94-3bb15663ea28",
+      "added_at": "2026-12-09T14:45:32+00:00"
     }
   ],
   "fragments": [
