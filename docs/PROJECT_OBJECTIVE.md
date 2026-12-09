@@ -204,6 +204,28 @@ than annual figures only. A fallback that makes a name decidable still counts
 toward completeness, but it is reported as a differentiation cost, so
 completeness cannot quietly be bought with coarser inputs.
 
+### Machinery variables: ingest schedule and cold store
+
+Two parts of the machinery are scored against the guiding objective as well as
+the names themselves.
+
+**The ingest schedule is a performance variable.** When, how often and how wide
+each ingest lane runs is tuned like any input gap, not fixed once and
+forgotten. It is scored on runner hours spent, runs lost (failed, cancelled or
+timed out), scheduled starts that drift more than an hour past their slot, and
+runner hours per newly complete name. Refining it may restagger, merge, move or
+resize slots. It may not reorder the P2 cascade, drop the FTSE-volume
+maintenance every admitted slice receives, touch the cold-store quiet window,
+or add a fourth equal sprint stream; those are owner rulings.
+
+**The cold store is a long-term resource.** The universe filing archive
+collects filings for every admitted name in a quiet nightly window, so a name
+that later rotates into the buy tier arrives with its filing bodies already
+held instead of waiting for a live deepen. It serves speed: its measure is the
+share of buy-tier entries that arrive without bodies (the entry miss rate),
+and whether its packs are retained and accumulate from run to run. Volume
+fetched per night is not the measure; packs kept are.
+
 ### Baseline (2026-12-09)
 
 The first scoreboard run, on that morning's committed stores. Live numbers are
@@ -226,6 +248,17 @@ in `docs/data/complete_names.json`.
   rest on annual figures only.
 - **Accuracy signal:** on 188 of the 373 library names where both figures
   exist, the screen's free cash flow disagrees with the filing figure.
+- **Ingest schedule (7 days):** 348 ingest runs used 278 runner hours; 39 were
+  lost and 104 scheduled starts fired more than an hour late (median delay
+  about 5 hours), most of them GitHub backup crons for slots an external cron
+  had already served.
+- **Cold store:** packs were not retained. The nightly archive has written packs
+  since 9 November (about 30 a run lately), but each run rewrote the same first names of
+  the week (for example `ABN.AS` and `ADYEN.AS` in AEX on 3, 5 and 7 December),
+  because packs stay on the runner's disk and are discarded with it. Since 8
+  December the archive's late GitHub starts have mostly landed outside its
+  quiet window, so it has written nothing. Buy-tier entry miss rate: 28% (146
+  of 524 entries).
 
 ### Monitoring and continuous improvement
 
@@ -236,10 +269,12 @@ remembering.
 - **Monitoring.** The complete-names scoreboard refreshes every run and
   records the day in its history: complete names, newly complete and dropped
   since the prior day, 7-day throughput, median days to complete, the gap
-  count for each input, memo delivery, differentiation and accuracy. It warns
-  when complete names fall by more than 5% in a week.
+  count for each input, memo delivery, differentiation and accuracy, plus the
+  ingest schedule and the cold store. It warns when complete names fall by
+  more than 5% in a week, and when the cold store is not retaining packs.
 - **Improvement.** Each gap is a target, ranked completeness first, then memo
-  delivery, then differentiation. When a target has not shrunk in 7 days,
+  delivery, then the ingest schedule, then differentiation. When a target has
+  not shrunk in 7 days,
   meaning existing automation is not closing it, the loop queues one
   engineering task for it with example names and the files it may touch. It
   runs one task at a time and measures the target 7 days after the task

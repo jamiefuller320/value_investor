@@ -35,9 +35,20 @@ in-flight PRs, the traffic pause and the ad-hoc spend checkpoint.
   regional pool, and decline verdicts with no evaluable interim period.
 - `memo_delivery`: primary fills against `memo_not_ready` and `memo_blocked`
   over the last 28 days.
-- `targets`: every gap with at least 3 names, ranked completeness, then memo
-  delivery, then differentiation, with the count 7 days ago and whether it is
-  stalled.
+- `ingest_schedule`: per ingest workflow over the last 7 days, from GitHub
+  Actions run history: runs, runner hours, runs lost (failed, cancelled, timed
+  out), scheduled starts more than 60 minutes after their cron slot, and the
+  median schedule delay. Totals, `issues_7d` (lost plus late) and runner hours
+  per newly complete name. Marked unavailable when the history could not be
+  fetched (no token, or a local `--refresh`).
+- `cold_store`: the archive's last run, the buy-tier entry miss rate, and pack
+  retention. Each apply run's written (ISO week unit, ticker) pairs go into a
+  ledger; a pair written again by a later run was not kept. `retained` is
+  false when at least half the compared pairs in 28 days were rewrites. Only
+  the last pack run before each ops-monitor run is seen.
+- `targets`: every target with a count of at least 3, ranked completeness,
+  then memo delivery, then the ingest schedule, then differentiation, with
+  the count 7 days ago and whether it is stalled.
 - `history`: one entry per day, kept 400 days. A rerun on the same day
   replaces that day's entry and still compares with the prior day.
 - `rows`: one row per in-scope name with its gaps and flags.
@@ -59,9 +70,10 @@ All `auto_fixable=false`.
 
 | Title | Severity | When |
 |---|---|---|
-| **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, and the active improvement task |
+| **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, ingest schedule, cold store, and the active improvement task |
 | **Data pillar complete names falling** | warn | Complete names more than 5% below 7 days ago. Check which input store went stale before queuing work |
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
+| **Data pillar cold store not retaining packs** | warn | At least half the archive packs compared in 28 days were rewrites of packs an earlier run wrote. Give packs persistent storage before widening the stage ladder |
 | **Data pillar complete names scoreboard failed** | warn | The store could not be built |
 
 ## The improvement loop
@@ -87,6 +99,26 @@ All `auto_fixable=false`.
 
 The `improvement.log` in the store records every draft, outcome and
 escalation.
+
+### The ingest schedule target
+
+`ingest_schedule` counts runs (lost plus late scheduled starts over 7 days),
+not names. Its task may edit the ingest workflows' cron slots and timeouts,
+the cron-job.org import, the euro cron sync and the cascade scheduler and
+budget, and reports runner hours per newly complete name before and after. It
+must keep the owner's P2 cascade order, FTSE-volume maintenance for every
+admitted slice, the cold-store quiet window and single archive run, and the
+no-fourth-stream rule, and re-import cron-job.org once after merge (429
+cool-off). On a day the run history was not fetched the target has no count:
+it is not ranked, an active schedule task waits rather than being measured,
+and an escalation on it is not cleared.
+
+### The cold store
+
+The cold store is not a loop target. Retention is a storage decision (where
+packs live between runs), not an input fix, so the warn finding goes to the
+owner. The entry miss rate is reported for trend; it is the outcome the cold
+store exists to lower.
 
 ## Owner actions
 
@@ -115,3 +147,6 @@ python -m value_investor.complete_names --refresh  # rebuild it from today's sto
   (the strategy book's memo is delivered on demand); memo delivery is.
 - Engineering runs spend from the ad-hoc pool through the existing
   engineering agent. The loop adds at most one task at a time.
+- The schedule measure is losses and drift, not yield per slot. Ingest stores
+  do not yet record names improved per run for every lane, so runner hours per
+  newly complete name is reported across all lanes together.
