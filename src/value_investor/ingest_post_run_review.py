@@ -13,14 +13,14 @@ not open a second backlog.
 A standing authorisation (``docs/data/ingest_review_authorisations.json``)
 accepts further admitted body-lag rememos that already ran, when each name has
 filing bodies and an allowed body-lag reason and each market stayed inside its
-own cap (weekday 3, catch-up at most 5). Until the 2026-12-08 review, a
-cross-market total of 10 is within the temporary cap and is not left for
-authorisation. A cross-market total above 10 is that kind. A mixed batch
-above that cap accepts only the names that qualify. The others stay for a
+own cap (weekday 3, catch-up at most 5). A cross-market total of 3 or fewer
+is within the cap and is not left for authorisation; a total above 3 is that
+kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review,
+N281). A mixed batch above that cap accepts only the names that qualify. The others stay for a
 person. Accepted names are recorded as already rememoed and are not asked
 again. The authorisation does not run a new memo. Thin memos without filing
 bodies, N138, a new sprint, N280, and the observe-only FTSE memo_recent gap
-stay refused. The cap of 10 does not stay raised by default.
+stay refused.
 """
 
 from __future__ import annotations
@@ -74,11 +74,9 @@ AUTHORISATION_TITLE = "Ingest review needs authorisation"
 CHECKLIST_TASK_ID = "weekday-ingest-post-run-authorise"
 DEFAULT_AUTHORISATIONS_PATH = Path("docs/data/ingest_review_authorisations.json")
 AUTHORISATION_SCOPE = "further_body_lag_within_market_cap"
-# Cross-market total for admitted body-lag rememo. Per-market execution stays
-# weekday 3 / catch-up at most 5. The 2026-12-08 strategy-book memo spend
-# review keeps this or restores 3. It does not stay raised by default.
-TEMPORARY_ADMITTED_BODY_LAG_REMEMO_CAP = 10
-TEMPORARY_ADMITTED_BODY_LAG_REMEMO_CAP_REVIEW_ON = "2026-12-08"
+# Cross-market total for admitted body-lag rememo before a pass is left for
+# authorisation. Per-market execution stays weekday 3 / catch-up at most 5.
+ADMITTED_BODY_LAG_REMEMO_CAP = DEFAULT_WEEKDAY_REMEMO_CAP
 
 STREAM_CATALOGUE = "catalogue_walker"
 STREAM_SLOT_1 = "deepen_slot_1"
@@ -183,7 +181,7 @@ def _rememo_reason_allowed(reason: str) -> bool:
 
 def _rememo_cap(payload: dict[str, Any], *, stream: str | None = None) -> int:
     if stream == "admitted_rememo":
-        return int(TEMPORARY_ADMITTED_BODY_LAG_REMEMO_CAP)
+        return int(ADMITTED_BODY_LAG_REMEMO_CAP)
     if payload.get("catchup") or payload.get("elevated_cap") or payload.get("mode") == "catchup":
         return int(DEFAULT_CATCHUP_REMEMO_CAP)
     return int(DEFAULT_WEEKDAY_REMEMO_CAP)
@@ -267,9 +265,9 @@ def _flag_notices(payload: dict[str, Any], stream: str) -> list[dict[str, str]]:
 
 
 def _admitted_within_cap_refusals(payload: dict[str, Any], stream: str) -> list[dict[str, str]]:
-    """Refusals that stay in force while the temporary cross-market cap is 10.
+    """Refusals that stay in force on an admitted total within the cross-market cap.
 
-    A total of 10 or fewer is not a widening. A market above weekday 3 /
+    A total of 3 or fewer is not a widening. A market above weekday 3 /
     catch-up 5, and a rememo with no filing bodies, are still refused. N138
     and the FTSE memo_recent gap are refused on their own notices.
     """
@@ -580,12 +578,12 @@ def _name_authorised(payload: dict[str, Any], name: str, blocked: set[str]) -> b
 def split_admitted_body_lag(payload: dict[str, Any] | None) -> tuple[list[str], list[str]] | None:
     """Covered names and the names still left, or None when this is not that batch.
 
-    The batch is an admitted rememo above the temporary cross-market cap of 10.
+    The batch is an admitted rememo above the cross-market cap of 3.
     A name is covered when its reason is body-lag, filing bodies are present,
     and its market stayed inside its own cap (weekday 3, catch-up at most 5).
     A thin memo, a reason outside body-lag, a duplicate, or a market over its
     cap stays in the left list and does not pull the covered names back out.
-    A total within the temporary cap is not a widening.
+    A total within the cap is not a widening.
     """
     if not isinstance(payload, dict):
         return None
@@ -621,7 +619,7 @@ def split_admitted_body_lag(payload: dict[str, Any] | None) -> tuple[list[str], 
 def admitted_body_lag_batch(payload: dict[str, Any] | None) -> list[str] | None:
     """Names the standing authorisation covers, or None when none do.
 
-    Admitted rememos above the temporary cross-market cap of 10. Each covered name has an
+    Admitted rememos above the cross-market cap of 3. Each covered name has an
     allowed body-lag reason and filing bodies, and its market stayed inside its
     own effective cap (at most the catch-up cap). Names that miss that bar are
     omitted here; they do not reject the names that meet it.
@@ -1095,8 +1093,7 @@ def apply_pending_safe_heals(
 
 __all__ = [
     "AUTHORISATION_SCOPE",
-    "TEMPORARY_ADMITTED_BODY_LAG_REMEMO_CAP",
-    "TEMPORARY_ADMITTED_BODY_LAG_REMEMO_CAP_REVIEW_ON",
+    "ADMITTED_BODY_LAG_REMEMO_CAP",
     "AUTHORISATION_TITLE",
     "CHECKLIST_TASK_ID",
     "DEFAULT_AUTHORISATIONS_PATH",

@@ -9,8 +9,8 @@ every card and fail-closes. The default path does not call a model and does
 not read or write ``forward_live``. ``--request-memos`` asks for missing or
 stale observe memos while this ISO week is inside the safety ceiling
 ($640, 1600 memos). On 2026-11-22 the owner lifted the practical cap because
-Composer credit is spare. A person still reviews it on 2026-11-30
-Europe/London. Above that ceiling the sampling rule still holds names back.
+Composer credit is spare. The owner kept the ceiling at the 2026-11-30
+review (decided 2026-12-09, N275). Above that ceiling the sampling rule still holds names back.
 A memo dated after the
 candidate session still does not score that session. This does not turn on
 live capital.
@@ -98,11 +98,13 @@ REGISTERED_MEMO_RAISE_MEMOS = 100
 # cap because Composer credit is spare. The code still needs a number, so this
 # is a safety ceiling: 4× the busier of the $160 observe ceiling and the
 # $124.50 weekly_ops cap. Current volume cannot reach it. Sampling applies
-# only above it. Human review stays 30 Nov 2026 (Europe/London).
+# only above it. Kept at the 30 Nov 2026 review (decided 2026-12-09, N275):
+# weekly spend ran about $420-440, inside the ceiling.
 # influences_live stays false.
 OBSERVE_CEILING_USD = 640.0
 OBSERVE_CEILING_MEMOS = 1600
 OBSERVE_CEILING_REVIEW_ON = "2026-11-30"
+OBSERVE_CEILING_KEPT_ON = "2026-12-09"
 WEEKLY_BUDGET_USD = OBSERVE_CEILING_USD
 WEEKLY_CAP_MEMOS = OBSERVE_CEILING_MEMOS
 
@@ -1448,7 +1450,7 @@ def findings_from_store(
     ceiling = (
         f"${WEEKLY_BUDGET_USD:.0f} safety ceiling "
         f"(practical cap lifted 2026-11-22 because Composer credit is spare; "
-        f"review {OBSERVE_CEILING_REVIEW_ON} Europe/London)"
+        f"kept at review {OBSERVE_CEILING_KEPT_ON})"
     )
     if sampling:
         cost_text = (
@@ -1530,7 +1532,7 @@ def main(argv: list[str] | None = None) -> int:
             "Ask for missing or stale observe memos while this ISO week is inside "
             f"the ${OBSERVE_CEILING_USD:.0f} safety ceiling "
             f"(practical cap lifted 2026-11-22 because Composer credit is spare; "
-            f"review {OBSERVE_CEILING_REVIEW_ON} Europe/London). "
+            f"kept at review {OBSERVE_CEILING_KEPT_ON}). "
             "Does not set influences_live or forward_live. "
             "A memo after the session does not score it."
         ),
