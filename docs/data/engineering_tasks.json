@@ -94,15 +94,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
-      "parked_reason": "preflight blocked PR open — pytest: ........................................................................ [ 11%]\n........................................................................ [ 22%]",
-      "parked_policy": "preflight_clash",
-      "parked_at": "2026-12-09T13:45:39.545026+00:00",
-      "parked_preflight_checks": [
-        "pytest"
-      ],
-      "parked_clash_prs": [],
-      "parked_clash_kinds": [],
+      "status": "open",
       "preflight_failures": [
         {
           "at": "2026-12-09T13:45:39.544979+00:00",
@@ -2697,6 +2689,50 @@
       "merged_at": "2026-11-25T21:24:29.656423+00:00"
     },
     {
+      "id": "eng-20261209-05",
+      "area": "ingest",
+      "title": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
+      "summary": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "PDF",
+          "UK",
+          "AEP.L",
+          "ITV.L"
+        ],
+        "plan_index": 4,
+        "narrow_scope_mode": "single",
+        "narrow_scope_reason": "topics=companies_house paths=3",
+        "narrow_parent_title": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
+        "narrow_cohesion_bypass": false,
+        "narrow_topics": [
+          "companies_house"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for PDF",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261209-03",
       "area": "ingest",
       "title": "Extend rememo eligibility beyond exact fresh_memo dedupe: admit buy-tier/overlay-stale tickers when adjusted_signal ≠ research_verdict, ingest bodies newly land",
@@ -2713,7 +2749,21 @@
         "narrow_scope_mode": "cohesion_bypass",
         "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
         "narrow_parent_title": "Extend rememo eligibility beyond exact fresh_memo dedupe: admit buy-tier/overlay-stale tickers when adjusted_signal ≠ research_verdict, ingest bodies newly land",
-        "narrow_cohesion_bypass": true
+        "narrow_cohesion_bypass": true,
+        "verify_status": "passed",
+        "verify_chain_root_id": "eng-20261209-03",
+        "verified_at": "2026-12-09T19:32:51.803002+00:00",
+        "verify_pytest": {
+          "returncode": 0,
+          "paths": [
+            "tests/test_research_filings.py",
+            "tests/test_research_ingest.py",
+            "tests/test_gap_fill_deepen.py",
+            "tests/test_ingest_improvement.py",
+            "tests/test_companies_house.py"
+          ],
+          "output_tail": "........................................................................ [  9%]\n........................................................................ [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 38%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 67%]\n........................................................................ [ 77%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n........................                                                 [100%]\n=============================== warnings summary ===============================\ntests/test_research_filings.py::test_extract_filing_document_text_ocr_applies_depth_sections\n  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n744 passed, 134 deselected, 1 warning in 169.98s (0:02:49)"
+        }
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for FCF",
@@ -2741,11 +2791,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "branch_name": "cursor/eng-20261209-03-1de3",
       "pr_number": 1558,
       "no_diff_count": 0,
-      "completed_at": "2026-12-09T15:21:42.027492+00:00"
+      "completed_at": "2026-12-09T15:21:42.027492+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1558",
+      "merged_at": "2026-12-09T19:32:51.809035+00:00"
     },
     {
       "id": "eng-20261209-04",
@@ -4911,50 +4963,6 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1330",
       "pr_number": 1330,
       "merged_at": "2026-11-08T01:19:48.285941+00:00"
-    },
-    {
-      "id": "eng-20261209-05",
-      "area": "ingest",
-      "title": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
-      "summary": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
-      "priority": "high",
-      "priority_score": 96.0,
-      "source": "post_run_review",
-      "evidence": {
-        "tickers": [
-          "PDF",
-          "UK",
-          "AEP.L",
-          "ITV.L"
-        ],
-        "plan_index": 4,
-        "narrow_scope_mode": "single",
-        "narrow_scope_reason": "topics=companies_house paths=3",
-        "narrow_parent_title": "Companies House filed-accounts PDF pipeline for UK-listed names when annual report bodies are missing (high_priority AEP.L/ITV.L suggestions)",
-        "narrow_cohesion_bypass": false,
-        "narrow_topics": [
-          "companies_house"
-        ]
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for PDF",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "open"
     },
     {
       "id": "eng-20261202-04",
@@ -22735,15 +22743,15 @@
     }
   ],
   "ingest_health": {
-    "snapshot_at": "2026-12-09T13:16:15.434470+00:00",
-    "buy_tier_count": 70,
-    "measured_tickers": 70,
+    "snapshot_at": "2026-12-09T19:29:57.282302+00:00",
+    "buy_tier_count": 67,
+    "measured_tickers": 67,
     "unmeasured_buy_tier": 0,
     "unmeasured_tickers": [],
     "zero_body_buy_tier": 0,
     "zero_body_tickers": [],
     "indexed_without_body": 10,
-    "filings_with_body": 7047
+    "filings_with_body": 6909
   },
   "traffic_control": {
     "stuck_pr_count": 0,
@@ -22813,8 +22821,8 @@
     "resumed_at": "2026-12-07T17:36:06.246321+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 2,
-    "evaluated_at": "2026-12-09T19:21:29.825892+00:00",
+    "attention_parked_count": 1,
+    "evaluated_at": "2026-12-09T19:33:20.290681+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -22826,5 +22834,18 @@
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "last_sent_at": "2026-12-09T15:22:26.399348+00:00",
     "cooldown_hours": 12.0
-  }
+  },
+  "ingest_health_before": {
+    "snapshot_at": "2026-12-09T13:16:15.434470+00:00",
+    "buy_tier_count": 70,
+    "measured_tickers": 70,
+    "unmeasured_buy_tier": 0,
+    "unmeasured_tickers": [],
+    "zero_body_buy_tier": 0,
+    "zero_body_tickers": [],
+    "indexed_without_body": 10,
+    "filings_with_body": 7047
+  },
+  "reprioritized_at": "2026-12-09T19:29:57.282644+00:00",
+  "reprioritized_after_task": "eng-20261209-03"
 }
