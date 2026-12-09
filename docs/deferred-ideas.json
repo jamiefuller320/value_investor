@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T10:57:59+00:00",
+  "updated_at": "2026-12-09T05:33:13+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -17329,7 +17329,7 @@
       "section": "research",
       "title": "Larger memo model comparison if the 12-name result is inconclusive",
       "summary": "Twelve names can only show a large quality gap. If the pre-declared rule returns inconclusive_keep, rerun the same harness on a fresh rule-v2 manifest (more names, new comparison_id) rather than switching on a thin read.",
-      "revisit_when": "docs/data/memo_model_comparison/decision.json outcome is inconclusive_keep",
+      "revisit_when": "When the second comparison (L703 shadow pairs, memo-model-comparison-l703-shadow-v1) has its pairs built (status.json state awaiting_judge): run the judge, owner calibration ratings, then decide. First comparison stayed inconclusive_keep.",
       "tags": [
         "memo",
         "model",
@@ -17341,14 +17341,14 @@
       "trigger": {
         "all": [
           {
-            "file": "docs/data/memo_model_comparison/decision.json",
-            "path": "outcome",
+            "file": "docs/data/memo_model_comparison_shadow/status.json",
+            "path": "state",
             "op": "==",
-            "value": "inconclusive_keep"
+            "value": "awaiting_judge"
           }
         ]
       },
-      "updated_at": "2026-11-29T11:04:20+00:00",
+      "updated_at": "2026-12-09T04:58:54+00:00",
       "status_note": "Owner 2026-11-29: second comparison judges 24 L703 shadow pairs (real signals, ~$45 judge), thresholds scaled (>=20 complete, challenger >=16, incumbent <=6, calibration 6). Built in PR #1501 (ftse-memo-shadow-comparison); pairs accrue from merge."
     },
     {
@@ -17979,11 +17979,11 @@
         "l694",
         "spend"
       ],
-      "status": "open",
+      "status": "done",
       "source": "James Fuller, 2026-11-17, L694 observe ceiling",
       "added_at": "2026-11-17T08:11:12+00:00",
-      "updated_at": "2026-11-22T21:10:00+00:00",
-      "status_note": "2026-11-22: practical cap lifted because Composer credit is spare. Safety ceiling is $640/week (1600 memos). Review on 2026-11-30 Europe/London stays open. influences_live stays false.",
+      "updated_at": "2026-12-09T04:58:34+00:00",
+      "status_note": "Owner 2026-12-09: kept the $640/week (1600 memo) L694 observe safety ceiling. Weekly observe spend ran $120 (w/c 16 Nov), $423 (23 Nov), $439 (30 Nov), $224 to Wed 9 Dec; the ceiling was never reached. influences_live stays false.",
       "trigger": {
         "all": [
           {
@@ -18103,7 +18103,7 @@
       "section": "learning",
       "title": "Composer sift then Grok on would-buy names",
       "summary": "Daily observe memos stay on Composer. A second Grok memo runs only for names the strategy book would buy, as an observe shadow. It does not block a live buy. Judge it on fair-cost episode percent, same as the L694 memo ranking. Blind ratings are still 0/4.",
-      "revisit_when": "After the 30 Nov 2026 L694 memo-ceiling review, and once the memo-model blind ratings exist",
+      "revisit_when": "When the L703 shadow-pair memo comparison (memo-model-comparison-l703-shadow-v1) has its 24 pairs built (status.json state awaiting_judge), then its judge and decision. Owner 2026-12-09: keep queued; grok-4.7 lost 7-1-4, grok-4.6 first comparison inconclusive.",
       "tags": [
         "memo",
         "grok",
@@ -18116,10 +18116,14 @@
       "trigger": {
         "all": [
           {
-            "on_or_after": "2026-11-30"
+            "file": "docs/data/memo_model_comparison_shadow/status.json",
+            "path": "state",
+            "op": "==",
+            "value": "awaiting_judge"
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-09T04:58:54+00:00"
     },
     {
       "id": "L728",
@@ -18273,7 +18277,7 @@
       "section": "learning",
       "title": "Strategy book idle cash in a market tracker (twin)",
       "summary": "The slot-count lab showed that idle cash is what sinks wider books under NAV/N sizing (24% cash at 60 slots, 39% at 100), and even the 20-slot book averages about 10% cash. A twin that holds idle cash in a broad tracker (and sells it to fund fills) would test whether a wider, less order-dependent book can match the 20-slot return. Twin only, fair-cost scored, never an edit to the running book.",
-      "revisit_when": "When strategy_book_sizing_lab.json picks a tracker column, or at the first strategy-book version review, whichever comes first",
+      "revisit_when": "At the first strategy-book version review (docs/data/strategy_book_version_reviews.json completed_count >= 1, Phase 2 thickness gate). Twin: slots20_tracker vs dyn5_25_tracker with marked-to-market drawdown. Sizing-lab trigger already met 2026-12-01.",
       "tags": [
         "strategy-book",
         "cash",
@@ -18286,20 +18290,14 @@
       "trigger": {
         "all": [
           {
-            "file": "docs/data/strategy_book_sizing_lab.json",
-            "path": "choice.pick",
-            "op": "in",
-            "value": [
-              "slots20_tracker",
-              "slots60_tracker",
-              "dyn5_25_tracker",
-              "dyn5_10_tracker",
-              "dyn3_25_tracker"
-            ]
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 1
           }
         ]
       },
-      "updated_at": "2026-12-01T20:39:44+00:00",
+      "updated_at": "2026-12-09T04:58:34+00:00",
       "status_note": "Trigger met 2026-12-01: sizing lab picked dyn5_25_tracker. Every eligible column was a _tracker column; the tracker added 1.5-3.7 pts/yr (dev) and 3.4-6.1 (conf) to every sizing rule, while dynamic sizing alone lost to slots20 in every half. slots20_tracker matched the pick (13.6%/9.2% vs 12.5%/9.2%) and failed only on a 0.6-pt wider random-order spread. Tracker columns took ~60% drawdowns in 2000-2012 (vs 39%, not like-for-like). Kept open for the first version review: the twin should be slots20_tracker vs dyn5_25_tracker with marked-to-market drawdown. Runbook 6g."
     },
     {
@@ -18342,7 +18340,7 @@
         "cap",
         "admitted"
       ],
-      "status": "open",
+      "status": "done",
       "source": "James Fuller 2026-12-01: temporary admitted rememo cap 10 until the 8 Dec review",
       "added_at": "2026-12-01T08:03:20+00:00",
       "trigger": {
@@ -18351,7 +18349,9 @@
             "on_or_after": "2026-12-08"
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-09T04:58:34+00:00",
+      "status_note": "Owner 2026-12-09: restored the admitted cross-market body-lag rememo cap of 3. The cap of 10 was used once (8-name pass 2026-12-01 01:36 UTC); every pass 2-9 Dec selected 3 names or fewer. Passes above 3 go back to the standing authorisation (body-lag names covered, the rest left for a person)."
     },
     {
       "id": "N282",
@@ -18632,6 +18632,34 @@
       "status": "open",
       "source": "blocked source hosts (cursor/blocked-source-hosts-5ced)",
       "added_at": "2026-12-05T17:38:56+00:00"
+    },
+    {
+      "id": "N289",
+      "category": "not_now",
+      "section": "research",
+      "title": "L694 observe memos cite refreshed sources the forward job never commits",
+      "summary": "The strategy-book forward job's memo-led ranking step (default_memo_runner -> _process_ticker -> ingest_research_sources) refreshes live sources/ folders, writes research.json from them, and the commit step drops /sources/. The committed memo can then cite filing bodies that are not in git (RRL.AX: memo read 83 files/33 bodies vs 88/40 committed). Decide whether to publish refreshed sources from that step or run observe memos on committed sources.",
+      "revisit_when": "When the L703 shadow-pair comparison reaches awaiting_judge, or sooner if a memo-quality or quote-check finding flags missing cited bodies on strategy-book names",
+      "tags": [
+        "l694",
+        "sources",
+        "memo",
+        "provenance",
+        "p1"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents deferred triage 2026-12-09 (PR #1554 root cause)",
+      "added_at": "2026-12-09T05:33:13+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/memo_model_comparison_shadow/status.json",
+            "path": "state",
+            "op": "==",
+            "value": "awaiting_judge"
+          }
+        ]
+      }
     }
   ],
   "fragments": [

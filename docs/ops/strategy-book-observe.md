@@ -327,9 +327,9 @@ at $0.40). On 2026-11-19 the owner doubled that ceiling to $160 a week
 because Composer credit is spare. The code still needs a number, so the
 safety ceiling is **$640 a week (1600 memos at $0.40)**, four times the
 busier of that $160 ceiling and the $124.50 weekly ops cap. Current volume
-cannot reach it. A person still reviews that ceiling on **30 Nov 2026
-(Europe/London)**: keep the $640 safety ceiling, lower it, or restore a
-tighter cap. Ops-monitor flags deferred trigger N275 that day.
+cannot reach it. The owner kept the $640 safety ceiling at the 30 Nov 2026
+review (decided 2026-12-09, N275 closed): weekly observe spend ran about
+$420-440 in the weeks of 23 and 30 Nov, inside the ceiling.
 `influences_live` stays false. The review does not turn on live capital.
 
 While an ISO week's estimated observe spend is inside $640, the weekday
