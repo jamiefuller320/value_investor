@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
+Track: `buy_tier_level` · updated 2026-12-09T15:21:57.196186+00:00
 
 ## Portfolio loser feedback
 
@@ -337,12 +337,6 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
 - still buy
 - research accumulate
 
-### RL — weakening / watch_review (-3.2%)
-- left buy tier (hold)
-- conviction 28% below intact floor
-- research accumulate
-- cheapness family still passes
-
 ### BMY — intact / hold_tolerate (-3.2%)
 - still buy
 - research accumulate
@@ -384,12 +378,6 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 60%
-
-### DOV — weakening / watch_review (-2.0%)
-- left buy tier (hold)
-- conviction 24% below intact floor
-- research accumulate
-- cheapness family still passes
 
 ### CAH — intact / hold_tolerate (-1.8%)
 - still strong_buy
@@ -466,15 +454,26 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
 - data_quality 0.95
 - conviction 42%
 
-### UNH — weakening / watch_review (-0.1%)
-- research verdict caution
-- conviction 30% below intact floor
-- still strong_buy
-- cheapness family still passes
-
 ### QCOM — weakening / watch_review (+0.0%)
 - research verdict caution
 - still strong_buy
+- cheapness family still passes
+
+### OTIS — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 0.90
+- conviction 46%
+
+### SNDK — weakening / watch_review (+0.0%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
+
+### KR — weakening / watch_review (+0.0%)
+- research verdict neutral
+- still buy
 - cheapness family still passes
 
 ### PYPL — weakening / watch_review (+0.1%)
@@ -711,7 +710,7 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 57%
+- conviction 66%
 
 ### UDR — intact / hold_tolerate (+4.8%)
 - still buy
@@ -774,7 +773,7 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:38.974865+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 47%
 
 ### ZTS — intact / hold_tolerate (+9.9%)
 - still buy
