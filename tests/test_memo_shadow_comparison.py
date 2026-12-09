@@ -219,3 +219,40 @@ def test_import_refuses_a_changed_rule(repo: Path) -> None:
     path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="declared rule"):
         msc.run_import(repo, now=NOW)
+
+
+def test_shadow_sources_read_head_when_the_live_folder_was_refreshed(repo: Path) -> None:
+    from value_investor.strategy_book_memo_model_shadow import shadow_sources
+
+    live = repo / "docs" / "data" / "research" / "T0" / "sources"
+    committed = mmc.snapshot_digest(live)
+    head = _git(repo, "rev-parse", "HEAD")
+
+    clean = shadow_sources(repo, live, repo / "work" / "clean")
+    assert clean["git_commit"] == head
+    assert clean["basis"] == "worktree"
+    assert clean["sha256"] == committed["sha256"]
+
+    (live / "filings" / "bodies" / "annual.txt").write_text("refreshed", encoding="utf-8")
+    (live / "filings" / "bodies" / "extra.txt").write_text("new body", encoding="utf-8")
+    dest = repo / "work" / "dirty"
+    dirty = shadow_sources(repo, live, dest)
+    assert dirty["git_commit"] == head
+    assert dirty["basis"] == "committed_head"
+    assert dirty["sha256"] == committed["sha256"]
+    assert sorted(p.name for p in (dest / "filings" / "bodies").iterdir()) == ["annual.txt"]
+    rebuilt = mmc.restore_sources(repo, dirty["git_commit"], live, repo / "work" / "rebuilt")
+    assert rebuilt is not None and rebuilt["sha256"] == dirty["sha256"]
+    assert (live / "filings" / "bodies" / "annual.txt").read_text(encoding="utf-8") == "refreshed"
+
+
+def test_shadow_sources_keep_untracked_folders_without_a_commit(repo: Path) -> None:
+    from value_investor.strategy_book_memo_model_shadow import shadow_sources
+
+    live = repo / "docs" / "data" / "research" / "NEW" / "sources" / "filings" / "bodies"
+    live.mkdir(parents=True)
+    (live / "annual.txt").write_text(BODY, encoding="utf-8")
+    out = shadow_sources(repo, live.parent.parent, repo / "work" / "new")
+    assert "git_commit" not in out
+    assert out["basis"] == "worktree_uncommitted"
+    assert out["files"] == 1

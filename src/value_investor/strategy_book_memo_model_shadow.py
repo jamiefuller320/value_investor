@@ -619,6 +619,42 @@ def _quotes(raw: str, sources_dir: Path, as_of: date) -> list[dict[str, Any]]:
     return found
 
 
+def shadow_sources(repo_root: Path, sources_dir: Path, dest: Path) -> dict[str, Any]:
+    """Copy the sources a shadow memo reads into ``dest`` and return their digest.
+
+    An earlier step in the same job (the L694 observe memo) can refresh the live
+    ``sources/`` folder, and the forward commit never publishes ``/sources/``.
+    A memo on that working tree cannot be rebuilt later, so the blind
+    comparison could never import it. When the folder differs from ``HEAD``,
+    the memo reads the copy committed at ``HEAD`` instead, so both models read
+    the same rebuildable inputs. Untracked sources keep the working copy and
+    record no commit.
+    """
+    from value_investor.memo_model_comparison import (
+        _git,
+        restore_sources,
+        snapshot_digest,
+        sources_commit,
+    )
+
+    commit = sources_commit(repo_root, sources_dir)
+    if commit:
+        shutil.copytree(sources_dir, dest)
+        return {**snapshot_digest(dest), "git_commit": commit, "basis": "worktree"}
+    head = _git(repo_root, "rev-parse", "HEAD")
+    head_sha = (
+        head.stdout.decode("ascii", "replace").strip() if head and not head.returncode else ""
+    )
+    if head_sha:
+        restored = restore_sources(repo_root, head_sha, sources_dir, dest)
+        if restored is not None and restored.get("files"):
+            return {**restored, "git_commit": head_sha, "basis": "committed_head"}
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(sources_dir, dest)
+    return {**snapshot_digest(dest), "basis": "worktree_uncommitted"}
+
+
 def default_shadow_runner(
     *,
     market: str,
@@ -638,21 +674,15 @@ def default_shadow_runner(
     )
     if not api_key:
         raise RuntimeError("CURSOR_API_KEY missing")
-    from value_investor.memo_model_comparison import snapshot_digest, sources_commit
     from value_investor.research.agent import run_initial_research_agent
     from value_investor.summary import CompanyReport
 
     work = Path(tempfile.mkdtemp(prefix="l703-shadow-"))
     try:
         dest = work / "sources"
-        if sources_dir.is_dir():
-            shutil.copytree(sources_dir, dest)
-        else:
+        if not sources_dir.is_dir():
             raise RuntimeError("sources missing")
-        inputs = snapshot_digest(dest)
-        commit = sources_commit(repo_root, sources_dir)
-        if commit:
-            inputs["git_commit"] = commit
+        inputs = shadow_sources(repo_root, sources_dir, dest)
         report = CompanyReport.from_dict(
             {
                 **screen_row,

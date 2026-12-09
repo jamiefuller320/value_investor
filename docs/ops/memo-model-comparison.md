@@ -294,7 +294,7 @@ The other checks are unchanged: rubric gain, citations not worse, hallucinations
 - both memos read the same sources digest;
 - that digest has a recorded commit, and the sources rebuild from that commit to the same digest.
 
-Memos written before 2026-11-29 have no stored text, so they are not eligible. An imported pair is final. Each pair is judged as of its own signal session.
+Memos written before 2026-11-29 have no stored text, so they are not eligible. Memos from 2026-11-29 to 2026-12-08 read a live sources folder the L694 observe memo had refreshed and the forward job never committed, so they recorded no commit and are not eligible either; from 2026-12-09 shadow memos read the sources committed at `HEAD` ([memo model shadow](strategy-book-memo-model-shadow.md)). An imported pair is final. Each pair is judged as of its own signal session.
 
 **Differences from the first comparison.**
 

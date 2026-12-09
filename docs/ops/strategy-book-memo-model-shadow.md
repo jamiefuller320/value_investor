@@ -62,8 +62,15 @@ Memos are appended to
 
 From 2026-11-29 (owner, L702) each requested memo also writes its full text
 to `docs/data/strategy_book_memo_model_shadow_memos/<market>/<ticker>/<session>/<model>.json`,
-with the digest of the sources copy it read and, when that folder was tracked
-and unchanged at the checkout, the commit (`inputs.git_commit`). The log row
+with the digest of the sources copy it read and the commit it can be rebuilt
+from (`inputs.git_commit`). The earlier L694 observe memo in the same job can
+refresh the live `sources/` folder, and the forward commit never publishes
+`/sources/`, so a copy of that refreshed folder could never be rebuilt. From
+2026-12-09, when the live folder differs from `HEAD`, both models read the copy
+committed at `HEAD` (`inputs.basis` `committed_head`; an unchanged folder is
+`worktree`). An untracked folder keeps the working copy and records no commit
+(`worktree_uncommitted`). Before this, no shadow pair from 2026-11-29 to
+2026-12-08 recorded a commit, so none could be imported. The log row
 names that file (`memo_path`). The shadow-pair memo comparison reads these
 files ([memo-model-comparison.md](memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29)).
 Memos written before that date have no stored text and cannot be judged.
