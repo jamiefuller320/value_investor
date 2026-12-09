@@ -1,0 +1,410 @@
+from __future__ import annotations
+
+import inspect
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+from value_investor import complete_names as cn
+
+DAY0 = date(2026, 12, 1)
+
+
+def _write(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _bind(ticker: str, *, overlay: bool = True, **extra) -> dict:
+    row = {
+        "ticker": ticker,
+        "signal": "buy",
+        "key_filing_bodies": True,
+        "fcf_basis_bound": True,
+        "overlay_bound": overlay,
+        "memo_recent": False,
+    }
+    row.update(extra)
+    return row
+
+
+class World:
+    """Fixture stores for one FTSE market and one library market."""
+
+    def __init__(self, root: Path, *, overlay_gaps: int = 4) -> None:
+        self.root = root
+        self.charts = root / "charts"
+        self.store = root / "complete_names.json"
+        self.tasks = root / "engineering_tasks.json"
+        _write(self.tasks, {"tasks": []})
+        self.set_overlay_gaps(overlay_gaps)
+
+    def set_overlay_gaps(self, gaps: int) -> None:
+        ftse_rows = [_bind(f"F{i}.L", in_buy_tier=True, in_strategy_book=False) for i in range(3)]
+        lib_rows = [
+            _bind(
+                f"L{i}",
+                overlay=i >= gaps,
+                market_id="sp500",
+                signal_as_of="2026-11-30T07:00:00+00:00",
+                fcf_basis_overlay=(i % 2 == 0),
+            )
+            for i in range(6)
+        ]
+        _write(
+            self.root / "ftse.json",
+            {"screen_run_at": "2026-11-30T07:00:00+00:00", "rows": ftse_rows},
+        )
+        _write(self.root / "lib.json", {"rows": lib_rows})
+        tickers = [row["ticker"] for row in ftse_rows + lib_rows]
+        decline = {
+            t: {
+                "verdict": "clear",
+                "checks": {"interim_revenue": {"evaluable": t.startswith("F")}},
+            }
+            for t in tickers
+        }
+        _write(self.root / "decline.json", {"names": decline})
+        sector = {
+            "ftse350": {
+                row["ticker"]: {"sector_verdict": "sound", "sector_basis": "own_market"}
+                for row in ftse_rows
+            },
+            "sp500": {
+                row["ticker"]: {
+                    "sector_verdict": "headwind",
+                    "sector_basis": "regional",
+                    "earnings_fallback_used": True,
+                }
+                for row in lib_rows
+            },
+        }
+        _write(self.root / "sector.json", {"names_by_market": sector})
+        dates = [(date(2026, 9, 1) + timedelta(days=i)).isoformat() for i in range(160)]
+        for t in tickers:
+            _write(self.charts / f"{t}.json", {"dates": dates})
+        if not (self.root / "book.json").exists():
+            _write(self.root / "book.json", {"episodes": [], "events": [], "counts": {}})
+
+    def run(self, day: date) -> dict:
+        return cn.run_complete_names(
+            store_path=self.store,
+            ftse_inventory_path=self.root / "ftse.json",
+            library_inventory_path=self.root / "lib.json",
+            decline_path=self.root / "decline.json",
+            sector_path=self.root / "sector.json",
+            strategy_book_path=self.root / "book.json",
+            charts_dir=self.charts,
+            as_of=day,
+        )
+
+    def loop(self, day: date) -> dict:
+        return cn.draft_complete_names_improvement_task(
+            store_path=self.store, tasks_path=self.tasks, as_of=day
+        )
+
+    def set_task_status(self, task_id: str, status: str) -> None:
+        payload = json.loads(self.tasks.read_text())
+        for row in payload["tasks"]:
+            if row["id"] == task_id:
+                row["status"] = status
+        _write(self.tasks, payload)
+
+
+def test_evaluate_name_gaps_and_flags(tmp_path: Path) -> None:
+    _write(tmp_path / "X.json", {"dates": ["2026-11-27"] * 40})
+    entry = {
+        "market": "sp500",
+        "ticker": "X",
+        "bind_row": _bind("X", overlay=False, fcf_basis_overlay=True),
+        "screen_at": "2026-11-29",
+    }
+    row = cn.evaluate_name(
+        entry,
+        decline_names={"X": {"verdict": "insufficient_data", "checks": {}}},
+        sector_by_market={"sp500": {"X": {"sector_verdict": "sound", "sector_basis": "regional"}}},
+        charts_dir=tmp_path,
+        as_of=DAY0,
+    )
+    assert row["complete"] is False
+    assert row["gaps"] == ["decline_verdict", "research_overlay"]
+    assert row["differentiation_flags"] == ["sector_regional_basis", "decline_annual_only"]
+    assert row["fcf_source_disagreement"] is True
+
+
+def test_declining_and_headwind_are_complete(tmp_path: Path) -> None:
+    _write(tmp_path / "X.json", {"dates": ["2026-11-30"] * 40})
+    row = cn.evaluate_name(
+        {"market": "sp500", "ticker": "X", "bind_row": _bind("X"), "screen_at": "2026-11-30"},
+        decline_names={"X": {"verdict": "declining", "checks": {}}},
+        sector_by_market={"sp500": {"X": {"sector_verdict": "headwind"}}},
+        charts_dir=tmp_path,
+        as_of=DAY0,
+    )
+    assert row["complete"] is True
+
+
+def test_stale_screen_and_chart_are_gaps(tmp_path: Path) -> None:
+    _write(tmp_path / "X.json", {"dates": ["2026-11-20"] * 40})
+    row = cn.evaluate_name(
+        {"market": "sp500", "ticker": "X", "bind_row": _bind("X"), "screen_at": "2026-11-10"},
+        decline_names={"X": {"verdict": "clear", "checks": {}}},
+        sector_by_market={"sp500": {"X": {"sector_verdict": "sound"}}},
+        charts_dir=tmp_path,
+        as_of=DAY0,
+    )
+    assert row["gaps"] == ["screen_row", "price_chart"]
+
+
+def test_open_position_without_bind_row_is_in_scope(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    _write(
+        tmp_path / "book.json",
+        {
+            "episodes": [
+                {
+                    "column": "primary",
+                    "status": "open",
+                    "fill_session": "2026-11-20",
+                    "market": "dax",
+                    "ticker": "SAP.DE",
+                }
+            ],
+            "events": [],
+        },
+    )
+    payload = world.run(DAY0)
+    row = next(r for r in payload["rows"] if r["key"] == "dax:SAP.DE")
+    assert "bind_inventory_row" in row["gaps"]
+    assert payload["today"]["scope"] == 10
+
+
+def test_speed_day_over_day_and_same_day_rerun(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=4)
+    first = world.run(DAY0)
+    assert first["today"]["complete"] == 5
+    assert first["today"]["newly_complete"] is None
+    assert first["speed"]["days_measured_7d"] == 0
+
+    world.set_overlay_gaps(2)
+    second = world.run(DAY0 + timedelta(days=1))
+    assert second["today"]["newly_complete"] == ["sp500:L2", "sp500:L3"]
+    assert second["today"]["dropped"] == []
+    rerun = world.run(DAY0 + timedelta(days=1))
+    assert rerun["today"]["newly_complete"] == ["sp500:L2", "sp500:L3"]
+    assert len(rerun["history"]) == 2
+    assert rerun["speed"]["newly_complete_7d"] == 2
+    # Names first seen on the bootstrap day have no known entry date.
+    assert rerun["speed"]["completions_with_known_entry_28d"] == 0
+
+    world.set_overlay_gaps(3)
+    third = world.run(DAY0 + timedelta(days=2))
+    assert third["today"]["dropped"] == ["sp500:L2"]
+    assert third["speed"]["net_7d"] == 1
+
+
+def test_memo_delivery_counts_primary_in_window() -> None:
+    book = {
+        "events": [
+            {"kind": "filled", "column": "primary", "fill_session": "2026-11-20"},
+            {
+                "kind": "memo_not_ready",
+                "column": "primary",
+                "fill_session": "2026-11-25",
+                "market": "sp500",
+                "ticker": "A",
+            },
+            {"kind": "memo_not_ready", "column": "buy_on_signal", "fill_session": "2026-11-25"},
+            {"kind": "memo_not_ready", "column": "primary", "fill_session": "2026-10-01"},
+        ]
+    }
+    memo = cn.memo_delivery(book, as_of=DAY0)
+    assert memo["primary_fills"] == 1
+    assert memo["memo_not_ready"] == 1
+    assert memo["examples"] == ["sp500:A"]
+
+
+def test_targets_rank_completeness_then_memo_then_differentiation(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    payload = world.run(DAY0)
+    kinds = [row["kind"] for row in payload["targets"]]
+    assert kinds == sorted(kinds, key=lambda kind: cn._KIND_ORDER[kind])
+    assert payload["targets"][0]["id"] == "research_overlay"
+    assert all(row["stalled"] is False for row in payload["targets"])
+
+
+def test_loop_waits_for_stall_then_drafts_one_task(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    world.run(DAY0)
+    assert world.loop(DAY0)["action"] == "none"
+
+    day7 = DAY0 + timedelta(days=7)
+    world.run(day7)
+    result = world.loop(day7)
+    assert result["action"] == "drafted"
+    assert result["target_id"] == "research_overlay"
+    task = json.loads(world.tasks.read_text())["tasks"][0]
+    assert task["id"] == result["task_id"]
+    assert task["status"] == "open"
+    assert task["source"] == cn.TASK_SOURCE
+    assert task["title"].endswith("(round 1)")
+    assert cn.NO_RULE_CHANGE in task["acceptance_criteria"]
+    assert "src/value_investor/library_decision_input_inventory.py" in task["allowed_paths"]
+    assert task["evidence"]["examples"][:2] == ["sp500:L0", "sp500:L1"]
+
+    # One task at a time: a second stalled target waits.
+    world.run(day7 + timedelta(days=1))
+    assert world.loop(day7 + timedelta(days=1))["action"] == "waiting"
+    assert len(json.loads(world.tasks.read_text())["tasks"]) == 1
+
+
+def test_loop_retries_once_then_escalates(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    world.run(DAY0)
+    day = DAY0 + timedelta(days=7)
+    world.run(day)
+    first = world.loop(day)
+    world.set_task_status(first["task_id"], "merged")
+
+    day += timedelta(days=1)
+    world.run(day)
+    assert world.loop(day)["action"] == "waiting"
+
+    day += timedelta(days=cn.MEASURE_DAYS)
+    world.run(day)
+    second = world.loop(day)
+    assert second["action"] == "drafted"
+    assert second["round"] == 2
+    world.set_task_status(second["task_id"], "cancelled")
+
+    world.run(day)
+    world.loop(day)
+    day += timedelta(days=cn.MEASURE_DAYS)
+    world.run(day)
+    third = world.loop(day)
+    assert third["action"] == "escalated"
+
+    payload = world.run(day)
+    titles = [f["title"] for f in cn.ops_findings_from_complete_names(payload)]
+    assert cn.ESCALATION_TITLE in titles
+    escalated = payload["improvement"]["escalated"]
+    assert set(escalated) == {"research_overlay"}
+
+    # The loop moves on to the next stalled target rather than respraying.
+    day += timedelta(days=1)
+    world.run(day)
+    nxt = world.loop(day)
+    assert nxt["action"] == "drafted"
+    assert nxt["target_id"] != "research_overlay"
+
+
+def test_loop_records_improvement(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=4)
+    world.run(DAY0)
+    day = DAY0 + timedelta(days=7)
+    world.run(day)
+    drafted = world.loop(day)
+    world.set_task_status(drafted["task_id"], "merged")
+    world.loop(day)
+
+    world.set_overlay_gaps(0)
+    day += timedelta(days=cn.MEASURE_DAYS)
+    world.run(day)
+    assert world.loop(day)["action"] == "improved"
+    log = json.loads(world.store.read_text())["improvement"]["log"]
+    assert log[-1]["event"] == "improved"
+    assert log[-1]["count_after"] == 0
+
+
+def test_escalation_clears_when_target_improves_and_by_owner(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    world.run(DAY0)
+    payload = json.loads(world.store.read_text())
+    payload["improvement"] = {"escalated": {"research_overlay": {"count": 40, "rounds": 2}}}
+    _write(world.store, payload)
+    assert world.loop(DAY0)["action"] == "cleared_escalation"
+
+    payload = json.loads(world.store.read_text())
+    payload["improvement"]["escalated"] = {"sector_verdict": {"count": 1, "rounds": 2}}
+    _write(world.store, payload)
+    assert cn.clear_escalation("sector_verdict", store_path=world.store) is True
+    assert cn.clear_escalation("sector_verdict", store_path=world.store) is False
+
+
+def test_regression_finding(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=0)
+    world.run(DAY0)
+    world.set_overlay_gaps(6)
+    payload = world.run(DAY0 + timedelta(days=7))
+    findings = cn.ops_findings_from_complete_names(payload)
+    assert [f["title"] for f in findings][:2] == [cn.FINDING_TITLE, cn.REGRESSION_TITLE]
+    assert all(f["auto_fixable"] is False for f in findings)
+
+
+def test_every_target_has_paths_and_lever() -> None:
+    for target_id, spec in cn.TARGETS.items():
+        assert spec["kind"] in cn._KIND_ORDER, target_id
+        assert spec["paths"] and spec["lever"], target_id
+    assert set(cn.INPUTS) <= set(cn.TARGETS)
+    assert set(cn.DIFFERENTIATION_FLAGS) <= set(cn.TARGETS)
+
+
+@pytest.mark.parametrize(
+    ("fn_name", "needle"),
+    [
+        ("collect_ops_findings", "check_complete_names"),
+        ("run_ops_monitor", "draft_complete_names_improvement_task"),
+    ],
+)
+def test_ops_monitor_wiring(fn_name: str, needle: str) -> None:
+    from value_investor import ops_monitor
+
+    assert needle in inspect.getsource(getattr(ops_monitor, fn_name))
+
+
+def test_check_runs_after_its_input_checks() -> None:
+    from value_investor.ops_monitor import collect_ops_findings
+
+    source = inspect.getsource(collect_ops_findings)
+    position = source.index("check_complete_names")
+    for upstream in (
+        "check_decision_input_inventory",
+        "check_library_decision_input_inventory",
+        "check_operating_decline_gate",
+        "check_sector_headwind_gate",
+        "check_strategy_book_observe",
+    ):
+        assert source.index(upstream) < position, upstream
+
+
+def test_store_is_committed_by_ops_monitor() -> None:
+    script = Path("scripts/gha_commit_ops_monitor.sh").read_text(encoding="utf-8")
+    assert "docs/data/complete_names.json" in script
+
+
+def test_check_complete_names_returns_findings(tmp_path: Path, monkeypatch) -> None:
+    from value_investor import ops_monitor
+
+    world = World(tmp_path)
+    original = cn.run_complete_names
+
+    def fake(**kwargs):
+        return original(
+            store_path=kwargs["store_path"],
+            ftse_inventory_path=tmp_path / "ftse.json",
+            library_inventory_path=tmp_path / "lib.json",
+            decline_path=tmp_path / "decline.json",
+            sector_path=tmp_path / "sector.json",
+            strategy_book_path=tmp_path / "book.json",
+            charts_dir=world.charts,
+            as_of=DAY0,
+            persist=kwargs.get("persist", True),
+        )
+
+    monkeypatch.setattr(cn, "run_complete_names", fake)
+    rows = ops_monitor.check_complete_names(store_path=world.store)
+    assert rows[0].title == cn.FINDING_TITLE
+    assert rows[0].auto_fixable is False
+    assert world.store.exists()

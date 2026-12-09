@@ -2049,6 +2049,51 @@ def check_decision_input_inventory(
     ]
 
 
+def check_complete_names(
+    *,
+    store_path: Path | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Data-pillar scoreboard: complete names, speed, quality, memo delivery.
+
+    Joins stores refreshed by earlier checks, so it runs after the decision-input,
+    gate and strategy-book checks. Observe-only here; the improvement loop that
+    queues engineering runs in ``run_ops_monitor``'s apply pass.
+    """
+    from value_investor.complete_names import (
+        DEFAULT_STORE_PATH,
+        STORE_FAILED_TITLE,
+        ops_findings_from_complete_names,
+        run_complete_names,
+    )
+
+    try:
+        payload = run_complete_names(
+            store_path=Path(store_path) if store_path is not None else DEFAULT_STORE_PATH,
+            persist=persist,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=False,
+        )
+        for row in ops_findings_from_complete_names(payload)
+    ]
+
+
 def check_library_decision_input_inventory(
     *,
     library_root: Path | None = None,
@@ -5937,6 +5982,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_memo_job))
     findings.extend(_guarded_check(check_memo_model_comparison))
     findings.extend(_guarded_check(check_strategy_book_observe))
+    findings.extend(_guarded_check(check_complete_names))
     findings.extend(_guarded_check(check_strategy_book_reviews))
     findings.extend(_guarded_check(check_strategy_book_demo_mirror))
     findings.extend(_guarded_check(check_strategy_book_fx_rates))
@@ -6263,6 +6309,23 @@ def run_ops_monitor(
             and finding_email_defer_reason(row, workflow_checks=workflow_checks) is None
         ]
         drafted_ids = draft_ops_engineering_tasks(draftable, tasks_path=tasks_path)
+
+        try:
+            from value_investor.complete_names import draft_complete_names_improvement_task
+
+            loop = draft_complete_names_improvement_task(tasks_path=tasks_path)
+        except Exception:  # noqa: BLE001 — the data loop must not fail ops monitor
+            logger.exception("complete-names improvement loop failed")
+            loop = {}
+        if loop.get("action") in {"drafted", "improved", "escalated", "cleared_escalation"}:
+            auto_fixes.append(
+                {
+                    "action": f"complete_names_{loop['action']}",
+                    "detail": ", ".join(f"{k}={v}" for k, v in loop.items() if k != "action"),
+                }
+            )
+            if loop.get("action") == "drafted" and loop.get("task_id"):
+                drafted_ids = list(drafted_ids) + [str(loop["task_id"])]
 
     if draft_tasks and apply_fixes:
         so_what_snapshot = apply_so_what_auto_queue(
