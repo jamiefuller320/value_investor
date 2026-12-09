@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 58 · Updated 2026-12-09T03:42:59.284778+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-09T06:53:30.454242+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.61
-Rationale: Research still weakens strong buy: exceptional on-file FCF is offset by Bernstein’s near-term NAND peak call, executive-sale press and memory-cycle scepticism without new issuer guidance.
+Rationale: Research still weakens strong buy: exceptional on-file FCF is unchanged, but an empty news batch leaves Bernstein’s near-term NAND peak call and cycle scepticism unchallenged without new issuer guidance.
 RiskTags: cyclical, competitive, customer_concentration, governance, regulatory
 
 ## Weekly updates
@@ -273,3 +273,8 @@ No new SNDK issuer filings in the batch; financials re-fetched 8 December still 
 Evening 8 December batch adds Bernstein’s NAND-price-peak-within-six-months framing and an ~11% fall, with SNDK among the most active S&P 500 names on 8 December.  
 Press ties the slide to five executives’ prior-week share sales at prices above the day’s level; generic AI-sector options pieces add no SNDK issuer news.  
 No new SNDK filings in the batch; financials re-fetched 9 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM).
+
+### 2026-12-09T06:53:30.454242+00:00
+The 06:53 UTC news batch adds no articles since the 03:42 refresh; no new SNDK issuer disclosures in that slice.  
+Financials and filings index re-fetched 9 December still show very strong free cash flow (~$11.5bn FY, ~$17.4bn TTM); latest SEC body remains the 19 November split 8-K.  
+Bernstein NAND-peak framing, executive-sale press and memory-cycle debate in the file set are unchanged.

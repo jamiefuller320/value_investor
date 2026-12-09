@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 40 · Updated 2026-12-09T03:47:55.439905+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T06:57:25.189589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.68
-Rationale: Follow-on slide and buyback-doubt headlines add cyclical noise only; ~$59bn TTM FCF with no new filings keeps research neutral on strong buy.
+Rationale: No new headlines or filings in this batch; ~$59bn TTM FCF and unchanged filing risks keep research neutral on the strong buy screen signal.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -198,3 +198,6 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
 Follow-on headlines extend 8 Dec’s slump (coverage cites an ~8.5% close) with MarketWatch scepticism on the planned buyback and mixed Dec 17 earnings-preview pieces.  
 No new filings or sourced financials in this batch.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-09T06:57:25.189589+00:00
+No material change.

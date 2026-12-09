@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 39 · Updated 2026-12-09T03:58:03.366847+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T07:09:31.549369+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Evening headlines add a ~7.3% bounce recap and a reported officer share sale but no new SEC items; furnished Q4 margin, inventory and leverage still leave research short of confirming the strong buy screen.
+Rationale: The 9 December morning news batch is empty and no new SEC items appear since the 23 November 8-K; furnished Q4 margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -193,3 +193,8 @@ No new SEC items since the 23 November 8-K; periodic reports in the set still en
 Since the afternoon refresh, evening headlines cite a ~7.3% share jump recap and a reported ~$4.92M officer share sale slated; both are commentary-only versus new fundamentals.  
 No new SEC items since the 23 November 8-K; the latest interim periodic report in the set remains the Q3 10-Q (31 July 2026).  
 Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-09T07:09:31.549369+00:00
+No material change.  
+The 9 December morning news batch returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
+Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.

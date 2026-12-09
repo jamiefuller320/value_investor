@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 40 · Updated 2026-12-09T03:24:21.888991+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T06:31:28.112239+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Post-quantum and analyst-target headlines add sentiment only; without new filings, research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
+Rationale: One third-party quantum hold headline adds sentiment only; without new filings, research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -197,4 +197,9 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 ### 2026-12-09T03:24:21.888991+00:00
 Since the 8 Dec run, headlines cite a reported ~6% encryption-overhaul rally, RBC lifting its price target to $300 ahead of Quantum Day, and Dow-leader coverage; third-party pieces also flag slower earnings growth and a rich multiple.
 No new SEC filing bodies appear beyond the 19 Nov yen-note 8-K already in the library.
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-09T06:31:28.112239+00:00
+Since the 03:24 run, one headline favours IBM over IonQ and D-Wave for long-hold quantum exposure, citing a 2029 fault-tolerant goal; it adds no filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

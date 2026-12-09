@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 39 · Updated 2026-12-09T03:10:44.843139+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T06:15:37.305866+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Wells Fargo CFO colour on ~$9bn AI revenue is supportive headline only; “fully priced” debate is neutral on filings, while unchanged Q1 FY27 ~$18.5bn revenue still modestly confirms the buy screen amid familiar risks.
+Rationale: Thin batch is partner-award and peer colour only; no new filings; unchanged Q1 FY27 ~$18.5bn revenue still modestly confirms the buy screen while valuation debate and familiar risks remain.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -193,3 +193,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 8 Dec evening pass, headlines cite CFO Mark Patterson’s ~US$9bn AI revenue outlook at Wells Fargo plus repeat rally and cybersecurity-demand pieces; Yahoo asks if the stock is fully priced near ~US$117 after the AI run.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 ~$18.5bn revenue; uncorroborated layoff, governance and competitive themes persist.
+
+### 2026-12-09T06:15:37.305866+00:00
+Since the 03:10 UTC pass, headlines add Comcast Business as Cisco’s Global Service Provider Partner of the Year and Arista peer recovery commentary; both are channel or competitive colour only.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged with Q1 FY27 revenue ~US$18.5bn per the snapshot; uncorroborated layoff and governance themes persist.

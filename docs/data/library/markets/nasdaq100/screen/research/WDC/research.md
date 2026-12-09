@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 40 · Updated 2026-12-09T03:51:43.222038+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T07:01:04.104284+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.67
-Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF plus prior Bernstein HDD order colour partly confirm buy; thin post-refresh news and peer cycle warnings leave cyclical risks unresolved.
+Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF plus Bernstein HDD orders and TrackFlex press partly confirm buy; cyclical and concentration risks stay unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -200,3 +200,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 The post-18:44 batch is thin: three Yahoo options put-contract chart pages only; no WDC-specific fundamentals in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstein HDD order themes from the prior refresh are unchanged.
+
+### 2026-12-09T07:01:04.104284+00:00
+The morning batch adds one Yahoo piece on TrackFlex Technology for UltraSMR drives, aimed at cloud and AI hyperscale density without extra rack space.
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

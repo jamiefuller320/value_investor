@@ -1,6 +1,6 @@
 # Capital Limited (CAPD.L) — Research memo
 
-_Version 5 · Updated 2026-11-18T03:13:56.333943+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-09T07:05:14.780028+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: No new disclosures since 00:07 UTC; H1 2026 interim filings still confirm momentum and covenant compliance, supporting the strong-buy screen, while investment gains and cyclicals limit full alignment.
+Rationale: Thin news adds no new RNS; H1 2026 filings still back operational momentum for the strong-buy screen, but empty screen metrics and investment-book earnings quality limit full alignment.
 RiskTags: cyclical, customer_concentration, accounting, leverage, regulatory, competitive, other
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Strong buy screen unchanged; quantitative model inputs remain unpopulated despit
 Indexed news since the 00:07 UTC refresh is empty—no new RNS or company disclosures in the batch.  
 Filing-backed picture unchanged: H1 2026 interim body, raised FY2026 guidance and H1 covenant compliance stand.  
 Strong buy screen unchanged; model metrics remain unpopulated and investment-book earnings-quality concerns persist.
+
+### 2026-12-09T07:05:14.780028+00:00
+Indexed news since 18 November is thin: a Kalkine security-update piece and a Stockopedia market report only—no new RNS or company disclosures in the batch.  
+Filing-backed picture unchanged: H1 2026 interim body, raised FY2026 guidance and H1 covenant compliance stand.  
+Strong buy screen unchanged; quantitative model inputs remain unpopulated and investment-book earnings-quality concerns persist.

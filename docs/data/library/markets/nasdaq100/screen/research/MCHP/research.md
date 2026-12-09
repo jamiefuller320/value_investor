@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 21 · Updated 2026-12-09T03:47:30.083269+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-09T06:56:58.574396+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -102,4 +102,9 @@ No material change.
 ### 2026-12-09T03:47:30.083269+00:00
 Since the 8 Dec refresh, the batch adds only a headline that Microchip’s Barclays presentation will be webcast live on 9 Dec; no new company filings.  
 Refreshed annual and quarterly files (9 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-09T06:56:58.574396+00:00
+Since the 03:47 UTC refresh, the batch only repeats a Barclays Global Technology Conference presentation notice; no new company filings.  
+Refreshed annual and quarterly files (9 Dec 06:56 UTC) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.

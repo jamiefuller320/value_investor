@@ -1,6 +1,6 @@
 # Impax Asset Management Group Plc (IPX.L) — Research memo
 
-_Version 5 · Updated 2026-11-18T03:15:44.307498+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-09T07:10:43.283414+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.76
-Rationale: On-file FY25/H1 FY26 filings still weaken the strong-buy case: lower AUM and earnings, 2.0p interim dividend, net outflows and operating cash below dividends; the screen still leans on prior-year FCF/yield.
+Confidence: 0.78
+Rationale: Indexed FY26 results weaken the strong-buy case: AUM £20.0bn after £7.8bn outflows, 6.7p dividend and lower earnings; FY operating cash covers dividends but the screen still leans on prior-year FCF/yield.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -33,3 +33,8 @@ The strong-buy screen signal is unchanged while on-file current-period fundament
 No material change: the news batch since the prior refresh is empty and indexed filings are unchanged.  
 H1 FY26 net outflows, the 2.0p interim dividend and TTM operating cash still trail FY25 dividend cover.  
 The strong-buy screen still leans on prior-year FCF/yield while current-period pack data weakens the case.
+
+### 2026-12-09T07:10:43.283414+00:00
+The refreshed pack indexes FY26 final results (25 Nov): AUM £20.0bn, £7.8bn net outflows, 6.7p total dividend and lower adjusted earnings versus FY25.  
+Since 18 Nov the news batch is mostly wrong-ticker noise and options listings; indexed Impax disclosures add the FY26 results RNS and a 3 Dec investor presentation.  
+Management cites improved performance since Jan 2026, but on-file FY26 filings still weaken the strong-buy screen’s prior-year FCF/yield tilt.

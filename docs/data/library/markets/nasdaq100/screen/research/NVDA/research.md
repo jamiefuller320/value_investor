@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 17 · Updated 2026-12-09T03:35:33.154231+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-09T07:12:25.718832+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.50
-Rationale: Filed ~$97B FCF still fits the strong-buy screen, but regulatory, governance and litigation press—and no delayed quarterly 10-Q body in the pack—continue to weaken the case.
+Rationale: Filed ~$97B FCF still supports the buy screen; JPMorgan underweight press on prolonged scrutiny and no new delayed quarterly 10-Q body in the pack continue to weaken the case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -81,3 +81,13 @@ Regulatory, governance and delayed 10-Q press themes from earlier 8 Dec coverage
 9 Dec headlines cite Asian tech weakness, Nvidia/Fed uncertainty and press that the delayed quarterly 10-Q may be filed imminently; smuggling-indictment and legal-overhang recaps dominate.
 No new SEC interim filing body in the supplied pack; filed OCF/FCF remain ~$103B/~$97B on the existing file set.
 Regulatory, governance and accounting themes are unchanged versus the 8 Dec refresh; quantitative screen signal remains strong buy.
+
+### 2026-12-09T06:44:26.281974+00:00
+Early 9 Dec pre-market press cites Fed decision day, Nvidia’s delayed 10-Q deadline and tech-led futures weakness; ARK reportedly trimmed NVDA alongside other large tech names.  
+No new SEC interim filing body after the 06:43 pull; filed OCF/FCF remain ~$103B/~$97B on the existing file set.  
+Regulatory, governance and accounting overhang unchanged versus the 03:35 refresh; quantitative screen signal remains strong buy.
+
+### 2026-12-09T07:12:25.718832+00:00
+07:12 batch adds press that JPMorgan reportedly maintains underweight NVDA, citing months of scrutiny, headline risks and recent share weakness.  
+No new SEC interim filing body after the 07:12 pull; filed OCF/FCF remain ~$103B/~$97B on the existing file set.  
+Quantitative screen signal is now buy; regulatory, governance and accounting overhang unchanged.

@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 15 · Updated 2026-12-09T03:25:58.692381+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-09T06:33:24.667659+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -75,3 +75,8 @@ Statutory vs adjusted EPS divergence warnings and Jersey governance watch items 
 No new trading statements, accounts, or RNS since the 8 Dec refresh; the post-8 Dec news batch is empty.  
 Buy screen unchanged on filing-backed FCF and yield (15 weeks, neutral timing; FCF £486m).  
 Statutory vs adjusted EPS divergence warnings and Jersey governance watch items persist.
+
+### 2026-12-09T06:33:24.667659+00:00
+No new trading statements, accounts, or RNS since the 03:25 refresh; the post-03:25 news batch is empty.  
+Buy screen unchanged on filing-backed FCF (15 weeks, neutral timing; FCF £486m).  
+EPS-basis divergence warnings and Jersey governance watch items persist.

@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 22 · Updated 2026-12-09T03:57:26.913897+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-09T07:09:01.307729+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.68
-Rationale: Research stays neutral on the buy: no new fundamentals since 8 Dec routine buybacks; filing vs screen FCF gap and leverage still weaken confirmation of the eight-week buy signal.
+Rationale: Research stays neutral on the buy: no new fundamentals in the 9 Dec batch; filing vs screen FCF gap and leverage still weaken confirmation of the eight-week buy signal.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -108,5 +108,10 @@ A third-party “output/cash flow guidance” headline is not backed by new oper
 
 ### 2026-12-09T03:57:26.913897+00:00
 News batch since the 8 Dec 18:53 UTC memo is empty; the 9 Dec source refresh adds no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
+Buy screen unchanged (8w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-09T07:09:01.307729+00:00
+News batch since the 9 Dec 03:57 UTC memo is empty; the 07:05–07:08 source refresh adds no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
 Buy screen unchanged (8w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
 No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.

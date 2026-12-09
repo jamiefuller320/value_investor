@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 52 · Updated 2026-12-09T03:09:56.399744+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-09T06:14:53.761927+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -255,3 +255,8 @@ No new primary filings since the 3 Dec 10-Q.
 9 Dec headlines add Yahoo bargain-on-earnings and Cramer buyback-versus-sell-off commentary; Barron’s tech-rally and Buffett pieces are sector-only.  
 Post-earnings cRPO/Q4 guidance and the 3 Dec 10-Q debt/Braze context are unchanged; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
 No new primary filings since the 3 Dec 10-Q; leverage and competitive themes persist.
+
+### 2026-12-09T06:14:53.761927+00:00
+The 9 Dec 06:14 news batch adds no articles since the 03:09 UTC refresh.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
+Post-earnings cRPO/Q4 guidance, 3 Dec 10-Q leverage/Braze context, and competitive AI themes are unchanged.

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "influences_live": false,
   "registration_id": "owner-strategy-book-v0",
-  "generated_at": "2026-12-09T04:09:21.478031+00:00",
-  "observe_data_commit": "9bb16c92f7871f5a981e18729b616ab9b3faf3bd",
-  "observe_generated_at": "2026-12-09T02:58:15.873200+00:00",
+  "generated_at": "2026-12-09T07:23:33.663103+00:00",
+  "observe_data_commit": "3ab3b3b533e6ee0a71993185ff3bf358fa2e9a31",
+  "observe_generated_at": "2026-12-09T06:02:38.267471+00:00",
   "observe_store": "docs/data/strategy_book_observe.json",
   "observe_error": null,
   "constants": {
@@ -122,11 +122,11 @@
   },
   "coverage": {
     "episodes": 478,
-    "with_range": 30,
-    "insufficient_data": 448,
+    "with_range": 28,
+    "insufficient_data": 450,
     "reasons": {
       "currency_sources_disagree": 11,
-      "financials_after_signal": 420,
+      "financials_after_signal": 422,
       "non_positive_normalised_earnings": 2,
       "reporting_currency_unstated": 14,
       "signal_close_missing": 1
@@ -230,8 +230,8 @@
       },
       "decline_rejected_shadow": {
         "population": "mature or closed episodes with a range",
-        "n": 11,
-        "n_with_range": 11,
+        "n": 10,
+        "n_with_range": 10,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -256,7 +256,7 @@
           {
             "id": "above_0.33",
             "rule": "margin > 0.33",
-            "n": 2,
+            "n": 1,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -265,11 +265,11 @@
         ],
         "recovery": {
           "verdict": "insufficient_data",
-          "n_closed_with_range": 11,
+          "n_closed_with_range": 10,
           "minimum_n": 12,
           "reached_mid": 4,
           "reached_low_only": 5,
-          "not_reached": 2,
+          "not_reached": 1,
           "no_closes_in_window": 0
         }
       },
@@ -455,8 +455,8 @@
       },
       "sector_rejected_shadow": {
         "population": "mature or closed episodes with a range",
-        "n": 7,
-        "n_with_range": 7,
+        "n": 6,
+        "n_with_range": 6,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -481,7 +481,7 @@
           {
             "id": "above_0.33",
             "rule": "margin > 0.33",
-            "n": 2,
+            "n": 1,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -490,11 +490,11 @@
         ],
         "recovery": {
           "verdict": "insufficient_data",
-          "n_closed_with_range": 7,
+          "n_closed_with_range": 6,
           "minimum_n": 12,
           "reached_mid": 3,
           "reached_low_only": 2,
-          "not_reached": 2,
+          "not_reached": 1,
           "no_closes_in_window": 0
         }
       }
@@ -1400,8 +1400,8 @@
       "signal_session": "2026-11-17",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.18863009435856243,
-      "matched_excess": 0.08788082071408411,
+      "fair_cost_return": 0.21954758080706688,
+      "matched_excess": 0.08815854898868244,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
@@ -2672,11 +2672,18 @@
       "entry_reference_unit": "USD",
       "price_unit": "USD",
       "major_currency": "USD",
-      "statement_currency": null,
+      "statement_currency": "USD",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "USD",
+        "sources": [
+          {
+            "source": "sec_companyfacts.annual.currency",
+            "path": "docs/data/library/markets/sp500/screen/research/IT/sources/sec_companyfacts.json",
+            "state": "file",
+            "first_filed": "2026-02-12",
+            "currency": "USD"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -3963,8 +3970,8 @@
       "signal_session": "2026-11-30",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.04018174726989093,
-      "matched_excess": 0.012534514315121294,
+      "fair_cost_return": 0.09634399375975039,
+      "matched_excess": 0.07163174501355099,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-30.",
@@ -4897,7 +4904,7 @@
       "exit_session": "2026-11-26",
       "mature": false,
       "fair_cost_return": 0.026758064516129002,
-      "matched_excess": 0.06735776086583997,
+      "matched_excess": 0.06735810672869576,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-06 is after the signal session 2026-11-10.",
@@ -5233,7 +5240,7 @@
       "exit_session": "2026-11-26",
       "mature": false,
       "fair_cost_return": 0.007877926421404672,
-      "matched_excess": 0.048477622771115635,
+      "matched_excess": 0.04847796863397143,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-06 is after the signal session 2026-11-10.",
@@ -5420,7 +5427,7 @@
       "exit_session": "2026-11-30",
       "mature": false,
       "fair_cost_return": -0.013960236886632778,
-      "matched_excess": 0.02919100344290563,
+      "matched_excess": 0.029191355796357316,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-10.",
@@ -5614,7 +5621,7 @@
       "exit_session": null,
       "mature": false,
       "fair_cost_return": 0.020564171122994523,
-      "matched_excess": 0.00944688249060936,
+      "matched_excess": 0.010918422285853763,
       "verdict": "range",
       "reason": null,
       "reason_detail": "",
@@ -5875,8 +5882,8 @@
       "signal_session": "2026-11-11",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.05553335116818264,
-      "matched_excess": 0.04441606253579748,
+      "fair_cost_return": 0.08299901908328883,
+      "matched_excess": 0.07335327024614807,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-11.",
@@ -6257,7 +6264,7 @@
       "exit_session": "2026-11-26",
       "mature": false,
       "fair_cost_return": -0.03107319223985899,
-      "matched_excess": 0.009526504109851973,
+      "matched_excess": 0.009526849972707765,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-11-15 is after the signal session 2026-11-10.",
@@ -6526,7 +6533,7 @@
       "exit_session": "2026-12-03",
       "mature": false,
       "fair_cost_return": 0.0003055152394775874,
-      "matched_excess": 0.038206756140484646,
+      "matched_excess": 0.03820711555723185,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-11-28 is after the signal session 2026-11-10.",
@@ -7577,8 +7584,8 @@
       "signal_session": "2026-11-11",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": -0.07377097108777392,
-      "matched_excess": -0.08488825972015908,
+      "fair_cost_return": -0.07817911318553078,
+      "matched_excess": -0.08782486202267153,
       "verdict": "insufficient_data",
       "reason": "reporting_currency_unstated",
       "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
@@ -7668,7 +7675,7 @@
       "exit_session": "2026-11-30",
       "mature": false,
       "fair_cost_return": 0.03496099918855584,
-      "matched_excess": 0.07811223951809423,
+      "matched_excess": 0.07811259187154593,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-11-29 is after the signal session 2026-11-10.",
@@ -8077,7 +8084,7 @@
       "exit_session": "2026-12-03",
       "mature": false,
       "fair_cost_return": -0.034413391350095295,
-      "matched_excess": 0.003487849550911762,
+      "matched_excess": 0.0034882089676589664,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-11-29 is after the signal session 2026-11-10.",
@@ -9482,7 +9489,7 @@
       "exit_session": "2026-12-03",
       "mature": false,
       "fair_cost_return": 0.0009171122994651771,
-      "matched_excess": 0.038818353200472236,
+      "matched_excess": 0.03881871261721944,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-11-25 is after the signal session 2026-11-10.",
@@ -10148,7 +10155,7 @@
       "exit_session": "2026-11-12",
       "mature": false,
       "fair_cost_return": 0.007141673931996555,
-      "matched_excess": 0.014399196991716923,
+      "matched_excess": 0.014399546815745212,
       "verdict": "insufficient_data",
       "reason": "reporting_currency_unstated",
       "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
@@ -10784,9 +10791,9 @@
       "mature": false,
       "fair_cost_return": -0.03141103202846967,
       "matched_excess": -0.020397842736799204,
-      "verdict": "range",
-      "reason": null,
-      "reason_detail": "",
+      "verdict": "insufficient_data",
+      "reason": "financials_after_signal",
+      "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 86.4,
       "entry_reference_unit": "GBX",
@@ -10805,93 +10812,25 @@
           }
         ]
       },
-      "method": "normalised_earnings",
+      "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/IPX.L/sources/financials_annual.json",
-        "financials_state": "file",
-        "fetched_at": "2026-10-13",
-        "eps_label": "Diluted EPS",
-        "years": [
-          {
-            "year": 2022,
-            "eps": 0.447,
-            "fcf": 70479000.0,
-            "shares": 133168000.0,
-            "fcf_per_share": 0.529249
-          },
-          {
-            "year": 2023,
-            "eps": 0.298,
-            "fcf": 37832000.0,
-            "shares": 131572000.0,
-            "fcf_per_share": 0.287538
-          },
-          {
-            "year": 2024,
-            "eps": 0.282,
-            "fcf": 49562000.0,
-            "shares": 129180000.0,
-            "fcf_per_share": 0.383666
-          },
-          {
-            "year": 2025,
-            "eps": 0.158,
-            "fcf": 23339000.0,
-            "shares": 128447000.0,
-            "fcf_per_share": 0.181701
-          }
-        ],
-        "share_label": "Diluted Average Shares",
-        "normalised_per_share": 0.29625,
-        "latest_per_share": 0.158,
-        "normalised_unit": "GBP",
-        "implied_trailing_pe": 5.4684,
-        "implied_trailing_pe_close": 0.864,
-        "implied_trailing_pe_eps": 0.158,
-        "implied_trailing_pe_currency": "GBP",
-        "fx": null,
-        "normalised_per_share_price_units": 29.625,
+        "financials_state": "file_after_signal",
+        "fetched_at": "2026-12-09",
+        "eps_label": null,
+        "years": [],
         "chart_path": "docs/data/charts/IPX.L.json"
       },
-      "range": {
-        "low": 296.25,
-        "mid": 444.375,
-        "high": 592.5,
-        "unit": "GBX"
-      },
-      "margin_of_safety": 0.80557,
-      "reverse_dcf": {
-        "status": "computed",
-        "growth": 0,
-        "discounts": {
-          "value_low": 0.1,
-          "value_mid": 0.08,
-          "value_high": 0.06
-        },
-        "latest_per_share": 15.8,
-        "low": 158.0,
-        "mid": 197.5,
-        "high": 263.3333,
-        "cross_check": "outside_band",
-        "implied_earnings_yield": 0.342882
-      },
-      "fcf_per_share_cross_check": {
-        "method": "fcf_per_share",
-        "normalised_per_share": 34.553869,
-        "range": {
-          "low": 345.5387,
-          "mid": 518.308,
-          "high": 691.0774
-        },
-        "cross_check": "inside_band"
-      },
+      "range": null,
+      "margin_of_safety": null,
+      "reverse_dcf": null,
+      "fcf_per_share_cross_check": null,
       "recovery": {
-        "label": "not_reached",
-        "reached_low": false,
-        "reached_mid": false,
-        "closes_used": 2
-      },
-      "entry_vs_range": "below_low"
+        "label": "no_range",
+        "reached_low": null,
+        "reached_mid": null,
+        "closes_used": 0
+      }
     },
     {
       "episode_id": "sp500:MPC:decline_rejected_shadow:2026-11-19",
@@ -14269,11 +14208,18 @@
       "entry_reference_unit": "USD",
       "price_unit": "USD",
       "major_currency": "USD",
-      "statement_currency": null,
+      "statement_currency": "USD",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "USD",
+        "sources": [
+          {
+            "source": "sec_companyfacts.annual.currency",
+            "path": "docs/data/library/markets/sp500/screen/research/IT/sources/sec_companyfacts.json",
+            "state": "file",
+            "first_filed": "2026-02-12",
+            "currency": "USD"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -14799,7 +14745,7 @@
       "exit_session": "2026-12-03",
       "mature": false,
       "fair_cost_return": 0.002282101167315147,
-      "matched_excess": 0.040183342068322206,
+      "matched_excess": 0.04018370148506941,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-10.",
@@ -15556,12 +15502,12 @@
       "market": "asx200",
       "ticker": "PXA.AX",
       "column": "draft_v0_exit",
-      "status": "open",
+      "status": "closed",
       "signal_session": "2026-11-30",
-      "exit_session": null,
+      "exit_session": "2026-12-09",
       "mature": false,
-      "fair_cost_return": 0.04018174726989093,
-      "matched_excess": 0.012534514315121294,
+      "fair_cost_return": 0.09634399375975039,
+      "matched_excess": 0.07163174501355099,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-30.",
@@ -15590,7 +15536,7 @@
       "reverse_dcf": null,
       "fcf_per_share_cross_check": null,
       "recovery": {
-        "label": "not_closed",
+        "label": "no_range",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
@@ -17004,8 +16950,8 @@
       "signal_session": "2026-11-17",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.18863009435856243,
-      "matched_excess": 0.08788082071408411,
+      "fair_cost_return": 0.21954758080706688,
+      "matched_excess": 0.08815854898868244,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
@@ -18276,11 +18222,18 @@
       "entry_reference_unit": "USD",
       "price_unit": "USD",
       "major_currency": "USD",
-      "statement_currency": null,
+      "statement_currency": "USD",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "USD",
+        "sources": [
+          {
+            "source": "sec_companyfacts.annual.currency",
+            "path": "docs/data/library/markets/sp500/screen/research/IT/sources/sec_companyfacts.json",
+            "state": "file",
+            "first_filed": "2026-02-12",
+            "currency": "USD"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -19567,8 +19520,8 @@
       "signal_session": "2026-11-30",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.04018174726989093,
-      "matched_excess": 0.012534514315121294,
+      "fair_cost_return": 0.09634399375975039,
+      "matched_excess": 0.07163174501355099,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-30.",
@@ -21011,8 +20964,8 @@
       "signal_session": "2026-11-17",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.18863009435856243,
-      "matched_excess": 0.13001091507264662,
+      "fair_cost_return": 0.21954758080706688,
+      "matched_excess": 0.16120612979574941,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
@@ -21714,8 +21667,8 @@
       "signal_session": "2026-11-17",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.07062898443291316,
-      "matched_excess": 0.012009805146997357,
+      "fair_cost_return": 0.05061415863602675,
+      "matched_excess": -0.007727292375290719,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
@@ -22283,11 +22236,18 @@
       "entry_reference_unit": "USD",
       "price_unit": "USD",
       "major_currency": "USD",
-      "statement_currency": null,
+      "statement_currency": "USD",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "USD",
+        "sources": [
+          {
+            "source": "sec_companyfacts.annual.currency",
+            "path": "docs/data/library/markets/sp500/screen/research/IT/sources/sec_companyfacts.json",
+            "state": "file",
+            "first_filed": "2026-02-12",
+            "currency": "USD"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -23477,8 +23437,8 @@
       "signal_session": "2026-11-19",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": -0.04548473282442761,
-      "matched_excess": -0.15477493393418223,
+      "fair_cost_return": -0.0607519083969465,
+      "matched_excess": -0.16878019370121133,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-19.",
@@ -23574,8 +23534,8 @@
       "signal_session": "2026-11-30",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.04018174726989093,
-      "matched_excess": 0.012534514315121294,
+      "fair_cost_return": 0.09634399375975039,
+      "matched_excess": 0.07163174501355099,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-30.",
@@ -23716,8 +23676,8 @@
       "signal_session": "2026-11-25",
       "exit_session": null,
       "mature": false,
-      "fair_cost_return": 0.20755527638190957,
-      "matched_excess": 0.13423323181146196,
+      "fair_cost_return": 0.17070435510887766,
+      "matched_excess": 0.10080539776561796,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
       "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-25.",
@@ -24594,9 +24554,9 @@
       "mature": false,
       "fair_cost_return": -0.03141103202846967,
       "matched_excess": -0.020397842736799204,
-      "verdict": "range",
-      "reason": null,
-      "reason_detail": "",
+      "verdict": "insufficient_data",
+      "reason": "financials_after_signal",
+      "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-17.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 86.4,
       "entry_reference_unit": "GBX",
@@ -24615,93 +24575,25 @@
           }
         ]
       },
-      "method": "normalised_earnings",
+      "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/IPX.L/sources/financials_annual.json",
-        "financials_state": "file",
-        "fetched_at": "2026-10-13",
-        "eps_label": "Diluted EPS",
-        "years": [
-          {
-            "year": 2022,
-            "eps": 0.447,
-            "fcf": 70479000.0,
-            "shares": 133168000.0,
-            "fcf_per_share": 0.529249
-          },
-          {
-            "year": 2023,
-            "eps": 0.298,
-            "fcf": 37832000.0,
-            "shares": 131572000.0,
-            "fcf_per_share": 0.287538
-          },
-          {
-            "year": 2024,
-            "eps": 0.282,
-            "fcf": 49562000.0,
-            "shares": 129180000.0,
-            "fcf_per_share": 0.383666
-          },
-          {
-            "year": 2025,
-            "eps": 0.158,
-            "fcf": 23339000.0,
-            "shares": 128447000.0,
-            "fcf_per_share": 0.181701
-          }
-        ],
-        "share_label": "Diluted Average Shares",
-        "normalised_per_share": 0.29625,
-        "latest_per_share": 0.158,
-        "normalised_unit": "GBP",
-        "implied_trailing_pe": 5.4684,
-        "implied_trailing_pe_close": 0.864,
-        "implied_trailing_pe_eps": 0.158,
-        "implied_trailing_pe_currency": "GBP",
-        "fx": null,
-        "normalised_per_share_price_units": 29.625,
+        "financials_state": "file_after_signal",
+        "fetched_at": "2026-12-09",
+        "eps_label": null,
+        "years": [],
         "chart_path": "docs/data/charts/IPX.L.json"
       },
-      "range": {
-        "low": 296.25,
-        "mid": 444.375,
-        "high": 592.5,
-        "unit": "GBX"
-      },
-      "margin_of_safety": 0.80557,
-      "reverse_dcf": {
-        "status": "computed",
-        "growth": 0,
-        "discounts": {
-          "value_low": 0.1,
-          "value_mid": 0.08,
-          "value_high": 0.06
-        },
-        "latest_per_share": 15.8,
-        "low": 158.0,
-        "mid": 197.5,
-        "high": 263.3333,
-        "cross_check": "outside_band",
-        "implied_earnings_yield": 0.342882
-      },
-      "fcf_per_share_cross_check": {
-        "method": "fcf_per_share",
-        "normalised_per_share": 34.553869,
-        "range": {
-          "low": 345.5387,
-          "mid": 518.308,
-          "high": 691.0774
-        },
-        "cross_check": "inside_band"
-      },
+      "range": null,
+      "margin_of_safety": null,
+      "reverse_dcf": null,
+      "fcf_per_share_cross_check": null,
       "recovery": {
-        "label": "not_reached",
-        "reached_low": false,
-        "reached_mid": false,
-        "closes_used": 2
-      },
-      "entry_vs_range": "below_low"
+        "label": "no_range",
+        "reached_low": null,
+        "reached_mid": null,
+        "closes_used": 0
+      }
     },
     {
       "episode_id": "sp500:MPC:sector_rejected_shadow:2026-11-19",

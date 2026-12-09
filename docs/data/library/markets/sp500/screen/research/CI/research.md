@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 42 · Updated 2026-12-09T03:08:56.285247+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-09T06:14:19.686871+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: No new disclosures since 8 Dec; Q3 filing-backed cheap adjusted earnings hold, while Evernorth margin, IFP exit and CMS risks still modestly weaken the strong-buy overlay.
+Rationale: No new disclosures in the 9 Dec batch; Q3 filing-backed cheap adjusted earnings hold, while Evernorth margin, IFP exit and CMS risks still modestly weaken the strong-buy overlay.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -208,4 +208,9 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchange
 ### 2026-12-09T03:08:56.285247+00:00
 No material change since the 8 Dec refresh.  
 The 9 Dec news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-09T06:14:19.686871+00:00
+No material change since the 9 Dec 03:08 refresh.  
+The 06:14 news batch is empty; no new CI-specific disclosures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.

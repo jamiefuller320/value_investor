@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 49 · Updated 2026-12-09T03:09:17.596014+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-09T06:14:33.715584+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: A syndicated small executive purchase adds no verified disclosure; unchanged Q3 EPS $8.25 and ~$3.5bn TTM FCF modestly confirm the strong-buy screen; filing risks unchanged.
+Rationale: No new verified disclosure since the last refresh; unchanged Q3 EPS $8.25 and ~$3.2bn TTM FCF modestly support the strong-buy screen; filing risk themes are unchanged.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -245,3 +245,8 @@ Prior truck-cycle, data-centre and filing risk tags are unchanged.
 The 03:09 UTC news batch adds one Quantisnow headline on a small reported executive open-market purchase since the 08 Dec 18:00 UTC refresh.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.  
 No new verified filing disclosure; prior truck-cycle, data-centre and filing risk tags are unchanged.
+
+### 2026-12-09T06:14:33.715584+00:00
+The 06:14 UTC news batch adds no articles since the 03:09 UTC refresh.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
+Prior executive-purchase, truck-cycle, data-centre and filing risk themes are unchanged.

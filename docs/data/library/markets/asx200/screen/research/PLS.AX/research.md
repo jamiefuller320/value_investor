@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 39 · Updated 2026-12-09T03:39:01.761098+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T06:48:14.020283+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Two price-commentary headlines since 8 Dec add no verified operating disclosure; buy screen persists with zero families passing and unverified TTM FCF—cyclical lithium, leverage and offtake risks still weaken the case.
+Rationale: One Kalkine Pilgangoora/net-cash headline since 03:39 UTC adds no verified operating disclosure; buy screen persists with zero families passing and unverified TTM FCF—cyclical lithium, leverage and offtake risks still weaken the case.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -191,4 +191,9 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 ### 2026-12-09T03:39:01.761098+00:00
 Two incremental headlines since 8 Dec (Market Index ChartWatch, TheBull on relief rally fading); no verified operating disclosure in the pack.  
 Filing index unchanged on 9 Dec re-fetch (31 items); latest operating materials remain the 28 Oct FY27 Sep-quarter activities presentation.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-09T06:48:14.020283+00:00
+One incremental Kalkine headline on Pilgangoora and net cash; no verified operating disclosure in the pack.  
+Filing index unchanged on 9 Dec re-fetch at 06:47 UTC (31 items); latest operating materials remain the 28 Oct FY27 Sep-quarter activities presentation.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

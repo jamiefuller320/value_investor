@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 30 · Updated 2026-12-09T03:30:38.095914+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-09T06:38:30.041796+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: No new disclosure since 8 Dec; statutory FCF and cheapness support Strong Buy, but missing indexed Q3 RNS and narrowed £700–750m guidance with broker Holds temper conviction.
+Rationale: No new disclosure since 9 Dec refresh; statutory FCF and cheapness support Strong Buy, but absent indexed Q3 RNS and narrowed £700–750m guidance with broker Holds temper conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -149,4 +149,9 @@ Strong Buy screen (5 weeks; neutral timing); FCF definition/basis overlay unchan
 ### 2026-12-09T03:30:38.095914+00:00
 No material change since the 8 Dec 18:24 UTC refresh.  
 News batch since then returned no articles; filings index refresh (03:30 UTC, 9 Dec) adds nothing—still no indexed Q3 trading RNS.  
+Strong Buy screen (5 weeks; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-09T06:38:30.041796+00:00
+No material change since the 9 Dec 03:30 UTC refresh.  
+News batch since then returned no articles; filings index refresh (06:38 UTC) adds nothing—still no indexed Q3 trading RNS.  
 Strong Buy screen (5 weeks; neutral timing); FCF definition/basis overlay unchanged.

@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 45 · Updated 2026-12-09T03:39:29.226080+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-09T06:49:15.010870+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Simply Wall St (9 Dec) recaps mixed H1 and valuation doubts without new metrics; research still weakens the buy on cash-flow pressure, Tencent reliance, and unverified screen TTM FCF.
+Rationale: The empty 06:48 batch leaves the 9 Dec mixed-H1 narrative unchanged; research still weakens the buy on cash-flow pressure, Tencent reliance, and unverified screen TTM FCF.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -225,3 +225,8 @@ Yahoo `quarterly_cashflow` is still empty after the 18:33 financials pull, so sc
 The 9 Dec batch adds a Simply Wall St headline on mixed half-year results and valuation questions; detail is not in the pack.  
 Filings index unchanged on re-fetch; no new filing bodies.  
 Yahoo `quarterly_cashflow` remains empty after the 9 Dec financials pull, so screen TTM FCF is still unverified.
+
+### 2026-12-09T06:49:15.010870+00:00
+No new articles in the 06:48 incremental batch since the 03:39 refresh.  
+Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty after the 06:48 financials pull, so screen TTM FCF is still unverified.  
+The 9 Dec Simply Wall St mixed half-year and valuation headline remains the latest substantive flow.
