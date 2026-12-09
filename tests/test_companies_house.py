@@ -13,6 +13,7 @@ from value_investor.research.companies_house import (
     DEFAULT_MAX_ACCOUNTS,
     MIME_PDF,
     MIME_XHTML,
+    _ch_document_downloads_with_pdf_fallback,
     _splice_ch_deepen_note_sections,
     _StripAuthOnRedirect,
     ch_document_id_from_metadata_url,
@@ -21,6 +22,8 @@ from value_investor.research.companies_house import (
     fetch_companies_house_filing_body,
     fetch_document_bytes,
     fetch_filings_companies_house,
+    fetch_uk_listed_ch_filed_accounts_pdf_body,
+    is_uk_listed_ticker,
     load_company_number_map,
     register_enhanced_ch_body_fetch,
     resolve_company_number,
@@ -587,6 +590,116 @@ def test_register_enhanced_ch_body_fetch_replaces_filings_hook():
 
     register_enhanced_ch_body_fetch()
     assert getattr(filings_mod._fetch_companies_house_body, "_ch_deepened", False) is True
+
+
+def test_is_uk_listed_ticker():
+    assert is_uk_listed_ticker("AEP.L") is True
+    assert is_uk_listed_ticker("ITV.L") is True
+    assert is_uk_listed_ticker("AZN") is False
+
+
+def test_ch_document_downloads_with_pdf_fallback_when_iter_empty(monkeypatch):
+    """eng-20261209-05: PDF-only CH accounts must download when iter_ch returns nothing."""
+    meta_url = "https://document-api.company-information.service.gov.uk/document/aep-pdf"
+    meta = {
+        "links": {"document": "/document/aep-pdf/content"},
+        "resources": {MIME_PDF: {"content_length": 4_500_000}},
+    }
+    calls: list[str] = []
+
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.iter_ch_document_downloads",
+        lambda *args, **kwargs: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.fetch_document_metadata",
+        lambda *args, **kwargs: meta,
+    )
+
+    def fake_fetch_bytes(url, *, api_key, prefer=None, metadata=None):
+        calls.append(str(prefer))
+        return (b"%PDF-1.4 image-only plantation accounts", MIME_PDF)
+
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.fetch_document_bytes",
+        fake_fetch_bytes,
+    )
+    downloads = _ch_document_downloads_with_pdf_fallback(meta_url, api_key="test-key")
+    assert len(downloads) == 1
+    assert downloads[0][1] == MIME_PDF
+    assert MIME_PDF in calls
+
+
+def test_aep_l_ch_filed_accounts_pdf_pipeline_image_only(monkeypatch):
+    """eng-20261209-05: AEP.L-style PDF-only group accounts supply statutory note depth."""
+    monkeypatch.setenv("COMPANIES_HOUSE_API_KEY", "test-key")
+    ch_row = {
+        "id": "ch_01884630_MzUyODQ4NTgzM2FkaXF6a2N4",
+        "source": "companies_house",
+        "company_number": "01884630",
+        "period": "annual",
+        "document_metadata_url": (
+            "https://document-api.company-information.service.gov.uk/document/aep-fy2025"
+        ),
+    }
+    shallow = "Anglo-Eastern Plantations strategic report cover contents " * 8
+    deep_ocr = (
+        shallow
+        + " NOTES TO THE CONSOLIDATED FINANCIAL STATEMENTS "
+        + "Net cash generated from operating activities £83.6 million "
+        + "Borrowings covenant going concern plantation segment revenue "
+        + ("pension deficit free cash flow dividend " * 40)
+    )
+
+    def fake_list(**kwargs):
+        return [ch_row]
+
+    def fake_downloads(*_args, **_kwargs):
+        return [(b"%PDF-1.4", MIME_PDF)]
+
+    def fake_extract(_raw, _content_type):
+        return shallow
+
+    def fake_ocr(_raw, *, max_pages=None):
+        if max_pages is not None and max_pages >= CH_DEEPEN_OCR_MAX_PAGES:
+            return deep_ocr
+        return shallow
+
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.fetch_filings_companies_house",
+        fake_list,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.companies_house._ch_document_downloads_with_pdf_fallback",
+        fake_downloads,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings._extract_filing_document_text",
+        fake_extract,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings._ocr_pdf_text",
+        fake_ocr,
+    )
+
+    result = fetch_uk_listed_ch_filed_accounts_pdf_body(
+        ticker="AEP.L",
+        company_name="AEP Plantations Plc",
+    )
+    assert result.get("skipped") is False
+    assert result["body"] is not None
+    assert "CONSOLIDATED FINANCIAL STATEMENTS" in result["body"]
+    assert "83.6 million" in result["body"]
+    assert result["filing_id"] == ch_row["id"]
+
+
+def test_fetch_uk_listed_ch_filed_accounts_skips_non_uk():
+    result = fetch_uk_listed_ch_filed_accounts_pdf_body(
+        ticker="IFX.DE",
+        company_name="Infineon",
+    )
+    assert result["skipped"] is True
+    assert result["note"] == "not_uk_listed"
 
 
 _ITV_IXBRL_FIXTURE_HTML = (
