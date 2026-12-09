@@ -4,6 +4,17 @@ Short ops pointer for spend under the two-pillar plan. Cascade mechanics stay in
 [`market-sharded-learning.md`](market-sharded-learning.md); cold-store writers in
 [`universe-filing-archive-pack.md`](universe-filing-archive-pack.md).
 
+## Guiding objective
+
+The Data pillar produces **complete, usable names** for the strategy: names in
+scope with every input the strategy book checks present, correct and decidable
+on the decision date. Supporting goals are speed (complete names per day) and
+quality (accuracy, and differentiation between similar names). The definition,
+metrics and 2026-12-09 baseline are in
+[`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md#data-pillar). P1 below decides
+which names are completed first; P2 widens the pool of names that can become
+complete.
+
 ## P1 — Investment-demanded absolute availability
 
 Close real bind gaps on names Investment uses, in **serve order** (owner, 2026-11-28: strategy book first). The ingest hunter (`ingest_hunt.build_priority_names`) and holdings-first rememo follow ranks 1 and 3:
