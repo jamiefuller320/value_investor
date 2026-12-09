@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 19 · Updated 2026-12-09T07:12:25.718832+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-09T07:49:18.463440+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.50
-Rationale: Filed ~$97B FCF still supports the buy screen; JPMorgan underweight press on prolonged scrutiny and no new delayed quarterly 10-Q body in the pack continue to weaken the case.
+Rationale: Filed ~$97B FCF still fits the buy screen, but the missing Oct-quarter 10-Q body and sustained regulatory, governance and accounting overhang weaken the case versus the signal.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -91,3 +91,8 @@ Regulatory, governance and accounting overhang unchanged versus the 03:35 refres
 07:12 batch adds press that JPMorgan reportedly maintains underweight NVDA, citing months of scrutiny, headline risks and recent share weakness.  
 No new SEC interim filing body after the 07:12 pull; filed OCF/FCF remain ~$103B/~$97B on the existing file set.  
 Quantitative screen signal is now buy; regulatory, governance and accounting overhang unchanged.
+
+### 2026-12-09T07:49:18.463440+00:00
+Since 07:12, the news pull is Gene Munster commentary on an Apple-style valuation and 2028 demand worries—no new regulatory or filing headlines in that batch.
+The 07:48 EDGAR pack adds an 8-K body (22 Nov) reinstating Jensen Huang as president and CEO; there is still no Oct-quarter 10-Q body in the supplied set.
+Filed OCF/FCF remain ~$103B/~$97B; regulatory, governance and accounting overhang is unchanged versus the prior refresh.
