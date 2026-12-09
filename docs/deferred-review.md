@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-09T21:38:47+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-09T21:55:19+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -651,7 +651,6 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L741 | **Row-level carry-forward for overlapping quarterly periods** | The quarterly merge keeps older periods but an overlapping period takes the new row wholesale, so a row Yahoo drops from a still-returned quarter is lost. Annual carry-forward now covers every row; quarterly was left out because Yahoo legitimately rolls quarters. Add the same per-row carry (with provenance) for overlapping quarterly periods if drops show up there. | Operating-decline gate interim revenue coverage or quarterly_income readers lose a field on a still-returned quarter for a holding or buy-tier name |
 | L742 | **Fetch relay for IR hosts that block cloud IPs** | Some IR hosts (www.emarketstorage.it, KPN's q4cdn tenant, ir.kpn.com) refuse every datacenter IP, so GitHub runners cannot fetch them at all. A small relay from a non-datacenter IP (or a manual upload path) would recover those bodies; today ingest skips them via docs/data/source_host_health.json and relies on alternative sources. | A host in source_host_health.json stays blocked for 90+ days on a holding or buy-tier name that has no alternative source (ESEF/XBRL, Companies House, SEC) |
 | L744 | **Checked-defect accuracy audit for complete names** | Sample complete names and check each input against its source to count real defects, so the Data pillar's accuracy goal gets an automatic improvement target. Today the scoreboard only reports cross-source signals (screen vs filing FCF disagreement on 188 of 373 library names), which say two sources differ, not which is wrong. | The complete-names improvement loop has closed or escalated the completeness targets, or the owner asks for an accuracy target |
-| L747 | **Companies House search returns a match even when nothing scores** | search_company_number returns the top hit when every candidate scores <= 0 (both branches of its last line are ranked[0][1]), and resolve_company_number caches it into the committed map. Production UK paths are gated to uk_rns and the map holds only .L tickers today, but a renamed or delisted UK issuer could be bound to the wrong company's accounts. | A wrong Companies House number is found in docs/data/companies_house_numbers.json, or a non-uk_rns path starts calling fetch_filings_companies_house |
 
 ### Ops / reliability
 
