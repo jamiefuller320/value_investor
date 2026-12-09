@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-08T07:33:45.782224+00:00
+Track: `buy_tier_level` · updated 2026-12-09T00:42:31.816806+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 31 (19% count, 18% NAV)
+- Losers: **6** / 30 (20% count, 18% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -99,7 +99,7 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:45.782224+00:00
 - still buy
 - cheapness family still passes
 
-### CQR.AX — intact / hold_tolerate (+0.5%)
+### CQR.AX — intact / hold_tolerate (+0.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -193,13 +193,6 @@ Track: `buy_tier_level` · updated 2026-12-08T07:33:45.782224+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 52%
-
-### RDX.AX — weakening / watch_review (+16.1%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 28% below intact floor
-- cheapness family still passes
-- data_quality 0.95
 
 ### CYL.AX — intact / hold_tolerate (+31.8%)
 - still buy

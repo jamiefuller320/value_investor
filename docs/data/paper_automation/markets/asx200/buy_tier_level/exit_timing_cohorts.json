@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-12-08T07:33:45.774274+00:00",
+  "updated_at": "2026-12-09T00:42:31.808830+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level:RRL.AX:2026-09-09T15:13:27.078661+10:00",
@@ -3798,6 +3798,14 @@
           "unrealized_pct": 0.0649,
           "peak_unrealized_pct": 0.0888,
           "trough_unrealized_pct": 0.0515
+        },
+        {
+          "scored_at": "2026-12-09T11:42:31.360811+11:00",
+          "days_after": 28,
+          "price": 11.99,
+          "unrealized_pct": -0.1034,
+          "peak_unrealized_pct": 0.0888,
+          "trough_unrealized_pct": -0.1191
         }
       ],
       "peak_unrealized_pct": 0.0888,
@@ -4742,7 +4750,7 @@
       "ticker": "RDX.AX",
       "name": "Redox Limited",
       "started_at": "2026-11-22T18:15:46.095055+11:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -4785,9 +4793,9 @@
       "peak_unrealized_pct": 0.1608,
       "trough_unrealized_pct": 0.0643,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-09T11:42:31.360811+11:00",
+      "linked_sell_trade_id": "0a744caa-abba-4991-9fd8-22a6e330860a"
     },
     {
       "episode_id": "buy_tier_level:CLW.AX:2026-11-26T18:35:39.992658+11:00",
@@ -8218,7 +8226,57 @@
       },
       "verdict": null,
       "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-09T11:42:31.360811+11:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-09T11:42:31.360811+11:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "RDX.AX",
+          "price": 3.61,
+          "shares": 10.635397,
+          "gross": 38.39,
+          "cost": 0.07,
+          "avg_cost_at_exit": 3.11,
+          "realized_pct": 0.1608,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.1608
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "CQR.AX",
+          "price": 4.13,
+          "shares": 4.30449,
+          "gross": 17.78,
+          "cost": 0.03
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "RDX.AX": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "CQR.AX": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-12-08T18:33:45.627315+11:00"
+  "hypothesis_outcome_link_updated_at": "2026-12-09T11:42:31.360811+11:00"
 }
