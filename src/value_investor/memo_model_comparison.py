@@ -92,6 +92,9 @@ AMENDMENT_DOC = "docs/ops/memo-model-comparison.md#amendment-rule-v2-2026-11-10"
 JUDGE_MODEL = "gpt-5.6-luna"
 JUDGE_ORDERS = ("AB", "BA")
 JUDGE_MAX_ATTEMPTS = 2
+# An empty reply is a transport failure, not a judgement: it earns one extra call
+# per order beyond JUDGE_MAX_ATTEMPTS (amendment 2026-12-09).
+JUDGE_EMPTY_REPLY_RETRIES = 1
 # 12 pairs x 2 orders x $0.94 = $22.56 estimated, capped here.
 JUDGE_BUDGET_CAP_USD = 28.0
 JUDGE_QUOTES_PER_SCORE = 1
@@ -1411,27 +1414,112 @@ def missing_closers(text: str) -> str | None:
     return "".join(reversed(stack))
 
 
+MAX_SWAPPED_CLOSERS = 2
+
+
+def swap_mismatched_closers(
+    text: str, *, drop: bool = False
+) -> tuple[str, list[dict[str, Any]]] | None:
+    """Fix each closer that does not match its open bracket.
+
+    Judges sometimes write ``]`` where ``}`` belongs (swap), or an extra closer
+    (``drop``: the stray is removed and the open bracket stays open). Returns the
+    corrected text and the changes (``at``, ``found``, ``used``; ``used`` is empty
+    when dropped), or None when nothing mismatches, a closer has nothing open, or
+    more than ``MAX_SWAPPED_CLOSERS`` would change.
+    """
+    stack: list[str] = []
+    out: list[str] = []
+    swaps: list[dict[str, Any]] = []
+    in_string = escaped = False
+    for index, ch in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        elif ch == '"':
+            in_string = True
+        elif ch in _CLOSER:
+            stack.append(_CLOSER[ch])
+        elif ch in "}]":
+            if not stack:
+                return None
+            if stack[-1] != ch:
+                if drop:
+                    swaps.append({"at": index, "found": ch, "used": ""})
+                    continue
+                swaps.append({"at": index, "found": ch, "used": stack[-1]})
+                ch = stack[-1]
+            stack.pop()
+        out.append(ch)
+    if not swaps or len(swaps) > MAX_SWAPPED_CLOSERS:
+        return None
+    return "".join(out), swaps
+
+
+def _decode_with_closers(text: str) -> tuple[Any, str] | None:
+    decoder = json.JSONDecoder()
+    try:
+        payload, _end = decoder.raw_decode(text)
+        return payload, ""
+    except json.JSONDecodeError as exc:
+        if exc.pos < len(text.rstrip()):
+            return None
+    closers = missing_closers(text)
+    if not closers:
+        return None
+    try:
+        payload, _end = decoder.raw_decode(text + closers)
+    except json.JSONDecodeError:
+        return None
+    return payload, closers
+
+
 def _decode_judge_json(body: str) -> tuple[Any, dict[str, Any] | None]:
-    """Decode ``body``; repair only a reply cut off before its final closers.
+    """Decode ``body``; repair only bracket slips, never content.
 
     Judges sometimes drop the last ``}``. When decoding fails at the very end of
     the text and the bracket stack is open outside any string, the matching
-    closers are appended and decoding is tried once more. Errors before the end
-    of the text are never repaired.
+    closers are appended and decoding is tried once more. A failure earlier in
+    the text is repaired only when a closer does not match its open bracket:
+    the stray is swapped for the right closer, or dropped (at most
+    ``MAX_SWAPPED_CLOSERS``), and the end-of-text repair may then apply. A
+    mid-text repair is kept only when its result passes the judge schema (swap
+    tried first). Other errors are never repaired.
     """
     decoder = json.JSONDecoder()
     try:
         payload, _end = decoder.raw_decode(body)
         return payload, None
     except json.JSONDecodeError as exc:
-        closers = missing_closers(body) if exc.pos >= len(body.rstrip()) else None
-        if not closers:
-            raise
-        try:
-            payload, _end = decoder.raw_decode(body + closers)
-        except json.JSONDecodeError:
-            raise exc from None
-        return payload, {"appended": closers, "original_error": str(exc)}
+        original = exc
+    if original.pos >= len(body.rstrip()):
+        found = _decode_with_closers(body)
+        if found is None:
+            raise original
+        return found[0], {"appended": found[1], "original_error": str(original)}
+    for drop in (False, True):
+        fixed = swap_mismatched_closers(body, drop=drop)
+        if fixed is None:
+            continue
+        found = _decode_with_closers(fixed[0])
+        if found is None:
+            continue
+        repair = {
+            "appended": found[1],
+            "dropped" if drop else "swapped": fixed[1],
+            "original_error": str(original),
+        }
+        payload = found[0]
+        if isinstance(payload, dict):
+            trial = json.loads(json.dumps(payload))
+            _relocate_judge_keys(trial)
+            if not _judge_schema_problems(trial):
+                return payload, repair
+    raise original
 
 
 _JUDGE_TOP_KEYS = ("preferred", "preference_reason", "claims_checked")
@@ -1812,11 +1900,12 @@ def run_judge(
         if budget_stop:
             break
         jp = judge_status["pairs"].setdefault(slug, {"orders": {}, "attempts": {}})
+        _note_empty_replies(store, slug, jp)
         todo = [
             o
             for o in JUDGE_ORDERS
             if not jp["orders"].get(o, {}).get("ok")
-            and int(jp["attempts"].get(o) or 0) < JUDGE_MAX_ATTEMPTS
+            and int(jp["attempts"].get(o) or 0) < judge_attempt_cap(jp, o)
         ]
         if not todo:
             continue
@@ -1887,6 +1976,9 @@ def run_judge(
                 judge_status["errors"].append(f"{slug} {o}: {str(exc)[:200]}")
             else:
                 parsed, problems, repair = parse_judge_reply(raw)
+                if not raw.strip():
+                    empties = jp.setdefault("empty_replies", {})
+                    empties[o] = int(empties.get(o) or 0) + 1
                 record.update(
                     {
                         "raw_text": raw,
@@ -1919,6 +2011,26 @@ def run_judge(
         judge_status["budget_stop"] = budget_stop
     _finish_judge(root, store, manifest, judge_status, generated, moment)
     return _persist(store, "judge_status.json", judge_status)
+
+
+def judge_attempt_cap(row: dict[str, Any], order: str) -> int:
+    """Calls allowed for one order: ``JUDGE_MAX_ATTEMPTS`` plus empty-reply retries."""
+    empties = int((row.get("empty_replies") or {}).get(order) or 0)
+    return JUDGE_MAX_ATTEMPTS + min(JUDGE_EMPTY_REPLY_RETRIES, empties)
+
+
+def _note_empty_replies(store: Path, slug: str, jp: dict[str, Any]) -> None:
+    """Count an empty last reply written before ``empty_replies`` was recorded."""
+    empties = jp.setdefault("empty_replies", {})
+    for order in JUDGE_ORDERS:
+        if order in empties or jp.get("orders", {}).get(order, {}).get("ok"):
+            continue
+        prior = load_json(store / "judgements" / slug / f"{order}.json") or {}
+        if prior and not prior.get("ok") and not prior.get("error"):
+            if not str(prior.get("raw_text") or "").strip():
+                empties[order] = 1
+    if not empties:
+        jp.pop("empty_replies")
 
 
 def _pair_inputs(
@@ -2147,7 +2259,7 @@ def _finish_judge(
             return True
         return all(
             row.get("orders", {}).get(o, {}).get("ok")
-            or int(row.get("attempts", {}).get(o) or 0) >= JUDGE_MAX_ATTEMPTS
+            or int(row.get("attempts", {}).get(o) or 0) >= judge_attempt_cap(row, o)
             for o in JUDGE_ORDERS
         )
 
