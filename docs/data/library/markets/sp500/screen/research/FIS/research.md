@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 53 · Updated 2026-12-09T06:18:31.953355+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-09T18:18:29.552267+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new issuer disclosure since the last refresh; Q3 leverage, governance, litigation and trimmed outlook still unresolved, weakening the strong buy case.
+Rationale: No new filings; JPMorgan Underweight and settlement commentary add sentiment pressure only, so research still weakens the strong buy case on leverage, governance and execution.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -261,4 +261,9 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 ### 2026-12-09T06:18:31.953355+00:00
 No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 03:14 UTC refresh has no articles.  
 No material change versus the prior update.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-09T18:18:29.552267+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news: JPMorgan cut FIS to Underweight on 9 Dec (payroll processors preferred over payment processors this cycle), plus Simply Wall St on the $210m settlement—no new issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

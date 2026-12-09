@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 24 · Updated 2026-12-09T06:46:03.144046+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-09T18:45:14.352236+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -119,4 +119,9 @@ Strong buy screen unchanged (16/22 models, four weeks, neutral timing); filing-a
 ### 2026-12-09T06:46:03.144046+00:00
 No company RNS or news since the 09 Dec morning refresh; the news batch since then is empty.  
 Strong buy screen unchanged (16/22 models, four weeks, neutral timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-09T18:45:14.352236+00:00
+No company RNS or news since the 09 Dec morning refresh; the news batch since then is empty.  
+Strong buy screen stable (16/22 models, five weeks, neutral timing); filing-aligned FCF ~£341m unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.

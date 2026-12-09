@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 47 · Updated 2026-12-09T06:09:26.858766+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-09T17:55:13.601767+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A still anchor filings; no new news or Q4 SEC disclosure yet, so research confirms accumulate versus the strong buy screen.
+Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A still anchor filings; the 9 Dec batch is earnings-preview sentiment only with no Q4 SEC pack, so research confirms accumulate versus the strong buy screen.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -231,3 +231,8 @@ Quantitative screen signal remains **strong buy**.
 No material change since the 03:04 UTC refresh on 9 Dec 2026.  
 The 06:09 news batch returned zero articles; no new SEC filings beyond the Q3 FY2026 10-Q pack and the 1 Dec 8-K/A.  
 Quantitative screen signal remains **strong buy**; Q4 FY2026 results are scheduled for 9 Dec but are not yet in the filing pack.
+
+### 2026-12-09T17:55:13.601767+00:00
+Since the 06:09 UTC refresh, the 17:54 batch adds sixteen Q4 report-day items: pre-close earnings previews (AI-first ARR framing, prior-quarter RPO growth, new CEO outlook), mixed analyst valuation commentary, and index-mover or options noise.  
+Q3 FY2026 10-Q and the 1 Dec 8-K/A remain the latest SEC disclosures; Q4 FY2026 results are scheduled for after the close on 9 Dec but are not yet in the filing pack.  
+Quantitative screen signal remains **strong buy**.

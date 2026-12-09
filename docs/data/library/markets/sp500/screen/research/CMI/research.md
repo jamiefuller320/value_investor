@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 50 · Updated 2026-12-09T06:14:33.715584+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-09T18:13:25.717742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: No new verified disclosure since the last refresh; unchanged Q3 EPS $8.25 and ~$3.2bn TTM FCF modestly support the strong-buy screen; filing risk themes are unchanged.
+Rationale: Refreshed Q3 EPS $8.25 and ~$3.2bn TTM FCF support the strong-buy screen; no new disclosure and unchanged filing risks keep research at accumulate versus full screen conviction.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -248,5 +248,10 @@ No new verified filing disclosure; prior truck-cycle, data-centre and filing ris
 
 ### 2026-12-09T06:14:33.715584+00:00
 The 06:14 UTC news batch adds no articles since the 03:09 UTC refresh.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
+Prior executive-purchase, truck-cycle, data-centre and filing risk themes are unchanged.
+
+### 2026-12-09T18:13:25.717742+00:00
+The 18:13 UTC news batch adds one Yahoo options-chart item since 06:14 UTC; it is not Cummins-specific and adds no verified disclosure.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
 Prior executive-purchase, truck-cycle, data-centre and filing risk themes are unchanged.

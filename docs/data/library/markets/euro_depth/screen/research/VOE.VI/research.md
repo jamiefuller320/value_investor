@@ -1,6 +1,6 @@
 # Voestalpine AG (VOE.VI) — Research memo
 
-_Version 6 · Updated 2026-12-09T07:15:00.924295+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T19:15:41.858028+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Jefferies buy and Nov-25 DCF/cash-flow headlines partly support the buy screen; profit-quality caution and unchanged FY filings with Sep-2026 −€204.5m FCF keep conviction measured.
+Rationale: No fresh news; on-file Jefferies buy and Nov-25 DCF pieces still partly confirm the buy screen while profit-quality caution and Sep-2026 −€204.5m FCF keep conviction measured.
 RiskTags: cyclical, regulatory, leverage, competitive
 
 ## Weekly updates
@@ -36,5 +36,10 @@ Screen still shows **buy**, with Sep-2026 diluted EPS 0.55 and quarterly free ca
 
 ### 2026-12-09T07:15:00.924295+00:00
 `news_batch_20261209_071413` is mostly US VOE ETF/options noise; Voestalpine-specific items include Jefferies buy (18 Nov), Nov-25 DCF/cash-flow value above price, and profit-quality caution.  
+Filings pack unchanged (FY2025/26 annual report and ESEF still the latest set).  
+Screen still shows **buy**, with Sep-2026 diluted EPS 0.55 and quarterly free cash flow about −€204.5m.
+
+### 2026-12-09T19:15:41.858028+00:00
+No material change since the 07:15 UTC refresh: `news_batch_20261209_191326` returned no articles.  
 Filings pack unchanged (FY2025/26 annual report and ESEF still the latest set).  
 Screen still shows **buy**, with Sep-2026 diluted EPS 0.55 and quarterly free cash flow about −€204.5m.

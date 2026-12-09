@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 20 · Updated 2026-12-09T07:49:18.463440+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-09T19:11:19.440436+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.50
-Rationale: Filed ~$97B FCF still fits the buy screen, but the missing Oct-quarter 10-Q body and sustained regulatory, governance and accounting overhang weaken the case versus the signal.
+Rationale: Filed ~$97B FCF fits the buy screen, but the absent Oct-quarter 10-Q body and sustained regulatory, governance and accounting overhang still weaken the case versus the signal.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -96,3 +96,13 @@ Quantitative screen signal is now buy; regulatory, governance and accounting ove
 Since 07:12, the news pull is Gene Munster commentary on an Apple-style valuation and 2028 demand worries—no new regulatory or filing headlines in that batch.
 The 07:48 EDGAR pack adds an 8-K body (22 Nov) reinstating Jensen Huang as president and CEO; there is still no Oct-quarter 10-Q body in the supplied set.
 Filed OCF/FCF remain ~$103B/~$97B; regulatory, governance and accounting overhang is unchanged versus the prior refresh.
+
+### 2026-12-09T18:43:34.303472+00:00
+9 Dec coverage centres on the delayed quarterly 10-Q deadline, press on internal-controls review and withdrawn PwC reliance, and congressional moves to tighten China chip-export rules in the defence bill.  
+The 18:43 EDGAR pull still has no Oct-quarter 10-Q body; filed OCF/FCF remain ~$103B/~$97B on the existing set.  
+Whether the 10-Q met the 5:30 p.m. ET deadline is unknown in this pack; accounting and regulatory–governance overhang is unchanged versus the morning refresh.
+
+### 2026-12-09T19:11:19.440436+00:00
+No material change in this pull: since 18:43 the batch is only Yahoo options-quote pages, not company or regulatory news.
+The 19:11 EDGAR pack is unchanged—still no Oct-quarter 10-Q body; filed OCF/FCF remain ~$103B/~$97B on the existing set.
+10-Q deadline outcome and earlier regulatory, governance and accounting press themes are unchanged versus the 18:43 refresh.

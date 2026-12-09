@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 48 · Updated 2026-12-09T06:08:02.687588+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-09T17:53:50.270909+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the empty 06:07 UTC batch leaves Q3 diluted EPS ($0.80) and filings unchanged.
+Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; post-earnings sentiment headlines add no new disclosed fundamentals.
 RiskTags: cyclical, governance
 
 ## Weekly updates
@@ -238,5 +238,10 @@ No new Barrick regulatory filings with fundamentals in this pull.
 
 ### 2026-12-09T06:08:02.687588+00:00
 No material change: the 06:07 UTC news batch since the 03:02 refresh returned zero Barrick articles.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-09T17:53:50.270909+00:00
+The 17:53 UTC batch adds a Yahoo piece on ABX down 9.3% since its last earnings report and a Newmont gold-price sector story; neither summary discloses new fundamentals.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.

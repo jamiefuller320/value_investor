@@ -1,6 +1,6 @@
 # Whitehaven Coal Limited (WHC.AX) — Research memo
 
-_Version 26 · Updated 2026-12-09T07:16:23.506089+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-09T19:16:48.476497+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.61
-Rationale: Empty 9 Dec news since prior refresh; Winchester South court challenge still not in the filing pack; FY26 leverage, cyclicality and unverified A$502m screen FCF keep research neutral on the buy signal.
+Rationale: Empty post-07:16 news; Winchester South court challenge still absent from filings; FY26 leverage, cyclicality and unverified A$502m screen FCF keep research neutral on the buy signal.
 RiskTags: cyclical, leverage, regulatory, litigation
 
 ## Weekly updates
@@ -128,4 +128,9 @@ FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged 
 ### 2026-12-09T07:16:23.506089+00:00
 No material change.
 News batch since the 04:02 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-09T19:16:48.476497+00:00
+No material change.  
+News batch since the 07:16 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
 FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.

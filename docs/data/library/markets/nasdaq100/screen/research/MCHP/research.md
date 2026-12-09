@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 22 · Updated 2026-12-09T06:56:58.574396+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-09T18:57:50.593143+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.58
-Rationale: Revenue and quarterly FCF are improving, but on-file FY2026 FCF still trails common dividends and heavy net debt with thin cash leaves research neutral on the screen buy.
+Rationale: Quarterly revenue and FCF are recovering, but on-file FY2026 FCF still trails common dividends and thin cash versus heavy net debt leaves research neutral on the screen buy.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
 
 ## Weekly updates
@@ -107,4 +107,9 @@ No material change.
 ### 2026-12-09T06:56:58.574396+00:00
 Since the 03:47 UTC refresh, the batch only repeats a Barclays Global Technology Conference presentation notice; no new company filings.  
 Refreshed annual and quarterly files (9 Dec 06:56 UTC) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-09T18:57:50.593143+00:00
+Since the 06:56 UTC refresh, the batch adds third-party favourable growth commentary, an options listing, and an unrelated peer headline; no new company filings.  
+Refreshed annual and quarterly files (9 Dec 18:57 UTC) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.

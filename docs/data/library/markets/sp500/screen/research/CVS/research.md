@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 42 · Updated 2026-12-09T06:16:07.302624+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-09T18:15:15.678161+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -208,3 +208,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change versus the 08 D
 Since the 09 Dec 03:11 UTC refresh, the news batch is empty; no new CVS headlines in the supplied pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q.  
 No material change to the accumulate overlay versus the 03:11 refresh.
+
+### 2026-12-09T18:15:15.678161+00:00
+Since 06:16 UTC, the batch adds Zacks/yfinance Health100 post-split commentary, Simply Wall St autism-diagnosis investment framing, Zacks search-interest and ageing-demographics pieces (news only, not filings).  
+A delayed director Form 4 and former-executive appointment PR are routine; the Humana investor headline is peer-only.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 06:16 refresh.

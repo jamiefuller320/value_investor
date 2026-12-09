@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 34 · Updated 2026-12-09T07:13:12.415186+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-09T19:12:25.966183+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: No new articles since the prior refresh; on-file Q3 revenue €8.96bn and ~€2.53bn TTM FCF still confirm the strong-buy screen without filing-backed change.
+Rationale: Winter gas-pressure headline is cyclical macro noise; on-file Q3 revenue €8.96bn and ~€2.53bn TTM FCF still confirm the strong-buy screen without filing-backed change.
 RiskTags: cyclical, governance, regulatory, key_person
 
 ## Weekly updates
@@ -170,3 +170,8 @@ Strong_buy screen and accumulate overlay stand; coverage is broker noise without
 No material change: `news_batch_20261209_071227` since the 03:59 UTC refresh contains no articles.  
 On-file Q3 2026 revenue €8.96bn, quarterly free cash flow €1.43bn and TTM free cash flow ~€2.53bn are unchanged; indexed filings remain three bodies, unchanged since September.  
 Strong_buy screen and accumulate overlay stand.
+
+### 2026-12-09T19:12:25.966183+00:00
+`news_batch_20261209_191121` adds one item: Yahoo Finance on European energy winter gas pressure including OMV (9 Dec).  
+On-file Q3 2026 revenue €8.96bn, quarterly free cash flow €1.43bn and TTM free cash flow ~€2.53bn are unchanged; indexed filings remain three bodies, unchanged since September.  
+Strong_buy screen and accumulate overlay stand; headline is macro cyclical noise without filing-backed fundamentals.

@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 41 · Updated 2026-12-09T06:42:52.604705+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-09T18:42:10.254633+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: Empty news and no RNS after 8 Dec own-shares; 27 Nov crop growth still supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate.
+Rationale: Empty 18:39 news; 9 Dec own-shares RNS only; 27 Nov crop growth supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -204,4 +204,9 @@ Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumu
 ### 2026-12-09T06:42:52.604705+00:00
 News batch since the 03:34 UTC refresh is empty; no new articles in the supplied sources.  
 Filings fetch at ~06:41 UTC shows no RNS after 8 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-09T18:42:10.254633+00:00
+News batch since the 06:42 UTC refresh is empty; no new articles in the supplied sources.  
+Filings add 9 Dec “transaction in own shares” only (VWAP ~1,850.30p on 8 Dec purchases); last substantive disclosure remains 27 Nov crop and production update.  
 Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

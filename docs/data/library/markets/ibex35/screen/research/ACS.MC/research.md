@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 8 · Updated 2026-12-09T06:09:02.013870+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-09T17:54:45.195735+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Research partly confirms the buy on FY2025 FCF and revenue, but filing leverage, Hochtief pension underfunding and negative quarterly TTM FCF limit alignment with the screen.
+Rationale: Partly confirms the buy on ~€2.3bn FY2025 FCF and revenue, but filing leverage, Hochtief pension underfunding and negative quarterly TTM FCF still cap alignment with the screen.
 RiskTags: leverage, cyclical, pension, governance
 
 ## Weekly updates
@@ -40,3 +40,8 @@ Filings unchanged (five bodies); screen inputs still show leverage, pension unde
 No ACS articles in the 06:08 UTC news batch since the 03:04 refresh.  
 Yahoo financials re-fetched at 06:08 UTC; ~€2.3bn FY2025 FCF and the quarterly revenue path are unchanged, with several annual income rows still carried forward.  
 ESEF filings re-indexed at 06:08 UTC (five bodies unchanged); leverage, Hochtief pension underfunding and negative quarterly TTM cash flow are unchanged.
+
+### 2026-12-09T17:54:45.195735+00:00
+09 Dec 17:53 news adds Barclays’ Positive European construction sector initiation; the piece does not name ACS or disclose new company fundamentals.  
+Yahoo financials re-fetched at 17:53 UTC; ~€2.3bn FY2025 FCF and the quarterly revenue path are unchanged, with more annual income rows carried forward.  
+ESEF re-indexed at 17:54 UTC (five filing bodies unchanged); leverage, Hochtief pension underfunding and negative quarterly TTM cash flow persist.

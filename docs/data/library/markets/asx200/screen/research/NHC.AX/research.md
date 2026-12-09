@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 8 · Updated 2026-12-09T07:12:08.321674+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-09T19:11:09.296662+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.41
-Rationale: Empty news since the prior refresh; unchanged FY26 earnings pressure and hybrid funding in filings and empty Yahoo quarterly cashflow still weaken the hold case.
+Rationale: No material change in supplied sources; cyclical FY26 earnings pressure, hybrid funding in filings, and unverified TTM cashflow still weaken the hold case.
 RiskTags: cyclical, accounting, leverage, other
 
 ## Weekly updates
@@ -39,4 +39,9 @@ Screen signal remains **hold**; Yahoo `quarterly_cashflow` is still empty, so sc
 ### 2026-12-09T07:12:08.321674+00:00
 Incremental news batch since 03:59 UTC is empty; no new issuer articles in the supplied batch.  
 Vendor financials re-fetched 09 Dec; FY26 annual and H1 filing bodies unchanged—cyclical earnings pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-09T19:11:09.296662+00:00
+No material change: incremental news batch since 07:12 UTC is empty.  
+Filings and vendor financials re-fetched 09 Dec; FY26 annual and H1 bodies still show cyclical profit pressure and the hybrid offer.  
 Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.

@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 26 · Updated 2026-12-09T07:13:52.543729+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-09T19:13:07.263765+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: No new disclosures since the 10 November 8-K; on-file repurchase and nine-month cash flow mildly support the buy screen while unchanged FCF-yield tensions cap conviction.
+Rationale: Still no new disclosures since the 10 November 8-K; on-file repurchase and nine-month cash flow mildly confirm the buy screen while unchanged FCF-yield tensions cap conviction.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -132,3 +132,8 @@ On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unch
 No material change.  
 The 9 December news batch since the 04:00 refresh returned no articles.  
 No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-09T19:13:07.263765+00:00
+Since the 07:13 refresh on 9 December, one ChartMill GARP/valuation piece cites no new company disclosures.  
+No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.

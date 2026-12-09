@@ -1,6 +1,6 @@
 # Genting Singapore Limited (G13.SI) — Research memo
 
-_Version 4 · Updated 2026-12-09T07:05:53.631007+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-09T19:05:45.732363+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Research still weakens the buy: filing-aligned FY2025 FCF (~S$121m) remains far below dividends (~S$483m); empty news since the prior refresh and no new disclosures.
+Rationale: Research still weakens the buy: filing-aligned FY2025 FCF (~S$121m) remains far below cash dividends (~S$483m); empty evening news batch and no new disclosures.
 RiskTags: cyclical, regulatory, competitive
 
 ## Weekly updates
@@ -27,3 +27,8 @@ News since 17 Nov is third-party only: Yahoo (28 Nov) on a ~32% three-year share
 No material change since the earlier 09 Dec refresh.  
 News batch since 03:55 UTC is empty; no new company filings or strategy items.  
 Filing-aligned FY2025 FCF (~S$121m) versus dividends (~S$483m) and the buy screen with zero models passed are unchanged.
+
+### 2026-12-09T19:05:45.732363+00:00
+No material change since the 07:05 UTC refresh.  
+News batch since then is empty; the 19:05 vendor refresh leaves filing-aligned FY2025 FCF (~S$121m) versus dividends (~S$483m) unchanged.  
+Buy screen still shows zero models passed and empty quarterly cash flow.

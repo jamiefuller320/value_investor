@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 51 · Updated 2026-12-09T06:54:42.601996+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-09T18:55:02.546881+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty batch since last refresh; on-file H1 2026 and upgraded FY26 adj. EBITDA guidance partly support strong buy, but cyclicality, ~€1.5bn net debt and unverified TTM FCF temper full alignment.
+Rationale: Third-party EU supply-chain commentary only since last refresh; on-file H1 2026 and upgraded FY26 adj. EBITDA guidance partly support strong buy, but cyclicality, leverage and unverified TTM FCF temper full alignment.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -253,5 +253,10 @@ Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM F
 
 ### 2026-12-09T06:54:42.601996+00:00
 No material change: indexed news batch since the 9 Dec 03:45 UTC refresh is empty.  
+On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; structured interim extract remains empty.  
+Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.
+
+### 2026-12-09T18:55:02.546881+00:00
+Indexed news since the 9 Dec 06:54 UTC refresh is third-party Yahoo EU critical-supply-chain commentary only; no new company filings or results in the pack.  
 On-file H1 2026 IR and upgraded FY26 adj. EBITDA guidance are unchanged; structured interim extract remains empty.  
 Strong buy screen unchanged; Yahoo quarterly cash flow is still absent, so TTM FCF stays unverified.

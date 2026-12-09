@@ -1,6 +1,6 @@
 # United Rentals, Inc. (URI) — Research memo
 
-_Version 40 · Updated 2026-12-09T07:00:01.142880+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T19:00:30.003376+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -199,4 +199,9 @@ No material change to capex-heavy FCF versus the screen buy tension.
 ### 2026-12-09T07:00:01.142880+00:00
 No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
 The news batch since the last refresh is empty; no operationally material headlines.  
+No material change to capex-heavy FCF versus the screen buy tension.
+
+### 2026-12-09T19:00:30.003376+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh, news is mostly listed-options quote pages plus third-party sector-outperformance and analyst-optimism items—not filing-backed or operationally material.  
 No material change to capex-heavy FCF versus the screen buy tension.

@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 41 · Updated 2026-12-09T06:47:19.689723+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-09T18:46:33.444067+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Research still weakens the buy case: the Q3 filing picture is unchanged and the 06:47 batch adds no news, so patent-cliff, dividend–FCF and LNP risks remain unaddressed.
+Rationale: Research still weakens the buy case: Q3 filings are unchanged and the 18:46 batch adds only dividend, patent-cliff and press-only AI commentary, so core risks stay unaddressed.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -201,3 +201,8 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and di
 No material change since the 03:38 refresh.  
 The 06:47 news batch has no articles; no Pfizer-specific fundamentals.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-09T18:46:33.444067+00:00
+The 18:46 batch repeats dividend-yield and patent-cliff or fair-value commentary and press on LiteLLM AI-gateway use; not corroborated in new SEC filings.  
+Options quote pages; MBX obesity and Moderna pieces are sector or market colour only.  
+No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.

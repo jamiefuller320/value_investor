@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 22 · Updated 2026-12-09T06:59:18.169229+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-09T18:59:43.713162+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: No headlines since 03:49 UTC; prior Goldman, insider-sale and margin-cycle themes still mildly weaken the hold case with zero quant passes.
+Rationale: Cited weekly drawdown and Morgan Stanley target trim mildly weaken the hold case; retained Overweight and pricing-through-2027 press do not offset zero quant passes and lingering Goldman/margin-cycle themes.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -108,3 +108,8 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 No new headlines since the 03:49 UTC refresh; the 06:58 incremental news batch is empty.  
 Bernstein PO visibility and Goldman downgrade themes remain the last substantive coverage; no new company filings.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-09T18:59:43.713162+00:00
+9-Dec headlines cite a cited ~13% weekly selloff (OpenAI/AI-hardware sentiment) and Morgan Stanley cutting its price target to $1,073 whilst keeping Overweight.  
+Yahoo repeats customer pricing set through calendar 2027; peer WDC long-term demand coverage is sector colour only.  
+No new company filings; screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.

@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 42 · Updated 2026-12-09T06:15:49.031385+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-09T18:14:55.551872+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty 09 Dec batch; Q3 ~$5.66bn revenue and $925m quarter FCF unchanged in refreshed sources, confirming strong buy whilst M&A and regulatory headlines stay unconfirmed in EDGAR.
+Rationale: One Innodata peer item in the latest batch; unchanged Q3 revenue and quarter FCF in sources still support the strong buy whilst M&A and regulatory headlines remain unconfirmed in EDGAR.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -206,5 +206,10 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 
 ### 2026-12-09T06:15:49.031385+00:00
 The 09 Dec 06:15 news batch since the 03:10 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-09T18:14:55.551872+00:00
+The 09 Dec 18:14 batch since 06:15 adds one Innodata peer-comparison headline; nothing CTSH-specific.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 18 · Updated 2026-12-09T06:43:18.190795+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-09T18:42:41.255513+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.73
-Rationale: Thin 9 Dec news is commentary only; no new filings—September filing-backed research still modestly confirms buy amid OpenAI and backlog overhangs.
+Confidence: 0.72
+Rationale: Afternoon batch adds Brad Smith regulatory push, Cleveland Research M365/Copilot worries and share softness—commentary only; September filings still modestly confirm buy amid prior overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -92,3 +92,8 @@ No new SEC filings or sourced financials in this batch; the September filing-bas
 Since 03:34 UTC the batch is thin: Intel/Nvidia AI server-market commentary and a 2027 mega-cap prediction listicle—neither updates MSFT fundamentals.  
 No new SEC filings or sourced financials in this batch.  
 The September filing-based picture is unchanged; OpenAI and customer-concentration overhangs from prior coverage still stand.
+
+### 2026-12-09T18:42:41.255513+00:00
+Brad Smith’s AI-safety and pre-release government-check messaging drew fresh coverage and a cited intraday share fall; it extends prior regulatory-risk themes without new company disclosures.  
+Cleveland Research flags Microsoft 365 and Copilot concerns; peripheral pieces cite Neuralese commentary, trillion-dollar AI capex macro and workplace buyout pressure—none update September fundamentals.  
+No new SEC filings or sourced financials in this batch; OpenAI and customer-concentration overhangs from earlier December coverage stand.

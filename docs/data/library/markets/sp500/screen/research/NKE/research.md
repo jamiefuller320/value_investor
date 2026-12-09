@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 40 · Updated 2026-12-09T06:58:41.777514+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T18:59:19.971309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Research still weakens the buy: thin batch cites Nike/Adidas DTC pressuring China distributors; Aug-10-Q and pre-Q2 reset themes unchanged; no new SEC filings.
+Rationale: Research still weakens the buy: fresh commentary stresses dividend above near-term earnings and thin FCF cover while reset and Aug-10-Q themes persist; no new filings and Q2 is not in the set.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -200,3 +200,8 @@ Aug-2026 10-Q pressure and prior reset, Belgian duty/VAT and pre-Q2 themes are u
 Since the 03:48 refresh, the batch is thin: one Topsports piece cites Nike and Adidas going direct as a bear case—no new SEC filings.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and pre-Q2 themes are unchanged in the file set.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-09T18:59:19.971309+00:00
+Since the 06:58 refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines add World of Race running initiatives and mixed dip-buying pieces (core sports growth in the Aug quarter versus frozen dividend, cited FY27 EPS below payout, and ~115% TTM FCF dividend coverage); Lululemon peer weakness adds competitive context only.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and pre-Q2 themes are unchanged; Q2 FY27 on 17 Dec remains outside the supplied sources.

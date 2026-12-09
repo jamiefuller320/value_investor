@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 46 · Updated 2026-12-09T06:17:39.673731+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-09T18:17:29.983867+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.59
-Rationale: 06:17 UTC batch is one immaterial Michael Dell advocacy headline only; on-file Q3 8-K is unchanged, so research stays neutral on hold versus filing-backed growth.
+Rationale: 18:16 UTC press adds IREN order and neocloud capex-cut warnings plus Super Micro diversion copy; on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -228,3 +228,8 @@ Screen remains **hold**; competitive and cyclical press continues without filing
 The 06:17 UTC batch adds only Benzinga copy on Michael Dell and Elon Musk urging parents to claim Trump accounts—immaterial to Dell Technologies fundamentals.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; no material change.
+
+### 2026-12-09T18:17:29.983867+00:00
+The 18:16 UTC batch adds Yahoo copy on a reported $5.8bn IREN order, Josh Brown on ~$202bn FY revenue outlook and AI-server margin drag, and Bloomberg neocloud capex-taper warnings alongside Nvidia–Supermicro diversion pieces framing Dell as a peer winner.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; cyclical and competitive press is louder without filing corroboration.
