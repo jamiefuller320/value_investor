@@ -43,6 +43,7 @@ from value_investor.scoring.fcf import (
     parse_adjusted_eps_growth_pct,
     parse_interim_eps_decline_pct,
     parse_screen_ttm_from_action_note,
+    reconcile_fcf,
     reconcile_fcf_for_ticker,
     screen_ttm_from_row,
     suppress_fcf_yield_passes,
@@ -5064,6 +5065,39 @@ def test_enforce_filing_aligned_dividend_coverage_in_snapshot_megp_style():
     }
     enforced = enforce_filing_aligned_dividend_coverage_in_snapshot(snapshot)
     assert enforced["fcf_dividend_coverage_net"] == pytest.approx(25_153_000.0 / 29_769_000.0)
+
+
+def test_enrich_universe_canonical_fcf_megp_style_company_kpi_matches_screen():
+    """MEGP-style: company KPI tracks Yahoo TTM while statutory filing FCF is higher."""
+    universe = pd.DataFrame(
+        [
+            {
+                "ticker": "MEGP.L",
+                "free_cashflow": 15_565_750.0,
+                "free_cashflow_screen_ttm": 15_565_750.0,
+                "market_cap": 800_000_000.0,
+            }
+        ]
+    )
+    bundle = reconcile_fcf(
+        screen_ttm=15_565_750.0,
+        company_adjusted=15_565_750.0,
+        company_adjusted_currency="GBP",
+        filing_currency="GBP",
+        filing_aligned_override=25_153_000.0,
+        filing_aligned_source="test",
+    )
+    from unittest.mock import patch
+
+    with patch(
+        "value_investor.scoring.fcf.reconcile_fcf_for_ticker",
+        return_value=bundle,
+    ):
+        enriched = enrich_universe_with_canonical_fcf(universe, None)
+    row = enriched.iloc[0]
+    assert row["primary_fcf"] == pytest.approx(25_153_000.0)
+    assert row["primary_fcf_basis"] == "filing_aligned"
+    assert row["free_cashflow"] == pytest.approx(25_153_000.0)
 
 
 def test_enforce_fcf_basis_in_snapshot_recomputes_dividend_cover_on_filing_screen_gap():
