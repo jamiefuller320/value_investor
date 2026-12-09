@@ -1,6 +1,6 @@
 # Smith & Nephew plc (SN.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T10:09:35.158876+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T12:34:19.239861+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: Q3 RNS filing supports cash return and health metrics but cuts full-year profit and FCF guidance on US orthopaedics, mildly weakening the buy case while the screen stays filing-backed.
+Confidence: 0.57
+Rationale: Latest filing is still Nov Q3 with trimmed FY profit and FCF guidance; post-Nov items are PR or commentary only, so research mildly weakens but does not overturn the filing-backed buy screen.
 RiskTags: regulatory, competitive, governance, key_person, leverage, cyclical
 
 ## Weekly updates
@@ -38,3 +38,8 @@ CFO successor still unannounced; filing-backed buy screen unchanged with FCF def
 4 Nov RNS: Q3 underlying revenue +3.4%; FY guidance cut for slower US hips/knees (revenue ~3%, trading profit ~4%, FCF ~$750m).
 RNS confirms ended J&J orthopaedics talks and $250m of the $500m buyback; no CFO successor in the indexed pack.
 Buy screen unchanged on filing-aligned metrics; screen FCF basis mismatch persists.
+
+### 2026-12-09T12:34:19.239861+00:00
+Since 15 Nov there is no new indexed trading statement or accounts RNS; the pack still ends at the 4 Nov Q3 update and FY guidance cut.
+9 Dec TR-1 holdings notice is routine; Dec items on TESSA US procedures and TENDON SEAM are product PR; Kalkine pieces revisit the guidance cut without new metrics.
+Filing-backed buy screen unchanged; CFO successor not in the indexed pack; screen FCF basis mismatch persists.

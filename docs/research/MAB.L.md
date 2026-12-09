@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 22 · Updated 2026-12-05T03:25:50.827691+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-09T06:39:33.933597+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: No new articles since 00:42 UTC; unreconciled FCF (filing £187m vs screen TTM £75.5m) leaves research only partly aligned with the buy signal despite supportive FY26 RNS.
+Rationale: 9 Dec pull added no news; unreconciled FCF (filing £187m vs screen TTM £75.5m) leaves research only partly aligned with the buy signal; FY26 filing picture in sources is unchanged.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -116,5 +116,32 @@ No material change to FY26 trading, leverage or post-amortisation cash-flow in s
 
 ### 2026-12-05T03:25:50.827691+00:00
 5 Dec 03:25 UTC news pull returned no articles since the 00:42 structured refresh.  
+Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.
+
+### 2026-12-07T18:08:26.815390+00:00
+
+
+### 2026-12-07T21:59:00.508566+00:00
+
+
+### 2026-12-08T06:10:42.222517+00:00
+
+
+### 2026-12-08T07:34:54.360158+00:00
+
+
+### 2026-12-08T18:25:44.476095+00:00
+8 Dec 18:25 UTC pull: two Kalkine commentary pieces (incl. headline on a “fresh disclosure”); no new trading RNS or results in supplied filings since 07:34 UTC.  
+Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.
+
+### 2026-12-09T03:31:37.461378+00:00
+9 Dec 03:30 UTC news pull returned no articles since the 8 Dec 18:25 structured refresh.  
+Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.
+
+### 2026-12-09T06:39:33.933597+00:00
+9 Dec 06:38 UTC news pull returned no articles since the 03:31 structured refresh.  
 Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the snapshot.  
 No material change to FY26 trading, leverage or post-amortisation cash-flow in supplied sources.

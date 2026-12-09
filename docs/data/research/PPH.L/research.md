@@ -1,6 +1,6 @@
 # PPHE Hotel Group Limited (PPH.L) — Research memo
 
-_Version 18 · Updated 2026-12-02T16:24:32.660872+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-09T10:58:07.578781+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: The persistent buy screen still supports accumulation, but November AGM governance dissent plus leverage, liquidity and weak filing EPS growth continue to limit conviction.
+Rationale: The persistent buy screen still fits accumulation, but November AGM governance dissent plus leverage, liquidity and weak filing EPS growth continue to limit conviction.
 RiskTags: governance, leverage, cyclical, regulatory, accounting, competitive, liquidity, key_person
 
 ## Weekly updates
@@ -97,4 +97,9 @@ Buy screen is now 26 weeks persistent (7/22 models, stable); timing remains neut
 ### 2026-12-02T16:24:32.660872+00:00
 No new RNS or company-specific press since the 29 November refresh; the 2 December news batch is US-ticker PPH options noise only.  
 Buy screen is now 27 weeks persistent (7/22 models, stable); screen timing is **wait** (prior refresh was neutral).  
+29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.
+
+### 2026-12-09T10:58:07.578781+00:00
+No new RNS or company filings since the 2 December refresh; the 9 December batch is third-party Kalkine/Simply Wall St commentary and US-ticker PPH options noise.  
+Buy screen is now 29 weeks persistent (7/22 models, stable); screen timing is **neutral** again (prior refresh was wait).  
 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.

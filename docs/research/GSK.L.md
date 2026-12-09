@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 11 · Updated 2026-12-06T07:54:41.752006+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-09T10:59:50.736982+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Shingrix phase III and HIV long-acting commentary modestly support the pipeline case; BoA caution and earnings-basis gaps still temper the buy screen, which stays persistent at 25 weeks.
+Rationale: Thin news mostly recaps BoA caution and Jideytro review commentary; persistent 26-week buy and resolved FCF support the screen, while earnings-basis gaps still temper conviction.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Buy screen remains persistent (24 weeks) with FCF bridge resolved; statutory/adj
 Since 2 December, headlines highlight a phase III Shingrix cardiovascular-outcomes trial and management commentary on longer-acting HIV injectables—pipeline messaging only, not new company filings or guidance.
 Early-December share-rally commentary largely follows the prior BoA-driven sell-off; supplied batches add no new guidance beyond themes already noted on 2 December.
 Buy screen remains persistent (25 weeks) with FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged in supplied sources.
+
+### 2026-12-09T10:59:50.736982+00:00
+Since 6 December, headlines are mostly commentary on Jideytro regulatory review and whether the share price lines up with earnings—not new company filings or guidance.
+Pieces revisit the early-December BoA underperform downgrade and ISA “hold?” questions; oncology/vaccine pipeline themes are unchanged from the prior week.
+Buy screen stays persistent (26 weeks) with FCF bridge resolved; statutory/adjusted earnings divergence and Q3 vaccine weakness are unchanged in supplied sources.

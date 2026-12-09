@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 20 · Updated 2026-12-09T06:24:14.201972+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-09T11:32:13.835773+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Valuation and quality still support the buy screen, but EPS-basis divergence, cyclical leverage, and an unconfirmed CFO handover keep research at accumulate, not full buy confirmation.
+Rationale: Valuation and quality still align with the buy screen, but EPS-basis divergence, cyclical exposure, and no confirmatory CFO disclosure keep research at accumulate, not full buy confirmation.
 RiskTags: cyclical, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -99,4 +99,9 @@ The 9 Dec news batch has no articles since the 8 Dec refresh; H1 2026 interim re
 ### 2026-12-09T06:24:14.201972+00:00
 No material change since the 03:18 UTC refresh; the 9 Dec 06:23 news batch contains no articles.  
 Buy signal persists (34 weeks, conviction ~0.44); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-09T11:32:13.835773+00:00
+No material change since the 06:24 UTC refresh; the 9 Dec 11:31 news batch contains no articles.
+Buy signal persists (35 weeks, conviction ~0.44); timing neutral (RSI ~54, marginally below the 200-day MA); adjusted vs normalised EPS growth still diverges in screen inputs.
 No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.

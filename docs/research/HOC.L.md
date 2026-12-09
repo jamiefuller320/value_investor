@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 3 · Updated 2026-11-15T09:32:17.636181+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-09T06:30:57.096144+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Latest filing remains 21 Oct Q3 RNS; screen buy still aligns on quality/GARP but FCF definition mismatch and cyclical Peru/Brazil risk leave research short of a full buy confirmation.
+Rationale: Empty news since prior refresh; operational picture still the 21 Oct Q3 RNS. Buy fits quality/GARP, but dual FCF definitions and cyclical/regulatory/liquidity risk stop research confirming a full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -23,3 +23,30 @@ No new company filings since that RNS; news flow otherwise thin (Mining Forum Am
 No new RNS or regulatory filings since the 21 Oct Q3/9M production update; Monte Do Carmo FID and regulatory milestones are not updated in supplied sources.  
 News since the prior refresh is thin (12 Nov Kalkine share-price commentary; generic Yahoo listicles); no material company disclosures.  
 Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity on health models are unchanged.
+
+### 2026-12-07T18:03:33.330968+00:00
+
+
+### 2026-12-07T21:52:16.117857+00:00
+
+
+### 2026-12-08T06:04:27.939321+00:00
+
+
+### 2026-12-08T07:29:22.712986+00:00
+
+
+### 2026-12-08T18:17:18.313309+00:00
+No new RNS or regulatory filings since the 21 October Q3/9M production report; Monte Do Carmo FID status is not updated in supplied sources.  
+Today’s news batch is unrelated Google hits (Lloyds, Persimmon, Thales) plus a generic Yahoo Finance quote page—no Hochschild-specific disclosure.  
+No material change to screen inputs; FCF filing vs TTM mismatch and liquidity/leverage flags are unchanged.
+
+### 2026-12-09T03:24:03.707644+00:00
+No articles in the news batch since the 8 Dec refresh; operational disclosure is still the 21 Oct Q3/9M production RNS.  
+The only newer RNS in supplied filings is 25 Nov VanEck major-holding TR-1 (stake above 5%)—routine, not operational. Monte Do Carmo FID is still not updated in sources.  
+Buy screen unchanged; filing vs TTM FCF mismatch and liquidity/leverage flags are as before.
+
+### 2026-12-09T06:30:57.096144+00:00
+No articles in the 06:30 news batch since the 03:24 refresh; filings pull shows no RNS after the routine 25 Nov major-holding TR-1.
+Last operational disclosure remains the 21 Oct Q3/9M production update; Monte Do Carmo FID is not updated in supplied sources.
+Buy screen unchanged; filing-aligned vs TTM FCF mismatch and liquidity/leverage flags are as before.

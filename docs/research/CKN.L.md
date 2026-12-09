@@ -1,16 +1,16 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 8 · Updated 2026-11-24T05:53:51.726239+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-09T13:15:22.182623+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Stable buy screen and CFO now in post support quality, but cyclical FY26 earnings, filing–screen FCF divergence and no trading RNS since 6 Oct leave research neutral versus the buy signal.
-RiskTags: cyclical, key_person, competitive, accounting
+Confidence: 0.73
+Rationale: Dec trading RNS raises the FY26 underlying PBT floor to ≥£152.5m, supporting the buy screen on earnings; cyclical shipping exposure and filing–screen FCF divergence still cap conviction.
+RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
 
@@ -48,3 +48,8 @@ Quantitative screen stays buy (seven models, stable four weeks, neutral timing; 
 No material change: the 24 Nov news batch is empty and adds no RNS or filings since the 23 Nov refresh.  
 Last trading disclosure remains the 6 Oct FY26 underlying PBT floor; Niamh Staunton is CFO from 11 Nov as previously announced.  
 Quantitative screen stays buy (seven models, stable four weeks, neutral timing; FCF basis mismatch unchanged).
+
+### 2026-12-09T13:15:22.182623+00:00
+8 Dec RNS lifts FY26 underlying PBT expectation to not less than £152.5m (from ≥£135m on 6 Oct) after very strong Oct–Nov broking and financial trading; freight rates and asset values remain very high.  
+Since 24 Nov, only routine 1 Dec total voting rights besides that trading update; the news batch is mostly secondary commentary on the profit raise.  
+Quantitative screen stays buy (persistent, neutral timing; filing–screen FCF divergence unchanged).

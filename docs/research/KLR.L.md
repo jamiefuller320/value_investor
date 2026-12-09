@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 19 · Updated 2026-12-06T09:06:20.094369+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-09T06:56:08.813405+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: The November trading statement and completed buyback support the buy screen; research stays accumulate while cyclical and execution risks persist and full-year results are not yet in the files.
+Rationale: The November trading statement and completed buyback support the buy screen; research stays accumulate while cyclical risks persist and full-year results are not yet in the files.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -103,3 +103,30 @@ Quant screen is **buy** again (one week, deteriorating from strong buy); RSI ~43
 No trading update or full-year results since the 12 November statement; no RNS indexed after the 1 December total voting rights filing.  
 News since 2 December is a mis-tagged ASX “KLR” piece and a generic Yahoo quote page—nothing beyond prior disclosure.  
 Buy screen is two weeks and stable; RSI ~43 with accumulate timing (improved from neutral).
+
+### 2026-12-07T18:15:20.549736+00:00
+
+
+### 2026-12-07T22:09:29.535457+00:00
+
+
+### 2026-12-08T06:19:27.048538+00:00
+
+
+### 2026-12-08T07:41:49.881417+00:00
+
+
+### 2026-12-08T18:40:27.533937+00:00
+No trading update or full-year results since the 12 November statement; no RNS indexed after the 1 December total voting rights filing.  
+Afternoon news pull since the morning refresh returned no articles.  
+Buy screen remains two weeks and stable with accumulate timing; full-year results date not in the files.
+
+### 2026-12-09T03:46:47.753315+00:00
+No trading update or full-year results since the 12 November statement; the 9 December filings pull shows no RNS after 1 December total voting rights.  
+News since the 8 December refresh returned no articles.  
+Buy screen remains two weeks and stable with accumulate timing; full-year results date is not in the files.
+
+### 2026-12-09T06:56:08.813405+00:00
+No new RNS since the 1 December total voting rights filing; the 9 December filings and news pulls add nothing beyond the early-morning refresh.  
+No trading update or full-year results since the 12 November statement; the results date is not in the files.  
+Buy screen remains two weeks and stable with accumulate timing.

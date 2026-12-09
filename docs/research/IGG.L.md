@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 9 · Updated 2026-12-02T16:07:04.034909+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-09T11:41:53.051741+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Filing-backed FCF and yield still underpin the buy screen; since redomiciliation the filing set is quiet but statutory vs adjusted EPS divergence and Jersey governance remain on watch.
+Rationale: No new RNS or news since 8 Dec; research modestly confirms the buy screen on unchanged filing-backed FCF, while EPS-basis divergence and Jersey governance watches persist.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -53,3 +53,35 @@ Buy screen unchanged on filing-backed FCF and yield (13 weeks, neutral timing); 
 No new trading statements, accounts, or material RNS since the 29 Nov refresh—only routine Total Voting Rights (1 Dec) in the filing set.  
 News since 29 Nov is a Yahoo Finance UK quote page only; no corroborated new headlines in the supplied sources.  
 Buy screen unchanged on filing-backed FCF and yield (14 weeks, neutral timing); statutory vs adjusted EPS divergence warnings persist.
+
+### 2026-12-07T18:04:41.101497+00:00
+
+
+### 2026-12-07T21:54:02.578460+00:00
+
+
+### 2026-12-08T06:06:17.372853+00:00
+
+
+### 2026-12-08T07:30:42.556028+00:00
+
+
+### 2026-12-08T18:19:38.005426+00:00
+7 Dec RNS: TR-1 filings show Capital Group and Janus Henderson each above 5% voting rights (crossed 1–2 Dec); no trading statements or accounts.  
+News since the 07:30 refresh is empty; buy screen unchanged (15 weeks, neutral timing; FCF £486m).  
+Statutory vs adjusted EPS divergence warnings and Jersey governance watch items persist.
+
+### 2026-12-09T03:25:58.692381+00:00
+No new trading statements, accounts, or RNS since the 8 Dec refresh; the post-8 Dec news batch is empty.  
+Buy screen unchanged on filing-backed FCF and yield (15 weeks, neutral timing; FCF £486m).  
+Statutory vs adjusted EPS divergence warnings and Jersey governance watch items persist.
+
+### 2026-12-09T06:33:24.667659+00:00
+No new trading statements, accounts, or RNS since the 03:25 refresh; the post-03:25 news batch is empty.  
+Buy screen unchanged on filing-backed FCF (15 weeks, neutral timing; FCF £486m).  
+EPS-basis divergence warnings and Jersey governance watch items persist.
+
+### 2026-12-09T11:41:53.051741+00:00
+No new trading statements, accounts, or RNS since the 8 Dec refresh; the post-06:33 news batch is empty.  
+Buy screen unchanged on filing-backed FCF and yield (16 weeks, neutral timing; FCF £486m).  
+EPS-basis divergence warnings and Jersey governance watch items persist.

@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 35 · Updated 2026-12-05T03:05:34.557500+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-09T06:09:59.049366+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: No new disclosures; the 12 Nov Q3/YTD RNS still supports the buy screen, but an unresolved filing-vs-screen FCF gap stops short of full buy confirmation.
-RiskTags: cyclical, regulatory, governance, other
+Rationale: Research confirms the buy on filings and the 7 Dec Touro DIA, but unresolved filing-vs-screen FCF and undisclosed Touro capex/debt keep accumulate timing.
+RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
 
@@ -182,4 +182,31 @@ Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis
 ### 2026-12-05T03:05:34.557500+00:00
 No material change since the 5 Dec 00:18 refresh: the 12 Nov Q3/YTD RNS, 11 Nov Tharsis close and routine 20 Nov RNS are unchanged in the filing set.  
 The news batch since 00:18 UTC (to 5 Dec 03:05) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-12-07T17:52:52.218428+00:00
+
+
+### 2026-12-07T21:38:44.944149+00:00
+
+
+### 2026-12-08T05:53:27.286992+00:00
+
+
+### 2026-12-08T07:18:56.460898+00:00
+
+
+### 2026-12-08T17:56:17.810950+00:00
+7 Dec RNS: favourable Environmental Impact Statement for Proyecto Touro—the main permitting milestone; binding long-lead equipment orders planned, construction targeted early 2027; net cash >€260m post-Tharsis per filing.  
+News batch since 07:18 UTC returned no new articles.  
+Buy screen stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-12-09T03:05:23.055437+00:00
+No material change since the 8 Dec refresh: the 7 Dec Touro favourable DIA RNS remains the latest company disclosure in the filing set.  
+News batch since 17:56 UTC (to 9 Dec 03:04) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-12-09T06:09:59.049366+00:00
+No material change since the 9 Dec early refresh: the 7 Dec favourable Touro DIA RNS remains the latest company disclosure in the filing set.  
+News batch since 03:05 UTC (to 9 Dec 06:09) returned no new articles.  
 Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.

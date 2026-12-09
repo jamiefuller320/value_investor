@@ -1,6 +1,6 @@
 # Haleon plc (HLN.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T11:51:32.441167+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T13:04:43.437347+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: No new trading RNS since Q3; routine buyback filings continue while press downgrades echo the known guidance cut—research is neutral on screen hold and keeps a measured accumulate overlay.
+Rationale: Routine filings and unverified press on India M&A and US footprint do not change the Q3 slowdown story—research is neutral on screen hold while filing-backed FCF and buybacks support a measured accumulate overlay.
 RiskTags: cyclical, competitive, governance, leverage, accounting, regulatory, other
 
 ## Weekly updates
@@ -37,3 +37,8 @@ Quantitative screen still hold (3/22, ROE/FCF-basis gaps); filing-backed FCF and
 Since 30 Oct, disclosures are routine only (2 Nov total voting rights, buyback transactions on 2 and 9 Nov, director PDMR); no trading update or results RNS.  
 Press-led items cite a Jefferies downgrade to hold, lower fair-value estimates and weaker recent returns—none corroborated in new filings beyond the 29 Oct Q3 story.  
 Quantitative screen remains hold (3/22, ROE and FCF-basis gaps); filing-backed growth and cash-return narrative is unchanged.
+
+### 2026-12-09T13:04:43.437347+00:00
+Since 15 Nov, disclosures are routine only (buyback transactions through 7 Dec, 1 Dec total voting rights); no trading update or results RNS.  
+Press highlights a reported HealthKart acquisition, New Jersey HQ opening, BofA EMEA conference commentary and APAC innovation spend—none corroborated in new filings beyond buybacks.  
+Quantitative screen remains hold (3/22, ROE and FCF-basis gaps); filing-backed Q3 narrative unchanged.

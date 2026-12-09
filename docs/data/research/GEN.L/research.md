@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 23 · Updated 2026-12-09T06:25:05.849997+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-09T11:33:07.594622+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Cheapness still supports the screen (10/22, ~11% below 200-day MA) but no post-Oct RNS; the Oct ~£84m underlying profit guide on soft Heating caps research versus a full strong-buy confirmation.
+Rationale: Valuation still favours the screen (10/22, P/B ~0.9) but no trading RNS since Oct; the ~£84m underlying profit guide on soft Heating prevents full strong-buy confirmation.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -114,4 +114,9 @@ The Oct ~£84m underlying profit guide on soft Heating is unchanged.
 ### 2026-12-09T06:25:05.849997+00:00
 No trading or results RNS since the 20 Oct trading update; the 9 Dec morning news batch since the prior refresh is empty and filings add only routine items already on file.  
 Screen remains **strong buy** (10/22, ~45% conviction, 12w stable); price ~11% below the 200-day MA; timing neutral.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-09T11:33:07.594622+00:00
+No trading or results RNS since the 20 Oct trading update; the 9 Dec midday news batch since the morning refresh is empty and filings add only routine items already on file.  
+Screen remains **strong buy** (10/22, ~80% composite, ~46% conviction, 13w stable); Deep Value on at P/B ~0.9; RSI ~42; price ~10% below the 200-day MA.  
 The Oct ~£84m underlying profit guide on soft Heating is unchanged.

@@ -1,6 +1,6 @@
 # Softcat plc (SCT.L) — Research memo
 
-_Version 7 · Updated 2026-12-06T07:53:13.528021+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-09T10:58:53.519146+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Persistent buy screen and filing-aligned FCF £150.9m support accumulation; GDT completion clears deal uncertainty but leaves integration/leverage risk, with rich valuation, 7.6% margin and Piotroski 6/9 limiting full buy endorsement.
+Rationale: Persistent buy screen and £150.9m filing-aligned FCF support accumulate; batch is only routine PDMR dealings, while GDT integration/leverage, rich valuation, 7.6% margin and Piotroski 6/9 limit a full buy endorsement.
 RiskTags: leverage, competitive, cyclical, accounting
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Filing-aligned FCF **£150.9m**, yield **2.7%**, net margin **7.6%** unchanged; 
 Since 29 Nov the batch adds a 1 Dec RNS headline on **completion of the GDT acquisition** (headline only in the feed; no trading update or results in scope).  
 Screen remains **buy** (7/22, stable); persistence **14 weeks** (was 12); timing **neutral** (RSI ~58, price ~flat vs SMA200; was accumulate).  
 Filing-aligned FCF **£150.9m**, yield **2.6%**, net margin **7.6%** unchanged; post-close integration/leverage and Piotroski **6/9** overlays unchanged.
+
+### 2026-12-09T10:58:53.519146+00:00
+Since 6 Dec the batch adds only 8 Dec RNS/REG headlines on director/PDMR dealings (chairman deferred-bonus share exercise); no trading update, results, or filing bodies in scope.  
+Screen remains **buy** (7/22, stable); persistence **15 weeks** (was 14); timing **neutral** but RSI **~68** (was ~58) and price **~7% above** SMA200 (was ~flat).  
+Filing-aligned FCF **£150.9m**, yield **2.5%**, net margin **7.6%** unchanged; post-GDT integration/leverage and Piotroski **6/9** overlays unchanged.

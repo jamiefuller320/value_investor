@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 18 · Updated 2026-12-05T03:09:43.612032+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-09T06:13:24.214186+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: No new disclosures since the 00:21 UTC refresh; the 03:07 UTC news batch is empty. HY27 results and upgraded FY27 guidance still support the buy screen, with competitive, cyclical and governance risks unchanged.
+Rationale: Audited HY27 and upgraded FY27 guidance still underpin the buy screen; the 7 December CFO succession RNS is neutral on earnings but key-person and governance transition remain in focus.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -97,3 +97,30 @@ Last substantive disclosure remains the 13 October audited HY27 results, CyberOn
 No material change since the 00:21 UTC refresh on 5 December.  
 The news batch fetched at 03:07 UTC is empty; no new trading statement, guidance change or RNS beyond the 1 December total voting rights notice.  
 Last substantive disclosure remains the 13 October audited HY27 results, CyberOne acquisition and upgraded FY27 guidance.
+
+### 2026-12-07T17:54:08.058879+00:00
+
+
+### 2026-12-07T21:40:35.924095+00:00
+
+
+### 2026-12-08T05:55:07.787700+00:00
+
+
+### 2026-12-08T07:20:18.611378+00:00
+
+
+### 2026-12-08T17:59:14.182762+00:00
+On 7 December an RNS appointed Andrew Kelly as CFO from no later than 7 June 2027; Andrew Holden will move to a dedicated COO role, as flagged in May.  
+No trading statement or FY27 guidance change since the 13 October audited HY27 results and CyberOne acquisition.  
+The 17:58 UTC news batch is three syndicated Kalkine pieces on the CFO appointment, governance and prior H1 themes—nothing beyond the RNS that alters the FY27 picture.
+
+### 2026-12-09T03:08:06.742589+00:00
+No material change since the 8 December refresh (7 December CFO succession RNS).  
+The 9 December 03:07 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.
+
+### 2026-12-09T06:13:24.214186+00:00
+No material change since the 03:08 UTC refresh on 9 December.  
+The 06:12 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.

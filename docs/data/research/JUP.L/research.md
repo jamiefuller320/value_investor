@@ -1,6 +1,6 @@
 # Jupiter Fund Management Plc (JUP.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T09:46:42.391223+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T12:20:22.873191+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Oct Q3 RNS inflows and record AUM still support the buy screen; nothing filed since then upgrades or undermines that, while cyclical flows and CCLA drag remain.
+Rationale: Oct Q3 inflows and record AUM still support the buy screen; nothing filed since weakens or upgrades that, while cyclical flows, CCLA drag and FCF definition risk remain.
 RiskTags: cyclical, competitive, regulatory, key_person, accounting, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Full-year results are scheduled for 25 Feb 2027; H1 2026 remains the last full e
 Since 28 Oct, indexed coverage is thin: a 30 Oct total voting rights RNS and routine holder TR-1 notices (29 Oct, 6 Nov, 11 Nov), with no new results or trading updates beyond the 15 Oct Q3 update.  
 Press is third-party commentary on inflows, H1 margins and valuation (including “possibly overvalued”), not company filings.  
 Thesis unchanged: Q3 flows/AUM still the baseline; full-year results due 25 Feb 2027 per prior memo.
+
+### 2026-12-09T12:20:22.873191+00:00
+Since 15 Nov, indexed filings are routine TR-1 holder notices (18–19 Nov, 27 Nov, 1 and 3 Dec) with no new results or trading updates beyond the 15 Oct Q3 RNS.  
+Press is third-party commentary on CCLA integration, flow trends and valuation, not company disclosures.  
+Thesis unchanged: Q3 flows and record AUM remain the baseline; full-year results timing not updated in supplied files.

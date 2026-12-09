@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 7 · Updated 2026-12-06T07:35:17.229294+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-09T11:31:25.373186+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: FY26 unaudited finals match October on revenue and adj PBT; statutory EPS fell and H1 FY27 UK LFL risk tempers timing, but £49.6m FCF before investment and net cash still support accumulate on the buy screen.
+Rationale: FY26 unaudited finals confirm revenue and adj PBT growth with strong pre-investment FCF and net cash; statutory EPS fell and H1 FY27 UK LFL risk tempers timing but still supports accumulate on the buy screen.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -43,3 +43,35 @@ Thesis unchanged pending December results; cyclical and FCF-definition risks rem
 2 Dec RNS (unaudited FY26 finals): revenue £261.6m (+4.4%), adj PBT £50.8m (+2.9%), £49.6m free cashflow before investment, net cash £13.5m; statutory PBT/EPS down; UK heatwave £7–8m and £7.3m impairments.
 Outlook warns UK like-for-like revenue may decline in H1 FY27; press on the share reaction is secondary to the RNS.
 Accumulate on the buy screen unchanged; near-term UK trading risk is clearer; accounts remain unaudited pending full December reporting.
+
+### 2026-12-07T17:53:19.815445+00:00
+
+
+### 2026-12-07T21:39:25.506653+00:00
+
+
+### 2026-12-08T05:54:04.734411+00:00
+
+
+### 2026-12-08T07:19:27.219445+00:00
+
+
+### 2026-12-08T17:57:38.188278+00:00
+No new trading or results RNS since the 2 December unaudited FY26 finals already reflected in the memo.  
+7 December director/PDMR shareholding is the only new filing; one 8 December Yahoo Finance piece on the post-results share move is secondary commentary, not company disclosure.  
+Accumulate timing on the buy screen is unchanged.
+
+### 2026-12-09T03:06:33.647585+00:00
+No material change: the 9 Dec news pull adds no articles since the 8 Dec memo refresh.  
+No new trading, results, or other material RNS since the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice already captured.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited accounts risks remain as flagged.
+
+### 2026-12-09T06:11:44.501389+00:00
+No material change: the 9 Dec 06:10 news pull adds no articles since the earlier 9 Dec refresh.  
+No new trading, results or other material RNS since the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-09T11:31:25.373186+00:00
+No material change: the 11:30 news pull adds no articles since the 06:11 refresh.  
+Filings re-fetched at 11:31 show no new trading, results or material RNS beyond the 2 Dec FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; UK LFL and unaudited-accounts risks remain as flagged.

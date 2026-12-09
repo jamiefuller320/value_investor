@@ -1,6 +1,6 @@
 # Grafton Group plc (GFTU.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T09:49:06.366621+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T12:22:25.617151+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Filings still back cheapness, cash flow and buybacks, but the screen stepped down to Buy and news is thin; cyclical GB exposure and unresolved FCF/EPS bases keep overlay sizing below the raw buy signal.
+Confidence: 0.70
+Rationale: Filing-backed cheapness and quality/risk screens still support Buy, but aggregator-only news, a new deteriorating Buy flag, and unresolved FCF/EPS bases keep the overlay below full screen conviction.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -36,3 +36,8 @@ FY2026 £190–200m adjusted operating profit guidance is unchanged on filings.
 Since 30 October, the batch is one Yahoo cash-flow valuation piece only; no trading statement, accounts or buyback RNS.  
 The quantitative screen is **Buy** (4 weeks, stable) versus **Strong Buy** (29 weeks); RSI ~59, neutral timing.  
 Unresolved FCF/EPS basis warnings on the screen are unchanged; FY2026 adjusted operating profit guidance is not refreshed in this batch.
+
+### 2026-12-09T12:22:25.617151+00:00
+Since 15 November, the batch is Kalkine/Armchair Trader headlines and a mid-November TradingView piece citing Ireland/Iberia strength versus weak GB with guidance held; no trading statement, accounts or buyback RNS.
+The screen is **Buy** (1 week, deteriorating) with neutral timing and RSI ~43; FCF and EPS basis warnings are unchanged.
+FY2026 adjusted operating profit guidance is not refreshed in this batch.

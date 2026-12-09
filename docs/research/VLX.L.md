@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 35 · Updated 2026-12-05T03:37:06.607122+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-09T07:00:40.112814+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly confirms strong_buy via improving trend and accumulate timing, but the unresolved FCF basis gap and empty quarterly_income keep conviction below the screen.
+Rationale: Research partly confirms strong_buy via accumulate timing, but the unresolved FCF basis gap and empty quarterly_income still cap conviction below the screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -183,3 +183,30 @@ Sources refreshed 5 Dec 00:55; `quarterly_income` is still empty in the financia
 No material change since the 5 Dec 00:55 UTC refresh: **strong_buy** screen (improving trend) with **accumulate** timing; the three-way FCF gap is still filing £35M / screen TTM £38.7M / company-adj $22.3M.  
 The 03:36 UTC news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 5 Dec 03:36; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-07T18:16:17.433602+00:00
+
+
+### 2026-12-07T22:10:32.806323+00:00
+
+
+### 2026-12-08T06:20:25.017748+00:00
+
+
+### 2026-12-08T07:42:38.995176+00:00
+
+
+### 2026-12-08T18:43:58.876930+00:00
+No material change since the 07:42 UTC refresh: **strong_buy** screen with **stable** trend and **accumulate** timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 18:43 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 8 Dec 18:43; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-09T03:51:15.907368+00:00
+No material change since the 8 Dec 18:43 UTC refresh: **strong_buy** screen with **stable** trend and **accumulate** timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 9 Dec 03:50 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 9 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-09T07:00:40.112814+00:00
+No material change since the 9 Dec 03:51 UTC refresh: **strong_buy** screen with **stable** trend and **accumulate** timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 07:00 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed again 9 Dec 07:00; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

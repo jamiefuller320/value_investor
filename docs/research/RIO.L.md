@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T09:30:41.690587+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-09T06:52:02.468285+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Buy screen still 11/22 but relabelled from strong buy (deteriorating); thin press on Resolution Copper capex only—no RNS—so cheapness holds while statutory 0.73× FCF cover and quality fails cap conviction.
+Rationale: Buy screen holds at 11/22; Kennecott expansion press fits the copper pivot but adds capex—without new filings, cheapness persists while statutory 0.73× FCF dividend cover and quality fails cap conviction.
 RiskTags: cyclical, regulatory, governance, pension, leverage, other
 
 ## Weekly updates
@@ -37,4 +37,31 @@ Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earni
 ### 2026-11-15T09:30:41.690587+00:00
 Screen relabelled **buy** (11/22, 1w, new, deteriorating, RSI ~41) from the prior **strong buy** (28 Oct); model pass count unchanged.  
 Batch news is secondary only—$144m Resolution Copper spend and copper-demand commentary; no RNS, trading statement, or revised 2026 guidance.  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-07T18:14:13.495647+00:00
+
+
+### 2026-12-07T22:07:08.318686+00:00
+
+
+### 2026-12-08T06:17:19.441184+00:00
+
+
+### 2026-12-08T07:40:22.019976+00:00
+
+
+### 2026-12-08T18:37:06.115448+00:00
+No new articles or RNS in the batch since the 8 Dec morning verdict run.  
+Buy screen still 11/22, now five weeks at signal with a stable trend (was one week, deteriorating, after the mid-November relabel from strong buy).  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-09T03:41:36.360463+00:00
+Secondary press reports a $2.9bn nine-year Kennecott expansion (mine life to at least 2041) and a $2.75bn Franco-Nevada silver stream at Kennecott; no RNS in this batch.  
+Buy screen unchanged at 11/22, five weeks at signal, stable trend.  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-09T06:52:02.468285+00:00
+No material change since the early 9 Dec run: this batch only repeats secondary Kennecott expansion coverage; no RNS or revised 2026 guidance.  
+Buy screen unchanged at 11/22, five weeks at signal, stable trend.  
 Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

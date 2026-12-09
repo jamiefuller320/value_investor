@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 19 · Updated 2026-12-05T03:34:09.496020+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-09T06:54:05.332777+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: The 5 Dec overnight pull adds no news; annual-only filings still leave softer-demand themes unverified—screen cheapness/risk fits, so research neither strengthens nor weakens the buy case.
+Rationale: Since the 03:43 refresh the 06:53 news batch is empty; annual-only filings leave demand themes unverified—screen cheapness/risk fits, so research neither strengthens nor weakens the buy case.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -102,4 +102,31 @@ No filing-verified change; earlier unverified Autumn-demand press themes stand.
 ### 2026-12-05T03:34:09.496020+00:00
 Since the 00:52 refresh, the 5 Dec 03:33 news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
 Buy screen persists at 20 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~15% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.
+
+### 2026-12-07T18:14:41.524748+00:00
+
+
+### 2026-12-07T22:07:46.058044+00:00
+
+
+### 2026-12-08T06:17:50.423736+00:00
+
+
+### 2026-12-08T07:40:52.931391+00:00
+
+
+### 2026-12-08T18:38:42.475892+00:00
+Since the 08 Dec morning refresh, the evening news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen persists at 21 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged; price ~12% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.
+
+### 2026-12-09T03:43:34.922149+00:00
+Since the 8 Dec evening refresh, the 9 Dec news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen persists at 21 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~12% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.
+
+### 2026-12-09T06:54:05.332777+00:00
+Since the 03:43 refresh, the 06:53 incremental news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen persists at 21 weeks with 10 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~12% below the 200-day MA.  
 No filing-verified change; earlier unverified Autumn-demand press themes stand.

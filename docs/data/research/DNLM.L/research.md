@@ -1,6 +1,6 @@
 # Dunelm Group plc (DNLM.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T10:09:09.755028+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T12:33:48.009681+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: No new operational disclosure since 15 Oct Q1; thin news and routine AGM leave the buy case as before—modest sales/margin support, but LFL -0.8% and expected H1 PBT decline still cap conviction.
+Confidence: 0.74
+Rationale: Research is neutral on the buy case: no new trading RNS since Q1, only routine disclosures; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
 RiskTags: cyclical, competitive, key_person, leverage, governance
 
 ## Weekly updates
@@ -37,3 +37,8 @@ Restructuring and cyclical risks unchanged.
 Since 30 Oct there is no new trading or results RNS; updates are routine only (2 Nov voting rights, 4/13 Nov PDMR notices, 10 Nov AGM with all resolutions passed).
 Headlines are valuation and YTD price commentary (partial rebound after a ~19% fall); they do not change the Q1 trading or FY27 outlook in the memo.
 FY27 broadly flat adjusted PBT, H1 PBT below prior year, and restructuring/cyclical risks are unchanged.
+
+### 2026-12-09T12:33:48.009681+00:00
+Since 15 Nov there has been no trading or results RNS—only 1 Dec voting rights, 19 Nov own-share purchases, 25 Nov 2026 Sharesave grants (CFO and PDMR), and 4 Dec open-market purchase of 2,088 shares by PDMR Luisa Wright at £8.45.  
+Headlines are valuation and YTD price commentary (Yahoo cites ~23.8% YTD fall); Kalkine pieces note insider buying while “holding its outlook”—not new guidance in the batch.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL -0.8% are unchanged on supplied disclosures.

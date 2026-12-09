@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 18 · Updated 2026-12-05T03:20:46.051957+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-09T06:30:09.491187+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new company disclosure since the buyback completed; research modestly confirms the buy screen on unchanged FY27 guidance, with regulatory, cyclical, accounting and litigation risks intact.
+Rationale: No new disclosure since 9 December; research modestly confirms the buy screen on unchanged November AGM FY27 guidance, with regulatory, cyclical, accounting and litigation risks intact.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -95,4 +95,31 @@ No material change to FY27 outlook or screen inputs in the supplied sources.
 ### 2026-12-05T03:20:46.051957+00:00
 The 5 December morning news batch (since the 00:34 refresh) contains no company-specific articles.  
 Supplied filings include no RNS after completion of the £60m share buyback programme on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-07T18:03:17.108922+00:00
+
+
+### 2026-12-07T21:51:53.253200+00:00
+
+
+### 2026-12-08T06:04:02.550015+00:00
+
+
+### 2026-12-08T07:29:04.198393+00:00
+
+
+### 2026-12-08T18:16:43.028419+00:00
+The 8 December evening news batch contains no company-specific articles since the 07:29 refresh.  
+Supplied filings include no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-09T03:23:29.431837+00:00
+The 9 December morning news batch has no company-specific articles since the 8 December evening refresh.  
+Supplied filings include no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-09T06:30:09.491187+00:00
+The 9 December morning news batch adds only Kalkine Media sector commentary (04:52 UTC)—no new company trading or results disclosure.
+Supplied filings include no RNS after completion of the £60m share buyback on 2 December.
 No material change to FY27 outlook or screen inputs in the supplied sources.

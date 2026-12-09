@@ -1,6 +1,6 @@
 # Hikma Pharmaceuticals PLC (HIK.L) — Research memo
 
-_Version 8 · Updated 2026-10-28T10:53:01.202910+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-09T11:44:05.077801+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.73
-Rationale: Filing-aligned value metrics still support Strong Buy, but only third-party news since mid-Oct and unresolved recall plus statutory FCF gaps partly confirm the screen.
+Confidence: 0.72
+Rationale: November trading update raises the profit floor and Branded outlook but weakens Injectables; the newer buy screen and unresolved FCF cover gaps only partly confirm the case.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Strong Buy screen stable (25 weeks); accumulate overlay unchanged.
 No new material RNS since the 11 Oct refresh; only routine holding disclosures on 20–21 Oct.  
 The news batch is third-party Kalkine/Yahoo/Simply Wall St on CFO succession, UK drug spending, and capex—no primary evidence; unverified blood-pressure recall still has no matching company disclosure.  
 Strong Buy screen stable (28 weeks); accumulate overlay unchanged.
+
+### 2026-12-09T11:44:05.077801+00:00
+5 Nov RNS reaffirmed 2–4% group revenue growth, narrowed operating profit to $740–760m, upgraded Branded (~10% growth) and cut Injectables to broadly flat.  
+9 Nov Umang Vohra director appointment and 7 Dec Wellington below-5% holding disclosure; remaining news is third-party guidance/R&D commentary.  
+Buy screen is new (1w, deteriorating); unverified blood-pressure recall still has no matching company RNS in scope.

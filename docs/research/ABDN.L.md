@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 18 · Updated 2026-12-05T03:04:31.336660+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-09T06:07:26.298916+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -98,3 +98,30 @@ Capital allocation remains the 2 December £200m buyback (from 3 December) and �
 No material change since the 5 December 00:17 UTC structured verdict refresh.  
 The news batch since then is empty; the 03:04 UTC filings index pull adds no substantive company RNS beyond routine third-party holding notices (e.g. Form 8.3 Rotork, 4 December).  
 Latest capital actions remain the 2 December £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-07T17:51:49.752161+00:00
+
+
+### 2026-12-07T21:37:23.703851+00:00
+
+
+### 2026-12-08T05:52:21.720995+00:00
+
+
+### 2026-12-08T07:18:04.370965+00:00
+
+
+### 2026-12-08T17:53:20.108107+00:00
+No material change since the 8 December 07:18 UTC structured verdict refresh.  
+News batch since then is empty; the filings index adds only a 7 December Transaction in Own Shares RNS—routine execution under the 2 December £200m buyback from 3 December.  
+£210m AT1 redemption remains scheduled for 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-09T03:02:14.596521+00:00
+No material change since the 8 December structured verdict refresh.  
+News batch since then is empty; the 9 December filings pull adds no new substantive company RNS.  
+Capital actions remain the £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-09T06:07:26.298916+00:00
+No material change since the 9 December 03:02 UTC structured verdict refresh.  
+News batch since then is empty; the 06:07 UTC filings pull adds no new substantive company RNS.  
+Capital actions remain the £200m buyback (from 3 December) and £210m AT1 redemption due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

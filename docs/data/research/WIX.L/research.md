@@ -1,6 +1,6 @@
 # Wickes Group plc (WIX.L) — Research memo
 
-_Version 6 · Updated 2026-11-15T10:08:26.115208+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T12:32:47.121977+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: No disclosures since 20 Oct Q3 RNS; research neutral on hold—FY26 guidance intact but FCF basis mismatch, leverage and wait timing stay unresolved.
+Rationale: No company update since 20 Oct Q3; research neutral on hold—FY26 guidance untested while FCF basis mismatch, leverage and screen wait timing stay unresolved.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Quant screen unchanged at **hold** (FCF filing vs TTM gap, wait timing, RSI ~78)
 No Wickes trading update or results RNS since the 20 Oct Q3 statement; only a routine director/PDMR declaration on 9 Nov.  
 News since 30 Oct is mis-indexed Wix.com (NASDAQ) content only.  
 Quant screen unchanged at **hold** (FCF filing vs TTM gap, wait timing, RSI ~67).
+
+### 2026-12-09T12:32:47.121977+00:00
+No Wickes trading or results RNS since the 20 Oct Q3 statement; only routine 2 Dec director/PDMR and 4 Dec TR1 (employee benefit trust stake below 3%).
+News since 15 Nov is Kalkine quote-style pieces and mis-indexed Wix.com (NASDAQ) options; nothing thesis-changing.
+Quant screen remains **hold** (FCF filing vs TTM gap unchanged; timing neutral, RSI ~42).

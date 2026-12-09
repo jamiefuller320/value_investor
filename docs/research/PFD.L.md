@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 38 · Updated 2026-12-05T03:30:26.111467+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-09T06:46:59.070593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Syndicated 5 Dec commentary only; no RNS after 12 Nov H1—bond refi and top-end FY guidance still modestly confirm strong buy, but FCF, ROE and liquidity optics remain unresolved.
+Rationale: Filing-backed Openway and H1 themes modestly confirm the strong-buy screen; empty 9 Dec news and unconfirmed completion leave FCF, ROE and liquidity gaps unresolved.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -198,3 +198,32 @@ Strong-buy screen persists; no material change to the accumulate overlay.
 No new RNS or indexed filings since the 5 Dec 00:48 refresh; the latest material disclosure remains the 12 Nov half-year results.  
 The 5 Dec 03:30 news batch adds one syndicated yfinance cash-flow valuation article—no new filing-backed facts.  
 Strong-buy screen persists (fourth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-07T18:11:46.435515+00:00
+
+
+### 2026-12-07T22:03:16.003703+00:00
+7 Dec RNS agrees acquisition of Openway Food Group for c.£84m (10.0× EV/EBITDA), ~£56m revenue; completion expected 8 Dec, funded from cash and committed facilities with contingent consideration.  
+Pro forma net debt/EBITDA expected below 1.0× and adjusted EPS accretive in the first full year per the RNS; international scale step-up after Oct bond redemption and 12 Nov H1 themes.  
+7 Dec 22:02 UTC news batch is empty since the 18:11 refresh; strong-buy screen persists (fifth week); accumulate overlay unchanged pending integration detail and FCF reconciliation.
+
+### 2026-12-08T06:14:03.688624+00:00
+
+
+### 2026-12-08T07:37:59.327520+00:00
+
+
+### 2026-12-08T18:32:27.783621+00:00
+No material RNS since the 7 Dec Openway agreement; the 8 Dec index adds only a routine non-executive PDMR purchase.  
+The 8 Dec afternoon news batch is empty; Openway completion is not separately confirmed in indexed filings.  
+Strong-buy screen persists (fifth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-09T03:37:39.532596+00:00
+No new RNS or indexed filings since the 8 Dec refresh; the 9 Dec news batch is empty.  
+The latest material disclosure remains the 7 Dec Openway agreement RNS; completion is not separately confirmed in indexed filings.  
+Strong-buy screen persists (fifth week); accumulate overlay unchanged, with screen FCF, ROE and liquidity optics still unresolved.
+
+### 2026-12-09T06:46:59.070593+00:00
+No new RNS or indexed filings since the 9 Dec 03:37 UTC refresh; the 06:46 UTC news batch is empty.  
+The latest material disclosure remains the 7 Dec Openway agreement RNS; completion is not separately confirmed in indexed filings.  
+Strong-buy screen persists (fifth week); no material change to the accumulate overlay.

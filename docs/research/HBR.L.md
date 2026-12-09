@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 16 · Updated 2026-12-05T03:44:07.240365+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-09T07:09:01.307729+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.68
-Rationale: Research remains neutral on the buy: no new fundamentals in the 5 Dec batch; filing vs screen FCF gap and leverage still weaken confirmation of the persistent screen signal.
+Rationale: Research stays neutral on the buy: no new fundamentals in the 9 Dec batch; filing vs screen FCF gap and leverage still weaken confirmation of the eight-week buy signal.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -88,3 +88,30 @@ Latest substantive indexed items remain 1 Dec repurchases and Total Voting Right
 News batch since the 4 Dec 23:02 UTC memo is empty; the 5 Dec source refresh adds no new RNS bodies beyond the indexed 3 Dec Holding(s) in Company (no body).  
 Buy screen unchanged (7w, stable); filing FCF ~£1.47bn (3.2× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
 Latest substantive indexed items remain 1 Dec repurchases and Total Voting Rights; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-07T18:22:22.149390+00:00
+
+
+### 2026-12-07T22:17:01.032915+00:00
+
+
+### 2026-12-08T06:27:35.661556+00:00
+
+
+### 2026-12-08T07:47:50.053759+00:00
+
+
+### 2026-12-08T18:53:19.306224+00:00
+Since the 08:07 UTC memo, sources add an 8 Dec indexed RNS (Transaction in Own Shares, week to 4 Dec) plus three Kalkine headlines on buybacks and share cancellation—no new annual or interim accounts.  
+Buy screen stable at 8w; filing FCF ~£1.47bn (~3.24× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+A third-party “output/cash flow guidance” headline is not backed by new operating RNS bodies in this batch (Nov trading update narrative unchanged).
+
+### 2026-12-09T03:57:26.913897+00:00
+News batch since the 8 Dec 18:53 UTC memo is empty; the 9 Dec source refresh adds no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
+Buy screen unchanged (8w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.
+
+### 2026-12-09T07:09:01.307729+00:00
+News batch since the 9 Dec 03:57 UTC memo is empty; the 07:05–07:08 source refresh adds no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
+Buy screen unchanged (8w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) vs screen TTM ~£4.8bn; FCF definition-divergence flag unchanged.  
+No new annual or interim accounts; Nov trading update and $150m buyback narrative unchanged.

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "last_run": {
     "schema_version": 1,
-    "trigger": "analysis_review_follow_up",
-    "evaluated_at": "2026-12-06T10:38:01.460428+00:00",
-    "review_source": "latest.json",
-    "fingerprint": "fdbf137269579c443277",
+    "trigger": "post_run_review_email",
+    "evaluated_at": "2026-12-09T13:27:07.740012+00:00",
+    "review_source": "output/post_run_review.md",
+    "fingerprint": "819e8ad2704eef0f57da",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -16,35 +16,26 @@
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 3,
-      "pr_open_count": 1
+      "open_count": 5,
+      "pr_open_count": 0
     },
     "compile_cap_audit": {
-      "candidate_count": 6,
+      "candidate_count": 5,
       "truncated_count": 0,
-      "post_run_plan_beyond_cap": [
-        "Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and set adjusted"
-      ]
+      "post_run_plan_beyond_cap": []
     },
     "plan_alignment": {
-      "unlinked_plan_titles": [
-        "Harden RNS body pipeline: classify headlines (Full Year / Half Year / Trading Update), resolve Investegate/LSE direct URLs, reject Google News wrappers, and backfill PDF/HTML extract into `filings/bodies/` for indexed items with missing bodies—starting with buy-tier IAG.L (20 without body), INCH.L, BGEO.L, and backlog patterns on MEGP.L/ AEP.L samples",
-        "Populate `operating_cashflow` (and related cash-flow fields) in `CompanyMetrics` from Yahoo cash-flow statements when annual JSON already has OCF",
-        "Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and set adjusted signal consistent with deep_analysis (AEP.L, HIK.L, MEGP.L, MGNS.L patterns)"
-      ],
-      "terminal_only_titles": [
-        "Harden RNS body pipeline: classify headlines (Full Year / Half Year / Trading Update), resolve Investegate/LSE direct URLs, reject Google News wrappers, and backfill PDF/HTML extract into `filings/bodies/` for indexed items with missing bodies—starting with buy-tier IAG.L (20 without body), INCH.L, BGEO.L, and backlog patterns on MEGP.L/ AEP.L samples",
-        "Populate `operating_cashflow` (and related cash-flow fields) in `CompanyMetrics` from Yahoo cash-flow statements when annual JSON already has OCF"
-      ]
+      "unlinked_plan_titles": [],
+      "terminal_only_titles": []
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
-    "idle_backstop_skipped": "engineering queue not idle",
+    "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 3,
-      "pr_open_count": 1
+      "open_count": 5,
+      "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
-    "dispatch_reason": "queue ready — dispatch next open task"
+    "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
   },
   "runs": [
     {
@@ -1043,6 +1034,43 @@
       },
       "tasks_added_estimate": 0,
       "dispatch_reason": "queue ready — dispatch next open task"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-12-09T13:27:07.740012+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "819e8ad2704eef0f57da",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": true,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 5,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 5,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": []
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [],
+        "terminal_only_titles": []
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 5,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
     }
   ]
 }
