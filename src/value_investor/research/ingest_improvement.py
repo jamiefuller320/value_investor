@@ -27,7 +27,6 @@ from value_investor.research.filings import (
     refetch_ir_presentation_sources,
     refetch_uk_primary_filing_bodies,
     refresh_sources_yahoo_cashflow_metrics,
-    rememo_eligibility_from_research_meta,
     sanitize_filings_index,
     thin_zero_body_memo_needs_ingest,
 )
@@ -127,8 +126,6 @@ THIN_ZERO_BODY_MEMO_PRIORITY_BONUS = 14.0
 UK_STATUTORY_INTERIM_LISTING_PRIORITY_BONUS = 6.0
 # Buy-tier screen rows without research_verdict — queue deepen ahead of full-coverage peers.
 BUY_TIER_OVERLAY_UNWIRED_PRIORITY_BONUS = 3.0
-# Buy-tier memos with overlay/FCF screen-input drift — deepen before fresh_memo dedupe stalls.
-BUY_TIER_OVERLAY_STALE_PRIORITY_BONUS = 5.0
 KNOWN_SOURCE_IDS = frozenset(
     {
         "companies_house_accounts",
@@ -373,29 +370,6 @@ def _research_json_for_filing_index(index_path: Path) -> Path | None:
     return candidate if candidate.is_file() else None
 
 
-def _overlay_stale_rememo_ingest_gap(
-    *,
-    ticker: str,
-    output_dir: Path,
-) -> bool:
-    """Buy-tier memos with overlay/FCF drift still need ingest refresh before Sunday rememo."""
-    index_path = prefer_filing_index_path(ticker, output_dir=output_dir)
-    if index_path is None:
-        return False
-    research_json = _research_json_for_filing_index(index_path)
-    if research_json is None:
-        return False
-    try:
-        meta = read_json(research_json)
-    except (OSError, ValueError, TypeError):
-        return False
-    if not isinstance(meta, dict):
-        return False
-    gate = rememo_eligibility_from_research_meta(meta, index_path.parent)
-    reason = str(gate.get("reason") or "")
-    return gate.get("eligible") and reason.startswith("overlay_stale_")
-
-
 def _thin_zero_body_memo_ingest_gap(
     *,
     ticker: str,
@@ -631,8 +605,6 @@ def _priority_score_for_report(
         score += THIN_ZERO_BODY_MEMO_PRIORITY_BONUS
     if report.signal in ("strong_buy", "buy") and not str(report.research_verdict or "").strip():
         score += BUY_TIER_OVERLAY_UNWIRED_PRIORITY_BONUS
-    if _overlay_stale_rememo_ingest_gap(ticker=report.ticker, output_dir=output_dir):
-        score += BUY_TIER_OVERLAY_STALE_PRIORITY_BONUS
     return score
 
 
