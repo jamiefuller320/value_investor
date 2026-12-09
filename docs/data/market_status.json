@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T04:30:13.897820+00:00",
+  "generated_at": "2026-12-09T09:38:01.577397+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -70,7 +70,7 @@
       "us_adr_asia"
     ],
     "spare_sprint": {},
-    "equal_support_generated_at": "2026-12-09T01:21:46.559538+00:00"
+    "equal_support_generated_at": "2026-12-09T08:48:02.146123+00:00"
   },
   "markets": [
     {
@@ -240,9 +240,9 @@
           },
           {
             "date": "2026-09-18",
-            "held": 1008.59,
-            "nav": 1008.59,
-            "held_stock": 1008.59,
+            "held": 1008.6,
+            "nav": 1008.6,
+            "held_stock": 1008.6,
             "cash": 0.0,
             "positions": 64,
             "contributed_capital": null,
@@ -758,9 +758,9 @@
           },
           {
             "date": "2026-11-11",
-            "held": 1023.87,
-            "nav": 1023.87,
-            "held_stock": 1023.87,
+            "held": 1023.88,
+            "nav": 1023.88,
+            "held_stock": 1023.88,
             "cash": 0.0,
             "positions": 64,
             "contributed_capital": null,
@@ -1272,7 +1272,7 @@
         "acted": true,
         "last_run_at": "2026-12-08T07:33:52.967555+00:00",
         "holdings": 35,
-        "nav": 737.98,
+        "nav": 736.33,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
@@ -2175,6 +2175,19 @@
               "buy_tier_level_gbp_fx_warped": 737.98
             },
             "market": 896.34
+          },
+          {
+            "date": "2026-12-09",
+            "held": 901.77,
+            "nav": 901.77,
+            "held_stock": 901.77,
+            "cash": 0.0,
+            "positions": 32,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 736.33
+            },
+            "market": 896.34
           }
         ],
         "series": [
@@ -2214,16 +2227,16 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 79
+            "point_count": 80
           }
         ],
         "last": {
-          "date": "2026-12-08",
-          "held": 901.93,
+          "date": "2026-12-09",
+          "held": 901.77,
           "market": 896.34,
-          "nav": 901.93,
+          "nav": 901.77,
           "positions": 32,
-          "excess_pct": 0.006236
+          "excess_pct": 0.006058
         }
       },
       "learning_depth": null,
@@ -8581,11 +8594,11 @@
         "acted": true,
         "last_run_at": "2026-12-08T07:33:58.833930+00:00",
         "holdings": 8,
-        "nav": 923.61,
+        "nav": 920.91,
         "cash": 0.0,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
-        "epoch0_batch_count": 32
+        "epoch0_batch_count": 31
       },
       "equal_support": {
         "present": true,
@@ -9483,6 +9496,19 @@
               "buy_tier_level_gbp_fx_warped": 923.61
             },
             "market": 981.6
+          },
+          {
+            "date": "2026-12-09",
+            "held": 1121.26,
+            "nav": 1121.26,
+            "held_stock": 1121.26,
+            "cash": 0.0,
+            "positions": 8,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 920.91
+            },
+            "market": 981.6
           }
         ],
         "series": [
@@ -9522,11 +9548,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 73
+            "point_count": 74
           }
         ],
         "last": {
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "held": 1121.26,
           "market": 981.6,
           "nav": 1121.26,
@@ -19055,7 +19081,7 @@
         "hold_near_buy_count": 48,
         "not_buy_tier_count": 163,
         "never_buy_tier_count": 137,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
@@ -20169,7 +20195,7 @@
         "hold_near_buy_count": 13,
         "not_buy_tier_count": 42,
         "never_buy_tier_count": 35,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
