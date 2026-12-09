@@ -41,8 +41,8 @@ in-flight PRs, the traffic pause and the ad-hoc spend checkpoint.
   median schedule delay. Totals, `issues_7d` (lost plus late) and runner hours
   per newly complete name. Marked unavailable when the history could not be
   fetched (no token, or a local `--refresh`).
-- `cold_store`: the archive's last run, the buy-tier entry miss rate, and pack
-  retention. Each apply run's written (ISO week unit, ticker) pairs go into a
+- `cold_store`: the archive's last run, the buy-tier entry miss rate, the last
+  S3 restore and upload, and pack retention. Each apply run's written (ISO week unit, ticker) pairs go into a
   ledger; a pair written again by a later run was not kept. `retained` is
   false when at least half the compared pairs in 28 days were rewrites. Only
   the last pack run before each ops-monitor run is seen.
@@ -73,7 +73,7 @@ All `auto_fixable=false`.
 | **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, ingest schedule, cold store, and the active improvement task |
 | **Data pillar complete names falling** | warn | Complete names more than 5% below 7 days ago. Check which input store went stale before queuing work |
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
-| **Data pillar cold store not retaining packs** | warn | At least half the archive packs compared in 28 days were rewrites of packs an earlier run wrote. Give packs persistent storage before widening the stage ladder |
+| **Data pillar cold store not retaining packs** | warn | The archive's S3 restore or upload failed on its last run, or at least half the packs compared in 28 days were rewrites of packs an earlier run wrote. Hold stage-ladder widening until it clears |
 | **Data pillar complete names scoreboard failed** | warn | The store could not be built |
 
 ## The improvement loop
@@ -115,9 +115,11 @@ and an escalation on it is not cleared.
 
 ### The cold store
 
-The cold store is not a loop target. Retention is a storage decision (where
-packs live between runs), not an input fix, so the warn finding goes to the
-owner. The entry miss rate is reported for trend; it is the outcome the cold
+The cold store is not a loop target. Packs are kept between runs in S3
+(owner, 2026-12-09); the section reports the last restore and upload from
+`docs/data/universe_filing_archive_persistence.json`. The warn finding fires
+when that restore or upload failed, or when later runs rewrite earlier packs,
+and goes to the owner (human task `adhoc-cold-store-retention`). The entry miss rate is reported for trend; it is the outcome the cold
 store exists to lower.
 
 ## Owner actions

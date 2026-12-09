@@ -56,6 +56,7 @@ Post-run review in the email bundle feeds Analysis tab themes; clearance policy:
 | `data-backup.yml` | External **primary** | `30 12 * * 0` → `data-backup.yml` | Sun 12:30 (after email) |
 | `engineering-queue.yml` | External **primary** | `15 * * * 1-5` → `engineering-queue.yml` (hourly :15 UTC) | Hourly weekdays (backup) |
 | `dashboard-bridge.yml` | External **primary** | Every day every **10m** (`0/10/20/30/40/50` × all hours; `wdays` `[-1]`) → `dashboard-bridge.yml` | `*/10 * * * *` (backup; often drifts hours) |
+| `universe-filing-archive-pack.yml` | External **primary** | Every day **22:00** (`wdays` `[-1]`) → cold-store archive pack inside the 21:00–05:00 quiet window | `0 22 * * *` (backup; drifted 3–9h, past the window) |
 | `euro-ingest-loop.yml` | External **primary** | Mon–Sat **07:15 + 10:15**; daily **13:15 + 16:15** (Sunday morning skipped for quiet bundle) → sprint ≤4×/day × 24 | Same as external |
 | `library-ingest-sprint.yml` | External **primary** | Mon–Sat **07:45 + 10:45**; daily **13:45 + 16:45** (stream 1). Stays enabled when the seated backlog is empty so catalogue explore can take one name. | Same as external |
 | `library-ingest-sprint-2.yml` | External **primary** | Mon–Sat **08:15 + 11:15**; daily **14:15 + 17:15** (stream 2). Stays enabled when the seated backlog is empty so catalogue explore can take one name. | Same as external |

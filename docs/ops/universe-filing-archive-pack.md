@@ -20,16 +20,29 @@ The complete-names scoreboard scores it on pack retention and the entry miss
 rate, and warns **Data pillar cold store not retaining packs**
 ([runbook](complete-names-scoreboard.md#the-cold-store)).
 
-**Retention gap (found 2026-12-09).** Packs are written to the runner's disk
-and discarded with it; only the run, review and status JSON are committed.
-Every apply run since 9 November has rewritten the same first names of the
-current week (for example `ABN.AS`, `ADYEN.AS`, `EBS.VI` on 3, 5 and 7
-December), so the store has not accumulated, and the stage-ladder widen
-multiplies fetches without growing it. The nightly trigger is GitHub
-`schedule` only, and its 22:00 UTC slot has fired between about 01:30 and
-07:30 UTC; since 8 December the starts have landed after the quiet window
-closes at 05:00 (`quiet_only`, nothing written). Persistent
-storage is an owner decision (human task `adhoc-cold-store-retention`).
+**Retention gap (found 2026-12-09).** Packs were written to the runner's disk
+and discarded with it; only the run, review and status JSON were committed.
+Every apply run since 9 November rewrote the same first names of the current
+week (for example `ABN.AS`, `ADYEN.AS`, `EBS.VI` on 3, 5 and 7 December), so
+the store did not accumulate, and the stage-ladder widen multiplied fetches
+without growing it. The nightly trigger was GitHub `schedule` only, and its
+22:00 UTC slot fired between about 01:30 and 07:30 UTC; from 8 December the
+starts landed after the quiet window closes at 05:00 (`quiet_only`, nothing
+written).
+
+**Fix (owner chose S3, 2026-12-09):**
+
+| Piece | Role |
+|-------|------|
+| Store | `${BACKUP_S3_URI}cold-store/universe_filings/` (the weekly data-backup bucket, own prefix), same `AWS_*` secrets |
+| Before the pack | `python -m value_investor.universe_filing_archive_persist restore` pulls every `pack_index.json` (indexes only, not bodies), so the writers skip tickers already held and the cap fills with the next uncovered names |
+| After the pack | `... persist` uploads new packs with `aws s3 sync`, never `--delete`. Runs even when the pack step fails; the pack step has a 24-minute timeout so a kill still leaves time to upload |
+| Status | `docs/data/universe_filing_archive_persistence.json` (restore / persist outcome, files moved, local packs), committed with the run |
+| Trigger | cron-job.org primary at 22:00 UTC (`universe-filing-archive-pack` in `scripts/import_cron_jobs.py`, L515); the GitHub schedule stays as a backup |
+| Failure | Both steps fail open (missing secret or CLI error recorded, lane carries on); the scoreboard warns **Data pillar cold store not retaining packs** with the error |
+
+Packs are still only an accelerator: nothing hydrates them into live research
+yet (`try_hydrate_pack` has no caller outside the writer).
 
 ## Learning question
 
@@ -94,7 +107,7 @@ This order must **not** drive `euro-ingest-loop` / sprint streams.
 | Workflow | `.github/workflows/universe-filing-archive-pack.yml` — cron `0 22 * * *` |
 | Gate | `archive_lane_gate` — suspend on unmeasured/zero-body and stuck flags; `quiet_only` outside band; `head_needs_fat_slot` does not suspend; fail-open exit 0 |
 | Runner | `ftse-universe-archive-pack --apply` (caps from committed `stage_ladder`; optional `--max-units` / `--max-http-fetches` overrides) |
-| Writers | `universe_filing_archive_writer` → cold root `docs/data/archive/universe_filings/` (gitignored) |
+| Writers | `universe_filing_archive_writer` → cold root `docs/data/archive/universe_filings/` (gitignored; kept between runs in S3, see Role in the Data pillar) |
 | Last run | `docs/data/universe_filing_archive_pack_run.json` (includes `capacity_isolation`, capped `unit_results`, `unit_status_counts`) |
 | Bottleneck review | `docs/data/universe_filing_archive_bottleneck_review.json` (`by_market` attempted/completed from unit results) |
 | Status panel | `docs/data/universe_filing_archive_status.json` — thin Ops card plus Automation → Archive (`#automation/archive`) |
