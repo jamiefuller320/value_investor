@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 44 · Updated 2026-12-08T18:34:32.081715+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-09T03:39:29.226080+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: 8 Dec Goldman EU media headlines are thin colour and do not name Prosus; research still weakens the buy on H1 profit/cash-flow pressure, Tencent disposal reliance, and unverified screen TTM FCF.
+Rationale: Simply Wall St (9 Dec) recaps mixed H1 and valuation doubts without new metrics; research still weakens the buy on cash-flow pressure, Tencent reliance, and unverified screen TTM FCF.
 RiskTags: governance, customer_concentration, accounting, leverage, competitive
 
 ## Weekly updates
@@ -220,3 +220,8 @@ Filings index unchanged on re-fetch; Yahoo `quarterly_cashflow` remains empty af
 The 8 Dec batch adds Goldman Sachs headlines on EU media and internet upside into 2027; Prosus is not named in the pack summaries.  
 A European equities piece is macro-only; filings index unchanged on re-fetch.  
 Yahoo `quarterly_cashflow` is still empty after the 18:33 financials pull, so screen TTM FCF remains unverified.
+
+### 2026-12-09T03:39:29.226080+00:00
+The 9 Dec batch adds a Simply Wall St headline on mixed half-year results and valuation questions; detail is not in the pack.  
+Filings index unchanged on re-fetch; no new filing bodies.  
+Yahoo `quarterly_cashflow` remains empty after the 9 Dec financials pull, so screen TTM FCF is still unverified.

@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 39 · Updated 2026-12-08T18:20:01.119450+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T03:26:22.678036+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: A 7 Dec 8-K records voluntary EVP Global Services departure without disagreement; filed Q3 economics are unchanged, so research stays neutral on the strong buy.
+Rationale: No filings or Gartner-specific news since the 7 Dec EVP departure 8-K; filed Q3 economics are unchanged, so research stays neutral on the strong buy.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -193,3 +193,8 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 Filings refreshed at 18:19 UTC on 8 Dec add an 8-K (filed 7 Dec): EVP Global Services & Delivery Scott Hensel steps down on 31 Dec, with no disagreement on financials or operations.  
 The 8 Dec afternoon news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Anthropic, broad market commentary).  
 Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures; prior risk themes are unchanged.
+
+### 2026-12-09T03:26:22.678036+00:00
+Filings refreshed at 03:26 UTC on 9 Dec add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 9 Dec news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Berkshire, WSJ market commentary, Amadeus IT Group).  
+No material change.

@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 39 · Updated 2026-12-08T18:41:19.784491+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T03:47:55.439905+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.68
-Rationale: Stifel and Bernstein target cuts and a ~7% slide reinforce cyclical risk in headlines; ~$59bn TTM FCF with no new filings keeps research neutral on strong buy.
+Rationale: Follow-on slide and buyback-doubt headlines add cyclical noise only; ~$59bn TTM FCF with no new filings keeps research neutral on strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -192,4 +192,9 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 ### 2026-12-08T18:41:19.784491+00:00
 On 8 Dec MU fell roughly 6–7% as Bernstein cut its rating (PT $760, DRAM peaking within twelve months) and Stifel trimmed targets; coverage questions faith in the memory trade.  
 Mixed Q1-preview, buyback-restart and HBM-demand colour; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-09T03:47:55.439905+00:00
+Follow-on headlines extend 8 Dec’s slump (coverage cites an ~8.5% close) with MarketWatch scepticism on the planned buyback and mixed Dec 17 earnings-preview pieces.  
+No new filings or sourced financials in this batch.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

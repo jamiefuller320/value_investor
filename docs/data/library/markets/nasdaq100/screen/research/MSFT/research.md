@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 16 · Updated 2026-12-08T18:29:44.234245+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-09T03:34:33.361591+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Cited AI-safety legislation advocacy adds regulatory positioning colour only; September filing-backed research still modestly confirms the buy screen amid OpenAI and backlog-concentration overhangs.
+Rationale: Extended AI-safety and cybersecurity messaging is colour only; a cited $710 target is commentary—September filing-backed research still modestly confirms buy amid OpenAI and backlog overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -82,3 +82,8 @@ The September filing-based picture is unchanged; OpenAI and customer-concentrati
 Coverage highlights Brad Smith’s call for US AI-safety legislation and limits on dangerous AI capabilities, with a modest intraday share rebound tied partly to that messaging.  
 Opinion pieces recycle OpenAI revenue-stall and drawdown-from-peak themes; cited holder and price-target headlines are commentary, not new fundamentals.  
 Reported alignment with Meta on ending data-centre contract NDAs is peripheral; no new SEC filings or sourced financials in this batch—the September filing-based picture is unchanged.
+
+### 2026-12-09T03:34:33.361591+00:00
+Hayete Gallot’s Wells Fargo TMT remarks frame AI-driven attacks and AI defences; Brad Smith’s bipartisan AI-safety push and a cited $710 target repeat prior themes.  
+Routine director stock-unit grants and peripheral listicles (Morningstar Copilot connectors, macro AI-limitation panels) are not fundamental read-throughs.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

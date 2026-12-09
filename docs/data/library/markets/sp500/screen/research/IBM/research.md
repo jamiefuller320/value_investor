@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 39 · Updated 2026-12-08T18:17:36.554264+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T03:24:21.888991+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: 8 Dec headline extends post-quantum sentiment without new SEC filings; research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
+Rationale: Post-quantum and analyst-target headlines add sentiment only; without new filings, research stays neutral on the buy case and prior leverage, pension and competitive risks are unchanged.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -192,4 +192,9 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 ### 2026-12-08T18:17:36.554264+00:00
 Since the 07:29 run, one headline cites CEO Krishna on encryption timelines and Wall Street post-quantum read-through; it adds no filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-09T03:24:21.888991+00:00
+Since the 8 Dec run, headlines cite a reported ~6% encryption-overhaul rally, RBC lifting its price target to $300 ahead of Quantum Day, and Dow-leader coverage; third-party pieces also flag slower earnings growth and a rich multiple.
+No new SEC filing bodies appear beyond the 19 Nov yen-note 8-K already in the library.
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

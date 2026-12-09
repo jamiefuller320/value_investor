@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 38 · Updated 2026-12-08T18:11:12.773251+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-09T03:19:36.782999+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below sourced TTM ~$17.15bn; Dec press adds JPMorgan and BMO target cuts on peaking power orders atop Redburn—research still weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below sourced TTM ~$17.15bn; latest press reinforces JPM target cut and peaking-order fears while a Canada aeroderivative win does not close the FCF gap—research weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
@@ -188,3 +188,8 @@ Redburn oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps
 8 Dec batch adds BMO target cut to $1,075 and Yahoo recap of JPMorgan “peaking power orders” after Redburn; press cites 2026 FCF guidance $16–17bn—unverified beyond commentary.  
 18:10 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from 4 Dec remain unresolved.
+
+### 2026-12-09T03:19:36.782999+00:00
+9 Dec batch since 8 Dec 18:11 UTC adds a JPMorgan downgrade headline (PT $950), an NLH aeroderivative contract and valuation commentary; no new SEC filings.
+03:19 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps remain unresolved.

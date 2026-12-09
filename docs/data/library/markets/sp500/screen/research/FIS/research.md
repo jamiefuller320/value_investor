@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 51 · Updated 2026-12-08T18:04:57.850429+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-09T03:14:06.556394+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No filings since the 4 Nov Q3 print; third-party commentary flags Capital Markets execution pressure versus Banking strength, so leverage, governance and litigation still weaken the strong buy case.
+Rationale: No filings since Q3; commentary highlights a February growth proof test without easing leverage, governance or litigation concerns, weakening the strong buy case.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -251,4 +251,9 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 ### 2026-12-08T18:04:57.850429+00:00
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news: a Sycamore Capital Q3 2026 letter cites Capital Markets execution issues despite Banking strength; a Business Insider quote page has no issuer disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-09T03:14:06.556394+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news: Quantisnow on analyst Alex Brooks’s February hurdle to prove ~4% growth; one generic fintech screener without FIS-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

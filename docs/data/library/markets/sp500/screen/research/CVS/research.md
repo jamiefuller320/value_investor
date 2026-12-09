@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 40 · Updated 2026-12-08T18:02:15.223881+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-09T03:11:16.348169+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 filing profits and cash support accumulate; fresh commentary repeats raised 2026 EPS/cash targets and separation risk without new SEC detail, so research stays below the screen strong-buy signal.
+Rationale: Q3 filing profits and cash support accumulate; a surviving Tennessee PBM court challenge adds regulatory noise without new SEC detail, so research stays below the screen strong-buy signal.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -198,3 +198,8 @@ No material change versus the 00:24 refresh.
 Since 07:20 UTC, two yfinance pieces rehash low-multiple value debate and raised 2026 EPS/cash-flow outlook with separation risks (news only, not filings).
 Humana reinsurance headline is peer-only; CVS is not named.
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 07:20 refresh.
+
+### 2026-12-09T03:11:16.348169+00:00
+Since 18:02 UTC, headlines say CVS and Cigna defeated a motion to dismiss a Tennessee pharmacy-benefit law court challenge (news only, not filings).  
+An Aetna autism-care navigation item is operational PR; split economics remain undisclosed.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change versus the 08 Dec refresh.

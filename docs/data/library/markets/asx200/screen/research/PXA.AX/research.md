@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 21 · Updated 2026-12-08T18:35:11.358018+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-09T03:39:55.027265+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.55
-Rationale: No new articles; FY27 cuts, softer transfers and pending IPART still temper the buy screen while on-file FCF and deleveraging partly support cheapness.
+Rationale: Empty news batch; FY27 cuts, softer transfers and pending IPART still temper the buy screen while on-file FCF and deleveraging partly support cheapness.
 RiskTags: regulatory, cyclical, competitive, accounting, leverage
 
 ## Weekly updates
@@ -105,3 +105,8 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 No material change: the 8 Dec afternoon news batch since the 07:38 refresh contains no new articles.  
 Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
 Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; no new ASX filing bodies in this batch.
+
+### 2026-12-09T03:39:55.027265+00:00
+No material change: the 9 Dec news batch since the 8 Dec afternoon refresh contains no new articles.  
+Prior themes—FY27 guidance cuts, softer Australian transfers, pending IPART ELNO review, UK spend—remain per the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; filings re-fetched 9 Dec without new ASX bodies.

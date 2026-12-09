@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 38 · Updated 2026-12-08T18:42:19.321515+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-09T03:48:55.620951+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Research still weakens the buy: pre-results commentary cites China weakness, BofA underperform, Moody's downgrade and flat dividend; no new SEC filings in the batch.
+Rationale: Research still weakens the buy: peer holiday softness adds cyclical read-through; prior China, dividend and reset themes unchanged; no new SEC filings in the batch.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -190,3 +190,8 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 Since the 07:42 refresh, the batch is commentary only ahead of Q2; no new SEC filings in the supplied set.  
 Headlines cite China weakness, BofA underperform versus UBS-neutral Q2 expectations, wholesale-reset debate, cited Moody's downgrade and flat-dividend pressure.  
 Aug-2026 10-Q pressure and Belgian duty/VAT and franchise-reset themes are unchanged; Q2 FY27 on 17 Dec remains outside sources.
+
+### 2026-12-09T03:48:55.620951+00:00
+Since the 8 Dec evening refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines are mostly Lululemon sluggish holiday sales and footwear exit; one NKE share-move headline and peripheral Academy footwear context.  
+Aug-2026 10-Q pressure and prior reset, Belgian duty/VAT and pre-Q2 themes are unchanged; Q2 FY27 on 17 Dec remains outside sources.

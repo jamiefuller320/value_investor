@@ -1,6 +1,6 @@
 # Whitehaven Coal Limited (WHC.AX) — Research memo
 
-_Version 24 · Updated 2026-12-08T18:58:13.126392+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-09T04:02:32.031062+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.61
-Rationale: No new ASX disclosure in this batch; Winchester South litigation remains absent from filings; FY26 leverage, cyclicals and unverified screen FCF leave research neutral on the buy signal.
+Rationale: 9 Dec batch is third-party key-markets commentary only; Winchester South litigation still absent from filings; FY26 leverage, cyclicals and unverified A$502m screen FCF leave research neutral on the buy signal.
 RiskTags: cyclical, leverage, regulatory, litigation
 
 ## Weekly updates
@@ -117,5 +117,10 @@ FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged 
 
 ### 2026-12-08T18:58:13.126392+00:00
 8 Dec batch is one third-party Citiwarrant instalment-mini item—no new ASX disclosure.  
+Latest filings remain 5 Nov AGM and 29 Oct buy-back update; Winchester South litigation is still absent from the filing pack.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-09T04:02:32.031062+00:00
+9 Dec batch adds one Kalkine item on key export markets—no new ASX disclosure.  
 Latest filings remain 5 Nov AGM and 29 Oct buy-back update; Winchester South litigation is still absent from the filing pack.  
 FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.

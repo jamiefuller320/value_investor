@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 32 · Updated 2026-12-08T18:41:56.286880+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-09T03:48:25.042576+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; thin 8 Dec news and zero model passes leave cost and Red Chris risks unresolved.
+Rationale: Filing-aligned ~$7.3bn and TTM ~$10.1bn FCF still support the buy screen; empty 9 Dec news and zero model passes leave cost and Red Chris risks unresolved.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -160,3 +160,8 @@ Filings index refreshed at 03:35 on 5 Dec with 20 items; no new company-specific
 Since the 07:42 refresh, three items: Gold Fields–Northern Star M&A (sector only), macro gold versus miners, and a Trefis NEM risk piece with no usable summary.  
 Buy screen and zero model passes unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.  
 Filings index refreshed at 18:41 with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-09T03:48:25.042576+00:00
+News batch since the 8 Dec 18:41 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in the file set.  
+Filings index refreshed at 03:48 on 9 Dec with 20 items; no new company-specific disclosure in the batch.

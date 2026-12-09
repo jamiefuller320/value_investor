@@ -1,6 +1,6 @@
 # China Hongqiao Group Limited (1378.HK) — Research memo
 
-_Version 47 · Updated 2026-12-08T17:51:30.053944+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-09T03:00:27.448073+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Unchanged filing-aligned ~RMB39.0bn OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures and only a false-positive news hit.
+Rationale: Unchanged filing-aligned ~RMB39.0bn OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures and only false-positive news.
 RiskTags: cyclical, leverage, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -234,4 +234,9 @@ Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unv
 ### 2026-12-08T17:51:30.053944+00:00
 Sources refreshed 8 Dec 2026 (~17:50 UTC); filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
 Since the morning memo the news batch has one false-positive “1378” hit (ESCO Technologies); no Hongqiao-relevant items and no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-09T03:00:27.448073+00:00
+Sources refreshed 9 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+Since the 8 Dec memo the news batch has one false-positive “1378” hit (Quantisnow); no Hongqiao-relevant items and no new HKEX results or trading updates in sources.  
 Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.

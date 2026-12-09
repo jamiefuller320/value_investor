@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 38 · Updated 2026-12-08T18:53:41.783152+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-09T03:58:03.366847+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Afternoon headlines add a session bounce and Juniper or sovereign-cloud commentary but no new SEC items; furnished Q4 margin, inventory and leverage still leave research short of confirming the strong buy screen.
+Rationale: Evening headlines add a ~7.3% bounce recap and a reported officer share sale but no new SEC items; furnished Q4 margin, inventory and leverage still leave research short of confirming the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -188,3 +188,8 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 8 December afternoon headlines cite a ~5% session bounce, echo the $0.17 dividend from furnished materials, and add Juniper integration or sovereign-cloud commentary; peer pieces flag Nvidia supply-chain testimony.  
 Sector items on Supermicro and Nvidia controls are not HPE-specific; Dell comparison pieces extend the AI-margin debate.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-12-09T03:58:03.366847+00:00
+Since the afternoon refresh, evening headlines cite a ~7.3% share jump recap and a reported ~$4.92M officer share sale slated; both are commentary-only versus new fundamentals.  
+No new SEC items since the 23 November 8-K; the latest interim periodic report in the set remains the Q3 10-Q (31 July 2026).  
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.

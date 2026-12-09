@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 20 · Updated 2026-12-08T18:42:37.059429+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-09T03:49:19.618688+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Bernstein purchase-order visibility and a cited ~11% monthly rebound add demand colour, but Goldman downgrade, insider-sale and margin-cycle themes still mildly weaken the hold case with zero quant passes.
+Rationale: Thin 9-Dec news adds no new fundamentals; prior Goldman, insider-sale and margin-cycle themes still mildly weaken the hold case with zero quant passes.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -97,4 +97,9 @@ No material change.
 ### 2026-12-08T18:42:37.059429+00:00
 8-Dec headlines cite Bernstein on four- to five-quarter purchase-order visibility and a cited ~11% one-month rebound, partly offset by renewed Goldman downgrade comparisons and weekly drawdown debate.  
 Peer SanDisk turbulence and broader chip-sector rebound headlines are sector colour only; no new company filings in this batch.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-09T03:49:19.618688+00:00
+Post-8-Dec headlines are only a Yahoo AI-dividend listicle (storage-sector colour) and an options chart page; no new company filings.
+Bernstein PO visibility and Goldman downgrade themes from the 8-Dec refresh remain the last substantive news.
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

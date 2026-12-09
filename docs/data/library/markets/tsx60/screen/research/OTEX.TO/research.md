@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 1 · Updated 2026-12-09T00:09:13.474213+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-09T03:36:20.233305+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,13 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.58
-Rationale: The strong-buy screen rests on Yahoo FY2026 FCF (~$808m) with zero model/family passes and no FY2026 cash flow in the truncated 10-K body; filings show ~$5.8bn debt, goodwill-heavy equity, and Q1 FY2027 revenue down ~4% YoY despite stron...
+Confidence: 0.57
+Rationale: The strong-buy screen leans on ~$808m FY2026 FCF in vendor data, but zero filing bodies to cross-check, heavy leverage, goodwill-heavy negative tangible equity, and softer Q1 revenue weaken conviction.
 RiskTags: leverage, competitive, accounting
+
+## Weekly updates
+
+### 2026-12-09T03:36:20.233305+00:00
+No new articles in the 2026-12-09 news batch since the prior structured verdict.
+Vendor financials still show FY2026 FCF ~$808m and ~$6.0bn total debt; the filings index lists zero bodies this refresh.
+Q1 FY2027 (Sep-2026) revenue ~$1.24bn remains ~4% below the year-ago quarter.

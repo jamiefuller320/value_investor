@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 39 · Updated 2026-12-08T18:44:21.371448+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-09T03:51:43.222038+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.67
-Rationale: Bernstein-cited multi-quarter HDD orders and on-file Q1 FY26 revenue and ~$4.29bn TTM FCF partly confirm buy; peer memory-peak warnings leave cyclical risks unresolved.
+Rationale: On-file Q1 FY26 revenue and ~$4.29bn TTM FCF plus prior Bernstein HDD order colour partly confirm buy; thin post-refresh news and peer cycle warnings leave cyclical risks unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -195,3 +195,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 Monday’s batch adds Bernstein purchase-order commentary (four to five quarters out) for WDC and Seagate, plus third-party neocloud/HDD demand pieces; peer Micron peak-cycle warnings add cyclical colour.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-09T03:51:43.222038+00:00
+The post-18:44 batch is thin: three Yahoo options put-contract chart pages only; no WDC-specific fundamentals in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstein HDD order themes from the prior refresh are unchanged.

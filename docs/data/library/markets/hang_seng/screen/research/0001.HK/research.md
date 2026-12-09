@@ -1,6 +1,6 @@
 # CK Hutchison Holdings Limited (0001.HK) — Research memo
 
-_Version 33 · Updated 2026-12-08T17:50:20.354126+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-09T02:59:30.154051+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Research is neutral on the buy signal—unchanged filing-backed cash flows are offset by unresolved Panama and AS Watson risks and unverified screen TTM FCF.
+Rationale: Research is neutral on the buy signal: unchanged filing-backed cash flows offset by unresolved Panama and AS Watson risks and unverified screen TTM FCF.
 RiskTags: regulatory, leverage, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -163,5 +163,10 @@ Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow 
 
 ### 2026-12-08T17:50:20.354126+00:00
 The 8 Dec 17:50 UTC news batch adds no CK Hutchison headlines since the 07:16 run.  
+Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listing (11 Nov) remain the latest substantive items; the HKEX set is still nine filings.  
+Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow is still empty, so TTM FCF remains unverified.
+
+### 2026-12-09T02:59:30.154051+00:00
+The 9 Dec 02:59 UTC news batch adds no CK Hutchison headlines since the 8 Dec 17:50 run.  
 Panama’s PPC criminal complaint (18 Nov) and the deferred AS Watson dual listing (11 Nov) remain the latest substantive items; the HKEX set is still nine filings.  
 Screen OCF HK$62.6bn and FCF HK$41.7bn are unchanged; Yahoo quarterly cash flow is still empty, so TTM FCF remains unverified.

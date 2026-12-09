@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 8 · Updated 2026-12-08T18:17:18.313309+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-09T03:24:03.707644+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Latest filing remains the 21 Oct Q3 RNS; the buy screen still fits quality/GARP, but dual FCF definitions and Peru/Brazil cyclical/regulatory risk keep research shy of full buy confirmation.
+Rationale: Latest operational RNS is still 21 Oct Q3; immaterial Nov TR-1 only. Buy fits quality/GARP, but dual FCF definitions and cyclical/regulatory risk stop research confirming a full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -40,3 +40,8 @@ Quantitative screen remains buy; FCF filing vs TTM mismatch and weak liquidity o
 No new RNS or regulatory filings since the 21 October Q3/9M production report; Monte Do Carmo FID status is not updated in supplied sources.  
 Today’s news batch is unrelated Google hits (Lloyds, Persimmon, Thales) plus a generic Yahoo Finance quote page—no Hochschild-specific disclosure.  
 No material change to screen inputs; FCF filing vs TTM mismatch and liquidity/leverage flags are unchanged.
+
+### 2026-12-09T03:24:03.707644+00:00
+No articles in the news batch since the 8 Dec refresh; operational disclosure is still the 21 Oct Q3/9M production RNS.  
+The only newer RNS in supplied filings is 25 Nov VanEck major-holding TR-1 (stake above 5%)—routine, not operational. Monte Do Carmo FID is still not updated in sources.  
+Buy screen unchanged; filing vs TTM FCF mismatch and liquidity/leverage flags are as before.

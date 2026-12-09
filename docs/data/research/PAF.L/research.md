@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 22 · Updated 2026-12-08T18:31:52.479426+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-09T03:37:08.786252+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Filing-aligned ~£341m FCF still supports the strong buy screen; no trading RNS since 19 Nov AGM and thin news—research confirms metrics but keeps accumulate on governance overlay.
+Rationale: Filing-aligned ~£341m FCF still supports the strong buy screen; empty news and no post-AGM trading RNS—research confirms metrics but accumulate persists on governance overlay.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -109,4 +109,9 @@ No company RNS since the 19 Nov AGM; news since 29 Nov is one third-party Simply
 ### 2026-12-08T18:31:52.479426+00:00
 Strong buy screen remains stable (16/22 models, four weeks, neutral timing); filing-aligned FCF ~£341m is unchanged versus the 2 Dec refresh.  
 No trading RNS since the 19 Nov AGM; 3 Dec CDI monthly movement only; 8 Dec news is one third-party Kalkine piece on FY26 record results.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-09T03:37:08.786252+00:00
+No company RNS or news since the 8 Dec refresh; the news batch is empty.  
+Strong buy screen unchanged (16/22 models, four weeks, neutral timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.

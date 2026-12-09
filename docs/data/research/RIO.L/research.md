@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 11 · Updated 2026-12-08T18:37:06.115448+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-09T03:41:36.360463+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Persistent buy screen (11/22, 5w stable) with no new filings or press; research supports cheapness but unchanged 0.73× statutory FCF cover and quality fails still cap conviction.
+Rationale: Persistent buy screen with Kennecott capex and silver-stream press aligning with the copper pivot but adding capital intensity; without new filings, cheapness holds while FCF cover and quality fails still cap conviction.
 RiskTags: cyclical, regulatory, governance, pension, leverage, other
 
 ## Weekly updates
@@ -55,3 +55,8 @@ Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earni
 No new articles or RNS in the batch since the 8 Dec morning verdict run.  
 Buy screen still 11/22, now five weeks at signal with a stable trend (was one week, deteriorating, after the mid-November relabel from strong buy).  
 Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-09T03:41:36.360463+00:00
+Secondary press reports a $2.9bn nine-year Kennecott expansion (mine life to at least 2041) and a $2.75bn Franco-Nevada silver stream at Kennecott; no RNS in this batch.  
+Buy screen unchanged at 11/22, five weeks at signal, stable trend.  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

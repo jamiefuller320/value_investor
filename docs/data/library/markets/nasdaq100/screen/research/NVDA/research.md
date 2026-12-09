@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 16 · Updated 2026-12-08T18:55:04.130723+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-09T03:35:33.154231+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.50
-Rationale: Filed ~$97B FCF still supports the buy screen, but governance and regulatory overhang—including delayed 10-Q press—weakens the case; no new interim 10-Q body in the supplied pack.
+Rationale: Filed ~$97B FCF still fits the strong-buy screen, but regulatory, governance and litigation press—and no delayed quarterly 10-Q body in the pack—continue to weaken the case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -76,3 +76,8 @@ No new SEC interim filing body in the supplied pack; filed OCF/FCF remain ~$103B
 The post-18:30 batch is two Market Hang panel segments on Huang’s accountability and reported “divergence” inside Nvidia, alongside broader AI-limitation and Fed-rate commentary—not new disclosures.  
 No new SEC filing bodies in the pack; filed OCF/FCF remain ~$103B/~$97B on the existing file set.  
 Regulatory, governance and delayed 10-Q press themes from earlier 8 Dec coverage are unchanged.
+
+### 2026-12-09T03:35:33.154231+00:00
+9 Dec headlines cite Asian tech weakness, Nvidia/Fed uncertainty and press that the delayed quarterly 10-Q may be filed imminently; smuggling-indictment and legal-overhang recaps dominate.
+No new SEC interim filing body in the supplied pack; filed OCF/FCF remain ~$103B/~$97B on the existing file set.
+Regulatory, governance and accounting themes are unchanged versus the 8 Dec refresh; quantitative screen signal remains strong buy.

@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 38 · Updated 2026-12-08T18:01:42.924882+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-09T03:10:44.843139+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Dec 8 sentiment on cyber bounce and AI networking is neutral-to-supportive colour only; unchanged Q1 FY27 EPS $1.14 on ~$18.5bn revenue still modestly confirms the buy screen amid familiar risks.
+Rationale: Wells Fargo CFO colour on ~$9bn AI revenue is supportive headline only; “fully priced” debate is neutral on filings, while unchanged Q1 FY27 ~$18.5bn revenue still modestly confirms the buy screen amid familiar risks.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -188,3 +188,8 @@ Post-quantum rally colour, uncorroborated layoff talk and governance themes from
 Since the 07:20 UTC pass, headlines add a cybersecurity peer bounce naming CSCO, WSJ AI commentary from Cisco’s president, and trending or Wi‑Fi rally pieces; a Trefis uplift item has no underlying detail in the batch.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged with Q1 FY27 ~$18.5bn revenue per the snapshot; uncorroborated layoff and governance themes from earlier passes persist.
+
+### 2026-12-09T03:10:44.843139+00:00
+Since the 8 Dec evening pass, headlines cite CFO Mark Patterson’s ~US$9bn AI revenue outlook at Wells Fargo plus repeat rally and cybersecurity-demand pieces; Yahoo asks if the stock is fully priced near ~US$117 after the AI run.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 ~$18.5bn revenue; uncorroborated layoff, governance and competitive themes persist.

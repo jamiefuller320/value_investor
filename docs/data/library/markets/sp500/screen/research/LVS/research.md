@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 11 · Updated 2026-12-08T18:25:08.029760+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-09T03:30:57.533928+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Two 8 Dec commentary headlines (Texas gaming, technical trading) add no filing-backed facts; ~$2.4bn TTM FCF still modestly confirms the strong-buy screen with prior risks unchanged.
+Rationale: Empty 9 Dec news pull adds no filing-backed facts; ~$2.4bn TTM FCF still modestly confirms the strong-buy screen with prior risks unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -55,3 +55,8 @@ No material change.
 8 Dec batch: Seeking Alpha cites Texas gaming themes and Stock Traders Daily posts technical playbook commentary; neither is confirmed in supplied filings.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged.  
 No material change to July filing-backed hold, capex or leverage since the 07:34 UTC refresh.
+
+### 2026-12-09T03:30:57.533928+00:00
+News batch since the 8 Dec 18:25 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged.  
+No material change.

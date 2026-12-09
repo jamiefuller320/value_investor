@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 6 · Updated 2026-12-08T17:55:15.467128+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-09T03:04:23.155560+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Research partly confirms the buy on FY2025 FCF and revenue, but negative quarterly TTM FCF, high debt and Hochtief pension underfunding in filings temper alignment with the screen.
+Rationale: Research partly confirms the buy on FY2025 FCF and revenue, but filing leverage, Hochtief pension underfunding and negative quarterly TTM FCF limit alignment with the screen.
 RiskTags: leverage, cyclical, pension, governance
 
 ## Weekly updates
@@ -30,3 +30,8 @@ RiskTags: leverage, cyclical, pension, governance
 Eight Dec news adds JPM’s 2027 European construction outlook (sector lagged STOXX 600) and a Rankia dividend-calendar piece; neither discloses new ACS fundamentals.  
 Yahoo financials refreshed at 17:53 UTC; ~€2.3bn FY2025 FCF and the quarterly revenue path are unchanged in substance.  
 ESEF fragments still show leverage, pension underfunding and weak quarterly TTM cash flow; no new CNMV filing bodies in this pull.
+
+### 2026-12-09T03:04:23.155560+00:00
+No ACS articles in the 09 Dec news batch since the 08 Dec refresh.  
+Yahoo financials re-fetched at 03:02 UTC; ~€2.3bn FY2025 FCF and the quarterly revenue path are unchanged, with some annual rows carried forward.  
+Filings unchanged (five bodies); screen inputs still show leverage, pension underfunding and weak quarterly TTM cash flow.
