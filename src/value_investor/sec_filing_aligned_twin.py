@@ -25,6 +25,9 @@ from value_investor.research.sec_companyfacts import (
     load_companyfacts_source,
 )
 from value_investor.scoring.fcf import (
+    _CAPEX_LABELS,
+    _OPERATING_CASHFLOW_LABELS,
+    _annual_label_value,
     _filing_aligned_fcf_from_year_rows,
     compute_filing_aligned_fcf,
     reconcile_fcf,
@@ -49,6 +52,25 @@ LEARNING_QUESTION = (
     "mismatch flags change on buy-tier memos?"
 )
 EPOCH_ID = "sec-filing-aligned-twin-v0"
+
+# Why SEC and Yahoo FCF differ on a changed row (first match wins).
+GAP_IMMATERIAL = "immaterial"
+GAP_YAHOO_ROWS_MISSING = "yahoo_rows_missing"
+GAP_CURRENCY_OR_SCALE = "currency_or_scale"
+GAP_CAPEX_DEFINITION = "capex_definition"
+GAP_OCF_DEFINITION = "ocf_definition"
+GAP_CLASSES = (
+    GAP_IMMATERIAL,
+    GAP_YAHOO_ROWS_MISSING,
+    GAP_CURRENCY_OR_SCALE,
+    GAP_CAPEX_DEFINITION,
+    GAP_OCF_DEFINITION,
+)
+IMMATERIAL_GAP = 0.02
+SAME_OCF_GAP = 0.02
+# SEC/Yahoo OCF outside this band is a unit join (20-F USD convenience
+# translation vs Yahoo local currency), not a definition difference.
+SAME_UNIT_OCF_RATIO = (0.5, 2.0)
 TWIN_FINDING_TITLE = "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier"
 STORE_FAILED_TITLE = "SEC filing_aligned twin observe failed"
 
@@ -147,6 +169,64 @@ def sec_filing_aligned_from_source(source: dict[str, Any]) -> tuple[float | None
     return float(sec_fcf), year_label, currency
 
 
+def _rel_gap(left: float | None, right: float | None) -> float | None:
+    if left is None or right is None:
+        return None
+    scale = max(abs(left), abs(right))
+    return 0.0 if scale == 0 else abs(left - right) / scale
+
+
+def _fact_value(latest: dict[str, Any], key: str) -> float | None:
+    fact = latest.get(key)
+    if not isinstance(fact, dict):
+        return None
+    try:
+        return float(fact["value"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def gap_decomposition(
+    companyfacts: dict[str, Any],
+    year_rows: dict[str, Any] | None,
+    *,
+    sec_fcf: float,
+    yahoo_fcf: float,
+) -> dict[str, Any]:
+    """SEC vs Yahoo OCF and capex for the compared year, plus a ``gap_class``."""
+    latest = companyfacts.get("latest") if isinstance(companyfacts.get("latest"), dict) else {}
+    rows = year_rows if isinstance(year_rows, dict) else {}
+    sec_ocf = _fact_value(latest, "operating_cashflow")
+    sec_capex = _fact_value(latest, "capital_expenditure")
+    yahoo_ocf = _annual_label_value(rows, _OPERATING_CASHFLOW_LABELS)
+    yahoo_capex = _annual_label_value(rows, _CAPEX_LABELS)
+    capex_fact = latest.get("capital_expenditure")
+    out: dict[str, Any] = {
+        "sec_ocf": sec_ocf,
+        "yahoo_ocf": yahoo_ocf,
+        "sec_capex": abs(sec_capex) if sec_capex is not None else None,
+        "yahoo_capex": abs(yahoo_capex) if yahoo_capex is not None else None,
+        "sec_capex_concept": capex_fact.get("concept") if isinstance(capex_fact, dict) else None,
+        "sec_unit": latest.get("currency"),
+    }
+    fcf_gap = _rel_gap(sec_fcf, yahoo_fcf)
+    if fcf_gap is not None and fcf_gap <= IMMATERIAL_GAP:
+        out["gap_class"] = GAP_IMMATERIAL
+    elif yahoo_ocf is None or yahoo_capex is None:
+        out["gap_class"] = GAP_YAHOO_ROWS_MISSING
+    elif (
+        sec_ocf
+        and yahoo_ocf
+        and not SAME_UNIT_OCF_RATIO[0] <= sec_ocf / yahoo_ocf <= SAME_UNIT_OCF_RATIO[1]
+    ):
+        out["gap_class"] = GAP_CURRENCY_OR_SCALE
+    elif (_rel_gap(sec_ocf, yahoo_ocf) or 0.0) <= SAME_OCF_GAP:
+        out["gap_class"] = GAP_CAPEX_DEFINITION
+    else:
+        out["gap_class"] = GAP_OCF_DEFINITION
+    return out
+
+
 def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
     """Compare Yahoo vs SEC filing_aligned inside reconcile_fcf for one memo."""
     sources_dir = ticker_dir / "sources"
@@ -163,6 +243,7 @@ def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
     if not financials:
         return None
     yahoo_aligned = None
+    rows: Any = None
     if year_label:
         rows = (financials.get("cash_flow") or {}).get(year_label)
         if isinstance(rows, dict):
@@ -204,8 +285,20 @@ def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
         "policy_changed": changed,
         "yahoo": yahoo_summary,
         "sec_twin": sec_summary,
+        "gap": gap_decomposition(
+            companyfacts, rows, sec_fcf=float(sec_fcf), yahoo_fcf=float(yahoo_aligned)
+        ),
         "influences_live": False,
     }
+
+
+def gap_class_counts(rows: list[dict[str, Any]]) -> dict[str, int]:
+    counts = {name: 0 for name in GAP_CLASSES}
+    for row in rows:
+        name = (row.get("gap") or {}).get("gap_class")
+        if name in counts:
+            counts[name] += 1
+    return counts
 
 
 def build_sec_filing_aligned_twin(
@@ -271,6 +364,7 @@ def build_sec_filing_aligned_twin(
             "policy_changed": len(changed),
             "policy_changed_buy_tier": len(changed_buy),
             "raw_diverged_buy_tier": sum(1 for r in rows if r["raw_diverged"] and r["buy_tier"]),
+            "gap_classes_buy_tier": gap_class_counts(changed_buy),
         },
         "markets": by_market,
         "policy_changed": changed[:MAX_LISTED_ROWS],
@@ -311,6 +405,10 @@ def ops_findings_from_sec_filing_aligned_twin(payload: dict[str, Any]) -> list[d
         for r in buy_tier[:5]
     )
     count = int(summary.get("policy_changed_buy_tier") or len(buy_tier))
+    classes = summary.get("gap_classes_buy_tier") or {}
+    why = ", ".join(
+        f"{classes[name]} {name.replace('_', ' ')}" for name in GAP_CLASSES if classes.get(name)
+    )
     return [
         {
             "severity": "warn" if count >= POLICY_DELTA_WARN_MIN_BUY_TIER else "info",
@@ -321,7 +419,8 @@ def ops_findings_from_sec_filing_aligned_twin(payload: dict[str, Any]) -> list[d
                 f"reconcile_fcf filing_aligned would change policy FCF/basis or mismatch "
                 f"flags vs the live Yahoo path ({summary.get('policy_changed')} of "
                 f"{summary.get('compared')} compared overall): {listed}. "
-                f"Observe twin {payload.get('epoch_id')} "
+                + (f"Why they differ: {why}. " if why else "")
+                + f"Observe twin {payload.get('epoch_id')} "
                 f"(influences_live=false); live scoring still reads Yahoo. See "
                 "docs/ops/sec-companyfacts.md."
             ),
