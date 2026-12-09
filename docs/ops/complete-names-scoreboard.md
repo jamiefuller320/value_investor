@@ -1,0 +1,152 @@
+# Complete-names scoreboard and improvement loop
+
+The Data pillar's monitoring and continuous-improvement machinery. The
+objective it measures, and the definition of a complete name, are in
+[`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md#data-pillar).
+
+Code: `src/value_investor/complete_names.py`. Store:
+`docs/data/complete_names.json` (committed by ops-monitor through
+`GHA_COMMIT_OPTIONAL`).
+
+## What runs and when
+
+| Step | When | Writes |
+|---|---|---|
+| `check_complete_names` | Every ops-monitor run, after the decision-input, decline, sector, memo-job and strategy-book checks it reads | The store, plus findings in `docs/data/ops_status.json` |
+| `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block and, when a task is due, one row in `docs/data/engineering_tasks.json` |
+
+Neither step fetches, rememos, ingests or edits a gate. The engineering queue
+dispatches a drafted task through its normal rules: priority, path clash with
+in-flight PRs, the traffic pause and the ad-hoc spend checkpoint.
+
+## What the store holds
+
+- `today`: in-scope names, complete names and share, names newly complete and
+  dropped since the prior day, the count and example names for each input
+  gap, and complete names that also have a memo under 21 days old.
+- `speed`: 7-day newly complete, dropped and net, newly complete per measured
+  day, and the median days from a name entering scope to being complete over
+  28 days. Names first seen on the scoreboard's first day have no known entry
+  date and are left out of the median.
+- `quality.accuracy`: screen free cash flow against the filing figure on rows
+  that carry both, and strategy-book episodes missing provenance. These are
+  cross-source signals, not checked defects.
+- `quality.differentiation`: sector verdicts from the earnings fallback or the
+  regional pool, and decline verdicts with no evaluable interim period.
+- `memo_delivery`: primary fills against `memo_not_ready` and `memo_blocked`
+  over the last 28 days.
+- `ingest_schedule`: per ingest workflow over the last 7 days, from GitHub
+  Actions run history: runs, runner hours, runs lost (failed, cancelled, timed
+  out), scheduled starts more than 60 minutes after their cron slot, and the
+  median schedule delay. Totals, `issues_7d` (lost plus late) and runner hours
+  per newly complete name. Marked unavailable when the history could not be
+  fetched (no token, or a local `--refresh`).
+- `cold_store`: the archive's last run, the buy-tier entry miss rate, and pack
+  retention. Each apply run's written (ISO week unit, ticker) pairs go into a
+  ledger; a pair written again by a later run was not kept. `retained` is
+  false when at least half the compared pairs in 28 days were rewrites. Only
+  the last pack run before each ops-monitor run is seen.
+- `targets`: every target with a count of at least 3, ranked completeness,
+  then memo delivery, then the ingest schedule, then differentiation, with
+  the count 7 days ago and whether it is stalled.
+- `history`: one entry per day, kept 400 days. A rerun on the same day
+  replaces that day's entry and still compares with the prior day.
+- `rows`: one row per in-scope name with its gaps and flags.
+
+An input is usable when:
+
+| Input | Usable |
+|---|---|
+| Screen row | A `signal` on a screen run at most 14 days old |
+| Decline verdict | `clear` or `declining` |
+| Sector verdict | `sound` or `headwind` |
+| Price chart | At least 30 sessions, last close at most 5 days old |
+| Filing bodies, FCF basis, research overlay | The inventory bind is true |
+| Bind inventory row | The name has a row in the FTSE or library decision-input inventory (open positions outside the buy tier may not) |
+
+## Findings
+
+All `auto_fixable=false`.
+
+| Title | Severity | When |
+|---|---|---|
+| **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, ingest schedule, cold store, and the active improvement task |
+| **Data pillar complete names falling** | warn | Complete names more than 5% below 7 days ago. Check which input store went stale before queuing work |
+| **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
+| **Data pillar cold store not retaining packs** | warn | At least half the archive packs compared in 28 days were rewrites of packs an earlier run wrote. Give packs persistent storage before widening the stage ladder |
+| **Data pillar complete names scoreboard failed** | warn | The store could not be built |
+
+## The improvement loop
+
+1. **Pick.** With no active task, take the first target in rank order that is
+   not escalated and is stalled: its count today is no lower than 7 days ago.
+   A target that is shrinking is being handled by existing automation and is
+   left alone. Nothing is drafted until the store has 7 days of history.
+2. **Draft.** Queue one task, area `coverage`, source `complete_names`,
+   priority score 60, titled `Data pillar: raise complete names - <target>
+   (round N)`. It carries the count, example names, a per-market breakdown,
+   the lever for that input, and an allowlist of the files that produce it.
+   Every task states that it may add or correct inputs only, with no change to
+   gate thresholds, verdict rules, memo age limits or registration parameters.
+3. **Wait.** While the task is open or has a PR open, nothing else is drafted.
+4. **Measure.** Once the task is merged, cancelled, parked or failed, wait 7
+   days, then compare the target with its count at draft. A fall of at least a
+   quarter is logged `improved`, and the loop picks a new target on its next
+   run.
+5. **Retry or escalate.** Otherwise a second round is drafted at once. After
+   two rounds without effect the target is escalated and the loop moves on.
+   An escalation clears by itself if the target later falls by a quarter.
+
+The `improvement.log` in the store records every draft, outcome and
+escalation.
+
+### The ingest schedule target
+
+`ingest_schedule` counts runs (lost plus late scheduled starts over 7 days),
+not names. Its task may edit the ingest workflows' cron slots and timeouts,
+the cron-job.org import, the euro cron sync and the cascade scheduler and
+budget, and reports runner hours per newly complete name before and after. It
+must keep the owner's P2 cascade order, FTSE-volume maintenance for every
+admitted slice, the cold-store quiet window and single archive run, and the
+no-fourth-stream rule, and re-import cron-job.org once after merge (429
+cool-off). On a day the run history was not fetched the target has no count:
+it is not ranked, an active schedule task waits rather than being measured,
+and an escalation on it is not cleared.
+
+### The cold store
+
+The cold store is not a loop target. Retention is a storage decision (where
+packs live between runs), not an input fix, so the warn finding goes to the
+owner. The entry miss rate is reported for trend; it is the outcome the cold
+store exists to lower.
+
+## Owner actions
+
+An escalated target appears in the warn finding and on the human tasks
+checklist (`adhoc-data-pillar-escalated-target`). Decide one of: accept the gap,
+fund or approve a new input source, or ask Strategy for a rule change at the
+version review. To return a target to the loop:
+
+```bash
+python -m value_investor.complete_names --clear-escalation <target>
+```
+
+Drill-down without ops-monitor:
+
+```bash
+python -m value_investor.complete_names            # read the committed store
+python -m value_investor.complete_names --refresh  # rebuild it from today's stores
+```
+
+## Limits
+
+- Accuracy has no automatic target. The free-cash-flow disagreement count says
+  two sources differ, not which one is wrong; the overlay already handles the
+  difference. A checked-defect audit is queued as a deferred idea.
+- Memo freshness on names that are not signalling is not counted against Data
+  (the strategy book's memo is delivered on demand); memo delivery is.
+- Engineering runs spend from the ad-hoc pool through the existing
+  engineering agent. The loop adds at most one task at a time.
+- The schedule measure is losses and drift, not yield per slot. Ingest stores
+  do not yet record names improved per run for every lane, so runner hours per
+  newly complete name is reported across all lanes together.
