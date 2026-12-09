@@ -3,15 +3,15 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-08T07:34:18.886288+00:00",
+  "generated_at": "2026-12-09T11:59:59.849241+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 23,
+    "closed_total": 24,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 10,
+    "open_with_thesis": 9,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
@@ -28,13 +28,13 @@
         }
       },
       "broken": {
-        "closed_count": 6,
-        "recovery_rate": 0.8333,
-        "sold_underwater_rate": 0.1667,
-        "mean_peak_unrealized_pct": -0.0001,
-        "mean_trough_unrealized_pct": -0.0083,
+        "closed_count": 7,
+        "recovery_rate": 0.8571,
+        "sold_underwater_rate": 0.1429,
+        "mean_peak_unrealized_pct": 0.0124,
+        "mean_trough_unrealized_pct": -0.0173,
         "outcome_labels": {
-          "recovered": 5,
+          "recovered": 6,
           "sold_underwater": 1
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 23,
+    "hold_closed_with_thesis": 24,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -1600,7 +1600,7 @@
       "ticker": "2382.HK",
       "name": "Sunny Optical Technology (Group) Company Limited",
       "started_at": "2026-11-16T07:28:09.909196+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak",
         "signal_downgrade"
@@ -1641,9 +1641,9 @@
       "peak_unrealized_pct": 0.0873,
       "trough_unrealized_pct": -0.0714,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-09T11:59:59.660274+00:00",
+      "linked_sell_trade_id": "7dcefb5a-db7a-4fff-91ab-fe2dc2df89ed"
     },
     {
       "episode_id": "buy_tier_level:1099.HK:2026-11-17T07:31:15.166475+00:00",
@@ -3706,6 +3706,13 @@
           "avg_sell_return": -0.0181,
           "avg_buy_return": -0.0111,
           "replacement_delta": 0.007
+        },
+        {
+          "scored_at": "2026-12-09T11:59:59.660274+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0175,
+          "avg_buy_return": -0.0024,
+          "replacement_delta": -0.0199
         }
       ],
       "sell_returns_since_rotation": {
@@ -4537,6 +4544,58 @@
       "buy_returns_since_rotation": {
         "0300.HK": 0.001,
         "0001.HK": 0.0151
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-09T11:59:59.660274+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-09T11:59:59.660274+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0019,
+      "sells": [
+        {
+          "ticker": "2382.HK",
+          "price": 62.85,
+          "shares": 1.075143,
+          "gross": 67.57,
+          "cost": 0.13,
+          "avg_cost_at_exit": 62.9058,
+          "realized_pct": -0.0009,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": -0.0009
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "0001.HK",
+          "price": 67.1,
+          "shares": 0.745223,
+          "gross": 50.0,
+          "cost": 0.1
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "2382.HK": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "0001.HK": 0.0
       },
       "verdict": null,
       "closed_at": null

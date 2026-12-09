@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-08T07:34:18.880710+00:00
+Track: `buy_tier_level` · updated 2026-12-09T11:59:59.845804+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **5** / 15 (33% count, 36% NAV)
+- Losers: **5** / 14 (36% count, 37% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -45,13 +45,6 @@ Track: `buy_tier_level` · updated 2026-12-08T07:34:18.880710+00:00
 - still buy
 - cheapness family still passes
 
-### 2382.HK — intact / hold_tolerate (-0.1%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 58%
-
 ### 0300.HK — intact / hold_tolerate (+0.1%)
 - still buy
 - research accumulate
@@ -59,7 +52,7 @@ Track: `buy_tier_level` · updated 2026-12-08T07:34:18.880710+00:00
 - data_quality 1.00
 - conviction 46%
 
-### 0001.HK — intact / hold_tolerate (+0.4%)
+### 0001.HK — intact / hold_tolerate (+0.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
