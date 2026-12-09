@@ -1091,6 +1091,72 @@ def test_overlay_free_cashflow_from_bundle_suppresses_screen_ttm_on_mismatch():
     assert overlay_free_cashflow_from_bundle(close_row, bundle) == 92_000_000.0
 
 
+def test_filing_precedence_when_majority_discards_filing_but_screen_gap_exceeds_ratio():
+    from value_investor.scoring.fcf import (
+        build_fcf_basis_registry,
+        fcf_filing_precedence_when_majority_discarded_filing,
+        reconcile_fcf,
+    )
+
+    screen = 15_565_750.0
+    filing = 25_153_000.0
+    company = 15_565_750.0
+    auto_policy = {
+        "resolved": True,
+        "policy_fcf": company,
+        "policy_basis": "company_adjusted",
+        "discarded": ["filing_aligned"],
+    }
+    amount, basis = fcf_filing_precedence_when_majority_discarded_filing(
+        filing_aligned=filing,
+        screen_ttm=screen,
+        auto_policy=auto_policy,
+    )
+    assert amount == pytest.approx(filing)
+    assert basis == "filing_aligned"
+
+    bundle = reconcile_fcf(
+        screen_ttm=screen,
+        company_adjusted=company,
+        company_adjusted_currency="GBP",
+        filing_currency="GBP",
+        filing_aligned_override=filing,
+        filing_aligned_source="test",
+    )
+    assert bundle["canonical"] == pytest.approx(filing)
+    assert bundle["policy_basis"] == "filing_aligned"
+    assert bundle["source"] == "auto_filing_precedence_screen_mismatch"
+
+    registry = build_fcf_basis_registry(bundle)
+    assert registry["selected_fcf"] == pytest.approx(filing)
+    assert registry["selected_basis"] == "filing_aligned"
+
+
+def test_resolve_primary_fcf_prefers_filing_when_company_kpi_matches_screen_megp_style():
+    row = pd.Series(
+        {
+            "ticker": "MEGP.L",
+            "free_cashflow": 15_565_750.0,
+            "free_cashflow_screen_ttm": 15_565_750.0,
+        }
+    )
+    bundle = {
+        "filing_aligned": 25_153_000.0,
+        "screen_ttm": 15_565_750.0,
+        "company_adjusted": 15_565_750.0,
+        "currency": "GBP",
+        "canonical": 15_565_750.0,
+        "source": "auto_majority_company_adjusted",
+        "auto_policy_resolved": True,
+        "auto_policy_discarded": ["filing_aligned"],
+        "filing_screen_mismatch": True,
+    }
+    assert resolve_primary_fcf_for_overlay(row, bundle) == (
+        25_153_000.0,
+        "filing_aligned",
+    )
+
+
 def test_resolve_primary_fcf_for_overlay_precedence_and_basis_labels():
     row = pd.Series({"free_cashflow": 500.0, "free_cashflow_screen_ttm": 400.0})
     policy_bundle = {
@@ -1143,8 +1209,8 @@ def test_stamp_primary_fcf_on_bundle_attaches_basis():
         bundle,
         pd.Series({"free_cashflow_screen_ttm": 211_900_000.0}),
     )
-    assert stamped["primary_fcf"] == pytest.approx(187_000_000.0)
-    assert stamped["primary_fcf_basis"] == "company_adjusted"
+    assert stamped["primary_fcf"] == pytest.approx(119_000_000.0)
+    assert stamped["primary_fcf_basis"] == "filing_aligned"
 
 
 def test_append_fcf_divergence_note_when_filing_screen_gap_exceeds_25_pct():
