@@ -8,8 +8,14 @@ from pathlib import Path
 from value_investor.scoring.fcf import reconcile_fcf
 from value_investor.sec_filing_aligned_twin import (
     EPOCH_ID,
+    GAP_CAPEX_DEFINITION,
+    GAP_CURRENCY_OR_SCALE,
+    GAP_IMMATERIAL,
+    GAP_OCF_DEFINITION,
+    GAP_YAHOO_ROWS_MISSING,
     TWIN_FINDING_TITLE,
     build_sec_filing_aligned_twin,
+    gap_decomposition,
     ops_findings_from_sec_filing_aligned_twin,
     twin_row,
 )
@@ -184,3 +190,38 @@ def test_build_twin_store_and_ops_finding(tmp_path: Path):
     assert findings[0]["severity"] == "warn"
     assert findings[0]["auto_fixable"] is False
     assert "influences_live=false" in findings[0]["summary"]
+    assert payload["summary"]["gap_classes_buy_tier"][GAP_CAPEX_DEFINITION] == 3
+    assert "Why they differ: 3 capex definition." in findings[0]["summary"]
+
+
+def test_gap_decomposition_classes():
+    def classify(sec_ocf, sec_capex, rows, sec_fcf=None, yahoo_fcf=None, unit="USD"):
+        facts = {
+            "latest": {
+                "currency": unit,
+                "operating_cashflow": {"value": sec_ocf},
+                "capital_expenditure": {"value": sec_capex, "concept": "us-gaap:X"},
+            }
+        }
+        sec = sec_ocf - sec_capex if sec_fcf is None else sec_fcf
+        yahoo = (
+            rows.get("Operating Cash Flow", 0) + rows.get("Capital Expenditure", 0)
+            if yahoo_fcf is None
+            else yahoo_fcf
+        )
+        return gap_decomposition(facts, rows, sec_fcf=sec, yahoo_fcf=yahoo)
+
+    # FANG FY2025: same OCF, Yahoo capex includes property acquisitions.
+    fang = classify(8758.0, 5938.0, {"Operating Cash Flow": 8758.0, "Capital Expenditure": -9461.0})
+    assert fang["gap_class"] == GAP_CAPEX_DEFINITION
+    assert (fang["sec_capex"], fang["yahoo_capex"]) == (5938.0, 9461.0)
+    # JD FY2025: SEC latest year is the 20-F USD convenience translation, Yahoo is CNY.
+    jd = classify(2716.0, 1118.0, {"Operating Cash Flow": 18991.0, "Capital Expenditure": -14184.0})
+    assert jd["gap_class"] == GAP_CURRENCY_OR_SCALE
+    # AAPL FY2026: Yahoo has only the Free Cash Flow row.
+    aapl = classify(145097.0, 9041.0, {"Free Cash Flow": 98767.0}, yahoo_fcf=98767.0)
+    assert aapl["gap_class"] == GAP_YAHOO_ROWS_MISSING
+    dltr = classify(2191.0, 1134.0, {"Operating Cash Flow": 2534.0, "Capital Expenditure": -1134.0})
+    assert dltr["gap_class"] == GAP_OCF_DEFINITION
+    bdx = classify(3430.0, 760.0, {"Operating Cash Flow": 3431.0, "Capital Expenditure": -760.0})
+    assert bdx["gap_class"] == GAP_IMMATERIAL

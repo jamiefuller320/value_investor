@@ -54,6 +54,13 @@ House; no companyfacts call).
   policy FCF / basis / mismatch flags vs the Yahoo path. Epoch id
   `sec-filing-aligned-twin-v0`. `influences_live=false` — never edits live
   scoring, overlays, books or memos.
+- **Gap classes (2026-12-09):** each twin row carries `gap` (SEC and Yahoo OCF
+  and capex for the compared year, the SEC capex concept and unit) and a
+  `gap_class`: `immaterial` (FCF within 2%), `yahoo_rows_missing`,
+  `currency_or_scale` (OCF ratio outside 0.5–2), `capex_definition` (same OCF)
+  or `ocf_definition`. `summary.gap_classes_buy_tier` counts the buy-tier
+  policy changes by class, and the twin finding names the counts. First review:
+  [sec-fcf-gap-review-2026-12-09.md](sec-fcf-gap-review-2026-12-09.md).
 
 ## Ops findings
 
