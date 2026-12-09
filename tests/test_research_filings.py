@@ -19950,3 +19950,187 @@ def test_eng_20261206_01_write_bodies_fetches_rns_google_news_wrapper(tmp_path, 
     assert updated[0]["has_body"] is True
     assert updated[0]["url"] == lse_pdf
     assert (bodies_dir / "iag_fy_gnews.txt").exists()
+
+
+def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Path):
+    """eng-20261209-03: strong full-body memos rememo when overlay adjusted ≠ verdict."""
+    from value_investor.research.filings import rememo_eligibility_from_research_meta
+
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "filings": [{"id": "a1", "has_body": True}],
+                "summary": {"total": 1, "with_body": 1},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (sources / "screening_snapshot.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "signal": "strong_buy",
+                "adjusted_signal": "buy",
+                "research_verdict": "accumulate",
+            }
+        ),
+        encoding="utf-8",
+    )
+    meta = {
+        "signal": "strong_buy",
+        "research_verdict": "accumulate",
+        "updated_at": "2026-11-01T00:00:00+00:00",
+        "memo_quality": {
+            "grade": "strong",
+            "filings_with_body": 1,
+            "filings_total": 1,
+        },
+        "source_counts": {"filings_with_body": 1, "filings_total": 1},
+    }
+    gate = rememo_eligibility_from_research_meta(meta, filings_dir)
+    assert gate["eligible"] is True
+    assert gate["reason"] == "overlay_stale_adjusted_buy_vs_verdict_accumulate"
+
+
+def test_eng_20261209_03_overlay_rememo_ignores_live_adjusted_without_snapshot(
+    tmp_path: Path,
+):
+    """eng-20261209-03: buy + accumulate without a stored overlay stays ineligible.
+
+    ``compute_adjusted_signal`` keeps the screen signal for accumulate, so a live
+    buy-vs-accumulate comparison would admit every buy-tier accumulate memo.
+    """
+    from value_investor.research.filings import rememo_eligibility_from_research_meta
+
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {"total": 0, "with_body": 0}}),
+        encoding="utf-8",
+    )
+    meta = {
+        "signal": "buy",
+        "research_verdict": "accumulate",
+        "updated_at": "2026-07-01T00:00:00+00:00",
+        "memo_quality": {
+            "grade": "adequate",
+            "filings_with_body": 0,
+            "filings_total": 0,
+        },
+        "source_counts": {"filings_with_body": 0, "filings_total": 0},
+    }
+    gate = rememo_eligibility_from_research_meta(meta, filings_dir)
+    assert gate["eligible"] is False
+
+
+def test_eng_20261209_03_refresh_sources_fcf_syncs_screen_snapshot_ttm(tmp_path: Path):
+    """eng-20261209-03: Yahoo cashflow refresh updates FCF TTM on screening_snapshot."""
+    sources = tmp_path / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_000_000.0,
+                "Capital Expenditure": -65_000_000.0,
+            }
+        },
+        "quarterly_cashflow": {
+            "2025-12-31": {"Free Cash Flow": 16_963_000.0},
+            "2025-09-30": {"Free Cash Flow": 16_963_000.0},
+            "2025-06-30": {"Free Cash Flow": 16_963_000.0},
+            "2025-03-31": {"Free Cash Flow": 16_963_000.0},
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+    (sources / "screening_snapshot.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "signal": "buy",
+                "fcf": {"screen_ttm": 99_000_000.0},
+                "cashflow_metrics": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    result = refresh_sources_yahoo_cashflow_metrics(ticker="MEGP.L", sources_dir=sources)
+
+    assert result["updated"] is True
+    stored_fin = json.loads((sources / "financials_annual.json").read_text(encoding="utf-8"))
+    assert "screen_inputs_refreshed_at" in stored_fin["cashflow_metrics"]
+    snapshot = json.loads((sources / "screening_snapshot.json").read_text(encoding="utf-8"))
+    assert snapshot["fcf"]["screen_ttm"] == pytest.approx(67_852_000.0)
+    assert snapshot["cashflow_metrics"]["free_cashflow_ttm"] == pytest.approx(67_852_000.0)
+
+
+def test_eng_20261209_03_library_rememo_overlay_stale_fcf_inputs(tmp_path: Path):
+    """eng-20261209-03: Sunday rememo admits strong memo after FCF screen-input refresh."""
+    import value_investor.research.filings  # noqa: F401 — install_library_rememo_reconciliation
+    from value_investor.research import market_store
+    from value_investor.storage import write_json
+
+    root = tmp_path / "library"
+    ticker_dir = root / "markets" / "euro_depth" / "screen" / "research" / "FCF.DE"
+    sources = ticker_dir / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    write_json(
+        ticker_dir / "research.json",
+        {
+            "ticker": "FCF.DE",
+            "signal": "buy",
+            "research_verdict": "accumulate",
+            "updated_at": "2026-10-01T00:00:00+00:00",
+            "memo_quality": {
+                "grade": "strong",
+                "filings_with_body": 5,
+                "filings_total": 5,
+                "screen_fcf_fingerprint": {
+                    "free_cashflow_ttm": 15_565_750.0,
+                    "filing_aligned_fcf_canonical": 25_153_000.0,
+                },
+            },
+            "source_counts": {"filings_with_body": 5, "filings_total": 5},
+        },
+        compact=True,
+    )
+    write_json(
+        filings_dir / "filings_index.json",
+        {"filings": [{"id": "a1", "has_body": True}] * 5, "summary": {"total": 5, "with_body": 5}},
+        compact=True,
+    )
+    write_json(
+        sources / "financials_annual.json",
+        {
+            "cashflow_metrics": {
+                "free_cashflow_ttm": 16_963_000.0,
+                "filing_aligned_fcf_canonical": 25_153_000.0,
+                "screen_inputs_refreshed_at": "2026-12-09T12:00:00+00:00",
+            }
+        },
+        compact=True,
+    )
+    write_json(
+        sources / "screening_snapshot.json",
+        {
+            "ticker": "FCF.DE",
+            "signal": "buy",
+            "adjusted_signal": "accumulate",
+            "research_verdict": "accumulate",
+        },
+        compact=True,
+    )
+
+    eligible = market_store.library_rememo_eligible_tickers(
+        root,
+        tickers=["FCF.DE"],
+        market_id="euro_depth",
+    )
+    assert eligible["FCF.DE"] == "overlay_stale_screen_fcf_inputs"
