@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T04:58:54+00:00",
+  "updated_at": "2026-12-09T05:33:13+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18632,6 +18632,34 @@
       "status": "open",
       "source": "blocked source hosts (cursor/blocked-source-hosts-5ced)",
       "added_at": "2026-12-05T17:38:56+00:00"
+    },
+    {
+      "id": "N289",
+      "category": "not_now",
+      "section": "research",
+      "title": "L694 observe memos cite refreshed sources the forward job never commits",
+      "summary": "The strategy-book forward job's memo-led ranking step (default_memo_runner -> _process_ticker -> ingest_research_sources) refreshes live sources/ folders, writes research.json from them, and the commit step drops /sources/. The committed memo can then cite filing bodies that are not in git (RRL.AX: memo read 83 files/33 bodies vs 88/40 committed). Decide whether to publish refreshed sources from that step or run observe memos on committed sources.",
+      "revisit_when": "When the L703 shadow-pair comparison reaches awaiting_judge, or sooner if a memo-quality or quote-check finding flags missing cited bodies on strategy-book names",
+      "tags": [
+        "l694",
+        "sources",
+        "memo",
+        "provenance",
+        "p1"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents deferred triage 2026-12-09 (PR #1554 root cause)",
+      "added_at": "2026-12-09T05:33:13+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/memo_model_comparison_shadow/status.json",
+            "path": "state",
+            "op": "==",
+            "value": "awaiting_judge"
+          }
+        ]
+      }
     }
   ],
   "fragments": [
