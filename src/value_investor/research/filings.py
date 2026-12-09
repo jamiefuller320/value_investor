@@ -12271,6 +12271,147 @@ def _supplemental_fresh_memo_rememo_reason(
     return None
 
 
+BUY_TIER_SCREEN_SIGNALS = frozenset({"strong_buy", "buy"})
+_SCREEN_FCF_FINGERPRINT_KEYS = (
+    "free_cashflow",
+    "free_cashflow_ttm",
+    "filing_aligned_fcf_canonical",
+    "filing_vs_yahoo_ttm_delta",
+)
+
+
+def _load_sources_screening_snapshot(sources_dir: Path | None) -> dict[str, Any] | None:
+    if sources_dir is None:
+        return None
+    from value_investor.storage import read_json, resolve_json_path
+
+    snapshot_path = Path(sources_dir) / "screening_snapshot.json"
+    resolved = resolve_json_path(snapshot_path)
+    if resolved is None:
+        return None
+    try:
+        payload = read_json(resolved)
+    except (OSError, ValueError, TypeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _screen_fcf_inputs_fingerprint(sources_dir: Path | None) -> dict[str, float]:
+    if sources_dir is None:
+        return {}
+    from value_investor.storage import read_json, resolve_json_path
+
+    fingerprint: dict[str, float] = {}
+    financials_path = Path(sources_dir) / "financials_annual.json"
+    resolved_fin = resolve_json_path(financials_path)
+    if resolved_fin is not None:
+        try:
+            financials = read_json(resolved_fin)
+        except (OSError, ValueError, TypeError):
+            financials = None
+        if isinstance(financials, dict):
+            metrics = financials.get("cashflow_metrics") or {}
+            if isinstance(metrics, dict):
+                for key in _SCREEN_FCF_FINGERPRINT_KEYS:
+                    coerced = _coerce_cashflow_metric_number(metrics.get(key))
+                    if coerced is not None:
+                        fingerprint[key] = round(float(coerced), 2)
+    snapshot = _load_sources_screening_snapshot(sources_dir)
+    if snapshot:
+        fcf_block = snapshot.get("fcf")
+        if isinstance(fcf_block, dict):
+            screen_ttm = _coerce_cashflow_metric_number(fcf_block.get("screen_ttm"))
+            if screen_ttm is not None:
+                fingerprint["snapshot_screen_ttm"] = round(float(screen_ttm), 2)
+        km = snapshot.get("key_metrics")
+        if isinstance(km, dict):
+            km_fcf = _coerce_cashflow_metric_number(km.get("FCF"))
+            if km_fcf is not None:
+                fingerprint["snapshot_key_fcf"] = round(float(km_fcf), 2)
+    return fingerprint
+
+
+def _parse_iso_datetime(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def _screen_fcf_inputs_changed_since_memo(
+    meta: dict[str, Any],
+    sources_dir: Path | None,
+) -> bool:
+    current = _screen_fcf_inputs_fingerprint(sources_dir)
+    if not current:
+        return False
+    mq = meta.get("memo_quality") or {}
+    if not isinstance(mq, dict):
+        mq = {}
+    memo_fp = mq.get("screen_fcf_fingerprint")
+    if isinstance(memo_fp, dict) and memo_fp:
+        return memo_fp != current
+    from value_investor.storage import read_json, resolve_json_path
+
+    financials_path = Path(sources_dir or "") / "financials_annual.json"
+    resolved = resolve_json_path(financials_path) if sources_dir is not None else None
+    refreshed_at = None
+    if resolved is not None:
+        try:
+            financials = read_json(resolved)
+        except (OSError, ValueError, TypeError):
+            financials = None
+        if isinstance(financials, dict):
+            metrics = financials.get("cashflow_metrics") or {}
+            if isinstance(metrics, dict):
+                refreshed_at = metrics.get("screen_inputs_refreshed_at")
+    memo_updated = _parse_iso_datetime(meta.get("updated_at"))
+    refresh_dt = _parse_iso_datetime(refreshed_at)
+    if memo_updated is not None and refresh_dt is not None and refresh_dt > memo_updated:
+        return True
+    return False
+
+
+def _supplemental_overlay_stale_rememo_reason(
+    *,
+    meta: dict[str, Any],
+    sources_dir: Path | None,
+    has_verdict: bool,
+) -> str | None:
+    """
+    Rememo buy-tier memos skipped as ``fresh_memo`` when the screen overlay
+    does not match the committed research verdict or FCF/Yahoo TTM inputs refresh.
+
+    Does not widen ``market_store.rememo_reason`` body-lag thresholds.
+    """
+    if not has_verdict:
+        return None
+    verdict = str(meta.get("research_verdict") or "").strip().lower()
+    if not verdict:
+        return None
+    snapshot = _load_sources_screening_snapshot(sources_dir)
+    screen_signal = str((snapshot or meta).get("signal") or "").strip().lower()
+    if screen_signal not in BUY_TIER_SCREEN_SIGNALS:
+        return None
+    if snapshot:
+        adjusted = str(snapshot.get("adjusted_signal") or "").strip().lower()
+        snap_verdict = str(snapshot.get("research_verdict") or verdict).strip().lower()
+    else:
+        from value_investor.research.verdict import coerce_research_verdict, compute_adjusted_signal
+
+        parsed = coerce_research_verdict(verdict)
+        adjusted = str(compute_adjusted_signal(screen_signal, parsed)).strip().lower()
+        snap_verdict = verdict
+    if adjusted and snap_verdict and adjusted != snap_verdict:
+        return f"overlay_stale_adjusted_{adjusted}_vs_verdict_{snap_verdict}"
+    if _screen_fcf_inputs_changed_since_memo(meta, sources_dir):
+        return "overlay_stale_screen_fcf_inputs"
+    return None
+
+
 def body_lag_rememo_gate(
     *,
     grade: str | None,
@@ -12343,7 +12484,7 @@ def rememo_eligibility_from_research_meta(
     """Body-lag rememo gate from committed ``research.json`` metadata."""
     fields = memo_quality_filing_fields(meta)
     has_verdict = bool(str(meta.get("research_verdict") or "").strip())
-    return body_lag_rememo_gate(
+    gate = body_lag_rememo_gate(
         grade=fields.get("grade"),
         memo_bodies=int(fields.get("filings_with_body") or 0),
         memo_filings_total=int(fields.get("filings_total") or 0),
@@ -12355,6 +12496,15 @@ def rememo_eligibility_from_research_meta(
         company_name=company_name,
         ticker=ticker,
     )
+    if not gate.get("eligible"):
+        overlay_reason = _supplemental_overlay_stale_rememo_reason(
+            meta=meta,
+            sources_dir=filings_dir.parent,
+            has_verdict=has_verdict,
+        )
+        if overlay_reason:
+            gate = {**gate, "eligible": True, "reason": overlay_reason}
+    return gate
 
 
 def _library_filings_dir_for_rememo(
@@ -13147,6 +13297,59 @@ def ingest_filings(
     }
 
 
+def _sync_screening_snapshot_fcf_from_cashflow_metrics(
+    *,
+    sources_dir: Path,
+    financials: dict[str, Any],
+    merged_metrics: dict[str, Any],
+) -> dict[str, Any]:
+    """Push refreshed Yahoo/filing FCF fields onto ``screening_snapshot.json`` for overlay parity."""
+    from value_investor.research.ingest import apply_cashflow_metrics_fallback
+    from value_investor.storage import read_json, resolve_json_path, write_json
+
+    snapshot_path = sources_dir / "screening_snapshot.json"
+    resolved = resolve_json_path(snapshot_path)
+    if resolved is None:
+        return {"updated": False, "note": "screening_snapshot_missing"}
+    try:
+        snapshot = read_json(resolved)
+    except (OSError, ValueError, TypeError):
+        return {"updated": False, "note": "screening_snapshot_unreadable"}
+    if not isinstance(snapshot, dict):
+        return {"updated": False, "note": "screening_snapshot_invalid"}
+
+    payload_financials = {**financials, "cashflow_metrics": merged_metrics}
+    filled = apply_cashflow_metrics_fallback(snapshot, payload_financials)
+    nested = dict(snapshot.get("cashflow_metrics") or {})
+    for key in (
+        "free_cashflow",
+        "free_cashflow_ttm",
+        "filing_aligned_fcf_canonical",
+        "filing_vs_yahoo_ttm_delta",
+    ):
+        value = merged_metrics.get(key)
+        if value is not None and nested.get(key) != value:
+            nested[key] = value
+            if f"cashflow_metrics.{key}" not in filled:
+                filled.append(f"cashflow_metrics.{key}")
+    if nested and nested != (snapshot.get("cashflow_metrics") or {}):
+        snapshot["cashflow_metrics"] = nested
+        if "cashflow_metrics" not in filled:
+            filled.append("cashflow_metrics")
+    fcf_block = dict(snapshot.get("fcf") or {})
+    screen_ttm = merged_metrics.get("free_cashflow_ttm")
+    if screen_ttm is not None:
+        coerced_ttm = _coerce_cashflow_metric_number(screen_ttm)
+        if coerced_ttm is not None and fcf_block.get("screen_ttm") != coerced_ttm:
+            fcf_block["screen_ttm"] = coerced_ttm
+            snapshot["fcf"] = fcf_block
+            filled.append("fcf.screen_ttm")
+    if not filled:
+        return {"updated": False, "note": "screening_snapshot_unchanged"}
+    write_json(snapshot_path, snapshot, compact=True, compress=False)
+    return {"updated": True, "fields": filled}
+
+
 def refresh_sources_yahoo_cashflow_metrics(
     *,
     ticker: str,
@@ -13216,6 +13419,7 @@ def refresh_sources_yahoo_cashflow_metrics(
 
     financials_updated = merged_metrics != existing_metrics
     if financials_updated:
+        merged_metrics["screen_inputs_refreshed_at"] = datetime.now(UTC).isoformat()
         financials["cashflow_metrics"] = merged_metrics
         write_json(financials_path, financials, compact=True, compress=False)
 
@@ -13241,6 +13445,13 @@ def refresh_sources_yahoo_cashflow_metrics(
             if filled:
                 write_json(snapshot_path, snapshot, compact=True, compress=False)
                 snapshot_updated = True
+
+    snapshot_sync = _sync_screening_snapshot_fcf_from_cashflow_metrics(
+        sources_dir=sources_dir,
+        financials=financials,
+        merged_metrics=merged_metrics,
+    )
+    snapshot_updated = snapshot_updated or bool(snapshot_sync.get("updated"))
 
     return {
         "updated": financials_updated or snapshot_updated,
