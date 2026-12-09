@@ -1,0 +1,60 @@
+# Data library runbook
+
+Operating detail for the offline data library. The principle and the richness
+ladder it serves are in
+[`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md#data-library-principle). The
+library is judged by the complete names it adds for the strategy
+([guiding objective](../PROJECT_OBJECTIVE.md#guiding-objective-complete-usable-names)).
+
+## Broker coverage
+
+`docs/data/library/t212_coverage/` is the tradable overlay. Fetch the official instrument book with `ftse-library t212-catalogue` (env: `TRADING212_API_KEY`, `TRADING212_API_SECRET`, optional `TRADING212_ENV=demo|live`; **default `demo`**). Pair each API key with the env it was issued for — production / Actions-injected catalogue keys usually authenticate only on **live** (`TRADING212_ENV=live` or `ftse-library t212-catalogue --env live`); a bare demo default often returns 401 with those keys. Then join library tickers via `ftse-library t212-overlay` (ISIN / shortName catalogue hits; venue allowlist fallback). Advisory only — does not filter screens. Dashboard **Unavailable** bypass keeps unactionable names on a watched list and excludes them from suggested trades / paper auto-entries. Optional FIRDS MIC filter remains enrichment only (`ftse-library firds-filter`).
+
+## Offline ladder slices
+
+ `aim` → `ibex35` → `ftse_mib` → `aex` → `bel20` → `hang_seng` → `sti` → `us_adr_asia` → `atx` → `psi20` → `smi` → `omxs30` → `iseq20` (see `t212_coverage/policy.json`). Confirm tradability with `ftse-library t212-align` once the catalogue is fetched.
+
+## Running the ladder
+
+```bash
+ftse-library ladder                    # A grow → B screen-lite → C selective research
+ftse-library screen                    # screen-lite only on focus metrics
+ftse-library ladder --dry-run-research # shortlist without calling Cursor
+```
+
+Artifacts: `docs/data/library/markets/sp500/screen/` (signals, shortlist, history) and optional `screen/research/` memos.
+
+**Observe-only paper sim (S&P 500 pilot):**
+
+Runs automatically after screen-lite when a market in the observe-sim set is screened in `ftse-library ladder` (policy: `ladder.observe_sim_after_screen`, explicit list plus ingest-profile markets when `observe_sim_include_ingest_profile` is on). Phase gates and timescale: [`docs/ops/market-sharded-learning.md`](market-sharded-learning.md). Manual refresh:
+
+```bash
+ftse-library sim --markets sp500
+ftse-library sim --markets sp500,euro_stoxx50,iseq20
+```
+
+Rebuilds `screen/history/` snapshots from all dated screen-lite CSVs, runs screen-rules / research-overlay / AI-judgment tracks vs **^GSPC**, and writes `screen/sim/observe_summary.json`. Evidence accumulates with each screen pass — still observe-only and **not** wired to `ftse-decision-review` or live FTSE paper books.
+
+## Research model / spend pools
+
+Cheapest agent for plan efficiency: **`composer-2.5`** (first-party pool). Cursor **subscription** (Pro **$20/mo**, refresh **8th** → surplus **7th**) is metadata only.
+
+| Pool | Default | Used by |
+|------|---------|---------|
+| **`weekly_ops`** | **$50/week** | Orchestrator Sunday bundle (email report + ladder selective research) |
+| **`ad_hoc`** | **$60 checkpoint** | Manual depth passes (`--unrestricted-budget`), rememo scripts |
+
+When `weekly_ops` is spent, orchestrator research is skipped (`budget_flag=constraining`). Ad-hoc work pauses at the checkpoint until human approval.
+
+Offline scrutiny plan (ingest volume, budgets): [`docs/ops/market-scrutiny.md`](market-scrutiny.md).
+
+```bash
+ftse-library policy                    # focus + both spend pools
+ftse-library policy --weekly-ops-cap-usd 50
+ftse-library review-model              # re-pick cheapest (Monday cron)
+ftse-library ladder                    # weekly_ops pool (default)
+ftse-library ladder --unrestricted-budget  # ad_hoc checkpoint pool
+```
+
+- Screen-lite runs once enough focus metrics exist (≥25 by default).
+- Selective research is limited by `weekly_ops_cap_usd` (orchestrator) or `research_hard_cap` 50; buy-tier memos round-robin across graduated markets.

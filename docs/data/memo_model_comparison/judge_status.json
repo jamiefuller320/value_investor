@@ -76,8 +76,9 @@
     "ftse350__KLR.L": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-11-12T18:37:12.391740+00:00"
+          "ok": true,
+          "at": "2026-12-09T16:44:03.426754+00:00",
+          "salvaged": true
         },
         "BA": {
           "ok": true,
@@ -426,9 +427,7 @@
     "calls": 29,
     "cap_usd": 28.0
   },
-  "errors": [
-    "ftse350__KLR.L AB: invalid judge output (invalid JSON: Expecting ',' delimiter: line 1 column 1505 (char 1504))"
-  ],
+  "errors": [],
   "started_at": "2026-11-11T18:45:23.036998+00:00",
   "observe_only": true,
   "influences_live": false,
@@ -439,22 +438,16 @@
     "judge_family": "openai",
     "available": true
   },
-  "judged_pairs": 11,
+  "judged_pairs": 12,
   "ready_at": "2026-11-12T18:37:12.391740+00:00",
   "last_salvage": {
-    "at": "2026-12-05T17:45:00+00:00",
+    "at": "2026-12-09T16:44:03.426754+00:00",
     "orders": [
-      "sp500__FIS AB",
-      "sp500__FIS BA",
-      "sp500__SNDK AB",
-      "asx200__PLS.AX AB",
-      "asx200__AAI.AX BA",
-      "asx200__WDS.AX AB",
-      "nasdaq100__FANG AB"
+      "ftse350__KLR.L AB"
     ]
   },
   "frozen_after_owner_ratings": {
-    "judged_pairs": 11,
+    "judged_pairs": 12,
     "pairs_in_judge_results": 5,
     "note": "judge_results, calibration and review stay as the owner rated them; using the extra pairs needs a fresh calibration sample (owner call)."
   }

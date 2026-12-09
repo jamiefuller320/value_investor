@@ -833,6 +833,22 @@
           "automated": false,
           "doc_path": "docs/ops/ops-monitor.md",
           "doc_anchor": "stale-open-prs"
+        },
+        {
+          "id": "adhoc-data-pillar-escalated-target",
+          "title": "Decide an escalated Data pillar improvement target",
+          "summary": "When ops-monitor raises 'Data pillar improvement target needs owner decision', two engineering rounds did not shrink that input gap and the improvement loop has moved to the next target. Decide: accept the gap, fund or approve a new input source, or ask Strategy for a rule change at the version review (the loop never changes gates). Then return the target to the loop with python -m value_investor.complete_names --clear-escalation <target>, or leave it escalated.",
+          "automated": false,
+          "doc_path": "docs/ops/complete-names-scoreboard.md",
+          "doc_anchor": "owner-actions"
+        },
+        {
+          "id": "adhoc-cold-store-retention",
+          "title": "Choose persistent storage for the cold store",
+          "summary": "When ops-monitor raises 'Data pillar cold store not retaining packs', archive packs are being written to the runner's disk and discarded, so each night refetches the same names and the cold store does not accumulate. Choose where packs live between runs (for example a GitHub Actions cache, the existing S3 backup bucket, or a separate repo), weighing size, cost and licence terms, before the stage ladder widens further. The scoreboard clears the warning once later runs stop rewriting earlier packs.",
+          "automated": false,
+          "doc_path": "docs/ops/universe-filing-archive-pack.md",
+          "doc_anchor": "role-in-the-data-pillar"
         }
       ]
     }
