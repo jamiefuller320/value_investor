@@ -2063,13 +2063,20 @@ def check_complete_names(
     from value_investor.complete_names import (
         DEFAULT_STORE_PATH,
         STORE_FAILED_TITLE,
+        fetch_ingest_workflow_runs,
         ops_findings_from_complete_names,
         run_complete_names,
     )
 
     try:
+        workflow_runs = fetch_ingest_workflow_runs()
+    except Exception as exc:  # noqa: BLE001 - schedule is optional; names still score
+        logger.warning("ingest workflow run history unavailable: %s", exc)
+        workflow_runs = None
+    try:
         payload = run_complete_names(
             store_path=Path(store_path) if store_path is not None else DEFAULT_STORE_PATH,
+            workflow_runs=workflow_runs,
             persist=persist,
         )
     except (OSError, ValueError, TypeError, KeyError) as exc:

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import inspect
 import json
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -88,7 +88,7 @@ class World:
         if not (self.root / "book.json").exists():
             _write(self.root / "book.json", {"episodes": [], "events": [], "counts": {}})
 
-    def run(self, day: date) -> dict:
+    def run(self, day: date, *, workflow_runs: dict | None = None) -> dict:
         return cn.run_complete_names(
             store_path=self.store,
             ftse_inventory_path=self.root / "ftse.json",
@@ -97,7 +97,13 @@ class World:
             sector_path=self.root / "sector.json",
             strategy_book_path=self.root / "book.json",
             charts_dir=self.charts,
+            workflow_runs=workflow_runs,
+            workflows_dir=self.root / "workflows",
+            archive_status_path=self.root / "archive_status.json",
+            archive_run_path=self.root / "archive_run.json",
+            archive_miss_rate_path=self.root / "archive_miss.json",
             as_of=day,
+            now=datetime(day.year, day.month, day.day, 12, tzinfo=UTC),
         )
 
     def loop(self, day: date) -> dict:
@@ -379,6 +385,136 @@ def test_check_runs_after_its_input_checks() -> None:
         assert source.index(upstream) < position, upstream
 
 
+def _run(
+    created: str,
+    *,
+    event: str = "workflow_dispatch",
+    conclusion: str = "success",
+    minutes: int = 30,
+) -> dict:
+    start = datetime.fromisoformat(created)
+    return {
+        "created_at": created,
+        "run_started_at": created,
+        "updated_at": (start + timedelta(minutes=minutes)).isoformat(),
+        "status": "completed",
+        "conclusion": conclusion,
+        "event": event,
+    }
+
+
+def _schedule_runs(day: date, *, lost: int) -> dict:
+    stamp = f"{day.isoformat()}T"
+    runs = [_run(stamp + "07:20:00+00:00", event="schedule", minutes=60)]
+    runs += [_run(stamp + "09:00:00+00:00", conclusion="cancelled") for _ in range(lost)]
+    return {"library-ingest-sprint.yml": runs, "_errors": {}}
+
+
+def test_last_cron_slot_and_lateness() -> None:
+    crons = ["15 7 * * 1-6", "15 13 * * *"]
+    monday = datetime(2026, 12, 7, 12, 30, tzinfo=UTC)
+    assert cn._last_cron_slot(crons, monday) == datetime(2026, 12, 7, 7, 15, tzinfo=UTC)
+    sunday_morning = datetime(2026, 12, 6, 8, 0, tzinfo=UTC)
+    assert cn._last_cron_slot(crons, sunday_morning) == datetime(2026, 12, 5, 13, 15, tzinfo=UTC)
+
+
+def test_workflow_crons_reads_schedule(tmp_path: Path) -> None:
+    (tmp_path / "x.yml").write_text(
+        "on:\n  schedule:\n    - cron: \"15 7 * * 1-6\"\n    - cron: '0 22 * * *'\n",
+        encoding="utf-8",
+    )
+    assert cn.workflow_crons("x.yml", workflows_dir=tmp_path) == ["15 7 * * 1-6", "0 22 * * *"]
+
+
+def test_ingest_schedule_stats_counts_hours_lost_and_late() -> None:
+    now = datetime(2026, 12, 9, 12, tzinfo=UTC)
+    runs = {
+        "library-ingest-sprint.yml": [
+            _run("2026-12-08T07:20:00+00:00", event="schedule", minutes=90),
+            _run("2026-12-08T12:00:00+00:00", event="schedule", minutes=30),
+            _run("2026-12-08T13:00:00+00:00", conclusion="cancelled", minutes=6),
+            _run("2026-11-20T07:20:00+00:00", event="schedule"),
+        ],
+        "_errors": {},
+    }
+    stats = cn.ingest_schedule_stats(
+        runs,
+        crons_by_workflow={"library-ingest-sprint.yml": ["15 7 * * 1-6"]},
+        now=now,
+    )
+    row = stats["by_workflow"]["library-ingest-sprint.yml"]
+    assert row["runs"] == 3
+    assert row["runner_hours"] == 2.1
+    assert row["lost"] == 1
+    assert row["late_scheduled_starts"] == 1
+    assert stats["issues_7d"] == 2
+    assert cn.ingest_schedule_stats(None, crons_by_workflow={}, now=now)["available"] is False
+
+
+def test_schedule_target_loop_waits_when_unmeasured_then_improves(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=0)
+    world.run(DAY0, workflow_runs=_schedule_runs(DAY0, lost=4))
+    day = DAY0 + timedelta(days=7)
+    payload = world.run(day, workflow_runs=_schedule_runs(day, lost=4))
+    assert payload["targets"][0]["id"] == "ingest_schedule"
+    drafted = world.loop(day)
+    assert drafted["target_id"] == "ingest_schedule"
+    task = json.loads(world.tasks.read_text())["tasks"][0]
+    assert ".github/workflows/library-ingest-sprint.yml" in task["allowed_paths"]
+    assert task["evidence"]["by_market"] == {"library-ingest-sprint.yml": 4}
+    assert "on 4 runs" in task["summary"]
+    world.set_task_status(drafted["task_id"], "merged")
+    world.loop(day)
+
+    day += timedelta(days=cn.MEASURE_DAYS)
+    world.run(day)
+    assert world.loop(day)["reason"] == "target not measured today"
+
+    world.run(day, workflow_runs=_schedule_runs(day, lost=1))
+    assert world.loop(day)["action"] == "improved"
+
+
+def _pack_run(run_id: str, day: date, tickers: list[str]) -> dict:
+    return {
+        "run_id": run_id,
+        "generated_at": f"{day.isoformat()}T23:00:00+00:00",
+        "outcome": "apply_complete",
+        "dry_run": False,
+        "units_completed": 1,
+        "objects_written": len(tickers),
+        "unit_results": [
+            {"unit_id": "2026-W49:aex", "status": "completed", "tickers": tickers},
+            {"unit_id": "2026-W49:dax", "status": "skipped_no_tickers"},
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    ("second", "retained"),
+    [(["ABN.AS", "ADYEN.AS"], False), (["ASML.AS", "INGA.AS"], True)],
+)
+def test_cold_store_retention(tmp_path: Path, second: list[str], retained: bool) -> None:
+    world = World(tmp_path)
+    _write(tmp_path / "archive_miss.json", {"summary": {"miss_rate": 0.28}})
+    _write(tmp_path / "archive_run.json", _pack_run("r1", DAY0, ["ABN.AS", "ADYEN.AS"]))
+    first = world.run(DAY0)
+    assert first["cold_store"]["retained"] is None
+    assert first["cold_store"]["distinct_pairs_seen"] == 2
+
+    # The same run seen again is not double counted.
+    assert world.run(DAY0)["cold_store"]["apply_runs_28d"] == 1
+
+    _write(tmp_path / "archive_run.json", _pack_run("r2", DAY0 + timedelta(days=1), second))
+    payload = world.run(DAY0 + timedelta(days=1))
+    assert payload["cold_store"]["retained"] is retained
+    titles = [f["title"] for f in cn.ops_findings_from_complete_names(payload)]
+    assert (cn.COLD_STORE_TITLE in titles) is (not retained)
+    assert (
+        "packs retained: " + ("yes" if retained else "no")
+        in (cn.ops_findings_from_complete_names(payload)[0]["summary"])
+    )
+
+
 def test_store_is_committed_by_ops_monitor() -> None:
     script = Path("scripts/gha_commit_ops_monitor.sh").read_text(encoding="utf-8")
     assert "docs/data/complete_names.json" in script
@@ -404,6 +540,7 @@ def test_check_complete_names_returns_findings(tmp_path: Path, monkeypatch) -> N
         )
 
     monkeypatch.setattr(cn, "run_complete_names", fake)
+    monkeypatch.setattr(cn, "fetch_ingest_workflow_runs", lambda **_: None)
     rows = ops_monitor.check_complete_names(store_path=world.store)
     assert rows[0].title == cn.FINDING_TITLE
     assert rows[0].auto_fixable is False

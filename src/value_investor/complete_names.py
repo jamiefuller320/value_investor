@@ -11,6 +11,13 @@ demand at the fill and is scored separately as memo delivery.
 Supporting goals: speed (complete names per day) and quality (accuracy, and
 differentiation between similar names).
 
+Two machinery variables sit beside the name counts. The ingest schedule is
+scored from GitHub Actions run history (runner hours, runs lost, scheduled
+starts that drifted) against names made complete, and is an improvement
+target like any input gap. The cold store (universe filing archive) is scored
+on whether its packs are retained from run to run and on the buy-tier entry
+miss rate it exists to lower.
+
 The daily check joins stores that other checks already refresh. It never
 fetches, rememos, ingests or edits a gate. The improvement loop
 (``draft_complete_names_improvement_task``) runs only in the ops-monitor apply
@@ -43,6 +50,26 @@ DEFAULT_SECTOR_PATH = Path("docs/data/sector_headwind_gate.json")
 DEFAULT_STRATEGY_BOOK_PATH = Path("docs/data/strategy_book_observe.json")
 DEFAULT_CHARTS_DIR = Path("docs/data/charts")
 DEFAULT_TASKS_PATH = Path("docs/data/engineering_tasks.json")
+DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
+DEFAULT_ARCHIVE_STATUS_PATH = Path("docs/data/universe_filing_archive_status.json")
+DEFAULT_ARCHIVE_RUN_PATH = Path("docs/data/universe_filing_archive_pack_run.json")
+DEFAULT_ARCHIVE_MISS_RATE_PATH = Path("docs/data/universe_filing_archive_miss_rate.json")
+
+INGEST_WORKFLOWS = (
+    "ingest-loop.yml",
+    "euro-ingest-loop.yml",
+    "library-ingest-sprint.yml",
+    "library-ingest-sprint-2.yml",
+    "library-ingest-maintenance.yml",
+    "universe-filing-archive-pack.yml",
+)
+SCHEDULE_WINDOW_DAYS = 7
+LATE_START_MINUTES = 60
+LOST_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out", "startup_failure"})
+COLD_STORE_WINDOW_DAYS = 28
+COLD_STORE_KEEP_DAYS = 120
+COLD_STORE_MIN_APPLY_RUNS = 2
+COLD_STORE_REWRITE_SHARE = 0.5
 
 SCHEMA_VERSION = 1
 FTSE_MARKET = "ftse350"
@@ -69,6 +96,7 @@ FINDING_TITLE = "Data pillar complete names"
 REGRESSION_TITLE = "Data pillar complete names falling"
 ESCALATION_TITLE = "Data pillar improvement target needs owner decision"
 STORE_FAILED_TITLE = "Data pillar complete names scoreboard failed"
+COLD_STORE_TITLE = "Data pillar cold store not retaining packs"
 
 GUIDING_OBJECTIVE = (
     "Produce complete, usable names for the strategy. Supporting goals: speed "
@@ -261,8 +289,38 @@ TARGETS: dict[str, dict[str, Any]] = {
         ),
         "paths": _DECLINE + _INGEST,
     },
+    "ingest_schedule": {
+        "kind": "capacity",
+        "label": "ingest runs lost or started late",
+        "lever": (
+            f"Ingest workflow runs in the last {SCHEDULE_WINDOW_DAYS} days that failed, "
+            "were cancelled or timed out, or whose scheduled start landed more than "
+            f"{LATE_START_MINUTES} minutes after its cron slot. Refine the schedule: "
+            "stagger slots that collide, move a lane whose GitHub schedule drifts onto "
+            "the external cron path, gate or drop a GitHub backup that fires hours "
+            "after its external primary already ran, merge slots that find nothing to "
+            "do, or resize slot timeouts. Keep the owner's P2 cascade order, FTSE-volume maintenance "
+            "for every admitted slice, the cold-store quiet window and single archive "
+            "run, and no fourth equal sprint stream. Re-import cron-job.org once after "
+            "merge and respect its 429 cool-off. Report runner hours per newly complete "
+            "name before and after."
+        ),
+        "paths": [
+            *(f".github/workflows/{name}" for name in INGEST_WORKFLOWS),
+            ".github/workflows/import-ingest-crons.yml",
+            "scripts/import_cron_jobs.py",
+            "src/value_investor/euro_ingest_cron_sync.py",
+            "src/value_investor/library_ingest_scheduler.py",
+            "src/value_investor/library_ingest_budget.py",
+            "tests/test_import_cron_jobs.py",
+            "tests/test_library_ingest_scheduler.py",
+            "tests/test_library_ingest_budget.py",
+            "docs/ops/orchestrator-cron.md",
+        ],
+    },
 }
-_KIND_ORDER = {"completeness": 0, "memo_delivery": 1, "differentiation": 2}
+_KIND_ORDER = {"completeness": 0, "memo_delivery": 1, "capacity": 2, "differentiation": 3}
+_COUNT_UNAVAILABLE_TARGETS = frozenset({"ingest_schedule"})
 _OPEN_STATUSES = frozenset({"open", "pr_open", "running", "in_progress", "queued"})
 
 
@@ -459,6 +517,264 @@ def memo_delivery(book: dict[str, Any], *, as_of: date) -> dict[str, Any]:
     }
 
 
+def _parse_time(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
+
+
+def _cron_field(field: str, low: int, high: int) -> set[int]:
+    values: set[int] = set()
+    for part in field.split(","):
+        step = 1
+        if "/" in part:
+            part, step_text = part.split("/", 1)
+            step = int(step_text)
+        if part == "*":
+            start, stop = low, high
+        elif "-" in part:
+            start_text, stop_text = part.split("-", 1)
+            start, stop = int(start_text), int(stop_text)
+        else:
+            start = stop = int(part)
+        values.update(range(start, stop + 1, step))
+    return values
+
+
+def workflow_crons(workflow: str, *, workflows_dir: Path = DEFAULT_WORKFLOWS_DIR) -> list[str]:
+    """``schedule`` cron expressions declared in a workflow file."""
+    path = Path(workflows_dir) / workflow
+    if not path.exists():
+        return []
+    return re.findall(r"cron:\s*[\"']([^\"']+)[\"']", path.read_text(encoding="utf-8"))
+
+
+def _last_cron_slot(crons: list[str], moment: datetime) -> datetime | None:
+    """Latest slot at or before ``moment`` for plain ``M H * * DOW`` crons (UTC)."""
+    best: datetime | None = None
+    for expr in crons:
+        fields = expr.split()
+        if len(fields) != 5 or fields[2] != "*" or fields[3] != "*":
+            continue
+        try:
+            minutes = _cron_field(fields[0], 0, 59)
+            hours = _cron_field(fields[1], 0, 23)
+            dows = {value % 7 for value in _cron_field(fields[4], 0, 7)}
+        except ValueError:
+            continue
+        for back in range(8):
+            day = (moment - timedelta(days=back)).date()
+            if (day.weekday() + 1) % 7 not in dows:
+                continue
+            for hour in sorted(hours, reverse=True):
+                for minute in sorted(minutes, reverse=True):
+                    slot = datetime(day.year, day.month, day.day, hour, minute, tzinfo=UTC)
+                    if slot <= moment and (best is None or slot > best):
+                        best = slot
+            if best is not None and best.date() == day:
+                break
+    return best
+
+
+def ingest_schedule_stats(
+    runs_by_workflow: dict[str, list[dict[str, Any]]] | None,
+    *,
+    crons_by_workflow: dict[str, list[str]],
+    now: datetime,
+) -> dict[str, Any]:
+    """Runner hours, lost runs and late scheduled starts per ingest workflow."""
+    if runs_by_workflow is None:
+        return {
+            "available": False,
+            "reason": "GitHub Actions run history not fetched (no token, or a local run)",
+            "window_days": SCHEDULE_WINDOW_DAYS,
+        }
+    start = now - timedelta(days=SCHEDULE_WINDOW_DAYS)
+    by_workflow: dict[str, dict[str, Any]] = {}
+    examples: list[str] = []
+    for workflow in INGEST_WORKFLOWS:
+        runs = [
+            run
+            for run in runs_by_workflow.get(workflow) or []
+            if (_parse_time(run.get("created_at")) or datetime.min.replace(tzinfo=UTC)) >= start
+        ]
+        crons = crons_by_workflow.get(workflow) or []
+        minutes = 0.0
+        lost = 0
+        late = 0
+        lateness: list[float] = []
+        for run in runs:
+            started = _parse_time(run.get("run_started_at") or run.get("created_at"))
+            ended = _parse_time(run.get("updated_at"))
+            if run.get("status") == "completed" and started and ended and ended >= started:
+                minutes += (ended - started).total_seconds() / 60
+            if str(run.get("conclusion") or "") in LOST_CONCLUSIONS:
+                lost += 1
+            created = _parse_time(run.get("created_at"))
+            if run.get("event") == "schedule" and created is not None:
+                slot = _last_cron_slot(crons, created)
+                if slot is not None:
+                    delay = (created - slot).total_seconds() / 60
+                    lateness.append(delay)
+                    if delay > LATE_START_MINUTES:
+                        late += 1
+        by_workflow[workflow] = {
+            "runs": len(runs),
+            "runner_hours": round(minutes / 60, 1),
+            "lost": lost,
+            "late_scheduled_starts": late,
+            "scheduled_runs": len(lateness),
+            "median_schedule_delay_minutes": (
+                round(statistics.median(lateness)) if lateness else None
+            ),
+            "fetch_error": (runs_by_workflow.get("_errors") or {}).get(workflow),
+        }
+        if lost or late:
+            examples.append(f"{workflow}: {lost} lost, {late} late of {len(runs)} runs")
+    return {
+        "available": True,
+        "window_days": SCHEDULE_WINDOW_DAYS,
+        "late_start_minutes": LATE_START_MINUTES,
+        "runs_7d": sum(row["runs"] for row in by_workflow.values()),
+        "runner_hours_7d": round(sum(row["runner_hours"] for row in by_workflow.values()), 1),
+        "lost_7d": sum(row["lost"] for row in by_workflow.values()),
+        "late_scheduled_starts_7d": sum(
+            row["late_scheduled_starts"] for row in by_workflow.values()
+        ),
+        "issues_7d": sum(
+            row["lost"] + row["late_scheduled_starts"] for row in by_workflow.values()
+        ),
+        "by_workflow": by_workflow,
+        "examples": examples,
+    }
+
+
+def fetch_ingest_workflow_runs(*, now: datetime | None = None) -> dict[str, Any] | None:
+    """Recent runs per ingest workflow from the GitHub API, or None without credentials."""
+    from value_investor.ops_monitor import _github_repo, _github_token, github_api_get
+
+    repo = _github_repo()
+    token = _github_token()
+    if not repo or not token:
+        return None
+    since = ((now or datetime.now(UTC)) - timedelta(days=SCHEDULE_WINDOW_DAYS)).date()
+    out: dict[str, Any] = {"_errors": {}}
+    for workflow in INGEST_WORKFLOWS:
+        runs: list[dict[str, Any]] = []
+        try:
+            for page in (1, 2, 3):
+                payload = github_api_get(
+                    f"/repos/{repo}/actions/workflows/{workflow}/runs"
+                    f"?per_page=100&page={page}&created=%3E%3D{since.isoformat()}",
+                    token=token,
+                )
+                batch = list((payload or {}).get("workflow_runs") or [])
+                runs.extend(batch)
+                if len(batch) < 100:
+                    break
+        except Exception as exc:  # noqa: BLE001 - one workflow must not sink the rest
+            out["_errors"][workflow] = str(exc)[:200]
+        out[workflow] = runs
+    return out
+
+
+def cold_store_stats(
+    *,
+    status: dict[str, Any],
+    last_run: dict[str, Any],
+    miss_rate: dict[str, Any],
+    ledger: dict[str, Any],
+    as_of: date,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Cold-store retention and miss rate. Returns (section, updated ledger).
+
+    Every apply run's written (ISO-week unit, ticker) pairs go into the ledger.
+    A pair written again by a later run means the earlier pack was not kept.
+    """
+    keys = {
+        key: seen
+        for key, seen in (ledger.get("keys") or {}).items()
+        if (_as_date(seen) or date.min) >= as_of - timedelta(days=COLD_STORE_KEEP_DAYS)
+    }
+    runs = [
+        row
+        for row in ledger.get("runs") or []
+        if (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=COLD_STORE_KEEP_DAYS)
+    ]
+    run_id = str(last_run.get("run_id") or "")
+    applied = (
+        bool(run_id)
+        and not last_run.get("dry_run")
+        and int(last_run.get("units_completed") or 0) > 0
+    )
+    if applied and run_id not in {row.get("run_id") for row in runs}:
+        written = {
+            f"{unit.get('unit_id')}|{ticker}"
+            for unit in last_run.get("unit_results") or []
+            if isinstance(unit, dict) and unit.get("status") == "completed"
+            for ticker in unit.get("tickers") or []
+        }
+        rewrites = written & set(keys)
+        run_day = _as_date(last_run.get("generated_at")) or as_of
+        for key in written - rewrites:
+            keys[key] = run_day.isoformat()
+        runs.append(
+            {
+                "run_id": run_id,
+                "date": run_day.isoformat(),
+                "writes": len(written),
+                "rewrites": len(rewrites),
+                "compared": bool(runs),
+                "objects_written": int(last_run.get("objects_written") or 0),
+            }
+        )
+    window = [
+        row
+        for row in runs
+        if (_as_date(row.get("date")) or date.min) >= as_of - timedelta(days=COLD_STORE_WINDOW_DAYS)
+    ]
+    compared = [row for row in window if row.get("compared") and row.get("writes")]
+    writes = sum(int(row.get("writes") or 0) for row in compared)
+    rewrites_total = sum(int(row.get("rewrites") or 0) for row in compared)
+    share = round(rewrites_total / writes, 4) if writes else None
+    retained: bool | None = None
+    if len(window) >= COLD_STORE_MIN_APPLY_RUNS and share is not None:
+        retained = share < COLD_STORE_REWRITE_SHARE
+    summary = miss_rate.get("summary") or {}
+    ladder = status.get("stage_ladder") or {}
+    section = {
+        "available": bool(status or last_run),
+        "runbook": "docs/ops/universe-filing-archive-pack.md",
+        "last_run": {
+            "at": last_run.get("generated_at"),
+            "outcome": last_run.get("outcome"),
+            "objects_written": last_run.get("objects_written"),
+            "stage": ladder.get("current_stage", last_run.get("stage")),
+            "max_units": last_run.get("max_units"),
+        },
+        "apply_runs_28d": len(window),
+        "pairs_written_28d": sum(int(row.get("writes") or 0) for row in window),
+        "pairs_compared_28d": writes,
+        "pairs_rewritten_28d": rewrites_total,
+        "rewrite_share_28d": share,
+        "distinct_pairs_seen": len(keys),
+        "retained": retained,
+        "entry_miss_rate": summary.get("miss_rate"),
+        "entry_miss_count": summary.get("enter_body_miss_count"),
+        "entry_cohort": summary.get("cohort_count"),
+        "note": (
+            "A (week, ticker) pair written again by a later run was not kept between "
+            "runs. Only the last pack run before each ops-monitor run is seen."
+        ),
+    }
+    return section, {"keys": keys, "runs": runs[-200:]}
+
+
 def _history_entry_on_or_before(history: list[dict[str, Any]], day: date) -> dict[str, Any] | None:
     best: dict[str, Any] | None = None
     for entry in history:
@@ -470,17 +786,24 @@ def _history_entry_on_or_before(history: list[dict[str, Any]], day: date) -> dic
     return best
 
 
-def target_counts(entry: dict[str, Any]) -> dict[str, int]:
-    """Counts per improvement target from one history entry (or today's snapshot)."""
-    out = {name: int((entry.get("gap_counts") or {}).get(name) or 0) for name in INPUTS}
+def target_counts(entry: dict[str, Any]) -> dict[str, int | None]:
+    """Counts per improvement target from one history entry (or today's snapshot).
+
+    ``ingest_schedule`` is None on a day the run history was not fetched.
+    """
+    out: dict[str, int | None] = {
+        name: int((entry.get("gap_counts") or {}).get(name) or 0) for name in INPUTS
+    }
     for name in DIFFERENTIATION_FLAGS:
         out[name] = int((entry.get("differentiation") or {}).get(name) or 0)
     out["memo_delivery"] = int(entry.get("memo_not_ready") or 0)
+    issues = entry.get("ingest_schedule_issues")
+    out["ingest_schedule"] = int(issues) if issues is not None else None
     return out
 
 
 def _ranked_targets(
-    today: dict[str, int],
+    today: dict[str, int | None],
     history: list[dict[str, Any]],
     *,
     as_of: date,
@@ -618,11 +941,21 @@ def run_complete_names(
     sector_path: Path = DEFAULT_SECTOR_PATH,
     strategy_book_path: Path = DEFAULT_STRATEGY_BOOK_PATH,
     charts_dir: Path = DEFAULT_CHARTS_DIR,
+    workflow_runs: dict[str, Any] | None = None,
+    workflows_dir: Path = DEFAULT_WORKFLOWS_DIR,
+    archive_status_path: Path = DEFAULT_ARCHIVE_STATUS_PATH,
+    archive_run_path: Path = DEFAULT_ARCHIVE_RUN_PATH,
+    archive_miss_rate_path: Path = DEFAULT_ARCHIVE_MISS_RATE_PATH,
     as_of: date | None = None,
+    now: datetime | None = None,
     persist: bool = True,
 ) -> dict[str, Any]:
-    """Build today's scoreboard, append to history and optionally persist."""
-    now = datetime.now(UTC)
+    """Build today's scoreboard, append to history and optionally persist.
+
+    ``workflow_runs`` is GitHub Actions run history per ingest workflow (see
+    ``fetch_ingest_workflow_runs``); without it the schedule is marked unavailable.
+    """
+    now = now or datetime.now(UTC)
     day = as_of or now.date()
     previous = _read(store_path)
     book = _read(strategy_book_path)
@@ -673,6 +1006,22 @@ def run_complete_names(
     delta = tracking.pop("today_delta")
     has_prior = delta["has_prior_day"]
 
+    schedule = ingest_schedule_stats(
+        workflow_runs,
+        crons_by_workflow={
+            name: workflow_crons(name, workflows_dir=workflows_dir) for name in INGEST_WORKFLOWS
+        },
+        now=now,
+    )
+    cold_store, cold_ledger = cold_store_stats(
+        status=_read(archive_status_path),
+        last_run=_read(archive_run_path),
+        miss_rate=_read(archive_miss_rate_path),
+        ledger=(previous.get("tracking") or {}).get("cold_store") or {},
+        as_of=day,
+    )
+    tracking["cold_store"] = cold_ledger
+
     history = [
         entry for entry in previous.get("history") or [] if entry.get("date") != day.isoformat()
     ]
@@ -685,6 +1034,8 @@ def run_complete_names(
         "gap_counts": gap_counts,
         "differentiation": flag_counts,
         "memo_not_ready": memo["memo_not_ready"],
+        "ingest_schedule_issues": schedule.get("issues_7d"),
+        "ingest_runner_hours_7d": schedule.get("runner_hours_7d"),
     }
     history.append(snapshot)
     history = [
@@ -696,6 +1047,15 @@ def run_complete_names(
 
     week_ago = _history_entry_on_or_before(history, day - timedelta(days=STALL_DAYS))
     targets = _ranked_targets(target_counts(snapshot), history, as_of=day)
+    speed = _speed(history, tracking["completions"], as_of=day)
+    if schedule.get("available"):
+        newly_7d = int(speed.get("newly_complete_7d") or 0)
+        schedule["newly_complete_7d"] = newly_7d if speed.get("days_measured_7d") else None
+        schedule["runner_hours_per_newly_complete_7d"] = (
+            round(float(schedule["runner_hours_7d"]) / newly_7d, 1)
+            if newly_7d and speed.get("days_measured_7d")
+            else None
+        )
 
     payload: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -722,7 +1082,9 @@ def run_complete_names(
                 1 for row in rows if row["complete"] and row["memo_recent"]
             ),
         },
-        "speed": _speed(history, tracking["completions"], as_of=day),
+        "speed": speed,
+        "ingest_schedule": schedule,
+        "cold_store": cold_store,
         "quality": {
             "accuracy": {
                 "fcf_source_disagreement": sum(
@@ -762,6 +1124,32 @@ def _pct(value: float | None) -> str:
     return "n/a" if value is None else f"{value * 100:.0f}%"
 
 
+def _schedule_text(schedule: dict[str, Any]) -> str:
+    if not schedule.get("available"):
+        return "Ingest schedule: run history not fetched."
+    per_name = schedule.get("runner_hours_per_newly_complete_7d")
+    return (
+        f"Ingest schedule (7d): {schedule.get('runs_7d')} runs, "
+        f"{schedule.get('runner_hours_7d')} runner hours, {schedule.get('lost_7d')} lost, "
+        f"{schedule.get('late_scheduled_starts_7d')} scheduled starts over "
+        f"{schedule.get('late_start_minutes')} min late"
+        + (f", {per_name} runner hours per newly complete name." if per_name else ".")
+    )
+
+
+def _cold_store_text(cold: dict[str, Any]) -> str:
+    if not cold.get("available"):
+        return "Cold store: no archive status."
+    last = cold.get("last_run") or {}
+    retained = {True: "yes", False: "no"}.get(cold.get("retained"), "not measured yet")
+    miss = cold.get("entry_miss_rate")
+    return (
+        f"Cold store: last run {last.get('outcome')} at stage {last.get('stage')}, "
+        f"{cold.get('apply_runs_28d')} apply runs seen in 28d, packs retained: {retained}, "
+        f"buy-tier entry miss rate {_pct(miss) if miss is not None else 'n/a'}."
+    )
+
+
 def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, Any]]:
     """Summary info, a regression warn, and an owner-escalation warn. Never auto-fixable."""
     today = payload.get("today") or {}
@@ -797,6 +1185,8 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
         + ", ".join(f"{name}={diff.get(name, 0)}" for name in DIFFERENTIATION_FLAGS)
         + f". Accuracy: screen FCF disagrees with filings on "
         f"{accuracy.get('fcf_source_disagreement')} of {accuracy.get('fcf_source_evaluated')}."
+        + f" {_schedule_text(payload.get('ingest_schedule') or {})}"
+        + f" {_cold_store_text(payload.get('cold_store') or {})}"
         + (
             f" Improvement task {active.get('task_id')} on {active.get('target_id')} "
             f"(round {active.get('round')})."
@@ -834,6 +1224,26 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
             }
         )
 
+    cold = payload.get("cold_store") or {}
+    if cold.get("retained") is False:
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": COLD_STORE_TITLE,
+                "summary": (
+                    f"{cold.get('pairs_rewritten_28d')} of {cold.get('pairs_compared_28d')} "
+                    "(ISO week, ticker) packs written by recent archive runs had already "
+                    f"been written by an earlier run ({cold.get('apply_runs_28d')} apply runs "
+                    "in 28 days), so packs are not kept between runs and the cold store is "
+                    "not accumulating. Packs live on the runner's disk; give them persistent "
+                    "storage before widening the stage ladder. See "
+                    "docs/ops/universe-filing-archive-pack.md."
+                ),
+                "auto_fixable": False,
+            }
+        )
+
     escalated = (payload.get("improvement") or {}).get("escalated") or {}
     if escalated:
         parts = [
@@ -866,6 +1276,8 @@ def _task_title(target_id: str, round_no: int) -> str:
 def _examples_for(payload: dict[str, Any], target_id: str) -> list[str]:
     if target_id == "memo_delivery":
         return list((payload.get("memo_delivery") or {}).get("examples") or [])
+    if target_id == "ingest_schedule":
+        return list((payload.get("ingest_schedule") or {}).get("examples") or [])
     if target_id in DIFFERENTIATION_FLAGS:
         return list(
             ((payload.get("quality") or {}).get("differentiation") or {})
@@ -895,9 +1307,19 @@ def build_improvement_task(
         )
         if hit:
             by_market[row["market"]] = by_market.get(row["market"], 0) + 1
+    unit = "names"
+    if target["id"] == "ingest_schedule":
+        unit = "runs"
+        by_market = {
+            workflow: int(row.get("lost") or 0) + int(row.get("late_scheduled_starts") or 0)
+            for workflow, row in (
+                (payload.get("ingest_schedule") or {}).get("by_workflow") or {}
+            ).items()
+            if row.get("lost") or row.get("late_scheduled_starts")
+        }
     summary = (
         f"Data pillar improvement ({spec['kind']}): {spec['label']} on {target['count']} "
-        f"names (7 days ago: {target.get('count_7d_ago')}). Existing automation has not "
+        f"{unit} (7 days ago: {target.get('count_7d_ago')}). Existing automation has not "
         f"reduced it. {spec['lever']} Examples: {', '.join(examples[:8]) or 'see evidence'}. "
         f"{NO_RULE_CHANGE}"
     )
@@ -917,6 +1339,16 @@ def build_improvement_task(
             "round": round_no,
             "examples": examples,
             "by_market": dict(sorted(by_market.items(), key=lambda item: -item[1])),
+            "ingest_schedule": {
+                key: (payload.get("ingest_schedule") or {}).get(key)
+                for key in (
+                    "runs_7d",
+                    "runner_hours_7d",
+                    "lost_7d",
+                    "late_scheduled_starts_7d",
+                    "runner_hours_per_newly_complete_7d",
+                )
+            },
             "store": str(DEFAULT_STORE_PATH),
             "doc": f"{DOC_PATH}#data-pillar",
             "runbook": RUNBOOK_PATH,
@@ -975,6 +1407,7 @@ def draft_complete_names_improvement_task(
             )
             or {},
             "memo_not_ready": (payload.get("memo_delivery") or {}).get("memo_not_ready"),
+            "ingest_schedule_issues": (payload.get("ingest_schedule") or {}).get("issues_7d"),
         }
     )
     improvement = dict(payload.get("improvement") or {})
@@ -985,7 +1418,10 @@ def draft_complete_names_improvement_task(
 
     for target_id, row in list(escalated.items()):
         at = int(row.get("count") or 0)
-        if counts.get(target_id, 0) <= at * (1 - IMPROVED_SHARE):
+        current = counts.get(target_id)
+        if current is None and target_id in _COUNT_UNAVAILABLE_TARGETS:
+            continue
+        if (current or 0) <= at * (1 - IMPROVED_SHARE):
             escalated.pop(target_id)
             log.append(
                 {"date": day.isoformat(), "target_id": target_id, "event": "escalation_cleared"}
@@ -1015,8 +1451,17 @@ def draft_complete_names_improvement_task(
             active["closed_status"] = status
             closed = _as_date(active["closed_on"]) or day
             target_id = active["target_id"]
-            now_count = counts.get(target_id, 0)
-            if (day - closed).days < MEASURE_DAYS:
+            now_count = counts.get(target_id)
+            if now_count is None and target_id not in _COUNT_UNAVAILABLE_TARGETS:
+                now_count = 0
+            if now_count is None:
+                result = {
+                    "action": "waiting",
+                    "task_id": active["task_id"],
+                    "status": status,
+                    "reason": "target not measured today",
+                }
+            elif (day - closed).days < MEASURE_DAYS:
                 result = {
                     "action": "waiting",
                     "task_id": active["task_id"],
@@ -1198,16 +1643,21 @@ if __name__ == "__main__":
 
 
 __all__ = [
+    "COLD_STORE_TITLE",
     "DEFAULT_STORE_PATH",
     "ESCALATION_TITLE",
+    "INGEST_WORKFLOWS",
     "FINDING_TITLE",
     "REGRESSION_TITLE",
     "STORE_FAILED_TITLE",
     "TARGETS",
     "build_improvement_task",
     "clear_escalation",
+    "cold_store_stats",
     "draft_complete_names_improvement_task",
     "evaluate_name",
+    "fetch_ingest_workflow_runs",
+    "ingest_schedule_stats",
     "memo_delivery",
     "ops_findings_from_complete_names",
     "run_complete_names",
