@@ -1,62 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:57:07.702690+00:00",
+  "generated_at": "2026-12-09T00:15:46.984499+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
   "checklist_updated_at": "2026-12-06",
   "counts": {
-    "new_info": 8,
+    "new_info": 7,
     "unacked": 35,
-    "acked": 34,
+    "acked": 35,
     "automated": 21,
     "human": 77
   },
   "tasks": [
-    {
-      "id": "weekday-engineering-parked-backlog-clear",
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
-      "automated": false,
-      "cadence": "weekday",
-      "section_id": "weekday",
-      "section_title": "Weekday (Mon–Fri)",
-      "doc_path": "docs/ops/ops-monitor.md",
-      "doc_anchor": "engineering-parked-backlog-clearing",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "3 attention-parked eng tasks",
-        "updated_at": "2026-12-08T07:53:30.304131+00:00",
-        "fingerprint": "3e21e750501318c0",
-        "bullets": [
-          "Parked tasks: 3 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-08T07:53:30.304131+00:00",
-          "Traffic pause active: False",
-          "eng-20261206-06: Sector taxonomy overrides for non-standard FTSE issuers (e.g. plantation/agriculture map for AEP.L) plus healthcare caution overlay when low Piotroski and weak",
-          "eng-20261206-04: dividend: Implement FCF basis reconciliation overlay: when filing-aligned FCF diverges materially from screen TTM, cap FCF Yield / dividend-family passes and se",
-          "eng-20261207-01: Workflow fix: paper automation failure"
-        ],
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "ack_sufficient": false,
-        "auto_ackable": false,
-        "ack_reason": "attention_parked_remaining"
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-12-06T02:42:01.613686+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "c0c3ee56f97eb146"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
     {
       "id": "sunday-assessment-scoreboard",
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
@@ -72,7 +29,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-08T07:53:13.482944+00:00",
+        "updated_at": "2026-12-09T00:11:27.466143+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -113,17 +70,17 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-08T07:40:20.748326+00:00",
-        "fingerprint": "afe57a9b014b721e",
+        "updated_at": "2026-12-08T21:47:07.608656+00:00",
+        "fingerprint": "dab51f8108b1ddf9",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=35",
-          "sp500: phase=1 ai=False knob=False holdings=120",
           "aex: phase=0 ai=False knob=False holdings=9",
           "aim: phase=0 ai=False knob=False holdings=16",
           "atx: phase=0 ai=False knob=False holdings=4",
           "bel20: phase=0 ai=False knob=False holdings=1",
           "cac40: phase=1 ai=False knob=False holdings=13",
-          "dax: phase=1 ai=False knob=False holdings=3"
+          "dax: phase=1 ai=False knob=False holdings=3",
+          "euro_stoxx50: phase=1 ai=False knob=False holdings=8"
         ],
         "source_keys": [
           "market_status"
@@ -155,10 +112,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-07T00:43:44.049303+00:00",
-        "fingerprint": "8faecb998a41fdd2",
+        "updated_at": "2026-12-08T13:12:31.769024+00:00",
+        "fingerprint": "707be43b62c04936",
         "bullets": [
-          "Occasions logged: 450",
+          "Occasions logged: 451",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -196,7 +153,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-06T17:22:32.281692+00:00",
+        "updated_at": "2026-12-08T09:13:05.757852+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -1750,6 +1707,47 @@
         "acked_at": "2026-12-08T02:42:18.816619+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "284e936b7d72bc0c"
+      },
+      "sort_bucket": "acked",
+      "auto_ackable": true,
+      "ack_sufficient": true
+    },
+    {
+      "id": "weekday-engineering-parked-backlog-clear",
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "automated": false,
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/ops-monitor.md",
+      "doc_anchor": "engineering-parked-backlog-clearing",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "0 attention-parked eng tasks · quiet (auto-ackable)",
+        "updated_at": "2026-12-09T00:11:51.248514+00:00",
+        "fingerprint": "c0c3ee56f97eb146",
+        "bullets": [
+          "Quiet after recover-queue — observe Acknowledge is sufficient (no list-parked triage).",
+          "Parked tasks: 0 (attention ~0)",
+          "Queue-clearing pause active: False — evaluated 2026-12-09T00:11:51.248514+00:00",
+          "Traffic pause active: False"
+        ],
+        "source_keys": [
+          "engineering_tasks"
+        ],
+        "ack_sufficient": true,
+        "auto_ackable": true,
+        "ack_reason": "quiet_zero_attention_no_pause"
+      },
+      "ack": {
+        "acked": true,
+        "stale": false,
+        "acked_at": "2026-12-06T02:42:01.613686+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "c0c3ee56f97eb146"
       },
       "sort_bucket": "acked",
       "auto_ackable": true,

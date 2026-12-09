@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:52:58.801024+00:00",
+  "generated_at": "2026-12-09T00:11:12.395316+00:00",
   "epoch_id": "sec-filing-aligned-twin-v0",
   "learning_question": "If SEC companyfacts OCF \u2212 PP&E replaced Yahoo annual cash-flow as US filing_aligned in reconcile_fcf, how often would policy FCF / basis / mismatch flags change on buy-tier memos?",
   "observe_only": true,
@@ -14,15 +14,15 @@
   },
   "summary": {
     "compared": 256,
-    "policy_changed": 70,
-    "policy_changed_buy_tier": 60,
+    "policy_changed": 71,
+    "policy_changed_buy_tier": 61,
     "raw_diverged_buy_tier": 16
   },
   "markets": {
     "sp500": {
       "compared": 198,
-      "policy_changed": 52,
-      "policy_changed_buy_tier": 46,
+      "policy_changed": 53,
+      "policy_changed_buy_tier": 47,
       "raw_diverged_buy_tier": 10
     },
     "nasdaq100": {
@@ -922,6 +922,48 @@
       "market_id": "sp500"
     },
     {
+      "ticker": "COR",
+      "signal": "buy",
+      "buy_tier": true,
+      "fiscal_year_label": "2026",
+      "currency": "USD",
+      "sec_fcf": 3880666000.0,
+      "yahoo_filing_aligned": 3207139000.0,
+      "divergence": 0.1736,
+      "raw_diverged": false,
+      "policy_changed": true,
+      "yahoo": {
+        "filing_aligned": 3207139000.0,
+        "filing_aligned_source": "yahoo_annual",
+        "canonical": 3207139000.0,
+        "policy_fcf": 3207139000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_fallback_filing_aligned",
+        "fiscal_year": "2025",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "sec_twin": {
+        "filing_aligned": 3880666000.0,
+        "filing_aligned_source": "sec_companyfacts",
+        "canonical": 3880666000.0,
+        "policy_fcf": 3880666000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_fallback_filing_aligned",
+        "fiscal_year": "2026",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "influences_live": false,
+      "market_id": "sp500"
+    },
+    {
       "ticker": "JBL",
       "signal": "buy",
       "buy_tier": true,
@@ -1035,48 +1077,6 @@
         "filing_aligned_source": "sec_companyfacts",
         "canonical": 21893000000.0,
         "policy_fcf": 21893000000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_majority_filing_aligned",
-        "fiscal_year": "2025",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "influences_live": false,
-      "market_id": "sp500"
-    },
-    {
-      "ticker": "EXE",
-      "signal": "strong_buy",
-      "buy_tier": true,
-      "fiscal_year_label": "2025",
-      "currency": "USD",
-      "sec_fcf": 1839000000.0,
-      "yahoo_filing_aligned": 1644000000.0,
-      "divergence": 0.106,
-      "raw_diverged": false,
-      "policy_changed": true,
-      "yahoo": {
-        "filing_aligned": 1644000000.0,
-        "filing_aligned_source": "yahoo_annual",
-        "canonical": 1644000000.0,
-        "policy_fcf": 1644000000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_majority_filing_aligned",
-        "fiscal_year": "2025",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "sec_twin": {
-        "filing_aligned": 1839000000.0,
-        "filing_aligned_source": "sec_companyfacts",
-        "canonical": 1839000000.0,
-        "policy_fcf": 1839000000.0,
         "policy_basis": "filing_aligned",
         "source": "auto_majority_filing_aligned",
         "fiscal_year": "2025",
