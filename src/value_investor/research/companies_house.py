@@ -539,6 +539,97 @@ def iter_ch_document_downloads(
     return downloads
 
 
+def _ch_document_downloads_with_pdf_fallback(
+    document_metadata_url: str,
+    *,
+    api_key: str,
+) -> list[tuple[bytes, str]]:
+    """Return MIME variants; when the iterator is empty, retry PDF-only filed accounts."""
+    downloads = iter_ch_document_downloads(document_metadata_url, api_key=api_key)
+    if downloads:
+        return downloads
+    meta = fetch_document_metadata(document_metadata_url, api_key=api_key)
+    if not meta:
+        return []
+    resources = meta.get("resources") or {}
+    if MIME_PDF in resources:
+        fetched = fetch_document_bytes(
+            document_metadata_url,
+            api_key=api_key,
+            prefer=MIME_PDF,
+            metadata=meta,
+        )
+        if fetched:
+            return [fetched]
+    for mime in _document_mime_candidates(resources):
+        fetched = fetch_document_bytes(
+            document_metadata_url,
+            api_key=api_key,
+            prefer=mime,
+            metadata=meta,
+        )
+        if fetched:
+            return [fetched]
+    return []
+
+
+def is_uk_listed_ticker(ticker: str) -> bool:
+    """True for LSE-style Yahoo tickers (``*.L``)."""
+    return (ticker or "").strip().upper().endswith(".L")
+
+
+def fetch_uk_listed_ch_filed_accounts_pdf_body(
+    *,
+    ticker: str,
+    company_name: str,
+    api_key: str | None = None,
+    map_path: Path | None = None,
+    max_accounts: int = DEFAULT_MAX_ACCOUNTS,
+) -> dict[str, Any]:
+    """
+    List Companies House accounts for a UK listing and extract filed PDF/iXBRL text.
+
+    Use when issuer annual-report bodies are missing from RNS/IR but CH document-api
+    URLs are available (e.g. image-only plantation accounts with no IR PDF allowlist).
+    """
+    norm = (ticker or "").strip().upper()
+    if not is_uk_listed_ticker(norm):
+        return {"skipped": True, "note": "not_uk_listed", "ticker": norm, "body": None}
+    key = companies_house_api_key(api_key)
+    if not key:
+        return {"skipped": True, "note": "no_api_key", "ticker": norm, "body": None}
+    register_enhanced_ch_body_fetch()
+    rows = fetch_filings_companies_house(
+        ticker=norm,
+        company_name=company_name,
+        api_key=key,
+        max_accounts=max_accounts,
+        map_path=map_path,
+    )
+    if not rows:
+        return {"skipped": True, "note": "no_ch_filings", "ticker": norm, "body": None}
+    annual_rows = [row for row in rows if str(row.get("period") or "") == "annual"]
+    targets = annual_rows or list(rows)
+    for row in targets:
+        body = fetch_companies_house_filing_body(row)
+        if body:
+            return {
+                "skipped": False,
+                "ticker": norm,
+                "body": body,
+                "filing_id": row.get("id"),
+                "document_metadata_url": row.get("document_metadata_url") or row.get("url"),
+                "note": "fetch_uk_listed_ch_filed_accounts_pdf_body",
+            }
+    return {
+        "skipped": False,
+        "ticker": norm,
+        "body": None,
+        "attempted": len(targets),
+        "note": "ch_pdf_extract_failed",
+    }
+
+
 def fetch_filings_companies_house(
     *,
     ticker: str,
@@ -859,7 +950,7 @@ def fetch_companies_house_filing_body(row: dict[str, Any]) -> str | None:
     if not meta_url:
         return None
     try:
-        downloads = iter_ch_document_downloads(meta_url, api_key=key)
+        downloads = _ch_document_downloads_with_pdf_fallback(meta_url, api_key=key)
     except Exception as exc:  # noqa: BLE001
         logger.debug("CH body fetch failed for %s: %s", row.get("id"), exc)
         return None
