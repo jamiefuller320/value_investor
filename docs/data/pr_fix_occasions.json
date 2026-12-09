@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T19:01:50.542385+00:00",
-  "occasion_count": 454,
+  "updated_at": "2026-12-09T19:25:09.112363+00:00",
+  "occasion_count": 457,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8238,7 +8238,45 @@
     },
     {
       "id": "prf-20261209-003",
-      "recorded_at": "2026-12-09T19:01:50.542385+00:00",
+      "recorded_at": "2026-12-09T19:04:10.766491+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "deferred-ideas IDs N290 and L743 missing on branch",
+      "pr_number": 1558,
+      "branch": "cursor/eng-20261209-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1558",
+      "task_id": "eng-20261209-03",
+      "head_sha": "81dad97f3413f5203347a5e61991a5e3893b4a2a",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "validate"
+      ],
+      "notes": "validate ftse-defer check-ids: ideas on main missing from PR branch; merge origin/main",
+      "details": {}
+    },
+    {
+      "id": "prf-20261209-004",
+      "recorded_at": "2026-12-09T19:04:10.817768+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "pytest overlay rememo false positive on buy-tier accumulate",
+      "pr_number": 1558,
+      "branch": "cursor/eng-20261209-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1558",
+      "task_id": "eng-20261209-03",
+      "head_sha": "0460f6cfab7e64c31df5ecad23d1faf26cf14b72",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (3)"
+      ],
+      "notes": "test_library_rememo_eligible_zero_body_catchup_below_lag_threshold admitted AGS.BR via live adjusted_signal vs verdict",
+      "details": {}
+    },
+    {
+      "id": "prf-20261209-005",
+      "recorded_at": "2026-12-09T19:25:09.056064+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "deferred-ideas.json and deferred-review.md conflict with origin/main",
@@ -8250,7 +8288,24 @@
       "head_sha": "6dd4f5a693becf6776f001697ec7440551a3fd06",
       "mergeable_state": "dirty",
       "failed_check_names": [],
-      "notes": "Conflict only in deferred store; rebase IDs onto origin/main",
+      "notes": "Re-appended after main took prf-20261209-003 for PR 1558. Original record was on this branch before the second merge.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261209-006",
+      "recorded_at": "2026-12-09T19:25:09.112363+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "pr_fix_occasions.json ID collision with origin/main",
+      "pr_number": 1563,
+      "branch": "cursor/sec-fcf-gap-review-5ced",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "3b765b369bea3ee1e3fcc48935541e5b93e22542",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Main added prf-20261209-003 and prf-20261209-004 for PR 1558 after this branch recorded 003 for the deferred-store conflict.",
       "details": {}
     }
   ],
@@ -8501,11 +8556,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 239
+        "count": 241
       },
       {
         "kind": "merge_conflict",
-        "count": 214
+        "count": 215
       },
       {
         "kind": "ci_and_merge",
@@ -8515,7 +8570,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 448
+        "count": 451
       },
       {
         "source": "traffic_controller",
