@@ -4,8 +4,12 @@ name: Universe filing archive pack
 # under archive_lane_gate. Preemptible, max concurrency 1, NOT a fourth equal
 # sprint stream. Thin --apply writers use archive budgets + committed stage
 # ladder caps (one documented double per 5 clean nights). head_needs_fat_slot does
-# not suspend this lane. Cold blobs stay on the runner; only pack_run +
-# bottleneck review + status panel are committed.
+# not suspend this lane. Packs are kept between runs in S3 (owner, 2026-12-09):
+# pack indexes are restored before the run so held tickers are skipped, and new
+# packs are uploaded after it (never deleted). Only pack_run + bottleneck review +
+# status panel + persistence status are committed.
+# Primary trigger: cron-job.org 22:00 UTC (GitHub schedule drifted 3-9h, past the
+# 05:00 quiet-window close). The GitHub schedule below stays as a backup.
 # See docs/ops/universe-filing-archive-pack.md
 on:
   schedule:
@@ -58,8 +62,18 @@ jobs:
       - name: Install package
         run: bash scripts/gha_pip_install.sh -e .
 
+      - name: Restore cold-store pack indexes from S3 (fail-open)
+        env:
+          BACKUP_S3_URI: ${{ secrets.BACKUP_S3_URI }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+        run: python -m value_investor.universe_filing_archive_persist restore
+
       - name: Run gated archive pack (thin apply / suspend fail-open)
         id: pack
+        # Leaves the persist step time to upload packs written before a kill.
+        timeout-minutes: 24
         env:
           EVENT_NAME: ${{ github.event_name }}
           ALLOW_OUTSIDE_QUIET: ${{ github.event.inputs.allow_outside_quiet || 'false' }}
@@ -118,6 +132,15 @@ jobs:
               fh.write(f"should_commit=true\n")
           PY
 
+      - name: Persist new cold-store packs to S3 (fail-open, never deletes)
+        if: always()
+        env:
+          BACKUP_S3_URI: ${{ secrets.BACKUP_S3_URI }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+        run: python -m value_investor.universe_filing_archive_persist persist
+
       - name: Commit pack run + bottleneck review + status panel
         if: always() && steps.pack.outcome == 'success'
         env:
@@ -126,5 +149,6 @@ jobs:
             docs/data/universe_filing_archive_pack_run.json
             docs/data/universe_filing_archive_bottleneck_review.json
             docs/data/universe_filing_archive_status.json
+            docs/data/universe_filing_archive_persistence.json
           GHA_COMMIT_LABEL: universe-filing-archive-pack
         run: bash scripts/gha_commit_artifacts.sh

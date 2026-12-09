@@ -258,7 +258,8 @@ in `docs/data/complete_names.json`.
   because packs stay on the runner's disk and are discarded with it. Since 8
   December the archive's late GitHub starts have mostly landed outside its
   quiet window, so it has written nothing. Buy-tier entry miss rate: 28% (146
-  of 524 entries).
+  of 524 entries). From 2026-12-09 packs are kept in S3 between runs and the
+  archive is triggered by cron-job.org at 22:00 UTC (owner chose S3).
 
 ### Monitoring and continuous improvement
 

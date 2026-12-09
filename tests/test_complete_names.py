@@ -102,6 +102,7 @@ class World:
             archive_status_path=self.root / "archive_status.json",
             archive_run_path=self.root / "archive_run.json",
             archive_miss_rate_path=self.root / "archive_miss.json",
+            archive_persistence_path=self.root / "archive_persistence.json",
             as_of=day,
             now=datetime(day.year, day.month, day.day, 12, tzinfo=UTC),
         )
@@ -513,6 +514,36 @@ def test_cold_store_retention(tmp_path: Path, second: list[str], retained: bool)
         "packs retained: " + ("yes" if retained else "no")
         in (cn.ops_findings_from_complete_names(payload)[0]["summary"])
     )
+
+
+def test_cold_store_persistence_failure_warns(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    _write(
+        tmp_path / "archive_persistence.json",
+        {
+            "backend": "s3",
+            "restore": {"ok": True, "configured": True, "files": 12},
+            "persist": {"ok": False, "configured": True, "error": "AccessDenied", "files": 0},
+        },
+    )
+    payload = world.run(DAY0)
+    assert payload["cold_store"]["persistence"]["ok"] is False
+    findings = cn.ops_findings_from_complete_names(payload)
+    warn = next(f for f in findings if f["title"] == cn.COLD_STORE_TITLE)
+    assert "AccessDenied" in warn["summary"]
+    assert "S3 failed (AccessDenied)" in findings[0]["summary"]
+
+    _write(
+        tmp_path / "archive_persistence.json",
+        {
+            "restore": {"ok": True, "configured": True, "files": 12},
+            "persist": {"ok": True, "configured": True, "files": 30},
+        },
+    )
+    payload = world.run(DAY0)
+    findings = cn.ops_findings_from_complete_names(payload)
+    assert cn.COLD_STORE_TITLE not in [f["title"] for f in findings]
+    assert "S3 ok (12 indexes restored, 30 files uploaded)" in findings[0]["summary"]
 
 
 def test_store_is_committed_by_ops_monitor() -> None:

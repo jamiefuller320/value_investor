@@ -350,6 +350,17 @@ def _job_specs() -> list[CronJobSpec]:
             minutes=[15],
             wdays=[1, 2, 3, 4, 5],
         ),
+        # Cold-store archive: GitHub schedule drifted 3-9h past the 05:00 quiet-window
+        # close, so nothing was written; external cron is primary (L515).
+        CronJobSpec(
+            key="universe-filing-archive-pack",
+            title="Universe filing archive pack (nightly quiet slot)",
+            workflow="universe-filing-archive-pack.yml",
+            body={"ref": REF},
+            hours=[22],
+            minutes=[0],
+            wdays=[-1],
+        ),
         # Dashboard bridge: GitHub */10 schedule drifts 2–5h; external cron is primary.
         # All days — Sunday human-task / lifecycle acks must not sit pending until Monday.
         CronJobSpec(
@@ -640,6 +651,7 @@ def _seed_known_jobs(specs: list[CronJobSpec]) -> dict[str, dict[str, Any]]:
 def _all_selected_have_known_ids(specs: list[CronJobSpec]) -> bool:
     return bool(specs) and all(spec.key in KNOWN_JOB_IDS for spec in specs)
 
+
 def _spare_sprint_job(spec: CronJobSpec) -> bool:
     """Spare-stream cron keys stay enabled when the seated backlog is empty.
 
@@ -883,9 +895,7 @@ def main(argv: list[str] | None = None) -> int:
             for spec in selected
         ]
         if args.all or args.disable_legacy_ingest:
-            results.extend(
-                disable_legacy_ingest_jobs(api_key=api_key, dry_run=args.dry_run)
-            )
+            results.extend(disable_legacy_ingest_jobs(api_key=api_key, dry_run=args.dry_run))
     except CronJobRateLimitedError as exc:
         print(str(exc), file=sys.stderr)
         return EXIT_RATE_LIMITED

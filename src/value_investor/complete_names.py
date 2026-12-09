@@ -54,6 +54,7 @@ DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
 DEFAULT_ARCHIVE_STATUS_PATH = Path("docs/data/universe_filing_archive_status.json")
 DEFAULT_ARCHIVE_RUN_PATH = Path("docs/data/universe_filing_archive_pack_run.json")
 DEFAULT_ARCHIVE_MISS_RATE_PATH = Path("docs/data/universe_filing_archive_miss_rate.json")
+DEFAULT_ARCHIVE_PERSISTENCE_PATH = Path("docs/data/universe_filing_archive_persistence.json")
 
 INGEST_WORKFLOWS = (
     "ingest-loop.yml",
@@ -683,6 +684,26 @@ def fetch_ingest_workflow_runs(*, now: datetime | None = None) -> dict[str, Any]
     return out
 
 
+def _persistence_summary(record: dict[str, Any]) -> dict[str, Any]:
+    """Last restore/persist outcome from the archive workflow's status file."""
+    if not record:
+        return {"recorded": False, "ok": None, "error": None}
+    restore = record.get("restore") or {}
+    persist = record.get("persist") or {}
+    steps = [step for step in (restore, persist) if step]
+    failed = [step for step in steps if not step.get("ok")]
+    return {
+        "recorded": True,
+        "backend": record.get("backend"),
+        "updated_at": record.get("updated_at"),
+        "configured": all(step.get("configured", True) for step in steps),
+        "restored_indexes": restore.get("files"),
+        "uploaded_files": persist.get("files"),
+        "ok": not failed,
+        "error": (failed[0].get("error") if failed else None),
+    }
+
+
 def cold_store_stats(
     *,
     status: dict[str, Any],
@@ -690,6 +711,7 @@ def cold_store_stats(
     miss_rate: dict[str, Any],
     ledger: dict[str, Any],
     as_of: date,
+    persistence: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Cold-store retention and miss rate. Returns (section, updated ledger).
 
@@ -748,7 +770,7 @@ def cold_store_stats(
     summary = miss_rate.get("summary") or {}
     ladder = status.get("stage_ladder") or {}
     section = {
-        "available": bool(status or last_run),
+        "available": bool(status or last_run or persistence),
         "runbook": "docs/ops/universe-filing-archive-pack.md",
         "last_run": {
             "at": last_run.get("generated_at"),
@@ -767,6 +789,7 @@ def cold_store_stats(
         "entry_miss_rate": summary.get("miss_rate"),
         "entry_miss_count": summary.get("enter_body_miss_count"),
         "entry_cohort": summary.get("cohort_count"),
+        "persistence": _persistence_summary(persistence or {}),
         "note": (
             "A (week, ticker) pair written again by a later run was not kept between "
             "runs. Only the last pack run before each ops-monitor run is seen."
@@ -946,6 +969,7 @@ def run_complete_names(
     archive_status_path: Path = DEFAULT_ARCHIVE_STATUS_PATH,
     archive_run_path: Path = DEFAULT_ARCHIVE_RUN_PATH,
     archive_miss_rate_path: Path = DEFAULT_ARCHIVE_MISS_RATE_PATH,
+    archive_persistence_path: Path = DEFAULT_ARCHIVE_PERSISTENCE_PATH,
     as_of: date | None = None,
     now: datetime | None = None,
     persist: bool = True,
@@ -1019,6 +1043,7 @@ def run_complete_names(
         miss_rate=_read(archive_miss_rate_path),
         ledger=(previous.get("tracking") or {}).get("cold_store") or {},
         as_of=day,
+        persistence=_read(archive_persistence_path),
     )
     tracking["cold_store"] = cold_ledger
 
@@ -1143,10 +1168,20 @@ def _cold_store_text(cold: dict[str, Any]) -> str:
     last = cold.get("last_run") or {}
     retained = {True: "yes", False: "no"}.get(cold.get("retained"), "not measured yet")
     miss = cold.get("entry_miss_rate")
+    persistence = cold.get("persistence") or {}
+    if not persistence.get("recorded"):
+        stored = "no S3 record yet"
+    elif persistence.get("ok"):
+        stored = (
+            f"S3 ok ({persistence.get('restored_indexes')} indexes restored, "
+            f"{persistence.get('uploaded_files') or 0} files uploaded)"
+        )
+    else:
+        stored = f"S3 failed ({persistence.get('error')})"
     return (
         f"Cold store: last run {last.get('outcome')} at stage {last.get('stage')}, "
         f"{cold.get('apply_runs_28d')} apply runs seen in 28d, packs retained: {retained}, "
-        f"buy-tier entry miss rate {_pct(miss) if miss is not None else 'n/a'}."
+        f"{stored}, buy-tier entry miss rate {_pct(miss) if miss is not None else 'n/a'}."
     )
 
 
@@ -1225,7 +1260,23 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
         )
 
     cold = payload.get("cold_store") or {}
-    if cold.get("retained") is False:
+    persistence = cold.get("persistence") or {}
+    if persistence.get("recorded") and not persistence.get("ok"):
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": COLD_STORE_TITLE,
+                "summary": (
+                    "The archive's S3 restore or upload failed on its last run "
+                    f"({persistence.get('error')}), so packs written that night may be lost. "
+                    "Check BACKUP_S3_URI and the AWS_* secrets on the universe filing "
+                    "archive pack workflow. See docs/ops/universe-filing-archive-pack.md."
+                ),
+                "auto_fixable": False,
+            }
+        )
+    elif cold.get("retained") is False:
         findings.append(
             {
                 "severity": "warn",
@@ -1236,8 +1287,8 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
                     "(ISO week, ticker) packs written by recent archive runs had already "
                     f"been written by an earlier run ({cold.get('apply_runs_28d')} apply runs "
                     "in 28 days), so packs are not kept between runs and the cold store is "
-                    "not accumulating. Packs live on the runner's disk; give them persistent "
-                    "storage before widening the stage ladder. See "
+                    "not accumulating. Check that the workflow's S3 restore step runs before "
+                    "the pack step and restores pack indexes. See "
                     "docs/ops/universe-filing-archive-pack.md."
                 ),
                 "auto_fixable": False,

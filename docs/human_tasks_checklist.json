@@ -844,8 +844,8 @@
         },
         {
           "id": "adhoc-cold-store-retention",
-          "title": "Choose persistent storage for the cold store",
-          "summary": "When ops-monitor raises 'Data pillar cold store not retaining packs', archive packs are being written to the runner's disk and discarded, so each night refetches the same names and the cold store does not accumulate. Choose where packs live between runs (for example a GitHub Actions cache, the existing S3 backup bucket, or a separate repo), weighing size, cost and licence terms, before the stage ladder widens further. The scoreboard clears the warning once later runs stop rewriting earlier packs.",
+          "title": "Fix cold-store persistence when it fails",
+          "summary": "Packs are kept between archive runs in S3 (owner chose S3, 2026-12-09). When ops-monitor raises 'Data pillar cold store not retaining packs', either the S3 restore/upload failed (the finding quotes the error; check BACKUP_S3_URI and the AWS_* secrets on the archive workflow) or later runs are rewriting packs an earlier run wrote (check that the restore step ran before the pack step). Hold stage-ladder widening until it clears.",
           "automated": false,
           "doc_path": "docs/ops/universe-filing-archive-pack.md",
           "doc_anchor": "role-in-the-data-pillar"
