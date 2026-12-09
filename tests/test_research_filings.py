@@ -1270,9 +1270,10 @@ def test_eng_20261028_03_supplement_backfills_ocf_from_sec_companyfacts(tmp_path
         sources_dir=sources,
         allow_live_fetch=False,
     )
-    assert filled == ["operating_cashflow"]
+    assert filled == ["operating_cashflow", "free_cashflow"]
     assert metrics.operating_cashflow == pytest.approx(2_800_000_000.0)
-    assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert metrics.free_cashflow == pytest.approx(1_880_000_000.0)
+    assert metrics.data_sources.get("free_cashflow") == "sec_companyfacts"
 
 
 def test_eng_20261028_03_refresh_sources_mirrors_filing_ocf_onto_financials(tmp_path: Path):
@@ -1665,6 +1666,130 @@ def test_eng_20261129_02_fetch_backfills_ocf_before_quality_models(tmp_path: Pat
     assert any(
         c.get("name") == "positive operating cash flow" and c.get("passed") for c in components
     )
+
+
+def test_eng_20261209_02_supplement_reconciles_yahoo_fcf_against_sec_companyfacts(
+    tmp_path: Path,
+):
+    """FCF: yfinance TTM free_cashflow on metrics must reconcile to filed FY OCF/FCF."""
+    from value_investor.research.sec_companyfacts import SOURCE_FILENAME
+
+    sources = tmp_path / "research" / "FCF" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "FCF",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 187_540_000.0,
+                "Free Cash Flow": 171_451_000.0,
+                "Capital Expenditure": -16_089_000.0,
+            },
+        },
+        "quarterly_cashflow": {},
+        "cashflow_metrics": {
+            "free_cashflow_ttm": 143_414_000.0,
+            "operating_cashflow_ttm": 158_234_000.0,
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+    (sources / SOURCE_FILENAME).write_text(
+        json.dumps(
+            {
+                "ticker": "FCF",
+                "latest": {
+                    "operating_cashflow": 187_540_000.0,
+                    "free_cashflow": 171_451_000.0,
+                    "fiscal_year_label": "2025",
+                },
+                "annual": [
+                    {"operating_cashflow": 187_540_000.0, "free_cashflow": 171_451_000.0},
+                    {"operating_cashflow": 129_463_000.0, "free_cashflow": 113_917_000.0},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    metrics = CompanyMetrics(
+        ticker="FCF",
+        operating_cashflow=None,
+        free_cashflow=143_414_000.0,
+    )
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        sources_dir=sources,
+        allow_live_fetch=False,
+    )
+
+    assert "operating_cashflow" in filled
+    assert "free_cashflow" in filled
+    assert metrics.operating_cashflow == pytest.approx(187_540_000.0)
+    assert metrics.free_cashflow == pytest.approx(171_451_000.0)
+    assert metrics.data_sources["operating_cashflow"] == "yahoo_financials_annual"
+    assert metrics.data_sources["free_cashflow"] == "yahoo_financials_annual"
+
+
+def test_eng_20261209_02_fetch_backfills_consistent_fcf_from_financials_annual(
+    tmp_path: Path, monkeypatch
+):
+    """Regression: fetch cashflow fallback replaces stale yfinance TTM FCF with annual FY rows."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "FCF" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "FCF",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 187_540_000.0,
+                "Free Cash Flow": 171_451_000.0,
+            },
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+    refresh_sources_yahoo_cashflow_metrics(ticker="FCF", sources_dir=sources)
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "FirstCash Holdings Inc",
+                "marketCap": 5_000_000_000.0,
+                "freeCashflow": 143_414_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=5_000_000_000.0)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("FCF")
+
+    assert metrics.operating_cashflow == pytest.approx(187_540_000.0)
+    assert metrics.free_cashflow == pytest.approx(171_451_000.0)
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
 
 
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
