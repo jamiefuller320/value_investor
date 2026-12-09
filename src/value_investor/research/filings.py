@@ -13466,6 +13466,33 @@ def _default_research_sources_dir(ticker: str, output_dir: Path | None = None) -
     return base / "research" / ticker.strip().upper() / "sources"
 
 
+def _research_sources_dir_for_cashflow_backfill(
+    *,
+    ticker: str | None,
+    normalized_ticker: str | None,
+    output_dir: Path | None,
+) -> Path:
+    """Prefer a cached ``financials_annual.json`` under raw or normalized research paths."""
+    from value_investor.storage import resolve_json_path
+
+    fallback = _default_research_sources_dir(
+        normalized_ticker or ticker or "",
+        output_dir,
+    )
+    seen: set[str] = set()
+    for candidate in (ticker, normalized_ticker):
+        if not candidate:
+            continue
+        key = candidate.strip().upper()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        sources_dir = _default_research_sources_dir(key, output_dir)
+        if resolve_json_path(sources_dir / "financials_annual.json") is not None:
+            return sources_dir
+    return fallback
+
+
 def _normalize_yahoo_statement_label(label: str) -> str:
     """Split yfinance-concatenated IFRS cash-flow row labels for heuristic matching."""
     text = str(label or "").strip()
@@ -13927,9 +13954,16 @@ def _pick_financials_for_cashflow_backfill(
     resolved_ticker = ticker or getattr(metrics, "ticker", None)
     needed = [key for key in CASHFLOW_METRIC_KEYS if getattr(metrics, key, None) is None]
     if not needed:
-        if financials is None:
-            return None
-        return _financials_with_merged_yahoo_cashflow(financials, sources_dir=sources_dir)
+        if financials is not None:
+            return _financials_with_merged_yahoo_cashflow(financials, sources_dir=sources_dir)
+        if resolved_ticker:
+            for raw in _iter_financials_annual_payloads(
+                str(resolved_ticker),
+                output_dir=output_dir,
+                sources_dir=sources_dir,
+            ):
+                return _financials_with_merged_yahoo_cashflow(raw, sources_dir=sources_dir)
+        return None
 
     best: dict[str, Any] | None = None
     best_score = -1
@@ -13965,6 +13999,102 @@ def _pick_financials_for_cashflow_backfill(
     return best
 
 
+def _cashflow_metrics_within_tolerance(
+    actual: Any,
+    expected: float,
+    *,
+    relative_tolerance: float,
+) -> bool:
+    if actual is None:
+        return False
+    try:
+        act_f = float(actual)
+        exp_f = float(expected)
+    except (TypeError, ValueError):
+        return False
+    if act_f != act_f or exp_f != exp_f:
+        return False
+    denom = max(abs(exp_f), 1.0)
+    return abs(act_f - exp_f) / denom <= relative_tolerance
+
+
+def _filing_validated_cashflow_reference(
+    financials: dict[str, Any],
+    sources_dir: Path | None,
+) -> tuple[dict[str, float], dict[str, str]]:
+    """Yahoo annual reference with SEC ``sec_companyfacts.json`` overrides on mismatch."""
+    from value_investor.research.ingest import (
+        CASHFLOW_METRIC_KEYS,
+        CASHFLOW_VALIDATION_REL_TOLERANCE,
+        _reference_cashflow_metrics_from_financials,
+    )
+
+    raw_ref = _reference_cashflow_metrics_from_financials(financials)
+    filing_derived = _filing_derived_cashflow_metrics(sources_dir)
+    tol = CASHFLOW_VALIDATION_REL_TOLERANCE
+
+    reference: dict[str, float] = {}
+    sources: dict[str, str] = {}
+    for key in CASHFLOW_METRIC_KEYS:
+        yahoo_val = raw_ref.get(key)
+        filed_val = filing_derived.get(key)
+        if filed_val is not None:
+            if yahoo_val is None or not _cashflow_metrics_within_tolerance(
+                yahoo_val, filed_val, relative_tolerance=tol
+            ):
+                reference[key] = float(filed_val)
+                sources[key] = "sec_companyfacts"
+                continue
+        if yahoo_val is not None:
+            reference[key] = float(yahoo_val)
+            sources[key] = "yahoo_financials_annual"
+    return reference, sources
+
+
+def _reconcile_company_metrics_cashflow_with_filings(
+    metrics: Any,
+    *,
+    financials: dict[str, Any] | None,
+    sources_dir: Path | None,
+) -> list[str]:
+    """Align populated OCF/FCF on ``CompanyMetrics`` with filing-validated annual references."""
+    if not isinstance(financials, dict):
+        return []
+
+    from value_investor.research.ingest import (
+        CASHFLOW_METRIC_KEYS,
+        CASHFLOW_VALIDATION_REL_TOLERANCE,
+    )
+
+    reference, source_map = _filing_validated_cashflow_reference(financials, sources_dir)
+    if not reference:
+        return []
+
+    updated: list[str] = []
+    data_sources = getattr(metrics, "data_sources", None)
+    if data_sources is None and hasattr(metrics, "data_sources"):
+        metrics.data_sources = {}
+        data_sources = metrics.data_sources
+    if not isinstance(data_sources, dict):
+        data_sources = {}
+
+    for key in CASHFLOW_METRIC_KEYS:
+        expected = reference.get(key)
+        if expected is None:
+            continue
+        actual = getattr(metrics, key, None)
+        if _cashflow_metrics_within_tolerance(
+            actual, expected, relative_tolerance=CASHFLOW_VALIDATION_REL_TOLERANCE
+        ):
+            continue
+        if hasattr(metrics, key):
+            setattr(metrics, key, expected)
+            updated.append(key)
+            if isinstance(getattr(metrics, "data_sources", None), dict):
+                metrics.data_sources[key] = source_map.get(key, "yahoo_financials_annual")
+    return updated
+
+
 def supplement_company_metrics_cashflow(
     metrics: Any,
     *,
@@ -13979,7 +14109,7 @@ def supplement_company_metrics_cashflow(
         supplement_company_metrics_cashflow as _ingest_supplement,
     )
 
-    return _ingest_supplement(
+    filled = _ingest_supplement(
         metrics,
         financials=financials,
         ticker=ticker,
@@ -13987,6 +14117,28 @@ def supplement_company_metrics_cashflow(
         sources_dir=sources_dir,
         allow_live_fetch=allow_live_fetch,
     )
+
+    resolved_ticker = ticker or getattr(metrics, "ticker", None)
+    payload = _pick_financials_for_cashflow_backfill(
+        metrics,
+        financials=financials,
+        ticker=str(resolved_ticker) if resolved_ticker else None,
+        output_dir=output_dir,
+        sources_dir=sources_dir,
+    )
+    reconciled = _reconcile_company_metrics_cashflow_with_filings(
+        metrics,
+        financials=payload,
+        sources_dir=sources_dir,
+    )
+    if not reconciled:
+        return filled
+
+    merged = list(filled)
+    for key in reconciled:
+        if key not in merged:
+            merged.append(key)
+    return merged
 
 
 def install_fetch_cashflow_fallback() -> None:
@@ -14008,13 +14160,18 @@ def install_fetch_cashflow_fallback() -> None:
     ):
         metrics = current(ticker, name=name, sector=sector, market=market)
         try:
-            resolved = (metrics.ticker or ticker or "").strip().upper()
+            raw_ticker = (ticker or "").strip().upper()
+            resolved = (metrics.ticker or raw_ticker).strip().upper()
             output_dir = Path("output")
             supplement_company_metrics_cashflow(
                 metrics,
-                ticker=resolved,
+                ticker=raw_ticker or resolved,
                 output_dir=output_dir,
-                sources_dir=_default_research_sources_dir(resolved, output_dir),
+                sources_dir=_research_sources_dir_for_cashflow_backfill(
+                    ticker=raw_ticker,
+                    normalized_ticker=resolved,
+                    output_dir=output_dir,
+                ),
                 allow_live_fetch=False,
             )
         except Exception as exc:  # noqa: BLE001 — screening should continue
