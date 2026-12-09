@@ -41,7 +41,10 @@ list or the launch queue ([data-pillar priorities](ops/data-pillar-priorities.md
 ## Strategy pillar
 
 The strategy book is the single track to live capital. Strategy consumes
-complete names from the Data pillar and never patches inputs itself.
+complete names from the Data pillar and never patches inputs itself. Its
+performance is monitored daily by the strategy-book proof board, closed-episode
+reviews and the bench, and it improves only through sealed versions at a
+version review ([plan](ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04)).
 
 ### Investment strategy (owner, 2026-11-03)
 
@@ -203,23 +206,48 @@ completeness cannot quietly be bought with coarser inputs.
 
 ### Baseline (2026-12-09)
 
-From that morning's committed stores, joined by hand. No single scoreboard
-reports these yet.
+The first scoreboard run, on that morning's committed stores. Live numbers are
+in `docs/data/complete_names.json`.
 
-- **Scope:** 446 buy-tier names (70 FTSE 350, 376 across the 21 graduated
-  library markets).
-- **Complete on the screen, decline, sector and three non-memo F9-B inputs:**
-  349 of 446 (78%). Charts are not in this count.
-- **The same, plus a memo under 21 days old:** 147 of 446 (33%). Most of the
-  difference is memo age on names that are not signalling, which is not a gap
-  under the on-demand memo rule.
-- **Largest non-memo gaps:** research overlay not bound (51 names, all
-  library), sector verdict `insufficient_data` (42), decline verdict
-  `insufficient_data` (11), filing bodies (4), FCF basis (3).
-- **Differentiation:** 367 of 446 buy-tier sector verdicts lean on the screen
-  `earnings_growth` fallback rather than decline-store verdicts; 46 use the
-  regional pool rather than the name's own market. 36 of the 70 FTSE buy-tier
-  names have interim revenue.
+- **Scope:** 446 names (70 FTSE 350, 376 across the 21 graduated library
+  markets; no open position sat outside the buy tier).
+- **Complete:** 349 of 446 (78%).
+- **Complete with a memo under 21 days old as well:** 147 of 446 (33%). Most of
+  the difference is memo age on names that are not signalling, which is not a
+  gap under the on-demand memo rule.
+- **Largest gaps:** research overlay not bound (51 names, all library; 49 of
+  them have a memo verdict but no screen-run row to carry `adjusted_signal`),
+  sector verdict `insufficient_data` (42), decline verdict `insufficient_data`
+  (11), filing bodies (4), FCF basis (3), chart (2).
+- **Memo delivery:** 7 primary signals reached the fill without a memo in the
+  28 days to 2026-12-09, against 83 primary fills.
+- **Differentiation:** 367 of 446 sector verdicts lean on the screen
+  `earnings_growth` fallback; 46 use the regional pool; 240 decline verdicts
+  rest on annual figures only.
+- **Accuracy signal:** on 188 of the 373 library names where both figures
+  exist, the screen's free cash flow disagrees with the filing figure.
+
+### Monitoring and continuous improvement
+
+Both run inside the daily ops monitor
+([runbook](ops/complete-names-scoreboard.md)); neither depends on someone
+remembering.
+
+- **Monitoring.** The complete-names scoreboard refreshes every run and
+  records the day in its history: complete names, newly complete and dropped
+  since the prior day, 7-day throughput, median days to complete, the gap
+  count for each input, memo delivery, differentiation and accuracy. It warns
+  when complete names fall by more than 5% in a week.
+- **Improvement.** Each gap is a target, ranked completeness first, then memo
+  delivery, then differentiation. When a target has not shrunk in 7 days,
+  meaning existing automation is not closing it, the loop queues one
+  engineering task for it with example names and the files it may touch. It
+  runs one task at a time and measures the target 7 days after the task
+  closes. A target that does not fall by a quarter gets one more round, and is
+  then escalated to the owner, and the loop moves to the next target.
+- **The boundary.** Improvement tasks add or correct inputs only. They never
+  change gate thresholds, verdict rules, memo age limits or any registration
+  parameter; a rule change is a Strategy decision at the version review.
 
 ### Machinery spend (P1 / P2)
 
@@ -263,54 +291,9 @@ Prefer B for breadth of history; use C on buy-tier shortlists (hard cap raised w
 
 (FTSE 350 live screen unchanged; FTSE SmallCap ≈ All-Share gap vs 350.) That **Layer A breadth queue is complete** — fundamentals grow and manifests exist for those slices. It is **not** the same as **epoch-0 admission for every market**: only names that hit `sprint_ingest_complete` on the **committed** `policy.market_queue` (plus focus) receive L322 equal-support. After seated books, filing parity moves to the Trading 212 catalogue buy tier. A slot moves on when its list is done or a pass improves nothing. This is not a fourth equal sprint. See [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md#progressive-epoch-0-admission). Current offline focus is depth-first **`euro_depth`** (STOXX50 ∪ periphery ≈ 150–250 names). Graduated markets get **full-universe** maintenance (`maintenance_max_tickers: "full"`). Selective research targets the focus market only (`research_all_graduated: false`). Rating-priority maintenance is **L33**.
 
-**Broker coverage:** `docs/data/library/t212_coverage/` is the tradable overlay. Fetch the official instrument book with `ftse-library t212-catalogue` (env: `TRADING212_API_KEY`, `TRADING212_API_SECRET`, optional `TRADING212_ENV=demo|live`; **default `demo`**). Pair each API key with the env it was issued for — production / Actions-injected catalogue keys usually authenticate only on **live** (`TRADING212_ENV=live` or `ftse-library t212-catalogue --env live`); a bare demo default often returns 401 with those keys. Then join library tickers via `ftse-library t212-overlay` (ISIN / shortName catalogue hits; venue allowlist fallback). Advisory only — does not filter screens. Dashboard **Unavailable** bypass keeps unactionable names on a watched list and excludes them from suggested trades / paper auto-entries. Optional FIRDS MIC filter remains enrichment only (`ftse-library firds-filter`).
-
-**Offline ladder slices:** `aim` → `ibex35` → `ftse_mib` → `aex` → `bel20` → `hang_seng` → `sti` → `us_adr_asia` → `atx` → `psi20` → `smi` → `omxs30` → `iseq20` (see `t212_coverage/policy.json`). Confirm tradability with `ftse-library t212-align` once the catalogue is fetched.
-
-#### Running the ladder
-
-```bash
-ftse-library ladder                    # A grow → B screen-lite → C selective research
-ftse-library screen                    # screen-lite only on focus metrics
-ftse-library ladder --dry-run-research # shortlist without calling Cursor
-```
-
-Artifacts: `docs/data/library/markets/sp500/screen/` (signals, shortlist, history) and optional `screen/research/` memos.
-
-**Observe-only paper sim (S&P 500 pilot):**
-
-Runs automatically after screen-lite when a market in the observe-sim set is screened in `ftse-library ladder` (policy: `ladder.observe_sim_after_screen`, explicit list plus ingest-profile markets when `observe_sim_include_ingest_profile` is on). Phase gates and timescale: [`docs/ops/market-sharded-learning.md`](ops/market-sharded-learning.md). Manual refresh:
-
-```bash
-ftse-library sim --markets sp500
-ftse-library sim --markets sp500,euro_stoxx50,iseq20
-```
-
-Rebuilds `screen/history/` snapshots from all dated screen-lite CSVs, runs screen-rules / research-overlay / AI-judgment tracks vs **^GSPC**, and writes `screen/sim/observe_summary.json`. Evidence accumulates with each screen pass — still observe-only and **not** wired to `ftse-decision-review` or live FTSE paper books.
-
-#### Research model / spend pools
-
-Cheapest agent for plan efficiency: **`composer-2.5`** (first-party pool). Cursor **subscription** (Pro **$20/mo**, refresh **8th** → surplus **7th**) is metadata only.
-
-| Pool | Default | Used by |
-|------|---------|---------|
-| **`weekly_ops`** | **$50/week** | Orchestrator Sunday bundle (email report + ladder selective research) |
-| **`ad_hoc`** | **$60 checkpoint** | Manual depth passes (`--unrestricted-budget`), rememo scripts |
-
-When `weekly_ops` is spent, orchestrator research is skipped (`budget_flag=constraining`). Ad-hoc work pauses at the checkpoint until human approval.
-
-Offline scrutiny plan (ingest volume, budgets): [`docs/ops/market-scrutiny.md`](ops/market-scrutiny.md).
-
-```bash
-ftse-library policy                    # focus + both spend pools
-ftse-library policy --weekly-ops-cap-usd 50
-ftse-library review-model              # re-pick cheapest (Monday cron)
-ftse-library ladder                    # weekly_ops pool (default)
-ftse-library ladder --unrestricted-budget  # ad_hoc checkpoint pool
-```
-
-- Screen-lite runs once enough focus metrics exist (≥25 by default).
-- Selective research is limited by `weekly_ops_cap_usd` (orchestrator) or `research_hard_cap` 50; buy-tier memos round-robin across graduated markets.
+Operating detail for the library (broker coverage, ladder slices, commands, the
+observe-only paper sim, and research spend pools) is in
+[`ops/data-library-runbook.md`](ops/data-library-runbook.md).
 
 ---
 
