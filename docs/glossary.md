@@ -17,9 +17,11 @@ This page explains internal codes and jargon used in [`AGENTS.md`](../AGENTS.md)
 | collect_ops_findings | Daily ops-monitor step that gathers health checks and persists them for the dashboard and email. | [`ops/ops-monitor.md`](ops/ops-monitor.md) |
 | complete name | A name in scope (buy tier on the FTSE or a graduated library screen, or an open strategy-book position) with every input the strategy book checks usable on the day: screen row, decidable decline and sector verdicts, current chart, filing bodies, FCF basis and research overlay. The memo is delivered on demand at the fill. The Data pillar's guiding objective. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md#what-counts-as-a-complete-name) |
 | complete names per day | Data-pillar speed metric: in-scope names that became complete that day, reported beside names that stopped being complete, the total complete, and median days to complete. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md#supporting-goals-speed-and-quality) |
+| complete-names scoreboard | Daily ops-monitor instrument that counts complete names, speed, input gaps, memo delivery, differentiation and accuracy signals; store `docs/data/complete_names.json`. | [`ops/complete-names-scoreboard.md`](ops/complete-names-scoreboard.md) |
 | compile-cap drain | Batched engineering workflow to clear compile-capacity backlog without one ticket per ticker. | [`ops/post-run-improvement-clearance.md`](ops/post-run-improvement-clearance.md) |
 | counterfactual archives | Stored what-if outcomes for names near buy thresholds, kept for learning without changing live fills. | [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md) |
 | Data pillar | The half of the project that produces complete, usable names for the strategy, judged on complete names, speed and quality; it does not decide what to buy. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md#data-pillar) |
+| Data improvement loop | Ops-monitor step that queues one engineering task at a time for the largest input gap that has stalled for 7 days, measures it 7 days after the task closes, retries once, then escalates to the owner. Inputs only, never gate rules. | [`ops/complete-names-scoreboard.md`](ops/complete-names-scoreboard.md#the-improvement-loop) |
 | decision pack | Structured human-facing bundle: signal, thesis, levels, size, and risks for verify-before-trade. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) |
 | decision-review --apply | Command that applies reviewed knob changes to eligible paper books after decision-review learning. | [`ops/market-sharded-learning.md`](ops/market-sharded-learning.md) |
 | deferred queue | Wanted-later ideas stored with `ftse-defer`; they wait behind P1 and P2, and are not dropped unless explicitly rejected. | [`ops/priority-queue-wording.md`](ops/priority-queue-wording.md) |
@@ -40,7 +42,7 @@ This page explains internal codes and jargon used in [`AGENTS.md`](../AGENTS.md)
 | FCF basis | Bound free-cash-flow accounting basis on a name so overlays and decisions use consistent cash-flow definitions. | [`ops/data-pillar-priorities.md`](ops/data-pillar-priorities.md) |
 | ftse-defer | CLI that appends queued deferred ideas and regenerates the human review page without hand-editing JSON. | [`AGENTS.md`](../AGENTS.md) |
 | ftse-decision-review | Learning loop that reviews automated paper trades for excess after costs and proposes small knob changes. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) |
-| ftse-library | Offline CLI for growing market libraries, screen-lite, research ladder, ingest, and shard learning workflows. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) |
+| ftse-library | Offline CLI for growing market libraries, screen-lite, research ladder, ingest, and shard learning workflows. | [`ops/data-library-runbook.md`](ops/data-library-runbook.md) |
 | FTSE 350 | Live UK screener universe kept until stage 4; separate from offline multi-market library growth. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) |
 | gate-rejected shadow | Report-only record of entries the operating-decline or sector-headwind gate refused, scored as if bought, so the gates themselves are tested. | [`strategy-book-registration.md`](ops/strategy-book-registration.md#8-scoring) |
 | graduated market | A library market that has reached its ingest threshold (`is_graduated` / `sprint_ingest_complete` in `market_status.json`); its names may enter the strategy book if they pass F9-B. | [`ops/strategy-book-registration.md`](ops/strategy-book-registration.md) |
@@ -124,7 +126,7 @@ This page explains internal codes and jargon used in [`AGENTS.md`](../AGENTS.md)
 | US point-in-time rehearsal | Plan step 2.5: a one-off replay of the frozen strategy book on licensed US point-in-time data from 2000, with a holdout revealed once; report-only. | [`strategy-book-registration.md`](ops/strategy-book-registration.md#c-us-point-in-time-rehearsal--report-only) |
 | version review | The point (at the strategy book's thickness gate, then at most every 26 weeks) where at most one sealed challenger version is chosen from accumulated evidence. | [`ops/strategy-reorientation-plan.md`](ops/strategy-reorientation-plan.md) |
 | waiters | Sealed strategies in the launch queue not yet at the head for incremental Data deepen work. | [`ops/data-pillar-priorities.md`](ops/data-pillar-priorities.md) |
-| weekly_ops | Orchestrator research spend pool cap for Sunday bundle and ladder selective research. | [`PROJECT_OBJECTIVE.md`](PROJECT_OBJECTIVE.md) |
+| weekly_ops | Orchestrator research spend pool cap for Sunday bundle and ladder selective research. | [`ops/data-library-runbook.md`](ops/data-library-runbook.md#research-model--spend-pools) |
 
 ## Unresolved
 
