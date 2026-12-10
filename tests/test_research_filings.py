@@ -11383,8 +11383,9 @@ def test_google_news_drops_recirculated_austrian_post_q1_2012():
     assert kept[0]["source"] == "ir_allowlist"
 
 
+@patch("value_investor.research.filings.standardise_investegate_lse_fetch_url")
 @patch("value_investor.research.filings._http_get")
-def test_fetch_filings_google_news_skips_stale_results_year(mock_get):
+def test_fetch_filings_google_news_skips_stale_results_year(mock_get, mock_standardise):
     rss = """<?xml version="1.0"?>
     <rss><channel>
       <item>
@@ -11399,6 +11400,11 @@ def test_fetch_filings_google_news_skips_stale_results_year(mock_get):
       </item>
     </channel></rss>"""
     mock_get.return_value = rss.encode()
+    mock_standardise.side_effect = lambda url: (
+        "https://live.euronext.com/en/products/equities/company-news/q1-2026"
+        if "current" in str(url)
+        else url
+    )
     rows = fetch_filings_google_news(
         company_name="Österreichische Post AG",
         ticker="POST.VI",
@@ -20075,6 +20081,122 @@ def test_eng_20261206_01_write_bodies_fetches_rns_google_news_wrapper(tmp_path, 
     assert updated[0]["has_body"] is True
     assert updated[0]["url"] == lse_pdf
     assert (bodies_dir / "iag_fy_gnews.txt").exists()
+
+
+def test_eng_20261209_01_fetch_filings_google_news_skips_unresolved_wrapper(monkeypatch):
+    """eng-20261209-01: UK Google News RSS rows fail indexing when only wrappers decode."""
+    rss = b"""<?xml version="1.0"?>
+    <rss><channel>
+      <item>
+        <title>ITV plc Full Year Results 2025 - Investegate</title>
+        <link>https://news.google.com/rss/articles/stuck_wrapper?oc=5</link>
+        <pubDate>Thu, 05 Mar 2026 00:00:00 GMT</pubDate>
+      </item>
+    </channel></rss>"""
+
+    monkeypatch.setattr(
+        "value_investor.research.filings._http_get",
+        lambda url: rss,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.standardise_investegate_lse_fetch_url",
+        lambda url: url,
+    )
+    rows = fetch_filings_google_news(
+        company_name="ITV plc",
+        ticker="ITV.L",
+        lookback_days=400,
+    )
+    assert rows == []
+
+
+def test_eng_20261209_01_fetch_filings_google_news_indexes_authoritative_lse_pdf(monkeypatch):
+    """eng-20261209-01: UK Google News discovery upgrades to LSE PDF before index write."""
+    gnews = "https://news.google.com/rss/articles/CBMiIAGabc?oc=5"
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/3965V_1-2026-3-4.pdf"
+    rss = f"""<?xml version="1.0"?>
+    <rss><channel>
+      <item>
+        <title>ITV plc Full Year Results 2025 - Investegate</title>
+        <link>{gnews}</link>
+        <pubDate>Thu, 05 Mar 2026 00:00:00 GMT</pubDate>
+      </item>
+    </channel></rss>""".encode()
+
+    monkeypatch.setattr("value_investor.research.filings._http_get", lambda url: rss)
+    monkeypatch.setattr(
+        "value_investor.research.filings.standardise_investegate_lse_fetch_url",
+        lambda url: lse_pdf if "news.google.com" in str(url) else url,
+    )
+    rows = fetch_filings_google_news(company_name="ITV plc", ticker="ITV.L", lookback_days=400)
+    assert len(rows) == 1
+    assert rows[0]["url"] == lse_pdf
+    assert rows[0]["source"] == "investegate_resolved"
+    assert rows[0]["period"] == "annual"
+
+
+def test_eng_20261209_01_validate_rns_body_rejects_google_news_wrapper_text():
+    """eng-20261209-01: RNS body gate rejects Google News redirect shell text."""
+    from value_investor.research.filings import _validate_rns_filing_body_content
+
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/x.pdf"
+    row = {
+        "headline": "ITV plc Full Year Results 2025",
+        "period": "annual",
+        "url": lse_pdf,
+    }
+    wrapper_body = "Redirecting via https://news.google.com/rss/articles/CBMiabc to publisher. " + (
+        "x" * 220
+    )
+    valid, reason = _validate_rns_filing_body_content(
+        row,
+        wrapper_body,
+        company_name="ITV plc",
+        ticker="ITV.L",
+    )
+    assert valid is False
+    assert reason == "google_news_wrapper"
+
+
+def test_eng_20261209_01_sanitize_standardises_to_lse_pdf(tmp_path, monkeypatch):
+    """eng-20261209-01: sanitize persists authoritative LSE PDF URL after wrapper decode."""
+    from value_investor.research.filings import sanitize_filings_index
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    investegate = "https://www.investegate.co.uk/announcement/rns/itv--itv/full-year-results/1"
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/3965V_1-2026-3-4.pdf"
+    index = {
+        "ticker": "ITV.L",
+        "filings": [
+            {
+                "id": "itv_fy",
+                "source": "investegate_resolved",
+                "headline": "ITV plc Full Year Results 2025",
+                "url": investegate,
+                "period": "annual",
+                "has_body": False,
+            }
+        ],
+        "summary": {"total": 1, "with_body": 0},
+    }
+    (filings_dir / "filings_index.json").write_text(json.dumps(index), encoding="utf-8")
+    monkeypatch.setattr(
+        "value_investor.research.filings.resolve_google_news_publisher_url",
+        lambda url: url,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.standardise_investegate_lse_fetch_url",
+        lambda url: lse_pdf if "investegate" in str(url) else url,
+    )
+    sanitize_filings_index(
+        filings_dir,
+        company_name="ITV plc",
+        ticker="ITV.L",
+        regime="uk_rns",
+    )
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert saved["filings"][0]["url"] == lse_pdf
 
 
 def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Path):

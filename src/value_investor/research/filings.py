@@ -2663,6 +2663,18 @@ def _is_investegate_ai_summary_body(text: str) -> bool:
     return True
 
 
+def _is_google_news_wrapper_body(text: str) -> bool:
+    """True when extracted text is a Google News shell, not statutory RNS narrative."""
+    sample = (text or "")[:2500].lower()
+    if "news.google.com" in sample:
+        return True
+    if "consent.google.com" in sample:
+        return True
+    if "before you continue to google" in sample and len(sample.strip()) < 1200:
+        return True
+    return False
+
+
 def _normalize_rns_document_url(url: str | None) -> str:
     """Stable dedupe key for the same LSE/Investegate PDF attachment."""
     text = _sanitize_investegate_announcement_url(str(url or "").strip())
@@ -4778,15 +4790,31 @@ def fetch_filings_google_news(
                 pass
         if _google_news_results_year_is_stale(title, published):
             continue
+        index_url = link
+        source = source_label
+        if link and link.startswith("http"):
+            authoritative = standardise_investegate_lse_fetch_url(link)
+            if authoritative and "news.google.com" not in authoritative:
+                index_url = authoritative
+                if source_label == "google_news_investegate":
+                    source = "investegate_resolved"
+            elif source_label == "google_news_investegate" and "news.google.com" in (
+                authoritative or link or ""
+            ):
+                # eng-20261209-01: UK RNS discovery skips rows that only resolve to wrappers.
+                continue
         period = classify_filing_period(title)
+        rns_period = classify_rns_headline(title)
+        if rns_period != "other":
+            period = rns_period
         summary = _strip_html(item.findtext("description") or "")
         rows.append(
             {
-                "id": _filing_id("gnews", source_label, title, published or "", link or ""),
-                "source": source_label,
+                "id": _filing_id("gnews", source_label, title, published or "", index_url or ""),
+                "source": source,
                 "headline": title,
                 "published_at": published,
-                "url": link,
+                "url": index_url,
                 "period": period,
                 "category": None,
                 "summary": summary[:1000] if summary else "",
@@ -6848,6 +6876,8 @@ def _validate_rns_filing_body_content(
     """
     if not body or len(body) < IR_BODY_MIN_CHARS:
         return False, "too_short"
+    if _is_google_news_wrapper_body(body):
+        return False, "google_news_wrapper"
     if _is_investegate_ai_summary_body(body):
         return False, "investegate_summary"
     if extracted_headline:
@@ -12760,7 +12790,10 @@ def sanitize_filings_index(
     )
     filtered, _noise_dropped = drop_index_noise_filing_rows(filtered)
     if regime == "uk_rns":
-        filtered = [_normalize_rns_wrapper_index_url(row) for row in filtered]
+        filtered = [
+            _standardise_rns_index_row_url(_normalize_rns_wrapper_index_url(row))
+            for row in filtered
+        ]
     reclassified = normalize_companies_house_index_rows(
         [
             _apply_headline_period(
