@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 45 · Updated 2026-12-10T19:02:13.907470+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-10T22:45:01.566838+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.66
-Rationale: Management HDD-demand press mildly supports the buy, but zero quant model passes and peer supply-glut warnings leave cyclical and structural risks only partly resolved versus on-file TTM FCF.
+Confidence: 0.65
+Rationale: Fair-value and target trims plus hawkish-Fed storage weakness mildly soften the buy, but on-file TTM FCF and 2031 supply-demand press still leave research only partly aligned with zero quant passes.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -223,5 +223,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstei
 
 ### 2026-12-10T19:02:13.907470+00:00
 Thursday’s batch pairs CEO/CFO press (productive compute aids storage; flash capex intensity versus HDD) with a hawkish-Fed chip selloff and SanDisk/YMTC new-factory supply fears; an Aristotle Q3 letter recaps why WDC slid.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-10T22:45:01.566838+00:00
+The post-19:02 batch adds a third-party fair-value trim (about US$600 to US$570) with trimmed targets, and a ~5% close note tied to hawkish-Fed and AI-financing fears; press reiterates top-customer supply talks through 2031.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 5 · Updated 2026-11-19T18:03:31.954756+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T22:57:29.121232+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Screen buy persists on headline cheapness, but 19 Nov news is sentiment and peer pieces only; negative TTM FCF and uncured governance, liquidity and concentration risks still weaken blind sizing.
+Rationale: Screen buy persists on cheapness, but Dec news adds a DOJ superseding-indictment statement and sector volatility; TTM FCF remains deeply negative with no new controls or cash-conversion evidence.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -33,3 +33,8 @@ No new filing evidence on controls, liquidity or cash conversion.
 19 Nov news adds peer value-comparison pieces, storage-sector momentum lists and AI-hardware sentiment (including SMCI trading higher); Dell–Nvidia linkage commentary flags sector volatility.  
 No new SMCI disclosure on controls, liquidity or cash conversion.  
 Screen snapshot unchanged: deeply negative TTM FCF; Q1 FY2027 operating cash use (~$434m) already in sources.
+
+### 2026-12-10T22:57:29.121232+00:00
+8 Dec coverage includes SMCI’s statement on a US DOJ superseding indictment and Megaspeed deal-blocking; Nvidia export-policy headlines add sector noise.  
+9–10 Dec mixes cheap-on-earnings commentary with a Fed-linked AI-server sell-off; no new filing on controls or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).

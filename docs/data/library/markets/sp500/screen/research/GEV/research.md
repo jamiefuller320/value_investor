@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 44 · Updated 2026-12-10T18:23:49.152146+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:07:55.027455+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; Zacks upgrade is commentary-only—oversupply, Wind retrenchment and FCF-basis gaps unresolved; research weakens the buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
+Confidence: 0.57
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; neocloud financing pause and ~7% slide add timing risk atop Redburn/JPM oversupply and Wind retrenchment—research weakens the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
 
 ## Weekly updates
 
@@ -218,3 +218,8 @@ Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis 
 10 Dec batch since 10:33 UTC is mostly commentary: Zacks Buy upgrade, a bullish 2027 price piece, BMO’s cut-to-$1,075 Outperform recap, and a ~6.1% slide note; options and off-topic energy items add no filed fundamentals.  
 18:23 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-10T22:07:55.027455+00:00
+Late batch links a ~7% share fall to Nscale’s Anthropic data-centre financing pause and wider AI financing fears; Barron’s cites spillover to power-equipment names—unverified beyond press summaries.
+22:07 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing noise and FCF-basis gaps from prior runs remain unresolved.

@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 29 · Updated 2026-12-10T18:10:32.119553+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-10T21:55:38.383970+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -145,3 +145,8 @@ No material change.
 The 18:09 news batch since the 10:19 refresh has no new articles.  
 10 Dec indexed RNS is a routine PDMR open-market purchase by NED Clive Watson; no trading update or new accounts.  
 The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.
+
+### 2026-12-10T21:55:38.383970+00:00
+The 21:55 news batch since the 18:10 refresh has no new articles; no additional indexed RNS beyond the 10 Dec PDMR open-market purchase by NED Clive Watson.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.

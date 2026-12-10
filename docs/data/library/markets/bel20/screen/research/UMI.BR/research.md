@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 4 · Updated 2026-12-10T18:55:30.810116+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-10T22:39:48.195940+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -27,4 +27,9 @@ On-file H1 2026 IR unchanged: adj. EBITDA €577m, leverage 1.52×, FY26 adj. EB
 ### 2026-12-10T18:55:30.810116+00:00
 Empty 18:54 news batch since 11:05 UTC; no new filings or guidance in sources.  
 18:54 vendor refresh unchanged: Yahoo FY25 FCF €386m vs screen ~€535m; quarterly cashflow still empty (TTM FCF unverified).  
+On-file H1 2026 IR unchanged: adj. EBITDA €577m, leverage 1.52×, FY26 adj. EBITDA guidance slightly above €1bn.
+
+### 2026-12-10T22:39:48.195940+00:00
+Empty 22:38 news batch since 18:55 UTC; no new company filings or guidance in sources.  
+22:38 vendor refresh unchanged: Yahoo FY25 FCF €386m vs screen ~€535m; quarterly cashflow still empty (TTM FCF unverified).  
 On-file H1 2026 IR unchanged: adj. EBITDA €577m, leverage 1.52×, FY26 adj. EBITDA guidance slightly above €1bn.

@@ -1,6 +1,6 @@
 # Teck Resources Limited (TECK-B.TO) — Research memo
 
-_Version 4 · Updated 2026-11-19T18:04:00.398811+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-10T22:58:05.448742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Stronger screen and Q3 cash-earnings support the copper story, but copper price reversal, merger approval uncertainty, and prior valuation gaps keep research from fully endorsing the strong buy signal.
-RiskTags: cyclical, leverage, regulatory, governance, other
+Confidence: 0.63
+Rationale: Unchanged Q3/TTM cash metrics still support the screen, but the continuing HVC strike, merger approval gaps and post-rally valuation scepticism modestly weaken the strong-buy case.
+RiskTags: cyclical, leverage, regulatory, governance, pension, other
 
 ## Weekly updates
 
@@ -28,3 +28,8 @@ No material change.
 The 19 Nov news batch has no Teck-specific articles since the 18 Nov evening refresh (only copper-peer Freeport commentary).  
 Q3 Yahoo metrics, the filings pack, and strong-buy screen inputs are unchanged.  
 No material change.
+
+### 2026-12-10T22:58:05.448742+00:00
+Dec news highlights an ongoing Highland Valley Copper USW strike (1,200+ workers) tied to weaker recent production.  
+Anglo merger coverage cites final Chinese regulatory approval still outstanding; valuation pieces note shares well below Sep 2026 highs.  
+Q3 Yahoo metrics, the filings pack and strong-buy screen inputs are unchanged.

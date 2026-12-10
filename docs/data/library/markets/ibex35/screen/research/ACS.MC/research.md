@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 4 · Updated 2026-12-10T17:54:32.935393+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-10T21:38:57.097665+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -27,4 +27,9 @@ Quarterly TTM FCF remains roughly flat (~−€3m) after H1 working-capital swin
 ### 2026-12-10T17:54:32.935393+00:00
 News batch since 10:02 UTC is empty; no new ACS disclosures in sources.  
 Vendor financials re-fetched 10 Dec (~17:53 UTC); FY2025 FCF (~€2.3bn), dividends (~€421m) and net debt (~€2.3bn) are unchanged.  
+Quarterly TTM FCF remains roughly flat (~−€3m) after H1 working-capital swings.
+
+### 2026-12-10T21:38:57.097665+00:00
+News batch since 17:54 UTC is empty; no new ACS disclosures or headlines in sources.  
+Vendor financials re-fetched 10 Dec (~21:38 UTC); FY2025 FCF (~€2.3bn), dividends (~€421m) and net debt (~€2.3bn) are unchanged.  
 Quarterly TTM FCF remains roughly flat (~−€3m) after H1 working-capital swings.

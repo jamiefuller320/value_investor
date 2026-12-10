@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 15 · Updated 2026-12-10T18:17:16.121892+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-10T22:00:58.823727+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: On-file filings and cash flow still support the screen buy; this batch adds only Seeking Alpha post-drop valuation commentary, with CRA, leverage and regulatory risks unchanged.
+Rationale: On-file filings and cash flow still support the screen buy; this batch adds only Simply Wall St commentary since a cited ~63% fall, with CRA, leverage and regulatory risks unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -71,5 +71,10 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 
 ### 2026-12-10T18:17:16.121892+00:00
 The 18:16 UTC batch adds one Seeking Alpha headline framing FICO as fairly valued after a ~43% share drop; no new SEC disclosures in this run.  
+On-file filings (through FY2026 10-K and interim 10-Qs) and the prior earnings narrative are unchanged.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-10T22:00:58.823727+00:00
+The 22:00 UTC batch adds one Simply Wall St headline on what has changed since a cited ~63% share fall; no new SEC disclosures in this run.  
 On-file filings (through FY2026 10-K and interim 10-Qs) and the prior earnings narrative are unchanged.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

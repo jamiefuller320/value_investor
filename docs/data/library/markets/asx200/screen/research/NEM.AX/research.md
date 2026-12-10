@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 38 · Updated 2026-12-10T18:59:42.867510+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-10T22:42:27.415382+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: File-set FCF still supports the buy screen; yfinance on high cash yield echoes it but stresses cost sustainability, so prior cyclical, cost and site risks stay unresolved.
+Confidence: 0.67
+Rationale: File-set FCF still supports the buy screen; fresh yfinance on gold sub-$3,800, Fed hike fears and sticky costs weakens near-term comfort without new filing relief.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -190,3 +190,8 @@ Filings index refreshed at 11:09 with 20 items (all with bodies); no new company
 Since the 10 Dec 11:09 refresh, five items: yfinance on NEM’s ~8.4% free-cash-flow yield versus the S&P median and whether cash can hold through higher costs; generic dividend-miner and macro gold pieces; Gamco letters cite prior NEM appreciation, not new operations.  
 Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.  
 Filings index refreshed at 18:59 with 20 items (all with bodies); no new company-specific disclosure in the batch.
+
+### 2026-12-10T22:42:27.415382+00:00
+Since the 18:59 refresh, two yfinance items: NEM fell ~6% as gold dropped below $3,800 after Fed rate-hike signals, with miners’ costs not falling with bullion; a generic metal-versus-miners piece is not NEM-specific.  
+Buy screen and zero model passes are unchanged; filing-aligned ~$7.3bn and TTM ~$10.1bn FCF remain steady in sources.  
+Filings index refreshed at 22:42 with 20 items (all with bodies); no new company-specific disclosure in the batch.

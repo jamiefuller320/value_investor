@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 6 · Updated 2026-12-10T18:41:24.716685+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T22:27:39.606849+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -38,3 +38,8 @@ News is thin (Kalkine buyback vs AUM dip); filings still do not split net flows 
 H1 interim RNS (16 Nov): closing AUM £181.4bn, disclosed net outflows £4.2bn, adjusted operating profit +19% and interim dividend 6.3p; one-year firm-wide outperformance fell to 43%.  
 Buyback transaction RNS continued through 7 Dec; Shares Repurchase Programme RNS (4 Dec) raised the cap to £80m (to 30 Sep 2027).  
 Holding(s) in Company RNS (23 Nov); otherwise news is buyback/dividend commentary only (Kalkine, TipRanks, Yahoo).
+
+### 2026-12-10T22:27:39.606849+00:00
+No new RNS or news since the earlier 10 Dec refresh (`news_batch_20261210_222602.json` is empty).  
+H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
+Thesis and risk tags unchanged.

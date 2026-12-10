@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 44 · Updated 2026-12-10T19:00:06.085030+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:42:55.931255+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Research still weakens the buy: pre-Q2 commentary is mixed and adds only cited Moody’s downgrade colour; Aug-10-Q reset, payout/FCF tension and Belgian duty themes persist with no new filings.
+Rationale: No new filings or headlines in this refresh; research still weakens the buy as Aug-10-Q reset, dividend/FCF strain and Belgian duty risks persist with Q2 FY27 outcomes not in the file set.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -220,3 +220,8 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 Since the 11:10 refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
 Headlines add analyst Q2 expectations, cited Moody’s downgrade with a valuation debate, and mixed earnings-beat versus turnaround-scepticism pieces.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged.
+
+### 2026-12-10T22:42:55.931255+00:00
+Since the 19:00 refresh, the news batch is empty; no new SEC filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus prior pre-Q2, Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.

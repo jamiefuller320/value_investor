@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 45 · Updated 2026-12-10T18:28:05.015234+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-10T22:14:17.420055+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Quantum Day press adds long-dated revenue ambition but no new filings; valuation commentary is cautious, so research stays neutral on the buy case while leverage, pension and competitive risks persist.
+Rationale: Quantum Day press restates long-dated revenue targets without new filings, and the same-day share reaction plus rich-multiple commentary leave research neutral on the buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -223,3 +223,8 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 Since the 10:39 run, Quantum Day coverage cites roughly $30bn annual quantum revenue potential within a decade and about $5bn in annual booking revenue by 2030, with several pieces noting the shares moved lower despite those targets.  
 Press also highlights CEO Krishna on post-quantum migration absorbing roughly 2% of enterprise tech spend, plus peer valuation commentary flagging a richer multiple on slower sales growth.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T22:14:17.420055+00:00
+Since the 18:28 run, follow-on Quantum Day headlines repeat the roughly $30bn quantum revenue ambition and cite shares down about 3% on the day despite that target, with Wedbush and third-party bullish quantum pieces amid a broader quantum sell-off.  
+No new SEC filing bodies appear beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.

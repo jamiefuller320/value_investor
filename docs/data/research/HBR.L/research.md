@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 27 · Updated 2026-12-10T19:08:27.610032+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-10T22:52:12.984388+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -135,3 +135,8 @@ Buy screen unchanged (9w, stable); filing FCF ~£1.47bn (~3.24× cover) vs scree
 News batch since the 11:20 UTC memo is empty; the 19:05–19:08 source refresh adds no headlines or operating disclosures.  
 The 10 Dec filings index still has no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
 Buy screen is stable at **10w** (was 9w); filing FCF ~£1.47bn (~3.24× dividend cover) and leverage picture unchanged; no new annual or interim accounts.
+
+### 2026-12-10T22:52:12.984388+00:00
+News batch since the 19:08 UTC memo is empty; the 22:49 source refresh adds no headlines or operating disclosures.  
+The 10 Dec filings index refresh (22:51 UTC) still has no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
+Buy screen unchanged (10w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) and leverage picture unchanged; no new annual or interim accounts.

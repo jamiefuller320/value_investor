@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 54 · Updated 2026-12-10T18:13:03.898998+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-10T21:57:28.148632+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 diluted EPS $8.25 and ~$3.5bn TTM FCF support the screen; Morgan Stanley’s 10 Dec Equalweight downgrade on power-gen demand doubts weakens the strong-buy overlay, with filing risks unchanged.
+Rationale: Q3 diluted EPS $8.25 and ~$3.2bn TTM FCF support the screen; Morgan Stanley’s 10 Dec Equalweight downgrade on power-gen demand doubts weakens the strong-buy overlay, with filing risks unchanged.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -270,3 +270,8 @@ Prior executive-purchase, truck-cycle, data-centre and filing risk themes are un
 The 18:12 UTC news batch adds Morgan Stanley downgrading Cummins to Equalweight from Overweight, cutting its price target to $489 from $588, citing valuation and power-generation demand durability.
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.
 The hydrogen listicle is not Cummins-specific; no new verified filing disclosure; prior filing risk tags are unchanged.
+
+### 2026-12-10T21:57:28.148632+00:00
+The 21:57 UTC news batch adds no articles since the 18:13 UTC refresh.
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.
+The Morgan Stanley Equalweight downgrade and prior filing risk tags are unchanged; no new verified company disclosure.

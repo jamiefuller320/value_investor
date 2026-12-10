@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 4 · Updated 2026-12-10T19:11:34.581402+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-10T22:55:16.647095+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.65
-Rationale: Evening Yahoo pull unchanged at FY FCF EUR 1.4bn versus AR25 EUR 2.5bn; ÖBAG-linked Chemievorstand news does not close that gap, so the strong buy case stays unconfirmed.
+Rationale: Late Yahoo pull still shows FY FCF EUR 1.37bn versus AR25 FCF EUR 2.46bn; without reconciling that gap, research does not confirm the quantitative strong buy.
 RiskTags: cyclical, governance, regulatory, other
 
 ## Weekly updates
@@ -28,3 +28,8 @@ No material change to filings or macro context in supplied sources.
 News batch adds one headline: Supervisory Board appoints ÖBAG manager Fürnsinn as Chemievorstand (finanzen.at).  
 Evening Yahoo refetch unchanged: FY2025 FCF EUR 1.37bn and TTM EUR 2.53bn versus AR25 reported FCF EUR 2.46bn.  
 No new filings or macro context in supplied sources.
+
+### 2026-12-10T22:55:16.647095+00:00
+No headlines in the 22:54 UTC news batch since the 19:11 refresh; the articles list is empty.  
+Late Yahoo refetch unchanged: FY2025 FCF EUR 1.37bn and TTM EUR 2.53bn versus AR25 reported FCF EUR 2.46bn.  
+No material change to filings or macro context in supplied sources.

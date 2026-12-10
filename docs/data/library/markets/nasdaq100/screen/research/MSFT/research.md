@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 22 · Updated 2026-12-10T18:39:54.488779+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-10T22:26:00.995859+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Afternoon sell-off and Anthropic–seat-software headlines add noise; cited Azure backlog growth is supportive but September filings unchanged—research modestly confirms buy with persistent overhangs.
+Confidence: 0.68
+Rationale: Fresh sell-off and OpenAI-linkage headlines add noise without new disclosures; unchanged September filings leave research modestly confirming the buy screen amid known overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -111,4 +111,9 @@ September filing-based picture unchanged; prior OpenAI and customer-concentratio
 ### 2026-12-10T18:39:54.488779+00:00
 Afternoon coverage ties MSFT to a broad AI-led tech sell-off; headlines stress a quadrupled Anthropic stake versus per-seat software risk and Bank of America Big Tech capex caution.  
 One article cites strong Azure growth and a large contracted backlog amid sliding shares; security-update fallout pieces are commentary only.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.
+
+### 2026-12-10T22:26:00.995859+00:00
+Evening coverage extends the AI capex sell-off—a cited ~3.24% MSFT fall on 10 December and repeated OpenAI sales-stall headlines sit beside the afternoon Anthropic and Big Tech capex themes.  
+Commentary on dividend yield versus Treasuries and rising AI costs recycles leverage and spend worries; macro, policy and peer-chip pieces are peripheral.  
 No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

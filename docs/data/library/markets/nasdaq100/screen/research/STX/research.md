@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 26 · Updated 2026-12-10T19:00:37.062580+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-10T22:43:20.594089+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.59
-Rationale: Yahoo flags only ~25% of booming FCF returned to holders versus past cycles; fair-value trims and zero quant passes leave research cautious versus the hold screen.
+Rationale: Fair-value trims, limited FY FCF returned to holders and zero quant passes still weaken the hold case; post-19:00 headlines add only repeat hawkish-Fed storage-sector pressure.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -127,4 +127,9 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 ### 2026-12-10T19:00:37.062580+00:00
 Post-11:10 headlines add a Yahoo piece on booming cash but only about a quarter of FY free cash flow returned via dividends and buybacks versus past cycles when Seagate returned all or more.  
 Hawkish-Fed chip-sector pressure, Sandisk/Goldman relative-pick colour, and WDC storage-demand comments are sector-only; no new company filings.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-10T22:43:20.594089+00:00
+Post-19:00 Yahoo cites hawkish Fed and AI financing fears hitting storage; Seagate fell with Western Digital and Sandisk, echoing earlier sector-pressure themes.  
+No new company filings; FCF-return, fair-value-cut and Morgan Stanley coverage from earlier 10-Dec batches remain the last substantive Seagate items.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

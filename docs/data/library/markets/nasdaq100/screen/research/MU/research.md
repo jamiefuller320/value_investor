@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 45 · Updated 2026-12-10T18:58:51.904948+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-10T22:41:48.355019+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Nvidia supplier-commitment and buyback colour partly supports the screen, but YMTC supply headlines and Bernstein DRAM-peak downgrades with no new filings leave research only partly aligned with strong buy.
+Rationale: Usable buyback authorisation and CEO EUV/competitive colour mildly support the screen, but valuation pullback and persistent cyclical headlines without new filings leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -221,3 +221,8 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged ahea
 Afternoon coverage mixes a broad AI-chip selloff with MU holding up better than Sandisk on reported YMTC four-factory expansion; CEO DRAM supply “low 20s” for 2027–28 sits against Bernstein’s cyclical downgrade narrative.  
 Headlines add Nvidia’s large supplier-commitment figure, Melius buyback-restart colour and mixed Seeking Alpha downturn previews ahead of 17 Dec results; no new filings or sourced financials.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, leverage and concentration risks are unchanged.
+
+### 2026-12-10T22:41:48.355019+00:00
+Evening headlines centre on the CHIPS Act buyback restriction lapsing on 9 Dec, making a reported ~$35bn authorisation usable, with coverage citing both an ~11% rally and a later ~4% pullback on valuation reassessment ahead of 17 Dec results.  
+CEO colour on EUV limiting Chinese rivals and holding DRAM/NAND share, plus long-dated humanoid-robot memory demand, is narrative only; cyclical 2027 headwind pieces and macro AI-financing pressure repeat.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.

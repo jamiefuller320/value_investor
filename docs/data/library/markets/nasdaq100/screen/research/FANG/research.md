@@ -1,6 +1,6 @@
 # Diamondback Energy, Inc. (FANG) — Research memo
 
-_Version 9 · Updated 2026-12-10T19:05:39.632830+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-10T22:49:23.098526+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -52,3 +52,8 @@ Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged i
 The 19:05 batch adds TD Cowen coverage initiation and a Zacks cut to hold; an options listing is ticker noise only.  
 No new SEC filings since 11:17; Q3 10-Q cash generation and the Nov 16 pending Midland deal 8-K are unchanged in the supplied set.  
 Filings still dominate conviction; sell-side headlines are mixed and do not resolve leverage or deal funding.
+
+### 2026-12-10T22:49:23.098526+00:00
+No material change.  
+The 22:49 news batch added no articles since the 19:05 refresh.  
+Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged in the supplied sources.

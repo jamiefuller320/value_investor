@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 44 · Updated 2026-12-10T18:56:28.854711+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:40:18.852113+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Commentary highlights strong sales momentum but adds no filings; solid TTM cash is offset by ~$1.64bn net debt, negative tangible book and unresolved screen–EPS tension, mildly weakening the buy case.
+Rationale: UBS commentary supports AI infrastructure demand and a possible Q1 beat, but unchanged leverage, negative tangible book and unresolved screen–EPS tension still mildly weaken the buy case.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -220,3 +220,8 @@ Screen–filing earnings reconciliation remains unresolved; no new filing-backed
 Since the 10 Dec morning refresh, Yahoo and Seeking Alpha carry commentary-only pieces on unusually strong Aug-quarter sales growth (~29% YoY) and bulls versus recent share weakness; options quotes and a Celestica peer item fill the rest.
 The 18:56 financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
 Screen–filing earnings reconciliation remains unresolved; no new filing-backed catalyst.
+
+### 2026-12-10T22:40:18.852113+00:00
+Since the 18:56 UTC refresh, commentary-only items include a UBS view that Jabil may beat the November quarter and raise its 2027 outlook, plus a syndicated DEFA14A headline and a third-party $375 price-target note—no new filing bodies in the supplied index.
+The 22:40 financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
+Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.

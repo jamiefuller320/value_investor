@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 52 · Updated 2026-12-10T17:53:40.428633+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-10T21:38:27.985594+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -260,3 +260,8 @@ No new Barrick regulatory filings with fundamentals in this pull.
 The 17:53 UTC batch adds four items, led by Kalkine reporting suspension of Reko Diq work after a deadly attack.  
 Yahoo notes Barrick among gold miners sliding with the market; other Kalkine pieces on metals, delivery and cash flows disclose no new fundamentals in the summaries.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.
+
+### 2026-12-10T21:38:27.985594+00:00
+No material change: the 21:38 UTC news batch since the 17:53 refresh returned zero Barrick articles.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Reko Diq work suspension reported in the earlier 10 Dec pull remains the latest operating headline; no new regulatory filings in this batch.

@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 45 · Updated 2026-12-10T17:56:06.696707+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-10T21:40:45.259190+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -224,4 +224,9 @@ Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis
 ### 2026-12-10T17:56:06.696707+00:00
 No material change since the 10 Dec refresh: the 7 Dec favourable Proyecto Touro DIA RNS remains the latest company disclosure in the filing set.  
 News batch since 10:06 UTC (to 10 Dec 17:55) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.
+
+### 2026-12-10T21:40:45.259190+00:00
+No material change since the 10 Dec afternoon refresh: the 7 Dec favourable Proyecto Touro DIA RNS remains the latest company disclosure in the filing set.  
+News batch since 17:56 UTC (to 10 Dec 21:39) returned no new articles.  
 Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis mismatch unchanged.

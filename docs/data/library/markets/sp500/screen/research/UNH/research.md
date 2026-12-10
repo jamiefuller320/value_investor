@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 47 · Updated 2026-12-10T19:12:52.118564+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-10T22:58:40.806616+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Afternoon headlines add cheap-for-a-reason and AI-litigation colour only; unresolved CMS star-rating suit and Medicare Advantage stress still weaken the buy screen case.
+Rationale: Evening tape and Humana peer headlines add sentiment only; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the buy screen case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -235,3 +235,8 @@ CMS star-rating litigation, the Goldman conviction-list exit and screen buy metr
 The afternoon batch adds cheap-for-a-reason and beaten-down-rebound valuation pieces after November weakness, plus a WSJ headline on AI and litigation strategy; filing-backed detail is absent here.  
 CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-10T22:58:40.806616+00:00
+The evening batch adds a Dec 10 session slide headline (~3.1%) and Barron’s Humana Medicare Advantage peer piece; no quantified UNH detail in this pack.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.

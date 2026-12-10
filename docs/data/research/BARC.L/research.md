@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T18:08:20.216717+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-10T21:53:28.966928+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Filings and the stable buy screen still support cheapness and dividends; today's headlines are Barclays sell-side notes on other names, not new accounts or risk resolution.
+Rationale: Empty news batch; filings and the stable buy screen still support cheapness and dividends, while regulatory, leverage and litigation risks from prior coverage stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -42,4 +42,9 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 ### 2026-12-10T18:08:20.216717+00:00
 Since the 10 Dec morning refresh, headlines are Barclays sell-side notes on KB Home and Boeing only; no new issuer accounts.  
 The buy screen (15 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-10T21:53:28.966928+00:00
+No new headlines in the batch since the 10 Dec evening refresh (`articles` is empty).
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

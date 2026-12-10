@@ -1,6 +1,6 @@
 # Sandvik AB (publ) (SAND.ST) — Research memo
 
-_Version 5 · Updated 2026-11-19T18:03:05.121372+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T22:57:04.556522+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Q3 2026 interim and news confirm strong earnings and a FOCF rebound, but softer orders and a fading tungsten tooling boost keep cyclical risks on the screen buy case.
+Rationale: Filed Q3 earnings and FOCF still support the buy screen; fresh mining orders and Del Rey M&A are mild positives, but softer orders, cyclicality and premium-valuation commentary cap conviction.
 RiskTags: cyclical
 
 ## Weekly updates
@@ -33,3 +33,8 @@ No material change.
 The 19 Nov 18:02 UTC news batch since the 23:51 UTC refresh is empty; the indexed article pack is unchanged.  
 Q3 2026 interim themes stand: strong profit, Q3 FOCF rebound, softer orders and a fading tungsten tooling margin lift.  
 No material change.
+
+### 2026-12-10T22:57:04.556522+00:00
+Since 19 Nov: agreed acquisition of Del Rey Minerals (Brazil, Rock Processing) and a 38-unit Jerritt Canyon underground fleet order (deliveries from Jan 2027).  
+Batch commentary suggests the share may trade ~14% above DCF versus Capital Markets Day targets; Q3 interim themes in the pack are unchanged.  
+No new annual or interim filings in the supplied sources.

@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 50 · Updated 2026-12-10T18:16:39.878816+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-10T22:00:34.555000+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: Press adds dip-buy and downside copy on thin margins, net debt and ISG-heavy profits, but on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
+Confidence: 0.56
+Rationale: Bloomberg AI-server forecast cuts and rate-hike sell-off press add cyclical noise; on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -247,4 +247,9 @@ Screen remains **hold**; no material change.
 ### 2026-12-10T18:16:39.878816+00:00
 The 18:16 UTC batch adds dip-buy and downside copy on ~$132bn backlog, thin margins and net debt, and press citing ~83% of operating income from infrastructure over the past four quarters.  
 Dec 10 session fall (~3.7% per press) and HPE peer weakness are sentiment, not new Dell disclosures.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-10T22:00:34.555000+00:00
+The 22:00 UTC batch adds a Fed rate-hike AI-server sell-off (press cites Dell down ~6%), Bloomberg’s 21% cut to 2030 AI-server sales forecasts, and Michael Dell stake-value headlines; ASML-versus-Dell 2027 copy is generic.  
+Nvidia export-policy testimony is peer regulatory context only.  
 On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.

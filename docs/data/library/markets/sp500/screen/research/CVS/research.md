@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 46 · Updated 2026-12-10T18:15:07.109103+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-10T21:59:08.266334+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 profits and cash in filings still support accumulate; 10 Dec commentary-only headlines and undisclosed split/MA risks keep research below the strong-buy screen.
+Rationale: Q3 profits and cash in filings still support accumulate; commentary-only headlines and undisclosed split/MA risks keep research below the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -228,3 +228,8 @@ No material change to the accumulate overlay versus the 07:32 refresh.
 Since the 10 Dec 10:25 UTC refresh, headlines add Simply Wall St “fresh attention” commentary, a yfinance beaten-down healthcare rebound screen, and Raleigh mini-pitch PR (news only, not filings).  
 Supplied summaries for the Elliott activist-stakes and Hims pieces do not add filing-backed CVS detail.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay.
+
+### 2026-12-10T21:59:08.266334+00:00
+Since the 10 Dec 18:15 UTC refresh, the batch adds a Humana peer-only Medicare Advantage headline, USA Today ExtraCare consumer PR, and Retail TouchPoints executive commentary (news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:15 refresh.

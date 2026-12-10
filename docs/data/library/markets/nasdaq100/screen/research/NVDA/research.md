@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 25 · Updated 2026-12-10T18:42:31.569820+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-10T22:28:17.648910+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Filed nine-month OCF ~$122.7B supports the screen, but the 10-Q’s material weaknesses, agency probes and possible export fines still weaken the strong buy case.
+Rationale: Filed nine-month OCF ~$122.7B supports the screen, but control weaknesses, agency probes and fresh export-control press after the 10-Q still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -121,3 +121,8 @@ Regulatory, governance, accounting and litigation overhang from the 10-Q is unch
 10 Dec coverage adds a broad risk-off session with NVDA weaker, hawkish Fed and CPI context, and press recapping the filed 10-Q’s control weaknesses and Huang’s $1 salary.  
 Headlines flag Huang’s scheduled classified House Intelligence hearing and AI-financing stress elsewhere; the 18:42 EDGAR pack adds no filing bodies beyond the 9 Dec 10-Q.  
 Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-10T22:28:17.648910+00:00
+Post-18:42 press cites a sharper NVDA slide (~5%), hawkish Fed and financing worries, and更多 headlines tying weakness to the filed 10-Q’s possible fines and export-control risks.  
+Coverage adds Huang’s House Intelligence export-control statement and press that Nvidia will retain chip ownership to curb smuggling; the EDGAR pack is unchanged beyond the 9 Dec 10-Q.  
+Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 18:42 refresh.

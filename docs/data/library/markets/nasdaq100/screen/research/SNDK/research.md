@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 5 · Updated 2026-12-10T18:54:07.434089+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T22:38:01.626707+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: FY26 cash flows in sources still match the screen, but zero quality families pass and added UBS/YMTC/NAND-peak commentary weakens the strong-buy case—no new company filing or guidance.
+Rationale: FY26 cash flows still match the screen, but zero quality families pass and fresh sector pullback coverage weakens the strong-buy case—no new SNDK filing or guidance.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Constructive inference-demand commentary in prior batches is unchanged; cyclical
 18:53 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
 Since the 11:02 verdict, news adds UBS excluding Sandisk among memory picks, SemiAnalysis/NAND-peak timing, and further YMTC supply coverage with reported share weakness—no company filing or guidance.  
 Constructive low-capex bull points in prior batches are unchanged; cyclical downside is not resolved in the files.
+
+### 2026-12-10T22:38:01.626707+00:00
+22:37 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 18:54 verdict, news adds further reported share weakness (memory-trade giveback, hawkish Fed and AI financing fears) and peer valuation reassessment—no SNDK filing or guidance.  
+Reported Western Digital customer long-term supply commentary through 2031 is mildly constructive but does not resolve cyclical or quality gaps in the files.

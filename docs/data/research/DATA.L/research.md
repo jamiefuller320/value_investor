@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 49 · Updated 2026-12-10T18:16:09.678898+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-10T22:00:12.301140+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -243,3 +243,8 @@ Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM
 Screen re-rated to **Strong Buy** (8 models, improving, new at signal) from **Buy** (5, deteriorating) since the 10 Dec morning refresh.  
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull still has no results or trading update.  
 News since 10:26 UTC: two query-match items (Hyperscale Data/GPUS, SpaceX/Arizona data centre)—not DATA.L disclosures.
+
+### 2026-12-10T22:00:12.301140+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull still adds no results or trading update.  
+News since 18:16 UTC: one Yahoo piece citing GlobalData’s digital-euro commentary (third-party, not a DATA.L disclosure) and one unrelated Caterpillar/Nscale headline.  
+Screen remains **Strong Buy** (8 models, improving); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.

@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 7 · Updated 2026-12-10T19:14:15.868208+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-10T22:59:44.202628+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -41,5 +41,10 @@ Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary c
 
 ### 2026-12-10T19:14:15.868208+00:00
 Two Google News items since the 10 Dec 11:26 refresh (Simply Wall St valuation piece, Citiwarrants listing); commentary only—no new ASX filings in this batch.  
+FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.  
+Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.
+
+### 2026-12-10T22:59:44.202628+00:00
+No new articles in the 10 Dec 22:59 news batch since the 19:14 structured verdict refresh.  
 FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.  
 Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.

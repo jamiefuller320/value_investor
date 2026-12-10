@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 44 · Updated 2026-12-10T18:14:23.828369+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T21:58:27.634171+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: CISA urgent email-gateway patching mildly weakens the security story, yet CFO hyperscale-AI outlook still modestly confirms buy; rally valuation and governance risks cap conviction.
+Rationale: CISA Secure Email Gateway patching mildly weakens the security narrative; CFO ~US$9bn hyperscale outlook still modestly confirms buy; post-rally valuation and governance cap conviction.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -217,4 +217,9 @@ No new SEC filing bodies in the supplied sources.
 ### 2026-12-10T18:14:23.828369+00:00
 Headlines add a CISA order requiring accelerated federal patching of an actively exploited Secure Email Gateway flaw; post-quantum rally (~19% week) and Arista/HPE peer pieces are otherwise colour only.  
 No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue per the snapshot.
+
+### 2026-12-10T21:58:27.634171+00:00
+Since the 18:14 UTC pass, one TradingKey headline cites a ~3.1% 10 Dec session decline; the batch gives no company-specific catalyst beyond prior CISA patching colour.  
+No new SEC filing bodies in the supplied sources; CFO hyperscale-AI commentary and the Secure Email Gateway narrative are unchanged.  
 **Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue per the snapshot.

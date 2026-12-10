@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 44 · Updated 2026-12-10T19:08:44.880272+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:52:39.488693+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Drawdown commentary and networking-supply optimism add no audited Q4 detail; without a periodic filing after 23 November, margin, inventory and leverage stay unresolved, so research still weakens the strong buy screen.
+Rationale: Fed-linked sector sell-off and fair-value headlines add no post-November filing detail; margin, inventory and leverage stay unresolved, so research still weakens the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -218,3 +218,8 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 Afternoon headlines pair a cited ~36% drawdown from the 52-week high (Zacks/Yahoo hold-or-fold pieces) with CSO commentary that networking growth should accelerate in H2 as component supply catches up.
 No new SEC items since the 23 November 8-K; the latest interim periodic report in the set remains the Q3 10-Q (period ended 31 July 2026).
 Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged; Q4 detail is still only in furnished 8-K materials.
+
+### 2026-12-10T22:52:39.488693+00:00
+Evening headlines report a Fed rate-hike sell-off dragging HPE with Dell and Super Micro, plus a cited ~7.4% fall and a sovereign-cloud fair-value piece.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.

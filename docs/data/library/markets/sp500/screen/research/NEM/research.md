@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 44 · Updated 2026-12-10T18:41:58.159712+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:27:53.991167+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Afternoon headlines add weaker-gold pressure and an ~8.4% FCF-yield debate; ~$10.1bn TTM FCF and filings unchanged—research partly confirms strong buy, cyclical offsets unchanged.
+Rationale: Evening headlines add a further ~6% slide as gold dipped below $3,800 on Fed hike signals and stress fixed miner costs; ~$10.1bn TTM FCF and filings unchanged—research partly confirms strong buy, cyclical risk unchanged.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -219,4 +219,9 @@ No material change versus the morning refresh; accumulate overlay unchanged vers
 ### 2026-12-10T18:41:58.159712+00:00
 Since the 10 Dec morning refresh, Quiver cites NEM falling on weaker gold and risk-off markets; Yahoo highlights an ~8.4% FCF yield but questions sustainability through higher costs.  
 Gamco’s Q3 letter notes its Newmont holding appreciated 24%; other items are sector dividend copy, macro gold/Bitcoin pieces and options quote pages.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.
+
+### 2026-12-10T22:27:53.991167+00:00
+Since the 10 Dec afternoon refresh, Yahoo cites NEM falling ~6% as gold slipped below $3,800 after Fed rate-hike signals, with coverage noting miner costs do not track bullion moves.
+The rest of the batch is options quote pages and a macro piece on gold stocks versus physical gold; nothing new on operations.
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.

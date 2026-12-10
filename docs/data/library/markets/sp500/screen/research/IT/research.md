@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 44 · Updated 2026-12-10T18:30:21.825654+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T22:16:20.842386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: No filings since the 7 Dec EVP 8-K; the 18:30 batch has no Gartner-specific news, so research stays neutral on the strong buy versus filed Q3 economics.
+Rationale: No filings since the 7 Dec EVP 8-K; the 22:16 batch has no Gartner-specific news, so research stays neutral on the strong buy versus filed Q3 economics.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -217,4 +217,9 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 ### 2026-12-10T18:30:21.825654+00:00
 Filings refreshed at 18:30 UTC add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 18:30 news batch has no Gartner-specific items—only generic “IT” ticker noise (Broadcom, SpaceX, Anthropic, and similar).  
+No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical, litigation and key-person themes.
+
+### 2026-12-10T22:16:20.842386+00:00
+Filings refreshed at 22:16 UTC add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 22:16 news batch has no Gartner-specific items—only generic “IT” ticker noise (congressional stock-trading headlines, Meta, Anthropic, AI listicles, and similar).  
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical, litigation and key-person themes.
