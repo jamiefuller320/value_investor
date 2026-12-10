@@ -1,56 +1,56 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T13:18:03.166193+00:00",
+  "generated_at": "2026-12-10T02:44:15.992554+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
   "checklist_updated_at": "2026-12-06",
   "counts": {
-    "new_info": 7,
-    "unacked": 35,
-    "acked": 35,
+    "new_info": 8,
+    "unacked": 37,
+    "acked": 34,
     "automated": 21,
-    "human": 77
+    "human": 79
   },
   "tasks": [
     {
-      "id": "sunday-shard-epoch0-watch",
-      "title": "Watch shard epoch-0 and near-miss before forking AI",
-      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "id": "weekday-engineering-parked-backlog-clear",
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
       "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/market-sharded-learning.md",
-      "doc_anchor": "what-enter-learning-means",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/ops-monitor.md",
+      "doc_anchor": "engineering-parked-backlog-clearing",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-09T09:38:01.577397+00:00",
-        "fingerprint": "dab51f8108b1ddf9",
+        "headline": "1 attention-parked eng tasks",
+        "updated_at": "2026-12-10T02:40:07.703090+00:00",
+        "fingerprint": "5c5a12fd89f619c6",
         "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=35",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=16",
-          "atx: phase=0 ai=False knob=False holdings=4",
-          "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=13",
-          "dax: phase=1 ai=False knob=False holdings=3",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=8"
+          "Parked tasks: 2 (attention ~1)",
+          "Queue-clearing pause active: False — evaluated 2026-12-10T02:40:07.703090+00:00",
+          "Traffic pause active: True",
+          "eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned",
+          "eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK"
         ],
         "source_keys": [
-          "market_status"
-        ]
+          "engineering_tasks"
+        ],
+        "ack_sufficient": false,
+        "auto_ackable": false,
+        "ack_reason": "attention_parked_remaining"
       },
       "ack": {
         "acked": true,
         "stale": true,
-        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "acked_at": "2026-12-06T02:42:01.613686+00:00",
         "decision": "ack_observe",
-        "finding_fingerprint": "445acb0f9a3f9032"
+        "finding_fingerprint": "c0c3ee56f97eb146"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -71,7 +71,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-09T07:51:34.728719+00:00",
+        "updated_at": "2026-12-10T02:39:49.145434+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -98,47 +98,6 @@
       "ack_sufficient": false
     },
     {
-      "id": "monthly-pr-fix-common-issues",
-      "title": "Review common PR check / merge fix-request reasons",
-      "summary": "Run `ftse-project-traffic common-issues` (or read docs/data/pr_fix_occasions.json). Identify recurring CI or merge-conflict failure reasons from human and traffic-controller fix requests, then fix root causes (flakes, path guards, sync races) rather than one-off PR patches.",
-      "automated": false,
-      "cadence": "monthly",
-      "section_id": "monthly",
-      "section_title": "Monthly",
-      "doc_path": "docs/ops/project-traffic.md",
-      "doc_anchor": "pr-fix-occasion-log",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/project-traffic.md#pr-fix-occasion-log",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "PR fix common issues",
-        "updated_at": "2026-12-08T13:12:31.769024+00:00",
-        "fingerprint": "707be43b62c04936",
-        "bullets": [
-          "Occasions logged: 451",
-          "validate failed: 12",
-          "PR mergeable=CONFLICTING against main: 7",
-          "validate check failed: 7",
-          "merge_conflict:dirty: 6",
-          "PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5"
-        ],
-        "source_keys": [
-          "pr_fix_occasions",
-          "project_traffic_digest"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-22T23:04:33.170376+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "807d87df5a91ac47"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "adhoc-review-ingest-deviations",
       "title": "Review open ingest deviations and reprocess if needed",
       "summary": "When Automation → Ingest deviations shows open rows, follow observe-only signal_triage (leftover → dismiss, buy → park/hunter via dismiss, strong_buy → approve pin). Approve writes a 7-day intensive pin; dismiss closes 7 days. Do not auto-replace IR URLs.",
@@ -153,7 +112,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-08T09:13:05.757852+00:00",
+        "updated_at": "2026-12-10T01:49:19.853537+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -171,6 +130,89 @@
         "acked_at": "2026-10-09T15:43:43.166131+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "f765d60144146672"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "sunday-shard-epoch0-watch",
+      "title": "Watch shard epoch-0 and near-miss before forking AI",
+      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/market-sharded-learning.md",
+      "doc_anchor": "what-enter-learning-means",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Admitted shard epoch-0 watch · 22",
+        "updated_at": "2026-12-10T01:49:19.618670+00:00",
+        "fingerprint": "fc983fd424b51353",
+        "bullets": [
+          "euro_depth: phase=3 ai=False knob=False holdings=35",
+          "tsx60: phase=1 ai=False knob=False holdings=9",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=16",
+          "atx: phase=0 ai=False knob=False holdings=4",
+          "bel20: phase=0 ai=False knob=False holdings=1",
+          "cac40: phase=1 ai=False knob=False holdings=13",
+          "dax: phase=1 ai=False knob=False holdings=3"
+        ],
+        "source_keys": [
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "445acb0f9a3f9032"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "monthly-pr-fix-common-issues",
+      "title": "Review common PR check / merge fix-request reasons",
+      "summary": "Run `ftse-project-traffic common-issues` (or read docs/data/pr_fix_occasions.json). Identify recurring CI or merge-conflict failure reasons from human and traffic-controller fix requests, then fix root causes (flakes, path guards, sync races) rather than one-off PR patches.",
+      "automated": false,
+      "cadence": "monthly",
+      "section_id": "monthly",
+      "section_title": "Monthly",
+      "doc_path": "docs/ops/project-traffic.md",
+      "doc_anchor": "pr-fix-occasion-log",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/project-traffic.md#pr-fix-occasion-log",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "PR fix common issues",
+        "updated_at": "2026-12-09T19:25:09.112363+00:00",
+        "fingerprint": "e2862064d64e9c0b",
+        "bullets": [
+          "Occasions logged: 457",
+          "validate failed: 12",
+          "PR mergeable=CONFLICTING against main: 7",
+          "validate check failed: 7",
+          "merge_conflict:dirty: 6",
+          "PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5"
+        ],
+        "source_keys": [
+          "pr_fix_occasions",
+          "project_traffic_digest"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-22T23:04:33.170376+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "807d87df5a91ac47"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -297,6 +339,37 @@
       "ack_sufficient": false
     },
     {
+      "id": "adhoc-cold-store-retention",
+      "title": "Fix cold-store persistence when it fails",
+      "summary": "Packs are kept between archive runs in S3 (owner chose S3, 2026-12-09). When ops-monitor raises 'Data pillar cold store not retaining packs', either the S3 restore/upload failed (the finding quotes the error; check BACKUP_S3_URI and the AWS_* secrets on the archive workflow) or later runs are rewriting packs an earlier run wrote (check that the restore step ran before the pack step). Hold stage-ladder widening until it clears.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/universe-filing-archive-pack.md",
+      "doc_anchor": "role-in-the-data-pillar",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/universe-filing-archive-pack.md#role-in-the-data-pillar",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "533ebe31321c05c6",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "adhoc-cue-consumer-mft-start-gate",
       "title": "Confirm freeze of cue-consumer MFT Q8B non-mechanical autopsy cohort",
       "summary": "Q8B checkpoint open_autopsy_cohort_2026_q4 is complete (frozen/actioned/remaining cleared 2026-10-28); evolutionary_shadows_eligible=true and the lab paper episode walker runs on daily refresh when eligible. Keep this task as reference if a future named cohort is proposed/frozen. Still observe-only; no Package L; no strand-A promote; walker fills are lab paper only (no sealed spawn).",
@@ -344,6 +417,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "10caffec29b6a182",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-data-pillar-escalated-target",
+      "title": "Decide an escalated Data pillar improvement target",
+      "summary": "When ops-monitor raises 'Data pillar improvement target needs owner decision', two engineering rounds did not shrink that input gap and the improvement loop has moved to the next target. Decide: accept the gap, fund or approve a new input source, or ask Strategy for a rule change at the version review (the loop never changes gates). Then return the target to the loop with python -m value_investor.complete_names --clear-escalation <target>, or leave it escalated.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/complete-names-scoreboard.md",
+      "doc_anchor": "owner-actions",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/complete-names-scoreboard.md#owner-actions",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "96999cbc04757f63",
         "bullets": [],
         "source_keys": []
       },
@@ -1229,7 +1333,7 @@
     {
       "id": "monthly-strategy-book-memo-spend-review",
       "title": "Review strategy-book memo spend vs use (every 4 weeks)",
-      "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). On this same 2026-12-08 review, decide the temporary admitted body-lag rememo cap of 10 (a cross-market total; each market stays weekday 3, catch-up at most 5). It does not stay raised by default: keep 10 or restore the cap of 3. Ops-monitor flags deferred trigger N281 that day. This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
+      "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). The 2026-12-08 review restored the admitted body-lag rememo cap of 3 (a cross-market total; each market stays weekday 3, catch-up at most 5); the temporary cap of 10 was used by one 8-name pass on 1 Dec and closed with N281. This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
       "automated": false,
       "cadence": "monthly",
       "section_id": "monthly",
@@ -1353,7 +1457,7 @@
     {
       "id": "weekday-ingest-post-run-authorise",
       "title": "Authorise ingest review items outside the safe lanes",
-      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). Until the 2026-12-08 review, a cross-market total of 10 is within the temporary cap and is not left for authorisation; a total above 10 is still this kind. That review keeps 10 or restores 3. It does not stay raised by default. Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). A cross-market total of 3 or fewer is within the cap and is not left for authorisation; a total above 3 is still this kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review, N281). Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
       "automated": false,
       "cadence": "weekday",
       "section_id": "weekday",
@@ -1396,7 +1500,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-09T08:31:12.295487+00:00",
+        "updated_at": "2026-12-09T13:18:56.680459+00:00",
         "fingerprint": "284e936b7d72bc0c",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1707,47 +1811,6 @@
         "acked_at": "2026-12-08T02:42:18.816619+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "284e936b7d72bc0c"
-      },
-      "sort_bucket": "acked",
-      "auto_ackable": true,
-      "ack_sufficient": true
-    },
-    {
-      "id": "weekday-engineering-parked-backlog-clear",
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
-      "automated": false,
-      "cadence": "weekday",
-      "section_id": "weekday",
-      "section_title": "Weekday (Mon–Fri)",
-      "doc_path": "docs/ops/ops-monitor.md",
-      "doc_anchor": "engineering-parked-backlog-clearing",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "0 attention-parked eng tasks · quiet (auto-ackable)",
-        "updated_at": "2026-12-09T10:21:36.009199+00:00",
-        "fingerprint": "c0c3ee56f97eb146",
-        "bullets": [
-          "Quiet after recover-queue — observe Acknowledge is sufficient (no list-parked triage).",
-          "Parked tasks: 0 (attention ~0)",
-          "Queue-clearing pause active: False — evaluated 2026-12-09T10:21:36.009199+00:00",
-          "Traffic pause active: False"
-        ],
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "ack_sufficient": true,
-        "auto_ackable": true,
-        "ack_reason": "quiet_zero_attention_no_pause"
-      },
-      "ack": {
-        "acked": true,
-        "stale": false,
-        "acked_at": "2026-12-06T02:42:01.613686+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "c0c3ee56f97eb146"
       },
       "sort_bucket": "acked",
       "auto_ackable": true,
@@ -2466,7 +2529,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-09T08:31:12.292072+00:00",
+        "updated_at": "2026-12-09T13:18:56.679614+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2829,7 +2892,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Sunday analysis review synthesis",
-        "updated_at": "2026-12-06T10:37:39.664229+00:00",
+        "updated_at": "2026-12-09T13:27:07.525293+00:00",
         "fingerprint": "489f92d878371fa0",
         "bullets": [],
         "source_keys": [
@@ -3501,6 +3564,5 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ],
-  "path": "docs/data/human_tasks_board.json"
+  ]
 }

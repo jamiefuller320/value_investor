@@ -1,25 +1,27 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-09T07:48:22.095986+00:00",
+  "evaluated_at": "2026-12-10T02:34:12.999095+00:00",
   "streams": [
     {
       "id": "catalogue_walker",
       "detail": "last SPIl_EQ outcome miss",
-      "last_run_at": "2026-12-09T04:28:17.019359+00:00"
+      "last_run_at": "2026-12-10T02:23:15.686841+00:00"
     },
     {
       "id": "deepen_slot_1",
-      "markets": [],
-      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-09T03:48:35.253077+00:00"
+      "markets": [
+        "tsx60"
+      ],
+      "detail": "tsx60 last run 2026-12-04T07:52:37.779895+00:00, improved 0, stalled False; shared seated rotation last moved on from omxs30 at 2026-12-10T01:14:36.575835+00:00"
     },
     {
       "id": "deepen_slot_2",
       "markets": [],
-      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-09T03:48:35.253077+00:00"
+      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-10T01:14:36.575835+00:00"
     },
     {
       "id": "ftse_ingest_loop",
-      "detail": "ftse last run 2026-12-09T07:27:36.314426+00:00, improved 0, stalled False"
+      "detail": "ftse last run 2026-12-10T01:46:02.833772+00:00, improved 0, stalled False, runtime cutoff left with the next slot"
     },
     {
       "id": "seated_maintenance",
@@ -36,12 +38,11 @@
   },
   "seated_walk": {
     "last_completed": "omxs30",
-    "updated_at": "2026-12-09T03:48:35.253077+00:00",
+    "updated_at": "2026-12-10T01:14:36.575835+00:00",
     "books": [
       "sp500",
       "asx200",
       "ftse_smallcap",
-      "tsx60",
       "euro_stoxx50",
       "nasdaq100",
       "cac40",
@@ -72,10 +73,6 @@
       {
         "market_id": "ftse_smallcap",
         "detail": "ftse_smallcap last run 2026-11-19T14:23:22.189472+00:00, improved 0, stalled False"
-      },
-      {
-        "market_id": "tsx60",
-        "detail": "tsx60 last run 2026-12-04T07:52:37.779895+00:00, improved 0, stalled False"
       },
       {
         "market_id": "euro_stoxx50",
@@ -115,7 +112,7 @@
       },
       {
         "market_id": "hang_seng",
-        "detail": "hang_seng last run 2026-11-27T22:25:44.285670+00:00, improved 0, stalled False"
+        "detail": "hang_seng last run 2026-12-10T01:46:00.462967+00:00, improved 0, stalled False"
       },
       {
         "market_id": "us_adr_asia",
@@ -149,8 +146,26 @@
     "note": "Both deepen slots walk this seated rotation. Reviewed once."
   },
   "pending_heals": [],
-  "authorisation": [],
-  "authorised": [],
+  "authorisation": [
+    {
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "detail": "left unauthorised: asx200:A2M.AX, asx200:BWP.AX, asx200:CDA.AX, euro_depth:ANDR.VI, euro_depth:MELE.BR, aex:PRX.AS, ftse_smallcap:TRI.L, tsx60:CP.TO, euro_stoxx50:TTE.PA, aim:CAM.L, aim:CRW.L, aim:POLR.L, ibex35:ACS.MC, aex:AKZA.AS, aex:ASM.AS, bel20:UMI.BR, hang_seng:0001.HK, hang_seng:0300.HK, hang_seng:6690.HK, atx:OMV.VI, atx:STR.VI"
+    }
+  ],
+  "authorised": [
+    {
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "detail": "rememoed 22 names, above the cap of 3",
+      "authorisation_id": "auth-20261130-admitted-rememo",
+      "authorised_by": "James Fuller",
+      "names": [
+        "tsx60:OTEX.TO"
+      ],
+      "apply": "already_rememoed"
+    }
+  ],
   "lane_notes": [
     "Lane A keeps the next slot. A runtime cutoff is not a new task.",
     "Lane B micro-compile stays one ingest task. Sunday clearance and daily so-what are not re-run.",

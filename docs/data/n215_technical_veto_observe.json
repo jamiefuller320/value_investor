@@ -3,7 +3,7 @@
   "registration_id": "n215-soft-band-veto-v0",
   "recipe_id": "n215-soft-score-recipe-v0",
   "deferred_id": "N215",
-  "generated_at": "2026-12-09T07:51:21.655470+00:00",
+  "generated_at": "2026-12-10T02:38:47.373976+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "For each pre-registered soft-veto band threshold on sealed N200 closed episodes (charts \u2264 buy_ts), what is catch rate among deep losers (fair-cost \u2264 \u221210%) vs miss rate among large winners (\u2265 +10%)? Companion: risk_score distribution. Observe labels only \u2014 no live gate.",
@@ -62,70 +62,70 @@
     }
   },
   "cohort": {
-    "N200_closed": 123,
-    "N200_coverage": 121,
+    "N200_closed": 131,
+    "N200_coverage": 129,
     "N206_closed": 343,
     "N206_coverage": 333,
-    "N210_closed": 8,
-    "deep_losers": 8,
-    "large_winners": 9,
+    "N210_closed": 9,
+    "deep_losers": 9,
+    "large_winners": 10,
     "note": "Soft-band catch/miss primary remains N200. N206 scored for companion n215-grind-mid60-pass-v0: pre-warm discovery/contaminated; post-warm claim from 2026-10-23."
   },
   "rollup": {
-    "n200_closed": 123,
-    "deep_losers": 8,
-    "large_winners": 9,
+    "n200_closed": 131,
+    "deep_losers": 9,
+    "large_winners": 10,
     "exclusive_bands": {
       "PASS": {
-        "deep_catch": "4/8",
+        "deep_catch": "4/9",
         "deep_n": 4,
-        "large_miss": "5/9",
-        "large_n": 5,
-        "all_n200": 84
+        "large_miss": "6/10",
+        "large_n": 6,
+        "all_n200": 91
       },
       "WARN": {
-        "deep_catch": "2/8",
-        "deep_n": 2,
-        "large_miss": "3/9",
+        "deep_catch": "3/9",
+        "deep_n": 3,
+        "large_miss": "3/10",
         "large_n": 3,
-        "all_n200": 28
+        "all_n200": 29
       },
       "SOFT_VETO": {
-        "deep_catch": "2/8",
+        "deep_catch": "2/9",
         "deep_n": 2,
-        "large_miss": "1/9",
+        "large_miss": "1/10",
         "large_n": 1,
         "all_n200": 9
       },
       "HARD_CANDIDATE": {
-        "deep_catch": "0/8",
+        "deep_catch": "0/9",
         "deep_n": 0,
-        "large_miss": "0/9",
+        "large_miss": "0/10",
         "large_n": 0,
         "all_n200": 2
       }
     },
     "cumulative_bands": {
       ">=WARN": {
-        "deep_catch": "4/8",
-        "deep_n": 4,
-        "large_miss": "4/9",
+        "deep_catch": "5/9",
+        "deep_n": 5,
+        "large_miss": "4/10",
         "large_n": 4,
-        "all_n200": 39,
+        "all_n200": 40,
         "threshold": 0.35
       },
       ">=SOFT_VETO": {
-        "deep_catch": "2/8",
+        "deep_catch": "2/9",
         "deep_n": 2,
-        "large_miss": "1/9",
+        "large_miss": "1/10",
         "large_n": 1,
         "all_n200": 11,
         "threshold": 0.55
       },
       ">=HARD_CANDIDATE": {
-        "deep_catch": "0/8",
+        "deep_catch": "0/9",
         "deep_n": 0,
-        "large_miss": "0/9",
+        "large_miss": "0/10",
         "large_n": 0,
         "all_n200": 2,
         "threshold": 0.75
@@ -133,18 +133,18 @@
     },
     "hard_rule_companion": {
       "I01_or_I02": {
-        "deep_catch": "0/8",
+        "deep_catch": "0/9",
         "deep_n": 0,
-        "large_miss": "3/9",
+        "large_miss": "3/10",
         "large_n": 3,
-        "all_n200_fires": 31
+        "all_n200_fires": 32
       },
       "any_of_six": {
-        "deep_catch": "5/8",
-        "deep_n": 5,
-        "large_miss": "6/9",
+        "deep_catch": "6/9",
+        "deep_n": 6,
+        "large_miss": "6/10",
         "large_n": 6,
-        "all_n200_fires": 77
+        "all_n200_fires": 82
       }
     },
     "companion_grind_mid60": {
@@ -176,20 +176,20 @@
         }
       ],
       "N200": {
-        "closed": 123,
-        "coverage": 121,
-        "fired": 37,
-        "deep_catch": "3/8",
+        "closed": 131,
+        "coverage": 129,
+        "fired": 38,
+        "deep_catch": "3/9",
         "deep_n": 3,
-        "deep_total": 8,
-        "large_miss": "0/9",
+        "deep_total": 9,
+        "large_miss": "0/10",
         "large_n": 0,
-        "large_total": 9,
-        "base_fc_median": -0.0021,
-        "alt_fc_median": 0.0041705,
-        "base_fc_sum": 0.754554,
-        "alt_fc_sum": 1.436138,
-        "delta_fc_sum": 0.681584,
+        "large_total": 10,
+        "base_fc_median": -0.001551,
+        "alt_fc_median": 0.003409,
+        "base_fc_sum": 0.762246,
+        "alt_fc_sum": 1.385608,
+        "delta_fc_sum": 0.623362,
         "live_veto": false
       },
       "N206": {
@@ -259,11 +259,11 @@
       }
     },
     "score_distribution": {
-      "deep_median": 0.32076950000000004,
-      "large_median": 0.303987,
-      "all_n200_median": 0.228811,
-      "deep_mean": 0.33528837499999997,
-      "large_mean": 0.2985676666666667
+      "deep_median": 0.358333,
+      "large_median": 0.2419935,
+      "all_n200_median": 0.225304,
+      "deep_mean": 0.3584152222222222,
+      "large_mean": 0.2687109
     }
   },
   "episodes": [
@@ -645,7 +645,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.085946,
       "band": "PASS",
       "reasons": [
@@ -694,11 +694,11 @@
         "t0": 206.29,
         "dist_abs": 0.22624807771651484,
         "r20": -0.05492944841488001,
-        "rsi_t0": 47.40904906876097,
+        "rsi_t0": 47.409049068760886,
         "mid_range_60": 0.4565709969788518,
         "twin": {
-          "i1": 362,
-          "i2": 398,
+          "i1": 359,
+          "i2": 395,
           "peak1": 220.68,
           "peak2": 220.48,
           "trough": 194.2,
@@ -709,7 +709,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -820,7 +820,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 417,
+      "bars_pre_buy": 414,
       "risk_score": 0.798571,
       "band": "HARD_CANDIDATE",
       "reasons": [
@@ -832,7 +832,7 @@
         "f_r20=1.000\u00d7w0.10\u21920.100",
         "twin_peak elev_abs=-0.05799030326076632 elev_range=-0.1654461621914838",
         "failed_breakout_structure",
-        "rsi_climax_fail rsi_t0=64.3220869638947",
+        "rsi_climax_fail rsi_t0=64.32208696389321",
         "hard_fires=I05,I10"
       ],
       "cited_features": {
@@ -904,11 +904,11 @@
         "t0": 222.58,
         "dist_abs": 0.0330176383699713,
         "r20": 0.15698097515334242,
-        "rsi_t0": 64.3220869638947,
+        "rsi_t0": 64.32208696389321,
         "mid_range_60": 0.8956617243272927,
         "twin": {
-          "i1": 375,
-          "i2": 389,
+          "i1": 372,
+          "i2": 386,
           "peak1": 208.12,
           "peak2": 210.38,
           "trough": 186.08,
@@ -917,14 +917,14 @@
           "elev_range": -0.1654461621914838
         },
         "failed_bo": {
-          "break_i": 414,
+          "break_i": 411,
           "level": 229.38,
           "spike": 230.18,
           "t0": 222.58
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 417,
+        "bars": 414,
         "lookback_used": 126
       }
     },
@@ -1018,7 +1018,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.303987,
       "band": "PASS",
       "reasons": [
@@ -1081,11 +1081,11 @@
         "t0": 722.44,
         "dist_abs": 0.13628157765742488,
         "r20": 0.0856412953640393,
-        "rsi_t0": 60.687703718046585,
+        "rsi_t0": 60.68770371804539,
         "mid_range_60": 0.4285642670944458,
         "twin": {
-          "i1": 383,
-          "i2": 416,
+          "i1": 380,
+          "i2": 413,
           "peak1": 721.44,
           "peak2": 731.44,
           "trough": 636.95,
@@ -1096,7 +1096,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -1456,7 +1456,7 @@
         "t0": 1987.52,
         "dist_abs": 0.30674758890109693,
         "r20": 0.00965192124032277,
-        "rsi_t0": 55.452644593540064,
+        "rsi_t0": 55.45264459352161,
         "mid_range_60": 0.8778142287405121,
         "twin": {
           "i1": 353,
@@ -2257,7 +2257,7 @@
         "f_r20=0.577\u00d7w0.10\u21920.058",
         "f_rsi_level=0.470\u00d7w0.08\u21920.038",
         "failed_breakout_structure",
-        "rsi_climax_fail rsi_t0=64.10773985085223",
+        "rsi_climax_fail rsi_t0=64.10773981417941",
         "hard_fires=I02,I05,I10"
       ],
       "cited_features": {
@@ -2317,7 +2317,7 @@
         "t0": 4117.49,
         "dist_abs": 0.024633540843495595,
         "r20": 0.08654371386425219,
-        "rsi_t0": 64.10773985085223,
+        "rsi_t0": 64.10773981417941,
         "mid_range_60": 0.8535187063331082,
         "twin": null,
         "failed_bo": {
@@ -2344,7 +2344,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.245135,
       "band": "PASS",
       "reasons": [
@@ -2415,11 +2415,11 @@
         "t0": 936.0,
         "dist_abs": 0.07221093324081877,
         "r20": 0.10247349823321561,
-        "rsi_t0": 52.68939167339706,
+        "rsi_t0": 52.68939167339581,
         "mid_range_60": 0.5938109841092835,
         "twin": {
-          "i1": 380,
-          "i2": 414,
+          "i1": 377,
+          "i2": 411,
           "peak1": 975.0,
           "peak2": 979.5,
           "trough": 829.5,
@@ -2430,7 +2430,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -2692,7 +2692,7 @@
         "t0": 965.59,
         "dist_abs": 0.024065089953507122,
         "r20": 0.06789427117894276,
-        "rsi_t0": 65.71936440714344,
+        "rsi_t0": 65.7193714092563,
         "mid_range_60": 0.9533276760819498,
         "twin": {
           "i1": 341,
@@ -2766,7 +2766,7 @@
         "t0": 1931.15,
         "dist_abs": 0.14822623400567214,
         "r20": -0.04144164714291387,
-        "rsi_t0": 47.720213805871005,
+        "rsi_t0": 47.72021380586955,
         "mid_range_60": 0.5323803127698359,
         "twin": null,
         "failed_bo": {
@@ -2775,6 +2775,108 @@
           "spike": 2028.63,
           "t0": 1931.15
         },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 415,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "HIK.L",
+      "book": "N200",
+      "buy_ts": "2026-08-02T12:34:17.581768+00:00",
+      "buy_day": "2026-08-02",
+      "fair_cost": 0.058222,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 415,
+      "risk_score": 0.23461,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.2346 band=PASS",
+        "f_elev_abs=0.591\u00d7w0.15\u21920.089",
+        "f_near_high=0.542\u00d7w0.12\u21920.065",
+        "f_elev_range=0.521\u00d7w0.10\u21920.052",
+        "f_r20=0.159\u00d7w0.10\u21920.016",
+        "f_rsi_level=0.160\u00d7w0.08\u21920.013",
+        "twin_peak elev_abs=0.04087153881071265 elev_range=0.14360446570972882",
+        "hard_fires=I01",
+        "companion=n215-grind-mid60-pass-v0 mid_range_60=0.7066>=0.5"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.591285,
+        "f_elev_range": 0.521318,
+        "f_near_high": 0.542425,
+        "f_r20": 0.15933,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.159521,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_elev_abs",
+          "value": 0.591285,
+          "weight": 0.15,
+          "contribution": 0.088693
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.542425,
+          "weight": 0.12,
+          "contribution": 0.065091
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 0.521318,
+          "weight": 0.1,
+          "contribution": 0.052132
+        },
+        {
+          "feature": "f_r20",
+          "value": 0.15933,
+          "weight": 0.1,
+          "contribution": 0.015933
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.159521,
+          "weight": 0.08,
+          "contribution": 0.012762
+        }
+      ],
+      "hard_fires": {
+        "I01": true,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.706557,
+      "grind_mid60_fire": true,
+      "raw": {
+        "t0": 1584.72,
+        "dist_abs": 0.0457575374388063,
+        "r20": 0.02389951735767859,
+        "rsi_t0": 54.78562472168275,
+        "mid_range_60": 0.7065569972196478,
+        "twin": {
+          "i1": 305,
+          "i2": 412,
+          "peak1": 1652.25,
+          "peak2": 1629.71,
+          "trough": 1190.46,
+          "peak_hi": 1652.25,
+          "elev_abs": 0.04087153881071265,
+          "elev_range": 0.14360446570972882
+        },
+        "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
         "bars": 415,
@@ -2793,7 +2895,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.357709,
       "band": "WARN",
       "reasons": [
@@ -2864,11 +2966,11 @@
         "t0": 363.28,
         "dist_abs": 0.11571977995229059,
         "r20": -0.0027451411002525905,
-        "rsi_t0": 50.81608022821665,
+        "rsi_t0": 50.81608022821712,
         "mid_range_60": 0.7067844640773457,
         "twin": {
-          "i1": 332,
-          "i2": 414,
+          "i1": 329,
+          "i2": 411,
           "peak1": 376.12,
           "peak2": 380.87,
           "trough": 320.88,
@@ -2877,14 +2979,14 @@
           "elev_range": 0.19557482766288672
         },
         "failed_bo": {
-          "break_i": 406,
+          "break_i": 403,
           "level": 365.38,
           "spike": 370.08,
           "t0": 363.28
         },
         "death_cross": false,
         "lost_200": true,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -2957,7 +3059,7 @@
         "t0": 2824.15,
         "dist_abs": 0.15421566953870666,
         "r20": 0.011819458576362685,
-        "rsi_t0": 52.106097696742104,
+        "rsi_t0": 52.106097696742076,
         "mid_range_60": 0.6015636976851142,
         "twin": null,
         "failed_bo": {
@@ -2996,7 +3098,7 @@
         "f_near_high=0.424\u00d7w0.12\u21920.051",
         "twin_peak elev_abs=0.02044655271121289 elev_range=0.12505359439759903",
         "failed_breakout_structure",
-        "rsi_climax_fail rsi_t0=62.13423083963026",
+        "rsi_climax_fail rsi_t0=62.13423083977726",
         "hard_fires=I01,I05,I10"
       ],
       "cited_features": {
@@ -3068,7 +3170,7 @@
         "t0": 838.39,
         "dist_abs": 0.05760757160199632,
         "r20": 0.07568642545547855,
-        "rsi_t0": 62.13423083963026,
+        "rsi_t0": 62.13423083977726,
         "mid_range_60": 0.8147952164250185,
         "twin": {
           "i1": 367,
@@ -3386,7 +3488,7 @@
         "t0": 157.96,
         "dist_abs": 0.1901978878293858,
         "r20": -0.09509624197983502,
-        "rsi_t0": 39.790399061636364,
+        "rsi_t0": 39.79039906167474,
         "mid_range_60": 0.1,
         "twin": {
           "i1": 331,
@@ -3512,7 +3614,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.596491,
       "band": "SOFT_VETO",
       "reasons": [
@@ -3524,7 +3626,7 @@
         "f_near_high=0.473\u00d7w0.12\u21920.057",
         "twin_peak elev_abs=0.05271936809934788 elev_range=0.2121330215640427",
         "failed_breakout_structure",
-        "rsi_climax_fail rsi_t0=59.230398683176645",
+        "rsi_climax_fail rsi_t0=59.230398683176276",
         "hard_fires=I05,I10"
       ],
       "cited_features": {
@@ -3596,11 +3698,11 @@
         "t0": 880.27,
         "dist_abs": 0.05271936809934788,
         "r20": 0.12739497950819678,
-        "rsi_t0": 59.230398683176645,
+        "rsi_t0": 59.230398683176276,
         "mid_range_60": 0.7329517579721996,
         "twin": {
-          "i1": 346,
-          "i2": 415,
+          "i1": 343,
+          "i2": 412,
           "peak1": 913.26,
           "peak2": 929.26,
           "trough": 745.81,
@@ -3609,14 +3711,14 @@
           "elev_range": 0.2121330215640427
         },
         "failed_bo": {
-          "break_i": 415,
+          "break_i": 412,
           "level": 906.77,
           "spike": 929.26,
           "t0": 880.27
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -3863,7 +3965,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.608533,
       "band": "SOFT_VETO",
       "reasons": [
@@ -3874,7 +3976,7 @@
         "f_r20=0.997\u00d7w0.10\u21920.100",
         "f_rsi_level=0.755\u00d7w0.08\u21920.060",
         "twin_peak elev_abs=-0.0681207202637586 elev_range=-0.25310968714662657",
-        "rsi_climax_fail rsi_t0=72.65139704297737",
+        "rsi_climax_fail rsi_t0=72.65139704297762",
         "hard_fires=I10"
       ],
       "cited_features": {
@@ -3940,11 +4042,11 @@
         "t0": 210.58,
         "dist_abs": 0.05965883718853258,
         "r20": 0.149579648433235,
-        "rsi_t0": 72.65139704297737,
+        "rsi_t0": 72.65139704297762,
         "mid_range_60": 0.9254079254079257,
         "twin": {
-          "i1": 344,
-          "i2": 370,
+          "i1": 341,
+          "i2": 367,
           "peak1": 194.05,
           "peak2": 197.15,
           "trough": 176.36,
@@ -3955,7 +4057,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -4105,7 +4207,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.368549,
       "band": "WARN",
       "reasons": [
@@ -4168,11 +4270,11 @@
         "t0": 378.6,
         "dist_abs": 0.11459307764265668,
         "r20": 0.1988600379987333,
-        "rsi_t0": 56.95603472501083,
+        "rsi_t0": 56.956034725010646,
         "mid_range_60": 0.8055555555555559,
         "twin": {
-          "i1": 298,
-          "i2": 380,
+          "i1": 295,
+          "i2": 377,
           "peak1": 351.5,
           "peak2": 348.6,
           "trough": 314.5,
@@ -4183,7 +4285,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -4588,7 +4690,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.468002,
       "band": "WARN",
       "reasons": [
@@ -4658,11 +4760,11 @@
         "t0": 359.36,
         "dist_abs": 0.0,
         "r20": 0.07284451874850739,
-        "rsi_t0": 68.53975408003473,
+        "rsi_t0": 68.53975408003416,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 347,
-          "i2": 417,
+          "i1": 344,
+          "i2": 414,
           "peak1": 352.95,
           "peak2": 359.36,
           "trough": 295.17,
@@ -4673,7 +4775,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -4689,7 +4791,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.357179,
       "band": "WARN",
       "reasons": [
@@ -4698,7 +4800,7 @@
         "f_r20=1.000\u00d7w0.10\u21920.100",
         "f_near_high=0.523\u00d7w0.12\u21920.063",
         "f_rsi_level=0.556\u00d7w0.08\u21920.044",
-        "rsi_climax_fail rsi_t0=66.67945605817539",
+        "rsi_climax_fail rsi_t0=66.67945605817533",
         "hard_fires=I10"
       ],
       "cited_features": {
@@ -4752,13 +4854,13 @@
         "t0": 973.2,
         "dist_abs": 0.04774951076320935,
         "r20": 0.16690647482014387,
-        "rsi_t0": 66.67945605817539,
+        "rsi_t0": 66.67945605817533,
         "mid_range_60": 0.783879539415412,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -4844,7 +4946,7 @@
         "t0": 3382.93,
         "dist_abs": 0.055593553448145996,
         "r20": 0.1701550669143308,
-        "rsi_t0": 67.77456625654187,
+        "rsi_t0": 67.77456625654202,
         "mid_range_60": 1.0,
         "twin": {
           "i1": 350,
@@ -4932,7 +5034,7 @@
         "t0": 1158.37,
         "dist_abs": 0.15517744358708827,
         "r20": 0.027953535012911868,
-        "rsi_t0": 52.00815561697778,
+        "rsi_t0": 52.008155616977795,
         "mid_range_60": 0.6028514682933743,
         "twin": null,
         "failed_bo": {
@@ -4959,7 +5061,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.074951,
       "band": "PASS",
       "reasons": [
@@ -5001,11 +5103,11 @@
         "t0": 850.75,
         "dist_abs": 0.40154616694100925,
         "r20": 0.11242595813120282,
-        "rsi_t0": 46.00721551365588,
+        "rsi_t0": 46.00721551365774,
         "mid_range_60": 0.39386403643577633,
         "twin": {
-          "i1": 306,
-          "i2": 350,
+          "i1": 303,
+          "i2": 347,
           "peak1": 1395.59,
           "peak2": 1421.58,
           "trough": 1255.63,
@@ -5016,7 +5118,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -5112,7 +5214,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -5153,13 +5255,13 @@
         "t0": 370.93,
         "dist_abs": 0.2621685596642333,
         "r20": -0.19626876990747755,
-        "rsi_t0": 24.856495125969033,
+        "rsi_t0": 24.85649512596821,
         "mid_range_60": 0.06516477378514242,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -5269,7 +5371,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.046677,
       "band": "PASS",
       "reasons": [
@@ -5318,13 +5420,13 @@
         "t0": 196.96,
         "dist_abs": 0.22721387373955348,
         "r20": 0.019620023813221588,
-        "rsi_t0": 62.59892633984139,
+        "rsi_t0": 62.59892633984037,
         "mid_range_60": 0.7442455242966751,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -5433,7 +5535,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 421,
+      "bars_pre_buy": 418,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -5466,13 +5568,13 @@
         "t0": 719.39,
         "dist_abs": 0.20874854264282097,
         "r20": -0.04193746004687837,
-        "rsi_t0": 33.886847754133356,
+        "rsi_t0": 33.886847747525266,
         "mid_range_60": 0.025811447376911656,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 421,
+        "bars": 418,
         "lookback_used": 126
       }
     },
@@ -5566,7 +5668,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.390621,
       "band": "WARN",
       "reasons": [
@@ -5636,11 +5738,11 @@
         "t0": 880.95,
         "dist_abs": 0.02002336058735191,
         "r20": 0.03708281829419047,
-        "rsi_t0": 57.47279554421823,
+        "rsi_t0": 57.472795544218314,
         "mid_range_60": 0.842781028910822,
         "twin": {
-          "i1": 359,
-          "i2": 422,
+          "i1": 356,
+          "i2": 419,
           "peak1": 870.85,
           "peak2": 880.95,
           "trough": 784.46,
@@ -5651,7 +5753,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -5667,7 +5769,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 422,
+      "bars_pre_buy": 419,
       "risk_score": 0.127411,
       "band": "PASS",
       "reasons": [
@@ -5724,11 +5826,11 @@
         "t0": 517.06,
         "dist_abs": 0.1468642236045343,
         "r20": 0.07158252507668061,
-        "rsi_t0": 47.84167067572259,
+        "rsi_t0": 47.84167067572218,
         "mid_range_60": 0.5432251235003521,
         "twin": {
-          "i1": 377,
-          "i2": 416,
+          "i1": 374,
+          "i2": 413,
           "peak1": 546.15,
           "peak2": 552.35,
           "trough": 455.48,
@@ -5739,7 +5841,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 422,
+        "bars": 419,
         "lookback_used": 126
       }
     },
@@ -5969,7 +6071,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.165334,
       "band": "PASS",
       "reasons": [
@@ -6018,13 +6120,13 @@
         "t0": 265.78,
         "dist_abs": 0.18158583525789077,
         "r20": 0.18340086379625076,
-        "rsi_t0": 74.5004147759111,
+        "rsi_t0": 74.50041477591166,
         "mid_range_60": 0.7825723365111221,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -6040,7 +6142,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.619192,
       "band": "SOFT_VETO",
       "reasons": [
@@ -6051,7 +6153,7 @@
         "f_r20=1.000\u00d7w0.10\u21920.100",
         "f_rsi_level=0.807\u00d7w0.08\u21920.065",
         "twin_peak elev_abs=-0.17816683831101965 elev_range=-0.49454915451330034",
-        "rsi_climax_fail rsi_t0=74.21869367263139",
+        "rsi_climax_fail rsi_t0=74.21869367263146",
         "hard_fires=I10"
       ],
       "cited_features": {
@@ -6117,11 +6219,11 @@
         "t0": 674.96,
         "dist_abs": 0.05449247751659986,
         "r20": 0.2535007242877836,
-        "rsi_t0": 74.21869367263139,
+        "rsi_t0": 74.21869367263146,
         "mid_range_60": 0.9795309667232002,
         "twin": {
-          "i1": 330,
-          "i2": 407,
+          "i1": 327,
+          "i2": 404,
           "peak1": 572.89,
           "peak2": 564.46,
           "trough": 507.47,
@@ -6132,7 +6234,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -6249,7 +6351,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 424,
+      "bars_pre_buy": 421,
       "risk_score": 0.433747,
       "band": "WARN",
       "reasons": [
@@ -6258,7 +6360,7 @@
         "f_near_high=0.865\u00d7w0.12\u21920.104",
         "f_r20=1.000\u00d7w0.10\u21920.100",
         "f_rsi_level=1.000\u00d7w0.08\u21920.080",
-        "rsi_climax_fail rsi_t0=81.99897067475528",
+        "rsi_climax_fail rsi_t0=81.9989706747549",
         "hard_fires=I02,I10"
       ],
       "cited_features": {
@@ -6312,13 +6414,13 @@
         "t0": 910.43,
         "dist_abs": 0.013543822391730685,
         "r20": 0.3858436715122915,
-        "rsi_t0": 81.99897067475528,
+        "rsi_t0": 81.9989706747549,
         "mid_range_60": 0.9562906496957829,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 424,
+        "bars": 421,
         "lookback_used": 126
       }
     },
@@ -6489,7 +6591,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.143859,
       "band": "PASS",
       "reasons": [
@@ -6553,11 +6655,11 @@
         "t0": 524.46,
         "dist_abs": 0.13465441285660074,
         "r20": 0.03882264390127954,
-        "rsi_t0": 50.96584038396368,
+        "rsi_t0": 50.96584038396333,
         "mid_range_60": 0.6085038814396614,
         "twin": {
-          "i1": 377,
-          "i2": 416,
+          "i1": 374,
+          "i2": 413,
           "peak1": 546.15,
           "peak2": 552.35,
           "trough": 455.48,
@@ -6568,7 +6670,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -6718,7 +6820,7 @@
         "t0": 1927.15,
         "dist_abs": 0.14999051697901825,
         "r20": -0.013311829608581016,
-        "rsi_t0": 47.864820599914985,
+        "rsi_t0": 47.864820599914296,
         "mid_range_60": 0.5131919792765999,
         "twin": null,
         "failed_bo": {
@@ -7136,7 +7238,7 @@
         "f_near_high=0.433\u00d7w0.12\u21920.052",
         "f_rsi_level=0.564\u00d7w0.08\u21920.045",
         "failed_breakout_structure",
-        "rsi_climax_fail rsi_t0=66.93157577302807",
+        "rsi_climax_fail rsi_t0=66.93157575870826",
         "hard_fires=I05,I10"
       ],
       "cited_features": {
@@ -7196,7 +7298,7 @@
         "t0": 4716.0,
         "dist_abs": 0.05668302869555827,
         "r20": 0.1977112439079518,
-        "rsi_t0": 66.93157577302807,
+        "rsi_t0": 66.93157575870826,
         "mid_range_60": 0.7966896967348959,
         "twin": null,
         "failed_bo": {
@@ -7223,7 +7325,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 428,
+      "bars_pre_buy": 425,
       "risk_score": 0.535953,
       "band": "WARN",
       "reasons": [
@@ -7294,11 +7396,11 @@
         "t0": 1821.81,
         "dist_abs": 0.10334288161119808,
         "r20": 0.1437567097555923,
-        "rsi_t0": 53.79330843760578,
+        "rsi_t0": 53.793308437608715,
         "mid_range_60": 0.5977123807334176,
         "twin": {
-          "i1": 350,
-          "i2": 390,
+          "i1": 347,
+          "i2": 387,
           "peak1": 1635.3,
           "peak2": 1663.82,
           "trough": 1472.34,
@@ -7307,14 +7409,14 @@
           "elev_range": -0.2824074074074074
         },
         "failed_bo": {
-          "break_i": 416,
+          "break_i": 413,
           "level": 2001.79,
           "spike": 2031.78,
           "t0": 1821.81
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 428,
+        "bars": 425,
         "lookback_used": 126
       }
     },
@@ -7408,7 +7510,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 428,
+      "bars_pre_buy": 425,
       "risk_score": 0.233193,
       "band": "PASS",
       "reasons": [
@@ -7465,11 +7567,11 @@
         "t0": 461.46,
         "dist_abs": 0.0802989536621824,
         "r20": -0.04784896316929743,
-        "rsi_t0": 42.16768176102237,
+        "rsi_t0": 42.16768176102264,
         "mid_range_60": 0.4372119011035056,
         "twin": {
-          "i1": 347,
-          "i2": 415,
+          "i1": 344,
+          "i2": 412,
           "peak1": 494.75,
           "peak2": 501.75,
           "trough": 430.16,
@@ -7478,14 +7580,14 @@
           "elev_range": 0.5627880988964944
         },
         "failed_bo": {
-          "break_i": 414,
+          "break_i": 411,
           "level": 484.7,
           "spike": 491.25,
           "t0": 461.46
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 428,
+        "bars": 425,
         "lookback_used": 126
       }
     },
@@ -7501,7 +7603,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 431,
+      "bars_pre_buy": 428,
       "risk_score": 0.255639,
       "band": "PASS",
       "reasons": [
@@ -7565,11 +7667,11 @@
         "t0": 208.8,
         "dist_abs": 0.17924528301886788,
         "r20": -0.04483074107959739,
-        "rsi_t0": 31.646304251302197,
+        "rsi_t0": 31.646304251302453,
         "mid_range_60": 0.09523809523809545,
         "twin": {
-          "i1": 376,
-          "i2": 403,
+          "i1": 373,
+          "i2": 400,
           "peak1": 229.0,
           "peak2": 229.4,
           "trough": 204.0,
@@ -7578,14 +7680,14 @@
           "elev_range": 0.29898403483309133
         },
         "failed_bo": {
-          "break_i": 416,
+          "break_i": 413,
           "level": 241.6,
           "spike": 242.8,
           "t0": 208.8
         },
         "death_cross": false,
         "lost_200": true,
-        "bars": 431,
+        "bars": 428,
         "lookback_used": 126
       }
     },
@@ -7866,7 +7968,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 438,
+      "bars_pre_buy": 435,
       "risk_score": 0.505068,
       "band": "WARN",
       "reasons": [
@@ -7943,11 +8045,11 @@
         "t0": 884.45,
         "dist_abs": 0.04533434076312807,
         "r20": 0.025508725143486677,
-        "rsi_t0": 51.22467700549478,
+        "rsi_t0": 51.224677005494804,
         "mid_range_60": 0.6731263133317769,
         "twin": {
-          "i1": 359,
-          "i2": 435,
+          "i1": 356,
+          "i2": 432,
           "peak1": 870.85,
           "peak2": 887.95,
           "trough": 784.46,
@@ -7956,14 +8058,14 @@
           "elev_range": 0.014670746531416352
         },
         "failed_bo": {
-          "break_i": 425,
+          "break_i": 422,
           "level": 898.95,
           "spike": 926.45,
           "t0": 884.45
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 438,
+        "bars": 435,
         "lookback_used": 126
       }
     },
@@ -8175,7 +8277,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 438,
+      "bars_pre_buy": 435,
       "risk_score": 0.231841,
       "band": "PASS",
       "reasons": [
@@ -8246,11 +8348,11 @@
         "t0": 368.2,
         "dist_abs": 0.07908558851483169,
         "r20": 0.01354327240695885,
-        "rsi_t0": 54.77880005824158,
+        "rsi_t0": 54.77880005824172,
         "mid_range_60": 0.7460412908398473,
         "twin": {
-          "i1": 332,
-          "i2": 435,
+          "i1": 329,
+          "i2": 432,
           "peak1": 376.12,
           "peak2": 373.3,
           "trough": 320.88,
@@ -8261,7 +8363,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 438,
+        "bars": 435,
         "lookback_used": 126
       }
     },
@@ -8277,7 +8379,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 438,
+      "bars_pre_buy": 435,
       "risk_score": 0.076155,
       "band": "PASS",
       "reasons": [
@@ -8327,11 +8429,11 @@
         "t0": 333.56,
         "dist_abs": 0.07179430097951918,
         "r20": -0.07179430097951922,
-        "rsi_t0": 43.47816116225297,
+        "rsi_t0": 43.478161162252825,
         "mid_range_60": 0.5641891891891889,
         "twin": {
-          "i1": 347,
-          "i2": 417,
+          "i1": 344,
+          "i2": 414,
           "peak1": 352.95,
           "peak2": 359.36,
           "trough": 295.17,
@@ -8342,7 +8444,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 438,
+        "bars": 435,
         "lookback_used": 126
       }
     },
@@ -8523,7 +8625,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 441,
+      "bars_pre_buy": 438,
       "risk_score": 0.256378,
       "band": "PASS",
       "reasons": [
@@ -8587,11 +8689,11 @@
         "t0": 539.62,
         "dist_abs": 0.10964080056759126,
         "r20": 0.038609592732312015,
-        "rsi_t0": 54.88504602016285,
+        "rsi_t0": 54.88504602016274,
         "mid_range_60": 0.8391343372893189,
         "twin": {
-          "i1": 377,
-          "i2": 438,
+          "i1": 374,
+          "i2": 435,
           "peak1": 546.15,
           "peak2": 542.42,
           "trough": 455.48,
@@ -8602,7 +8704,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 441,
+        "bars": 438,
         "lookback_used": 126
       }
     },
@@ -8712,7 +8814,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 444,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -8746,11 +8848,11 @@
         "t0": 97.3,
         "dist_abs": 0.19573483220367008,
         "r20": -0.06800766283524917,
-        "rsi_t0": 38.4732331120201,
+        "rsi_t0": 38.473233112019955,
         "mid_range_60": 0.20125786163522022,
         "twin": {
-          "i1": 404,
-          "i2": 419,
+          "i1": 401,
+          "i2": 416,
           "peak1": 108.4,
           "peak2": 110.0,
           "trough": 97.7,
@@ -8761,7 +8863,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 447,
+        "bars": 444,
         "lookback_used": 126
       }
     },
@@ -8835,7 +8937,7 @@
         "t0": 2161.78,
         "dist_abs": 0.19568557853653448,
         "r20": -0.0408160548769394,
-        "rsi_t0": 36.90472564565726,
+        "rsi_t0": 36.90472564559734,
         "mid_range_60": 0.5130903759555977,
         "twin": {
           "i1": 393,
@@ -8973,7 +9075,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 453,
+      "bars_pre_buy": 450,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -9006,13 +9108,13 @@
         "t0": 1636.0,
         "dist_abs": 0.22972254003229886,
         "r20": -0.039720133593947216,
-        "rsi_t0": 45.35496043053917,
+        "rsi_t0": 45.354960434762745,
         "mid_range_60": 0.3846436713981021,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 453,
+        "bars": 450,
         "lookback_used": 126
       }
     },
@@ -9028,7 +9130,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 453,
+      "bars_pre_buy": 450,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -9070,11 +9172,11 @@
         "t0": 212.6,
         "dist_abs": 0.2870556673373575,
         "r20": -0.2503526093088858,
-        "rsi_t0": 30.588065625461226,
+        "rsi_t0": 30.58806562546124,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 405,
-          "i2": 436,
+          "i1": 402,
+          "i2": 433,
           "peak1": 290.8,
           "peak2": 294.8,
           "trough": 256.2,
@@ -9085,7 +9187,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 453,
+        "bars": 450,
         "lookback_used": 126
       }
     },
@@ -9164,7 +9266,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 453,
+      "bars_pre_buy": 450,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -9197,13 +9299,13 @@
         "t0": 317.8,
         "dist_abs": 0.3728663048840651,
         "r20": -0.07669959325973263,
-        "rsi_t0": 23.697149337064246,
+        "rsi_t0": 23.69714933706419,
         "mid_range_60": 0.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 453,
+        "bars": 450,
         "lookback_used": 126
       }
     },
@@ -9394,7 +9496,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 462,
+      "bars_pre_buy": 459,
       "risk_score": 0.028412,
       "band": "PASS",
       "reasons": [
@@ -9436,11 +9538,11 @@
         "t0": 88.2,
         "dist_abs": 0.1054766734279918,
         "r20": -0.05161290322580647,
-        "rsi_t0": 39.04409913716273,
+        "rsi_t0": 39.04409913716265,
         "mid_range_60": 0.018867924528302164,
         "twin": {
-          "i1": 384,
-          "i2": 406,
+          "i1": 381,
+          "i2": 403,
           "peak1": 95.98,
           "peak2": 94.9,
           "trough": 86.38,
@@ -9451,7 +9553,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 462,
+        "bars": 459,
         "lookback_used": 126
       }
     },
@@ -9678,7 +9780,7 @@
         "t0": 644.0,
         "dist_abs": 0.24756686022736565,
         "r20": -0.2122324159021407,
-        "rsi_t0": 11.001614829640118,
+        "rsi_t0": 11.001614829631691,
         "mid_range_60": 0.0,
         "twin": {
           "i1": 367,
@@ -9779,7 +9881,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 465,
+      "bars_pre_buy": 462,
       "risk_score": 0.150205,
       "band": "PASS",
       "reasons": [
@@ -9835,13 +9937,13 @@
         "t0": 278.18,
         "dist_abs": 0.05051539354222135,
         "r20": 0.0935608145294442,
-        "rsi_t0": 60.66847499473888,
+        "rsi_t0": 60.668474994738816,
         "mid_range_60": 0.616580310880829,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 465,
+        "bars": 462,
         "lookback_used": 126
       }
     },
@@ -9998,7 +10100,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 472,
+      "bars_pre_buy": 469,
       "risk_score": 0.130226,
       "band": "PASS",
       "reasons": [
@@ -10054,11 +10156,11 @@
         "t0": 1795.72,
         "dist_abs": 0.12815583003184952,
         "r20": -0.034408590586704424,
-        "rsi_t0": 44.62589041427373,
+        "rsi_t0": 44.62589041427372,
         "mid_range_60": 0.1876904139098324,
         "twin": {
-          "i1": 369,
-          "i2": 453,
+          "i1": 366,
+          "i2": 450,
           "peak1": 1901.07,
           "peak2": 1907.7,
           "trough": 1652.74,
@@ -10069,7 +10171,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 472,
+        "bars": 469,
         "lookback_used": 126
       }
     },
@@ -10127,7 +10229,7 @@
         "t0": 691.5,
         "dist_abs": 0.19206907429693068,
         "r20": -0.1383177570093458,
-        "rsi_t0": 37.300947523853985,
+        "rsi_t0": 37.30094752385254,
         "mid_range_60": 0.22417291991127472,
         "twin": {
           "i1": 367,
@@ -10227,7 +10329,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 477,
+      "bars_pre_buy": 474,
       "risk_score": 0.676255,
       "band": "SOFT_VETO",
       "reasons": [
@@ -10307,8 +10409,8 @@
         "rsi_t0": 64.04464237336455,
         "mid_range_60": 0.9690721649484539,
         "twin": {
-          "i1": 431,
-          "i2": 447,
+          "i1": 428,
+          "i2": 444,
           "peak1": 27.45,
           "peak2": 27.5,
           "trough": 24.6,
@@ -10317,14 +10419,14 @@
           "elev_range": -0.3048353188507359
         },
         "failed_bo": {
-          "break_i": 472,
+          "break_i": 469,
           "level": 32.0,
           "spike": 32.15,
           "t0": 31.85
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 477,
+        "bars": 474,
         "lookback_used": 126
       }
     },
@@ -10388,6 +10490,219 @@
         "death_cross": false,
         "lost_200": true,
         "bars": 473,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "JD.L",
+      "book": "N200",
+      "buy_ts": "2026-11-15T07:29:27.416225+00:00",
+      "buy_day": "2026-11-15",
+      "fair_cost": -0.149201,
+      "bucket": "deep_loser",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 489,
+      "risk_score": 0.54343,
+      "band": "WARN",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.5434 band=WARN",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_elev_abs=1.000\u00d7w0.15\u21920.150",
+        "f_elev_range=1.000\u00d7w0.10\u21920.100",
+        "f_near_high=0.711\u00d7w0.12\u21920.085",
+        "f_rsi_level=0.262\u00d7w0.08\u21920.021",
+        "twin_peak elev_abs=-0.010663254425250587 elev_range=-0.04187604690117254",
+        "failed_breakout_structure",
+        "hard_fires=I05"
+      ],
+      "cited_features": {
+        "f_elev_abs": 1.0,
+        "f_elev_range": 1.0,
+        "f_near_high": 0.711066,
+        "f_r20": 0.071088,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.262422,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 1.0,
+          "weight": 0.15,
+          "contribution": 0.15
+        },
+        {
+          "feature": "f_elev_range",
+          "value": 1.0,
+          "weight": 0.1,
+          "contribution": 0.1
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.711066,
+          "weight": 0.12,
+          "contribution": 0.085328
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.262422,
+          "weight": 0.08,
+          "contribution": 0.020994
+        },
+        {
+          "feature": "f_r20",
+          "value": 0.071088,
+          "weight": 0.1,
+          "contribution": 0.007109
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.88191,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 94.78,
+        "dist_abs": 0.028893442622950752,
+        "r20": 0.010663254425250512,
+        "rsi_t0": 57.87266510083636,
+        "mid_range_60": 0.8819095477386937,
+        "twin": {
+          "i1": 427,
+          "i2": 468,
+          "peak1": 93.46,
+          "peak2": 93.78,
+          "trough": 73.72,
+          "peak_hi": 93.78,
+          "elev_abs": -0.010663254425250587,
+          "elev_range": -0.04187604690117254
+        },
+        "failed_bo": {
+          "break_i": 479,
+          "level": 94.98,
+          "spike": 96.32,
+          "t0": 94.78
+        },
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 489,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "PFD.L",
+      "book": "N200",
+      "buy_ts": "2026-11-15T07:29:27.416225+00:00",
+      "buy_day": "2026-11-15",
+      "fair_cost": 0.006235,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 489,
+      "risk_score": 0.329991,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.3300 band=PASS",
+        "f_failed_bo=1.000\u00d7w0.18\u21920.180",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "f_elev_abs=0.333\u00d7w0.15\u21920.050",
+        "f_near_high=0.333\u00d7w0.12\u21920.040",
+        "twin_peak elev_abs=0.06666984142102005 elev_range=0.5857740585774057",
+        "failed_breakout_structure",
+        "hard_fires=I05,I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.333302,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.333302,
+        "f_r20": 0.0,
+        "f_failed_bo": 1.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_failed_bo",
+          "value": 1.0,
+          "weight": 0.18,
+          "contribution": 0.18
+        },
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        },
+        {
+          "feature": "f_elev_abs",
+          "value": 0.333302,
+          "weight": 0.15,
+          "contribution": 0.049995
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.333302,
+          "weight": 0.12,
+          "contribution": 0.039996
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": true,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.399142,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 195.99,
+        "dist_abs": 0.06666984142102005,
+        "r20": -0.02874275236632129,
+        "rsi_t0": 43.269112147387816,
+        "mid_range_60": 0.39914163090128785,
+        "twin": {
+          "i1": 389,
+          "i2": 482,
+          "peak1": 206.79,
+          "peak2": 209.99,
+          "trough": 186.09,
+          "peak_hi": 209.99,
+          "elev_abs": 0.06666984142102005,
+          "elev_range": 0.5857740585774057
+        },
+        "failed_bo": {
+          "break_i": 474,
+          "level": 202.59,
+          "spike": 202.79,
+          "t0": 195.99
+        },
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 489,
         "lookback_used": 126
       }
     },
@@ -10461,6 +10776,61 @@
         "death_cross": false,
         "lost_200": true,
         "bars": 489,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "DATA.L",
+      "book": "N200",
+      "buy_ts": "2026-11-25T10:27:37.796545+00:00",
+      "buy_day": "2026-11-25",
+      "fair_cost": 0.120932,
+      "bucket": "large_winner",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 497,
+      "risk_score": 0.0,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0000 band=PASS",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.123853,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 58.8,
+        "dist_abs": 0.4399466615868178,
+        "r20": -0.08125000000000004,
+        "rsi_t0": 37.10274629403383,
+        "mid_range_60": 0.1238532110091741,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 497,
         "lookback_used": 126
       }
     },
@@ -10605,7 +10975,7 @@
         "t0": 1005.2,
         "dist_abs": 0.042557244637482436,
         "r20": 0.02237591537835648,
-        "rsi_t0": 47.36381253399425,
+        "rsi_t0": 47.36381252909507,
         "mid_range_60": 0.6536661466458668,
         "twin": {
           "i1": 432,
@@ -10844,6 +11214,282 @@
       }
     },
     {
+      "ticker": "GFTU.L",
+      "book": "N200",
+      "buy_ts": "2026-12-02T11:31:15.689297+00:00",
+      "buy_day": "2026-12-02",
+      "fair_cost": -0.015225,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 502,
+      "risk_score": 0.085659,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0857 band=PASS",
+        "f_elev_abs=0.317\u00d7w0.15\u21920.048",
+        "f_near_high=0.317\u00d7w0.12\u21920.038",
+        "twin_peak elev_abs=0.06827446946317679 elev_range=0.32233114488713027",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.317255,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.317255,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_elev_abs",
+          "value": 0.317255,
+          "weight": 0.15,
+          "contribution": 0.047588
+        },
+        {
+          "feature": "f_near_high",
+          "value": 0.317255,
+          "weight": 0.12,
+          "contribution": 0.038071
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.443058,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 978.2,
+        "dist_abs": 0.06827446946317679,
+        "r20": -0.060507107184018416,
+        "rsi_t0": 39.896343598501474,
+        "mid_range_60": 0.4430577223088931,
+        "twin": {
+          "i1": 432,
+          "i2": 498,
+          "peak1": 1049.88,
+          "peak2": 1032.0,
+          "trough": 921.4,
+          "peak_hi": 1049.88,
+          "elev_abs": 0.06827446946317679,
+          "elev_range": 0.32233114488713027
+        },
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 502,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "VLX.L",
+      "book": "N200",
+      "buy_ts": "2026-12-02T11:31:15.689297+00:00",
+      "buy_day": "2026-12-02",
+      "fair_cost": -0.031259,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 502,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.17764,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 497.5,
+        "dist_abs": 0.28823840794311634,
+        "r20": -0.09377390797478968,
+        "rsi_t0": 44.316580601656455,
+        "mid_range_60": 0.17763990366953744,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 502,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "INCH.L",
+      "book": "N200",
+      "buy_ts": "2026-12-06T07:24:30.768489+00:00",
+      "buy_day": "2026-12-06",
+      "fair_cost": 0.01595,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 504,
+      "risk_score": 0.052699,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0527 band=PASS",
+        "f_r20=0.386\u00d7w0.10\u21920.039",
+        "f_rsi_level=0.176\u00d7w0.08\u21920.014",
+        "hard_fires=none"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.38602,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.176216,
+        "f_death_cross": 0.0,
+        "f_lost_200": 0.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_r20",
+          "value": 0.38602,
+          "weight": 0.1,
+          "contribution": 0.038602
+        },
+        {
+          "feature": "f_rsi_level",
+          "value": 0.176216,
+          "weight": 0.08,
+          "contribution": 0.014097
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": false,
+        "I10": false
+      },
+      "mid_range_60": 0.260417,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 676.0,
+        "dist_abs": 0.2101788781268621,
+        "r20": 0.05790297339593109,
+        "rsi_t0": 55.28649328112791,
+        "mid_range_60": 0.2604166666666667,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": false,
+        "bars": 504,
+        "lookback_used": 126
+      }
+    },
+    {
+      "ticker": "RNK.L",
+      "book": "N200",
+      "buy_ts": "2026-12-06T07:24:30.768489+00:00",
+      "buy_day": "2026-12-06",
+      "fair_cost": 0.002038,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 504,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.401674,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 79.6,
+        "dist_abs": 0.2852653317769598,
+        "r20": -0.14038876889848817,
+        "rsi_t0": 40.85940546365287,
+        "mid_range_60": 0.4016736401673637,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 504,
+        "lookback_used": 126
+      }
+    },
+    {
       "ticker": "AEP.L",
       "book": "N206",
       "buy_ts": "2026-08-09T05:44:10.639418+00:00",
@@ -10949,7 +11595,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.337947,
       "band": "PASS",
       "reasons": [
@@ -11013,11 +11659,11 @@
         "t0": 224.48,
         "dist_abs": 0.15802107947938945,
         "r20": 0.048530991639030185,
-        "rsi_t0": 70.84742151849844,
+        "rsi_t0": 70.84742151849827,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 362,
-          "i2": 422,
+          "i1": 359,
+          "i2": 419,
           "peak1": 220.68,
           "peak2": 224.48,
           "trough": 194.2,
@@ -11028,7 +11674,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -11288,7 +11934,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.485327,
       "band": "WARN",
       "reasons": [
@@ -11358,11 +12004,11 @@
         "t0": 502.79,
         "dist_abs": 0.0,
         "r20": 0.10793063176219131,
-        "rsi_t0": 66.26493957925987,
+        "rsi_t0": 66.26493957925953,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 306,
-          "i2": 359,
+          "i1": 303,
+          "i2": 356,
           "peak1": 414.83,
           "peak2": 416.83,
           "trough": 344.86,
@@ -11373,7 +12019,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -11459,7 +12105,7 @@
         "t0": 1042.68,
         "dist_abs": 0.0,
         "r20": 0.1866165926937522,
-        "rsi_t0": 79.47564945439197,
+        "rsi_t0": 79.47565780531328,
         "mid_range_60": 1.0,
         "twin": {
           "i1": 334,
@@ -11773,7 +12419,7 @@
         "t0": 161.6,
         "dist_abs": 0.17153696298574803,
         "r20": -0.05253283302063794,
-        "rsi_t0": 45.679618182827205,
+        "rsi_t0": 45.679618182842695,
         "mid_range_60": 0.2819999999999993,
         "twin": {
           "i1": 331,
@@ -11853,7 +12499,7 @@
         "t0": 122.16,
         "dist_abs": 0.2041693811074919,
         "r20": 0.18177420915159126,
-        "rsi_t0": 61.88003787760532,
+        "rsi_t0": 61.88003787712422,
         "mid_range_60": 0.46997221628553093,
         "twin": {
           "i1": 305,
@@ -11933,7 +12579,7 @@
         "t0": 4493.43,
         "dist_abs": 0.18715380913961963,
         "r20": -0.061402977405224934,
-        "rsi_t0": 44.26252954049369,
+        "rsi_t0": 44.26252935143517,
         "mid_range_60": 0.21305100546011502,
         "twin": {
           "i1": 341,
@@ -12055,7 +12701,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 420,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -12096,13 +12742,13 @@
         "t0": 3754.8,
         "dist_abs": 0.2591730312781771,
         "r20": -0.23936934181179514,
-        "rsi_t0": 28.79054386238292,
+        "rsi_t0": 28.790543862383046,
         "mid_range_60": 0.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 423,
+        "bars": 420,
         "lookback_used": 126
       }
     },
@@ -12272,7 +12918,7 @@
         "t0": 3276.95,
         "dist_abs": 0.08517979827306567,
         "r20": 0.07865727010293,
-        "rsi_t0": 54.306167780990016,
+        "rsi_t0": 54.306167780990044,
         "mid_range_60": 0.759865643354412,
         "twin": {
           "i1": 320,
@@ -12497,7 +13143,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 428,
+      "bars_pre_buy": 425,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -12538,13 +13184,13 @@
         "t0": 3788.79,
         "dist_abs": 0.25246675966135207,
         "r20": -0.09976334510271678,
-        "rsi_t0": 35.61040286660487,
+        "rsi_t0": 35.610402866604986,
         "mid_range_60": 0.05604284544508936,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 428,
+        "bars": 425,
         "lookback_used": 126
       }
     },
@@ -13551,7 +14197,7 @@
         "t0": 2117.49,
         "dist_abs": 0.07186657608100114,
         "r20": 0.03418315018314999,
-        "rsi_t0": 54.95119067706602,
+        "rsi_t0": 54.95119067706581,
         "mid_range_60": 0.5089841878294199,
         "twin": {
           "i1": 353,
@@ -13731,7 +14377,7 @@
         "t0": 2191.47,
         "dist_abs": 0.03943982993271824,
         "r20": 0.04182572771917159,
-        "rsi_t0": 56.51783133091728,
+        "rsi_t0": 56.51783133091715,
         "mid_range_60": 0.7305342597029226,
         "twin": {
           "i1": 454,
@@ -14176,7 +14822,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.04376,
       "band": "PASS",
       "reasons": [
@@ -14232,11 +14878,11 @@
         "t0": 113.21,
         "dist_abs": 0.13626306553749906,
         "r20": 0.031526195899772125,
-        "rsi_t0": 57.888271498412124,
+        "rsi_t0": 57.888271498412266,
         "mid_range_60": 0.477272727272727,
         "twin": {
-          "i1": 348,
-          "i2": 362,
+          "i1": 346,
+          "i2": 360,
           "peak1": 125.63,
           "peak2": 123.47,
           "trough": 111.55,
@@ -14247,7 +14893,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -14351,7 +14997,7 @@
         "t0": 44.28,
         "dist_abs": 0.4706515242080096,
         "r20": -0.08285004142502073,
-        "rsi_t0": 49.85307277440035,
+        "rsi_t0": 49.853072774400374,
         "mid_range_60": 0.30729701952723554,
         "twin": null,
         "failed_bo": null,
@@ -14572,7 +15218,7 @@
         "f_r20": 0.384635,
         "f_failed_bo": 0.0,
         "f_rsi_fail": 0.0,
-        "f_rsi_level": 0.322223,
+        "f_rsi_level": 0.322221,
         "f_death_cross": 0.0,
         "f_lost_200": 0.0
       },
@@ -14591,7 +15237,7 @@
         },
         {
           "feature": "f_rsi_level",
-          "value": 0.322223,
+          "value": 0.322221,
           "weight": 0.08,
           "contribution": 0.025778
         }
@@ -14610,7 +15256,7 @@
         "t0": 138.96,
         "dist_abs": 0.05243777702011591,
         "r20": 0.057695235195615924,
-        "rsi_t0": 59.66668415019015,
+        "rsi_t0": 59.66663901211063,
         "mid_range_60": 0.7856681730148487,
         "twin": null,
         "failed_bo": null,
@@ -14859,7 +15505,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -14892,13 +15538,13 @@
         "t0": 34.88,
         "dist_abs": 0.17697026899480886,
         "r20": -0.027870680044593032,
-        "rsi_t0": 46.73154373702951,
+        "rsi_t0": 46.73154373703065,
         "mid_range_60": 0.22997946611909667,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -14979,7 +15625,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.674463,
       "band": "SOFT_VETO",
       "reasons": [
@@ -15056,11 +15702,11 @@
         "t0": 117.25,
         "dist_abs": 0.010715491056361763,
         "r20": 0.18446307707849274,
-        "rsi_t0": 63.99558707294019,
+        "rsi_t0": 63.99558707294243,
         "mid_range_60": 0.9516742770167429,
         "twin": {
-          "i1": 293,
-          "i2": 379,
+          "i1": 291,
+          "i2": 377,
           "peak1": 109.03,
           "peak2": 108.53,
           "trough": 90.3,
@@ -15069,14 +15715,14 @@
           "elev_range": -0.29128277817150955
         },
         "failed_bo": {
-          "break_i": 396,
+          "break_i": 394,
           "level": 118.05,
           "spike": 118.52,
           "t0": 117.25
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -15140,7 +15786,7 @@
         "t0": 289.74,
         "dist_abs": 0.47996051332675216,
         "r20": 0.0865929120570037,
-        "rsi_t0": 52.69985479766185,
+        "rsi_t0": 52.69985481693134,
         "mid_range_60": 0.2428721587176455,
         "twin": null,
         "failed_bo": null,
@@ -15831,7 +16477,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.04244,
       "band": "PASS",
       "reasons": [
@@ -15879,13 +16525,13 @@
         "t0": 124.37,
         "dist_abs": 0.2547785966804481,
         "r20": 0.06353685650761087,
-        "rsi_t0": 50.03084340297356,
+        "rsi_t0": 50.030843402973005,
         "mid_range_60": 0.3353760445682454,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -16203,7 +16849,7 @@
         "t0": 91.46,
         "dist_abs": 0.09175769612711032,
         "r20": -0.01305708427754404,
-        "rsi_t0": 52.60855907753355,
+        "rsi_t0": 52.60855908458859,
         "mid_range_60": 0.5324947589098528,
         "twin": null,
         "failed_bo": null,
@@ -16225,7 +16871,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.067205,
       "band": "PASS",
       "reasons": [
@@ -16274,11 +16920,11 @@
         "t0": 72.46,
         "dist_abs": 0.14602239245727758,
         "r20": 0.021858694119306188,
-        "rsi_t0": 48.37974584571295,
+        "rsi_t0": 48.37974584571193,
         "mid_range_60": 0.3645833333333327,
         "twin": {
-          "i1": 341,
-          "i2": 388,
+          "i1": 339,
+          "i2": 386,
           "peak1": 77.49,
           "peak2": 76.2,
           "trough": 68.61,
@@ -16289,7 +16935,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -16368,7 +17014,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 406,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -16403,19 +17049,19 @@
         "I08": true,
         "I10": false
       },
-      "mid_range_60": 0.024105,
+      "mid_range_60": 0.02424,
       "grind_mid60_fire": false,
       "raw": {
-        "t0": 319.53,
-        "dist_abs": 0.2053864518054313,
-        "r20": -0.06975457800809348,
-        "rsi_t0": 32.45592623240387,
-        "mid_range_60": 0.024104927330733352,
+        "t0": 319.29,
+        "dist_abs": 0.20537069759338986,
+        "r20": -0.06972204416992023,
+        "rsi_t0": 32.464743579362036,
+        "mid_range_60": 0.024240274328958394,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 408,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -16431,7 +17077,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 406,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -16464,13 +17110,13 @@
         "t0": 33.03,
         "dist_abs": 0.22062293534686175,
         "r20": -0.03786775415088839,
-        "rsi_t0": 38.731517619923814,
+        "rsi_t0": 38.73151761992438,
         "mid_range_60": 0.0640640640640641,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -16714,7 +17360,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 406,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -16747,13 +17393,13 @@
         "t0": 194.17,
         "dist_abs": 0.28865035169988273,
         "r20": -0.016761191006684273,
-        "rsi_t0": 46.187519305817766,
+        "rsi_t0": 46.187519305816295,
         "mid_range_60": 0.33714596949891057,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -17106,7 +17752,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 423,
+      "bars_pre_buy": 421,
       "risk_score": 0.413661,
       "band": "WARN",
       "reasons": [
@@ -17176,11 +17822,11 @@
         "t0": 125.12,
         "dist_abs": 0.04539559014267177,
         "r20": 0.10520272060772018,
-        "rsi_t0": 64.96679554872935,
+        "rsi_t0": 64.96679554872938,
         "mid_range_60": 0.9785353535353539,
         "twin": {
-          "i1": 362,
-          "i2": 420,
+          "i1": 360,
+          "i2": 418,
           "peak1": 123.47,
           "peak2": 125.63,
           "trough": 101.87,
@@ -17191,7 +17837,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 423,
+        "bars": 421,
         "lookback_used": 126
       }
     },
@@ -17357,7 +18003,7 @@
         "t0": 231.19,
         "dist_abs": 0.0,
         "r20": 0.12929855412270408,
-        "rsi_t0": 76.99948118376724,
+        "rsi_t0": 76.99948118376739,
         "mid_range_60": 1.0,
         "twin": {
           "i1": 324,
@@ -17724,7 +18370,7 @@
         "t0": 467.06,
         "dist_abs": 0.37356992448933063,
         "r20": 0.07634871983960556,
-        "rsi_t0": 48.283365194603064,
+        "rsi_t0": 48.283364863300974,
         "mid_range_60": 0.10630173907463258,
         "twin": {
           "i1": 404,
@@ -17859,7 +18505,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 445,
       "risk_score": 0.620967,
       "band": "SOFT_VETO",
       "reasons": [
@@ -17940,8 +18586,8 @@
         "rsi_t0": 50.287858877547784,
         "mid_range_60": 0.7572209211553471,
         "twin": {
-          "i1": 377,
-          "i2": 412,
+          "i1": 375,
+          "i2": 410,
           "peak1": 118.35,
           "peak2": 118.9,
           "trough": 101.87,
@@ -17950,14 +18596,14 @@
           "elev_range": -0.3140775435857401
         },
         "failed_bo": {
-          "break_i": 434,
+          "break_i": 432,
           "level": 134.01,
           "spike": 135.3,
           "t0": 130.97
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 447,
+        "bars": 445,
         "lookback_used": 126
       }
     },
@@ -17973,7 +18619,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 445,
       "risk_score": 0.176378,
       "band": "PASS",
       "reasons": [
@@ -18029,11 +18675,11 @@
         "t0": 33.47,
         "dist_abs": 0.210240679565833,
         "r20": -0.05291454442558019,
-        "rsi_t0": 40.442667723196244,
+        "rsi_t0": 40.44266772319626,
         "mid_range_60": 0.3938931297709923,
         "twin": {
-          "i1": 399,
-          "i2": 426,
+          "i1": 397,
+          "i2": 424,
           "peak1": 35.07,
           "peak2": 35.34,
           "trough": 30.89,
@@ -18044,7 +18690,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 447,
+        "bars": 445,
         "lookback_used": 126
       }
     },
@@ -18060,22 +18706,22 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 451,
-      "risk_score": 0.02123,
+      "bars_pre_buy": 449,
+      "risk_score": 0.02125,
       "band": "PASS",
       "reasons": [
-        "recipe=n215-soft-score-recipe-v0 risk_score=0.0212 band=PASS",
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0213 band=PASS",
         "f_elev_abs=0.071\u00d7w0.15\u21920.011",
         "f_elev_range=0.094\u00d7w0.10\u21920.009",
         "f_r20=0.011\u00d7w0.10\u21920.001",
-        "twin_peak elev_abs=0.09286982326912378 elev_range=0.2717897022332508",
+        "twin_peak elev_abs=0.09286168858718705 elev_range=0.27176781002638506",
         "hard_fires=none"
       ],
       "cited_features": {
-        "f_elev_abs": 0.071302,
-        "f_elev_range": 0.094034,
+        "f_elev_abs": 0.071383,
+        "f_elev_range": 0.094107,
         "f_near_high": 0.0,
-        "f_r20": 0.011313,
+        "f_r20": 0.011322,
         "f_failed_bo": 0.0,
         "f_rsi_fail": 0.0,
         "f_rsi_level": 0.0,
@@ -18085,21 +18731,21 @@
       "feature_contributions": [
         {
           "feature": "f_elev_abs",
-          "value": 0.071302,
+          "value": 0.071383,
           "weight": 0.15,
-          "contribution": 0.010695
+          "contribution": 0.010707
         },
         {
           "feature": "f_elev_range",
-          "value": 0.094034,
+          "value": 0.094107,
           "weight": 0.1,
-          "contribution": 0.009403
+          "contribution": 0.009411
         },
         {
           "feature": "f_r20",
-          "value": 0.011313,
+          "value": 0.011322,
           "weight": 0.1,
-          "contribution": 0.001131
+          "contribution": 0.001132
         }
       ],
       "hard_fires": {
@@ -18110,28 +18756,28 @@
         "I08": false,
         "I10": false
       },
-      "mid_range_60": 0.415053,
+      "mid_range_60": 0.415164,
       "grind_mid60_fire": false,
       "raw": {
-        "t0": 342.36,
-        "dist_abs": 0.14861235452103846,
-        "r20": 0.0016969980689334196,
-        "rsi_t0": 48.59369392567041,
-        "mid_range_60": 0.41505340453938583,
+        "t0": 342.1,
+        "dist_abs": 0.148602573355566,
+        "r20": 0.0016982899976576427,
+        "rsi_t0": 48.59614161764132,
+        "mid_range_60": 0.4151636606546429,
         "twin": {
-          "i1": 400,
-          "i2": 414,
-          "peak1": 370.68,
-          "peak2": 377.41,
-          "trough": 317.49,
-          "peak_hi": 377.41,
-          "elev_abs": 0.09286982326912378,
-          "elev_range": 0.2717897022332508
+          "i1": 398,
+          "i2": 412,
+          "peak1": 370.4,
+          "peak2": 377.12,
+          "trough": 317.24,
+          "peak_hi": 377.12,
+          "elev_abs": 0.09286168858718705,
+          "elev_range": 0.27176781002638506
         },
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 451,
+        "bars": 449,
         "lookback_used": 126
       }
     },
@@ -18180,7 +18826,7 @@
         "t0": 275.84,
         "dist_abs": 0.3544884395768979,
         "r20": -0.1987684085165713,
-        "rsi_t0": 29.959625017520565,
+        "rsi_t0": 29.959625015442256,
         "mid_range_60": 0.10789143243504262,
         "twin": null,
         "failed_bo": null,
@@ -18332,47 +18978,47 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 462,
-      "risk_score": 0.090618,
+      "bars_pre_buy": 460,
+      "risk_score": 0.090627,
       "band": "PASS",
       "reasons": [
         "recipe=n215-soft-score-recipe-v0 risk_score=0.0906 band=PASS",
         "f_elev_abs=0.318\u00d7w0.15\u21920.048",
         "f_r20=0.259\u00d7w0.10\u21920.026",
         "f_rsi_level=0.213\u00d7w0.08\u21920.017",
-        "twin_peak elev_abs=0.06822818685249463 elev_range=0.304265626846272",
+        "twin_peak elev_abs=0.06822761985574888 elev_range=0.3042450041385837",
         "hard_fires=none",
         "companion=n215-grind-mid60-pass-v0 mid_range_60=0.5703>=0.5"
       ],
       "cited_features": {
-        "f_elev_abs": 0.317718,
+        "f_elev_abs": 0.317724,
         "f_elev_range": 0.0,
         "f_near_high": 0.0,
-        "f_r20": 0.259183,
+        "f_r20": 0.259185,
         "f_failed_bo": 0.0,
         "f_rsi_fail": 0.0,
-        "f_rsi_level": 0.213026,
+        "f_rsi_level": 0.213121,
         "f_death_cross": 0.0,
         "f_lost_200": 0.0
       },
       "feature_contributions": [
         {
           "feature": "f_elev_abs",
-          "value": 0.317718,
+          "value": 0.317724,
           "weight": 0.15,
-          "contribution": 0.047658
+          "contribution": 0.047659
         },
         {
           "feature": "f_r20",
-          "value": 0.259183,
+          "value": 0.259185,
           "weight": 0.1,
           "contribution": 0.025918
         },
         {
           "feature": "f_rsi_level",
-          "value": 0.213026,
+          "value": 0.213121,
           "weight": 0.08,
-          "contribution": 0.017042
+          "contribution": 0.01705
         }
       ],
       "hard_fires": {
@@ -18383,28 +19029,28 @@
         "I08": false,
         "I10": false
       },
-      "mid_range_60": 0.57026,
+      "mid_range_60": 0.570307,
       "grind_mid60_fire": true,
       "raw": {
-        "t0": 351.66,
-        "dist_abs": 0.12548492987168006,
-        "r20": 0.03887740029542108,
-        "rsi_t0": 56.390787302770015,
-        "mid_range_60": 0.5702603471295061,
+        "t0": 351.39,
+        "dist_abs": 0.12548219307632966,
+        "r20": 0.038877719962157054,
+        "rsi_t0": 56.393635887766806,
+        "mid_range_60": 0.5703072812291246,
         "twin": {
-          "i1": 400,
-          "i2": 414,
-          "peak1": 370.68,
-          "peak2": 377.41,
-          "trough": 317.49,
-          "peak_hi": 377.41,
-          "elev_abs": 0.06822818685249463,
-          "elev_range": 0.304265626846272
+          "i1": 398,
+          "i2": 412,
+          "peak1": 370.4,
+          "peak2": 377.12,
+          "trough": 317.24,
+          "peak_hi": 377.12,
+          "elev_abs": 0.06822761985574888,
+          "elev_range": 0.3042450041385837
         },
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 462,
+        "bars": 460,
         "lookback_used": 126
       }
     },
@@ -19382,7 +20028,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 476,
+      "bars_pre_buy": 474,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -19421,7 +20067,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 476,
+        "bars": 474,
         "lookback_used": 126
       }
     },
@@ -19784,7 +20430,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 482,
+      "bars_pre_buy": 480,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -19826,11 +20472,11 @@
         "t0": 608.45,
         "dist_abs": 0.3461182994454713,
         "r20": -0.22886328783442955,
-        "rsi_t0": 32.14580004665295,
+        "rsi_t0": 32.145800046652326,
         "mid_range_60": 0.049220272904483414,
         "twin": {
-          "i1": 384,
-          "i2": 423,
+          "i1": 382,
+          "i2": 421,
           "peak1": 867.97,
           "peak2": 862.08,
           "trough": 672.12,
@@ -19841,7 +20487,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 482,
+        "bars": 480,
         "lookback_used": 126
       }
     },
@@ -21072,7 +21718,7 @@
         "t0": 129.49,
         "dist_abs": 0.30857539513028615,
         "r20": -0.09453884343752172,
-        "rsi_t0": 37.94769131246999,
+        "rsi_t0": 37.94790769889931,
         "mid_range_60": 0.0,
         "twin": {
           "i1": 286,
@@ -21191,7 +21837,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 405,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -21233,11 +21879,11 @@
         "t0": 4.59,
         "dist_abs": 0.2702702702702703,
         "r20": -0.14684014869888473,
-        "rsi_t0": 37.54363373226473,
+        "rsi_t0": 37.5436337322636,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 362,
-          "i2": 385,
+          "i1": 359,
+          "i2": 382,
           "peak1": 5.57,
           "peak2": 5.56,
           "trough": 4.6,
@@ -21248,7 +21894,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 408,
+        "bars": 405,
         "lookback_used": 126
       }
     },
@@ -21361,7 +22007,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 405,
       "risk_score": 0.129909,
       "band": "PASS",
       "reasons": [
@@ -21425,11 +22071,11 @@
         "t0": 2.66,
         "dist_abs": 0.08904109589041088,
         "r20": 0.09465020576131677,
-        "rsi_t0": 63.95756100707364,
+        "rsi_t0": 63.957561007075064,
         "mid_range_60": 0.6575342465753424,
         "twin": {
-          "i1": 313,
-          "i2": 377,
+          "i1": 310,
+          "i2": 374,
           "peak1": 2.92,
           "peak2": 2.91,
           "trough": 2.13,
@@ -21440,7 +22086,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 405,
         "lookback_used": 126
       }
     },
@@ -21456,7 +22102,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 405,
       "risk_score": 0.188638,
       "band": "PASS",
       "reasons": [
@@ -21512,13 +22158,13 @@
         "t0": 45.52,
         "dist_abs": 0.0,
         "r20": 0.044995408631772316,
-        "rsi_t0": 64.49040838944246,
+        "rsi_t0": 64.49040838944052,
         "mid_range_60": 1.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 405,
         "lookback_used": 126
       }
     },
@@ -22170,7 +22816,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 428,
+      "bars_pre_buy": 425,
       "risk_score": 0.47375,
       "band": "WARN",
       "reasons": [
@@ -22240,11 +22886,11 @@
         "t0": 11.76,
         "dist_abs": 0.05617977528089896,
         "r20": 0.14619883040935666,
-        "rsi_t0": 77.63736866527614,
+        "rsi_t0": 77.63736866527611,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 312,
-          "i2": 427,
+          "i1": 309,
+          "i2": 424,
           "peak1": 11.68,
           "peak2": 11.76,
           "trough": 9.89,
@@ -22255,7 +22901,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 428,
+        "bars": 425,
         "lookback_used": 126
       }
     },
@@ -22271,7 +22917,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 428,
+      "bars_pre_buy": 425,
       "risk_score": 0.289169,
       "band": "PASS",
       "reasons": [
@@ -22327,11 +22973,11 @@
         "t0": 167.59,
         "dist_abs": 0.12375823486353649,
         "r20": 0.058752921852296414,
-        "rsi_t0": 48.151274485207495,
+        "rsi_t0": 48.1512744852075,
         "mid_range_60": 0.3410356347438754,
         "twin": {
-          "i1": 311,
-          "i2": 405,
+          "i1": 308,
+          "i2": 402,
           "peak1": 162.88,
           "peak2": 162.74,
           "trough": 142.02,
@@ -22342,7 +22988,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 428,
+        "bars": 425,
         "lookback_used": 126
       }
     },
@@ -22956,7 +23602,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 443,
+      "bars_pre_buy": 440,
       "risk_score": 0.581993,
       "band": "SOFT_VETO",
       "reasons": [
@@ -23033,11 +23679,11 @@
         "t0": 1.59,
         "dist_abs": 0.04790419161676638,
         "r20": 0.18656716417910446,
-        "rsi_t0": 62.067899351730986,
+        "rsi_t0": 62.067899351731,
         "mid_range_60": 0.8805970149253733,
         "twin": {
-          "i1": 346,
-          "i2": 442,
+          "i1": 343,
+          "i2": 439,
           "peak1": 1.62,
           "peak2": 1.59,
           "trough": 1.0,
@@ -23046,14 +23692,14 @@
           "elev_range": 0.04477611940298512
         },
         "failed_bo": {
-          "break_i": 432,
+          "break_i": 429,
           "level": 1.59,
           "spike": 1.62,
           "t0": 1.59
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 443,
+        "bars": 440,
         "lookback_used": 126
       }
     },
@@ -23069,7 +23715,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 443,
+      "bars_pre_buy": 440,
       "risk_score": 0.59654,
       "band": "SOFT_VETO",
       "reasons": [
@@ -23146,11 +23792,11 @@
         "t0": 5.11,
         "dist_abs": 0.011605415860734934,
         "r20": 0.04498977505112478,
-        "rsi_t0": 61.427560496921146,
+        "rsi_t0": 61.42756049692113,
         "mid_range_60": 0.9574468085106386,
         "twin": {
-          "i1": 340,
-          "i2": 411,
+          "i1": 337,
+          "i2": 408,
           "peak1": 4.6,
           "peak2": 4.59,
           "trough": 3.76,
@@ -23159,14 +23805,14 @@
           "elev_range": -0.36170212765957493
         },
         "failed_bo": {
-          "break_i": 437,
+          "break_i": 434,
           "level": 5.13,
           "spike": 5.17,
           "t0": 5.11
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 443,
+        "bars": 440,
         "lookback_used": 126
       }
     },
@@ -23182,7 +23828,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 443,
+      "bars_pre_buy": 440,
       "risk_score": 0.438864,
       "band": "WARN",
       "reasons": [
@@ -23246,11 +23892,11 @@
         "t0": 19.54,
         "dist_abs": 0.14298245614035093,
         "r20": -0.0928505106778087,
-        "rsi_t0": 41.90683513230031,
+        "rsi_t0": 41.9068351323003,
         "mid_range_60": 0.1990171990171987,
         "twin": {
-          "i1": 343,
-          "i2": 442,
+          "i1": 340,
+          "i2": 439,
           "peak1": 19.9,
           "peak2": 19.54,
           "trough": 17.8,
@@ -23259,14 +23905,14 @@
           "elev_range": 0.07199999999999988
         },
         "failed_bo": {
-          "break_i": 428,
+          "break_i": 425,
           "level": 21.99,
           "spike": 22.08,
           "t0": 19.54
         },
         "death_cross": false,
         "lost_200": true,
-        "bars": 443,
+        "bars": 440,
         "lookback_used": 126
       }
     },
@@ -23414,7 +24060,7 @@
         "f_r20": 1.0,
         "f_failed_bo": 1.0,
         "f_rsi_fail": 0.0,
-        "f_rsi_level": 0.438623,
+        "f_rsi_level": 0.438624,
         "f_death_cross": 0.0,
         "f_lost_200": 0.0
       },
@@ -23439,7 +24085,7 @@
         },
         {
           "feature": "f_rsi_level",
-          "value": 0.438623,
+          "value": 0.438624,
           "weight": 0.08,
           "contribution": 0.03509
         }
@@ -23458,7 +24104,7 @@
         "t0": 178.0,
         "dist_abs": 0.0386173372940859,
         "r20": 0.16851572244469226,
-        "rsi_t0": 63.15870150474165,
+        "rsi_t0": 63.15870974742932,
         "mid_range_60": 0.8747152619589976,
         "twin": null,
         "failed_bo": {
@@ -23485,7 +24131,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 451,
+      "bars_pre_buy": 448,
       "risk_score": 0.258864,
       "band": "PASS",
       "reasons": [
@@ -23544,8 +24190,8 @@
         "rsi_t0": 45.265494821428945,
         "mid_range_60": 0.1990171990171987,
         "twin": {
-          "i1": 343,
-          "i2": 450,
+          "i1": 340,
+          "i2": 447,
           "peak1": 19.9,
           "peak2": 19.54,
           "trough": 17.8,
@@ -23556,7 +24202,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 451,
+        "bars": 448,
         "lookback_used": 126
       }
     },
@@ -23572,7 +24218,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 453,
+      "bars_pre_buy": 450,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -23612,7 +24258,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 453,
+        "bars": 450,
         "lookback_used": 126
       }
     },
@@ -23704,7 +24350,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 460,
+      "bars_pre_buy": 457,
       "risk_score": 0.085229,
       "band": "PASS",
       "reasons": [
@@ -23753,11 +24399,11 @@
         "t0": 18.74,
         "dist_abs": 0.17807017543859657,
         "r20": -0.014203051025776126,
-        "rsi_t0": 38.02475805493398,
+        "rsi_t0": 38.02475805493397,
         "mid_range_60": 0.002457002457001968,
         "twin": {
-          "i1": 343,
-          "i2": 451,
+          "i1": 340,
+          "i2": 448,
           "peak1": 19.9,
           "peak2": 19.62,
           "trough": 17.8,
@@ -23768,7 +24414,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 460,
+        "bars": 457,
         "lookback_used": 126
       }
     },
@@ -23985,7 +24631,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 473,
+      "bars_pre_buy": 470,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -24018,13 +24664,13 @@
         "t0": 18.57,
         "dist_abs": 0.1855263157894737,
         "r20": -0.034823284823284784,
-        "rsi_t0": 41.89865159857594,
+        "rsi_t0": 41.89865159857593,
         "mid_range_60": 0.045146726862302325,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 473,
+        "bars": 470,
         "lookback_used": 126
       }
     },
@@ -24095,7 +24741,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 476,
+      "bars_pre_buy": 473,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -24128,13 +24774,13 @@
         "t0": 2.63,
         "dist_abs": 0.1516129032258065,
         "r20": -0.014981273408239737,
-        "rsi_t0": 48.92699691728203,
+        "rsi_t0": 48.92699691728206,
         "mid_range_60": 0.42682926829268286,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 476,
+        "bars": 473,
         "lookback_used": 126
       }
     },
@@ -24150,7 +24796,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 478,
+      "bars_pre_buy": 475,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -24197,7 +24843,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 478,
+        "bars": 475,
         "lookback_used": 126
       }
     },
@@ -24268,7 +24914,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 483,
+      "bars_pre_buy": 480,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -24315,7 +24961,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 483,
+        "bars": 480,
         "lookback_used": 126
       }
     },
@@ -24576,7 +25222,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 495,
+      "bars_pre_buy": 492,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -24621,8 +25267,8 @@
         "rsi_t0": 35.62502035659584,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 385,
-          "i2": 490,
+          "i1": 382,
+          "i2": 487,
           "peak1": 21.17,
           "peak2": 20.78,
           "trough": 17.37,
@@ -24633,7 +25279,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 495,
+        "bars": 492,
         "lookback_used": 126
       }
     },
@@ -24722,7 +25368,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 497,
+      "bars_pre_buy": 494,
       "risk_score": 0.12,
       "band": "PASS",
       "reasons": [
@@ -24774,8 +25420,8 @@
         "rsi_t0": 33.91166188626589,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 455,
-          "i2": 490,
+          "i1": 452,
+          "i2": 487,
           "peak1": 13.95,
           "peak2": 14.0,
           "trough": 11.31,
@@ -24786,7 +25432,7 @@
         "failed_bo": null,
         "death_cross": true,
         "lost_200": true,
-        "bars": 497,
+        "bars": 494,
         "lookback_used": 126
       }
     },
@@ -24940,7 +25586,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 502,
+      "bars_pre_buy": 499,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -24985,8 +25631,8 @@
         "rsi_t0": 40.06004371548691,
         "mid_range_60": 0.156441717791411,
         "twin": {
-          "i1": 385,
-          "i2": 490,
+          "i1": 382,
+          "i2": 487,
           "peak1": 21.17,
           "peak2": 20.78,
           "trough": 17.37,
@@ -24997,7 +25643,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 502,
+        "bars": 499,
         "lookback_used": 126
       }
     },
@@ -25301,7 +25947,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 435,
+      "bars_pre_buy": 432,
       "risk_score": 0.445738,
       "band": "WARN",
       "reasons": [
@@ -25371,11 +26017,11 @@
         "t0": 39.92,
         "dist_abs": 0.0,
         "r20": 0.037961518460738475,
-        "rsi_t0": 68.91145936093847,
+        "rsi_t0": 68.91145936093844,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 335,
-          "i2": 434,
+          "i1": 332,
+          "i2": 431,
           "peak1": 39.87,
           "peak2": 39.92,
           "trough": 32.96,
@@ -25386,7 +26032,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 435,
+        "bars": 432,
         "lookback_used": 126
       }
     },
@@ -25559,7 +26205,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 425,
+      "bars_pre_buy": 422,
       "risk_score": 0.291521,
       "band": "PASS",
       "reasons": [
@@ -25615,13 +26261,13 @@
         "t0": 820.0,
         "dist_abs": 0.0,
         "r20": 0.17985611510791366,
-        "rsi_t0": 76.82034939154629,
+        "rsi_t0": 76.82034939154471,
         "mid_range_60": 1.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 425,
+        "bars": 422,
         "lookback_used": 126
       }
     },
@@ -25637,7 +26283,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 432,
+      "bars_pre_buy": 429,
       "risk_score": 0.034851,
       "band": "PASS",
       "reasons": [
@@ -25678,13 +26324,13 @@
         "t0": 28.15,
         "dist_abs": 0.07095709570957102,
         "r20": -0.0694214876033058,
-        "rsi_t0": 40.02990802262391,
+        "rsi_t0": 40.02990802262418,
         "mid_range_60": 0.10416666666666657,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 432,
+        "bars": 429,
         "lookback_used": 126
       }
     },
@@ -25885,7 +26531,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 434,
+      "bars_pre_buy": 431,
       "risk_score": 0.079019,
       "band": "PASS",
       "reasons": [
@@ -25941,13 +26587,13 @@
         "t0": 2.44,
         "dist_abs": 0.0505836575875486,
         "r20": 0.029535864978902815,
-        "rsi_t0": 50.01063484131968,
+        "rsi_t0": 50.010634841319906,
         "mid_range_60": 0.5937500000000001,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 434,
+        "bars": 431,
         "lookback_used": 126
       }
     },
@@ -26257,7 +26903,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 450,
+      "bars_pre_buy": 447,
       "risk_score": 0.188,
       "band": "PASS",
       "reasons": [
@@ -26307,18 +26953,18 @@
         "t0": 816.0,
         "dist_abs": 0.09333333333333334,
         "r20": -0.0248565965583174,
-        "rsi_t0": 40.52327475600621,
+        "rsi_t0": 40.523274756006046,
         "mid_range_60": 0.6508728179551122,
         "twin": null,
         "failed_bo": {
-          "break_i": 434,
+          "break_i": 431,
           "level": 845.4,
           "spike": 846.0,
           "t0": 816.0
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 450,
+        "bars": 447,
         "lookback_used": 126
       }
     },
@@ -26762,7 +27408,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 418,
+      "bars_pre_buy": 415,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -26795,13 +27441,13 @@
         "t0": 152.0,
         "dist_abs": 0.23212932558726948,
         "r20": -0.06748466257668717,
-        "rsi_t0": 40.73289665867536,
+        "rsi_t0": 40.73289665867539,
         "mid_range_60": 0.047619047619047616,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 418,
+        "bars": 415,
         "lookback_used": 126
       }
     },
@@ -26817,7 +27463,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 444,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -26850,13 +27496,13 @@
         "t0": 141.0,
         "dist_abs": 0.25769939457752034,
         "r20": -0.09615384615384615,
-        "rsi_t0": 31.553251940188858,
+        "rsi_t0": 31.553251940188915,
         "mid_range_60": 0.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 447,
+        "bars": 444,
         "lookback_used": 126
       }
     },
@@ -26950,7 +27596,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 451,
+      "bars_pre_buy": 448,
       "risk_score": 0.259749,
       "band": "PASS",
       "reasons": [
@@ -27006,11 +27652,11 @@
         "t0": 256.99,
         "dist_abs": 0.09187603802254496,
         "r20": -0.044611323841034944,
-        "rsi_t0": 45.53725457660218,
+        "rsi_t0": 45.53725457660205,
         "mid_range_60": 0.48,
         "twin": {
-          "i1": 370,
-          "i2": 450,
+          "i1": 367,
+          "i2": 447,
           "peak1": 256.49,
           "peak2": 256.99,
           "trough": 220.99,
@@ -27021,7 +27667,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 451,
+        "bars": 448,
         "lookback_used": 126
       }
     },
@@ -27319,7 +27965,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -27353,11 +27999,11 @@
         "t0": 191.0,
         "dist_abs": 0.4419610249218453,
         "r20": -0.18695726204665408,
-        "rsi_t0": 30.17459584844913,
+        "rsi_t0": 30.174595848448973,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 287,
-          "i2": 339,
+          "i1": 284,
+          "i2": 336,
           "peak1": 299.67,
           "peak2": 300.44,
           "trough": 246.49,
@@ -27368,7 +28014,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27384,7 +28030,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.431388,
       "band": "WARN",
       "reasons": [
@@ -27454,11 +28100,11 @@
         "t0": 90.51,
         "dist_abs": 0.027088036117381448,
         "r20": 0.10647921760391199,
-        "rsi_t0": 58.59019494367862,
+        "rsi_t0": 58.59019494367924,
         "mid_range_60": 0.8585064570466032,
         "twin": {
-          "i1": 319,
-          "i2": 380,
+          "i1": 316,
+          "i2": 377,
           "peak1": 83.37,
           "peak2": 83.7,
           "trough": 75.22,
@@ -27469,7 +28115,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27485,7 +28131,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.096411,
       "band": "PASS",
       "reasons": [
@@ -27541,13 +28187,13 @@
         "t0": 39.01,
         "dist_abs": 0.0980346820809249,
         "r20": 0.10322398190045234,
-        "rsi_t0": 59.46356026459725,
+        "rsi_t0": 59.463560264597646,
         "mid_range_60": 0.5198187995469985,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27563,7 +28209,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -27596,13 +28242,13 @@
         "t0": 31.56,
         "dist_abs": 0.38849060259639606,
         "r20": -0.15996805962203886,
-        "rsi_t0": 36.135927708860265,
+        "rsi_t0": 36.13592770886013,
         "mid_range_60": 0.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27618,7 +28264,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.219623,
       "band": "PASS",
       "reasons": [
@@ -27681,11 +28327,11 @@
         "t0": 93.51,
         "dist_abs": 0.1629218512219138,
         "r20": 0.0713794683776352,
-        "rsi_t0": 55.10874876380067,
+        "rsi_t0": 55.1087487637986,
         "mid_range_60": 0.47365648050579595,
         "twin": {
-          "i1": 297,
-          "i2": 402,
+          "i1": 294,
+          "i2": 399,
           "peak1": 96.81,
           "peak2": 95.73,
           "trough": 84.52,
@@ -27696,7 +28342,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27712,7 +28358,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.138449,
       "band": "PASS",
       "reasons": [
@@ -27768,13 +28414,13 @@
         "t0": 86.38,
         "dist_abs": 0.08037900564249985,
         "r20": 0.11963707064160722,
-        "rsi_t0": 63.17960167753879,
+        "rsi_t0": 63.17960167753818,
         "mid_range_60": 0.594739667203435,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -27884,7 +28530,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 442,
+      "bars_pre_buy": 439,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -27925,13 +28571,13 @@
         "t0": 79.45,
         "dist_abs": 0.14597441685477802,
         "r20": -0.142749244712991,
-        "rsi_t0": 23.86033987037837,
+        "rsi_t0": 23.86033987037841,
         "mid_range_60": 0.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 442,
+        "bars": 439,
         "lookback_used": 126
       }
     },
@@ -28520,7 +29166,7 @@
         "t0": 251.62,
         "dist_abs": 0.25813014122711325,
         "r20": -0.055303172517364385,
-        "rsi_t0": 45.9073300317326,
+        "rsi_t0": 45.90733003173245,
         "mid_range_60": 0.1852414922231318,
         "twin": {
           "i1": 337,
@@ -28654,7 +29300,7 @@
         "t0": 289.74,
         "dist_abs": 0.47996051332675216,
         "r20": 0.0865929120570037,
-        "rsi_t0": 52.69985479766185,
+        "rsi_t0": 52.69985481693134,
         "mid_range_60": 0.2428721587176455,
         "twin": null,
         "failed_bo": null,
@@ -28676,7 +29322,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.22704,
       "band": "PASS",
       "reasons": [
@@ -28740,11 +29386,11 @@
         "t0": 645.5,
         "dist_abs": 0.12345025189771998,
         "r20": 0.13818701179623716,
-        "rsi_t0": 56.821916506000704,
+        "rsi_t0": 56.82191650600032,
         "mid_range_60": 0.745030000722909,
         "twin": {
-          "i1": 346,
-          "i2": 400,
+          "i1": 344,
+          "i2": 398,
           "peak1": 677.46,
           "peak2": 680.77,
           "trough": 542.44,
@@ -28755,7 +29401,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -28819,7 +29465,7 @@
         "t0": 392.32,
         "dist_abs": 0.17867984173173954,
         "r20": 0.03934087477150494,
-        "rsi_t0": 51.88529019337086,
+        "rsi_t0": 51.88529019417054,
         "mid_range_60": 0.38059284116331094,
         "twin": null,
         "failed_bo": null,
@@ -28934,7 +29580,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.0381,
       "band": "PASS",
       "reasons": [
@@ -28983,11 +29629,11 @@
         "t0": 84.14,
         "dist_abs": 0.21701098083007625,
         "r20": 0.05359378913097923,
-        "rsi_t0": 50.88913106103676,
+        "rsi_t0": 50.88913106102678,
         "mid_range_60": 0.3736642537056188,
         "twin": {
-          "i1": 304,
-          "i2": 340,
+          "i1": 302,
+          "i2": 338,
           "peak1": 106.9,
           "peak2": 104.79,
           "trough": 96.19,
@@ -28998,7 +29644,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -29202,7 +29848,7 @@
         "t0": 675.21,
         "dist_abs": 0.15520606561068984,
         "r20": 0.11310583580613254,
-        "rsi_t0": 61.98869627451773,
+        "rsi_t0": 61.988696274517736,
         "mid_range_60": 0.4629561821066765,
         "twin": null,
         "failed_bo": null,
@@ -29287,7 +29933,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 406,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -29322,19 +29968,19 @@
         "I08": true,
         "I10": false
       },
-      "mid_range_60": 0.024105,
+      "mid_range_60": 0.02424,
       "grind_mid60_fire": false,
       "raw": {
-        "t0": 319.53,
-        "dist_abs": 0.2053864518054313,
-        "r20": -0.06975457800809348,
-        "rsi_t0": 32.45592623240387,
-        "mid_range_60": 0.024104927330733352,
+        "t0": 319.29,
+        "dist_abs": 0.20537069759338986,
+        "r20": -0.06972204416992023,
+        "rsi_t0": 32.464743579362036,
+        "mid_range_60": 0.024240274328958394,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 408,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -29350,7 +29996,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 406,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -29383,13 +30029,13 @@
         "t0": 70.09,
         "dist_abs": 0.3497541515910567,
         "r20": -0.01142454160789852,
-        "rsi_t0": 38.26213002496316,
+        "rsi_t0": 38.262130024963206,
         "mid_range_60": 0.09573241061130368,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -29468,7 +30114,7 @@
         "t0": 261.95,
         "dist_abs": 0.2064525901242049,
         "r20": 0.09823075633070588,
-        "rsi_t0": 50.99029918310028,
+        "rsi_t0": 50.99029918310037,
         "mid_range_60": 0.30604607648228255,
         "twin": {
           "i1": 382,
@@ -29593,7 +30239,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 445,
       "risk_score": 0.18,
       "band": "PASS",
       "reasons": [
@@ -29639,14 +30285,14 @@
         "mid_range_60": 0.27693324520819623,
         "twin": null,
         "failed_bo": {
-          "break_i": 435,
+          "break_i": 433,
           "level": 82.64,
           "spike": 82.73,
           "t0": 71.79
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 447,
+        "bars": 445,
         "lookback_used": 126
       }
     },
@@ -29812,7 +30458,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 476,
+      "bars_pre_buy": 474,
       "risk_score": 0.31,
       "band": "PASS",
       "reasons": [
@@ -29871,8 +30517,8 @@
         "rsi_t0": 34.99333258410333,
         "mid_range_60": 0.3468316620439512,
         "twin": {
-          "i1": 381,
-          "i2": 419,
+          "i1": 379,
+          "i2": 417,
           "peak1": 599.74,
           "peak2": 598.65,
           "trough": 538.6,
@@ -29883,7 +30529,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 476,
+        "bars": 474,
         "lookback_used": 126
       }
     },
@@ -29954,7 +30600,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 482,
+      "bars_pre_buy": 480,
       "risk_score": 0.219573,
       "band": "PASS",
       "reasons": [
@@ -30013,8 +30659,8 @@
         "rsi_t0": 36.73995754156141,
         "mid_range_60": 0.2855131213996158,
         "twin": {
-          "i1": 368,
-          "i2": 479,
+          "i1": 366,
+          "i2": 477,
           "peak1": 634.2,
           "peak2": 630.0,
           "trough": 538.6,
@@ -30025,7 +30671,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 482,
+        "bars": 480,
         "lookback_used": 126
       }
     },
@@ -30114,7 +30760,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 492,
+      "bars_pre_buy": 490,
       "risk_score": 0.158452,
       "band": "PASS",
       "reasons": [
@@ -30173,8 +30819,8 @@
         "rsi_t0": 30.269221495464777,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 381,
-          "i2": 419,
+          "i1": 379,
+          "i2": 417,
           "peak1": 599.74,
           "peak2": 598.65,
           "trough": 538.6,
@@ -30185,7 +30831,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 492,
+        "bars": 490,
         "lookback_used": 126
       }
     },
@@ -30201,7 +30847,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 496,
+      "bars_pre_buy": 494,
       "risk_score": 0.208137,
       "band": "PASS",
       "reasons": [
@@ -30267,8 +30913,8 @@
         "rsi_t0": 50.34127437173744,
         "mid_range_60": 0.31427912341407155,
         "twin": {
-          "i1": 486,
-          "i2": 495,
+          "i1": 484,
+          "i2": 493,
           "peak1": 641.69,
           "peak2": 628.96,
           "trough": 560.84,
@@ -30279,7 +30925,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 496,
+        "bars": 494,
         "lookback_used": 126
       }
     },
@@ -30365,7 +31011,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 501,
+      "bars_pre_buy": 499,
       "risk_score": 0.250104,
       "band": "PASS",
       "reasons": [
@@ -30431,8 +31077,8 @@
         "rsi_t0": 48.76542945156687,
         "mid_range_60": 0.2992387543252596,
         "twin": {
-          "i1": 486,
-          "i2": 497,
+          "i1": 484,
+          "i2": 495,
           "peak1": 641.69,
           "peak2": 647.97,
           "trough": 560.84,
@@ -30443,7 +31089,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 501,
+        "bars": 499,
         "lookback_used": 126
       }
     },
@@ -30908,7 +31554,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 407,
+      "bars_pre_buy": 404,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -30941,13 +31587,13 @@
         "t0": 27.26,
         "dist_abs": 0.23726916620033575,
         "r20": -0.06387362637362637,
-        "rsi_t0": 39.56773555918765,
+        "rsi_t0": 39.56773555918567,
         "mid_range_60": 0.0694444444444446,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 407,
+        "bars": 404,
         "lookback_used": 126
       }
     },
@@ -31126,7 +31772,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 408,
+      "bars_pre_buy": 405,
       "risk_score": 0.005239,
       "band": "PASS",
       "reasons": [
@@ -31168,11 +31814,11 @@
         "t0": 1026.0,
         "dist_abs": 0.22270371829449379,
         "r20": 0.007858546168958647,
-        "rsi_t0": 44.054566039789925,
+        "rsi_t0": 44.05456603979177,
         "mid_range_60": 0.3375796178343949,
         "twin": {
-          "i1": 339,
-          "i2": 374,
+          "i1": 336,
+          "i2": 371,
           "peak1": 1143.96,
           "peak2": 1130.0,
           "trough": 973.0,
@@ -31183,7 +31829,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 408,
+        "bars": 405,
         "lookback_used": 126
       }
     },
@@ -31655,7 +32301,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 409,
+      "bars_pre_buy": 406,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -31697,13 +32343,13 @@
         "t0": 412.9,
         "dist_abs": 0.1536853324588014,
         "r20": -0.015474856338968501,
-        "rsi_t0": 43.400142512224484,
+        "rsi_t0": 43.400142512224555,
         "mid_range_60": 0.5967950096795008,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 409,
+        "bars": 406,
         "lookback_used": 126
       }
     },
@@ -31817,7 +32463,7 @@
         "t0": 770.81,
         "dist_abs": 0.2121809875205691,
         "r20": -0.20569444158199546,
-        "rsi_t0": 31.668084114583834,
+        "rsi_t0": 31.668084114277846,
         "mid_range_60": 0.11606914757728004,
         "twin": null,
         "failed_bo": null,
@@ -32489,7 +33135,7 @@
         "t0": 751.81,
         "dist_abs": 0.231600249384205,
         "r20": -0.09940224487595684,
-        "rsi_t0": 33.60168942668625,
+        "rsi_t0": 33.601689426679144,
         "mid_range_60": 0.0,
         "twin": {
           "i1": 410,
@@ -32593,7 +33239,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 491,
+      "bars_pre_buy": 488,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -32626,13 +33272,13 @@
         "t0": 746.0,
         "dist_abs": 0.3398230088495575,
         "r20": -0.09903381642512077,
-        "rsi_t0": 39.60045770317786,
+        "rsi_t0": 39.600457703177874,
         "mid_range_60": 0.2014388489208633,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 491,
+        "bars": 488,
         "lookback_used": 126
       }
     },
@@ -33077,7 +33723,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 411,
+      "bars_pre_buy": 408,
       "risk_score": 0.411618,
       "band": "WARN",
       "reasons": [
@@ -33147,11 +33793,11 @@
         "t0": 37.33,
         "dist_abs": 0.06370704790569348,
         "r20": 0.10150486869282971,
-        "rsi_t0": 68.89855087958036,
+        "rsi_t0": 68.89855087958028,
         "mid_range_60": 0.9864559819413088,
         "twin": {
-          "i1": 384,
-          "i2": 410,
+          "i1": 381,
+          "i2": 407,
           "peak1": 37.21,
           "peak2": 37.33,
           "trough": 32.96,
@@ -33162,7 +33808,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 411,
+        "bars": 408,
         "lookback_used": 126
       }
     },
@@ -33178,7 +33824,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 395,
+      "bars_pre_buy": 392,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -33219,13 +33865,13 @@
         "t0": 8.0,
         "dist_abs": 0.20556107249255215,
         "r20": -0.07192575406032475,
-        "rsi_t0": 44.37832196699949,
+        "rsi_t0": 44.37832196700009,
         "mid_range_60": 0.18577075098814216,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 395,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33241,7 +33887,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 395,
+      "bars_pre_buy": 392,
       "risk_score": 0.450915,
       "band": "WARN",
       "reasons": [
@@ -33311,11 +33957,11 @@
         "t0": 140.93,
         "dist_abs": 0.059902608231605564,
         "r20": 0.14623830825538842,
-        "rsi_t0": 70.73962926227995,
+        "rsi_t0": 70.73962926227966,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 362,
-          "i2": 394,
+          "i1": 359,
+          "i2": 391,
           "peak1": 140.06,
           "peak2": 140.93,
           "trough": 116.83,
@@ -33326,7 +33972,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 395,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33342,7 +33988,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 395,
+      "bars_pre_buy": 392,
       "risk_score": 0.025696,
       "band": "PASS",
       "reasons": [
@@ -33390,13 +34036,13 @@
         "t0": 9.31,
         "dist_abs": 0.17901234567901228,
         "r20": 0.01526717557251911,
-        "rsi_t0": 55.81928566612228,
+        "rsi_t0": 55.81928566612178,
         "mid_range_60": 0.34516129032258075,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 395,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33412,7 +34058,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 395,
+      "bars_pre_buy": 392,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -33445,13 +34091,13 @@
         "t0": 21.89,
         "dist_abs": 0.23887343532684285,
         "r20": -0.005452067242162739,
-        "rsi_t0": 49.572845106655365,
+        "rsi_t0": 49.572845106654974,
         "mid_range_60": 0.2844827586206899,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 395,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33547,7 +34193,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 397,
+      "bars_pre_buy": 392,
       "risk_score": 0.030868,
       "band": "PASS",
       "reasons": [
@@ -33595,13 +34241,13 @@
         "t0": 23.18,
         "dist_abs": 0.15862068965517245,
         "r20": 0.0069504778453519656,
-        "rsi_t0": 59.83770257392838,
+        "rsi_t0": 59.837702573923195,
         "mid_range_60": 0.4697286012526097,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 397,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33848,7 +34494,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 395,
+      "bars_pre_buy": 392,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -33881,13 +34527,13 @@
         "t0": 338.4,
         "dist_abs": 0.44433497536945815,
         "r20": -0.07893304300489934,
-        "rsi_t0": 47.86063729125552,
+        "rsi_t0": 47.86063729123691,
         "mid_range_60": 0.27257799671592764,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 395,
+        "bars": 392,
         "lookback_used": 126
       }
     },
@@ -33903,7 +34549,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 400,
+      "bars_pre_buy": 397,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -33937,11 +34583,11 @@
         "t0": 11.52,
         "dist_abs": 0.36388735505245723,
         "r20": -0.044776119402985204,
-        "rsi_t0": 33.182246648046686,
+        "rsi_t0": 33.18224664803661,
         "mid_range_60": 0.010822510822510593,
         "twin": {
-          "i1": 297,
-          "i2": 328,
+          "i1": 294,
+          "i2": 325,
           "peak1": 17.96,
           "peak2": 18.11,
           "trough": 15.15,
@@ -33952,7 +34598,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 400,
+        "bars": 397,
         "lookback_used": 126
       }
     },
@@ -34148,7 +34794,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 415,
+      "bars_pre_buy": 412,
       "risk_score": 0.221387,
       "band": "PASS",
       "reasons": [
@@ -34219,11 +34865,11 @@
         "t0": 32.82,
         "dist_abs": 0.08959778085991671,
         "r20": 0.02211149174711924,
-        "rsi_t0": 59.68378395659012,
+        "rsi_t0": 59.6837839565895,
         "mid_range_60": 0.9121621621621627,
         "twin": {
-          "i1": 346,
-          "i2": 402,
+          "i1": 343,
+          "i2": 399,
           "peak1": 33.63,
           "peak2": 33.08,
           "trough": 30.12,
@@ -34234,7 +34880,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 415,
+        "bars": 412,
         "lookback_used": 126
       }
     },
@@ -34313,7 +34959,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 447,
+      "bars_pre_buy": 444,
       "risk_score": 0.289525,
       "band": "PASS",
       "reasons": [
@@ -34378,11 +35024,11 @@
         "t0": 9.71,
         "dist_abs": 0.14373897707231031,
         "r20": -0.020181634712411634,
-        "rsi_t0": 51.494974016679095,
+        "rsi_t0": 51.49497401667907,
         "mid_range_60": 0.6911764705882356,
         "twin": {
-          "i1": 362,
-          "i2": 432,
+          "i1": 359,
+          "i2": 429,
           "peak1": 10.28,
           "peak2": 10.13,
           "trough": 8.24,
@@ -34391,14 +35037,14 @@
           "elev_range": 0.18387096774193504
         },
         "failed_bo": {
-          "break_i": 431,
+          "break_i": 428,
           "level": 9.92,
           "spike": 10.05,
           "t0": 9.71
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 447,
+        "bars": 444,
         "lookback_used": 126
       }
     },
@@ -34414,7 +35060,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 454,
+      "bars_pre_buy": 451,
       "risk_score": 0.043482,
       "band": "PASS",
       "reasons": [
@@ -34463,11 +35109,11 @@
         "t0": 10.52,
         "dist_abs": 0.41910546659304254,
         "r20": -0.0232126276694522,
-        "rsi_t0": 50.31440551722359,
+        "rsi_t0": 50.31440551722339,
         "mid_range_60": 0.2037914691943127,
         "twin": {
-          "i1": 410,
-          "i2": 431,
+          "i1": 407,
+          "i2": 428,
           "peak1": 11.9,
           "peak2": 11.73,
           "trough": 10.58,
@@ -34478,7 +35124,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 454,
+        "bars": 451,
         "lookback_used": 126
       }
     },
@@ -34494,7 +35140,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 463,
+      "bars_pre_buy": 460,
       "risk_score": 0.260905,
       "band": "PASS",
       "reasons": [
@@ -34561,8 +35207,8 @@
         "rsi_t0": 44.175824418410365,
         "mid_range_60": 0.3884297520661151,
         "twin": {
-          "i1": 362,
-          "i2": 456,
+          "i1": 359,
+          "i2": 453,
           "peak1": 10.28,
           "peak2": 10.34,
           "trough": 8.24,
@@ -34571,14 +35217,14 @@
           "elev_range": 0.23870967741935495
         },
         "failed_bo": {
-          "break_i": 455,
+          "break_i": 452,
           "level": 10.13,
           "spike": 10.22,
           "t0": 9.6
         },
         "death_cross": false,
         "lost_200": false,
-        "bars": 463,
+        "bars": 460,
         "lookback_used": 126
       }
     },
@@ -34594,7 +35240,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 468,
+      "bars_pre_buy": 465,
       "risk_score": 0.442985,
       "band": "WARN",
       "reasons": [
@@ -34667,8 +35313,8 @@
         "rsi_t0": 67.98360582265084,
         "mid_range_60": 1.0,
         "twin": {
-          "i1": 362,
-          "i2": 456,
+          "i1": 359,
+          "i2": 453,
           "peak1": 10.28,
           "peak2": 10.34,
           "trough": 8.24,
@@ -34679,7 +35325,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 468,
+        "bars": 465,
         "lookback_used": 126
       }
     },
@@ -34695,7 +35341,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 469,
+      "bars_pre_buy": 466,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -34729,11 +35375,11 @@
         "t0": 27.24,
         "dist_abs": 0.2935684647302905,
         "r20": -0.1406940063091483,
-        "rsi_t0": 30.75777071760318,
+        "rsi_t0": 30.757770717603165,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 372,
-          "i2": 453,
+          "i1": 369,
+          "i2": 450,
           "peak1": 33.07,
           "peak2": 32.94,
           "trough": 27.0,
@@ -34744,7 +35390,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 469,
+        "bars": 466,
         "lookback_used": 126
       }
     },
@@ -34760,7 +35406,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -34794,11 +35440,11 @@
         "t0": 107.24,
         "dist_abs": 0.34014275166133406,
         "r20": -0.039154197652540135,
-        "rsi_t0": 39.36026019577685,
+        "rsi_t0": 39.36026019577315,
         "mid_range_60": 0.06987744571059987,
         "twin": {
-          "i1": 294,
-          "i2": 358,
+          "i1": 292,
+          "i2": 356,
           "peak1": 147.66,
           "peak2": 150.5,
           "trough": 106.6,
@@ -34809,7 +35455,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -34825,7 +35471,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.0381,
       "band": "PASS",
       "reasons": [
@@ -34874,11 +35520,11 @@
         "t0": 84.14,
         "dist_abs": 0.21701098083007625,
         "r20": 0.05359378913097923,
-        "rsi_t0": 50.88913106103676,
+        "rsi_t0": 50.88913106102678,
         "mid_range_60": 0.3736642537056188,
         "twin": {
-          "i1": 304,
-          "i2": 340,
+          "i1": 302,
+          "i2": 338,
           "peak1": 106.9,
           "peak2": 104.79,
           "trough": 96.19,
@@ -34889,7 +35535,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -34905,7 +35551,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 403,
+      "bars_pre_buy": 401,
       "risk_score": 0.197112,
       "band": "PASS",
       "reasons": [
@@ -34969,11 +35615,11 @@
         "t0": 9.12,
         "dist_abs": 0.4564958283671038,
         "r20": 0.04948216340621392,
-        "rsi_t0": 57.765219612499465,
+        "rsi_t0": 57.76521961249039,
         "mid_range_60": 0.635761589403973,
         "twin": {
-          "i1": 353,
-          "i2": 371,
+          "i1": 351,
+          "i2": 369,
           "peak1": 9.67,
           "peak2": 9.51,
           "trough": 8.47,
@@ -34984,7 +35630,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 403,
+        "bars": 401,
         "lookback_used": 126
       }
     },
@@ -35055,7 +35701,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 404,
+      "bars_pre_buy": 402,
       "risk_score": 0.068589,
       "band": "PASS",
       "reasons": [
@@ -35111,11 +35757,11 @@
         "t0": 11.31,
         "dist_abs": 0.3799342105263157,
         "r20": 0.07000946073793757,
-        "rsi_t0": 50.07334841141837,
+        "rsi_t0": 50.0733484114169,
         "mid_range_60": 0.31060606060606066,
         "twin": {
-          "i1": 322,
-          "i2": 370,
+          "i1": 320,
+          "i2": 368,
           "peak1": 13.02,
           "peak2": 13.13,
           "trough": 11.41,
@@ -35126,7 +35772,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 404,
+        "bars": 402,
         "lookback_used": 126
       }
     },
@@ -35260,7 +35906,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 482,
+      "bars_pre_buy": 480,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -35305,8 +35951,8 @@
         "rsi_t0": 22.029783432365363,
         "mid_range_60": 0.03646237393328153,
         "twin": {
-          "i1": 370,
-          "i2": 439,
+          "i1": 368,
+          "i2": 437,
           "peak1": 22.49,
           "peak2": 22.69,
           "trough": 17.11,
@@ -35317,7 +35963,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 482,
+        "bars": 480,
         "lookback_used": 126
       }
     },
@@ -35333,7 +35979,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 489,
+      "bars_pre_buy": 487,
       "risk_score": 0.06,
       "band": "PASS",
       "reasons": [
@@ -35378,8 +36024,8 @@
         "rsi_t0": 31.050923540763918,
         "mid_range_60": 0.05896043444530643,
         "twin": {
-          "i1": 370,
-          "i2": 439,
+          "i1": 368,
+          "i2": 437,
           "peak1": 22.49,
           "peak2": 22.69,
           "trough": 17.11,
@@ -35390,7 +36036,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 489,
+        "bars": 487,
         "lookback_used": 126
       }
     },
@@ -35406,7 +36052,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 492,
+      "bars_pre_buy": 490,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -35443,8 +36089,8 @@
         "rsi_t0": 22.09428914760349,
         "mid_range_60": 0.0,
         "twin": {
-          "i1": 461,
-          "i2": 481,
+          "i1": 459,
+          "i2": 479,
           "peak1": 111.37,
           "peak2": 109.45,
           "trough": 98.04,
@@ -35455,7 +36101,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 492,
+        "bars": 490,
         "lookback_used": 126
       }
     },
@@ -35471,7 +36117,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 501,
+      "bars_pre_buy": 499,
       "risk_score": 0.0,
       "band": "PASS",
       "reasons": [
@@ -35508,8 +36154,8 @@
         "rsi_t0": 35.98923254544408,
         "mid_range_60": 0.1220550667045131,
         "twin": {
-          "i1": 461,
-          "i2": 481,
+          "i1": 459,
+          "i2": 479,
           "peak1": 111.37,
           "peak2": 109.45,
           "trough": 98.04,
@@ -35520,7 +36166,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 501,
+        "bars": 499,
         "lookback_used": 126
       }
     },
@@ -35536,7 +36182,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 406,
+      "bars_pre_buy": 403,
       "risk_score": 0.14393,
       "band": "PASS",
       "reasons": [
@@ -35592,13 +36238,13 @@
         "t0": 2.24,
         "dist_abs": 0.030303030303030234,
         "r20": 0.032258064516129226,
-        "rsi_t0": 64.54560387547315,
+        "rsi_t0": 64.5456038754731,
         "mid_range_60": 0.6470588235294139,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 406,
+        "bars": 403,
         "lookback_used": 126
       }
     },
@@ -35677,7 +36323,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 416,
+      "bars_pre_buy": 413,
       "risk_score": 0.286985,
       "band": "PASS",
       "reasons": [
@@ -35688,7 +36334,7 @@
         "f_rsi_level=0.184\u00d7w0.08\u21920.015",
         "f_elev_abs=0.034\u00d7w0.15\u21920.005",
         "twin_peak elev_abs=0.09663865546218488 elev_range=0.45098039215686253",
-        "rsi_climax_fail rsi_t0=55.514147810159955",
+        "rsi_climax_fail rsi_t0=55.51414781016004",
         "hard_fires=I08,I10",
         "companion=n215-grind-mid60-pass-v0 mid_range_60=0.5000>=0.5"
       ],
@@ -35749,11 +36395,11 @@
         "t0": 2.15,
         "dist_abs": 0.12244897959183683,
         "r20": 0.08585858585858586,
-        "rsi_t0": 55.514147810159955,
+        "rsi_t0": 55.51414781016004,
         "mid_range_60": 0.5,
         "twin": {
-          "i1": 354,
-          "i2": 412,
+          "i1": 351,
+          "i2": 409,
           "peak1": 2.38,
           "peak2": 2.36,
           "trough": 1.94,
@@ -35764,7 +36410,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 416,
+        "bars": 413,
         "lookback_used": 126
       }
     },
@@ -35780,7 +36426,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 481,
+      "bars_pre_buy": 478,
       "risk_score": 0.053915,
       "band": "PASS",
       "reasons": [
@@ -35834,7 +36480,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 481,
+        "bars": 478,
         "lookback_used": 126
       }
     },
@@ -35850,7 +36496,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 491,
+      "bars_pre_buy": 488,
       "risk_score": 0.191362,
       "band": "PASS",
       "reasons": [
@@ -35919,7 +36565,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": true,
-        "bars": 491,
+        "bars": 488,
         "lookback_used": 126
       }
     },
@@ -35935,7 +36581,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 427,
+      "bars_pre_buy": 424,
       "risk_score": 0.030891,
       "band": "PASS",
       "reasons": [
@@ -35976,13 +36622,13 @@
         "t0": 28.05,
         "dist_abs": 0.07425742574257425,
         "r20": -0.04591836734693866,
-        "rsi_t0": 33.395555530343856,
+        "rsi_t0": 33.39555553034435,
         "mid_range_60": 0.042553191489362284,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 427,
+        "bars": 424,
         "lookback_used": 126
       }
     },
@@ -36972,7 +37618,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 420,
+      "bars_pre_buy": 417,
       "risk_score": 0.215897,
       "band": "PASS",
       "reasons": [
@@ -37028,13 +37674,13 @@
         "t0": 752.6,
         "dist_abs": 0.0,
         "r20": 0.08851605438241261,
-        "rsi_t0": 63.83244224178336,
+        "rsi_t0": 63.8324422417808,
         "mid_range_60": 1.0,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 420,
+        "bars": 417,
         "lookback_used": 126
       }
     },
@@ -37050,7 +37696,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 470,
+      "bars_pre_buy": 467,
       "risk_score": 0.095809,
       "band": "PASS",
       "reasons": [
@@ -37106,13 +37752,13 @@
         "t0": 841.4,
         "dist_abs": 0.06511111111111113,
         "r20": 0.031127450980392046,
-        "rsi_t0": 62.446380873852206,
+        "rsi_t0": 62.446380873852156,
         "mid_range_60": 0.6569086651053861,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 470,
+        "bars": 467,
         "lookback_used": 126
       }
     },
@@ -37128,7 +37774,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 474,
+      "bars_pre_buy": 471,
       "risk_score": 0.066167,
       "band": "PASS",
       "reasons": [
@@ -37184,13 +37830,13 @@
         "t0": 827.4,
         "dist_abs": 0.08066666666666669,
         "r20": 0.04496084869916639,
-        "rsi_t0": 54.87251767028734,
+        "rsi_t0": 54.8725176702873,
         "mid_range_60": 0.5578562728380024,
         "twin": null,
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 474,
+        "bars": 471,
         "lookback_used": 126
       }
     },
@@ -37206,7 +37852,7 @@
       "observe_only": true,
       "coverage": true,
       "fail_closed": false,
-      "bars_pre_buy": 500,
+      "bars_pre_buy": 497,
       "risk_score": 0.462556,
       "band": "WARN",
       "reasons": [
@@ -37286,8 +37932,8 @@
         "rsi_t0": 56.38965889154154,
         "mid_range_60": 0.810810810810811,
         "twin": {
-          "i1": 443,
-          "i2": 495,
+          "i1": 440,
+          "i2": 492,
           "peak1": 900.0,
           "peak2": 898.8,
           "trough": 781.6,
@@ -37298,7 +37944,7 @@
         "failed_bo": null,
         "death_cross": false,
         "lost_200": false,
-        "bars": 500,
+        "bars": 497,
         "lookback_used": 126
       }
     },
@@ -37527,7 +38173,7 @@
         "t0": 1420.0,
         "dist_abs": 0.3072393488049879,
         "r20": -0.07421291798960772,
-        "rsi_t0": 32.650655021284166,
+        "rsi_t0": 32.65065498219607,
         "mid_range_60": 0.0,
         "twin": {
           "i1": 341,
@@ -38094,12 +38740,75 @@
         "bars": 497,
         "lookback_used": 126
       }
+    },
+    {
+      "ticker": "CURY.L",
+      "book": "N210",
+      "buy_ts": "2026-12-06T07:24:30.768489+00:00",
+      "buy_day": "2026-12-06",
+      "fair_cost": -0.015536,
+      "bucket": "other",
+      "recipe_id": "n215-soft-score-recipe-v0",
+      "influences_live": false,
+      "observe_only": true,
+      "coverage": true,
+      "fail_closed": false,
+      "bars_pre_buy": 504,
+      "risk_score": 0.06,
+      "band": "PASS",
+      "reasons": [
+        "recipe=n215-soft-score-recipe-v0 risk_score=0.0600 band=PASS",
+        "f_lost_200=1.000\u00d7w0.06\u21920.060",
+        "hard_fires=I08"
+      ],
+      "cited_features": {
+        "f_elev_abs": 0.0,
+        "f_elev_range": 0.0,
+        "f_near_high": 0.0,
+        "f_r20": 0.0,
+        "f_failed_bo": 0.0,
+        "f_rsi_fail": 0.0,
+        "f_rsi_level": 0.0,
+        "f_death_cross": 0.0,
+        "f_lost_200": 1.0
+      },
+      "feature_contributions": [
+        {
+          "feature": "f_lost_200",
+          "value": 1.0,
+          "weight": 0.06,
+          "contribution": 0.06
+        }
+      ],
+      "hard_fires": {
+        "I01": false,
+        "I02": false,
+        "I05": false,
+        "I07": false,
+        "I08": true,
+        "I10": false
+      },
+      "mid_range_60": 0.210526,
+      "grind_mid60_fire": false,
+      "raw": {
+        "t0": 139.5,
+        "dist_abs": 0.17048225010406132,
+        "r20": -0.03125,
+        "rsi_t0": 43.275946765761084,
+        "mid_range_60": 0.2105263157894731,
+        "twin": null,
+        "failed_bo": null,
+        "death_cross": false,
+        "lost_200": true,
+        "bars": 504,
+        "lookback_used": 126
+      }
     }
   ],
   "admit_recommendation": {
     "live_veto": false,
     "any_band_admit_worthy": false,
     "observe_sketch_band_looks_interesting": false,
-    "note": "SOFT_VETO+ catch 2/8 miss 1/9; HARD_CANDIDATE+ catch 0/8 miss 0/9. No band clears even an observe sketch net-benefit bar."
+    "note": "SOFT_VETO+ catch 2/9 miss 1/10; HARD_CANDIDATE+ catch 0/9 miss 0/10. No band clears even an observe sketch net-benefit bar."
   }
 }

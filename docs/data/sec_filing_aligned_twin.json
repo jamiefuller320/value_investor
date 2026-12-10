@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T07:51:26.696887+00:00",
+  "generated_at": "2026-12-10T02:38:52.091106+00:00",
   "epoch_id": "sec-filing-aligned-twin-v0",
   "learning_question": "If SEC companyfacts OCF \u2212 PP&E replaced Yahoo annual cash-flow as US filing_aligned in reconcile_fcf, how often would policy FCF / basis / mismatch flags change on buy-tier memos?",
   "observe_only": true,
@@ -15,8 +15,15 @@
   "summary": {
     "compared": 256,
     "policy_changed": 71,
-    "policy_changed_buy_tier": 61,
-    "raw_diverged_buy_tier": 16
+    "policy_changed_buy_tier": 62,
+    "raw_diverged_buy_tier": 16,
+    "gap_classes_buy_tier": {
+      "immaterial": 13,
+      "yahoo_rows_missing": 12,
+      "currency_or_scale": 4,
+      "capex_definition": 31,
+      "ocf_definition": 2
+    }
   },
   "markets": {
     "sp500": {
@@ -28,7 +35,7 @@
     "nasdaq100": {
       "compared": 53,
       "policy_changed": 13,
-      "policy_changed_buy_tier": 9,
+      "policy_changed_buy_tier": 10,
       "raw_diverged_buy_tier": 2
     },
     "us_adr_asia": {
@@ -78,6 +85,15 @@
         "divergence_flagged": true,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 8758000000.0,
+        "yahoo_ocf": 8758000000.0,
+        "sec_capex": 5938000000.0,
+        "yahoo_capex": 9461000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireOilAndGasProperty",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "nasdaq100"
     },
@@ -119,6 +135,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": true,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 1983000000.0,
+        "yahoo_ocf": 169426000000.0,
+        "sec_capex": 173000000.0,
+        "yahoo_capex": 15037000000.0,
+        "sec_capex_concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+        "sec_unit": "USD",
+        "gap_class": "currency_or_scale"
       },
       "influences_live": false,
       "market_id": "us_adr_asia"
@@ -162,6 +187,15 @@
         "divergence_flagged": true,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 2862825000.0,
+        "yahoo_ocf": 93872042000.0,
+        "sec_capex": 2700323000.0,
+        "yahoo_capex": 91343015000.0,
+        "sec_capex_concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+        "sec_unit": "USD",
+        "gap_class": "currency_or_scale"
+      },
       "influences_live": false,
       "market_id": "us_adr_asia"
     },
@@ -203,6 +237,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": true,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 26867000000.0,
+        "yahoo_ocf": 26867000000.0,
+        "sec_capex": 9303000000.0,
+        "yahoo_capex": 25096000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -246,6 +289,15 @@
         "divergence_flagged": true,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": -431000000.0,
+        "yahoo_ocf": -3013000000.0,
+        "sec_capex": 1726000000.0,
+        "yahoo_capex": 13417000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "currency_or_scale"
+      },
       "influences_live": false,
       "market_id": "us_adr_asia"
     },
@@ -287,6 +339,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": true,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 1251959000.0,
+        "yahoo_ocf": 1251959000.0,
+        "sec_capex": 894949000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -330,6 +391,15 @@
         "divergence_flagged": true,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 2716000000.0,
+        "yahoo_ocf": 18991000000.0,
+        "sec_capex": 1118000000.0,
+        "yahoo_capex": 14184000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "currency_or_scale"
+      },
       "influences_live": false,
       "market_id": "us_adr_asia"
     },
@@ -371,6 +441,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": true,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 10044000000.0,
+        "yahoo_ocf": 10044000000.0,
+        "sec_capex": 479000000.0,
+        "yahoo_capex": 6594000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -414,6 +493,15 @@
         "divergence_flagged": true,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 826621000.0,
+        "yahoo_ocf": 826621000.0,
+        "sec_capex": 2445000.0,
+        "yahoo_capex": 440402000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -455,6 +543,15 @@
         "fcf_divergence_flagged": false,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 1072065000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 2140000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -498,6 +595,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 1850193000.0,
+        "yahoo_ocf": 1850193000.0,
+        "sec_capex": 561723000.0,
+        "yahoo_capex": 21139000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -539,6 +645,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 1510000000.0,
+        "yahoo_ocf": 1510000000.0,
+        "sec_capex": 282000000.0,
+        "yahoo_capex": 644000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsForCapitalImprovements",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -582,6 +697,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 2433000000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 770000000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -623,6 +747,15 @@
         "fcf_divergence_flagged": false,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 145097000000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 9041000000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
       },
       "influences_live": false,
       "market_id": "nasdaq100"
@@ -666,6 +799,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 761960000.0,
+        "yahoo_ocf": 761960000.0,
+        "sec_capex": 67103000.0,
+        "yahoo_capex": 255454000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -707,6 +849,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 2608000000.0,
+        "yahoo_ocf": 2816000000.0,
+        "sec_capex": 154000000.0,
+        "yahoo_capex": 989000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "ocf_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -750,6 +901,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 2190700000.0,
+        "yahoo_ocf": 2534000000.0,
+        "sec_capex": 1134000000.0,
+        "yahoo_capex": 1134000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "ocf_definition"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -791,6 +951,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 560000000.0,
+        "yahoo_ocf": 560000000.0,
+        "sec_capex": 333000000.0,
+        "yahoo_capex": 388000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -834,6 +1003,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 1206230000.0,
+        "yahoo_ocf": 1206230000.0,
+        "sec_capex": 28332000.0,
+        "yahoo_capex": 242752000.0,
+        "sec_capex_concept": "us-gaap:PaymentsForCapitalImprovements",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -875,6 +1053,15 @@
         "fcf_divergence_flagged": true,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 4415800000.0,
+        "yahoo_ocf": 4415800000.0,
+        "sec_capex": 743000000.0,
+        "yahoo_capex": 1386600000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "nasdaq100"
@@ -918,6 +1105,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 1245157000.0,
+        "yahoo_ocf": 1245157000.0,
+        "sec_capex": 216687000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsForCapitalImprovements",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -959,6 +1155,15 @@
         "fcf_divergence_flagged": false,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 4790167000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 909501000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
       },
       "influences_live": false,
       "market_id": "sp500"
@@ -1002,6 +1207,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 2002000000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 628000000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
+      },
       "influences_live": false,
       "market_id": "sp500"
     },
@@ -1044,6 +1258,15 @@
         "divergence_flagged": false,
         "auto_policy_resolved": true
       },
+      "gap": {
+        "sec_ocf": 27950000000.0,
+        "yahoo_ocf": 27950000000.0,
+        "sec_capex": 9955000000.0,
+        "yahoo_capex": 12523000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
       "influences_live": false,
       "market_id": "nasdaq100"
     },
@@ -1085,6 +1308,15 @@
         "fcf_divergence_flagged": false,
         "divergence_flagged": false,
         "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 33643000000.0,
+        "yahoo_ocf": 33643000000.0,
+        "sec_capex": 11750000000.0,
+        "yahoo_capex": 14408000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
       },
       "influences_live": false,
       "market_id": "sp500"
