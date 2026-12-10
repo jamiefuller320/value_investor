@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:51:56.351918+00:00",
-  "occasion_count": 459,
+  "updated_at": "2026-12-10T08:15:26.697917+00:00",
+  "occasion_count": 463,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8310,7 +8310,62 @@
     },
     {
       "id": "prf-20261210-001",
-      "recorded_at": "2026-12-10T07:25:26.604437+00:00",
+      "recorded_at": "2026-12-10T07:29:00.842575+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "pytest: shadow manifest names no longer empty after skip-ci import",
+      "pr_number": 1569,
+      "branch": "cursor/eng-20261210-02-1de3",
+      "title": "feat(engineering): Hunt fetchable IR source for parked tsx60 leftover CP.TO",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1569",
+      "task_id": "eng-20261210-02",
+      "head_sha": "7735bce7d182409e9d29c2862bbada5acad9e166",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (2)"
+      ],
+      "notes": "test_committed_manifest_declares_the_scaled_rule_before_any_pair expected names == [] but the committed shadow store has Y92.SI, TW.L, and PFD.L from chore: memo model comparison [skip ci].",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-002",
+      "recorded_at": "2026-12-10T07:36:16.090439+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "hunter-merge-gate: unexpected changed files for the pytest fix",
+      "pr_number": 1569,
+      "branch": "cursor/eng-20261210-02-1de3",
+      "title": "feat(engineering): Hunt fetchable IR source for parked tsx60 leftover CP.TO",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1569",
+      "task_id": "eng-20261210-02",
+      "head_sha": "7da0a0b0da946ccbf547c0987b14c57a60e4a976",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "hunter-merge-gate"
+      ],
+      "notes": "Scope list omitted docs/data/pr_fix_occasions.json and tests/test_memo_shadow_comparison.py, which the test (2) fix has to touch.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-003",
+      "recorded_at": "2026-12-10T07:36:59.914526+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "engineering_tasks.json changed on main and on the CI-fix branch",
+      "pr_number": 1569,
+      "branch": "cursor/eng-20261210-02-1de3",
+      "title": "feat(engineering): Hunt fetchable IR source for parked tsx60 leftover CP.TO",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1569",
+      "task_id": "eng-20261210-02",
+      "head_sha": "7b5a87f3697",
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "Kept main's task queue and re-applied the CP.TO allowlist additions for the pytest and hunter-gate fix.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-004",
+      "recorded_at": "2026-12-10T08:15:26.562167+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "filings_index.json conflicts with main ingest sprints",
@@ -8319,15 +8374,15 @@
       "title": null,
       "url": null,
       "task_id": null,
-      "head_sha": "97c7774efd2f4e6d42dae137b66e3ffbccc2947a",
+      "head_sha": "85a83cc7737aed388f26bfe2ff2600e9a38dac6a",
       "mergeable_state": "dirty",
       "failed_check_names": [],
-      "notes": "10 filings indexes changed on both sides: ABF.L ATYM.L BGEO.L GFTU.L LRE.L N91.L POLN.L PPH.L RHIM.L SN.L",
+      "notes": "First conflict with main after library ingest. Kept main filings and dropped the wrong Companies House numbers.",
       "details": {}
     },
     {
-      "id": "prf-20261210-002",
-      "recorded_at": "2026-12-10T07:51:56.351918+00:00",
+      "id": "prf-20261210-005",
+      "recorded_at": "2026-12-10T08:15:26.626811+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "test (2): L702 shadow manifest names not empty",
@@ -8341,7 +8396,24 @@
       "failed_check_names": [
         "test (2)"
       ],
-      "notes": "Skip-ci import 75936165 filled memo_model_comparison_shadow names; test requires the pre-import declaration. Restored that store to 75936165^.",
+      "notes": "Skip-ci import filled the L702 shadow manifest. Restored the pre-import declaration.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-006",
+      "recorded_at": "2026-12-10T08:15:26.697917+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "filings indexes and pr_fix_occasions conflict with later main",
+      "pr_number": 1567,
+      "branch": "cursor/test-ch-key-isolation-dd34",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "85a83cc7737aed388f26bfe2ff2600e9a38dac6a",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Main moved again during CI. Kept main occasion ids prf-20261210-001 through 003 and appended this PR's occasions after them. Filings indexes again kept main rows minus the wrong company numbers.",
       "details": {}
     }
   ],
@@ -8592,11 +8664,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 242
+        "count": 244
       },
       {
         "kind": "merge_conflict",
-        "count": 216
+        "count": 218
       },
       {
         "kind": "ci_and_merge",
@@ -8606,7 +8678,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 453
+        "count": 457
       },
       {
         "source": "traffic_controller",
