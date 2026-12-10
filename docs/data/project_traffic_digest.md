@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-10T02:44:16.573721+00:00`
+Generated: `2026-12-10T03:34:14.403062+00:00`
 Trajectory: **blocked_by_pr_queue**
 Dispatch pause: **active** (stuck PRs: 0)
 
@@ -25,13 +25,12 @@ Dispatch pause: **active** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=idle; headline=Queue and hunter idle. _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2026-12-09T07:47:56.712290+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=blocked; headline=Traffic pause — 0 stuck PR(s). project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=fail at 2026-12-10T02:33:29.881657+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=True; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `stop_automation_waste` — signals=1; parked=eng-20261210-01; pause=True (applied)
-- `pause_dispatch` — paused — 0 stuck PR(s); reasons=['automation_waste'] (applied)
+- `stop_automation_waste` — signals=1; parked=eng-20261209-01; pause=True (applied)
 
 ## Merges today (monitor independent verify)
 - _(none merged today)_
@@ -46,22 +45,6 @@ Dispatch pause: **active** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
-
-## Ops-monitor email handoff
-- Email subject: `FTSE Ops Monitor — FAIL`
-- Findings: 21 (open=21, resolved=0)
-- [open] WARN Ingest loop hit runtime cutoff — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN New buy-tier not yet usable — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Ingest review needs authorisation — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Grok-4.7 memo model comparison failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book observe failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-free shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-ranking shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
