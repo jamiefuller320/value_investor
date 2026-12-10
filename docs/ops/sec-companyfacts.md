@@ -20,13 +20,33 @@ From `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`
 | Field | Concepts (first tagged wins per period) |
 |-------|------------------------------------------|
 | `operating_cashflow` | `us-gaap:NetCashProvidedByUsedInOperatingActivities`, `…ContinuingOperations`, `ifrs-full:CashFlowsFromUsedInOperatingActivities` |
-| `capital_expenditure` | `us-gaap:PaymentsToAcquirePropertyPlantAndEquipment`, `…ProductiveAssets`, `PaymentsForCapitalImprovements`, IFRS PP&E purchase concepts |
+| `capital_expenditure` | A total: `us-gaap:PaymentsToAcquirePropertyPlantAndEquipment`, `…ProductiveAssets`, IFRS PP&E purchase concepts. With no total tagged for the period, the sum of the capex lines the filer tags instead (see below) |
 | `dividends_paid` | `us-gaap:PaymentsOfDividends`, `…CommonStock`, IFRS dividends paid concepts |
-| `free_cashflow` | `operating_cashflow − capital_expenditure` (PP&E only) |
+| `free_cashflow` | `operating_cashflow − capital_expenditure` |
 
 Only 10-K / 20-F / 40-F facts with a 340–380 day duration count (10-Ks also
 carry 3-month Q4 facts). Each value keeps `form`, `accn`, `filed` (latest
 filing, so restatements win) and `first_filed` (for point-in-time use).
+
+**Capex lines (extract version 2, 2026-12-10).** Filers without a capex total
+tag separate lines. Per period, `capital_expenditure` is then the sum of
+`PaymentsToAcquireOilAndGasPropertyAndEquipment` (else
+`…OilAndGasProperty`), `…OtherPropertyPlantAndEquipment`,
+`…OtherProductiveAssets`, `PaymentsForCapitalImprovements` and
+`PaymentsToDevelopRealEstateAssets`. The `concept` field joins the parts with
+` + `, and `components` lists each part with its value. Before version 2 the
+first tagged line won, so the minor line was often read alone (EOG 479M other
+PP&E instead of 6,594M; Yahoo 6,594M).
+
+**Unit.** Each concept is read in the unit with the most annual periods
+(`USD` breaks ties). 20-F filers tag their reporting currency for every year
+and a USD convenience translation for recent years only. Before version 2,
+`USD` was tried first, so WIT, UMC, BIDU, JD and PDD were read in USD against
+Yahoo statements in INR, TWD and CNY.
+
+`extract_version` in the file marks the rules it was built with. The
+maintenance backfill treats a file from older rules as stale, like a file over
+30 days old.
 
 ## How it is populated
 

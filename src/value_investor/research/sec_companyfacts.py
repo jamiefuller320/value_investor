@@ -32,6 +32,9 @@ logger = logging.getLogger(__name__)
 COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 SOURCE_FILENAME = "sec_companyfacts.json"
 SCHEMA_VERSION = 1
+# Bump when extraction rules change; older files are refetched as stale.
+# 2 (2026-12-09): reporting-currency unit first; capex components summed.
+EXTRACT_VERSION = 2
 MAX_ANNUAL_PERIODS = 5
 DEFAULT_MAX_AGE_DAYS = 30
 DEFAULT_BACKFILL_MAX_TICKERS = 40
@@ -51,13 +54,10 @@ METRIC_CONCEPTS: dict[str, tuple[tuple[str, str], ...]] = {
         ("us-gaap", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"),
         ("ifrs-full", "CashFlowsFromUsedInOperatingActivities"),
     ),
+    # Single-line totals; see CAPEX_COMPONENTS for filers that tag none of them.
     "capital_expenditure": (
         ("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
         ("us-gaap", "PaymentsToAcquireProductiveAssets"),
-        ("us-gaap", "PaymentsToAcquireOtherPropertyPlantAndEquipment"),
-        ("us-gaap", "PaymentsToAcquireOilAndGasPropertyAndEquipment"),
-        ("us-gaap", "PaymentsToAcquireOilAndGasProperty"),
-        ("us-gaap", "PaymentsForCapitalImprovements"),
         ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
         ("ifrs-full", "PurchaseOfPropertyPlantAndEquipment"),
     ),
@@ -68,6 +68,23 @@ METRIC_CONCEPTS: dict[str, tuple[tuple[str, str], ...]] = {
         ("ifrs-full", "DividendsPaid"),
     ),
 }
+
+
+# Capex lines tagged instead of a total (EOG: oil and gas 6,115M + other PP&E
+# 479M; HST: other productive assets 362M + capital improvements 282M). Summed
+# per period when no total is tagged. Each group is one line; within a group
+# the first tagged concept wins (OilAndGasProperty is part of
+# OilAndGasPropertyAndEquipment).
+CAPEX_COMPONENTS: tuple[tuple[tuple[str, str], ...], ...] = (
+    (
+        ("us-gaap", "PaymentsToAcquireOilAndGasPropertyAndEquipment"),
+        ("us-gaap", "PaymentsToAcquireOilAndGasProperty"),
+    ),
+    (("us-gaap", "PaymentsToAcquireOtherPropertyPlantAndEquipment"),),
+    (("us-gaap", "PaymentsToAcquireOtherProductiveAssets"),),
+    (("us-gaap", "PaymentsForCapitalImprovements"),),
+    (("us-gaap", "PaymentsToDevelopRealEstateAssets"),),
+)
 
 CompanyfactsFetcher = Callable[[int], dict[str, Any] | None]
 
@@ -90,16 +107,36 @@ def _is_annual_fact(fact: dict[str, Any]) -> bool:
 
 
 def _currency_units(units: dict[str, Any]) -> list[str]:
-    """Currency unit keys (``USD`` first); skips share / per-share units."""
+    """Currency unit keys, most annual period ends first (``USD`` breaks ties).
+
+    20-F filers tag the reporting currency for every year and a USD convenience
+    translation for recent years only (JD: CNY 11 periods, USD 9). The
+    reporting currency matches Yahoo statements and prices. Share and per-share
+    units are skipped.
+    """
     keys = [k for k in units if len(k) == 3 and k.isalpha() and k.isupper()]
-    return sorted(keys, key=lambda k: (k != "USD", k))
+
+    def periods(key: str) -> int:
+        return len(
+            {
+                str(f.get("end"))
+                for f in units.get(key) or []
+                if isinstance(f, dict) and _is_annual_fact(f)
+            }
+        )
+
+    return sorted(keys, key=lambda k: (-periods(k), k != "USD", k))
 
 
 def _annual_values_for_concept(concept_block: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Latest-filed annual value per period end for one concept."""
+    """Latest-filed annual value per period end for one concept.
+
+    Each period uses the first unit in ``_currency_units`` order that has it.
+    """
     units = concept_block.get("units") or {}
     out: dict[str, dict[str, Any]] = {}
     for unit in _currency_units(units):
+        unit_rows: dict[str, dict[str, Any]] = {}
         for fact in units.get(unit) or []:
             if not isinstance(fact, dict) or not _is_annual_fact(fact):
                 continue
@@ -109,7 +146,7 @@ def _annual_values_for_concept(concept_block: dict[str, Any]) -> dict[str, dict[
                 continue
             end = str(fact["end"])[:10]
             filed = str(fact.get("filed") or "")
-            prior = out.get(end)
+            prior = unit_rows.get(end)
             row = {
                 "value": value,
                 "unit": unit,
@@ -119,11 +156,43 @@ def _annual_values_for_concept(concept_block: dict[str, Any]) -> dict[str, dict[
                 "first_filed": filed if prior is None else min(prior["first_filed"], filed),
             }
             if prior is None or filed >= prior["filed"]:
-                out[end] = row
+                unit_rows[end] = row
             else:
                 prior["first_filed"] = row["first_filed"]
-        if out:
-            break
+        for end, row in unit_rows.items():
+            out.setdefault(end, row)
+    return out
+
+
+def _capex_from_components(
+    facts: dict[str, Any], ocf_units: dict[str, str]
+) -> dict[str, dict[str, Any]]:
+    """Per period end: summed ``CAPEX_COMPONENTS`` lines in the period's OCF unit."""
+    lines: dict[str, list[dict[str, Any]]] = {}
+    for group in CAPEX_COMPONENTS:
+        taken: set[str] = set()
+        for taxonomy, concept in group:
+            block = (facts.get(taxonomy) or {}).get(concept)
+            if not isinstance(block, dict):
+                continue
+            for end, row in _annual_values_for_concept(block).items():
+                if end in taken or row["unit"] != ocf_units.get(end):
+                    continue
+                taken.add(end)
+                lines.setdefault(end, []).append({**row, "concept": f"{taxonomy}:{concept}"})
+    out: dict[str, dict[str, Any]] = {}
+    for end, parts in lines.items():
+        newest = max(parts, key=lambda p: p["filed"])
+        out[end] = {
+            "value": sum(abs(p["value"]) for p in parts),
+            "unit": parts[0]["unit"],
+            "form": newest["form"],
+            "filed": newest["filed"],
+            "accn": newest["accn"],
+            "first_filed": max(p["first_filed"] for p in parts),
+            "concept": " + ".join(p["concept"] for p in parts),
+            "components": [{"concept": p["concept"], "value": abs(p["value"])} for p in parts],
+        }
     return out
 
 
@@ -145,6 +214,16 @@ def extract_annual_cashflow_facts(
                 if metric in period:
                     continue
                 period[metric] = {**row, "concept": f"{taxonomy}:{concept}"}
+
+    ocf_units = {
+        end: period["operating_cashflow"]["unit"]
+        for end, period in by_end.items()
+        if "operating_cashflow" in period
+    }
+    for end, row in _capex_from_components(facts, ocf_units).items():
+        period = by_end[end]
+        if "capital_expenditure" not in period:
+            period["capital_expenditure"] = row
 
     periods: list[dict[str, Any]] = []
     for end in sorted(by_end, reverse=True):
@@ -176,6 +255,7 @@ def build_companyfacts_source(
     annual = extract_annual_cashflow_facts(payload)
     return {
         "schema_version": SCHEMA_VERSION,
+        "extract_version": EXTRACT_VERSION,
         "source": "sec_companyfacts",
         "ticker": ticker.strip().upper(),
         "cik": int(cik),
@@ -185,7 +265,9 @@ def build_companyfacts_source(
         "note": (
             "Annual cash-flow facts as tagged in SEC 10-K/20-F/40-F XBRL (latest filed "
             "value per period; first_filed kept for point-in-time use). "
-            "free_cashflow = operating_cashflow − capital_expenditure (PP&E only). "
+            "free_cashflow = operating_cashflow − capital_expenditure (PP&E total, "
+            "else the summed capex lines listed under components), in the "
+            "reporting currency. "
             "Primary-filing figures: prefer over Yahoo financials_annual.json."
         ),
         "annual": annual,
@@ -325,7 +407,10 @@ def backfill_candidates(
         if not sources_dir.is_dir():
             continue
         age = companyfacts_source_age_days(sources_dir, now=now)
-        if age is not None and age < max_age_days:
+        current = (load_companyfacts_source(sources_dir) or {}).get(
+            "extract_version"
+        ) == EXTRACT_VERSION
+        if age is not None and age < max_age_days and current:
             continue
         signal_rank = 0 if _memo_signal(ticker_dir) == "strong_buy" else 1
         ranked.append(
