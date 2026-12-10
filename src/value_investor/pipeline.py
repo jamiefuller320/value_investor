@@ -581,7 +581,6 @@ def write_outputs(result: ScreenResult, output_dir: Path) -> dict[str, Path]:
     signals_out = refresh_healthcare_overlays_after_primary_fcf(
         signals_out,
         result.model_results,
-        output_dir=output_dir,
     )
     signals_out = enrich_signals_with_sector_cyclical_overlay_registry(
         signals_out,

@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import ast
-from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from value_investor.models.piotroski import piotroski_snapshot_from_result
-from value_investor.scoring.fcf import screen_ttm_from_row
+from value_investor.scoring.fcf import resolve_free_cashflow, screen_ttm_from_row
 
 _SIGNAL_RANK = {
     "strong_buy": 4,
@@ -25,7 +24,10 @@ PIOTROSKI_WEAK_THRESHOLD = 4
 
 def trailing_free_cashflow_for_healthcare_overlay(row: pd.Series) -> float | None:
     """Yahoo trailing FCF for healthcare overlay; not filing-aligned canonical."""
-    return screen_ttm_from_row(row)
+    trailing = screen_ttm_from_row(row)
+    if trailing is not None:
+        return trailing
+    return resolve_free_cashflow(row)
 
 
 def is_healthcare_sector(sector: str | None) -> bool:
@@ -164,20 +166,9 @@ def apply_healthcare_export_enforcement(
 def refresh_healthcare_overlays_after_primary_fcf(
     signals: pd.DataFrame,
     model_results: pd.DataFrame,
-    *,
-    output_dir: Path | None = None,
 ) -> pd.DataFrame:
     """Re-apply healthcare caps after primary FCF / screen TTM harmonisation."""
-    from value_investor.scoring.healthcare_price_erosion_overlay import (
-        enrich_signals_with_healthcare_price_erosion_overlay,
-    )
-
-    refreshed = enrich_signals_with_healthcare_overlay(signals, model_results)
-    return enrich_signals_with_healthcare_price_erosion_overlay(
-        refreshed,
-        model_results,
-        output_dir=output_dir,
-    )
+    return enrich_signals_with_healthcare_overlay(signals, model_results)
 
 
 def enrich_signals_with_healthcare_overlay(
