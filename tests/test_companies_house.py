@@ -7,6 +7,8 @@ import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from value_investor.research.companies_house import (
     CH_DEEPEN_OCR_MAX_PAGES,
     DEEPEN_MAX_ACCOUNTS,
@@ -210,6 +212,70 @@ def test_search_company_number_prefers_active_name_overlap(monkeypatch):
         api_key="test-key",
     )
     assert number == "00006400"
+
+
+@pytest.mark.parametrize(
+    "items",
+    [
+        [
+            {
+                "company_number": "08700766",
+                "title": "ACME WIDGETS LIMITED",
+                "company_status": "active",
+            }
+        ],
+        [
+            {
+                "company_number": "01234567",
+                "title": "ORIGIN ENTERPRISES LTD",
+                "company_status": "dissolved",
+            }
+        ],
+        [],
+    ],
+    ids=["unrelated-active", "only-dissolved-match", "no-hits"],
+)
+def test_search_company_number_returns_none_without_a_real_match(monkeypatch, tmp_path, items):
+    monkeypatch.setattr(
+        "value_investor.research.companies_house._ch_get",
+        lambda *a, **k: json.dumps({"items": items}).encode("utf-8"),
+    )
+    monkeypatch.setattr("value_investor.research.companies_house.time.sleep", lambda s: None)
+    assert (
+        search_company_number(company_name="Origin Enterprises plc", ticker="OIZ.IR", api_key="k")
+        is None
+    )
+    path = tmp_path / "ch.json"
+    assert (
+        resolve_company_number(
+            ticker="OIZ.IR", company_name="Origin Enterprises plc", api_key="k", map_path=path
+        )
+        is None
+    )
+    assert not path.exists()
+
+
+def test_resolve_company_number_none_marker_skips_search(monkeypatch, tmp_path):
+    path = tmp_path / "ch.json"
+    save_company_number_map({"RHIM.L": "none"}, path)
+
+    def boom(*args, **kwargs):
+        raise AssertionError("should not search an issuer marked none")
+
+    monkeypatch.setattr("value_investor.research.companies_house.search_company_number", boom)
+    assert (
+        resolve_company_number(
+            ticker="RHIM.L", company_name="RHI Magnesita N.V.", api_key="k", map_path=path
+        )
+        is None
+    )
+
+
+def test_committed_map_corrections_hold():
+    mapping = load_company_number_map(Path("docs/data/companies_house_numbers.json"))
+    assert mapping["SN.L"] == "00324357"
+    assert mapping["KGF.L"] == "01664812"
+    assert mapping["RHIM.L"] == "none"
 
 
 def test_resolve_company_number_enquest_from_repo_map(monkeypatch):
