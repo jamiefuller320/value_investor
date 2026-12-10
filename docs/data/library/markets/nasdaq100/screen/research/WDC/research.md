@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 42 · Updated 2026-12-09T19:01:42.497657+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T08:08:55.013954+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.67
-Rationale: Press pairs ~11% weekly slide and HDD $/TB pricing-cycle warnings with MS Overweight and long-term demand narratives; on-file FCF partly confirms buy; cyclical risks stay unresolved.
+Confidence: 0.66
+Rationale: Bernstein near-peak memory press and peer falls weaken timing, but Zacks screen attention and on-file TTM FCF ~$4.29bn partly confirm the buy; cyclical and structural risks remain unresolved.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -210,3 +210,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 Tuesday’s batch reports WDC down about 11% on the week with Seagate, framed in press as AI-hardware sentiment rather than HDD demand; Morgan Stanley cut its target but kept Overweight, and Barron’s cites long-term agreements through 2031.  
 Third-party coverage highlights HDD average pricing up about 28% year on year and cyclical stall risk once supply loosens; RBC’s memory oversupply note is peer-led with gradual 2027 NAND decline.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; no new WDC filing since the 20 Nov 8-K.
+
+### 2026-12-10T08:08:55.013954+00:00
+Wednesday’s batch adds Bernstein’s 7 Dec near-peak memory-pricing call (WDC cited among memory/storage names that fell) and a Zacks Screen of the Week highlight; peer Sandisk pieces and options pages add little on WDC fundamentals.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

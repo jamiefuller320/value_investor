@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 41 · Updated 2026-12-09T18:55:56.103205+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-10T08:04:08.721294+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Commentary-only AI demand and Q1 revenue noise; sourced TTM cash remains strong but ~$1.64bn net debt, negative tangible book and unresolved screen–EPS tension still mildly weaken the buy case.
+Rationale: Commentary-only news adds nothing; strong sourced TTM cash is offset by ~$1.64bn net debt, negative tangible book and unresolved screen–EPS tension, mildly weakening the buy case.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -204,4 +204,9 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 ### 2026-12-09T18:55:56.103205+00:00
 Since the 09 Dec morning refresh, the batch adds commentary-only items: a Jabil–Celestica AI infrastructure piece, a resurfaced fund letter on share weakness despite earnings, and a third-party Q1 revenue estimate near ~$11.0bn; options pages and a Flex peer item fill the rest.
 18:55 financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
+Screen–filing earnings reconciliation remains unresolved; no new filing-backed catalyst.
+
+### 2026-12-10T08:04:08.721294+00:00
+Since the 09 Dec evening refresh, the 10 Dec batch is only listed-options quote pages—no Jabil-specific fundamental headlines.  
+10 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn, free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
 Screen–filing earnings reconciliation remains unresolved; no new filing-backed catalyst.

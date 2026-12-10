@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 41 · Updated 2026-12-09T19:09:14.574379+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-10T08:17:07.517404+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Afternoon peer low-margin AI-server commentary and agentic-AI survey noise do not offset furnished Q4 margin, inventory and leverage; with no SEC items after 23 November, research still weakens the strong buy screen.
+Rationale: Officer Form 144 sales and award vestings add no new fundamentals; furnished Q4 margin, inventory and leverage stay unresolved with no SEC items after 23 November, so research still weakens the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -203,3 +203,8 @@ Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4
 Since the morning refresh, the batch adds a Stock Titan agentic-AI survey item and peer Dell, Nvidia and Super Micro pieces on low-margin AI servers and export controls.  
 Micron memory-upcycle headlines are sector-only; the HPE stock-chart link is not substantive.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).
+
+### 2026-12-10T08:17:07.517404+00:00
+Since the 9 December evening refresh, headlines are mostly Form 144 proposed officer share sales and routine executive award vestings; a Nvidia chip-logistics piece is sector-only.
+No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
+Post-Q4 margin, inventory and leverage concerns versus the strong buy screen are unchanged.

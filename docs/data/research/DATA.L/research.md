@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 46 · Updated 2026-12-09T18:16:29.120496+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-10T07:33:47.361664+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -228,3 +228,8 @@ Screen remains Strong Buy (7/22, stable); filing FCF £40M vs screen TTM £16.9M
 Screen re-rated to **Buy** (5 models, deteriorating, new at signal) from Strong Buy; no new GlobalData RNS since the 2 Nov total voting-rights notice.  
 9 Dec news: one Yahoo piece citing GlobalData’s Motional/Las Vegas research—not new DATA.L disclosure; one unrelated GPUS headline.  
 Filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-10T07:33:47.361664+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull adds no results or trading update.  
+News since 9 Dec: one unrelated Nscale/data-centre headline (search query match)—not a DATA.L disclosure.  
+Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.

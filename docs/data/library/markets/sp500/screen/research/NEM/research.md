@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 41 · Updated 2026-12-09T18:43:10.863707+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-10T07:54:00.304177+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: ~$10.1bn TTM FCF still supports the strong-buy screen; fresh headlines stress gold cyclicality and full-valuation debate but reiterate cash flow—governance and regulatory offsets unchanged.
+Rationale: ~$10.1bn TTM FCF still supports the strong-buy screen; since the last refresh only options pages and repeat sentiment—no new filings—cyclical and governance offsets unchanged.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -205,3 +205,8 @@ No material change versus the prior refresh; accumulate overlay unchanged versus
 Since the 09 Dec morning refresh, Yahoo pieces cite a ~14% three-month NEM slide on gold retreat, bargain-versus-warning debate, Gamco multiple-expansion commentary, and repeated strong cash-flow/growth-project mentions; options quote pages fill the rest.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 Headlines add cyclical and valuation sentiment only; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-10T07:54:00.304177+00:00
+Since the 09 Dec evening refresh, the batch is mostly Yahoo NEM options chart pages; one Globe and Mail headline repeats the ~14% three-month slide debate already in sources.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+No material operational change; accumulate overlay unchanged versus the strong-buy screen.

@@ -1,6 +1,6 @@
 # Thai Beverage Public Company Limited (Y92.SI) — Research memo
 
-_Version 2 · Updated 2026-12-09T18:55:39.011365+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-10T08:03:54.308129+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Full-year commentary partly supports the buy screen on margins and cash metrics, but softer sales, input-cost and tax pressures, plus missing primary filings, leverage and family control, limit confirmation.
+Rationale: The buy screen still fits margins, dividend and annual FCF, but missing primary filings, unverified TTM FCF, and leverage plus family control keep research only partial confirmation.
 RiskTags: governance, leverage, cyclical, regulatory
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: governance, leverage, cyclical, regulatory
 Late-Nov H2 FY2026 earnings-call headlines report normalized profit up on spirits and beer margins despite softer sales; management cited higher tax rates and rising commodity costs.  
 Sep management/structural changes and Oct Vietnam expansion commentary; pack still has no primary annual regulatory extracts.  
 Buy screen on refreshed snapshot; Yahoo quarterly cashflow empty so TTM FCF stays unverified per screening prompts.
+
+### 2026-12-10T08:03:54.308129+00:00
+No material change.  
+News batch since 2026-12-09 is empty; H2 FY2026 call commentary, filing-pack gaps and Sep/Oct management items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.

@@ -1,6 +1,6 @@
 # Central Asia Metals plc (CAML.L) — Research memo
 
-_Version 13 · Updated 2026-12-09T19:05:13.736114+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-10T08:13:18.069718+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Empty evening news batch and no RNS after 27 Nov TR-1; strong-buy screen still leans on Yahoo FY2025 FCF $42.9m versus stronger H1 2026 filing FCF, partly weakening the case.
+Rationale: Empty 10 Dec news batch and no RNS after 27 Nov TR-1; strong-buy screen still uses Yahoo FY2025 FCF $42.9m versus H1 2026 filing FCF ~$73.1m, partly weakening the case.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -64,4 +64,9 @@ Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m);
 ### 2026-12-09T19:05:13.736114+00:00
 News batch since the 09 Dec morning refresh is empty; no new third-party or verified fundamentals.  
 Filings re-fetched 09 Dec; latest RNS remains 27 Nov TR-1, with no trading update or results since 13 Nov.  
+Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.
+
+### 2026-12-10T08:13:18.069718+00:00
+News batch since the 09 Dec evening refresh is empty; no new third-party or verified fundamentals.  
+Filings re-fetched 10 Dec; latest RNS remains 27 Nov TR-1, with no December RNS and no trading update or results since mid-November.  
 Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.

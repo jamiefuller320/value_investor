@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 52 · Updated 2026-12-09T18:22:43.149195+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-10T07:38:07.746916+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Screen cheapness and yield endure, but Q1 miss, CMRG and cyclical risks still temper strong buy; the 9 Dec afternoon batch adds no articles—no new disclosure.
+Rationale: Screen cheapness and yield hold, but Q1 miss, CMRG and cyclical risks still temper strong buy; the 10 Dec batch adds third-party Panda bond and modern slavery items only—no new filing disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -258,3 +258,8 @@ No material change; no new indexed filing bodies in the pack.
 No new articles in the 9 Dec 18:21 UTC incremental news batch since the 06:22 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-10T07:38:07.746916+00:00
+Two third-party pieces since the 9 Dec evening batch: Simply Wall St on a US$3bn Panda bond debut; Kalkine on the FY26 modern slavery statement—no indexed company filing bodies in the pack.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative.  
+No material change.

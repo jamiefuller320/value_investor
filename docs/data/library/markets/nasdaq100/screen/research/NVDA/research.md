@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 22 · Updated 2026-12-09T19:11:19.440436+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-10T07:54:35.560058+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.50
-Rationale: Filed ~$97B FCF fits the buy screen, but the absent Oct-quarter 10-Q body and sustained regulatory, governance and accounting overhang still weaken the case versus the signal.
+Confidence: 0.55
+Rationale: Filed Oct-quarter 10-Q confirms ~$123B nine-month OCF for the screen, but disclosed material weaknesses, agency probes and possible material export fines still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -106,3 +106,8 @@ Whether the 10-Q met the 5:30 p.m. ET deadline is unknown in this pack; accounti
 No material change in this pull: since 18:43 the batch is only Yahoo options-quote pages, not company or regulatory news.
 The 19:11 EDGAR pack is unchanged—still no Oct-quarter 10-Q body; filed OCF/FCF remain ~$103B/~$97B on the existing set.
 10-Q deadline outcome and earlier regulatory, governance and accounting press themes are unchanged versus the 18:43 refresh.
+
+### 2026-12-10T07:54:35.560058+00:00
+Nvidia filed its delayed Oct-25 quarter 10-Q on 9 Dec; the 07:54 EDGAR pack now includes the body, with material control weaknesses, ineffective disclosure controls, and SEC, DOJ and Commerce Megaspeed-related probes.
+The filing discloses multiple securities lawsuits, ongoing board investigations, and reasonably possible material fines on a Taiwan export-compliance review; press also notes Huang’s $1 salary and ARK trimming NVDA.
+Nine-month operating cash flow in the filing is $122.7B; regulatory, governance, accounting and litigation overhang persists versus the strong buy screen signal.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 42 · Updated 2026-12-09T18:30:01.011816+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T07:44:12.184424+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: IBM–AWS AI and post-quantum initiatives plus analyst target lifts add strategic colour, but without new filings research stays neutral on the buy case and prior leverage, pension and competitive risks persist.
+Rationale: Post-quantum and IBM–AWS deployment headlines add strategic colour, but without new filings research stays neutral on the buy case while leverage, pension and competitive risks persist.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -208,3 +208,8 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 06:31 run, headlines highlight the IBM–AWS joint transformation group for enterprise AI and post-quantum security, Wellcome Leap quantum-drug participation, and RBC/BofA $300 targets amid a reported ~16% weekly rally.
 Press pieces cite executives urging faster post-quantum migration; third-party commentary also flags deal-timing volatility and downside scenarios.
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T07:44:12.184424+00:00
+Since the 9 Dec run, headlines extend post-quantum momentum (a reported ~6.8% 8 Dec gain), preview IBM Quantum Day on 10 Dec at Yorktown Heights, and describe IBM–AWS engineers embedded to help firms migrate encryption.
+One Google quantum piece is sector context only; it adds no IBM issuer fundamentals.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

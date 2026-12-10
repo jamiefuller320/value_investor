@@ -1,6 +1,6 @@
 # Diamondback Energy, Inc. (FANG) — Research memo
 
-_Version 6 · Updated 2026-11-18T17:55:48.219871+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T08:14:08.223446+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Filing-backed cash yield and Permian scale support the strong-buy screen, but the confirmed ~$5bn Double Eagle purchase and thin post-deal disclosure weaken confidence versus outright accumulation.
+Confidence: 0.70
+Rationale: Q3 10-Q confirms cash generation and deleveraging, supporting the strong-buy screen, but the Nov 8-K pending ~$2.15bn cash-and-stock acquisition reintroduces leverage and keeps us at accumulate.
 RiskTags: cyclical, leverage, liquidity, governance, regulatory, accounting, competitive
 
 ## Weekly updates
@@ -37,3 +37,8 @@ Double Eagle (~$5bn), leverage, and absent deal filing detail remain the active 
 No material FANG-specific change.  
 The 17:55 batch adds only sector-peer headlines (Occidental, TC Energy pipelines, Permian Resources capex); no new company filings in the supplied set.  
 Double Eagle (~$5bn), leverage, and absent deal filing detail remain the active overlay.
+
+### 2026-12-10T08:14:08.223446+00:00
+Q3 2026 10-Q shows strong Q3 results, nine-month OCF ~$8.0bn, debt ~$11.7bn and cash ~$558m; the Nov 16 8-K discloses a pending Midland deal for ~$2.15bn cash plus ~15.56m shares.
+The 08:13 news batch adds sell-side positivity and power/data-centre JV headlines amid heavy unrelated “FANG” ticker noise; no filings beyond the existing set.
+Pending acquisition funding and cyclical/impairment risk still temper conviction versus the screen’s strong buy.

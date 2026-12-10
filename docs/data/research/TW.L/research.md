@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 27 · Updated 2026-12-09T18:54:34.277009+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-10T08:02:17.451071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Third-party-only news and annual-only filings leave near-term demand unverified; screen cheapness/risk overlay still fits, so research is neutral on the buy case.
+Rationale: Annual-only filings and an empty news batch leave near-term demand unverified; screen cheapness/risk overlay still fits, so research remains neutral on the buy case.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -135,3 +135,8 @@ No filing-verified change; earlier unverified Autumn-demand press themes stand.
 Since the 06:54 refresh, the 18:54 news batch adds two third-party links (quote page and unverified press on director SIP purchases)—no indexed filing bodies.  
 Filings remain annual-only (no interim or trading-update RNS); buy screen persists at 22 weeks with 9 models; FCF filing vs screen gap and ~0.38× statutory cover unchanged; price ~14% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions; earlier unverified Autumn-demand themes stand.
+
+### 2026-12-10T08:02:17.451071+00:00
+Since the 9 Dec refresh, the 10 Dec news batch is empty and the filings index remains annual-only (no interim or trading-update RNS).  
+Buy screen unchanged at 22 weeks with 9 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~14% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.

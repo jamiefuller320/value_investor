@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 5 · Updated 2026-12-09T18:09:15.765492+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T07:27:06.098911+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Filings still support the buy screen on cheapness and dividends; the sole post-morning headline is sell-side sector coverage, not new issuer accounts or risk resolution.
+Rationale: Filings still support the buy screen on cheapness and dividends; the new headline is macro research only, not fresh accounts or resolution of regulatory, leverage or litigation risks.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 Since the 09 Dec morning refresh, the only new item is Barclays opening Positive European construction sector coverage—not new issuer accounts or capital-policy news.  
 The buy screen (cheapness, dividend, risk, 14 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.  
 Regulatory, leverage and litigation issues called out earlier are still unresolved and not addressed in this batch.
+
+### 2026-12-10T07:27:06.098911+00:00
+Since the 09 Dec evening refresh, the only new item is syndicated coverage of Barclays’ hawkish US Fed rate-path call—not new issuer accounts or capital-policy news.  
+The buy screen (cheapness, dividend, risk, 14 weeks stable) and filing metrics in sources are unchanged.  
+Regulatory, leverage and litigation issues flagged earlier remain unresolved and are not addressed in this batch.

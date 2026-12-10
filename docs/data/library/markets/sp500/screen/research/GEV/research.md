@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 41 · Updated 2026-12-09T18:24:56.684129+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-10T07:39:57.242904+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; Vietnam/Canada turbine press adds little versus unresolved Redburn/JPM oversupply and Wind themes—research still weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; dip-buy commentary flags Mar-2026 earnings vs operating income—oversupply and Wind themes unresolved; research weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
@@ -203,3 +203,8 @@ Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis 
 9 Dec batch since 06:25 UTC is mostly options and listicle noise; Yahoo cites Vietnam Hai Phong LNG and Newfoundland and Labrador Hydro gas-turbine wins, plus a Bloom Energy peer comparison—unverified beyond press summaries.  
 18:24 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior updates remain unresolved.
+
+### 2026-12-10T07:39:57.242904+00:00
+10 Dec batch is mostly options noise; one Yahoo piece debates buying the dip and cites March 2026 net income far above operating income—unverified beyond the summary.  
+07:39 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.

@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 42 · Updated 2026-12-09T18:58:08.851990+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T08:06:06.422475+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.69
-Rationale: Buyback window opening on 9 Dec is supportive colour, but analyst downgrades and cyclical earnings-collapse headlines leave research only partly aligned with the strong buy screen.
+Confidence: 0.70
+Rationale: Buyback-restart and Broadcom-led sector rebound add supportive colour, but cyclical downgrade headlines and pre-earnings positioning keep research only partly aligned with the strong buy screen.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -206,3 +206,8 @@ No material change.
 On 9 Dec MU rallied roughly 8–10% as CHIPS Act repurchase restrictions expired and headlines centred on restarting about a $35bn buyback ahead of 17 Dec results.  
 Bernstein/Stifel/RBC target-cut and cyclical bear pieces sit alongside the rally; no new filings or sourced financials in this batch.  
 Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks unchanged.
+
+### 2026-12-10T08:06:06.422475+00:00
+On 10 Dec coverage cites MU up roughly 11% after snapping a three-day losing streak, with Broadcom’s strong earnings lifting wider AI-memory sentiment and Korean memory peers tracking the US rally.  
+Headlines extend CHIPS Act buyback-restriction expiry colour and mixed bull–bear debate (Seeking Alpha contract-floor pieces versus repeated Bernstein DRAM-peak warnings) ahead of 17 Dec results.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

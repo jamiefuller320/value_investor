@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 41 · Updated 2026-12-09T18:14:42.384384+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-10T07:32:10.826467+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Rally and retrospective AI-networking headlines are colour only; no new filings; unchanged Q1 FY27 ~$18.5bn revenue modestly confirms buy while valuation and cyclical capex debate persists.
+Rationale: Repeated CFO hyperscale-AI and ~$9bn guidance is supportive colour only; no new filings; unchanged Q1 revenue modestly aligns with buy while valuation and governance risks remain.
 RiskTags: competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -201,5 +201,10 @@ No new SEC filing bodies in the supplied sources.
 
 ### 2026-12-09T18:14:42.384384+00:00
 Since the 06:15 UTC pass, coverage repeats post-quantum security rally colour (~5.8% cited) and a Yahoo retrospective on AI-networking gains; a generic Big Tech AI capex chart is macro colour only.  
+No new SEC filing bodies in the supplied sources.  
+**Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue; uncorroborated layoff and governance themes persist.
+
+### 2026-12-10T07:32:10.826467+00:00
+Since the 9 Dec evening pass, Yahoo cites CFO Patterson seeing no hyperscale AI slowdown and ~US$9bn hyperscale revenue guidance (Barclays), plus a ~3% 9 Dec session gain; the rest is Fed macro and options noise.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue; uncorroborated layoff and governance themes persist.

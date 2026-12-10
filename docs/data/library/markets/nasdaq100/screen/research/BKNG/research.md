@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 42 · Updated 2026-12-09T18:09:44.207281+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T07:27:28.599001+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Guggenheim coverage and prior CFO targets mildly support the screen; Seeking Alpha downgrade-pricing headline and unchanged filings leave standing risks, so research stays accumulate versus buy.
+Rationale: Burry’s disclosed full position mildly supports valuation; unchanged filings and mostly options noise leave standing risks, so research stays accumulate versus buy.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -209,4 +209,9 @@ No material change.
 ### 2026-12-09T18:09:44.207281+00:00
 Since the 9 Dec 06:10 UTC structured verdict, three items are a Guggenheim coverage piece (positive US/B2B tone), a Seeking Alpha downgrade-pricing headline, and an options-chart stub.  
 EDGAR re-fetch at 18:09 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-10T07:27:28.599001+00:00
+Since the 9 Dec 18:09 UTC structured verdict, readable flow is chiefly a Michael Burry full-position headline (cheapness tone); the rest are options-chart stubs and one unrelated Meta piece.  
+EDGAR re-fetch at 07:27 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.

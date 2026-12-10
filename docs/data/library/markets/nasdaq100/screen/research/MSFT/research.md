@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 19 · Updated 2026-12-09T18:42:41.255513+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-10T07:53:36.315910+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Afternoon batch adds Brad Smith regulatory push, Cleveland Research M365/Copilot worries and share softness—commentary only; September filings still modestly confirm buy amid prior overhangs.
+Rationale: New 8-K confirms routine AGM outcomes; Copilot deployment commentary is mildly supportive while .NET security and China AI-access headlines add noise—September filings still modestly confirm buy.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -97,3 +97,8 @@ The September filing-based picture is unchanged; OpenAI and customer-concentrati
 Brad Smith’s AI-safety and pre-release government-check messaging drew fresh coverage and a cited intraday share fall; it extends prior regulatory-risk themes without new company disclosures.  
 Cleveland Research flags Microsoft 365 and Copilot concerns; peripheral pieces cite Neuralese commentary, trillion-dollar AI capex macro and workplace buyout pressure—none update September fundamentals.  
 No new SEC filings or sourced financials in this batch; OpenAI and customer-concentration overhangs from earlier December coverage stand.
+
+### 2026-12-10T07:53:36.315910+00:00
+8 December 8-K reports annual-meeting results—directors elected, say-on-pay and auditor ratified; shareholders rejected chair–CEO separation.  
+Coverage cites an eightfold rise in large Copilot deployments, a .NET security flaw, China AI-access concerns and a cited ~4% dip—commentary beside prior overhangs.  
+No new interim or annual financials; September filing-based picture unchanged—OpenAI and customer-concentration themes stand.
