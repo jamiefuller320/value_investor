@@ -112,3 +112,4 @@ def test_archive_slot_is_on_external_cron() -> None:
     assert "universe-filing-archive-pack.yml" in job["url"]
     trigger = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
     assert ".github/workflows/universe-filing-archive-pack.yml" in trigger
+    assert "--job universe-filing-archive-pack" in trigger
