@@ -1,6 +1,6 @@
 # Serco Group plc (SRP.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T11:56:34.416133+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T10:46:30.632548+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Nov RNS adds QQUS acquisition (~0.6× leverage, FY26 guidance unchanged); screen hold 18w with neutral timing—research neutral on hold, accumulate overlay unchanged; FCF basis gap persists.
+Confidence: 0.71
+Rationale: Dec trading update upgrades FY26 profit and guides 2027 margin ~6.2%; screen hold persists on valuation—research confirms ops/margin progress but does not override rich multiples and FCF basis gap.
 RiskTags: regulatory, cyclical, customer_concentration, leverage, pension, governance, competitive, accounting
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Screen remains **hold** (1/22, 13 weeks; timing **wait**, RSI 75); FCF and earni
 12 Nov RNS: cash acquisition of QinetiQ’s US business (~£218m, ~0.6× leverage add, Q1 2027 close); 2026 guidance unchanged per filing; next trading update 10 Dec.
 Buybacks continue through 20 Nov; treasury-share cancellation 23 Nov.
 Screen still **hold** (1/22, 18 weeks); timing moved from wait (RSI 75) to neutral (RSI 44); FCF basis overlays unchanged.
+
+### 2026-12-10T10:46:30.632548+00:00
+10 Dec RNS (scheduled trading update): FY2026 underlying operating profit upgraded to at least £305m (ahead of ~£300m guidance), margin at least 6.0%; initial 2027 guidance ~£315m profit and ~6.2% margin, with ~4% UK immigration headwind noted in the filing.  
+Buybacks continued (e.g. ~1.42m shares 1–4 Dec per trade press); QQUS acquisition timeline unchanged (Q1 2027 close per Nov RNS).  
+Quantitative screen remains **hold** (1/22, 23 weeks; timing neutral, RSI ~55); FCF filing vs company-adjusted divergence unchanged.

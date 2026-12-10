@@ -1,6 +1,6 @@
 # J Sainsbury plc (SBRY.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T12:56:04.106739+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T12:26:51.598151+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research is neutral on hold: H1 uplift unchanged, only routine RNS since; accumulate overlay stands, but FCF-definition divergence and leverage still warrant neutral screen timing.
+Rationale: Research is neutral on hold: no results since October H1; accumulate overlay stands, but FCF-definition divergence and leverage still warrant neutral screen timing.
 RiskTags: competitive, regulatory, leverage, pension, accounting, cyclical, governance
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Subsequent news is commentary on the interim; competitive, leverage, pension and
 No new interim or annual filings since the 22 October half-year results; FY27 guidance and cash-flow thesis in the memo are unchanged.  
 Routine RNS since 1 November: Total Voting Rights (2 Nov), ongoing share buyback disclosures, and Remuneration Committee chair succession from 1 January 2027 (19 Nov).  
 News is commentary-only (Forbes how-to-buy, 17 Nov; Yahoo quote page, 24 Nov).
+
+### 2026-12-10T12:26:51.598151+00:00
+No new interim or annual filings since the 22 October half-year; FY27 guidance and the cash-flow thesis in the memo are unchanged.  
+Routine RNS since 25 November: Total Voting Rights (1 December), ongoing share buyback transactions, Director Declaration (7 December), and major-holder notices.  
+News is commentary (Yahoo, Kalkine, Simply Wall St) plus Allianz UK/Sainsbury’s Money car and home insurance distribution; competitive, leverage, pension and restatement risks are unchanged.

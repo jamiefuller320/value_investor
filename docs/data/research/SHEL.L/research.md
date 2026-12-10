@@ -1,6 +1,6 @@
 # Shell plc (SHEL.L) — Research memo
 
-_Version 8 · Updated 2026-11-24T05:58:05.205245+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-10T10:27:27.280999+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Q3 earnings and cash flow plus ongoing buybacks and Bay du Nord plan approval support the buy screen, but cyclical exposure, FCF basis gaps and flagged Q4 pension accounting noise cap conviction.
+Confidence: 0.74
+Rationale: RBC Outperform upgrade, Malaysia gas FIDs, Louisiana refinery divestment talk and post-Q3 buybacks support the buy screen; 29 Oct Q3 is still the latest results, Rosebank delay and FCF basis gaps cap conviction.
 RiskTags: cyclical, regulatory, leverage, pension, other
 
 ## Weekly updates
@@ -47,3 +47,8 @@ Buy screen, neutral timing and filing–screen FCF divergence are unchanged.
 No material change: the 24 Nov news batch is empty and adds no coverage since the 23 Nov refresh.  
 29 October Q3 2026 remains the latest group results; Bay du Nord approval and post‑Q3 buybacks are unchanged in sources.  
 Buy screen, neutral timing and filing–screen FCF divergence are unchanged.
+
+### 2026-12-10T10:27:27.280999+00:00
+RBC upgraded Shell to Outperform (Buy), citing balance-sheet strength, upstream execution and room for a material dividend increase; coverage linked the call to ongoing post-Q3 share buybacks for cancellation.  
+Shell advanced four Malaysian offshore gas fields toward 2029 production and is seeking a majority buyer for its idled Louisiana refinery; reports suggest the UK Rosebank decision may slip to 2027.  
+No new group results since the 29 October Q3 2026 release; the buy screen persists with neutral timing and filing–company FCF definition divergence unchanged.

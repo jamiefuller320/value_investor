@@ -1,6 +1,6 @@
 # Trainline plc (TRN.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T13:07:30.473197+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T12:43:20.474621+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.62
-Rationale: Research is neutral on hold: sell-side downgrades and UK-growth warnings add noise but no new RNS; CMA, retail-code and H1 UK consumer headwinds remain unresolved.
+Rationale: Research is neutral on hold: no trading update since 25 Nov; only buybacks and holdings notices; CMA, retail-code and UK consumer risks remain unresolved.
 RiskTags: regulatory, competitive, leverage, cyclical, governance, key_person, accounting
 
 ## Weekly updates
@@ -36,3 +36,8 @@ News flow since mid-October is not Trainline-specific; CMA fees probe, ORR/retai
 No RNS or trading update since 1 Nov; the news batch is mostly routine (major-holdings notice, 23 Nov) plus options and unrelated items.  
 Early-Nov commentary includes a Peel Hunt downgrade and broker notes on UK growth risks; recycled H1 call themes (buyback, Ian Brown as CEO, regulatory uncertainty).  
 CMA fees probe, ORR/retail-code uncertainty and H1 UK consumer pressure are unchanged; no new primary outcomes in the supplied files.
+
+### 2026-12-10T12:43:20.474621+00:00
+No RNS trading update since 25 Nov; only routine Total Voting Rights (1 Dec), buybacks (30 Nov, 7 Dec) and JPMorgan major-holdings notices (27 Nov, 3 Dec).  
+Early-Dec news is generic third-party commentary (kalkine) with no new facts in the supplied batch.  
+CMA fees probe, ORR/retail-code uncertainty and H1 UK consumer pressure are unchanged.

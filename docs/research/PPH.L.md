@@ -1,6 +1,6 @@
 # PPHE Hotel Group Limited (PPH.L) — Research memo
 
-_Version 19 · Updated 2026-12-09T10:58:07.578781+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-10T09:11:06.992829+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -102,4 +102,9 @@ Buy screen is now 27 weeks persistent (7/22 models, stable); screen timing is **
 ### 2026-12-09T10:58:07.578781+00:00
 No new RNS or company filings since the 2 December refresh; the 9 December batch is third-party Kalkine/Simply Wall St commentary and US-ticker PPH options noise.  
 Buy screen is now 29 weeks persistent (7/22 models, stable); screen timing is **neutral** again (prior refresh was wait).  
+29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.
+
+### 2026-12-10T09:11:06.992829+00:00
+No new RNS or company filings since the 9 December refresh; the 10 December news batch is empty.  
+Buy screen is now 30 weeks persistent (7/22 models, stable); timing remains neutral; screening metrics are broadly unchanged.  
 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.

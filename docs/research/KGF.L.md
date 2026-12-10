@@ -1,6 +1,6 @@
 # Kingfisher plc (KGF.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T11:49:27.005779+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T10:39:19.888647+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.70
-Rationale: Q3 raised FY PBT/FCF guidance on trade and Screwfix momentum, but B&Q/France cyclicality and unchanged FCF/earnings basis warnings keep research neutral on the hold screen.
+Confidence: 0.68
+Rationale: No company update since Q3 guidance; a Dec Deutsche Bank Sell on 2027 consumer risk slightly weakens tone but research stays neutral on hold with unresolved FCF/earnings basis warnings.
 RiskTags: cyclical, competitive, governance, pension, leverage, accounting
 
 ## Weekly updates
@@ -38,3 +38,8 @@ News batch is thin (generic analyst/quote pages); quant buy persists with unchan
 24 Nov Q3 RNS: underlying LFL +0.8%; FY adjusted PBT raised to c.£610–640m and FCF to c.£490–520m; Screwfix, Poland and Iberia led, while B&Q LFL −1% and Brico Dépôt −5.3%.  
 Otherwise routine buybacks and PDMR since 1 Nov; Gundel CEO timetable unchanged.  
 Quant hold persists with wait timing and unchanged FCF/earnings definition warnings.
+
+### 2026-12-10T10:39:19.888647+00:00
+Since the 24 Nov Q3 RNS, filings are routine only: buybacks (including the week to 4 Dec), 30 Nov total voting rights and a 27 Nov PDMR notice—no new guidance or trading statement.  
+Deutsche Bank cut the stock to Sell on 4 Dec, citing 2027 consumer-driven earnings risk; other press is largely buyback rehashes or unrelated “Kingfisher” namesakes.  
+Quant hold is unchanged with the same FCF and earnings definition warnings.
