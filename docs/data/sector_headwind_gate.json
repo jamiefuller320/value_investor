@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T02:34:59.375007+00:00",
+  "generated_at": "2026-12-10T04:09:40.063701+00:00",
   "as_of": "2026-12-10",
   "observe_only": true,
   "influences_live": false,
@@ -8,7 +8,6 @@
   "universe": {
     "included": [
       "ftse350",
-      "tsx60",
       "aex",
       "aim",
       "atx",
@@ -26,12 +25,12 @@
       "psi20",
       "sp500",
       "asx200",
+      "tsx60",
       "smi",
       "sti",
       "us_adr_asia"
     ],
     "admitted_library_markets": [
-      "tsx60",
       "aex",
       "aim",
       "atx",
@@ -49,6 +48,7 @@
       "psi20",
       "sp500",
       "asx200",
+      "tsx60",
       "smi",
       "sti",
       "us_adr_asia"
@@ -204,58 +204,6 @@
             "sound": 64,
             "headwind": 2,
             "insufficient_data": 1
-          }
-        }
-      },
-      "tsx60": {
-        "sectors": 10,
-        "sound": 7,
-        "headwind": 0,
-        "insufficient_data": 3,
-        "members": 59,
-        "buy_tier_names": 17,
-        "buy_tier_by_verdict": {
-          "sound": 17,
-          "headwind": 0,
-          "insufficient_data": 0
-        },
-        "buy_tier_in_headwind_sector": 0,
-        "buy_tier_in_insufficient_data_sector": 0,
-        "buy_tier_sectors": 7,
-        "buy_tier_sectors_insufficient_data": 0,
-        "buy_tier_insufficient_data": [],
-        "buy_tier_missing_sector": [],
-        "names_with_chart_file": 57,
-        "chart_file_coverage_share": 0.966102,
-        "screen_date": "2026-12-10",
-        "as_of": "2026-12-10",
-        "earnings_inputs": {
-          "v0_screen_fields": {},
-          "earnings_growth_names": 55,
-          "earnings_growth_used": true
-        },
-        "buy_tier_by_basis": {
-          "own_market": {
-            "sound": 17,
-            "headwind": 0,
-            "insufficient_data": 0
-          },
-          "regional": {
-            "sound": 0,
-            "headwind": 0,
-            "insufficient_data": 0
-          }
-        },
-        "buy_tier_by_earnings_fallback": {
-          "used": {
-            "sound": 17,
-            "headwind": 0,
-            "insufficient_data": 0
-          },
-          "not_used": {
-            "sound": 0,
-            "headwind": 0,
-            "insufficient_data": 0
           }
         }
       },
@@ -1499,6 +1447,58 @@
             "sound": 24,
             "headwind": 4,
             "insufficient_data": 5
+          },
+          "not_used": {
+            "sound": 0,
+            "headwind": 0,
+            "insufficient_data": 0
+          }
+        }
+      },
+      "tsx60": {
+        "sectors": 10,
+        "sound": 7,
+        "headwind": 0,
+        "insufficient_data": 3,
+        "members": 59,
+        "buy_tier_names": 17,
+        "buy_tier_by_verdict": {
+          "sound": 17,
+          "headwind": 0,
+          "insufficient_data": 0
+        },
+        "buy_tier_in_headwind_sector": 0,
+        "buy_tier_in_insufficient_data_sector": 0,
+        "buy_tier_sectors": 7,
+        "buy_tier_sectors_insufficient_data": 0,
+        "buy_tier_insufficient_data": [],
+        "buy_tier_missing_sector": [],
+        "names_with_chart_file": 57,
+        "chart_file_coverage_share": 0.966102,
+        "screen_date": "2026-12-10",
+        "as_of": "2026-12-10",
+        "earnings_inputs": {
+          "v0_screen_fields": {},
+          "earnings_growth_names": 55,
+          "earnings_growth_used": true
+        },
+        "buy_tier_by_basis": {
+          "own_market": {
+            "sound": 17,
+            "headwind": 0,
+            "insufficient_data": 0
+          },
+          "regional": {
+            "sound": 0,
+            "headwind": 0,
+            "insufficient_data": 0
+          }
+        },
+        "buy_tier_by_earnings_fallback": {
+          "used": {
+            "sound": 17,
+            "headwind": 0,
+            "insufficient_data": 0
           },
           "not_used": {
             "sound": 0,
@@ -2775,739 +2775,6 @@
       "buy_tier_members": [
         "CNA.L"
       ]
-    },
-    "tsx60:Basic Materials": {
-      "market": "tsx60",
-      "sector": "Basic Materials",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "2 of 8 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 8,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 5,
-        "price_member_count": 7,
-        "price_coverage_share": 0.875,
-        "price_below_sma200_share": 0.714286,
-        "sector_return_63d": -0.136708,
-        "sector_return_63d_member_count": 7,
-        "sector_return_126d": 0.058684,
-        "sector_return_126d_member_count": 7,
-        "sector_drawdown_from_1y_high": -0.168569,
-        "sector_drawdown_member_count": 7,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 1,
-        "earnings_member_count": 7,
-        "earnings_coverage_share": 0.875,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.142857,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 1,
-        "operating_decline_member_count": 5,
-        "operating_decline_coverage_share": 0.625,
-        "operating_declining_share": 0.2,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": true,
-        "earnings_breadth_sources": {
-          "decline_store": 5,
-          "screen_earnings_growth": 2
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "ABX.TO",
-        "AEM.TO",
-        "FM.TO",
-        "FNV.TO",
-        "K.TO",
-        "NTR.TO",
-        "TECK-B.TO",
-        "WPM.TO"
-      ],
-      "buy_tier_members": [
-        "ABX.TO",
-        "K.TO",
-        "NTR.TO",
-        "TECK-B.TO"
-      ]
-    },
-    "tsx60:Communication Services": {
-      "market": "tsx60",
-      "sector": "Communication Services",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": false,
-      "verdict": "insufficient_data",
-      "reasons": [
-        {
-          "code": "TOO_FEW_SECTOR_MEMBERS",
-          "detail": "3 members; at least 4 are required.",
-          "source": "docs/data/latest.json reports[].sector"
-        }
-      ],
-      "metrics": {
-        "member_count": 3,
-        "as_of": "2026-12-10",
-        "earnings_component": "unavailable",
-        "earnings_breadth_sources": {
-          "decline_store": 0,
-          "screen_earnings_growth": 0
-        },
-        "earnings_fallback_used": false,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "BCE.TO",
-        "RCI-B.TO",
-        "T.TO"
-      ],
-      "buy_tier_members": []
-    },
-    "tsx60:Consumer Cyclical": {
-      "market": "tsx60",
-      "sector": "Consumer Cyclical",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 3/6; 3 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "3 of 6 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 6,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 1,
-        "price_member_count": 6,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.166667,
-        "sector_return_63d": 0.026887,
-        "sector_return_63d_member_count": 6,
-        "sector_return_126d": 0.043313,
-        "sector_return_126d_member_count": 6,
-        "sector_drawdown_from_1y_high": -0.055994,
-        "sector_drawdown_member_count": 6,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 1,
-        "earnings_member_count": 6,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.166667,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 1,
-        "operating_decline_member_count": 3,
-        "operating_decline_coverage_share": 0.5,
-        "operating_declining_share": 0.333333,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 3,
-          "screen_earnings_growth": 3
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "ATD.TO",
-        "CCL-B.TO",
-        "CTC-A.TO",
-        "GIL.TO",
-        "MG.TO",
-        "QSR.TO"
-      ],
-      "buy_tier_members": [
-        "CTC-A.TO",
-        "MG.TO"
-      ]
-    },
-    "tsx60:Consumer Defensive": {
-      "market": "tsx60",
-      "sector": "Consumer Defensive",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 3/5; 2 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "2 of 5 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 5,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 0,
-        "price_member_count": 5,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.0,
-        "sector_return_63d": 0.162793,
-        "sector_return_63d_member_count": 5,
-        "sector_return_126d": 0.116319,
-        "sector_return_126d_member_count": 5,
-        "sector_drawdown_from_1y_high": -0.012086,
-        "sector_drawdown_member_count": 5,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 0,
-        "earnings_member_count": 5,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.0,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 0,
-        "operating_decline_member_count": 3,
-        "operating_decline_coverage_share": 0.6,
-        "operating_declining_share": 0.0,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 3,
-          "screen_earnings_growth": 2
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "DOL.TO",
-        "L.TO",
-        "MRU.TO",
-        "SAP.TO",
-        "WN.TO"
-      ],
-      "buy_tier_members": [
-        "L.TO",
-        "MRU.TO",
-        "SAP.TO"
-      ]
-    },
-    "tsx60:Energy": {
-      "market": "tsx60",
-      "sector": "Energy",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 4/9; 4 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "4 of 9 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 9,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 2,
-        "price_member_count": 9,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.222222,
-        "sector_return_63d": -0.021872,
-        "sector_return_63d_member_count": 9,
-        "sector_return_126d": 0.018592,
-        "sector_return_126d_member_count": 9,
-        "sector_drawdown_from_1y_high": -0.062191,
-        "sector_drawdown_member_count": 9,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 3,
-        "earnings_member_count": 8,
-        "earnings_coverage_share": 0.888889,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.375,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 3,
-        "operating_decline_member_count": 4,
-        "operating_decline_coverage_share": 0.444444,
-        "operating_declining_share": 0.75,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 4,
-          "screen_earnings_growth": 4
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "CCO.TO",
-        "CNQ.TO",
-        "CVE.TO",
-        "ENB.TO",
-        "IMO.TO",
-        "PPL.TO",
-        "SU.TO",
-        "TOU.TO",
-        "TRP.TO"
-      ],
-      "buy_tier_members": [
-        "CNQ.TO",
-        "CVE.TO",
-        "SU.TO"
-      ]
-    },
-    "tsx60:Financial Services": {
-      "market": "tsx60",
-      "sector": "Financial Services",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 1/12; 11 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "11 of 12 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 12,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 1,
-        "price_member_count": 12,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.083333,
-        "sector_return_63d": 0.025722,
-        "sector_return_63d_member_count": 12,
-        "sector_return_126d": 0.098582,
-        "sector_return_126d_member_count": 12,
-        "sector_drawdown_from_1y_high": -0.05193,
-        "sector_drawdown_member_count": 12,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 3,
-        "earnings_member_count": 12,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.25,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 0,
-        "operating_decline_member_count": 1,
-        "operating_decline_coverage_share": 0.083333,
-        "operating_declining_share": 0.0,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 1,
-          "screen_earnings_growth": 11
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "BAM.TO",
-        "BMO.TO",
-        "BN.TO",
-        "BNS.TO",
-        "CM.TO",
-        "FFH.TO",
-        "IFC.TO",
-        "MFC.TO",
-        "POW.TO",
-        "RY.TO",
-        "SLF.TO",
-        "TD.TO"
-      ],
-      "buy_tier_members": [
-        "MFC.TO"
-      ]
-    },
-    "tsx60:Industrials": {
-      "market": "tsx60",
-      "sector": "Industrials",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "2 of 6 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 6,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 0,
-        "price_member_count": 6,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.0,
-        "sector_return_63d": 0.148577,
-        "sector_return_63d_member_count": 6,
-        "sector_return_126d": 0.165471,
-        "sector_return_126d_member_count": 6,
-        "sector_drawdown_from_1y_high": -0.004705,
-        "sector_drawdown_member_count": 6,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 2,
-        "earnings_member_count": 6,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.333333,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 1,
-        "operating_decline_member_count": 4,
-        "operating_decline_coverage_share": 0.666667,
-        "operating_declining_share": 0.25,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": true,
-        "earnings_breadth_sources": {
-          "decline_store": 4,
-          "screen_earnings_growth": 2
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "CAE.TO",
-        "CNR.TO",
-        "CP.TO",
-        "TRI.TO",
-        "WCN.TO",
-        "WSP.TO"
-      ],
-      "buy_tier_members": [
-        "CP.TO",
-        "WSP.TO"
-      ]
-    },
-    "tsx60:Real Estate": {
-      "market": "tsx60",
-      "sector": "Real Estate",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": false,
-      "verdict": "insufficient_data",
-      "reasons": [
-        {
-          "code": "TOO_FEW_SECTOR_MEMBERS",
-          "detail": "1 members; at least 4 are required.",
-          "source": "docs/data/latest.json reports[].sector"
-        }
-      ],
-      "metrics": {
-        "member_count": 1,
-        "as_of": "2026-12-10",
-        "earnings_component": "unavailable",
-        "earnings_breadth_sources": {
-          "decline_store": 0,
-          "screen_earnings_growth": 0
-        },
-        "earnings_fallback_used": false,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "FSV.TO"
-      ],
-      "buy_tier_members": []
-    },
-    "tsx60:Technology": {
-      "market": "tsx60",
-      "sector": "Technology",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "sound",
-      "reasons": [
-        {
-          "code": "NO_BROAD_HEADWIND",
-          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
-          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 2/5; 3 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "3 of 5 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 5,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 1,
-        "price_member_count": 4,
-        "price_coverage_share": 0.8,
-        "price_below_sma200_share": 0.25,
-        "sector_return_63d": 0.01102,
-        "sector_return_63d_member_count": 4,
-        "sector_return_126d": -0.009492,
-        "sector_return_126d_member_count": 4,
-        "sector_drawdown_from_1y_high": -0.134086,
-        "sector_drawdown_member_count": 4,
-        "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 0,
-        "earnings_member_count": 5,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "screen_earnings_growth_fallback",
-        "earnings_declining_share": 0.0,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 0,
-        "operating_decline_member_count": 2,
-        "operating_decline_coverage_share": 0.4,
-        "operating_declining_share": 0.0,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 2,
-          "screen_earnings_growth": 3
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "CLS.TO",
-        "CSU.TO",
-        "GIB-A.TO",
-        "OTEX.TO",
-        "SHOP.TO"
-      ],
-      "buy_tier_members": [
-        "GIB-A.TO",
-        "OTEX.TO"
-      ]
-    },
-    "tsx60:Utilities": {
-      "market": "tsx60",
-      "sector": "Utilities",
-      "screen_date": "2026-12-10",
-      "scope": "own_market",
-      "earnings_fallback_used": true,
-      "verdict": "insufficient_data",
-      "reasons": [
-        {
-          "code": "INSUFFICIENT_CORE_COVERAGE",
-          "detail": "Missing sufficient earnings breadth; each needs 4+ members and 60% coverage.",
-          "source": "docs/data/latest.json; docs/data/charts/{TICKER}.json"
-        },
-        {
-          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-          "detail": "Operating-decline coverage was 0/4; 3 members used earnings_growth.",
-          "source": "docs/data/operating_decline_gate.json names[].verdict"
-        },
-        {
-          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
-          "detail": "3 of 4 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
-          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
-        }
-      ],
-      "metrics": {
-        "member_count": 4,
-        "as_of": "2026-12-10",
-        "price_below_sma200_count": 1,
-        "price_member_count": 4,
-        "price_coverage_share": 1.0,
-        "price_below_sma200_share": 0.25,
-        "sector_return_63d": 0.028733,
-        "sector_return_63d_member_count": 4,
-        "sector_return_126d": 0.02117,
-        "sector_return_126d_member_count": 4,
-        "sector_drawdown_from_1y_high": -0.07697,
-        "sector_drawdown_member_count": 4,
-        "sector_drawdown_lookback_trading_days": 214,
-        "earnings_declining_count": 1,
-        "earnings_member_count": 3,
-        "earnings_coverage_share": 0.75,
-        "earnings_component": "unavailable",
-        "earnings_declining_share": 0.333333,
-        "earnings_fields_used": [
-          "earnings_growth"
-        ],
-        "operating_declining_count": 0,
-        "operating_decline_member_count": 0,
-        "operating_decline_coverage_share": 0.0,
-        "operating_declining_share": null,
-        "fund_or_trust_member_count": 0,
-        "operating_decline_store_present": true,
-        "operating_decline_component_available": false,
-        "earnings_breadth_sources": {
-          "decline_store": 0,
-          "screen_earnings_growth": 3
-        },
-        "earnings_fallback_used": true,
-        "thresholds": {
-          "minimum_members_with_data": 4,
-          "minimum_coverage_share": 0.6,
-          "price_breadth_headwind": 0.65,
-          "sector_return_126d_headwind": -0.1,
-          "earnings_breadth_headwind": 0.5,
-          "decline_breadth_headwind": 0.5,
-          "interim_eps_decline_member": 0.1,
-          "screen_earnings_growth_decline_member": -0.05
-        }
-      },
-      "members": [
-        "BIP-UN.TO",
-        "EMA.TO",
-        "FTS.TO",
-        "H.TO"
-      ],
-      "buy_tier_members": []
     },
     "aex:Basic Materials": {
       "market": "aex",
@@ -14614,6 +13881,739 @@
       ],
       "buy_tier_members": []
     },
+    "tsx60:Basic Materials": {
+      "market": "tsx60",
+      "sector": "Basic Materials",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "2 of 8 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 8,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 5,
+        "price_member_count": 7,
+        "price_coverage_share": 0.875,
+        "price_below_sma200_share": 0.714286,
+        "sector_return_63d": -0.136708,
+        "sector_return_63d_member_count": 7,
+        "sector_return_126d": 0.058684,
+        "sector_return_126d_member_count": 7,
+        "sector_drawdown_from_1y_high": -0.168569,
+        "sector_drawdown_member_count": 7,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 1,
+        "earnings_member_count": 7,
+        "earnings_coverage_share": 0.875,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.142857,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 1,
+        "operating_decline_member_count": 5,
+        "operating_decline_coverage_share": 0.625,
+        "operating_declining_share": 0.2,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": true,
+        "earnings_breadth_sources": {
+          "decline_store": 5,
+          "screen_earnings_growth": 2
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "ABX.TO",
+        "AEM.TO",
+        "FM.TO",
+        "FNV.TO",
+        "K.TO",
+        "NTR.TO",
+        "TECK-B.TO",
+        "WPM.TO"
+      ],
+      "buy_tier_members": [
+        "ABX.TO",
+        "K.TO",
+        "NTR.TO",
+        "TECK-B.TO"
+      ]
+    },
+    "tsx60:Communication Services": {
+      "market": "tsx60",
+      "sector": "Communication Services",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": false,
+      "verdict": "insufficient_data",
+      "reasons": [
+        {
+          "code": "TOO_FEW_SECTOR_MEMBERS",
+          "detail": "3 members; at least 4 are required.",
+          "source": "docs/data/latest.json reports[].sector"
+        }
+      ],
+      "metrics": {
+        "member_count": 3,
+        "as_of": "2026-12-10",
+        "earnings_component": "unavailable",
+        "earnings_breadth_sources": {
+          "decline_store": 0,
+          "screen_earnings_growth": 0
+        },
+        "earnings_fallback_used": false,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "BCE.TO",
+        "RCI-B.TO",
+        "T.TO"
+      ],
+      "buy_tier_members": []
+    },
+    "tsx60:Consumer Cyclical": {
+      "market": "tsx60",
+      "sector": "Consumer Cyclical",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 3/6; 3 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "3 of 6 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 6,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 1,
+        "price_member_count": 6,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.166667,
+        "sector_return_63d": 0.026887,
+        "sector_return_63d_member_count": 6,
+        "sector_return_126d": 0.043313,
+        "sector_return_126d_member_count": 6,
+        "sector_drawdown_from_1y_high": -0.055994,
+        "sector_drawdown_member_count": 6,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 1,
+        "earnings_member_count": 6,
+        "earnings_coverage_share": 1.0,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.166667,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 1,
+        "operating_decline_member_count": 3,
+        "operating_decline_coverage_share": 0.5,
+        "operating_declining_share": 0.333333,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 3,
+          "screen_earnings_growth": 3
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "ATD.TO",
+        "CCL-B.TO",
+        "CTC-A.TO",
+        "GIL.TO",
+        "MG.TO",
+        "QSR.TO"
+      ],
+      "buy_tier_members": [
+        "CTC-A.TO",
+        "MG.TO"
+      ]
+    },
+    "tsx60:Consumer Defensive": {
+      "market": "tsx60",
+      "sector": "Consumer Defensive",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 3/5; 2 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "2 of 5 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 5,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 0,
+        "price_member_count": 5,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.0,
+        "sector_return_63d": 0.162793,
+        "sector_return_63d_member_count": 5,
+        "sector_return_126d": 0.116319,
+        "sector_return_126d_member_count": 5,
+        "sector_drawdown_from_1y_high": -0.012086,
+        "sector_drawdown_member_count": 5,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 0,
+        "earnings_member_count": 5,
+        "earnings_coverage_share": 1.0,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.0,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 0,
+        "operating_decline_member_count": 3,
+        "operating_decline_coverage_share": 0.6,
+        "operating_declining_share": 0.0,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 3,
+          "screen_earnings_growth": 2
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "DOL.TO",
+        "L.TO",
+        "MRU.TO",
+        "SAP.TO",
+        "WN.TO"
+      ],
+      "buy_tier_members": [
+        "L.TO",
+        "MRU.TO",
+        "SAP.TO"
+      ]
+    },
+    "tsx60:Energy": {
+      "market": "tsx60",
+      "sector": "Energy",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 4/9; 4 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "4 of 9 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 9,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 2,
+        "price_member_count": 9,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.222222,
+        "sector_return_63d": -0.021872,
+        "sector_return_63d_member_count": 9,
+        "sector_return_126d": 0.018592,
+        "sector_return_126d_member_count": 9,
+        "sector_drawdown_from_1y_high": -0.062191,
+        "sector_drawdown_member_count": 9,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 3,
+        "earnings_member_count": 8,
+        "earnings_coverage_share": 0.888889,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.375,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 3,
+        "operating_decline_member_count": 4,
+        "operating_decline_coverage_share": 0.444444,
+        "operating_declining_share": 0.75,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 4,
+          "screen_earnings_growth": 4
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "CCO.TO",
+        "CNQ.TO",
+        "CVE.TO",
+        "ENB.TO",
+        "IMO.TO",
+        "PPL.TO",
+        "SU.TO",
+        "TOU.TO",
+        "TRP.TO"
+      ],
+      "buy_tier_members": [
+        "CNQ.TO",
+        "CVE.TO",
+        "SU.TO"
+      ]
+    },
+    "tsx60:Financial Services": {
+      "market": "tsx60",
+      "sector": "Financial Services",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 1/12; 11 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "11 of 12 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 12,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 1,
+        "price_member_count": 12,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.083333,
+        "sector_return_63d": 0.025722,
+        "sector_return_63d_member_count": 12,
+        "sector_return_126d": 0.098582,
+        "sector_return_126d_member_count": 12,
+        "sector_drawdown_from_1y_high": -0.05193,
+        "sector_drawdown_member_count": 12,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 3,
+        "earnings_member_count": 12,
+        "earnings_coverage_share": 1.0,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.25,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 0,
+        "operating_decline_member_count": 1,
+        "operating_decline_coverage_share": 0.083333,
+        "operating_declining_share": 0.0,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 1,
+          "screen_earnings_growth": 11
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "BAM.TO",
+        "BMO.TO",
+        "BN.TO",
+        "BNS.TO",
+        "CM.TO",
+        "FFH.TO",
+        "IFC.TO",
+        "MFC.TO",
+        "POW.TO",
+        "RY.TO",
+        "SLF.TO",
+        "TD.TO"
+      ],
+      "buy_tier_members": [
+        "MFC.TO"
+      ]
+    },
+    "tsx60:Industrials": {
+      "market": "tsx60",
+      "sector": "Industrials",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "2 of 6 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 6,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 0,
+        "price_member_count": 6,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.0,
+        "sector_return_63d": 0.148577,
+        "sector_return_63d_member_count": 6,
+        "sector_return_126d": 0.165471,
+        "sector_return_126d_member_count": 6,
+        "sector_drawdown_from_1y_high": -0.004705,
+        "sector_drawdown_member_count": 6,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 2,
+        "earnings_member_count": 6,
+        "earnings_coverage_share": 1.0,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.333333,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 1,
+        "operating_decline_member_count": 4,
+        "operating_decline_coverage_share": 0.666667,
+        "operating_declining_share": 0.25,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": true,
+        "earnings_breadth_sources": {
+          "decline_store": 4,
+          "screen_earnings_growth": 2
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "CAE.TO",
+        "CNR.TO",
+        "CP.TO",
+        "TRI.TO",
+        "WCN.TO",
+        "WSP.TO"
+      ],
+      "buy_tier_members": [
+        "CP.TO",
+        "WSP.TO"
+      ]
+    },
+    "tsx60:Real Estate": {
+      "market": "tsx60",
+      "sector": "Real Estate",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": false,
+      "verdict": "insufficient_data",
+      "reasons": [
+        {
+          "code": "TOO_FEW_SECTOR_MEMBERS",
+          "detail": "1 members; at least 4 are required.",
+          "source": "docs/data/latest.json reports[].sector"
+        }
+      ],
+      "metrics": {
+        "member_count": 1,
+        "as_of": "2026-12-10",
+        "earnings_component": "unavailable",
+        "earnings_breadth_sources": {
+          "decline_store": 0,
+          "screen_earnings_growth": 0
+        },
+        "earnings_fallback_used": false,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "FSV.TO"
+      ],
+      "buy_tier_members": []
+    },
+    "tsx60:Technology": {
+      "market": "tsx60",
+      "sector": "Technology",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "sound",
+      "reasons": [
+        {
+          "code": "NO_BROAD_HEADWIND",
+          "detail": "Price breadth/trend and the selected earnings/operating breadth stay below headwind thresholds.",
+          "source": "docs/data/charts/{TICKER}.json; docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 2/5; 3 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "3 of 5 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 5,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 1,
+        "price_member_count": 4,
+        "price_coverage_share": 0.8,
+        "price_below_sma200_share": 0.25,
+        "sector_return_63d": 0.01102,
+        "sector_return_63d_member_count": 4,
+        "sector_return_126d": -0.009492,
+        "sector_return_126d_member_count": 4,
+        "sector_drawdown_from_1y_high": -0.134086,
+        "sector_drawdown_member_count": 4,
+        "sector_drawdown_lookback_trading_days": 252,
+        "earnings_declining_count": 0,
+        "earnings_member_count": 5,
+        "earnings_coverage_share": 1.0,
+        "earnings_component": "screen_earnings_growth_fallback",
+        "earnings_declining_share": 0.0,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 0,
+        "operating_decline_member_count": 2,
+        "operating_decline_coverage_share": 0.4,
+        "operating_declining_share": 0.0,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 2,
+          "screen_earnings_growth": 3
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "CLS.TO",
+        "CSU.TO",
+        "GIB-A.TO",
+        "OTEX.TO",
+        "SHOP.TO"
+      ],
+      "buy_tier_members": [
+        "GIB-A.TO",
+        "OTEX.TO"
+      ]
+    },
+    "tsx60:Utilities": {
+      "market": "tsx60",
+      "sector": "Utilities",
+      "screen_date": "2026-12-10",
+      "scope": "own_market",
+      "earnings_fallback_used": true,
+      "verdict": "insufficient_data",
+      "reasons": [
+        {
+          "code": "INSUFFICIENT_CORE_COVERAGE",
+          "detail": "Missing sufficient earnings breadth; each needs 4+ members and 60% coverage.",
+          "source": "docs/data/latest.json; docs/data/charts/{TICKER}.json"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 0/4; 3 members used earnings_growth.",
+          "source": "docs/data/operating_decline_gate.json names[].verdict"
+        },
+        {
+          "code": "SCREEN_EARNINGS_GROWTH_FALLBACK",
+          "detail": "3 of 4 members used Yahoo quarterly earnings_growth because the decline store had no usable verdict for them.",
+          "source": "docs/data/library/markets/<market>/screen/latest_signals.csv earnings_growth"
+        }
+      ],
+      "metrics": {
+        "member_count": 4,
+        "as_of": "2026-12-10",
+        "price_below_sma200_count": 1,
+        "price_member_count": 4,
+        "price_coverage_share": 1.0,
+        "price_below_sma200_share": 0.25,
+        "sector_return_63d": 0.028733,
+        "sector_return_63d_member_count": 4,
+        "sector_return_126d": 0.02117,
+        "sector_return_126d_member_count": 4,
+        "sector_drawdown_from_1y_high": -0.07697,
+        "sector_drawdown_member_count": 4,
+        "sector_drawdown_lookback_trading_days": 214,
+        "earnings_declining_count": 1,
+        "earnings_member_count": 3,
+        "earnings_coverage_share": 0.75,
+        "earnings_component": "unavailable",
+        "earnings_declining_share": 0.333333,
+        "earnings_fields_used": [
+          "earnings_growth"
+        ],
+        "operating_declining_count": 0,
+        "operating_decline_member_count": 0,
+        "operating_decline_coverage_share": 0.0,
+        "operating_declining_share": null,
+        "fund_or_trust_member_count": 0,
+        "operating_decline_store_present": true,
+        "operating_decline_component_available": false,
+        "earnings_breadth_sources": {
+          "decline_store": 0,
+          "screen_earnings_growth": 3
+        },
+        "earnings_fallback_used": true,
+        "thresholds": {
+          "minimum_members_with_data": 4,
+          "minimum_coverage_share": 0.6,
+          "price_breadth_headwind": 0.65,
+          "sector_return_126d_headwind": -0.1,
+          "earnings_breadth_headwind": 0.5,
+          "decline_breadth_headwind": 0.5,
+          "interim_eps_decline_member": 0.1,
+          "screen_earnings_growth_decline_member": -0.05
+        }
+      },
+      "members": [
+        "BIP-UN.TO",
+        "EMA.TO",
+        "FTS.TO",
+        "H.TO"
+      ],
+      "buy_tier_members": []
+    },
     "smi:Basic Materials": {
       "market": "smi",
       "sector": "Basic Materials",
@@ -24505,602 +24505,6 @@
         "screen_date": "2026-12-09",
         "earnings_fallback_used": false,
         "deciding_sector_key": "ftse350:Utilities"
-      }
-    },
-    "tsx60": {
-      "ABX.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "AEM.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "FM.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "FNV.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "K.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "NTR.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "TECK-B.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "WPM.TO": {
-        "market": "tsx60",
-        "sector": "Basic Materials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Basic Materials"
-      },
-      "BCE.TO": {
-        "market": "tsx60",
-        "sector": "Communication Services",
-        "sector_verdict": "sound",
-        "sector_basis": "regional",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "region:north_america:Communication Services",
-        "region": "north_america"
-      },
-      "RCI-B.TO": {
-        "market": "tsx60",
-        "sector": "Communication Services",
-        "sector_verdict": "sound",
-        "sector_basis": "regional",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "region:north_america:Communication Services",
-        "region": "north_america"
-      },
-      "T.TO": {
-        "market": "tsx60",
-        "sector": "Communication Services",
-        "sector_verdict": "sound",
-        "sector_basis": "regional",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "region:north_america:Communication Services",
-        "region": "north_america"
-      },
-      "ATD.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "CCL-B.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "CTC-A.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "GIL.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "MG.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "QSR.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Cyclical",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Cyclical"
-      },
-      "DOL.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Defensive",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Defensive"
-      },
-      "L.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Defensive",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Defensive"
-      },
-      "MRU.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Defensive",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Defensive"
-      },
-      "SAP.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Defensive",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Defensive"
-      },
-      "WN.TO": {
-        "market": "tsx60",
-        "sector": "Consumer Defensive",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Consumer Defensive"
-      },
-      "CCO.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "CNQ.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "CVE.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "ENB.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "IMO.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "PPL.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "SU.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "TOU.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "TRP.TO": {
-        "market": "tsx60",
-        "sector": "Energy",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Energy"
-      },
-      "BAM.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "BMO.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "BN.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "BNS.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "CM.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "FFH.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "IFC.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "MFC.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "POW.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "RY.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "SLF.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "TD.TO": {
-        "market": "tsx60",
-        "sector": "Financial Services",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Financial Services"
-      },
-      "CAE.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "CNR.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "CP.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "TRI.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "WCN.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "WSP.TO": {
-        "market": "tsx60",
-        "sector": "Industrials",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Industrials"
-      },
-      "FSV.TO": {
-        "market": "tsx60",
-        "sector": "Real Estate",
-        "sector_verdict": "insufficient_data",
-        "sector_basis": "regional",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "region:north_america:Real Estate",
-        "region": "north_america"
-      },
-      "CLS.TO": {
-        "market": "tsx60",
-        "sector": "Technology",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Technology"
-      },
-      "CSU.TO": {
-        "market": "tsx60",
-        "sector": "Technology",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Technology"
-      },
-      "GIB-A.TO": {
-        "market": "tsx60",
-        "sector": "Technology",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Technology"
-      },
-      "OTEX.TO": {
-        "market": "tsx60",
-        "sector": "Technology",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Technology"
-      },
-      "SHOP.TO": {
-        "market": "tsx60",
-        "sector": "Technology",
-        "sector_verdict": "sound",
-        "sector_basis": "own_market",
-        "own_market_verdict": "sound",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Technology"
-      },
-      "BIP-UN.TO": {
-        "market": "tsx60",
-        "sector": "Utilities",
-        "sector_verdict": "insufficient_data",
-        "sector_basis": "own_market",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Utilities"
-      },
-      "EMA.TO": {
-        "market": "tsx60",
-        "sector": "Utilities",
-        "sector_verdict": "insufficient_data",
-        "sector_basis": "own_market",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Utilities"
-      },
-      "FTS.TO": {
-        "market": "tsx60",
-        "sector": "Utilities",
-        "sector_verdict": "insufficient_data",
-        "sector_basis": "own_market",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Utilities"
-      },
-      "H.TO": {
-        "market": "tsx60",
-        "sector": "Utilities",
-        "sector_verdict": "insufficient_data",
-        "sector_basis": "own_market",
-        "own_market_verdict": "insufficient_data",
-        "screen_date": "2026-12-10",
-        "earnings_fallback_used": true,
-        "deciding_sector_key": "tsx60:Utilities"
       }
     },
     "aex": {
@@ -38757,6 +38161,602 @@
         "screen_date": "2026-12-08",
         "earnings_fallback_used": true,
         "deciding_sector_key": "asx200:Utilities"
+      }
+    },
+    "tsx60": {
+      "ABX.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "AEM.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "FM.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "FNV.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "K.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "NTR.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "TECK-B.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "WPM.TO": {
+        "market": "tsx60",
+        "sector": "Basic Materials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Basic Materials"
+      },
+      "BCE.TO": {
+        "market": "tsx60",
+        "sector": "Communication Services",
+        "sector_verdict": "sound",
+        "sector_basis": "regional",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "region:north_america:Communication Services",
+        "region": "north_america"
+      },
+      "RCI-B.TO": {
+        "market": "tsx60",
+        "sector": "Communication Services",
+        "sector_verdict": "sound",
+        "sector_basis": "regional",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "region:north_america:Communication Services",
+        "region": "north_america"
+      },
+      "T.TO": {
+        "market": "tsx60",
+        "sector": "Communication Services",
+        "sector_verdict": "sound",
+        "sector_basis": "regional",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "region:north_america:Communication Services",
+        "region": "north_america"
+      },
+      "ATD.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "CCL-B.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "CTC-A.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "GIL.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "MG.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "QSR.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Cyclical",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Cyclical"
+      },
+      "DOL.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Defensive",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Defensive"
+      },
+      "L.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Defensive",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Defensive"
+      },
+      "MRU.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Defensive",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Defensive"
+      },
+      "SAP.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Defensive",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Defensive"
+      },
+      "WN.TO": {
+        "market": "tsx60",
+        "sector": "Consumer Defensive",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Consumer Defensive"
+      },
+      "CCO.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "CNQ.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "CVE.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "ENB.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "IMO.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "PPL.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "SU.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "TOU.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "TRP.TO": {
+        "market": "tsx60",
+        "sector": "Energy",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Energy"
+      },
+      "BAM.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "BMO.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "BN.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "BNS.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "CM.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "FFH.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "IFC.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "MFC.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "POW.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "RY.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "SLF.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "TD.TO": {
+        "market": "tsx60",
+        "sector": "Financial Services",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Financial Services"
+      },
+      "CAE.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "CNR.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "CP.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "TRI.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "WCN.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "WSP.TO": {
+        "market": "tsx60",
+        "sector": "Industrials",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Industrials"
+      },
+      "FSV.TO": {
+        "market": "tsx60",
+        "sector": "Real Estate",
+        "sector_verdict": "insufficient_data",
+        "sector_basis": "regional",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "region:north_america:Real Estate",
+        "region": "north_america"
+      },
+      "CLS.TO": {
+        "market": "tsx60",
+        "sector": "Technology",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Technology"
+      },
+      "CSU.TO": {
+        "market": "tsx60",
+        "sector": "Technology",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Technology"
+      },
+      "GIB-A.TO": {
+        "market": "tsx60",
+        "sector": "Technology",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Technology"
+      },
+      "OTEX.TO": {
+        "market": "tsx60",
+        "sector": "Technology",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Technology"
+      },
+      "SHOP.TO": {
+        "market": "tsx60",
+        "sector": "Technology",
+        "sector_verdict": "sound",
+        "sector_basis": "own_market",
+        "own_market_verdict": "sound",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Technology"
+      },
+      "BIP-UN.TO": {
+        "market": "tsx60",
+        "sector": "Utilities",
+        "sector_verdict": "insufficient_data",
+        "sector_basis": "own_market",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Utilities"
+      },
+      "EMA.TO": {
+        "market": "tsx60",
+        "sector": "Utilities",
+        "sector_verdict": "insufficient_data",
+        "sector_basis": "own_market",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Utilities"
+      },
+      "FTS.TO": {
+        "market": "tsx60",
+        "sector": "Utilities",
+        "sector_verdict": "insufficient_data",
+        "sector_basis": "own_market",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Utilities"
+      },
+      "H.TO": {
+        "market": "tsx60",
+        "sector": "Utilities",
+        "sector_verdict": "insufficient_data",
+        "sector_basis": "own_market",
+        "own_market_verdict": "insufficient_data",
+        "screen_date": "2026-12-10",
+        "earnings_fallback_used": true,
+        "deciding_sector_key": "tsx60:Utilities"
       }
     },
     "smi": {
