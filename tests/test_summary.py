@@ -5890,6 +5890,40 @@ def test_guard_screening_snapshot_export_healthcare_uses_trailing_fcf_on_export(
     assert guarded["adjusted_signal"] == "buy"
 
 
+def test_guard_screening_snapshot_export_healthcare_ignores_primary_fcf():
+    """eng-20261210-03: export enforcement must not use reconciled primary_fcf for healthcare."""
+    from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
+
+    snapshot = {
+        "ticker": "PHAR.L",
+        "sector": "Health Care",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.8,
+        "free_cashflow": 119_000_000.0,
+        "free_cashflow_screen_ttm": -66_125_000.0,
+        "primary_fcf": 119_000_000.0,
+        "healthcare_overlay": False,
+    }
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "PHAR.L",
+                "model_id": "piotroski_f",
+                "passed": False,
+                "score": 4 / 9,
+                "reasons": "['F-Score=4/9']",
+                "failed_criteria": "[]",
+            }
+        ]
+    )
+
+    guarded = guard_screening_snapshot_export(snapshot, model_results=model_results)
+
+    assert guarded["healthcare_overlay"] is True
+    assert guarded["adjusted_signal"] == "buy"
+
+
 def test_guard_screening_snapshot_export_applies_healthcare_price_erosion_overlay():
     from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
 
