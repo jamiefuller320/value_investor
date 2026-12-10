@@ -1,91 +1,15 @@
 {
-  "run_at": "2026-12-10T01:46:00.462967+00:00",
+  "run_at": "2026-12-10T04:32:40.289073+00:00",
   "market_id": "hang_seng",
-  "targets": [
-    "0001.HK"
-  ],
-  "target_details": [
-    {
-      "ticker": "0001.HK",
-      "priority_score": 14.698599999999999,
-      "filings_total": 11,
-      "filings_with_body": 10,
-      "indexed_without_body": 1,
-      "reason": "indexed_without_body"
-    }
-  ],
-  "results": [
-    {
-      "ticker": "0001.HK",
-      "reason": "indexed_without_body",
-      "before": {
-        "filings_total": 11,
-        "filings_with_body": 10,
-        "indexed_without_body": 1
-      },
-      "after": {
-        "filings_total": 11,
-        "filings_with_body": 10,
-        "indexed_without_body": 1
-      },
-      "improved": false,
-      "regime": "asia_filings",
-      "filings_summary": {
-        "total": 11,
-        "annual": 5,
-        "interim": 6,
-        "trading_update": 0,
-        "other": 0,
-        "with_body": 10,
-        "period_coverage": {
-          "annual": {
-            "total": 5,
-            "with_body": 5
-          },
-          "interim": {
-            "total": 6,
-            "with_body": 5
-          },
-          "trading_update": {
-            "total": 0,
-            "with_body": 0
-          },
-          "other": {
-            "total": 0,
-            "with_body": 0
-          }
-        }
-      },
-      "ticker_budget_hit": false,
-      "hang_stop": null,
-      "ir_exhausted": false,
-      "ir_refetch": {
-        "attempted": 0,
-        "fetched": 0,
-        "failed": 0,
-        "with_body_before": 10,
-        "with_body_after": 10,
-        "investegate_fallbacks": 0,
-        "skipped_unfetchable": 0,
-        "retry_cleared": 0,
-        "deadline_hit": false,
-        "merge": {
-          "added": 0,
-          "total_allowlist": 0,
-          "note": "no allowlist urls for ticker"
-        },
-        "shared_body_propagated": 0,
-        "ir_metadata_reconciled": 0,
-        "note": "no missing IR allowlist bodies"
-      }
-    }
-  ],
+  "targets": [],
+  "target_details": [],
+  "results": [],
   "improved": [],
   "errors": [],
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-12-10T01:45:38.321706+00:00",
+    "snapshot_at": "2026-12-10T04:32:35.917305+00:00",
     "market_id": "hang_seng",
     "buy_tier_count": 23,
     "unmeasured_buy_tier": 0,
@@ -125,6 +49,7 @@
       "0285.HK": 2
     },
     "parked_tickers": [
+      "0001.HK",
       "0285.HK",
       "0288.HK",
       "0857.HK",
@@ -132,20 +57,17 @@
       "0941.HK",
       "0968.HK",
       "1109.HK",
-      "2331.HK",
-      "9961.HK"
+      "2331.HK"
     ],
     "parked_count": 9,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 1,
-    "effective_indexed_without_body_tickers": [
-      "0001.HK"
-    ],
-    "ingest_exhausted": false
+    "effective_indexed_without_body": 0,
+    "effective_indexed_without_body_tickers": [],
+    "ingest_exhausted": true
   },
   "health_after": {
-    "snapshot_at": "2026-12-10T01:45:51.354294+00:00",
+    "snapshot_at": "2026-12-10T04:32:40.251643+00:00",
     "market_id": "hang_seng",
     "buy_tier_count": 23,
     "unmeasured_buy_tier": 0,
@@ -218,7 +140,7 @@
   },
   "critical_path": {
     "market_id": "hang_seng",
-    "assessed_at": "2026-12-10T01:45:42.466096+00:00",
+    "assessed_at": "2026-12-10T04:32:39.031023+00:00",
     "unmeasured": [],
     "zero_body": [],
     "indexed_without_body": [
@@ -284,9 +206,9 @@
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 7.1213777929999935,
-  "budget_seconds": 7189.468394517899,
-  "leftover_seconds": 7182.347016724899,
+  "used_seconds": 0.0013196179999965807,
+  "budget_seconds": 7192.360803842545,
+  "leftover_seconds": 7192.359484224545,
   "blocker_ticker": null,
   "per_ticker_max_seconds": null,
   "pin_tickers": [
@@ -296,9 +218,9 @@
   "exhaustion": {
     "schema_version": 1,
     "market_id": "hang_seng",
-    "updated_at": "2026-12-10T01:45:51.361460+00:00",
+    "updated_at": "2026-12-10T04:32:40.257518+00:00",
     "exhausted": true,
-    "complete_zero_improve_runs": 3,
+    "complete_zero_improve_runs": 4,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -461,19 +383,9 @@
     "learning_admitted_changed": false
   },
   "parked_hunter_compile": {
-    "compiled_count": 1,
-    "task_ids": [
-      "eng-20261210-01"
-    ],
-    "task_count": 349,
-    "market_id": "hang_seng",
-    "hunter_ticker": "0001.HK",
-    "hunter_tickers": [
-      "0001.HK"
-    ],
-    "priority_score": 12.0,
-    "wait_behind_task_id": "",
-    "leftover_key_bodies": false
+    "compiled_count": 0,
+    "reason": "open parked-source hunter already queued",
+    "task_id": "eng-20261210-02"
   },
   "not_on_t212_skipped": [
     "0883.HK",
