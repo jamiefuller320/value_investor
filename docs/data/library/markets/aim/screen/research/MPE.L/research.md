@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 43 · Updated 2026-12-10T07:53:12.813260+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T10:52:23.094662+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: Empty news batch; 10 Dec own-shares RNS only; 27 Nov crop update supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
+Rationale: Yahoo valuation piece only; no new RNS after 10 Dec buyback; 27 Nov crop update supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -214,4 +214,9 @@ Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumu
 ### 2026-12-10T07:53:12.813260+00:00
 News batch since the 9 Dec refresh is empty; no new articles in the supplied sources.  
 Filings add 10 Dec “transaction in own shares” only (VWAP ~1,847.46p on 9 Dec purchases); last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-10T10:52:23.094662+00:00
+News since the 07:53 UTC refresh adds one third-party Yahoo piece on valuation and cash flow; no new operating data in the supplied batch.  
+Filings pull at ~10:50 UTC shows no RNS after 10 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
 Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

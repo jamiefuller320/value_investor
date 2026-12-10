@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 42 · Updated 2026-12-10T07:39:57.242904+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T10:33:59.226124+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; dip-buy commentary flags Mar-2026 earnings vs operating income—oversupply and Wind themes unresolved; research weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; new backlog commentary is unverified—oversupply, Wind retrenchment and FCF-basis gaps unresolved; research weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
 
 ## Weekly updates
@@ -207,4 +207,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis 
 ### 2026-12-10T07:39:57.242904+00:00
 10 Dec batch is mostly options noise; one Yahoo piece debates buying the dip and cites March 2026 net income far above operating income—unverified beyond the summary.  
 07:39 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-10T10:33:59.226124+00:00
+Since the 07:39 UTC run, the batch adds one Yahoo piece on CEO commentary that backlog could reach ~$250bn by 2027 on AI power demand—unverified beyond the summary; no new SEC filings.
+10:33 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
 Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.

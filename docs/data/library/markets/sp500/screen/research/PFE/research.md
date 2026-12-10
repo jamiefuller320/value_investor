@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 43 · Updated 2026-12-10T07:56:33.997680+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T10:56:35.143653+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Research still weakens the buy case: Q3 filings are unchanged and the 10 Dec batch adds only a one-day share move and options pages, so leverage, patent-cliff and litigation risks stay unaddressed.
+Rationale: Research still weakens the buy case: Q3 filings are unchanged, the 10 Dec 10:56 news batch is empty, and leverage, patent-cliff and litigation risks remain unaddressed.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -210,4 +210,9 @@ No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation an
 ### 2026-12-10T07:56:33.997680+00:00
 No material change since the 9 Dec refresh.  
 The 10 Dec batch is only a Yahoo piece on a modest one-day share decline and an options chart page—no issuer fundamentals.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-10T10:56:35.143653+00:00
+No material change since the 07:56 refresh.  
+The 10:56 news batch has no articles; no Pfizer-specific fundamentals.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.

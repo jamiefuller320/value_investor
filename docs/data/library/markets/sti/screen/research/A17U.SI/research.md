@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 15 · Updated 2026-12-09T06:05:55.608419+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-10T09:59:34.130970+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -73,4 +73,9 @@ Yahoo FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly ca
 ### 2026-12-09T06:05:55.608419+00:00
 No new articles in the 9 Dec 06:05 news batch since the 03:01 structured verdict.  
 9 Dec source refresh: filings index and IR presentation metrics remain empty.  
+FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows missing again (carried forward).
+
+### 2026-12-10T09:59:34.130970+00:00
+One new headline in the 10 Dec news batch (Asia ex-Japan REIT index ETF page on Yahoo); no CapitaLand Ascendas REIT company announcements.  
+10 Dec source refresh: filings index and IR presentation metrics remain empty.  
 FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows missing again (carried forward).

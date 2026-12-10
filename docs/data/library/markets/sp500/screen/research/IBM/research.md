@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 43 · Updated 2026-12-10T07:44:12.184424+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T10:39:41.478263+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Post-quantum and IBM–AWS deployment headlines add strategic colour, but without new filings research stays neutral on the buy case while leverage, pension and competitive risks persist.
+Rationale: IBM–AWS post-quantum headlines add strategic colour only; without new filings research stays neutral on the buy case while leverage, pension and competitive risks persist.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -212,4 +212,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library; 
 ### 2026-12-10T07:44:12.184424+00:00
 Since the 9 Dec run, headlines extend post-quantum momentum (a reported ~6.8% 8 Dec gain), preview IBM Quantum Day on 10 Dec at Yorktown Heights, and describe IBM–AWS engineers embedded to help firms migrate encryption.
 One Google quantum piece is sector context only; it adds no IBM issuer fundamentals.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T10:39:41.478263+00:00
+Since the 07:44 run, one headline restates the IBM–AWS Transformation Group pairing AI agents with post-quantum cryptography for legacy modernisation in regulated industries.  
+It adds no filing-backed issuer fundamentals beyond themes already in the 9 Dec batch.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 55 · Updated 2026-12-10T07:31:23.193131+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-10T10:23:13.485395+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Geminiforce and Braze-deal progress do not offset softer cRPO/Q4 guidance; filing-backed FY26 FCF (~$14.4bn) still supports accumulate rather than full Strong Buy confirmation.
+Rationale: No new disclosure since the 3 Dec 10-Q; softer cRPO/Q4 guidance still weakens the Strong Buy case versus filing-backed FY26 FCF (~$14.4bn), so research stays on accumulate.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -270,3 +270,8 @@ Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged; le
 10 Dec batch adds Google Cloud Geminiforce, Braze deal-completion checks after earnings, sector software weakness ahead of Adobe Q4, and Wednesday fall plus co-founder Harris sales in coverage.
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
 Softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.
+
+### 2026-12-10T10:23:13.485395+00:00
+The 10 Dec 10:22 UTC news batch adds no articles since the 07:31 UTC refresh.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.

@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 42 · Updated 2026-12-10T08:17:07.517404+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T11:20:52.574772+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Officer Form 144 sales and award vestings add no new fundamentals; furnished Q4 margin, inventory and leverage stay unresolved with no SEC items after 23 November, so research still weakens the strong buy screen.
+Rationale: Empty news since the morning refresh adds nothing; without a periodic filing after 23 November, furnished Q4 margin, inventory and leverage stay unresolved, so research still weakens the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -208,3 +208,8 @@ No new SEC items since the 23 November 8-K; periodic reports in the set still en
 Since the 9 December evening refresh, headlines are mostly Form 144 proposed officer share sales and routine executive award vestings; a Nvidia chip-logistics piece is sector-only.
 No new SEC items since the 23 November 8-K; periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026).
 Post-Q4 margin, inventory and leverage concerns versus the strong buy screen are unchanged.
+
+### 2026-12-10T11:20:52.574772+00:00
+No material change.  
+The 10 December news batch since the morning refresh returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
+Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.

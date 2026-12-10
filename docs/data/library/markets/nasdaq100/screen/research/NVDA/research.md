@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 23 · Updated 2026-12-10T07:54:35.560058+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-10T10:53:41.360969+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -111,3 +111,8 @@ The 19:11 EDGAR pack is unchanged—still no Oct-quarter 10-Q body; filed OCF/FC
 Nvidia filed its delayed Oct-25 quarter 10-Q on 9 Dec; the 07:54 EDGAR pack now includes the body, with material control weaknesses, ineffective disclosure controls, and SEC, DOJ and Commerce Megaspeed-related probes.
 The filing discloses multiple securities lawsuits, ongoing board investigations, and reasonably possible material fines on a Taiwan export-compliance review; press also notes Huang’s $1 salary and ARK trimming NVDA.
 Nine-month operating cash flow in the filing is $122.7B; regulatory, governance, accounting and litigation overhang persists versus the strong buy screen signal.
+
+### 2026-12-10T10:53:41.360969+00:00
+Post-07:54 news is options-quote pages, third-party valuation commentary and unrelated sector headlines—not new company or regulatory disclosures.  
+No further SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q already in the pack; nine-month operating cash flow remains $122.7B on the filing.  
+Regulatory, governance, accounting and litigation overhang from the 10-Q is unchanged versus the prior refresh.

@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 3 · Updated 2026-12-10T08:01:44.589696+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-10T11:02:57.738045+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: FY26 cash flows in sources still match the screen and press on AI/inference demand is supportive, but no quality families pass and December memory-cycle warnings still weaken the strong-buy case.
+Rationale: FY26 cash flows in sources still match the screen, but zero quality families pass and fresh NAND supply-competition plus sector pullback press weaken the strong-buy case—no new filing or guidance.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Earlier 9 Dec commentary already highlighted NAND cyclicality warnings and a sha
 Financial refresh on 10 Dec leaves FY26 OCF/FCF at $11.67B / $11.49B; still zero passing quality families on the screen snapshot.
 News since the 9 Dec verdict adds CEO/CFO commentary on data-centre mix and inference NAND demand, plus mixed sell-side notes (Goldman lead rank vs Bernstein memory-peak warnings)—no new company filing or guidance.
 NAND cyclicality debate is unchanged: constructive demand narrative versus sector pullback commentary.
+
+### 2026-12-10T11:02:57.738045+00:00
+11:02 source refresh leaves FY26 OCF/FCF unchanged at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 08:01 verdict, news adds reported YMTC NAND factory expansion (competitive supply) and Benzinga coverage of Thursday share weakness—no company filing or guidance.  
+Constructive inference-demand commentary in prior batches is unchanged; cyclical downside risk is not resolved in the files.

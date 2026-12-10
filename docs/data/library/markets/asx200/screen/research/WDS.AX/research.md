@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 5 · Updated 2026-12-10T08:24:03.451749+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T11:26:23.234229+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.68
-Rationale: Filings support screen OCF (~$7.2bn) but statutory FCF −$0.78bn, dividends above APM FCF, and cyclical/leverage risks weaken the buy signal; new commentary adds no filings.
+Rationale: Filings support screen OCF (~$7.2bn) but statutory FCF −$0.78bn, dividends above APM FCF, and cyclical/leverage risks weaken the buy signal; Senegal headline adds no filings.
 RiskTags: cyclical, leverage, key_person, regulatory
 
 ## Weekly updates
@@ -32,4 +32,9 @@ Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary c
 ### 2026-12-10T08:24:03.451749+00:00
 One Yahoo piece (10 Dec) lists WDS among undervalued DCF-screen names; rate/macro commentary only—no new ASX filings in this batch.
 FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.
+Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.
+
+### 2026-12-10T11:26:23.234229+00:00
+One Kalkine piece (10 Dec) on the Senegal agreement and Sangomar’s 2027 focus; commentary only—no new ASX filings in this batch.  
+FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.  
 Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.

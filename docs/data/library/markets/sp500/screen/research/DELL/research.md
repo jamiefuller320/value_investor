@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 48 · Updated 2026-12-10T07:34:06.978482+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-10T10:26:45.821111+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.59
-Rationale: Kennedy press reiterates ~$132bn backlog and strong AI orders but flags weaker PCs; on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
+Rationale: No new articles or SEC extracts; on-file Q3 8-K and ~$132bn backlog themes are unchanged, so research stays neutral on screen hold.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -238,3 +238,8 @@ Screen remains **hold**; cyclical and competitive press is louder without filing
 The 07:33 UTC batch adds Yahoo copy on CFO Kennedy’s Barclays remarks: ~$132bn backlog, ~$60bn orders in each of the past two quarters, and a weaker PC outlook, plus TerraFlow AI Factory partnership headlines and routine earnings-growth mentions.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; cyclical mix risk in press is louder without filing corroboration.
+
+### 2026-12-10T10:26:45.821111+00:00
+The 10:26 UTC news batch adds no articles since the 07:34 UTC refresh.  
+On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
+Screen remains **hold**; no material change.

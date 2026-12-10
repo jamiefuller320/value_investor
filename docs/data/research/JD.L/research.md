@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 33 · Updated 2026-12-10T07:49:47.374140+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-10T10:47:06.449091+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -164,4 +164,9 @@ Screen is Buy (1 week; deteriorating trend; neutral timing); FCF definition/basi
 ### 2026-12-10T07:49:47.374140+00:00
 No material change since the 9 Dec 18:37 UTC refresh.  
 News batch since then returned no articles; filings index refresh (07:49 UTC, 10 Dec) adds nothing—still no indexed Q3 trading RNS.  
+Buy screen (1 week; deteriorating trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-10T10:47:06.449091+00:00
+No material change since the 10 Dec 07:49 UTC refresh.  
+News batch since then returned no articles; filings index refresh (10:46 UTC) adds nothing—still no indexed Q3 trading RNS.  
 Buy screen (1 week; deteriorating trend; neutral timing); FCF definition/basis overlay unchanged.

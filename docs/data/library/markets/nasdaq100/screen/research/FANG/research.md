@@ -1,6 +1,6 @@
 # Diamondback Energy, Inc. (FANG) — Research memo
 
-_Version 7 · Updated 2026-12-10T08:14:08.223446+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-10T11:17:29.319526+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -42,3 +42,8 @@ Double Eagle (~$5bn), leverage, and absent deal filing detail remain the active 
 Q3 2026 10-Q shows strong Q3 results, nine-month OCF ~$8.0bn, debt ~$11.7bn and cash ~$558m; the Nov 16 8-K discloses a pending Midland deal for ~$2.15bn cash plus ~15.56m shares.
 The 08:13 news batch adds sell-side positivity and power/data-centre JV headlines amid heavy unrelated “FANG” ticker noise; no filings beyond the existing set.
 Pending acquisition funding and cyclical/impairment risk still temper conviction versus the screen’s strong buy.
+
+### 2026-12-10T11:17:29.319526+00:00
+No material change.  
+The 11:17 news batch adds only DoorDash “Andy Fang” insider-sale noise, not Diamondback Energy.  
+Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged in the supplied sources.

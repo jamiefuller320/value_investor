@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 43 · Updated 2026-12-10T08:08:55.013954+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T11:12:43.904465+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.66
-Rationale: Bernstein near-peak memory press and peer falls weaken timing, but Zacks screen attention and on-file TTM FCF ~$4.29bn partly confirm the buy; cyclical and structural risks remain unresolved.
+Rationale: One thin Yahoo growth-multiple headline mildly supports the buy, but zero quant model passes and Bernstein peak-cycle press leave cyclical and structural risks only partly resolved versus on-file TTM FCF.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -215,3 +215,8 @@ Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged
 Wednesday’s batch adds Bernstein’s 7 Dec near-peak memory-pricing call (WDC cited among memory/storage names that fell) and a Zacks Screen of the Week highlight; peer Sandisk pieces and options pages add little on WDC fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-10T11:12:43.904465+00:00
+The post-08:08 batch adds one thin Yahoo third-party piece contrasting WDC sales growth with higher-multiple chip names; the supplied summary adds no new fundamentals.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstein near-peak memory themes from the prior refresh are unchanged.

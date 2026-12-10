@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 49 · Updated 2026-12-10T07:15:51.760512+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-10T10:03:10.244677+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -240,4 +240,9 @@ Quantitative screen signal remains **strong buy**.
 ### 2026-12-10T07:15:51.760512+00:00
 Since the 9 Dec refresh, news reports Q4 revenue and EPS above targets but ARR and FY2027 revenue outlook disappointed (~$1bn below consensus in summaries), with sharp share reactions.  
 The 9 Dec 8-K furnishes FY2026 results (press release cites record revenue and operating cash flow) and discloses Q4 sales-reorganisation restructuring; Q3 FY2026 10-Q is still the latest interim filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-10T10:03:10.244677+00:00
+No material change since the 07:15 UTC refresh on 10 Dec 2026.  
+The 10:02 news batch adds three post–Q4 derivative items (Q4 revenue/EPS recap, index-loser movers); the 9 Dec 8-K and filing set are unchanged.  
 Quantitative screen signal remains **strong buy**.

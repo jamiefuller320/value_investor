@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 17 · Updated 2026-12-10T07:28:26.341518+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-10T10:19:01.873506+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: FY26 unaudited finals confirm revenue and adjusted PBT growth, strong pre-investment FCF and net cash; no new disclosure since; H1 FY27 UK LFL guidance tempers pace but research still supports accumulate on the buy screen.
+Rationale: FY26 unaudited finals support earnings and net cash; no new company disclosure since 2 Dec; H1 FY27 UK LFL caution tempers pace but research still confirms accumulate on the buy screen.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -84,4 +84,9 @@ Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accou
 ### 2026-12-10T07:28:26.341518+00:00
 No material change: the 10 Dec 07:27 news pull adds no articles since the 9 Dec 18:10 refresh.  
 Filings re-fetched at 07:28 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-10T10:19:01.873506+00:00
+No material change: the 10 Dec 10:18 news pull adds no articles since the 07:28 refresh.  
+Filings re-fetched at 10:18 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
 Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.

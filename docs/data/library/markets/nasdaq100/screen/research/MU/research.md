@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 43 · Updated 2026-12-10T08:06:06.422475+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T11:08:55.123222+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Buyback-restart and Broadcom-led sector rebound add supportive colour, but cyclical downgrade headlines and pre-earnings positioning keep research only partly aligned with the strong buy screen.
+Rationale: Rally and screener-bullish headlines add colour, but YMTC capacity reports and unchanged cyclical DRAM warnings before 17 Dec earnings keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -211,3 +211,8 @@ Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models p
 On 10 Dec coverage cites MU up roughly 11% after snapping a three-day losing streak, with Broadcom’s strong earnings lifting wider AI-memory sentiment and Korean memory peers tracking the US rally.  
 Headlines extend CHIPS Act buyback-restriction expiry colour and mixed bull–bear debate (Seeking Alpha contract-floor pieces versus repeated Bernstein DRAM-peak warnings) ahead of 17 Dec results.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-10T11:08:55.123222+00:00
+Follow-on headlines extend the 10 Dec rally (S&P winner lists, ChartMill growth-screen bullishness); no new filings or sourced financials.  
+Yahoo cites reported YMTC factory expansion as added memory competition versus MU and peers; a Western Digital valuation piece is editorial only.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged ahead of 17 Dec results.

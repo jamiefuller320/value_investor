@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 24 · Updated 2026-12-10T08:07:29.053959+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-10T11:10:36.569123+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: No new Seagate fundamentals in the 10-Dec batch; Morgan Stanley trim, zero quant passes and cyclical downgrade themes still mildly weaken the hold case versus unchanged on-file cash flow.
+Rationale: Fair-value trim and broader target cuts on 10-Dec mildly weaken hold; zero quant passes and unchanged on-file OCF/FCF keep research cautious versus the screen signal.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -118,3 +118,8 @@ No new company filings; screening snapshot unchanged: **hold**, zero quant model
 10-Dec incremental headlines are mostly Yahoo STX options pages, mis-tagged tickers, and a Sandisk peer opinion; no new company filings.  
 9-Dec Morgan Stanley target cut to $1,073 (Overweight retained), cited weekly selloff, and pricing-through-2027 press remain the last substantive Seagate coverage.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-10T11:10:36.569123+00:00
+Post-08:07 headlines cite a fair-value estimate cut (about US$1,022.75 to US$975.88) as analysts rework targets on valuation and capacity concerns, whilst noting AI HDD demand and supply themes.  
+A Western Digital peer listicle is sector colour only; no new company filings in this batch.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

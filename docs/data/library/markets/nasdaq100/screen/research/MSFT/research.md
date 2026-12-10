@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 20 · Updated 2026-12-10T07:53:36.315910+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-10T10:52:55.904124+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: New 8-K confirms routine AGM outcomes; Copilot deployment commentary is mildly supportive while .NET security and China AI-access headlines add noise—September filings still modestly confirm buy.
+Rationale: Thin post-AGM news adds nothing MSFT-specific; September filings unchanged—research modestly confirms buy amid persistent OpenAI and customer-concentration overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -102,3 +102,8 @@ No new SEC filings or sourced financials in this batch; OpenAI and customer-conc
 8 December 8-K reports annual-meeting results—directors elected, say-on-pay and auditor ratified; shareholders rejected chair–CEO separation.  
 Coverage cites an eightfold rise in large Copilot deployments, a .NET security flaw, China AI-access concerns and a cited ~4% dip—commentary beside prior overhangs.  
 No new interim or annual financials; September filing-based picture unchanged—OpenAI and customer-concentration themes stand.
+
+### 2026-12-10T10:52:55.904124+00:00
+Since the morning AGM update the news batch is peripheral only—a Take-Two gaming piece, not MSFT fundamentals.  
+No new SEC filings or sourced financials in this batch.  
+September filing-based picture unchanged; prior OpenAI and customer-concentration overhangs stand.

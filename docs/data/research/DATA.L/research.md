@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 47 · Updated 2026-12-10T07:33:47.361664+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-10T10:26:11.353681+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -232,4 +232,9 @@ Filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
 ### 2026-12-10T07:33:47.361664+00:00
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull adds no results or trading update.  
 News since 9 Dec: one unrelated Nscale/data-centre headline (search query match)—not a DATA.L disclosure.  
+Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-10T10:26:11.353681+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull adds no results or trading update.  
+News batch since 07:33 UTC is empty—no DATA.L-specific coverage.  
 Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.

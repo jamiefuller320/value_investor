@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 42 · Updated 2026-12-10T08:06:55.262073+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-10T11:10:05.142739+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Research still weakens the buy: BofA Sell ahead of 17 Dec Q2 and yield-led dip-buying sit against payout-above-earnings and thin FCF-cover themes; Aug-10-Q reset pressure persists with no new filings.
+Rationale: Research still weakens the buy: thin news adds only peripheral competition colour; Aug-10-Q reset, payout/FCF tension and pre-17 Dec Q2 uncertainty persist with no new filings.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -210,3 +210,8 @@ Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and pre-Q2 th
 Since the 9 Dec evening refresh, the batch is commentary only; no new SEC filings in the supplied set.  
 Headlines reaffirm BofA Sell ahead of 17 Dec Q2 (cited $24 target) alongside high-yield dip-buying pieces noting payout above expected earnings; peripheral Lululemon items add only competitive colour.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 FY27 remains outside the supplied sources.
+
+### 2026-12-10T11:10:05.142739+00:00
+Since the 08:06 refresh, the batch is thin: one peripheral Arc'teryx premium-pricing piece only—no new SEC filings.  
+Aug-2026 10-Q pressure and prior BofA pre-Q2, Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.

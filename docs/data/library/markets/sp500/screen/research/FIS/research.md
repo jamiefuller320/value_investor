@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 55 · Updated 2026-12-10T07:34:55.495991+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-10T10:27:44.503515+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new filings; news on a US$39.9m fee award linked to the US$210m Worldpay class-action settlement is commentary only, so research still weakens the strong buy on leverage, governance and execution.
+Rationale: No new filings; Yahoo valuation commentary on weak share performance and earnings pressure is not issuer disclosure, so research still weakens the strong buy on leverage, governance and execution.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -272,3 +272,8 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news is one Yahoo piece on a US$39.9m legal fee award tied to the US$210m Worldpay-linked securities class-action settlement—no new issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 9 Dec refresh.
+
+### 2026-12-10T10:27:44.503515+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news is one Yahoo valuation piece on share-price decline and earnings-pressure narratives—no new issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 07:34 UTC refresh.
