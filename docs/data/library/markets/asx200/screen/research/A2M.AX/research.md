@@ -1,6 +1,6 @@
 # The a2 Milk Company Limited (A2M.AX) — Research memo
 
-_Version 1 · Updated 2026-11-26T07:16:54.297084+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-10T00:48:44.560731+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: FY26 AGM filings support revenue growth and underlying earnings, but statutory EPS fell ~6%, cash conversion was 68%, and Yahoo FY26 FCF (~NZD 59.7m) sits far below unverified screen TTM FCF (USD ~340m), so dividend-family passes tension...
-RiskTags: competitive, customer_concentration, regulatory, other
+Confidence: 0.62
+Rationale: FY26 AGM filings show revenue up 12.4% and underlying NPAT up 7% but reported EPS down 6%; dividend passes sit awkwardly with unverified screen FCF vs Yahoo FY26 FCF ~NZ$60m and NZ$453m returns, plus China IMF recovery risk.
+RiskTags: competitive, customer_concentration, regulatory, litigation, other
