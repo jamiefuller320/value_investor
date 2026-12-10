@@ -134,7 +134,10 @@ def test_committed_manifest_declares_the_scaled_rule_before_any_pair() -> None:
         }
     )
     assert manifest["declaration"]["before_any_results"] is True
-    assert manifest["names"] == []
+    assert manifest["declaration"]["declared_on"] == "2026-11-29"
+    # Scheduled imports append L703 pairs after the declaration.
+    for name in manifest["names"]:
+        assert name["slug"] == f"{name['market']}__{name['ticker']}__{name['session']}"
     assert manifest["judge"]["cap_usd"] == msc.JUDGE_CAP_USD
     assert manifest["models"] == {"incumbent": INCUMBENT_MODEL, "challenger": CHALLENGER_MODEL}
     assert mmc.decision_thresholds(manifest)["min_complete_pairs"] == 20
