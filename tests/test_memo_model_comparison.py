@@ -1276,3 +1276,48 @@ def test_a_stored_empty_reply_at_the_cap_gets_its_extra_call(repo: Path) -> None
     row = status["pairs"]["sp500__T1"]
     assert row["orders"]["BA"]["ok"] is True
     assert row["attempts"]["BA"] == mmc.JUDGE_MAX_ATTEMPTS + 1
+
+
+def test_a_settled_judge_owing_an_empty_reply_retry_is_due_and_not_failed(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+    _judge(repo, FakeJudge())
+    assert mmc.due_for_judge(repo) is False
+    store = mmc.store_dir(repo)
+    record_path = store / "judgements" / "sp500__T0" / "BA.json"
+    record = json.loads(record_path.read_text())
+    record.update({"ok": False, "raw_text": "", "problems": ["no JSON object"]})
+    record_path.write_text(json.dumps(record), encoding="utf-8")
+    status = json.loads((store / "judge_status.json").read_text())
+    row = status["pairs"]["sp500__T0"]
+    row["orders"]["BA"]["ok"] = False
+    row["attempts"]["BA"] = mmc.JUDGE_MAX_ATTEMPTS
+    row.pop("empty_replies", None)
+    status["errors"] = ["sp500__T0 BA: invalid judge output (no JSON object)"]
+    (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
+
+    found = mmc.findings(repo, NOW)
+    assert [f["title"] for f in found] == [mmc.TITLE_READY]
+    assert "Unusable after retries: sp500__T0 BA" in found[0]["summary"]
+    assert mmc.due_for_judge(repo) is True
+
+    judge = FakeJudge()
+    after = _judge(repo, judge)
+    assert after["pairs"]["sp500__T0"]["orders"]["BA"]["ok"] is True
+    assert after["errors"] == []
+    assert mmc.due_for_judge(repo) is False
+
+
+def test_owner_ratings_freeze_the_empty_reply_retry(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+    _judge(repo, FakeJudge())
+    store = mmc.store_dir(repo)
+    record_path = store / "judgements" / "sp500__T0" / "BA.json"
+    record = json.loads(record_path.read_text())
+    record.update({"ok": False, "raw_text": ""})
+    record_path.write_text(json.dumps(record), encoding="utf-8")
+    status = json.loads((store / "judge_status.json").read_text())
+    status["pairs"]["sp500__T0"]["orders"]["BA"]["ok"] = False
+    status["pairs"]["sp500__T0"]["attempts"]["BA"] = mmc.JUDGE_MAX_ATTEMPTS
+    (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
+    (store / "ratings.json").write_text('{"names": {}}', encoding="utf-8")
+    assert mmc.due_for_judge(repo) is False

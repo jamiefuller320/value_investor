@@ -21,6 +21,7 @@ Runbook and the pre-declared decision rule: docs/ops/memo-model-comparison.md.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import io
 import json
@@ -2019,6 +2020,30 @@ def judge_attempt_cap(row: dict[str, Any], order: str) -> int:
     return JUDGE_MAX_ATTEMPTS + min(JUDGE_EMPTY_REPLY_RETRIES, empties)
 
 
+def _empty_reply_retry_left(store: Path, judge_status: dict[str, Any]) -> bool:
+    """True when a settled judge still owes an empty-reply retry the owner has not frozen.
+
+    Judges that settled before ``empty_replies`` was counted never get the retry
+    ``judge_attempt_cap`` allows, because a ready judge is otherwise not due.
+    """
+    decision = load_json(store / "decision.json") or {}
+    if (store / "ratings.json").is_file() or (
+        decision and decision.get("rule") != "usable-data-v1"
+    ):
+        return False
+    for slug, row in (judge_status.get("pairs") or {}).items():
+        if row.get("input_mismatch"):
+            continue
+        probe = copy.deepcopy(row)
+        _note_empty_replies(store, slug, probe)
+        for order in JUDGE_ORDERS:
+            if probe.get("orders", {}).get(order, {}).get("ok"):
+                continue
+            if int(probe.get("attempts", {}).get(order) or 0) < judge_attempt_cap(probe, order):
+                return True
+    return False
+
+
 def _note_empty_replies(store: Path, slug: str, jp: dict[str, Any]) -> None:
     """Count an empty last reply written before ``empty_replies`` was recorded."""
     empties = jp.setdefault("empty_replies", {})
@@ -2687,7 +2712,14 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
             )
         return out
     judge = load_json(store / "judge_status.json")
-    if judge and judge.get("errors"):
+    leftover = ""
+    if judge and judge.get("errors") and judge.get("state") == JUDGE_STATE_DONE:
+        # A settled judge has spent its retries; the pairs it judged are usable,
+        # so the unusable orders are context on the ready finding, not a failure.
+        leftover = (
+            " Unusable after retries: " + "; ".join(str(e) for e in judge["errors"][:4]) + "."
+        )
+    elif judge and judge.get("errors"):
         out.append(
             _finding(
                 "warn",
@@ -2722,7 +2754,7 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
                 f"judge_trusted {str(verdict['judge_trusted']).lower()}, governed by "
                 f"{verdict['governing']}; failed checks: {', '.join(failed) or 'none'}. A switch "
                 "needs owner approval and an operational_switches row on the registration. "
-                "Observe-only." + _frozen_note(judge),
+                "Observe-only." + _frozen_note(judge) + leftover,
             )
         )
         return out
@@ -2734,7 +2766,9 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
             title,
             f"{done}/{total} calibration names rated; ready {age} days. Read {rel}/review.md, "
             "copy ratings_template.json to ratings.json and fill it (human task "
-            "adhoc-memo-model-comparison-blind-review). Observe-only." + _frozen_note(judge),
+            "adhoc-memo-model-comparison-blind-review). Observe-only."
+            + _frozen_note(judge)
+            + leftover,
         )
     )
     return out
@@ -2774,7 +2808,7 @@ def due_for_judge(repo_root: Path, store_rel: Path | None = None) -> bool:
     if judge is None:
         return True
     if judge.get("state") == JUDGE_STATE_DONE:
-        return False
+        return _empty_reply_retry_left(store, judge)
     if (judge.get("budget_stop") or {}).get("kind") != "cap":
         return True
     manifest = load_json(store / "manifest.json") or {}
