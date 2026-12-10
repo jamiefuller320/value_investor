@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-10T10:58:26.452228+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-10T18:49:43.996520+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Deutsche Bank buy reiterate adds no new fundamentals; filings still show US$1,512m group FCF but 1H26 ex-Tencent FCF US$59m leaves screen FCF unverified.
+Rationale: No new evidence since the Deutsche Bank headline; filings still show US$1,512m group FCF but 1H26 ex-Tencent US$59m and empty vendor quarterly cashflow leave the screen buy case partly unverified.
 RiskTags: customer_concentration, competitive, governance, regulatory, leverage
 
 ## Weekly updates
@@ -23,3 +23,8 @@ No material change to filing group FCF US$1,512m or 1H26 ex-Tencent FCF US$59m.
 Deutsche Bank reiterated buy (MarketScreener headline only); no filing or results detail in the batch since 07:58 UTC.
 Yahoo FY26 FCF remains US$1,401m with empty quarterly cashflow; screen TTM FCF still unverified.
 Unchanged in filings: group FCF US$1,512m (FY26) and 1H26 FCF US$59m ex-Tencent dividend.
+
+### 2026-12-10T18:49:43.996520+00:00
+No articles in the news batch since 10:58 UTC; no material change.
+Vendor financials re-fetched: Yahoo FY26 FCF remains US$1,401m with empty quarterly cashflow; screen TTM FCF still unverified.
+Filing anchors unchanged: group FCF US$1,512m and 1H26 ex-Tencent FCF US$59m.

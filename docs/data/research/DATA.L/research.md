@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 48 · Updated 2026-12-10T10:26:11.353681+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-10T18:16:09.678898+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Buy-screen cheapness is supportive, but unresolved filing £40M vs screen TTM £16.9M FCF gap and standing governance, leverage and accounting flags keep research below the screen signal.
+Rationale: Cheaper screen supports Strong Buy, but filing £40M vs TTM £30.6M FCF gap and standing governance, leverage and accounting flags keep research below the screen signal.
 RiskTags: cyclical, competitive, governance, leverage, key_person, accounting, other
 
 ## Weekly updates
@@ -238,3 +238,8 @@ Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull adds no results or trading update.  
 News batch since 07:33 UTC is empty—no DATA.L-specific coverage.  
 Screen remains **Buy** (5 models, deteriorating); filing FCF £40M vs screen TTM £16.9M mismatch unchanged.
+
+### 2026-12-10T18:16:09.678898+00:00
+Screen re-rated to **Strong Buy** (8 models, improving, new at signal) from **Buy** (5, deteriorating) since the 10 Dec morning refresh.  
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 10 Dec filing pull still has no results or trading update.  
+News since 10:26 UTC: two query-match items (Hyperscale Data/GPUS, SpaceX/Arizona data centre)—not DATA.L disclosures.

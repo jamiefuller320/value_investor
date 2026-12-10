@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 43 · Updated 2026-12-10T10:53:15.564237+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T18:41:58.159712+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Empty post-07:54 news pull; ~$10.1bn TTM FCF and filings unchanged—research partly confirms strong buy, with cyclical and governance offsets unchanged.
+Rationale: Afternoon headlines add weaker-gold pressure and an ~8.4% FCF-yield debate; ~$10.1bn TTM FCF and filings unchanged—research partly confirms strong buy, cyclical offsets unchanged.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -215,3 +215,8 @@ No material operational change; accumulate overlay unchanged versus the strong-b
 News batch since the 10 Dec 07:54 UTC refresh is empty; no new articles in the supplied sources.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 No material change versus the morning refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-10T18:41:58.159712+00:00
+Since the 10 Dec morning refresh, Quiver cites NEM falling on weaker gold and risk-off markets; Yahoo highlights an ~8.4% FCF yield but questions sustainability through higher costs.  
+Gamco’s Q3 letter notes its Newmont holding appreciated 24%; other items are sector dividend copy, macro gold/Bitcoin pieces and options quote pages.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.

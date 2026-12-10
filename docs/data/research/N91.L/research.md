@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 5 · Updated 2026-11-07T19:46:54.313252+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T18:41:24.716685+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.64
-Rationale: Buyback RNS to early Nov and Q2 AUM unchanged in filings; interim results not yet published and net flows still undisclosed, so research remains neutral on the screen hold.
+Confidence: 0.67
+Rationale: Interim filings confirm earnings and margin growth plus a larger buyback, but £4.2bn H1 net outflows and weaker short-term performance partly weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, governance, key_person, accounting
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Filings still do not split net flows from market moves; Kalkine/TipRanks comment
 Buyback RNS continued through 2 Nov (~10.8m LSE programme shares since 3 Jun; Total Voting Rights 30 Oct; shares cancelled, no treasury).  
 No interim results in the file set as of 7 Nov (16 Nov date unchanged from Q2 AUM RNS); no new AUM or PDMR disclosures since early Oct.  
 News is thin (Kalkine buyback vs AUM dip); filings still do not split net flows from market moves.
+
+### 2026-12-10T18:41:24.716685+00:00
+H1 interim RNS (16 Nov): closing AUM £181.4bn, disclosed net outflows £4.2bn, adjusted operating profit +19% and interim dividend 6.3p; one-year firm-wide outperformance fell to 43%.  
+Buyback transaction RNS continued through 7 Dec; Shares Repurchase Programme RNS (4 Dec) raised the cap to £80m (to 30 Sep 2027).  
+Holding(s) in Company RNS (23 Nov); otherwise news is buyback/dividend commentary only (Kalkine, TipRanks, Yahoo).

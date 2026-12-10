@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 44 · Updated 2026-12-10T11:08:55.123222+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T18:58:51.904948+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Rally and screener-bullish headlines add colour, but YMTC capacity reports and unchanged cyclical DRAM warnings before 17 Dec earnings keep research only partly aligned with strong buy.
+Rationale: Nvidia supplier-commitment and buyback colour partly supports the screen, but YMTC supply headlines and Bernstein DRAM-peak downgrades with no new filings leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -216,3 +216,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Follow-on headlines extend the 10 Dec rally (S&P winner lists, ChartMill growth-screen bullishness); no new filings or sourced financials.  
 Yahoo cites reported YMTC factory expansion as added memory competition versus MU and peers; a Western Digital valuation piece is editorial only.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged ahead of 17 Dec results.
+
+### 2026-12-10T18:58:51.904948+00:00
+Afternoon coverage mixes a broad AI-chip selloff with MU holding up better than Sandisk on reported YMTC four-factory expansion; CEO DRAM supply “low 20s” for 2027–28 sits against Bernstein’s cyclical downgrade narrative.  
+Headlines add Nvidia’s large supplier-commitment figure, Melius buyback-restart colour and mixed Seeking Alpha downturn previews ahead of 17 Dec results; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, leverage and concentration risks are unchanged.

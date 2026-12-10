@@ -1,6 +1,6 @@
 # Diamondback Energy, Inc. (FANG) — Research memo
 
-_Version 8 · Updated 2026-12-10T11:17:29.319526+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-10T19:05:39.632830+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Q3 10-Q confirms cash generation and deleveraging, supporting the strong-buy screen, but the Nov 8-K pending ~$2.15bn cash-and-stock acquisition reintroduces leverage and keeps us at accumulate.
+Rationale: Q3 filings still back cash generation and deleveraging versus the strong-buy screen, but mixed sell-side noise and the pending Midland deal keep us at accumulate.
 RiskTags: cyclical, leverage, liquidity, governance, regulatory, accounting, competitive
 
 ## Weekly updates
@@ -47,3 +47,8 @@ Pending acquisition funding and cyclical/impairment risk still temper conviction
 No material change.  
 The 11:17 news batch adds only DoorDash “Andy Fang” insider-sale noise, not Diamondback Energy.  
 Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged in the supplied sources.
+
+### 2026-12-10T19:05:39.632830+00:00
+The 19:05 batch adds TD Cowen coverage initiation and a Zacks cut to hold; an options listing is ticker noise only.  
+No new SEC filings since 11:17; Q3 10-Q cash generation and the Nov 16 pending Midland deal 8-K are unchanged in the supplied set.  
+Filings still dominate conviction; sell-side headlines are mixed and do not resolve leverage or deal funding.

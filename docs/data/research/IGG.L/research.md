@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 20 · Updated 2026-12-10T10:41:33.122318+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-10T18:29:59.635458+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Admission formalises ~6.7% dilution from Underdog but filing-backed FCF is unchanged; research stays modestly aligned with buy, with regulatory, EPS-basis and governance watches.
+Rationale: No filings since 10 Dec admission; Kalkine rehashes Underdog dilution only—filing-backed FCF unchanged; research modestly confirms buy with regulatory, EPS-basis and governance watches.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -100,3 +100,8 @@ EPS-basis divergence warnings and Jersey governance watch items persist.
 10 Dec RNS: admission of 24,097,423 Underdog consideration shares (total issued 361,133,138) and a CEO PDMR tied to those deal shares—not a separate open-market purchase.  
 The news batch since the 07:45 refresh is empty; no new trading statements or accounts.  
 Buy screen unchanged (16 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.
+
+### 2026-12-10T18:29:59.635458+00:00
+No new trading statements, accounts, or RNS since the 10 Dec admission and CEO PDMR notices.  
+Press (Kalkine, 10 Dec) only rehashes Underdog consideration share admission already in the filing set.  
+Buy screen unchanged on filing-backed FCF £486m (17 weeks, accumulate timing); EPS-basis and Jersey governance watches persist.

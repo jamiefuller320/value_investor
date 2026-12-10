@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 21 · Updated 2026-12-10T10:52:55.904124+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-10T18:39:54.488779+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Thin post-AGM news adds nothing MSFT-specific; September filings unchanged—research modestly confirms buy amid persistent OpenAI and customer-concentration overhangs.
+Confidence: 0.70
+Rationale: Afternoon sell-off and Anthropic–seat-software headlines add noise; cited Azure backlog growth is supportive but September filings unchanged—research modestly confirms buy with persistent overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -107,3 +107,8 @@ No new interim or annual financials; September filing-based picture unchanged—
 Since the morning AGM update the news batch is peripheral only—a Take-Two gaming piece, not MSFT fundamentals.  
 No new SEC filings or sourced financials in this batch.  
 September filing-based picture unchanged; prior OpenAI and customer-concentration overhangs stand.
+
+### 2026-12-10T18:39:54.488779+00:00
+Afternoon coverage ties MSFT to a broad AI-led tech sell-off; headlines stress a quadrupled Anthropic stake versus per-seat software risk and Bank of America Big Tech capex caution.  
+One article cites strong Azure growth and a large contracted backlog amid sliding shares; security-update fallout pieces are commentary only.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

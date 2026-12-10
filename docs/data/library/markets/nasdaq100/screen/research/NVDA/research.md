@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 24 · Updated 2026-12-10T10:53:41.360969+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-10T18:42:31.569820+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Filed Oct-quarter 10-Q confirms ~$123B nine-month OCF for the screen, but disclosed material weaknesses, agency probes and possible material export fines still weaken the strong buy case.
+Rationale: Filed nine-month OCF ~$122.7B supports the screen, but the 10-Q’s material weaknesses, agency probes and possible export fines still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -116,3 +116,8 @@ Nine-month operating cash flow in the filing is $122.7B; regulatory, governance,
 Post-07:54 news is options-quote pages, third-party valuation commentary and unrelated sector headlines—not new company or regulatory disclosures.  
 No further SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q already in the pack; nine-month operating cash flow remains $122.7B on the filing.  
 Regulatory, governance, accounting and litigation overhang from the 10-Q is unchanged versus the prior refresh.
+
+### 2026-12-10T18:42:31.569820+00:00
+10 Dec coverage adds a broad risk-off session with NVDA weaker, hawkish Fed and CPI context, and press recapping the filed 10-Q’s control weaknesses and Huang’s $1 salary.  
+Headlines flag Huang’s scheduled classified House Intelligence hearing and AI-financing stress elsewhere; the 18:42 EDGAR pack adds no filing bodies beyond the 9 Dec 10-Q.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.

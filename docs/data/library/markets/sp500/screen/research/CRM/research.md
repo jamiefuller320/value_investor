@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 56 · Updated 2026-12-10T10:23:13.485395+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-10T18:13:23.115164+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new disclosure since the 3 Dec 10-Q; softer cRPO/Q4 guidance still weakens the Strong Buy case versus filing-backed FY26 FCF (~$14.4bn), so research stays on accumulate.
+Rationale: New coverage stresses debt and FCF stall risk but adds no filings since the 3 Dec 10-Q; softer cRPO/Q4 guidance still weakens the Strong Buy case versus filing-backed FY26 FCF (~$14.4bn).
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -275,3 +275,8 @@ Softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage 
 The 10 Dec 10:22 UTC news batch adds no articles since the 07:31 UTC refresh.
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
 Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-10T18:13:23.115164+00:00
+Since the 10:22 UTC refresh, headlines add a Yahoo piece on debt (~$42bn in coverage) and FCF stall risk after the new interest burden, Parker Harris’s reported ~$25m sale, Seeking Alpha upgrade/downgrade noise, and mixed dip-buy versus ServiceNow-relative-valuation commentary.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen inputs are unchanged in the supplied sources.
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 44 · Updated 2026-12-10T10:39:41.478263+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T18:28:05.015234+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: IBM–AWS post-quantum headlines add strategic colour only; without new filings research stays neutral on the buy case while leverage, pension and competitive risks persist.
+Rationale: Quantum Day press adds long-dated revenue ambition but no new filings; valuation commentary is cautious, so research stays neutral on the buy case while leverage, pension and competitive risks persist.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -217,4 +217,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-10T10:39:41.478263+00:00
 Since the 07:44 run, one headline restates the IBM–AWS Transformation Group pairing AI agents with post-quantum cryptography for legacy modernisation in regulated industries.  
 It adds no filing-backed issuer fundamentals beyond themes already in the 9 Dec batch.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T18:28:05.015234+00:00
+Since the 10:39 run, Quantum Day coverage cites roughly $30bn annual quantum revenue potential within a decade and about $5bn in annual booking revenue by 2030, with several pieces noting the shares moved lower despite those targets.  
+Press also highlights CEO Krishna on post-quantum migration absorbing roughly 2% of enterprise tech spend, plus peer valuation commentary flagging a richer multiple on slower sales growth.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

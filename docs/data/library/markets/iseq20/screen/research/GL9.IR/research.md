@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 44 · Updated 2026-12-10T10:34:50.923221+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T18:24:13.539075+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Empty 10 Dec news; raised FY2026 EPS still partly supports buy, but Morgan Stanley whey/competition risks and unverified TTM FCF leave research only modestly aligned with the screen.
+Rationale: Empty 10 Dec afternoon news; raised FY2026 EPS still partly supports buy, but Morgan Stanley whey/competition risks and unverified TTM FCF leave research only modestly aligned with the screen.
 RiskTags: leverage, accounting, pension, competitive
 
 ## Weekly updates
@@ -217,4 +217,9 @@ Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-co
 ### 2026-12-10T10:34:50.923221+00:00
 No new articles in the 10 Dec 10:34 news batch since the 07:41 refresh.  
 FY2025 screen OCF ($368.5m) and FCF (~$284m) unchanged; Yahoo quarterly cashflow still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.
+
+### 2026-12-10T18:24:13.539075+00:00
+No new articles in the 10 Dec 18:23 news batch since the 10:34 refresh.  
+FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged; Yahoo quarterly cashflow is still empty, so TTM FCF remains unverified.  
 Raised FY2026 adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.

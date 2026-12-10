@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 49 · Updated 2026-12-10T10:26:45.821111+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-10T18:16:39.878816+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.59
-Rationale: No new articles or SEC extracts; on-file Q3 8-K and ~$132bn backlog themes are unchanged, so research stays neutral on screen hold.
+Confidence: 0.58
+Rationale: Press adds dip-buy and downside copy on thin margins, net debt and ISG-heavy profits, but on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -243,3 +243,8 @@ Screen remains **hold**; cyclical mix risk in press is louder without filing cor
 The 10:26 UTC news batch adds no articles since the 07:34 UTC refresh.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; no material change.
+
+### 2026-12-10T18:16:39.878816+00:00
+The 18:16 UTC batch adds dip-buy and downside copy on ~$132bn backlog, thin margins and net debt, and press citing ~83% of operating income from infrastructure over the past four quarters.  
+Dec 10 session fall (~3.7% per press) and HPE peer weakness are sentiment, not new Dell disclosures.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.

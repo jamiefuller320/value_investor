@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 16 · Updated 2026-12-10T09:59:34.130970+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-10T17:51:54.100904+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.51
-Rationale: Research stays neutral on hold: no models pass; filings and IR still empty; FY2025 OCF ~S$1.07bn unchanged but DPU cover unverified and vendor revenue/EBITDA gaps persist.
+Rationale: Research stays neutral on hold: zero models pass; filings and IR remain empty; FY2025 OCF ~S$1.07bn unchanged but DPU cover unverified and vendor revenue/EBITDA gaps persist.
 RiskTags: leverage, cyclical, liquidity
 
 ## Weekly updates
@@ -78,4 +78,9 @@ FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flo
 ### 2026-12-10T09:59:34.130970+00:00
 One new headline in the 10 Dec news batch (Asia ex-Japan REIT index ETF page on Yahoo); no CapitaLand Ascendas REIT company announcements.  
 10 Dec source refresh: filings index and IR presentation metrics remain empty.  
+FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows missing again (carried forward).
+
+### 2026-12-10T17:51:54.100904+00:00
+No new articles in the 17:51 news batch since the 09:59 structured verdict.  
+Evening source refresh: filings index and IR presentation metrics remain empty.  
 FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows missing again (carried forward).

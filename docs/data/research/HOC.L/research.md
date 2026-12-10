@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 13 · Updated 2026-12-10T10:39:16.753449+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-10T18:27:46.210510+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: 10:38 news batch empty; last ops remains 21 Oct Q3 RNS. Buy fits quality/GARP but dual FCF definitions and cyclical/regulatory/liquidity/leverage risks leave research neutral on a full buy.
+Rationale: 18:27 news hit is unrelated; last ops remains 21 Oct Q3 RNS. Buy fits quality/GARP but dual FCF definitions and cyclical/regulatory/liquidity/leverage risks leave research neutral on a full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -64,4 +64,9 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 ### 2026-12-10T10:39:16.753449+00:00
 10:38 news batch has no articles since the 07:43 refresh.  
 Filings pull (10:38) shows no new RNS after the routine 25 Nov major-holding TR-1; last operational disclosure remains the 21 Oct Q3/9M production RNS. Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-10T18:27:46.210510+00:00
+18:27 news batch adds one unrelated Google hit (Heidelberg Materials)—no Hochschild-specific disclosure since the 10:39 refresh.  
+Filings pull (18:27) shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational disclosure remains the 21 Oct Q3/9M production RNS. Monte Do Carmo FID is still not updated in supplied sources.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

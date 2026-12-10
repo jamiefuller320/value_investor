@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 43 · Updated 2026-12-10T10:57:18.829494+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-10T18:48:33.562513+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Research weakens the buy case: no new operating filings, zero families pass, unverified TTM FCF, and headlines add no filing-backed support amid cyclical leverage and offtake concentration.
+Rationale: Research weakens the buy case: no new operating filings, zero families pass, unverified TTM FCF, and fresh headlines add no filing-backed support amid cyclical leverage and offtake concentration.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -211,4 +211,9 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 ### 2026-12-10T10:57:18.829494+00:00
 One incremental Kalkine headline since the 07:57 UTC refresh covers a mid-stream plant and lower-carbon lithium; no verified operating disclosure in the pack.  
 Filing index re-fetched at 10:57 UTC (31 items) is unchanged; latest materials remain the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-10T18:48:33.562513+00:00
+Incremental news batch since the 10:57 UTC refresh is empty; filing index re-fetched at 18:48 UTC (31 items) is unchanged.  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM materials; no new ASX operating filings.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

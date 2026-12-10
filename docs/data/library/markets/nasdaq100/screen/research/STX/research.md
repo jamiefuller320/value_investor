@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 25 · Updated 2026-12-10T11:10:36.569123+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-10T19:00:37.062580+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: Fair-value trim and broader target cuts on 10-Dec mildly weaken hold; zero quant passes and unchanged on-file OCF/FCF keep research cautious versus the screen signal.
+Confidence: 0.59
+Rationale: Yahoo flags only ~25% of booming FCF returned to holders versus past cycles; fair-value trims and zero quant passes leave research cautious versus the hold screen.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -122,4 +122,9 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FC
 ### 2026-12-10T11:10:36.569123+00:00
 Post-08:07 headlines cite a fair-value estimate cut (about US$1,022.75 to US$975.88) as analysts rework targets on valuation and capacity concerns, whilst noting AI HDD demand and supply themes.  
 A Western Digital peer listicle is sector colour only; no new company filings in this batch.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-10T19:00:37.062580+00:00
+Post-11:10 headlines add a Yahoo piece on booming cash but only about a quarter of FY free cash flow returned via dividends and buybacks versus past cycles when Seagate returned all or more.  
+Hawkish-Fed chip-sector pressure, Sandisk/Goldman relative-pick colour, and WDC storage-demand comments are sector-only; no new company filings.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

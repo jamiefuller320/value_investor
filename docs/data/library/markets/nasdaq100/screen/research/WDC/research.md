@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 44 · Updated 2026-12-10T11:12:43.904465+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-10T19:02:13.907470+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.66
-Rationale: One thin Yahoo growth-multiple headline mildly supports the buy, but zero quant model passes and Bernstein peak-cycle press leave cyclical and structural risks only partly resolved versus on-file TTM FCF.
+Rationale: Management HDD-demand press mildly supports the buy, but zero quant model passes and peer supply-glut warnings leave cyclical and structural risks only partly resolved versus on-file TTM FCF.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -220,3 +220,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 The post-08:08 batch adds one thin Yahoo third-party piece contrasting WDC sales growth with higher-multiple chip names; the supplied summary adds no new fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstein near-peak memory themes from the prior refresh are unchanged.
+
+### 2026-12-10T19:02:13.907470+00:00
+Thursday’s batch pairs CEO/CFO press (productive compute aids storage; flash capex intensity versus HDD) with a hawkish-Fed chip selloff and SanDisk/YMTC new-factory supply fears; an Aristotle Q3 letter recaps why WDC slid.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
