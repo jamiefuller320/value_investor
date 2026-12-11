@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 3 · Updated 2026-12-10T11:05:20.995828+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-11T19:02:10.565447+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,18 +8,18 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.65
-Rationale: H1 2026 IR and FY26 EBITDA guidance support recovery, but screen FCF (~€535m) vs Yahoo FY25 €386m and FY24 ESEF loss still limit alignment with the strong-buy screen.
-RiskTags: cyclical, competitive, leverage, accounting, pension
+Confidence: 0.68
+Rationale: H1 2026 upgraded adj. EBITDA guidance supports the rebound, but FY2024's statutory loss, impairments, gearing, the cut dividend and unverified screen FCF leave research only partly aligned with strong buy.
+RiskTags: cyclical, leverage, competitive, accounting, pension
 
 ## Weekly updates
 
-### 2026-12-10T08:03:32.843125+00:00
-No new articles in the 10 Dec 08:02 news batch since the initial structured verdict.
-Vendor financials re-fetched; Yahoo FY25 FCF €386m vs screen filing-aligned €535m and empty quarterly cashflow leave TTM FCF unverified.
-On-file H1 2026 IR and FY24 ESEF evidence unchanged (adj. EBITDA €577m, 1.52× leverage; FY24 statutory loss).
+### 2026-12-11T12:09:13.478299+00:00
+Incremental news since the prior verdict (2026-12-11 02:52 UTC) is empty; no new articles in the supplied batch.  
+Filing set is unchanged: H1 2026 half-year release still shows upgraded FY2026 adj. EBITDA guidance and net debt at 1.52× LTM adj. EBITDA.  
+Yahoo quarterly cash flow remains empty, so screen free cash flow is still unverified against filing-aligned figures.
 
-### 2026-12-10T11:05:20.995828+00:00
-Empty 11:03 news batch since 08:03; no new company filings or guidance in sources.  
-11:03 financial refresh leaves Yahoo FY25 FCF at €386m vs screen ~€535m; quarterly cashflow still empty (TTM FCF unverified).  
-On-file H1 2026 IR unchanged: adj. EBITDA €577m, leverage 1.52×, FY26 adj. EBITDA guidance slightly above €1bn.
+### 2026-12-11T19:02:10.565447+00:00
+No new articles in the 19:01 UTC news batch since the midday verdict refresh.  
+Filings are unchanged: the on-file H1 2026 release still guides FY2026 adj. EBITDA slightly above €1bn and net debt at 1.52× LTM adj. EBITDA.  
+Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still unverified against filing-aligned figures.

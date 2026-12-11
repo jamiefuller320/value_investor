@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 11 · Updated 2026-12-10T11:22:25.644767+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-11T19:18:48.449420+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.41
-Rationale: Empty news since 08:19 UTC; FY26 cyclical earnings pressure, hybrid funding in filings, and unverified TTM cashflow still weaken the hold case.
+Rationale: Yahoo and Kalkine commentary since prior refresh; FY26 cyclical pressure, hybrid offer in filings, and empty Yahoo quarterly cashflow still weaken the hold case.
 RiskTags: cyclical, accounting, leverage, other
 
 ## Weekly updates
@@ -54,4 +54,24 @@ Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen
 ### 2026-12-10T11:22:25.644767+00:00
 Incremental news batch since 08:19 UTC is empty; no new issuer articles in the supplied batch.  
 Vendor financials re-fetched 10 Dec; FY26 annual and H1 filing bodies unchanged—cyclical profit pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-10T19:10:34.803061+00:00
+Incremental news batch since 11:22 UTC is empty; no new issuer articles in the supplied batch.  
+Filings and vendor financials re-fetched 10 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-10T22:54:11.951186+00:00
+Incremental news batch since 19:10 UTC is empty; no new issuer articles in the supplied batch.  
+Filings and vendor financials re-fetched 10 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-11T12:25:20.056929+00:00
+Three incremental Kalkine pieces on dividends, hybrid funding, and coal prices; third-party commentary only, not new filings in the supplied pack.  
+Filings and vendor financials re-fetched 11 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-11T19:18:48.449420+00:00
+Two incremental pieces since the prior refresh (Yahoo valuation stretch, Kalkine hybrid capital structure); third-party commentary only, not new filings in the supplied pack.  
+Filings and vendor financials re-fetched 11 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
 Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.

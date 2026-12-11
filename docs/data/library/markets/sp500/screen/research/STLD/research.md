@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 29 · Updated 2026-12-10T11:24:33.688473+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-11T19:24:01.981300+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Still no new disclosures since the 10 November 8-K; on-file repurchase and nine-month cash flow mildly confirm the buy screen while unchanged FCF-yield tensions cap conviction.
+Rationale: Still no disclosures after the 10 November 8-K; on-file repurchase and nine-month cash flow mildly confirm the buy screen while unchanged FCF-yield tensions cap conviction.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -147,3 +147,23 @@ On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unch
 No material change.  
 The 10 December news batch since the 08:21 refresh returned no articles.  
 No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-10T19:12:19.534195+00:00
+Since the 11:24 refresh on 10 December, four items: three Yahoo Finance listed-options pages and one Nucor peer rally piece; none add STLD company disclosures.  
+No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-10T22:57:40.657592+00:00
+No material change.  
+The 10 December news batch since the 19:12 refresh returned no articles.  
+No new SEC filings after the 10 November 8-K; latest interim remains the 30 September 10-Q; on-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-11T12:28:05.291937+00:00
+Since the 10 December refresh, one Yahoo Finance peer piece on Cleveland-Cliffs insider buying adds no STLD company disclosures.  
+No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-11T19:24:01.981300+00:00
+Since the 12:28 refresh on 11 December, two Yahoo Finance items cover sector tariffs, US demand and options activity; neither adds STLD company disclosures.  
+No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 dividend); latest interim remains the 30 September 10-Q.  
+On-file repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.

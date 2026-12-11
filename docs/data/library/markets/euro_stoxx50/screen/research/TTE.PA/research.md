@@ -1,6 +1,6 @@
 # TotalEnergies SE (TTE.PA) — Research memo
 
-_Version 1 · Updated 2026-12-10T07:36:49.182667+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-11T02:47:15.937530+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,5 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Filings back cheapness and FY2025 FCF (~$10.4bn) above ~$8.1bn dividends, but screen FCF/yield use higher TTM, Yahoo growth conflicts with FY2025 EPS decline, and liquidity/gearing leave cyclical risks open.
-RiskTags: cyclical, liquidity, leverage, regulatory
+Rationale: Filings support dividends, buybacks and balance-sheet resilience (FY2025 CFFO $27.8bn; Q3 2026 gearing 9.1%), but FY2025 adjusted earnings fell 15% YoY; screen filing-aligned FCF (~$14bn) exceeds FY2025 OCF minus capex (~$10.4bn per AMF/...
+RiskTags: cyclical, leverage, regulatory

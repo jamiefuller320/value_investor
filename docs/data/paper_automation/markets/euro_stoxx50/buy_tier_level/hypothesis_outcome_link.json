@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-10T07:53:28.397133+00:00",
+  "generated_at": "2026-12-11T08:47:56.937601+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 20,
+    "closed_total": 21,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 8,
+    "open_with_thesis": 7,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 15,
-        "recovery_rate": 0.8667,
-        "sold_underwater_rate": 0.1333,
-        "mean_peak_unrealized_pct": 0.1038,
-        "mean_trough_unrealized_pct": 0.0234,
+        "closed_count": 16,
+        "recovery_rate": 0.875,
+        "sold_underwater_rate": 0.125,
+        "mean_peak_unrealized_pct": 0.1063,
+        "mean_trough_unrealized_pct": 0.0204,
         "outcome_labels": {
-          "recovered": 13,
+          "recovered": 14,
           "sold_underwater": 2
         }
       },
@@ -43,8 +43,8 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 0,
-    "sell_legs_total": 0,
+    "closed_rotation_count": 1,
+    "sell_legs_total": 1,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
@@ -54,7 +54,11 @@
         "leg_count": 0
       },
       "broken": {
-        "leg_count": 0
+        "leg_count": 1,
+        "replacement_outperformed_rate": 1.0,
+        "verdicts": {
+          "replacement_outperformed": 1
+        }
       },
       "insufficient_data": {
         "leg_count": 0
@@ -63,10 +67,10 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 20,
-    "swap_sell_legs_with_thesis": 0,
+    "hold_closed_with_thesis": 21,
+    "swap_sell_legs_with_thesis": 1,
     "gaps": [
-      "swap sell legs with thesis=0 (target >=5)"
+      "swap sell legs with thesis=1 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
   },
@@ -624,7 +628,7 @@
       "ticker": "SGO.PA",
       "name": "Compagnie de Saint-Gobain S.A.",
       "started_at": "2026-10-07T18:34:40.543773+02:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -682,9 +686,9 @@
       "peak_unrealized_pct": 0.1442,
       "trough_unrealized_pct": -0.024,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-11T09:47:56.894032+01:00",
+      "linked_sell_trade_id": "4699eb6c-5e55-4b75-bacc-94e6f5ed43c5"
     },
     {
       "episode_id": "buy_tier_level:DHL.DE:2026-10-09T09:32:38.676120+02:00",
@@ -1525,7 +1529,16 @@
       "conviction_score": 0.8562000000000001,
       "exit_streak_at_start": 1,
       "momentum_grace": false,
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-11T09:47:56.894032+01:00",
+          "days_after": 7,
+          "price": 35.4,
+          "unrealized_pct": -0.0122,
+          "peak_unrealized_pct": 0.0082,
+          "trough_unrealized_pct": -0.0206
+        }
+      ],
       "peak_unrealized_pct": 0.0082,
       "trough_unrealized_pct": -0.0206,
       "recovered_to_breakeven": true,
@@ -1539,7 +1552,7 @@
       "rotation_id": "buy_tier_level:2026-09-18T09:19:22.196331+02:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-09-18T09:19:22.196331+02:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0018,
       "sells": [
         {
@@ -1631,6 +1644,13 @@
           "avg_sell_return": 0.1361,
           "avg_buy_return": 0.0567,
           "replacement_delta": -0.0794
+        },
+        {
+          "scored_at": "2026-12-11T09:47:56.894032+01:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0328,
+          "avg_buy_return": 0.0387,
+          "replacement_delta": 0.0059
         }
       ],
       "sell_returns_since_rotation": {
@@ -1644,8 +1664,8 @@
         "ABI.BR": 0.0492,
         "MC.PA": -0.0399
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "replacement_outperformed",
+      "closed_at": "2026-12-11T09:47:56.894032+01:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-09-21T03:43:14.861388+02:00",
@@ -2457,6 +2477,13 @@
           "avg_sell_return": -0.0695,
           "avg_buy_return": 0.0363,
           "replacement_delta": 0.1058
+        },
+        {
+          "scored_at": "2026-12-11T09:47:56.894032+01:00",
+          "days_after": 56,
+          "avg_sell_return": 0.0,
+          "avg_buy_return": 0.0535,
+          "replacement_delta": 0.0535
         }
       ],
       "sell_returns_since_rotation": {
@@ -4691,6 +4718,106 @@
         "DHL.DE": 0.0174,
         "MC.PA": -0.002,
         "DTE.DE": -0.0168
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-11T09:47:56.894032+01:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-11T09:47:56.894032+01:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "SGO.PA",
+          "price": 75.92,
+          "shares": 1.824401,
+          "gross": 138.51,
+          "cost": 0.24,
+          "avg_cost_at_exit": 70.6956,
+          "realized_pct": 0.0739,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still strong_buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0739
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "DG.PA",
+          "price": 118.8,
+          "shares": 0.155381,
+          "gross": 18.46,
+          "cost": 0.03
+        },
+        {
+          "ticker": "TTE.PA",
+          "price": 80.89,
+          "shares": 0.236172,
+          "gross": 19.1,
+          "cost": 0.03
+        },
+        {
+          "ticker": "AD.AS",
+          "price": 35.4,
+          "shares": 0.586738,
+          "gross": 20.77,
+          "cost": 0.04
+        },
+        {
+          "ticker": "ENI.MI",
+          "price": 24.655,
+          "shares": 0.828873,
+          "gross": 20.44,
+          "cost": 0.04
+        },
+        {
+          "ticker": "DTE.DE",
+          "price": 26.96,
+          "shares": 0.815863,
+          "gross": 22.0,
+          "cost": 0.04
+        },
+        {
+          "ticker": "DHL.DE",
+          "price": 60.84,
+          "shares": 0.284186,
+          "gross": 17.29,
+          "cost": 0.03
+        },
+        {
+          "ticker": "MC.PA",
+          "price": 395.85,
+          "shares": 0.050447,
+          "gross": 19.97,
+          "cost": 0.03
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "SGO.PA": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "DG.PA": 0.0,
+        "TTE.PA": 0.0,
+        "AD.AS": 0.0,
+        "ENI.MI": 0.0,
+        "DTE.DE": 0.0,
+        "DHL.DE": 0.0,
+        "MC.PA": 0.0
       },
       "verdict": null,
       "closed_at": null

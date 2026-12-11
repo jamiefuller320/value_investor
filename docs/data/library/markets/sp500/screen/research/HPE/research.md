@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 43 · Updated 2026-12-10T11:20:52.574772+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:15:06.108836+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Empty news since the morning refresh adds nothing; without a periodic filing after 23 November, furnished Q4 margin, inventory and leverage stay unresolved, so research still weakens the strong buy screen.
+Rationale: Friday headlines tie Dell and HPE falls to Nvidia business-model shifts; without audited Q4 filings, margin, inventory and leverage still weaken the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -213,3 +213,23 @@ Post-Q4 margin, inventory and leverage concerns versus the strong buy screen are
 No material change.  
 The 10 December news batch since the morning refresh returned no articles; the filing index still shows no SEC items after the 23 November 8-K.  
 Periodic reports in the supplied set still end at the Q3 10-Q (31 July 2026); Q4 detail remains only in furnished 8-K materials.
+
+### 2026-12-10T19:08:44.880272+00:00
+Afternoon headlines pair a cited ~36% drawdown from the 52-week high (Zacks/Yahoo hold-or-fold pieces) with CSO commentary that networking growth should accelerate in H2 as component supply catches up.
+No new SEC items since the 23 November 8-K; the latest interim periodic report in the set remains the Q3 10-Q (period ended 31 July 2026).
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged; Q4 detail is still only in furnished 8-K materials.
+
+### 2026-12-10T22:52:39.488693+00:00
+Evening headlines report a Fed rate-hike sell-off dragging HPE with Dell and Super Micro, plus a cited ~7.4% fall and a sovereign-cloud fair-value piece.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (31 July 2026).  
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-11T12:23:50.482402+00:00
+11 December headlines add a Tech Mahindra agentic-AI partnership and StockTitan items on executive stock-unit conversions plus a reported CFO share sale; neither changes audited fundamentals.
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (period ended 31 July 2026).
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged; Q4 detail remains only in furnished 8-K materials.
+
+### 2026-12-11T19:15:06.108836+00:00
+Since the midday refresh, headlines report Dell and HPE shares falling on coverage of a change to Nvidia’s business model, alongside sector AI-server selling tied to Nvidia testimony and export probes.  
+Micron supply-deal and broad tech-sector gain pieces are not HPE-specific.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (period ended 31 July 2026).

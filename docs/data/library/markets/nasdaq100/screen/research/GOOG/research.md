@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 9 · Updated 2026-11-19T18:00:20.963483+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-11T18:33:39.946309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: Anthropic IPO-day stake marks and added ~$10bn commitment extend known AI spend, while unchanged TTM FCF and no new filings keep research only modestly aligned with the buy screen.
+Confidence: 0.57
+Rationale: Friday weakness and search-growth scepticism add headline drag, but unchanged TTM FCF and no new SEC filings leave research only modestly aligned with the buy screen.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -53,3 +53,18 @@ Screening snapshot and SEC filings index unchanged (TTM FCF ~$19.7bn; FY2025 SEC
 Headlines since the prior pass centre on Anthropic’s Nasdaq debut: reports of a further ~$10bn purchase at $83 and a marked 13.4% stake lifted GOOG, alongside broad AI-IPO peer flow.  
 Commentary still flags a higher 2026 capex outlook; 13F-style reports note Lone Pine/Viking adds and Tiger cuts, plus a shareholder litigation alert and a Blue Origin AI-satellite launch tie-up—not new SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn).
+
+### 2026-12-10T22:13:20.377075+00:00
+Since 19 Nov, Google/Samsung AI smart glasses went on sale with Warby Parker and Gentle Monster, with commentary framing competition with Meta.  
+Headlines also cite Nvidia’s neocloud financing warnings (including Google-backed Anthropic rent on TeraWulf’s Kentucky campus) and third-party SEC tokenisation concern for GOOG; Fed-led market weakness is broad, not company-specific.  
+Screening snapshot and filings index in sources are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn); no Alphabet SEC filing after the 24 November 8-K in this batch.
+
+### 2026-12-11T11:42:53.098867+00:00
+Since 10 Dec, Barron’s and other sell-side lists include Alphabet amid Nasdaq weakness; headlines also cite Anthropic’s 15 Dec share unlock and CoreWeave builder delays in AI infra.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest Alphabet 8-K 24 Nov); no new SEC disclosures in this batch.  
+No material change to the accumulate view.
+
+### 2026-12-11T18:33:39.946309+00:00
+Afternoon headlines cite Friday share weakness, sceptical 2027 search-growth commentary, and renewed capex-versus-negative-FCF framing; Benzinga flags AI weapons-policy scrutiny.  
+Smart-glasses launch and mixed Broadcom/Google chip-demand commentary are incremental; screening snapshot and filings index unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
+No new Alphabet SEC disclosures in this batch.

@@ -1,6 +1,6 @@
 # Sandvik AB (publ) (SAND.ST) — Research memo
 
-_Version 5 · Updated 2026-11-19T18:03:05.121372+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:23:15.155932+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Q3 2026 interim and news confirm strong earnings and a FOCF rebound, but softer orders and a fading tungsten tooling boost keep cyclical risks on the screen buy case.
+Rationale: Filed Q3 profit and FOCF still support the buy screen; no on-company news in the 11 Dec batch, so Del Rey, mining orders and cyclical/premium-valuation caps are unchanged.
 RiskTags: cyclical
 
 ## Weekly updates
@@ -32,4 +32,19 @@ No material change.
 ### 2026-11-19T18:03:05.121372+00:00
 The 19 Nov 18:02 UTC news batch since the 23:51 UTC refresh is empty; the indexed article pack is unchanged.  
 Q3 2026 interim themes stand: strong profit, Q3 FOCF rebound, softer orders and a fading tungsten tooling margin lift.  
+No material change.
+
+### 2026-12-10T22:57:04.556522+00:00
+Since 19 Nov: agreed acquisition of Del Rey Minerals (Brazil, Rock Processing) and a 38-unit Jerritt Canyon underground fleet order (deliveries from Jan 2027).  
+Batch commentary suggests the share may trade ~14% above DCF versus Capital Markets Day targets; Q3 interim themes in the pack are unchanged.  
+No new annual or interim filings in the supplied sources.
+
+### 2026-12-11T12:27:23.493585+00:00
+11 Dec news batch since the 10 Dec refresh is empty; the indexed article pack is unchanged.  
+Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
+No material change.
+
+### 2026-12-11T19:23:15.155932+00:00
+19:21 UTC news batch since the 12:27 refresh adds one Google News hit on Volvo Cars; it is not Sandvik-specific.  
+Indexed pack is unchanged: Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order.  
 No material change.

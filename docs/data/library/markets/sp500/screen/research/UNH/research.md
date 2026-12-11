@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 46 · Updated 2026-12-10T11:25:01.419967+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-11T19:25:01.973509+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: No new articles or filing bodies since the 10 Dec morning refresh; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the buy screen case.
+Rationale: Earnings-recovery and dividend-sustainability headlines add sentiment only; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the buy screen case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -230,3 +230,23 @@ CMS star-rating litigation, the Goldman conviction-list exit and screen strong_b
 No material change.  
 The 10 Dec 11:24 news batch returned no articles since the 08:21 refresh.  
 CMS star-rating litigation, the Goldman conviction-list exit and screen buy metrics are unchanged; no new interim SEC filing body in this pack.
+
+### 2026-12-10T19:12:52.118564+00:00
+The afternoon batch adds cheap-for-a-reason and beaten-down-rebound valuation pieces after November weakness, plus a WSJ headline on AI and litigation strategy; filing-backed detail is absent here.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-10T22:58:40.806616+00:00
+The evening batch adds a Dec 10 session slide headline (~3.1%) and Barron’s Humana Medicare Advantage peer piece; no quantified UNH detail in this pack.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-11T12:28:53.290768+00:00
+The batch since 10 Dec adds only a fair-value trim headline (US$481.72 to US$471.96) on guidance, 2027 Medicare Advantage offerings and Georgia workforce investment; no quantified filing detail in this pack.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-11T19:25:01.973509+00:00
+The batch since 12:28 adds only a yfinance piece on earnings recovery to $4.56 per share and dividend payout scrutiny after care-cost charges; no filing-backed detail in this pack.  
+CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body; firm-specific CMS payment impact remains unquantified.

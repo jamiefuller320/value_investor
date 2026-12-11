@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 43 · Updated 2026-12-10T10:33:59.226124+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T18:29:16.991953+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; new backlog commentary is unverified—oversupply, Wind retrenchment and FCF-basis gaps unresolved; research weakens the buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person
+Confidence: 0.57
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; Nscale-financing selloff press adds timing risk atop oversupply and offshore-wind retrenchment—research weakens the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
 
 ## Weekly updates
 
@@ -213,3 +213,23 @@ Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis 
 Since the 07:39 UTC run, the batch adds one Yahoo piece on CEO commentary that backlog could reach ~$250bn by 2027 on AI power demand—unverified beyond the summary; no new SEC filings.
 10:33 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
 Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-10T18:23:49.152146+00:00
+10 Dec batch since 10:33 UTC is mostly commentary: Zacks Buy upgrade, a bullish 2027 price piece, BMO’s cut-to-$1,075 Outperform recap, and a ~6.1% slide note; options and off-topic energy items add no filed fundamentals.  
+18:23 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment and Wind execution/FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-10T22:07:55.027455+00:00
+Late batch links a ~7% share fall to Nscale’s Anthropic data-centre financing pause and wider AI financing fears; Barron’s cites spillover to power-equipment names—unverified beyond press summaries.
+22:07 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing noise and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-11T11:38:44.139016+00:00
+11 Dec batch extends neocloud/data-centre financing-pause coverage; Yahoo cites roughly one-fifth of contracted gas capacity tied to data centres and backlog cash-conversion risk—unverified beyond press summaries.  
+11:38 UTC source refresh leaves filed FY2025 OCF ~$4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-11T18:29:16.991953+00:00
+Afternoon batch adds Jim Cramer dip-buy commentary and press tying a sector selloff to Nscale’s data-centre financing pause; Yahoo revisits ~$250bn backlog upside—all unverified beyond summaries.  
+18:29 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.

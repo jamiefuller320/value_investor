@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-10T12:36:43.392071+00:00`
+Generated: `2026-12-11T17:37:16.293967+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,15 +25,15 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged. _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2026-12-10T07:49:35.778430+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=blocked; headline=2 open task(s) blocked by file clash or policy — parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2) _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=warn at 2026-12-11T06:35:57.923309+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `human`/human PR #1569 `eng-20261210-02` — Hunt fetchable IR source for parked tsx60 leftover CP.TO
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 463

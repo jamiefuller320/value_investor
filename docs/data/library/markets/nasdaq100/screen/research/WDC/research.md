@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 44 · Updated 2026-12-10T11:12:43.904465+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T19:09:00.559788+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.66
-Rationale: One thin Yahoo growth-multiple headline mildly supports the buy, but zero quant model passes and Bernstein peak-cycle press leave cyclical and structural risks only partly resolved versus on-file TTM FCF.
+Confidence: 0.64
+Rationale: Friday press adds cyclical NAND colour and bullish third-party targets but no new filings; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -220,3 +220,23 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 The post-08:08 batch adds one thin Yahoo third-party piece contrasting WDC sales growth with higher-multiple chip names; the supplied summary adds no new fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K; Bernstein near-peak memory themes from the prior refresh are unchanged.
+
+### 2026-12-10T19:02:13.907470+00:00
+Thursday’s batch pairs CEO/CFO press (productive compute aids storage; flash capex intensity versus HDD) with a hawkish-Fed chip selloff and SanDisk/YMTC new-factory supply fears; an Aristotle Q3 letter recaps why WDC slid.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-10T22:45:01.566838+00:00
+The post-19:02 batch adds a third-party fair-value trim (about US$600 to US$570) with trimmed targets, and a ~5% close note tied to hawkish-Fed and AI-financing fears; press reiterates top-customer supply talks through 2031.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-11T12:15:00.679219+00:00
+Friday’s batch highlights 8 Dec CFO comments that cost per terabyte may rise slightly and margins face a three-to-four-quarter speed bump, plus thin third-party ownership narrative; much else is options quotes and a peer Seagate opinion piece.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-11T19:09:00.559788+00:00
+Friday’s evening batch pairs a bullish third-party earnings-multiple opinion with peer NAND softness and Seagate’s view that flash pricing need not set HDD data-centre pricing; WDC is cited in the Sandisk-led sell-off framing.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
