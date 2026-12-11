@@ -1,17 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-10T07:52:12.995367+00:00
+Track: `buy_tier_level` · updated 2026-12-11T15:17:59.772141+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **37** / 120 (31% count, 28% NAV)
+- Losers: **36** / 120 (30% count, 27% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
-
-### REGN — broken / exit_candidate (+14.3%)
-- cheapness lost and not in buy tier
 
 ### FIS — weakening / watch_review (-41.0%)
 - research verdict caution
@@ -131,11 +128,6 @@ Track: `buy_tier_level` · updated 2026-12-10T07:52:12.995367+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 66%
-
-### CF — weakening / watch_review (-12.1%)
-- timing=wait while underwater
-- still strong_buy
-- research accumulate
 
 ### PSX — intact / hold_tolerate (-11.7%)
 - price drawdown alone does not invalidate value thesis
@@ -509,6 +501,26 @@ Track: `buy_tier_level` · updated 2026-12-10T07:52:12.995367+00:00
 - data_quality 1.00
 - conviction 40%
 
+### JBHT — weakening / watch_review (+0.0%)
+- research verdict caution
+- cheapness family no longer passes
+- still buy
+- data_quality 1.00
+
+### CVX — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 39%
+
+### EQT — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 38%
+
 ### LVS — intact / hold_tolerate (+0.1%)
 - still strong_buy
 - research accumulate
@@ -680,13 +692,6 @@ Track: `buy_tier_level` · updated 2026-12-10T07:52:12.995367+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 64%
-
-### URI — weakening / watch_review (+4.0%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 28% below intact floor
-- cheapness family still passes
-- data_quality 1.00
 
 ### TXT — intact / hold_tolerate (+4.1%)
 - still strong_buy

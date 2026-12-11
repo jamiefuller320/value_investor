@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-10T07:53:30.390780+00:00
+Track: `buy_tier_level` · updated 2026-12-11T15:18:04.037015+00:00
 
 ## Portfolio loser feedback
 
@@ -161,6 +161,11 @@ Track: `buy_tier_level` · updated 2026-12-10T07:53:30.390780+00:00
 - data_quality 1.00
 - conviction 41%
 
+### ADI — weakening / watch_review (+0.0%)
+- cheapness family no longer passes
+- still buy
+- research accumulate
+
 ### PEP — intact / hold_tolerate (+1.6%)
 - still strong_buy
 - research accumulate
@@ -205,13 +210,6 @@ Track: `buy_tier_level` · updated 2026-12-10T07:53:30.390780+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 52%
-
-### ROP — intact / hold_tolerate (+5.2%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 88%
 
 ### MDLZ — intact / hold_tolerate (+6.6%)
 - still buy
