@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T07:48:38.232219+00:00",
+  "run_at": "2026-12-10T10:36:31.155334+00:00",
   "market_id": "hang_seng",
   "targets": [],
   "target_details": [],
@@ -9,15 +9,15 @@
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-12-10T07:48:32.486054+00:00",
+    "snapshot_at": "2026-12-10T10:36:18.094365+00:00",
     "market_id": "hang_seng",
-    "buy_tier_count": 23,
+    "buy_tier_count": 24,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 1,
     "indexed_without_body": 24,
     "bodies_min": 2,
-    "bodies_median": 11,
+    "bodies_median": 11.0,
     "bodies_max": 19,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
@@ -32,9 +32,9 @@
       "1109.HK",
       "0288.HK",
       "0857.HK",
+      "0001.HK",
       "0968.HK",
       "0941.HK",
-      "0001.HK",
       "0285.HK"
     ],
     "indexed_without_body_by_ticker": {
@@ -43,9 +43,9 @@
       "1109.HK": 9,
       "0288.HK": 4,
       "0857.HK": 4,
+      "0001.HK": 1,
       "0968.HK": 1,
       "0941.HK": 1,
-      "0001.HK": 1,
       "0285.HK": 2
     },
     "parked_tickers": [
@@ -67,15 +67,15 @@
     "ingest_exhausted": true
   },
   "health_after": {
-    "snapshot_at": "2026-12-10T07:48:38.185133+00:00",
+    "snapshot_at": "2026-12-10T10:36:22.840040+00:00",
     "market_id": "hang_seng",
-    "buy_tier_count": 23,
+    "buy_tier_count": 24,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 1,
     "indexed_without_body": 24,
     "bodies_min": 2,
-    "bodies_median": 11,
+    "bodies_median": 11.0,
     "bodies_max": 19,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
@@ -90,9 +90,9 @@
       "1109.HK",
       "0288.HK",
       "0857.HK",
+      "0001.HK",
       "0968.HK",
       "0941.HK",
-      "0001.HK",
       "0285.HK"
     ],
     "indexed_without_body_by_ticker": {
@@ -101,9 +101,9 @@
       "1109.HK": 9,
       "0288.HK": 4,
       "0857.HK": 4,
+      "0001.HK": 1,
       "0968.HK": 1,
       "0941.HK": 1,
-      "0001.HK": 1,
       "0285.HK": 2
     },
     "parked_tickers": [
@@ -140,7 +140,7 @@
   },
   "critical_path": {
     "market_id": "hang_seng",
-    "assessed_at": "2026-12-10T07:48:36.445009+00:00",
+    "assessed_at": "2026-12-10T10:36:21.506042+00:00",
     "unmeasured": [],
     "zero_body": [],
     "indexed_without_body": [
@@ -206,9 +206,9 @@
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 0.001611623999991707,
-  "budget_seconds": 7189.270254611969,
-  "leftover_seconds": 7189.268642987969,
+  "used_seconds": 0.0013616239999976187,
+  "budget_seconds": 7192.2804090976715,
+  "leftover_seconds": 7192.279047473671,
   "blocker_ticker": null,
   "per_ticker_max_seconds": null,
   "pin_tickers": [
@@ -218,9 +218,9 @@
   "exhaustion": {
     "schema_version": 1,
     "market_id": "hang_seng",
-    "updated_at": "2026-12-10T07:48:38.192275+00:00",
+    "updated_at": "2026-12-10T10:36:22.846418+00:00",
     "exhausted": true,
-    "complete_zero_improve_runs": 5,
+    "complete_zero_improve_runs": 6,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -384,16 +384,60 @@
   },
   "parked_hunter_compile": {
     "compiled_count": 0,
-    "reason": "open parked-source hunter already queued",
-    "task_id": "eng-20261210-02"
+    "reason": "no parked leftover tickers remaining for hunter",
+    "tried_count": 79,
+    "candidate_count": 66,
+    "skipped_resolved_tickers": [
+      "ACKB.BR",
+      "APAM.AS",
+      "BAS.DE",
+      "DQ7A.IR",
+      "UCB.BR",
+      "ESSITY-B.ST",
+      "IFX.DE",
+      "UNA.AS",
+      "LMT",
+      "APTV",
+      "BXP",
+      "MER.L",
+      "TPT.L",
+      "FOXT.L",
+      "APTD.L",
+      "DFS.L",
+      "ULTP.L",
+      "REC.L",
+      "SU.TO",
+      "GIB-A.TO",
+      "MFC.TO",
+      "CNQ.TO",
+      "NTR.TO",
+      "BAS.DE",
+      "IFX.DE",
+      "PDD",
+      "BAS.DE",
+      "DTE.DE",
+      "DTG.DE",
+      "HEN3.DE",
+      "PST.MI",
+      "APAM.AS",
+      "0285.HK",
+      "0857.HK",
+      "0288.HK",
+      "0883.HK",
+      "2331.HK",
+      "5E2.SI",
+      "EVN.VI"
+    ],
+    "wait_behind_task_id": ""
   },
   "not_on_t212_skipped": [
-    "0883.HK",
     "1113.HK",
+    "0883.HK",
     "1093.HK",
     "1109.HK",
     "0300.HK",
     "0101.HK",
-    "0941.HK"
+    "0941.HK",
+    "2359.HK"
   ]
 }

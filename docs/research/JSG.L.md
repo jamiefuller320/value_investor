@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T18:26:05.479466+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-10T09:08:58.656852+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.68
-Rationale: The 2 December trading update cuts FY27 adjusted operating profit ~10% below consensus and flags churn and site closures, weakening the screen’s quality-and-yield buy case despite margin and buyback support.
+Confidence: 0.70
+Rationale: The 2 December FY27 outlook cut and follow-on analyst target trims weaken the strong buy: cheap multiples reflect cyclical churn and balance-sheet risks, not a confirmed earnings recovery.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -43,3 +43,8 @@ No material change versus the 8 September interim results.
 2 December RNS: FY26 adjusted operating profit around the lower end of consensus; FY27 ~10% below £79.3m consensus; consultation on two possible site closures.
 News batch focuses on the profit outlook and share reaction; FIL increased to 14.72%; buybacks and 30 November voting rights are otherwise routine.
 Material downgrade versus 8 September H1: weaker volumes, churn and cost pressure, though the Board still targets at least 14.0% adjusted operating margin in 2026.
+
+### 2026-12-10T09:08:58.656852+00:00
+Secondary pieces (9 Dec) reiterate the 2 Dec hospitality squeeze and FY27 outlook; Yahoo notes fair-value and target cuts while some houses retain Buy ratings.
+Indexed RNS since 2 Dec is routine only (1 Dec voting rights, 8 Dec buyback)—no revised company guidance.
+No material change versus the 2 December trading update; the screen’s strong buy reflects valuation and timing, not improved fundamentals.

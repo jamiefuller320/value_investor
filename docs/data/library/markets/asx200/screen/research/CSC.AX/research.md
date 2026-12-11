@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 48 · Updated 2026-12-09T18:14:20.472397+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-11T18:18:44.346547+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.57
-Rationale: No new articles in the 9 Dec 18:13 batch; Q3 EBITDA, low-end 2026 guidance and pending Cozamin close unchanged—research stays neutral on the screen hold.
+Rationale: No incremental news since the morning refresh; unchanged Q3 EBITDA, low-end 2026 guidance and pending Cozamin close filing—research stays neutral on hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, litigation, other
 
 ## Weekly updates
@@ -240,3 +240,33 @@ No material change; primary interim financial disclosure gaps in the pack persis
 No new articles in the 9 Dec 18:13 incremental batch since the 06:15 refresh.  
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
 No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-10T07:31:57.634454+00:00
+No new articles in the 10 Dec incremental news batch since the 9 Dec refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-10T10:23:46.636695+00:00
+No new articles in the 10 Dec 10:23 incremental batch since the 07:31 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-10T18:14:05.245004+00:00
+No new articles in the 10 Dec 18:13 incremental news batch since the 10:23 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-10T21:58:09.537914+00:00
+No new articles in the 10 Dec 21:57 incremental news batch since the 18:14 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-11T11:30:20.261789+00:00
+One new Kalkine article (11 Dec) links share pressure to an overnight copper slide; no indexed primary disclosure in the pack.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing) are unchanged.  
+No material change to the hold case; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-11T18:18:44.346547+00:00
+No new articles in the 11 Dec 18:18 incremental news batch since the 11:30 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change to the hold case; primary interim financial disclosure gaps in the pack persist.

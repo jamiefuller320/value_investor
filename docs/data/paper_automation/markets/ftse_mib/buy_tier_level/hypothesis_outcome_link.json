@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-10T07:54:34.893292+00:00",
+  "generated_at": "2026-12-11T14:18:02.665002+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 14,
+    "closed_total": 15,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 4,
+    "open_with_thesis": 3,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 7,
+        "closed_count": 8,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0268,
-        "mean_trough_unrealized_pct": -0.0146,
+        "mean_peak_unrealized_pct": 0.0482,
+        "mean_trough_unrealized_pct": -0.0164,
         "outcome_labels": {
-          "recovered": 7
+          "recovered": 8
         }
       },
       "broken": {
@@ -62,7 +62,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 14,
+    "hold_closed_with_thesis": 15,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -225,7 +225,7 @@
       "ticker": "BZU.MI",
       "name": "Buzzi S.p.A.",
       "started_at": "2026-10-07T17:34:48.457604+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -283,9 +283,9 @@
       "peak_unrealized_pct": 0.1987,
       "trough_unrealized_pct": -0.0287,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-11T14:18:02.617473+00:00",
+      "linked_sell_trade_id": "f3f583e3-1842-47ec-a6ed-8f1214679fab"
     },
     {
       "episode_id": "buy_tier_level:LTMC.MI:2026-10-13T09:46:48.991285+01:00",
@@ -379,6 +379,14 @@
           "unrealized_pct": 0.0297,
           "peak_unrealized_pct": 0.1179,
           "trough_unrealized_pct": 0.0127
+        },
+        {
+          "scored_at": "2026-12-11T14:18:02.617473+00:00",
+          "days_after": 56,
+          "price": 24.655,
+          "unrealized_pct": -0.0032,
+          "peak_unrealized_pct": 0.1179,
+          "trough_unrealized_pct": -0.0402
         }
       ],
       "peak_unrealized_pct": 0.1179,
@@ -2307,6 +2315,13 @@
           "avg_sell_return": -0.0373,
           "avg_buy_return": -0.0334,
           "replacement_delta": 0.0039
+        },
+        {
+          "scored_at": "2026-12-11T14:18:02.617473+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0217,
+          "avg_buy_return": -0.0242,
+          "replacement_delta": -0.0459
         }
       ],
       "sell_returns_since_rotation": {
@@ -3055,6 +3070,74 @@
         "MONC.MI": -0.0389,
         "IG.MI": -0.0103,
         "BZU.MI": -0.0082
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-11T14:18:02.617473+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-11T14:18:02.617473+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "BZU.MI",
+          "price": 44.72,
+          "shares": 6.105281,
+          "gross": 273.03,
+          "cost": 0.48,
+          "avg_cost_at_exit": 41.864,
+          "realized_pct": 0.0682,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0682
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "ENI.MI",
+          "price": 24.655,
+          "shares": 3.535807,
+          "gross": 87.18,
+          "cost": 0.15
+        },
+        {
+          "ticker": "MONC.MI",
+          "price": 38.0,
+          "shares": 2.536689,
+          "gross": 96.39,
+          "cost": 0.17
+        },
+        {
+          "ticker": "IG.MI",
+          "price": 9.236,
+          "shares": 9.582584,
+          "gross": 88.5,
+          "cost": 0.15
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "BZU.MI": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "ENI.MI": 0.0,
+        "MONC.MI": 0.0,
+        "IG.MI": 0.0
       },
       "verdict": null,
       "closed_at": null

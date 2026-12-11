@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 26 · Updated 2026-12-09T06:56:08.813405+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-09T18:56:59.953531+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: The November trading statement and completed buyback support the buy screen; research stays accumulate while cyclical risks persist and full-year results are not yet in the files.
+Rationale: November trading statement and completed £100m buyback support the strong-buy screen; accumulate holds while cyclical risks persist and full-year results are not yet in the files.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -130,3 +130,8 @@ Buy screen remains two weeks and stable with accumulate timing; full-year result
 No new RNS since the 1 December total voting rights filing; the 9 December filings and news pulls add nothing beyond the early-morning refresh.  
 No trading update or full-year results since the 12 November statement; the results date is not in the files.  
 Buy screen remains two weeks and stable with accumulate timing.
+
+### 2026-12-09T18:56:59.953531+00:00
+No trading update or full-year results since the 12 November statement; the 9 December afternoon filings pull still shows no RNS after 1 December total voting rights.  
+One third-party Kalkine piece on buyback and order book adds nothing beyond the November disclosure.  
+Quant screen is **strong buy** again (one week, improving) with neutral timing; full-year results date is not in the files.

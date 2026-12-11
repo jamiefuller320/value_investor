@@ -1,6 +1,6 @@
 # Strabag SE (STR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-10T07:39:03.916110+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-11T02:55:02.829988+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: FY2025 filings support value, cash generation and a higher dividend proposal, but screen earnings growth (~26% Yahoo) overshoots filing EPS growth (~8% YoY), while construction cyclicality and pension/litigation overhangs remain.
-RiskTags: cyclical, pension, litigation, governance
+Confidence: 0.78
+Rationale: FY2025 ESEF and annual reports support cheapness, quality and dividend screens—EPS €7.94, net cash, OCF−CapEx FCF well above cash dividends—but IFRS 15 contract estimates and construction cyclicality cap conviction versus a raw strong buy.
+RiskTags: cyclical, accounting, pension, litigation

@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 26 · Updated 2026-12-09T18:12:37.522120+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-11T18:16:37.402452+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -128,4 +128,34 @@ Last substantive disclosure remains 13 October audited HY27, CyberOne and upgrad
 ### 2026-12-09T18:12:37.522120+00:00
 No material change since the 06:13 UTC refresh on 9 December.  
 The 18:11 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-10T07:29:42.440721+00:00
+No material change since the 9 December refresh.  
+The 10 December news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-10T10:20:57.195269+00:00
+No material change since the 9 December refresh.  
+The 10 December 10:20 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-10T18:11:51.613583+00:00
+No material change since the 10:20 UTC refresh on 10 December.  
+The 18:11 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-10T21:56:38.208391+00:00
+No material change since the 10 December 18:11 UTC refresh.  
+The 21:55 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-11T11:28:40.232725+00:00
+No material change since the 10 December refresh.  
+The 11 December news batch is two syndicated Yahoo pieces on the 7 December CFO appointment and valuation—nothing beyond prior RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.
+
+### 2026-12-11T18:16:37.402452+00:00
+No material change since the 11:28 UTC refresh on 11 December.  
+The 18:15 UTC news batch is empty; no new trading statement, guidance change or RNS.  
 Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).

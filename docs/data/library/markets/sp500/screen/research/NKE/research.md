@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 41 · Updated 2026-12-09T18:59:19.971309+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:06:10.162418+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Research still weakens the buy: fresh commentary stresses dividend above near-term earnings and thin FCF cover while reset and Aug-10-Q themes persist; no new filings and Q2 is not in the set.
+Rationale: Afternoon pre-Q2 commentary adds moat and valuation scepticism plus a cited downgrade; with no filings, research still weakens the buy on reset, payout strain and duty risks.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -205,3 +205,33 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 Since the 06:58 refresh, the batch is commentary only; no new SEC filings in the supplied set.  
 Headlines add World of Race running initiatives and mixed dip-buying pieces (core sports growth in the Aug quarter versus frozen dividend, cited FY27 EPS below payout, and ~115% TTM FCF dividend coverage); Lululemon peer weakness adds competitive context only.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and pre-Q2 themes are unchanged; Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-10T08:06:55.262073+00:00
+Since the 9 Dec evening refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines reaffirm BofA Sell ahead of 17 Dec Q2 (cited $24 target) alongside high-yield dip-buying pieces noting payout above expected earnings; peripheral Lululemon items add only competitive colour.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 FY27 remains outside the supplied sources.
+
+### 2026-12-10T11:10:05.142739+00:00
+Since the 08:06 refresh, the batch is thin: one peripheral Arc'teryx premium-pricing piece only—no new SEC filings.  
+Aug-2026 10-Q pressure and prior BofA pre-Q2, Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-10T19:00:06.085030+00:00
+Since the 11:10 refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
+Headlines add analyst Q2 expectations, cited Moody’s downgrade with a valuation debate, and mixed earnings-beat versus turnaround-scepticism pieces.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged.
+
+### 2026-12-10T22:42:55.931255+00:00
+Since the 19:00 refresh, the news batch is empty; no new SEC filings in the supplied set.  
+Aug-2026 10-Q revenue and Q1 cash-flow pressure, plus prior pre-Q2, Belgian duty/VAT, franchise-reset and frozen-dividend themes, are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-11T12:13:00.816402+00:00
+Since the 10 Dec evening refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
+Headlines add BofA cited ~30% downside (China, classics), post–Moody’s valuation debate, frozen November dividend context, and turnaround-scepticism pieces.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 FY27 remains outside the supplied sources.
+
+### 2026-12-11T19:06:10.162418+00:00
+Since the 11 Dec midday refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
+Headlines add moat-rank loss, premium valuation versus weak-demand debate, a cited Seeking Alpha downgrade, and turnaround execution uncertainty after a cited 44% 2026 share decline.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 remains outside the supplied sources.

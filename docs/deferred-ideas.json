@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T07:28:32+00:00",
+  "updated_at": "2026-12-09T21:55:19+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18799,6 +18799,24 @@
         ]
       },
       "updated_at": "2026-12-10T07:28:32+00:00"
+    },
+    {
+      "id": "L747",
+      "category": "later",
+      "section": "research",
+      "title": "Companies House search returns a match even when nothing scores",
+      "summary": "search_company_number returns the top hit when every candidate scores <= 0 (both branches of its last line are ranked[0][1]), and resolve_company_number caches it into the committed map. Production UK paths are gated to uk_rns and the map holds only .L tickers today, but a renamed or delisted UK issuer could be bound to the wrong company's accounts.",
+      "revisit_when": "A wrong Companies House number is found in docs/data/companies_house_numbers.json, or a non-uk_rns path starts calling fetch_filings_companies_house",
+      "tags": [
+        "companies_house",
+        "accuracy",
+        "data_pillar"
+      ],
+      "status": "done",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-09T21:38:47+00:00",
+      "updated_at": "2026-12-09T21:55:19+00:00",
+      "status_note": "Fixed on PR #1567: a candidate needs name evidence (EPIC or name tokens) and the top hit must score > 0; map audit corrected 5 numbers and marked 11 foreign issuers none."
     }
   ],
   "fragments": [

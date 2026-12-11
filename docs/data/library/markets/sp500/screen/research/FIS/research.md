@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 54 · Updated 2026-12-09T18:18:29.552267+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-11T18:23:04.255745+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No new filings; JPMorgan Underweight and settlement commentary add sentiment pressure only, so research still weakens the strong buy case on leverage, governance and execution.
+Rationale: No post-Q3 filings; peer-only news adds no issuer disclosure, so research still weakens the strong buy on leverage, governance, execution and litigation.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -267,3 +267,33 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news: JPMorgan cut FIS to Underweight on 9 Dec (payroll processors preferred over payment processors this cycle), plus Simply Wall St on the $210m settlement—no new issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-10T07:34:55.495991+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news is one Yahoo piece on a US$39.9m legal fee award tied to the US$210m Worldpay-linked securities class-action settlement—no new issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 9 Dec refresh.
+
+### 2026-12-10T10:27:44.503515+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news is one Yahoo valuation piece on share-price decline and earnings-pressure narratives—no new issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 07:34 UTC refresh.
+
+### 2026-12-10T18:17:46.866397+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news: Yahoo bargain/outlook commentary, a BofA payment-peers piece omitting FIS, and a U.S. Bank headline from a query misfire—no new issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 10:27 UTC refresh.
+
+### 2026-12-10T22:01:21.737953+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 18:17 UTC refresh has no articles.  
+No material change versus the prior refresh.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-11T11:33:52.286858+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news: Quantisnow tax-seller commentary until January and a Stock Traders Daily technical-signals piece—no issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 10 Dec refresh.
+
+### 2026-12-11T18:23:04.255745+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news is Yahoo Broadridge and Fiserv peer coverage with no FIS-specific disclosure.  
+No material change versus the 11 Dec refresh; Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.

@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 4 · Updated 2026-12-09T10:55:41.414656+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-10T10:20:35.433950+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Filings still underpin the buy screen on cheapness and dividends; post-2 Dec headlines are macro research, third-party ratings and a reported Paris office deal—no new issuer accounts.
+Rationale: Filings and the unchanged buy screen still support cheapness and dividends; the sole headline is Barclays macro research on Fed rates, not new accounts or risk resolution.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -27,4 +27,14 @@ Prior operational and litigation noise is unresolved but not offset by fresh fil
 ### 2026-12-09T10:55:41.414656+00:00
 Since 2 Dec, the batch is thin: US policy outlook research, sell-side notes on other names, and a reported ~€250m Paris headquarters purchase from JPMorgan; no new issuer accounts.  
 The buy screening snapshot and FY2025/H126 filing metrics are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-09T18:09:15.765492+00:00
+Since the 09 Dec morning refresh, the only new item is Barclays opening Positive European construction sector coverage—not new issuer accounts or capital-policy news.  
+The buy screen (cheapness, dividend, risk, 14 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.  
+Regulatory, leverage and litigation issues called out earlier are still unresolved and not addressed in this batch.
+
+### 2026-12-10T10:20:35.433950+00:00
+Since the 09 Dec evening refresh, the only new item is Reuters reporting Barclays economists raising Fed hike forecasts for 2027—macro research, not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable, cheapness/dividend/risk families) and FY2025/H126 filing metrics in sources are unchanged.  
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

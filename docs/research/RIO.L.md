@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 13 · Updated 2026-12-09T06:52:02.468285+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-09T18:52:07.359028+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Buy screen holds at 11/22; Kennecott expansion press fits the copper pivot but adds capex—without new filings, cheapness persists while statutory 0.73× FCF dividend cover and quality fails cap conviction.
-RiskTags: cyclical, regulatory, governance, pension, leverage, other
+Rationale: Buy screen persists (six weeks, stable); Kennecott/silver-stream press supports the copper pivot but statutory 0.73× FCF dividend cover, quality fails and secondary class-action noise still cap conviction.
+RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
 
@@ -64,4 +64,9 @@ Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earni
 ### 2026-12-09T06:52:02.468285+00:00
 No material change since the early 9 Dec run: this batch only repeats secondary Kennecott expansion coverage; no RNS or revised 2026 guidance.  
 Buy screen unchanged at 11/22, five weeks at signal, stable trend.  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-09T18:52:07.359028+00:00
+Afternoon batch adds Franco-Nevada silver-stream commentary and repeats Kennecott Apex capex; secondary press also cites Australian class actions and weak FCF dividend cover—no RNS.  
+Buy screen now six weeks at signal with a stable trend.  
 Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

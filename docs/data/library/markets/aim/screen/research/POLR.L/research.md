@@ -1,6 +1,6 @@
 # Polar Capital Holdings Plc (POLR.L) — Research memo
 
-_Version 1 · Updated 2026-12-10T01:03:55.047778+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-11T02:49:24.338704+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,5 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: H1 FY27 filings show stronger core profits, raised interim dividend (18.0p vs 14.0p) and net inflows, supporting dividend/value screens; Technology-heavy AuM and fall to £38.2bn by 13 Nov weaken the case versus Yahoo-only TTM metrics.
+Rationale: H1 Sep 2026 RNS supports profit/AuM momentum and a raised 18p interim dividend, but Technology-heavy, market-sensitive AuM and screen FCF (£99.6m) vs Yahoo FY Mar 2026 FCF (£72.4m) qualify the buy case; `adjusted_signal` remains buy with...
 RiskTags: cyclical, competitive, key_person

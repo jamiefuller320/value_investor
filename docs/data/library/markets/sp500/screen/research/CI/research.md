@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 44 · Updated 2026-12-09T18:13:11.860480+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-11T18:17:09.793812+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: No new CI disclosures in the 9 Dec afternoon batch; filing-backed cheap adjusted earnings hold, while Evernorth margin, IFP exit and CMS risks still modestly weaken the strong-buy overlay.
+Rationale: 11 Dec outlook reaffirmation supports the cheap adjusted-earnings case, while Evernorth margin pressure, IFP exit and PBM/CMS risks still modestly weaken the strong-buy overlay.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -219,3 +219,33 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 No material change since the 9 Dec 06:14 refresh.  
 The 18:12 batch is a CVS peer AI/Health100 article only; no new CI-specific disclosures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-10T07:30:18.670751+00:00
+No material change since the 9 Dec 18:13 refresh.  
+The 10 Dec news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-10T10:22:20.931020+00:00
+No material change since the 07:30 refresh.  
+The 10:21 news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-10T18:12:47.321049+00:00
+Since the 10:22 refresh, the afternoon batch is a generic beaten-down large-cap healthcare rebound screen; no CI-specific figures in supplied sources.  
+No new CI SEC disclosures in the 18:12 news batch.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-10T21:57:15.520934+00:00
+No material change since the 18:12 refresh on 10 Dec.  
+The 21:56 news batch is empty; no new CI-specific disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-11T11:29:15.345597+00:00
+Since the 10 Dec refresh, an 8-K (filed 11 Dec) Reg FD disclosure reaffirms full-year 2026 consolidated adjusted income from operations of at least $30.60 per share; no new GAAP metrics in the filing.  
+11 Dec Simply Wall St frames CI as possibly below fair value amid PBM pricing scrutiny; no new CI figures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-11T18:17:09.793812+00:00
+No material change since the 11 Dec 11:29 refresh.  
+The 18:16 batch is a Yahoo recap of the filed Reg FD reaffirmation of at least $30.60 adjusted EPS for 2026; no new metrics.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.

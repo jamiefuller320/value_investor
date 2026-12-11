@@ -1,6 +1,6 @@
 # Imperial Brands PLC (IMB.L) — Research memo
 
-_Version 7 · Updated 2026-11-29T09:38:15.357010+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-10T12:51:44.666951+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: FY26 results confirm cash returns and medium-term guidance, but leverage, Delaware/litigation drag, FCF basis divergence and overbought timing still temper full alignment with the buy screen.
+Rationale: FY26 cash returns and guidance support the buy screen, but leverage, regulation, FCF definition divergence and wait-for-pullback timing still temper full confirmation.
 RiskTags: regulatory, leverage, litigation, accounting
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Buy screen stable (4w, persistent) with wait-for-pullback timing (RSI ~79); fili
 17 Nov RNS FY26 final results: FCF £2.6bn, adjusted EPS +8.8%, FY27 FCF guided at ≥£2.2bn; reported profits reflect Delaware settlement and 2030 strategy costs.  
 Secondary coverage (26–27 Nov) cites unverified M&A interest (Japan Tobacco, Altria); no company confirmation in sourced filings.  
 Buy screen unchanged with wait-for-pullback timing (RSI ~79, 1w, deteriorating); filing vs screen vs company-adjusted FCF basis gap still flagged.
+
+### 2026-12-10T12:51:44.666951+00:00
+No new results or trading RNS since 17 Nov FY26; Dec filings are routine Form 8.3/8.5 and holdings disclosures only.  
+Secondary pieces (30 Nov–4 Dec) repeat unverified M&A bid talk (Jefferies, Altria); no company confirmation sourced.  
+Buy screen stable (5w, persistent; wait timing, RSI ~73); company-adjusted vs statutory FCF basis gap still flagged.

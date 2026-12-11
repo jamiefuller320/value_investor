@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 43 · Updated 2026-12-09T18:15:15.678161+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T18:20:09.894191+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 filing profits and cash support accumulate; a surviving Tennessee PBM court challenge adds regulatory noise without new SEC detail, so research stays below the screen strong-buy signal.
+Rationale: Q3 profits and cash in filings still support accumulate; news-only Omnicare sale and undisclosed split/MA risks keep research below the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -213,3 +213,33 @@ No material change to the accumulate overlay versus the 03:11 refresh.
 Since 06:16 UTC, the batch adds Zacks/yfinance Health100 post-split commentary, Simply Wall St autism-diagnosis investment framing, Zacks search-interest and ageing-demographics pieces (news only, not filings).  
 A delayed director Form 4 and former-executive appointment PR are routine; the Humana investor headline is peer-only.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 06:16 refresh.
+
+### 2026-12-10T07:32:33.040160+00:00
+Since the 9 Dec refresh, headlines add yfinance autism-care undervaluation commentary and a Carmel store temporary closure (news only, not filings).
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.
+No material change to the accumulate overlay versus the 9 Dec refresh.
+
+### 2026-12-10T10:25:02.720658+00:00
+Since the 10 Dec 07:32 UTC refresh, the news batch is empty; no new CVS headlines in the supplied pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 07:32 refresh.
+
+### 2026-12-10T18:15:07.109103+00:00
+Since the 10 Dec 10:25 UTC refresh, headlines add Simply Wall St “fresh attention” commentary, a yfinance beaten-down healthcare rebound screen, and Raleigh mini-pitch PR (news only, not filings).  
+Supplied summaries for the Elliott activist-stakes and Hims pieces do not add filing-backed CVS detail.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay.
+
+### 2026-12-10T21:59:08.266334+00:00
+Since the 10 Dec 18:15 UTC refresh, the batch adds a Humana peer-only Medicare Advantage headline, USA Today ExtraCare consumer PR, and Retail TouchPoints executive commentary (news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:15 refresh.
+
+### 2026-12-11T11:31:08.085634+00:00
+Since the 10 Dec 21:59 UTC refresh, the batch adds a Keystone Newsroom repeat of Somerset distribution-centre closure by end-2027 (news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 10 Dec refresh.
+
+### 2026-12-11T18:20:09.894191+00:00
+Since 11:31 UTC, headlines report GenieRx’s court-supervised acquisition of Omnicare from CVS (news only, not new filing extracts).  
+Flu-shot and Alex Morgan foundation items are consumer PR; retail–Aetna split economics remain undisclosed in filings.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 11:31 refresh.

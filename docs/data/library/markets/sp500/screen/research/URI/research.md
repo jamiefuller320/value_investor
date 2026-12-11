@@ -1,6 +1,6 @@
 # United Rentals, Inc. (URI) — Research memo
 
-_Version 41 · Updated 2026-12-09T19:00:30.003376+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:08:00.692966+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.70
-Rationale: Research stays neutral on the buy case: no new filings since Q3 10-Q; leverage, thin cash and capex-heavy FCF in sources are unchanged and do not resolve screen tension.
+Rationale: Research stays neutral on hold: no filings after the 21 Oct Q3 10-Q; unchanged leverage and capex-heavy FCF, with third-party premium, sector-list and price-move headlines since 12:14 UTC.
 RiskTags: leverage, cyclical, liquidity, competitive
 
 ## Weekly updates
@@ -205,3 +205,33 @@ No material change to capex-heavy FCF versus the screen buy tension.
 No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
 Since the last refresh, news is mostly listed-options quote pages plus third-party sector-outperformance and analyst-optimism items—not filing-backed or operationally material.  
 No material change to capex-heavy FCF versus the screen buy tension.
+
+### 2026-12-10T08:08:02.920125+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh, news is mostly listed-options quote pages and a third-party Cintas item on URI’s CEO joining that board—not URI filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen buy tension.
+
+### 2026-12-10T11:11:35.833952+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+The news batch since the last refresh (08:08 UTC) is empty; no operationally material headlines.  
+No material change to capex-heavy FCF versus the screen hold tension.
+
+### 2026-12-10T19:01:16.972133+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh, news is a WSJ intraday decliners piece tied to 10 Dec CPI coverage and a listed-options quote page—not filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen hold tension.
+
+### 2026-12-10T22:43:58.072191+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh (19:01 UTC), news is a controller share gift, a WSJ intraday decliners item on 10 Dec CPI coverage, and a listed-options quote page—not filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen hold tension.
+
+### 2026-12-11T12:14:00.042262+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh (22:43 UTC), news is four Yahoo Finance listed-options quote or history pages—not filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen hold tension.
+
+### 2026-12-11T19:08:00.692966+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh (12:14 UTC), news is third-party premium-to-industry, building-products list and share-fall commentary plus one options chart—not filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen hold tension.

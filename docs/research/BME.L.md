@@ -1,6 +1,6 @@
 # B&M European Value Retail plc (BME.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T11:36:04.837929+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T10:28:49.800750+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Research is neutral on hold: H1 FY27 RNS confirms UK LFL recovery and lower leverage, but the quant screen’s FCF mismatch and post-results valuation/timing gaps are unchanged.
+Confidence: 0.69
+Rationale: Research is neutral on hold: H1 recovery and filing-aligned FCF support fundamentals, but wait timing (RSI ~60) and leverage or thin-margin screen gaps are unchanged.
 RiskTags: cyclical, competitive, governance, leverage, accounting, key_person
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Quant screen still **Hold** (3/22); FCF filing vs TTM divergence and wait timing
 FY27 interim results on 12 Nov: revenue +3.6%, UK Q2 LFL +3.2%, adjusted PBT +16.6%, net debt/EBITDA 1.3×; FY27 adjusted PBT guidance £280–330m.  
 RNS (24 Nov) confirms Q3 FY27 trading statement timing; since 30 Oct, material company news is H1-led, with press largely on the post-results share rebound.  
 Quant screen still **Hold** (2/22); FCF filing vs TTM divergence and neutral, elevated-RSI timing unchanged.
+
+### 2026-12-10T10:28:49.800750+00:00
+No trading statement or profit warning; Q3 FY27 trading statement remains set for 26 January 2027 (RNS, 24 November).  
+Since 25 November, feed RNS is mis-attributed Invesco NAV; news is third-party commentary only (including a mis-tagged Iberdrola item).  
+Quant screen still **Hold** (4/22); screen FCF is filing-aligned, but wait timing (RSI ~60) is unchanged.

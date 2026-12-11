@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:36:59.914526+00:00",
-  "occasion_count": 460,
+  "updated_at": "2026-12-11T21:20:44.968036+00:00",
+  "occasion_count": 464,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8362,6 +8362,76 @@
       "failed_check_names": [],
       "notes": "Kept main's task queue and re-applied the CP.TO allowlist additions for the pytest and hunter-gate fix.",
       "details": {}
+    },
+    {
+      "id": "prf-20261210-004",
+      "recorded_at": "2026-12-10T08:15:26.562167+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "filings_index.json conflicts with main ingest sprints",
+      "pr_number": 1567,
+      "branch": "cursor/test-ch-key-isolation-dd34",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "85a83cc7737aed388f26bfe2ff2600e9a38dac6a",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "First conflict with main after library ingest. Kept main filings and dropped the wrong Companies House numbers.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-005",
+      "recorded_at": "2026-12-10T08:15:26.626811+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test (2): L702 shadow manifest names not empty",
+      "pr_number": 1567,
+      "branch": "cursor/test-ch-key-isolation-dd34",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "1650ad4b9102b7f090ee1c45ec4187758ecab2d9",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (2)"
+      ],
+      "notes": "Skip-ci import filled the L702 shadow manifest. Restored the pre-import declaration.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261210-006",
+      "recorded_at": "2026-12-10T08:15:26.697917+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "filings indexes and pr_fix_occasions conflict with later main",
+      "pr_number": 1567,
+      "branch": "cursor/test-ch-key-isolation-dd34",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "85a83cc7737aed388f26bfe2ff2600e9a38dac6a",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Main moved again during CI. Kept main occasion ids prf-20261210-001 through 003 and appended this PR's occasions after them. Filings indexes again kept main rows minus the wrong company numbers.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-001",
+      "recorded_at": "2026-12-11T21:20:44.968036+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge conflict with origin/main in docs/deferred-ideas.json and docs/deferred-review.md",
+      "pr_number": 1571,
+      "branch": "cursor/sec-unit-capex-fix-5ced",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Resolved with git merge origin/main and ftse-defer rebase-ids --base origin/main --apply. No ID collisions. N291 stays done; N292 trigger kept; L747 from main kept.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8611,11 +8681,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 243
+        "count": 244
       },
       {
         "kind": "merge_conflict",
-        "count": 216
+        "count": 219
       },
       {
         "kind": "ci_and_merge",
@@ -8625,7 +8695,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 454
+        "count": 458
       },
       {
         "source": "traffic_controller",

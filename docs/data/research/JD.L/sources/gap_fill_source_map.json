@@ -1,0 +1,150 @@
+{
+  "ticker": "JD.L",
+  "company_name": "JD Sports Fashion Plc",
+  "market": "ftse350",
+  "built_at": "2026-12-10T09:04:34.498611+00:00",
+  "ingest_improvement_ir_stamped_at": "2026-12-10T09:04:34.498618+00:00",
+  "inventory": {
+    "available": {
+      "filings_index": true,
+      "filings_bodies": true,
+      "yahoo_financials": true,
+      "yahoo_quarterly_cashflow": true,
+      "yahoo_quarterly_income": false,
+      "news_manifest": true,
+      "screening_snapshot": true,
+      "screen_run_manifest": true,
+      "ir_presentation_metrics": true,
+      "macro_context": true,
+      "alternate_news": false
+    },
+    "thin": [
+      "yahoo_quarterly_income",
+      "alternate_news"
+    ],
+    "filings_body_files": 19,
+    "filings_indexed_bodies": 19,
+    "filings_summary": {
+      "total": 19,
+      "annual": 11,
+      "interim": 1,
+      "trading_update": 2,
+      "other": 5,
+      "with_body": 19,
+      "period_coverage": {
+        "annual": {
+          "total": 11,
+          "with_body": 11
+        },
+        "interim": {
+          "total": 1,
+          "with_body": 1
+        },
+        "trading_update": {
+          "total": 2,
+          "with_body": 2
+        },
+        "other": {
+          "total": 5,
+          "with_body": 5
+        }
+      }
+    },
+    "period_coverage": {
+      "annual": {
+        "total": 11,
+        "with_body": 11
+      },
+      "interim": {
+        "total": 1,
+        "with_body": 1
+      },
+      "trading_update": {
+        "total": 2,
+        "with_body": 2
+      },
+      "other": {
+        "total": 5,
+        "with_body": 5
+      }
+    },
+    "news_article_count": 214,
+    "evidence_ladder": [
+      "filings_bodies",
+      "filings_index",
+      "yahoo_financials",
+      "yahoo_quarterly_cashflow",
+      "news_manifest",
+      "alternate_news",
+      "screening_snapshot",
+      "screen_run_manifest",
+      "ir_presentation_metrics",
+      "macro_context"
+    ]
+  },
+  "ir_refetch": {
+    "attempted": 0,
+    "fetched": 0,
+    "failed": 0,
+    "with_body_before": 19,
+    "with_body_after": 19,
+    "investegate_fallbacks": 0,
+    "skipped_unfetchable": 0,
+    "retry_cleared": 0,
+    "deadline_hit": false,
+    "merge": {
+      "added": 0,
+      "migrated_urls": 0,
+      "url_deduped": 0,
+      "total_allowlist": 5,
+      "note": "merge_ir_allowlist_filings"
+    },
+    "shared_body_propagated": 0,
+    "ir_metadata_reconciled": 0,
+    "note": "refetch_ir_presentation_sources",
+    "mandatory": true,
+    "allowlist_count": 5,
+    "ir_presentation_metrics": {
+      "bridge_count": 0,
+      "segment_split_count": 0,
+      "lease_maturity_count": 0,
+      "dividend_policy_count": 3,
+      "management_fcf_definition_count": 1,
+      "mandatory": true
+    }
+  },
+  "ir_presentation_metrics": {
+    "bridge_count": 0,
+    "segment_split_count": 0,
+    "lease_maturity_count": 0,
+    "mandatory": true,
+    "path": "docs/data/research/JD.L/sources/ir_presentation_metrics.json"
+  },
+  "planned_alternate_sources": [
+    {
+      "id": "company_ir_presentation",
+      "label": "Company IR / results presentation PDF",
+      "why": "Bridge tables for FCF, working capital, and segment margin often sit outside Yahoo",
+      "score": "8"
+    },
+    {
+      "id": "investegate_rns_full",
+      "label": "Full Investegate / RNS HTML body re-pull",
+      "why": "Index may list filings without downloadable bodies",
+      "score": "5"
+    }
+  ],
+  "evidence_ladder": [
+    "filings_bodies",
+    "filings_index",
+    "yahoo_financials",
+    "yahoo_quarterly_cashflow",
+    "news_manifest",
+    "alternate_news",
+    "screening_snapshot",
+    "screen_run_manifest",
+    "ir_presentation_metrics",
+    "macro_context"
+  ],
+  "instructions": "Walk evidence_ladder in order. Cite what was tried. Use ir_presentation_metrics.json for presentation-grade FCF/dividend bridge lines when company_ir_presentation refetch ran during ingest improvement."
+}

@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 47 · Updated 2026-12-09T18:17:56.372326+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-11T18:22:31.043480+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -232,4 +232,34 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-09T18:17:56.372326+00:00
 No material change since the 9 December 06:17 UTC refresh.  
 The 18:17 UTC batch adds only a Yahoo Jan 2028 put-option chart and a Stock Titan technical-analysis headline; no new filings.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-10T07:34:25.449853+00:00
+No material change since the 9 December 18:17 UTC refresh.  
+The 10 December batch adds only Yahoo Dec 2026 put and Jan 2029 call option quote pages; no new filings.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-10T10:27:00.370659+00:00
+No material change since the 10 December 07:34 UTC refresh.  
+The 10:26 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-10T18:16:50.283267+00:00
+No material change since the 10 December 10:27 UTC refresh.  
+The 18:16 UTC batch adds only a generic Yahoo Jan 2028 call-option quote page; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-10T22:00:49.755379+00:00
+No material change since the 10 December 18:16 UTC refresh.  
+The 22:00 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-11T11:33:09.071196+00:00
+No material change since the 10 December 22:00 UTC refresh.  
+The 11 December batch adds only a generic Yahoo Jul 2027 call-option chart page; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-11T18:22:31.043480+00:00
+No material change since the 11 December 11:33 UTC refresh.  
+The 18:22 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.

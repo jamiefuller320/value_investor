@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 48 · Updated 2026-12-09T17:55:13.601767+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-11T17:55:48.496808+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: Q3 FY2026 10-Q and the 1 Dec 8-K/A still anchor filings; the 9 Dec batch is earnings-preview sentiment only with no Q4 SEC pack, so research confirms accumulate versus the strong buy screen.
+Confidence: 0.70
+Rationale: The 9 Dec 8-K cites record FY26 revenue and operating cash flow, but ARR shortfall and a ~$1bn FY27 revenue gap versus consensus weakens the strong-buy screen.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -235,4 +235,34 @@ Quantitative screen signal remains **strong buy**; Q4 FY2026 results are schedul
 ### 2026-12-09T17:55:13.601767+00:00
 Since the 06:09 UTC refresh, the 17:54 batch adds sixteen Q4 report-day items: pre-close earnings previews (AI-first ARR framing, prior-quarter RPO growth, new CEO outlook), mixed analyst valuation commentary, and index-mover or options noise.  
 Q3 FY2026 10-Q and the 1 Dec 8-K/A remain the latest SEC disclosures; Q4 FY2026 results are scheduled for after the close on 9 Dec but are not yet in the filing pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-10T07:15:51.760512+00:00
+Since the 9 Dec refresh, news reports Q4 revenue and EPS above targets but ARR and FY2027 revenue outlook disappointed (~$1bn below consensus in summaries), with sharp share reactions.  
+The 9 Dec 8-K furnishes FY2026 results (press release cites record revenue and operating cash flow) and discloses Q4 sales-reorganisation restructuring; Q3 FY2026 10-Q is still the latest interim filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-10T10:03:10.244677+00:00
+No material change since the 07:15 UTC refresh on 10 Dec 2026.  
+The 10:02 news batch adds three post–Q4 derivative items (Q4 revenue/EPS recap, index-loser movers); the 9 Dec 8-K and filing set are unchanged.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-10T17:55:00.815303+00:00
+Since the 10:03 UTC refresh, the 17:54 batch adds broad post–Q4 coverage: analyst target cuts (Bernstein, Jefferies, BofA), weaker FY2027 outlook framing, and call summaries citing softer ARR, enterprise spending scrutiny and new-CEO AI headwind commentary; options noise and Burry defence pieces are mixed.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-10T21:39:19.314082+00:00
+Since the 17:55 UTC refresh, the 21:38 batch adds seven derivative post–Q4 pieces (outlook and slower ARR-growth framing, earnings recap, repeated Michael Burry stake headlines); no new SEC filings.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-11T11:11:11.049447+00:00
+Since the 10 Dec 21:39 UTC refresh, the 11 Dec batch adds further post–Q4 derivative coverage (new sell rating, Wall Street doubts on growth and outlook, slower ARR and Creative Cloud AI-competition framing); options quotes and unrelated macro pieces dominate.  
+The 9 Dec 8-K and filing set are unchanged after the 11 Dec source refresh; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-11T17:55:48.496808+00:00
+Since the 11:11 UTC refresh, the 17:55 batch adds further post–Q4 commentary (CNBC AI-disruption and FY2027 ARR framing, Michael Burry stake adds, Barron’s value thesis); several items are unrelated macro or peer pieces.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
 Quantitative screen signal remains **strong buy**.

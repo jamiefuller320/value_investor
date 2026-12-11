@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 1 · Updated 2026-09-15T10:36:33.438721+00:00 · Mode: structured_verdict_
+_Version 4 · Updated 2026-12-11T18:44:29.423450+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,23 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: The latest 10-Q shows stronger net sales and earnings versus the prior-year quarter and FY2026 Yahoo data shows rising revenue, EPS and FCF, which broadly supports the strong-buy screen, but MiniMed separation, hernia-mesh litigation and...
+Confidence: 0.67
+Rationale: Filed Q2 organic growth and MiniMed separation still support value; unfiled China pricing and competitive narratives modestly temper the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
+
+## Weekly updates
+
+### 2026-12-10T22:21:40.859312+00:00
+FY27 Q2 10-Q (period ended 30 Oct): net sales $9.4bn, organic growth ~6.5%; MiniMed separation completed 15 Oct with a $2.0bn operating gain in the quarter.  
+News flow: voluntary Abre stent recall, FDA clearances (Infuse, Symplicity Spyral+) and $0.72 dividend reaffirmed; commentary flags slower growth into the January quarter and trimmed sell-side growth views.  
+Filed leverage and litigation charges persist; H1 operating cash flow rose year on year, but cash is lower post-separation.
+
+### 2026-12-11T11:53:03.862394+00:00
+No material change since the 10 Dec refresh.  
+The news batch adds only options-market listings, with no new filings or company disclosures.  
+Prior Q2 10-Q, recall and separation themes remain the latest evidence.
+
+### 2026-12-11T18:44:29.423450+00:00
+Reuters reports Medtronic may quit slower-growth China lines amid centralised procurement pressure; not reflected in new filings.  
+Press also flags EP share shifts (Citi survey) and robotic-surgery competition versus Intuitive; options listings only otherwise.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, leverage and litigation themes.

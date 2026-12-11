@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 33 · Updated 2026-12-10T07:51:47.115386+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-11T18:43:14.259967+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Filing cheapness and cash generation align with Strong Buy, but missing indexed Q3 RNS and broker Holds after £700–750m guidance keep research below the screen.
+Rationale: No new disclosure; filing FCF and cheapness still support Buy, but missing indexed Q3 RNS, £700–750m guidance overhang and broker Holds keep conviction below the screen.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -161,7 +161,32 @@ No material change since the 06:38 UTC refresh.
 News batch since then returned no articles; filings index refresh (18:37 UTC) adds nothing—still no indexed Q3 trading RNS.  
 Screen is Buy (1 week; deteriorating trend; neutral timing); FCF definition/basis overlay unchanged.
 
-### 2026-12-10T07:51:47.115386+00:00
+### 2026-12-10T07:49:47.374140+00:00
 No material change since the 9 Dec 18:37 UTC refresh.  
-News batch since then returned no articles; filings index refresh (07:51 UTC, 10 Dec) adds nothing—still no indexed Q3 trading RNS.  
-Strong Buy screen (5 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+News batch since then returned no articles; filings index refresh (07:49 UTC, 10 Dec) adds nothing—still no indexed Q3 trading RNS.  
+Buy screen (1 week; deteriorating trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-10T10:47:06.449091+00:00
+No material change since the 10 Dec 07:49 UTC refresh.  
+News batch since then returned no articles; filings index refresh (10:46 UTC) adds nothing—still no indexed Q3 trading RNS.  
+Buy screen (1 week; deteriorating trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-10T18:34:35.369577+00:00
+No material change since the 10 Dec 10:47 UTC refresh.  
+News batch (18:34 UTC) returned no articles; filings refresh (18:34 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-10T22:20:32.386180+00:00
+No material change since the 10 Dec 18:34 UTC refresh.  
+News batch (22:20 UTC) returned no articles; filings refresh (22:20 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-11T11:51:45.459959+00:00
+No material change since the 10 Dec 22:20 UTC refresh.  
+11 Dec news: one Yahoo UK valuation piece only; filings refresh (11:51 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-11T18:43:14.259967+00:00
+No material change since the 11 Dec 11:51 UTC refresh.  
+News batch since then (18:42 UTC) has no articles; filings refresh (18:43 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.

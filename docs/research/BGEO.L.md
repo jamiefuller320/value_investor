@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 10 · Updated 2026-12-09T11:27:22.535854+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-10T10:02:27.143319+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Filing-aligned FCF and cheapness still support the screen, but statutory EPS decline, Piotroski 3/9 and leverage failures leave research below a full strong-buy alignment.
+Rationale: Filing-aligned FCF and cheapness still support the screen, but statutory EPS decline, Piotroski 3/9 and leverage failures leave research below full strong-buy alignment.
 RiskTags: regulatory, leverage, cyclical, other
 
 ## Weekly updates
@@ -57,4 +57,9 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 ### 2026-12-09T11:27:22.535854+00:00
 Since 6 Dec, supplied news is Kalkine dividend/profit commentary and a 7 Dec TipRanks own-share purchase headline only; no new RNS or filings in the batch.  
 Strong buy screen is week fourteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-10T10:02:27.143319+00:00
+Since 9 Dec, supplied news is Kalkine FTSE/rally commentary only; no new RNS or company filings in the batch.  
+Strong buy screen is week fifteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.

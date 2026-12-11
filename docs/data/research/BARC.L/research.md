@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 5 · Updated 2026-12-09T18:09:15.765492+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-11T18:12:48.274956+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Filings still support the buy screen on cheapness and dividends; the sole post-morning headline is sell-side sector coverage, not new issuer accounts or risk resolution.
+Rationale: Thin third-party valuation commentary aligns with the cheapness screen but adds no filing evidence; the stable buy signal and dividend/risk families still support accumulate while regulatory, leverage and litigation risks stay open.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -33,3 +33,28 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 Since the 09 Dec morning refresh, the only new item is Barclays opening Positive European construction sector coverage—not new issuer accounts or capital-policy news.  
 The buy screen (cheapness, dividend, risk, 14 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.  
 Regulatory, leverage and litigation issues called out earlier are still unresolved and not addressed in this batch.
+
+### 2026-12-10T10:20:35.433950+00:00
+Since the 09 Dec evening refresh, the only new item is Reuters reporting Barclays economists raising Fed hike forecasts for 2027—macro research, not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable, cheapness/dividend/risk families) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-10T18:08:20.216717+00:00
+Since the 10 Dec morning refresh, headlines are Barclays sell-side notes on KB Home and Boeing only; no new issuer accounts.  
+The buy screen (15 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-10T21:53:28.966928+00:00
+No new headlines in the batch since the 10 Dec evening refresh (`articles` is empty).
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-11T11:25:24.958855+00:00
+Since the 10 Dec evening refresh, the batch has only Barclays sell-side notes on ISS A/S and Marvell—not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-11T18:12:48.274956+00:00
+Since the 11 Dec morning refresh, the batch has only a third-party piece ranking Barclays cheapest among HSBC and Standard Chartered on valuation—not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

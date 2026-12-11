@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 42 · Updated 2026-12-09T18:58:08.851990+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T19:05:02.421120+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.69
-Rationale: Buyback window opening on 9 Dec is supportive colour, but analyst downgrades and cyclical earnings-collapse headlines leave research only partly aligned with the strong buy screen.
+Confidence: 0.70
+Rationale: 11 Dec rebound and buyback headlines mildly support the screen ahead of 17 Dec results, but cyclical P/E debate and no new filings leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -206,3 +206,33 @@ No material change.
 On 9 Dec MU rallied roughly 8–10% as CHIPS Act repurchase restrictions expired and headlines centred on restarting about a $35bn buyback ahead of 17 Dec results.  
 Bernstein/Stifel/RBC target-cut and cyclical bear pieces sit alongside the rally; no new filings or sourced financials in this batch.  
 Screen remains **strong buy** with ~$59bn TTM FCF and zero quantitative models passed; filing-based risks unchanged.
+
+### 2026-12-10T08:06:06.422475+00:00
+On 10 Dec coverage cites MU up roughly 11% after snapping a three-day losing streak, with Broadcom’s strong earnings lifting wider AI-memory sentiment and Korean memory peers tracking the US rally.  
+Headlines extend CHIPS Act buyback-restriction expiry colour and mixed bull–bear debate (Seeking Alpha contract-floor pieces versus repeated Bernstein DRAM-peak warnings) ahead of 17 Dec results.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-10T11:08:55.123222+00:00
+Follow-on headlines extend the 10 Dec rally (S&P winner lists, ChartMill growth-screen bullishness); no new filings or sourced financials.  
+Yahoo cites reported YMTC factory expansion as added memory competition versus MU and peers; a Western Digital valuation piece is editorial only.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged ahead of 17 Dec results.
+
+### 2026-12-10T18:58:51.904948+00:00
+Afternoon coverage mixes a broad AI-chip selloff with MU holding up better than Sandisk on reported YMTC four-factory expansion; CEO DRAM supply “low 20s” for 2027–28 sits against Bernstein’s cyclical downgrade narrative.  
+Headlines add Nvidia’s large supplier-commitment figure, Melius buyback-restart colour and mixed Seeking Alpha downturn previews ahead of 17 Dec results; no new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, leverage and concentration risks are unchanged.
+
+### 2026-12-10T22:41:48.355019+00:00
+Evening headlines centre on the CHIPS Act buyback restriction lapsing on 9 Dec, making a reported ~$35bn authorisation usable, with coverage citing both an ~11% rally and a later ~4% pullback on valuation reassessment ahead of 17 Dec results.  
+CEO colour on EUV limiting Chinese rivals and holding DRAM/NAND share, plus long-dated humanoid-robot memory demand, is narrative only; cyclical 2027 headwind pieces and macro AI-financing pressure repeat.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-11T12:11:59.951963+00:00
+Since the 10 Dec evening refresh, headlines add reported first automotive LPDDR6 samples, UBS memory picks and premarket bullish social chatter ahead of 17 Dec results, offset by a ~4% 10 Dec chip selloff and cyclical P/E-scepticism pieces.  
+Editorial repeats buyback-restart, stock-split speculation and post-rally buy-versus-wait debate; Lam Research coverage cites a Micron downgrade and capex shifting to buildings.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-11T19:05:02.421120+00:00
+On 11 Dec MU rallied roughly 7% as tech rebounded after Thursday’s AI-financing selloff; coverage repeats ~$35bn buyback restart from 9 Dec, Barron’s non–data-centre AI narrative and mixed Seeking Alpha earnings-preview pieces ahead of 17 Dec results.  
+Musk versus memory-bear low-P/E debate and a down-41%-from-peak piece add cyclical colour; Korean memory peers fell sharply on Friday.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

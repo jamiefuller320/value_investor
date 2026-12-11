@@ -1,6 +1,6 @@
 # Vesuvius plc (VSVS.L) — Research memo
 
-_Version 6 · Updated 2026-11-25T11:54:20.177707+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-10T10:44:00.708178+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.65
-Rationale: Research confirms hold: 24 Nov PUSU extension signals bid progress but no Rule 2.7 offer; operating risks and FCF–dividend cover divergence are unchanged since 30 Jul H1.
+Confidence: 0.68
+Rationale: Research confirms hold: 30 Nov recommended RHI cash-and-share deal advances but scheme document slips to 15 Jan 2027; statutory vs management FCF–dividend cover divergence unchanged since H1.
 RiskTags: cyclical, leverage, competitive, regulatory, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Hold screen unchanged; timing is neutral (RSI ~64 vs wait at ~71); statutory vs 
 24 Nov RNS extended the RHI Magnesita PUSU deadline to 30 Nov; diligence and deal docs advanced, but financial terms remain open and no firm offer was announced.  
 November flow is mainly Takeover Code Form 8.3/8.5 (including Man Group); no new trading or results RNS appears in sourced filings since 30 Jul H1.  
 Hold screen unchanged (neutral timing, RSI ~64); statutory vs management FCF–dividend cover divergence is unchanged.
+
+### 2026-12-10T10:44:00.708178+00:00
+30 Nov RNS: boards agreed a recommended RHI Magnesita cash-and-share acquisition via scheme; 8 Dec RNS extended scheme document publication to on or before 15 Jan 2027 (court closure).  
+December flow includes Takeover Code Form 8.5 disclosures (e.g. Vanguard stake press); no new trading or results RNS since 30 Jul H1 in sourced filings.  
+Hold screen unchanged (neutral timing, RSI ~62); FCF basis and dividend-cover divergence unchanged.

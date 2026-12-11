@@ -211,6 +211,18 @@ def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
         monkeypatch.setattr(module, "fetch_filing_body", guarded)
 
 
+@pytest.fixture(autouse=True)
+def _no_ambient_companies_house_key(request, monkeypatch):
+    """Drop a real COMPANIES_HOUSE_API_KEY from the environment for offline tests.
+
+    With a key present (agent VMs, eng preflight), UK filing paths search Companies
+    House live and cache the hit into committed docs/data/companies_house_numbers.json.
+    Tests that need a key set their own with ``monkeypatch.setenv``.
+    """
+    if request.node.get_closest_marker("live_network") is None:
+        monkeypatch.delenv("COMPANIES_HOUSE_API_KEY", raising=False)
+
+
 @pytest.fixture
 def pinned_weekday_noon_utc() -> datetime:
     return weekday_noon_utc()

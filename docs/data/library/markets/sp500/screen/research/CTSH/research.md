@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 43 · Updated 2026-12-09T18:14:55.551872+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T18:19:40.345868+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: One Innodata peer item in the latest batch; unchanged Q3 revenue and quarter FCF in sources still support the strong buy whilst M&A and regulatory headlines remain unconfirmed in EDGAR.
+Confidence: 0.71
+Rationale: Steady Q3 revenue and FCF still support the screen, but the Citi outsourcing-cut anecdote mildly weakens the strong-buy case; M&A and regulatory themes remain unconfirmed in EDGAR.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -212,4 +212,34 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 ### 2026-12-09T18:14:55.551872+00:00
 The 09 Dec 18:14 batch since 06:15 adds one Innodata peer-comparison headline; nothing CTSH-specific.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-10T07:32:22.554621+00:00
+The 10 Dec 07:32 news batch since the 09 Dec 18:14 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-10T10:24:33.932191+00:00
+The 10 Dec 10:24 news batch since the 07:32 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-10T18:14:49.186375+00:00
+The 10 Dec 18:14 batch since 10:24 adds a Quiver Quantitative $62 price-target headline and ChartMill dividend commentary—neither is in EDGAR.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; last EDGAR in the index is 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-10T21:58:48.425580+00:00
+The 10 Dec 21:58 news batch since the 18:14 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-11T11:30:53.480096+00:00
+The 11 Dec news batch since the 10 Dec 21:58 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-11T18:19:40.345868+00:00
+The 11 Dec 18:19 batch adds one Yahoo headline on Citi reportedly cutting ~30% of outsourcing spend in 2026 with an AI coding agent—third-party commentary, not a CTSH disclosure.
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.
 Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
