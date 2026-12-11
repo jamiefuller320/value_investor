@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 26 · Updated 2026-12-10T22:28:17.648910+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-11T11:59:18.252609+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Filed nine-month OCF ~$122.7B supports the screen, but control weaknesses, agency probes and fresh export-control press after the 10-Q still weaken the strong buy case.
+Rationale: Filed nine-month OCF ~$122.7B supports the screen, but 10-Q control weaknesses, agency probes and fresh Fed–AI sell-off press still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -126,3 +126,8 @@ Regulatory, governance, accounting and litigation overhang is unchanged; quantit
 Post-18:42 press cites a sharper NVDA slide (~5%), hawkish Fed and financing worries, and更多 headlines tying weakness to the filed 10-Q’s possible fines and export-control risks.  
 Coverage adds Huang’s House Intelligence export-control statement and press that Nvidia will retain chip ownership to curb smuggling; the EDGAR pack is unchanged beyond the 9 Dec 10-Q.  
 Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 18:42 refresh.
+
+### 2026-12-11T11:59:18.252609+00:00
+11 Dec coverage extends risk-off trading, with press that NVDA neared recent lows amid hawkish Fed reaction and AI financing or data-centre build-out worries.  
+The batch is largely market commentary, options pages and third-party valuation pieces—not new company or regulatory disclosures; the 11:59 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q.  
+Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 10 Dec refresh.

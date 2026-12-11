@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 30 · Updated 2026-12-10T21:55:38.383970+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-11T11:27:46.284635+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: The 19 Nov trading update still supports the buy screen on value and leverage, but FY26 underlying EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
+Rationale: The 19 Nov trading update still supports the buy screen on value, but FY26 underlying EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -150,3 +150,8 @@ The 19 Nov trading update and H1 2026 interim results remain the latest disclosu
 The 21:55 news batch since the 18:10 refresh has no new articles; no additional indexed RNS beyond the 10 Dec PDMR open-market purchase by NED Clive Watson.  
 The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.
+
+### 2026-12-11T11:27:46.284635+00:00
+The 11:27 news batch since the 10 Dec refresh is third-party Yahoo cash-flow valuation commentary only; no trading update or new accounts.  
+No additional indexed RNS beyond the 10 Dec routine PDMR open-market purchase by NED Clive Watson.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.

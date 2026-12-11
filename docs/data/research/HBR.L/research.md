@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 28 · Updated 2026-12-10T22:52:12.984388+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-11T12:23:31.043013+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.68
-Rationale: Research remains neutral on the buy: no new accounts; FY2025 statutory FCF ~£1.47bn (~3.24× cover) and heavy leverage sit uneasily with the ten-week screen signal.
+Rationale: Research stays neutral on buy: empty batch and no new accounts; FY2025 statutory FCF ~£1.47bn (~3.24× cover) vs heavy net debt still temper the ten-week screen signal.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -139,4 +139,9 @@ Buy screen is stable at **10w** (was 9w); filing FCF ~£1.47bn (~3.24× dividend
 ### 2026-12-10T22:52:12.984388+00:00
 News batch since the 19:08 UTC memo is empty; the 22:49 source refresh adds no headlines or operating disclosures.  
 The 10 Dec filings index refresh (22:51 UTC) still has no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
+Buy screen unchanged (10w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) and leverage picture unchanged; no new annual or interim accounts.
+
+### 2026-12-11T12:23:31.043013+00:00
+News batch since the 10 Dec 22:52 UTC memo is empty; the 11 Dec source refresh (12:20–12:23 UTC) adds no headlines or operating disclosures.  
+The 11 Dec filings index refresh still has no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
 Buy screen unchanged (10w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) and leverage picture unchanged; no new annual or interim accounts.

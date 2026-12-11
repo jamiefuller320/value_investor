@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 19 · Updated 2026-12-10T21:55:03.729363+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-11T11:27:08.587717+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -94,4 +94,9 @@ Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accou
 ### 2026-12-10T21:55:03.729363+00:00
 No material change: the 10 Dec 21:54 news pull adds no articles since the 18:09 refresh.  
 Filings re-fetched at 21:54 show no new trading, results, or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-11T11:27:08.587717+00:00
+11 Dec news pull adds one Simply Wall St piece on Antony Smith share purchases; secondary commentary, not company RNS.  
+Filings re-fetched at 11:26 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
 Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.

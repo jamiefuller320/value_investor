@@ -1,6 +1,6 @@
 # Align Technology, Inc. (ALGN) — Research memo
 
-_Version 2 · Updated 2026-12-10T21:39:36.268339+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-11T11:11:35.081733+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Fresher filings and rising TTM cash generation support the screen’s buy on FCF and balance-sheet quality, but litigation, competition and leadership transition still cap conviction.
+Rationale: Intact filings and ~$603m TTM FCF support the screen buy on cash and balance-sheet quality; litigation, competition and governance transition still cap conviction.
 RiskTags: litigation, competitive, cyclical, governance
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: litigation, competitive, cyclical, governance
 Q2 and Q3 2026 10-Qs are now in the filing set; the Q3 8-K shows ~$1.015bn revenue (+1.9%) and much stronger reported operating margin versus Q3 2025.
 Screening inputs put TTM free cash flow at ~$603m; news since August adds CEO handover to Jennifer Davis, a $270m accelerated repurchase, and softer near-term scanner outlook (iTero rebound guided for 2027).
 December coverage is mostly valuation and options noise; no new primary disclosures beyond the Q3 cycle.
+
+### 2026-12-11T11:11:35.081733+00:00
+No new annual or interim filings since the 10 Dec refresh; the 11 Dec source pull still centres on the Q3 2026 cycle and ~$603m TTM FCF in screening inputs.  
+News since then is thin: a director (Ian Bell) reported zero shares (10 Dec) and options-chart headlines; nothing that resets the investment case.  
+No material change to thesis, risks or timing.

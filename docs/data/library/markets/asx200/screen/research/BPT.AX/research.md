@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 45 · Updated 2026-12-10T22:47:26.866648+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-11T12:17:41.598701+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: FY26 FCF trails cash dividends, TTM FCF is unverified, and binding Taroom cash plus approvals leave dividend cover and leverage unresolved.
+Rationale: Research still weakens the buy: sourced FY26 FCF trails cash dividends, screen TTM FCF is unverified, and Taroom cash plus approvals leave dividend cover and leverage unresolved.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -225,3 +225,8 @@ Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain th
 The 10 Dec 22:46 news batch is empty since the 19:03 refresh; no new indexed press in supplied sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures.
+
+### 2026-12-11T12:17:41.598701+00:00
+The 11 Dec batch adds Kalkine Taroom commentary, a Yahoo dividend-income piece and a generic quote headline; no new ASX disclosures in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.

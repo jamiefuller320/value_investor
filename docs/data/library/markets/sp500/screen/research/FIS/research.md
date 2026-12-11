@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 58 · Updated 2026-12-10T22:01:21.737953+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-11T11:33:52.286858+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: No post-Q3 filings and an empty news batch add no issuer disclosure, so research still weakens the strong buy on leverage, governance, execution and litigation.
+Rationale: No post-Q3 filings; tax-seller and technical news add no issuer disclosure, so research still weakens the strong buy on leverage, governance, execution and litigation.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -287,3 +287,8 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 No new SEC filings after the 4 Nov Q3 8-K/10-Q; the news batch since the 18:17 UTC refresh has no articles.  
 No material change versus the prior refresh.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-11T11:33:52.286858+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
+Incremental news: Quantisnow tax-seller commentary until January and a Stock Traders Daily technical-signals piece—no issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved versus the 10 Dec refresh.

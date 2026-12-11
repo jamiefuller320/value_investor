@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 22 · Updated 2026-12-10T22:16:07.987003+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-11T11:46:09.219748+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No material filings or news since 10 Dec admission; filing-backed FCF unchanged; research modestly confirms the buy case while regulatory, EPS-basis and governance watches remain.
+Rationale: Filing-backed FCF unchanged since 10 Dec admissions; routine CFO LTIP vesting adds nothing to fundamentals; research modestly confirms the buy case with regulatory, EPS-basis and governance watches unchanged.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -109,4 +109,9 @@ Buy screen unchanged on filing-backed FCF £486m (17 weeks, accumulate timing); 
 ### 2026-12-10T22:16:07.987003+00:00
 No new trading statements, accounts, or RNS since the 18:29 refresh; the filing re-fetch adds nothing after the 10 Dec admission and CEO PDMR notices.  
 The post–18:29 news batch (`news_batch_20261210_221418.json`) is empty.  
+Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-11T11:46:09.219748+00:00
+10 Dec RNS in the filing set: CFO Clifford Abrahams LTIP vesting (service-based, no performance conditions)—separate from the CEO Underdog consideration PDMR already noted.  
+11 Dec press (TipRanks) only rehashes that CFO vesting; no new trading statements, accounts, or RNS since the 10 Dec admission notices.  
 Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

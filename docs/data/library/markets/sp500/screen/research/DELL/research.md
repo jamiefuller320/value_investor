@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 51 · Updated 2026-12-10T22:00:34.555000+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-11T11:32:39.426538+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.56
-Rationale: Bloomberg AI-server forecast cuts and rate-hike sell-off press add cyclical noise; on-file Q3 8-K is unchanged, so research stays neutral on screen hold.
+Confidence: 0.55
+Rationale: Friday AI-hardware sell-off and data-centre delay headlines add cyclical noise; on-file Q3 8-K is unchanged, so research stays neutral on the hold case.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -252,4 +252,9 @@ On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**
 ### 2026-12-10T22:00:34.555000+00:00
 The 22:00 UTC batch adds a Fed rate-hike AI-server sell-off (press cites Dell down ~6%), Bloomberg’s 21% cut to 2030 AI-server sales forecasts, and Michael Dell stake-value headlines; ASML-versus-Dell 2027 copy is generic.  
 Nvidia export-policy testimony is peer regulatory context only.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-11T11:32:39.426538+00:00
+The 11 Dec batch extends the rate-hike-led AI-hardware sell-off (press cites Dell down again Friday) with data-centre delay and power-grid fear copy.  
+Michael Dell’s 2027 AI-agent outlook and dip-buy/undervalued commentary are promotional, not new disclosures.  
 On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.

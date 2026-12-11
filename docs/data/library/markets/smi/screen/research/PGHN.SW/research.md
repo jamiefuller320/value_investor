@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 3 · Updated 2026-12-10T22:32:36.411374+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T12:03:00.933638+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: Empty news since the earlier 10 Dec refresh; evergreen outflows and sell-side downgrades still temper the buy case, while unchanged filings and reported deployment offer partial support.
+Rationale: Fresh press only rehashes evergreen-outflow worries and sub-CHF 600 yield talk; unchanged filings and prior deployment disclosure still partly support the screen buy, with TTM FCF unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -22,4 +22,9 @@ Filings and H1 2025 metrics in the pack are unchanged since October; quarterly c
 ### 2026-12-10T22:32:36.411374+00:00
 No new articles in the 22:30 news batch since the 18:47 verdict refresh.  
 Earlier December themes in the pack are unchanged: sell-side downgrades, evergreen outflow press, and ~$2bn infrastructure secondaries deployment.  
+Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-11T12:03:00.933638+00:00
+The 11 Dec news batch adds one German comment piece on sub-CHF 600, ~7.8% dividend yield and evergreen-risk framing—no new company disclosures.  
+December downgrade, outflow and ~$2bn infrastructure secondaries themes in the pack are unchanged since the 10 Dec refresh.  
 Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

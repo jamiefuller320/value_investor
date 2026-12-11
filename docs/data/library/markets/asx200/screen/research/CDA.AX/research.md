@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 5 · Updated 2026-12-10T21:56:50.758419+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-11T11:28:59.814410+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Filing-aligned FY26 cash generation remains solid, yet cyclical order timing and screen FCF-yield/valuation fails mean research only partly supports the Hold signal versus our accumulate overlay.
+Rationale: Filing-aligned FY26 cash generation remains solid, yet cyclical order timing and screen FCF-yield/valuation fails mean research only partly supports the Hold signal.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Screen signal remains Hold; prior snapshot still shows raw Buy with Hold overlay
 No new articles in the 21:56 UTC news batch since the 18:12 refresh.  
 Yahoo annuals re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-yield concerns are unchanged.
+
+### 2026-12-11T11:28:59.814410+00:00
+Since the 21:56 UTC refresh, the news batch adds one Kalkine headline on defence-tech “latest upgrade”; no new filing text in that window.  
+Yahoo annuals and filings re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still cites P/E 56.8 with FCF-yield/earnings-quality fails.

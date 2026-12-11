@@ -1,6 +1,6 @@
 # United Rentals, Inc. (URI) — Research memo
 
-_Version 45 · Updated 2026-12-10T22:43:58.072191+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-11T12:14:00.042262+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.70
-Rationale: Research remains neutral on hold: no SEC filings after the 21 Oct Q3 10-Q; unchanged leverage, thin cash and capex-heavy FCF, with only market-move and gift headlines since 19:01 UTC.
+Rationale: Research remains neutral on hold: no filings after the 21 Oct Q3 10-Q; unchanged leverage, thin cash and capex-heavy FCF, with only listed-options quote headlines since 22:43 UTC.
 RiskTags: leverage, cyclical, liquidity, competitive
 
 ## Weekly updates
@@ -224,4 +224,9 @@ No material change to capex-heavy FCF versus the screen hold tension.
 ### 2026-12-10T22:43:58.072191+00:00
 No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
 Since the last refresh (19:01 UTC), news is a controller share gift, a WSJ intraday decliners item on 10 Dec CPI coverage, and a listed-options quote page—not filing-backed or operationally material.  
+No material change to capex-heavy FCF versus the screen hold tension.
+
+### 2026-12-11T12:14:00.042262+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh (22:43 UTC), news is four Yahoo Finance listed-options quote or history pages—not filing-backed or operationally material.  
 No material change to capex-heavy FCF versus the screen hold tension.

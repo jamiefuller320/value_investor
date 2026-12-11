@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 34 · Updated 2026-12-10T22:21:16.653510+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-11T11:52:41.442141+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -169,4 +169,9 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 ### 2026-12-10T22:21:16.653510+00:00
 10 Dec 22:20 UTC news pull returned no articles since the 18:35 structured refresh.  
 Buy screen and FCF hold overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-11T11:52:41.442141+00:00
+11 Dec 11:52 UTC news pull: one irrelevant “MAB” ticker hit (Voyager Therapeutics); no Mitchells & Butlers RNS or trading update in supplied sources.  
+Buy screen and FCF hold overlay unchanged; screen manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

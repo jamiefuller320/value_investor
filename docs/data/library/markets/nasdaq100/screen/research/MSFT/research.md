@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 23 · Updated 2026-12-10T22:26:00.995859+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-11T11:57:02.189757+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Fresh sell-off and OpenAI-linkage headlines add noise without new disclosures; unchanged September filings leave research modestly confirming the buy screen amid known overhangs.
+Rationale: Coverage adds an actively exploited server patch alert and extended AI-capex sell pressure; no new filings—September picture unchanged, research still modestly confirms the buy screen amid known overhangs.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -116,4 +116,9 @@ No new SEC filings or sourced financials in this batch; the September filing-bas
 ### 2026-12-10T22:26:00.995859+00:00
 Evening coverage extends the AI capex sell-off—a cited ~3.24% MSFT fall on 10 December and repeated OpenAI sales-stall headlines sit beside the afternoon Anthropic and Big Tech capex themes.  
 Commentary on dividend yield versus Treasuries and rising AI costs recycles leverage and spend worries; macro, policy and peer-chip pieces are peripheral.  
+No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.
+
+### 2026-12-11T11:57:02.189757+00:00
+11 December headlines cite an actively exploited internet-facing server flaw and urgent patching, with Asian tech weakness on renewed AI-buildout doubts.  
+Reported Nvidia–Microsoft lobbying on open-weight AI rules and CoreWeave/neocloud pause stories echo prior regulatory and concentration themes.  
 No new SEC filings or sourced financials in this batch; the September filing-based picture is unchanged.

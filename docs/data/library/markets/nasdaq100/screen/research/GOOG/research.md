@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 10 · Updated 2026-12-10T22:13:20.377075+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-11T11:42:53.098867+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Smart-glasses launch and neocloud funding headlines add ecosystem noise; unchanged TTM FCF and no new SEC filings keep research only modestly aligned with the buy screen.
+Rationale: Sell-side favour and Anthropic unlock headlines add noise only; unchanged TTM FCF and no new SEC filings keep research modestly aligned with the buy screen.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC
 Since 19 Nov, Google/Samsung AI smart glasses went on sale with Warby Parker and Gentle Monster, with commentary framing competition with Meta.  
 Headlines also cite Nvidia’s neocloud financing warnings (including Google-backed Anthropic rent on TeraWulf’s Kentucky campus) and third-party SEC tokenisation concern for GOOG; Fed-led market weakness is broad, not company-specific.  
 Screening snapshot and filings index in sources are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn); no Alphabet SEC filing after the 24 November 8-K in this batch.
+
+### 2026-12-11T11:42:53.098867+00:00
+Since 10 Dec, Barron’s and other sell-side lists include Alphabet amid Nasdaq weakness; headlines also cite Anthropic’s 15 Dec share unlock and CoreWeave builder delays in AI infra.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest Alphabet 8-K 24 Nov); no new SEC disclosures in this batch.  
+No material change to the accumulate view.

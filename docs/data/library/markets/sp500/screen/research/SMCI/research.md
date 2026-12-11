@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 6 · Updated 2026-12-10T22:57:29.121232+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-11T12:27:46.748320+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Screen buy persists on cheapness, but Dec news adds a DOJ superseding-indictment statement and sector volatility; TTM FCF remains deeply negative with no new controls or cash-conversion evidence.
+Rationale: Reaffirmed $72–82bn outlook is neutral-to-supportive, but deeply negative TTM FCF and live export-regulatory headlines still weaken blind reliance on the screen buy; no new controls evidence.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Screen snapshot unchanged: deeply negative TTM FCF; Q1 FY2027 operating cash use
 8 Dec coverage includes SMCI’s statement on a US DOJ superseding indictment and Megaspeed deal-blocking; Nvidia export-policy headlines add sector noise.  
 9–10 Dec mixes cheap-on-earnings commentary with a Fed-linked AI-server sell-off; no new filing on controls or cash conversion.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).
+
+### 2026-12-11T12:27:46.748320+00:00
+10–11 Dec news has management reiterating $72–82bn FY revenue outlook and AI demand beyond 2027 (Barclays commentary).  
+Fresh Megaspeed/export-diversion Reuters coverage keeps partner-ecosystem regulatory headlines active; an AI-services uptime guarantee is product marketing only.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn); no new filings on controls or cash conversion.

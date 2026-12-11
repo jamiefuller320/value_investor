@@ -1,6 +1,6 @@
 # Diamondback Energy, Inc. (FANG) — Research memo
 
-_Version 10 · Updated 2026-12-10T22:49:23.098526+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-11T12:20:10.727736+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Q3 filings still back cash generation and deleveraging versus the strong-buy screen, but mixed sell-side noise and the pending Midland deal keep us at accumulate.
+Rationale: Q3 filings still back cash generation versus the strong-buy screen; 2027 glut and sector-relative headlines add cyclical noise without new company filings.
 RiskTags: cyclical, leverage, liquidity, governance, regulatory, accounting, competitive
 
 ## Weekly updates
@@ -57,3 +57,8 @@ Filings still dominate conviction; sell-side headlines are mixed and do not reso
 No material change.  
 The 22:49 news batch added no articles since the 19:05 refresh.  
 Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged in the supplied sources.
+
+### 2026-12-11T12:20:10.727736+00:00
+The 12:19 batch adds a Barchart sector underperformance piece and a Yahoo list naming Diamondback amid 2027 supply-glut forecasts; an options put listing is ticker noise only.  
+No new SEC filings since 22:49; Q3 10-Q cash generation and the Nov pending Midland deal overlay are unchanged in the supplied sources.  
+Macro glut framing reinforces cyclical risk but does not resolve leverage or deal-funding questions versus the screen.

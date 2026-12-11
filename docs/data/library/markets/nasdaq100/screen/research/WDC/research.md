@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 46 · Updated 2026-12-10T22:45:01.566838+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T12:15:00.679219+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.65
-Rationale: Fair-value and target trims plus hawkish-Fed storage weakness mildly soften the buy, but on-file TTM FCF and 2031 supply-demand press still leave research only partly aligned with zero quant passes.
+Confidence: 0.64
+Rationale: CFO press on slower cost-per-terabyte declines and a near-term margin speed bump mildly weakens the buy; unchanged TTM FCF and zero quant passes still leave research only partly aligned.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -228,5 +228,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-10T22:45:01.566838+00:00
 The post-19:02 batch adds a third-party fair-value trim (about US$600 to US$570) with trimmed targets, and a ~5% close note tied to hawkish-Fed and AI-financing fears; press reiterates top-customer supply talks through 2031.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-11T12:15:00.679219+00:00
+Friday’s batch highlights 8 Dec CFO comments that cost per terabyte may rise slightly and margins face a three-to-four-quarter speed bump, plus thin third-party ownership narrative; much else is options quotes and a peer Seagate opinion piece.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

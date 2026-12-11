@@ -1,6 +1,6 @@
 # Teck Resources Limited (TECK-B.TO) — Research memo
 
-_Version 5 · Updated 2026-12-10T22:58:05.448742+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-11T12:28:24.171817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -33,3 +33,8 @@ No material change.
 Dec news highlights an ongoing Highland Valley Copper USW strike (1,200+ workers) tied to weaker recent production.  
 Anglo merger coverage cites final Chinese regulatory approval still outstanding; valuation pieces note shares well below Sep 2026 highs.  
 Q3 Yahoo metrics, the filings pack and strong-buy screen inputs are unchanged.
+
+### 2026-12-11T12:28:24.171817+00:00
+The 11 Dec news batch adds no Teck-specific articles since the 10 Dec evening refresh.  
+HVC strike, merger-approval and Q3 cash themes in the pack are unchanged.  
+No material change.

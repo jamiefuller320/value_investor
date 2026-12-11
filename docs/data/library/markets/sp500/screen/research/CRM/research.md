@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 58 · Updated 2026-12-10T21:57:42.587685+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-11T11:29:55.336614+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Peer coverage reinforces cheapness on earnings and cash flow but adds no filings; softer cRPO/Q4 guidance and 10-Q leverage still weaken the Strong Buy case versus filing-backed FY26 FCF (~$14.4bn).
+Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance and 10-Q leverage still weaken the Strong Buy case; 11 Dec AI-partnership coverage adds no disclosures.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -285,3 +285,8 @@ Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchan
 10 Dec evening coverage compares CRM to ServiceNow: CRM is cheaper on earnings and cash flow; ServiceNow is framed as the faster grower with higher target upside.
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in the supplied sources.
 Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.
+
+### 2026-12-11T11:29:55.336614+00:00
+11 Dec Yahoo elaborates Google Cloud Geminiforce and OpenAI ChatGPTforce partnerships as an enterprise AI workflow hub; coverage is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.

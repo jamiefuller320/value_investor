@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 45 · Updated 2026-12-10T22:16:20.842386+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-11T11:46:27.456069+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: No filings since the 7 Dec EVP 8-K; the 22:16 batch has no Gartner-specific news, so research stays neutral on the strong buy versus filed Q3 economics.
+Rationale: No filings since the 7 Dec EVP 8-K; new Gartner-specific commentary is secondary, so research stays neutral on the strong buy versus filed Q3 economics.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -223,3 +223,8 @@ No material change to filed Q3 economics, guidance, or prior leverage, competiti
 Filings refreshed at 22:16 UTC add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 22:16 news batch has no Gartner-specific items—only generic “IT” ticker noise (congressional stock-trading headlines, Meta, Anthropic, AI listicles, and similar).  
 No material change to filed Q3 economics, guidance, or prior leverage, competitive, cyclical, litigation and key-person themes.
+
+### 2026-12-11T11:46:27.456069+00:00
+Filings refreshed at 11:46 UTC on 11 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 11 Dec batch adds Gartner-specific Barchart and Seeking Alpha pieces on sector underperformance and a disputed guidance miss—secondary to filed Q3.  
+Other headlines are generic “IT” ticker noise; leverage, competitive, cyclical, litigation and key-person themes are unchanged.

@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 45 · Updated 2026-12-10T22:41:23.424521+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-11T12:10:58.645570+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -222,5 +222,10 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 
 ### 2026-12-10T22:41:23.424521+00:00
 One indexed headline flags a possible US government shutdown from Friday night—generic defence-contractor commentary, not Leidos-specific; no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
+
+### 2026-12-11T12:10:58.645570+00:00
+No material change: the news batch since 2026-12-10T22:41 UTC adds only a generic Yahoo quote page—no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.

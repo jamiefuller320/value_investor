@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 53 · Updated 2026-12-10T21:38:27.985594+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-11T11:10:05.987724+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; Reko Diq suspension and sector weakness add headline risk but no new disclosed fundamentals.
+Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the 11 Dec refresh adds no new disclosed fundamentals to confirm or weaken the case.
 RiskTags: cyclical, governance
 
 ## Weekly updates
@@ -265,3 +265,8 @@ Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unch
 No material change: the 21:38 UTC news batch since the 17:53 refresh returned zero Barrick articles.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 Reko Diq work suspension reported in the earlier 10 Dec pull remains the latest operating headline; no new regulatory filings in this batch.
+
+### 2026-12-11T11:10:05.987724+00:00
+No material change: the 11 Dec news batch since the 21:38 UTC refresh returned zero Barrick articles.  
+Verified Q2 MD&A (debt net of cash at 30 Jun 2026), three filing bodies, and Yahoo Q3 diluted NI ($1.32bn) are unchanged on this pull.  
+No new Barrick regulatory filings with fundamentals in this batch.

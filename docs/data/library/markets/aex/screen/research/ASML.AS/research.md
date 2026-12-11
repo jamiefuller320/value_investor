@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 11 · Updated 2026-11-19T21:50:41.108727+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-11T12:16:57.947803+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.70
-Rationale: The 21:50 UTC batch adds only a Fisher-holdings headline citing a sold-out order book; no new filings, so research stays neutral on the screen buy amid export control and cycle risk.
+Confidence: 0.65
+Rationale: December headlines add drawdown, sector risk-off and export-control noise without new filings; sourced cash flow stays strong, so research stays neutral on the screen buy.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Indexed FCF and quarterly earnings in sources remain strong; the quantitative sc
 Since 17:58 UTC, one headline cites Ken Fisher’s fund adding to ASML and a sold-out order book in a billionaire stock-picks list.  
 No new company filings or revisions appear in the supplied library pack; macro and screening inputs are unchanged.  
 Indexed FCF and quarterly earnings in sources remain strong; the quantitative screen buy signal is unchanged.
+
+### 2026-12-11T12:16:57.947803+00:00
+Since the 19 Nov run, batches cite a sharp share drawdown, a European chip selloff on hawkish Fed signals and AI-financing worries, and renewed US export-control fears after peer disclosures.  
+Coverage also notes reorganisation with fewer tech layoffs than feared and Micron’s CEO again tying EUV access to export limits.  
+No new company filings or revisions appear in the supplied pack; indexed FCF and quarterly earnings in sources remain strong.

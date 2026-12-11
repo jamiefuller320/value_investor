@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 46 · Updated 2026-12-10T22:14:17.420055+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T11:44:30.200659+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Quantum Day press restates long-dated revenue targets without new filings, and the same-day share reaction plus rich-multiple commentary leave research neutral on the buy case.
+Rationale: Post-Quantum Day press repeats long-dated revenue targets and sceptical sell-side read-through with reported share weakness; with no new filings, research stays neutral on the buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -228,3 +228,8 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 Since the 18:28 run, follow-on Quantum Day headlines repeat the roughly $30bn quantum revenue ambition and cite shares down about 3% on the day despite that target, with Wedbush and third-party bullish quantum pieces amid a broader quantum sell-off.  
 No new SEC filing bodies appear beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-11T11:44:30.200659+00:00
+Since the 22:14 run, follow-on headlines repeat the roughly $30bn quantum ambition, CEO Krishna’s Y2K-style encryption analogy, and Susquehanna’s Neutral quantum-roadmap rating amid a reported ~3% share decline.  
+Trefis and other third-party pieces contrast the target with past Watson ambitions and flag post-quantum cybersecurity themes; none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

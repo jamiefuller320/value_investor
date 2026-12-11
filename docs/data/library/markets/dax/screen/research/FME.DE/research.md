@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 48 · Updated 2026-12-10T22:04:05.000279+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T11:35:07.867130+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.44
-Rationale: Research still weakens strong buy: empty news batch; Q3 reimbursement, US policy and broker caution persist; TTM FCF ~€1.72bn; annual extract and wrong Investegate filing bodies remain unresolved.
+Rationale: Research still weakens strong buy: empty 11 Dec news batch; Q3 reimbursement, US policy and broker caution persist; TTM FCF ~€1.79bn; annual extract and wrong Investegate filing bodies remain unresolved.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -237,4 +237,9 @@ Q3 US reimbursement, broker caution and parent-versus-CEO themes persist; Invest
 ### 2026-12-10T22:04:05.000279+00:00
 No material change since the 10 December evening refresh: the 22:01 UTC news batch adds no articles.  
 22:01 UTC financials are unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.72bn versus ~€1.79bn earlier today).  
+Q3 US reimbursement, broker caution and parent-versus-CEO themes persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.
+
+### 2026-12-11T11:35:07.867130+00:00
+No material change since the 10 December evening refresh: the 11 December news batch adds no articles.  
+11 December financials are unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.79bn vs ~€1.72bn on 10 December).  
 Q3 US reimbursement, broker caution and parent-versus-CEO themes persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.

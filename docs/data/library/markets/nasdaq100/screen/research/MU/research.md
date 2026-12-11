@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 46 · Updated 2026-12-10T22:41:48.355019+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T12:11:59.951963+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.70
-Rationale: Usable buyback authorisation and CEO EUV/competitive colour mildly support the screen, but valuation pullback and persistent cyclical headlines without new filings leave research only partly aligned with strong buy.
+Rationale: Automotive LPDDR6 samples and pre-earnings bullish editorial mildly support the screen, but cyclical downgrade and valuation-scepticism headlines without new filings leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -226,3 +226,8 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, leverage a
 Evening headlines centre on the CHIPS Act buyback restriction lapsing on 9 Dec, making a reported ~$35bn authorisation usable, with coverage citing both an ~11% rally and a later ~4% pullback on valuation reassessment ahead of 17 Dec results.  
 CEO colour on EUV limiting Chinese rivals and holding DRAM/NAND share, plus long-dated humanoid-robot memory demand, is narrative only; cyclical 2027 headwind pieces and macro AI-financing pressure repeat.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-11T12:11:59.951963+00:00
+Since the 10 Dec evening refresh, headlines add reported first automotive LPDDR6 samples, UBS memory picks and premarket bullish social chatter ahead of 17 Dec results, offset by a ~4% 10 Dec chip selloff and cyclical P/E-scepticism pieces.  
+Editorial repeats buyback-restart, stock-split speculation and post-rally buy-versus-wait debate; Lam Research coverage cites a Micron downgrade and capex shifting to buildings.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

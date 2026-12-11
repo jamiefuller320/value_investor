@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 46 · Updated 2026-12-10T22:30:41.795898+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T12:02:00.619421+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.71
-Rationale: Research still weakens the buy case: fresh press adds dividend-cut scenarios and pipeline commentary only; Q3 filings are unchanged and leverage, litigation and patent-cliff risks remain.
+Rationale: Research still weakens the buy case: new press repeats dividend-sustainability warnings and the 2028 patent-cliff debate; Q3 filings are unchanged and leverage, litigation and accounting risks persist.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -224,5 +224,10 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and di
 
 ### 2026-12-10T22:30:41.795898+00:00
 The 22:30 batch adds a hypothetical dividend-cut portfolio piece, a pipeline-revival stock report, and a repeat HSBC 2027 healthcare preview upgrade headline; all commentary-only.  
+No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-11T12:02:00.619421+00:00
+The 11 Dec batch adds dividend-yield sustainability commentary, a Zacks analyst-blog mention, and press on ten obesity trials versus a 2028 patent cliff; three items are options quote pages only.  
 No new SEC filings since the 3 Nov Q3 packet.  
 Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.

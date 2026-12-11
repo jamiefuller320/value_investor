@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 27 · Updated 2026-12-10T22:43:20.594089+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-11T12:13:28.778724+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.59
-Rationale: Fair-value trims, limited FY FCF returned to holders and zero quant passes still weaken the hold case; post-19:00 headlines add only repeat hawkish-Fed storage-sector pressure.
+Rationale: Zero quant passes and prior fair-value and FCF-return concerns still weaken the hold case; 11-Dec news adds only minor Form 144 sales, sector colour and a bullish opinion piece.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -132,4 +132,9 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 ### 2026-12-10T22:43:20.594089+00:00
 Post-19:00 Yahoo cites hawkish Fed and AI financing fears hitting storage; Seagate fell with Western Digital and Sandisk, echoing earlier sector-pressure themes.  
 No new company filings; FCF-return, fair-value-cut and Morgan Stanley coverage from earlier 10-Dec batches remain the last substantive Seagate items.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-11T12:13:28.778724+00:00
+11-Dec headlines add small Form 144 tax-covering sales (Morris, Romano), a third-party bullish valuation opinion, and Western Digital CFO cost-per-terabyte commentary; options pages and mis-tagged tickers are noise.  
+No new substantive company filings beyond Form 144 notices; fair-value-cut, limited FCF-return and zero-quant-pass themes from 10-Dec coverage are unchanged.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

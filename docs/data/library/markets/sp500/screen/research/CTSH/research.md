@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 47 · Updated 2026-12-10T21:58:48.425580+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T11:30:53.480096+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new headlines since the afternoon refresh; unchanged Q3 revenue and quarter FCF still support the strong buy whilst M&A and regulatory themes remain unconfirmed in EDGAR.
+Rationale: No new headlines in the 11 Dec batch; unchanged Q3 revenue and quarter FCF still support the strong buy whilst M&A and regulatory themes stay unconfirmed in EDGAR.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -231,5 +231,10 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 
 ### 2026-12-10T21:58:48.425580+00:00
 The 10 Dec 21:58 news batch since the 18:14 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-11T11:30:53.480096+00:00
+The 11 Dec news batch since the 10 Dec 21:58 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

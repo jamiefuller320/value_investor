@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 52 · Updated 2026-12-10T21:39:19.314082+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-11T11:11:11.049447+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -255,4 +255,9 @@ Quantitative screen signal remains **strong buy**.
 ### 2026-12-10T21:39:19.314082+00:00
 Since the 17:55 UTC refresh, the 21:38 batch adds seven derivative post–Q4 pieces (outlook and slower ARR-growth framing, earnings recap, repeated Michael Burry stake headlines); no new SEC filings.  
 The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **strong buy**.
+
+### 2026-12-11T11:11:11.049447+00:00
+Since the 10 Dec 21:39 UTC refresh, the 11 Dec batch adds further post–Q4 derivative coverage (new sell rating, Wall Street doubts on growth and outlook, slower ARR and Creative Cloud AI-competition framing); options quotes and unrelated macro pieces dominate.  
+The 9 Dec 8-K and filing set are unchanged after the 11 Dec source refresh; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
 Quantitative screen signal remains **strong buy**.
