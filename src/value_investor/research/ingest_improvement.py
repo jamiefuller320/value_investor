@@ -1677,6 +1677,8 @@ def _execute_ingest_improvement_pass(
         # ingest-improvement batch — reconcile every missing committed verdict.
         summary.research_publish_reconcile = reconcile_committed_research_publish(
             data_dir=Path("docs/data"),
+            dest_dir=Path("docs"),
+            output_dir=output_dir,
         )
         summary.research_index_reconcile = (
             summary.research_publish_reconcile.get("index")

@@ -483,6 +483,66 @@ def test_reconcile_committed_research_overlay_binds_report_verdict(tmp_path: Pat
     assert report["adjusted_signal"] == "hold"
 
 
+def test_reconcile_committed_research_index_merges_bnzl_l_from_output_markdown(tmp_path: Path):
+    """eng-20261210-05: Sunday BNZL memo staged under output/ must index when committed_not_indexed."""
+    from value_investor.research.ingest import (
+        reconcile_committed_research_index,
+        research_index_cohesion_metrics,
+    )
+    from value_investor.storage import write_json
+
+    data_dir = tmp_path / "data"
+    output_dir = tmp_path / "output"
+    committed = data_dir / "research" / "BNZL.L"
+    committed.mkdir(parents=True)
+    write_json(
+        committed / "research.json",
+        {
+            "ticker": "BNZL.L",
+            "name": "Bunzl plc",
+            "research_verdict": "accumulate",
+            "research_rationale": "H1 cash generation and leverage within target range.",
+            "research_path": str(output_dir / "research" / "BNZL.L" / "research.md"),
+            "version": 1,
+        },
+        compact=True,
+    )
+    staged_md = output_dir / "research" / "BNZL.L"
+    staged_md.mkdir(parents=True)
+    (staged_md / "research.md").write_text("# Bunzl plc memo\n", encoding="utf-8")
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [],
+            "reports": [
+                {
+                    "ticker": "BNZL.L",
+                    "name": "Bunzl plc",
+                    "signal": "buy",
+                }
+            ],
+        },
+        compact=True,
+    )
+
+    result = reconcile_committed_research_index(
+        data_dir=data_dir,
+        dest_dir=tmp_path / "docs",
+        latest_path=latest_path,
+        committed_root=committed.parent,
+        output_dir=output_dir,
+    )
+    assert result["reconciled"] == ["BNZL.L"]
+    after = research_index_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert after["index_missing_committed_verdicts"] == 0
+    assert (tmp_path / "docs" / "research" / "BNZL.L.md").is_file()
+
+
 def test_reconcile_committed_research_index_merges_docs_l_from_output_markdown(tmp_path: Path):
     """eng-20261129-06: verdict in committed json before research.md lands — index from output/."""
     from value_investor.research.ingest import (
