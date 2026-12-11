@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 44 · Updated 2026-12-10T10:56:35.143653+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T18:53:21.806909+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.70
-Rationale: Research still weakens the buy case: Q3 filings are unchanged, the 10 Dec 10:56 news batch is empty, and leverage, patent-cliff and litigation risks remain unaddressed.
+Confidence: 0.71
+Rationale: Research still weakens the buy case: latest press repeats dividend-versus-earnings and patent-cliff risks without new filings; Q3 leverage, litigation and accounting concerns persist.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -215,4 +215,24 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and di
 ### 2026-12-10T10:56:35.143653+00:00
 No material change since the 07:56 refresh.  
 The 10:56 news batch has no articles; no Pfizer-specific fundamentals.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-10T18:45:13.850167+00:00
+The 18:44 batch adds HSBC and other analyst Buy upgrades, a cited $35 price target, and LITFULO fair-value commentary; HSBC also notes biopharma valuations near decade highs.  
+AbbVie versus Pfizer and post–Q3 narrative pieces are commentary only; options pages are not fundamentals.  
+No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-10T22:30:41.795898+00:00
+The 22:30 batch adds a hypothetical dividend-cut portfolio piece, a pipeline-revival stock report, and a repeat HSBC 2027 healthcare preview upgrade headline; all commentary-only.  
+No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-11T12:02:00.619421+00:00
+The 11 Dec batch adds dividend-yield sustainability commentary, a Zacks analyst-blog mention, and press on ten obesity trials versus a 2028 patent cliff; three items are options quote pages only.  
+No new SEC filings since the 3 Nov Q3 packet.  
+Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-11T18:53:21.806909+00:00
+The 18:53 batch adds repeat dividend-yield, payout-versus-earnings and looming patent-cliff commentary, including a highest-yield under-10× earnings piece; Eli Lilly outperformance is sector context only.  
+One options quote page; no Pfizer-specific issuer fundamentals beyond commentary.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.

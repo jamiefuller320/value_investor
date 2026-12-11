@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 44 · Updated 2026-12-10T10:52:23.094662+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T18:47:42.285190+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.78
-Rationale: Yahoo valuation piece only; no new RNS after 10 Dec buyback; 27 Nov crop update supports strong_buy while cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
+Rationale: Empty afternoon news batch; no new RNS after 11 Dec buyback; 27 Nov crop update supports strong_buy but cyclical, regulatory, pension and liquidity risks keep accumulate.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -219,4 +219,24 @@ Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumu
 ### 2026-12-10T10:52:23.094662+00:00
 News since the 07:53 UTC refresh adds one third-party Yahoo piece on valuation and cash flow; no new operating data in the supplied batch.  
 Filings pull at ~10:50 UTC shows no RNS after 10 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-10T18:39:14.097387+00:00
+News batch since the 10:52 UTC refresh is empty; no new articles in the supplied sources.  
+Filings fetch at ~18:37 UTC shows no RNS after 10 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-10T22:25:39.299928+00:00
+News batch since the 18:39 UTC refresh is empty; no new articles in the supplied sources.  
+Filings re-pull at ~22:24 UTC shows no RNS after 10 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-11T11:56:29.004236+00:00
+News batch since the 10 Dec 22:25 UTC refresh is empty; no new articles in the supplied sources.  
+Filings add 11 Dec “transaction in own shares” only (VWAP ~1,838.33p on 10 Dec purchases); last substantive disclosure remains 27 Nov crop and production update.  
+Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.
+
+### 2026-12-11T18:47:42.285190+00:00
+News batch since the 11 Dec 11:56 UTC refresh is empty; no new articles in the supplied sources.  
+Filings re-pull at ~18:46 UTC shows no RNS after 11 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
 Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumulate overlay unchanged.

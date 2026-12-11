@@ -1,6 +1,6 @@
 # Whitehaven Coal Limited (WHC.AX) — Research memo
 
-_Version 29 · Updated 2026-12-10T11:26:46.285882+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-11T19:27:50.998117+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.61
-Rationale: Empty post-08:24 news batch; Winchester South challenge still absent from filings; FY26 leverage, cyclicality and unverified A$502m screen FCF keep research neutral on the buy signal.
+Rationale: 11 Dec Kalkine cites export-terminal disruption risk only; Winchester South still absent from filings; FY26 leverage, cyclicality and unverified A$502m screen FCF keep research neutral on the buy signal.
 RiskTags: cyclical, leverage, regulatory, litigation
 
 ## Weekly updates
@@ -143,4 +143,24 @@ FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged 
 ### 2026-12-10T11:26:46.285882+00:00
 No material change.  
 News batch since the 08:24 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-10T19:14:44.145044+00:00
+No material change.  
+News batch since the 11:26 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-10T23:00:05.597538+00:00
+No material change.  
+News batch since the 19:14 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-11T12:30:28.772819+00:00
+No material change.  
+News batch since the 23:00 refresh is empty; latest filings remain 5 Nov AGM and 29 Oct buy-back update.  
+FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.
+
+### 2026-12-11T19:27:50.998117+00:00
+11 Dec batch adds one third-party Kalkine item on export-terminal disruptions and December shipments—no new ASX disclosure.  
+Latest filings remain 5 Nov AGM and 29 Oct buy-back update; Winchester South litigation is still absent from the filing pack.  
 FY26 leverage, cyclical earnings and unverified screen A$502m FCF are unchanged in supplied sources.

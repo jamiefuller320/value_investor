@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 25 · Updated 2026-12-10T11:10:36.569123+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-11T19:07:15.302676+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: Fair-value trim and broader target cuts on 10-Dec mildly weaken hold; zero quant passes and unchanged on-file OCF/FCF keep research cautious versus the screen signal.
+Confidence: 0.60
+Rationale: Zero quant passes and fair-value and FCF-return concerns still weaken the hold case; CFO buyback and NAND-decoupling quotes are commentary only and do not offset those gaps.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -123,3 +123,23 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FC
 Post-08:07 headlines cite a fair-value estimate cut (about US$1,022.75 to US$975.88) as analysts rework targets on valuation and capacity concerns, whilst noting AI HDD demand and supply themes.  
 A Western Digital peer listicle is sector colour only; no new company filings in this batch.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-10T19:00:37.062580+00:00
+Post-11:10 headlines add a Yahoo piece on booming cash but only about a quarter of FY free cash flow returned via dividends and buybacks versus past cycles when Seagate returned all or more.  
+Hawkish-Fed chip-sector pressure, Sandisk/Goldman relative-pick colour, and WDC storage-demand comments are sector-only; no new company filings.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-10T22:43:20.594089+00:00
+Post-19:00 Yahoo cites hawkish Fed and AI financing fears hitting storage; Seagate fell with Western Digital and Sandisk, echoing earlier sector-pressure themes.  
+No new company filings; FCF-return, fair-value-cut and Morgan Stanley coverage from earlier 10-Dec batches remain the last substantive Seagate items.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-11T12:13:28.778724+00:00
+11-Dec headlines add small Form 144 tax-covering sales (Morris, Romano), a third-party bullish valuation opinion, and Western Digital CFO cost-per-terabyte commentary; options pages and mis-tagged tickers are noise.  
+No new substantive company filings beyond Form 144 notices; fair-value-cut, limited FCF-return and zero-quant-pass themes from 10-Dec coverage are unchanged.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-11T19:07:15.302676+00:00
+Post-12:13 headlines cite the CFO pledging stepped-up buybacks from the March quarter with debt at about US$1.6bn, and that NAND contract moves do not drive data-centre HDD pricing.
+Chip-sector rebound and Western Digital opinion pieces are peer/sector colour; options pages are noise.
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.

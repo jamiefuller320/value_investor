@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 43 · Updated 2026-12-10T11:11:09.644105+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:07:32.022619+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Empty 11:10 news since 08:07 UTC; zero quant passes and no filings after the 30 Oct 10-Q still weaken the buy versus cyclical, customer concentration and competitive risks.
+Rationale: Options-only headlines add no filing relief; zero quant passes still weaken the buy versus cyclicality, customer concentration and competitive test-equipment risks in the on-file corpus.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -214,4 +214,24 @@ Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior
 ### 2026-12-10T11:11:09.644105+00:00
 No material change since the 08:07 refresh: the 11:10 news batch is empty.  
 The filings index was refreshed at 11:10 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-10T19:00:49.582660+00:00
+No material change since the 11:11 refresh: the 19:00 news batch is only Teradyne options-quote pages on Yahoo.  
+The filings index was refreshed at 19:00 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-10T22:43:42.613356+00:00
+Since the 19:00 refresh, Seeking Alpha cites an ~8% slide amid broad market weakness; no Teradyne-specific fundamentals or disclosure in this batch.  
+The filings index was refreshed at 22:43 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-11T12:13:44.071998+00:00
+Since the 10 Dec refresh, Yahoo asks whether future cash flows justify the price after a strong multi-year run and recent pullback; Zacks includes TER on an 11 Dec growth list.  
+The filings index was refreshed at 12:13 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-11T19:07:32.022619+00:00
+No material change since the 12:13 refresh: the 19:07 news batch is only Teradyne options-quote pages on Yahoo.  
+The filings index was refreshed at 19:07 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.

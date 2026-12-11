@@ -1,19 +1,16 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-10T07:53:15.821678+00:00
+Track: `buy_tier_level` · updated 2026-12-11T15:18:02.509399+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 9 (11% count, 11% NAV)
+- Losers: **0** / 8 (0% count, 0% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
 
 ## Holding reviews
 
-### CP.TO — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
-
-### OTEX.TO — weakening / watch_review (-5.6%)
+### OTEX.TO — weakening / watch_review (-4.9%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
@@ -25,7 +22,7 @@ Track: `buy_tier_level` · updated 2026-12-10T07:53:15.821678+00:00
 - data_quality 1.00
 - conviction 76%
 
-### ABX.TO — intact / hold_tolerate (-0.8%)
+### ABX.TO — intact / hold_tolerate (-0.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -37,17 +34,17 @@ Track: `buy_tier_level` · updated 2026-12-10T07:53:15.821678+00:00
 - still buy
 - cheapness family still passes
 
-### MG.TO — weakening / watch_review (+1.9%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### MRU.TO — weakening / watch_review (+1.9%)
+### MRU.TO — weakening / watch_review (+1.6%)
 - conviction 29% below intact floor
 - still buy
 - research accumulate
 
-### L.TO — intact / hold_tolerate (+2.5%)
+### MG.TO — weakening / watch_review (+1.7%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### L.TO — intact / hold_tolerate (+2.1%)
 - still buy
 - research accumulate
 - cheapness family still passes

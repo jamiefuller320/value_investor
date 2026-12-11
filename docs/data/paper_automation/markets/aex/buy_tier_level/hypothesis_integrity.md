@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-10T07:54:35.419847+00:00
+Track: `buy_tier_level` · updated 2026-12-11T14:18:03.368473+00:00
 
 ## Portfolio loser feedback
 
@@ -10,23 +10,23 @@ Track: `buy_tier_level` · updated 2026-12-10T07:54:35.419847+00:00
 
 ## Holding reviews
 
-### ASM.AS — weakening / watch_review (-11.9%)
-- research verdict neutral
+### ASM.AS — intact / hold_tolerate (-11.9%)
+- price drawdown alone does not invalidate value thesis
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 63%
 
 ### ASML.AS — weakening / watch_review (-9.7%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### PRX.AS — intact / hold_tolerate (-9.2%)
-- price drawdown alone does not invalidate value thesis
+### PRX.AS — weakening / watch_review (-9.2%)
+- research verdict neutral
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 72%
 
 ### ADYEN.AS — intact / hold_tolerate (-2.4%)
 - still buy

@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 37 · Updated 2026-12-10T11:02:28.832123+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-11T19:00:00.397347+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Research neutral on strong buy: no incremental news; no ASX filings after 7 Oct Q1 FY27; empty key_metrics and suppressed Yahoo cashflow leave screen FCF unverified.
+Rationale: Research is neutral on strong buy: no new news or ASX filings after the 7 Oct Q1 FY27 update; empty key_metrics and suppressed Yahoo cashflow leave screen TTM FCF unverified.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -183,4 +183,24 @@ Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly 
 ### 2026-12-10T11:02:28.832123+00:00
 No articles in the incremental news batch since the 10 Dec 08:01 UTC refresh; the filing index was re-fetched at 11:02 UTC with no new ASX disclosures.  
 Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.
+
+### 2026-12-10T18:53:39.546653+00:00
+No articles in the incremental news batch since the 10 Dec 11:02 UTC refresh; the filing index was re-fetched at 18:53 UTC with no new ASX disclosures.  
+Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.
+
+### 2026-12-10T22:37:42.928103+00:00
+No articles in the incremental news batch since the 10 Dec 18:53 UTC refresh; the filing index was re-fetched at 22:37 UTC with no new ASX disclosures.  
+Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.
+
+### 2026-12-11T12:08:00.232017+00:00
+No articles in the incremental news batch since the 10 Dec 22:37 UTC refresh; the filing index was re-fetched at 12:07 UTC on 11 Dec with no new ASX disclosures.  
+Latest operating disclosure remains the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.
+
+### 2026-12-11T19:00:00.397347+00:00
+No articles in the incremental news batch since the 11 Dec 12:08 UTC refresh.  
+Filing index re-fetched at 18:59 UTC with no new ASX disclosures after the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
 Screen stays **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow mean TTM FCF is still unverified.

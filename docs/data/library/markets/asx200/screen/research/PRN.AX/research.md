@@ -1,6 +1,6 @@
 # Perenti Limited (PRN.AX) — Research memo
 
-_Version 43 · Updated 2026-12-10T11:24:12.168908+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:20:27.931030+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.60
-Rationale: Syndicated cash-flow and backlog stories partly support the buy screen, but zero passed models and suppressed Yahoo quarterly cashflow still limit conviction.
+Rationale: Backlog and buyback commentary mildly support the buy screen, but zero passed models and suppressed Yahoo quarterly cashflow still cap conviction.
 RiskTags: cyclical, customer_concentration, leverage, accounting, competitive, key_person, other
 
 ## Weekly updates
@@ -214,4 +214,24 @@ No new ASX filing bodies with accounts in this pack.
 ### 2026-12-10T11:24:12.168908+00:00
 No material change: the news batch since the prior refresh (after 08:21 UTC on 10 Dec) is empty.  
 Buy screen, Senegal/Geita backlog narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-10T19:12:04.423149+00:00
+No material change: the news batch since the prior refresh (after 11:24 UTC on 10 Dec) is empty.  
+Buy screen, Senegal/Geita backlog narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-10T22:55:37.968710+00:00
+No material change: the news batch since the prior refresh (after 11:24 UTC on 10 Dec) is empty.  
+Buy screen, Senegal/Geita backlog narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-11T12:26:19.178545+00:00
+One syndicated Kalkine piece (11 Dec) discusses a reinstated share buyback; this pack has no verified ASX terms or figures.  
+Buy screen unchanged with zero passed models; Yahoo quarterly cashflow is still suppressed so screen TTM FCF remains unverified.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-11T19:20:27.931030+00:00
+No material change: the news batch since the prior refresh (after 12:26 UTC on 11 Dec) is empty.  
+Buy screen, Senegal/Geita backlog and syndicated buyback narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
 No new ASX filing bodies with accounts in this pack.

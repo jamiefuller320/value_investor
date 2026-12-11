@@ -1,13 +1,13 @@
 # ASM International NV (ASM.AS) — Research memo
 
-_Version 1 · Updated 2026-12-10T01:09:03.706286+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-11T02:51:41.608825+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filings support FY2025 quality and dividend cover on reported €434m free cash flow, but lower YoY filing FCF and unresolved screen FCF-yield/earnings-quality overlays keep the case aligned with adjusted hold, not raw buy.
-RiskTags: cyclical, customer_concentration, regulatory, competitive
+Rationale: FY2025 filings support quality and low leverage, but statutory FCF fell to €433.9m (from €547.7m) and screen yield/FCF metrics diverge from filings—keeping the adjusted hold overlay on the raw buy.
+RiskTags: cyclical, customer_concentration, competitive

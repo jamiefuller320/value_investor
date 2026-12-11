@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 49 · Updated 2026-12-10T10:26:45.821111+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-11T18:22:16.075148+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.59
-Rationale: No new articles or SEC extracts; on-file Q3 8-K and ~$132bn backlog themes are unchanged, so research stays neutral on screen hold.
+Confidence: 0.52
+Rationale: Filed Q3 10-Q backs record revenue and ~$174bn RPO, yet Nvidia supply-model headlines and Friday's AI sell-off weaken the hold case without fresh Dell disclosure.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -243,3 +243,23 @@ Screen remains **hold**; cyclical mix risk in press is louder without filing cor
 The 10:26 UTC news batch adds no articles since the 07:34 UTC refresh.  
 On-file Q3 FY2027 8-K ($54.9bn revenue, $9.45 EPS, ~$132bn backlog) is unchanged; no new SEC extracts.  
 Screen remains **hold**; no material change.
+
+### 2026-12-10T18:16:39.878816+00:00
+The 18:16 UTC batch adds dip-buy and downside copy on ~$132bn backlog, thin margins and net debt, and press citing ~83% of operating income from infrastructure over the past four quarters.  
+Dec 10 session fall (~3.7% per press) and HPE peer weakness are sentiment, not new Dell disclosures.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-10T22:00:34.555000+00:00
+The 22:00 UTC batch adds a Fed rate-hike AI-server sell-off (press cites Dell down ~6%), Bloomberg’s 21% cut to 2030 AI-server sales forecasts, and Michael Dell stake-value headlines; ASML-versus-Dell 2027 copy is generic.  
+Nvidia export-policy testimony is peer regulatory context only.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-11T11:32:39.426538+00:00
+The 11 Dec batch extends the rate-hike-led AI-hardware sell-off (press cites Dell down again Friday) with data-centre delay and power-grid fear copy.  
+Michael Dell’s 2027 AI-agent outlook and dip-buy/undervalued commentary are promotional, not new disclosures.  
+On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-11T18:22:16.075148+00:00
+The 18:21 UTC batch adds Nvidia regional-cloud rental headlines and press citing Dell down ~8–9% Friday alongside HPE and Supermicro.  
+The 8 Dec Q3 FY2027 10-Q (period ended 30 Oct) is on file: revenue $54.9bn, diluted EPS $8.82, ~$174bn RPO; debt ~$37.7bn and inventories $29.4bn are higher.  
+Screen remains **hold**; cyclical and competitive press is louder without new Dell guidance on Nvidia’s model shift.

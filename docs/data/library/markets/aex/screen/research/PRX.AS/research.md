@@ -1,25 +1,25 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-10T10:58:26.452228+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-11T18:55:46.085179+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.66
-Rationale: Deutsche Bank buy reiterate adds no new fundamentals; filings still show US$1,512m group FCF but 1H26 ex-Tencent FCF US$59m leaves screen FCF unverified.
-RiskTags: customer_concentration, competitive, governance, regulatory, leverage
+Confidence: 0.56
+Rationale: FY26 group FCF US$1.5bn (~3× US$508m distributions) aligns with Yahoo, but the screen has no verified model passes and 1H26 FCF excluding the Tencent dividend is only US$59m—partly supporting the buy case, not fully confirming it.
+RiskTags: customer_concentration, governance, leverage, competitive
 
 ## Weekly updates
 
-### 2026-12-10T07:58:19.919083+00:00
-No incremental news since the prior verdict refresh.
-Vendor financials refreshed; Yahoo FY26 FCF US$1,401m and empty quarterly cashflow leave screen TTM FCF unverified.
-No material change to filing group FCF US$1,512m or 1H26 ex-Tencent FCF US$59m.
+### 2026-12-11T12:04:32.359920+00:00
+No new articles in the 11 Dec news batch since the 02:42 verdict refresh.
+Yahoo FY26 FCF US$1.4bn and filing group FCF US$1.5bn are unchanged; quarterly cash flow remains unverified.
+Screen stays buy with zero quant model passes and timing accumulate on refreshed snapshot.
 
-### 2026-12-10T10:58:26.452228+00:00
-Deutsche Bank reiterated buy (MarketScreener headline only); no filing or results detail in the batch since 07:58 UTC.
-Yahoo FY26 FCF remains US$1,401m with empty quarterly cashflow; screen TTM FCF still unverified.
-Unchanged in filings: group FCF US$1,512m (FY26) and 1H26 FCF US$59m ex-Tencent dividend.
+### 2026-12-11T18:55:46.085179+00:00
+No new articles in the 18:54 news batch since the 12:04 verdict refresh.  
+Filing FY26 group FCF US$1,512m and Yahoo FY26 FCF US$1.4bn are unchanged; quarterly cash flow is still empty.  
+Screen snapshot refresh shows timing accumulate and conviction score ~0.67 with zero quant model passes.

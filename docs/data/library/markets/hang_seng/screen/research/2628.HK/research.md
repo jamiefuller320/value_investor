@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 57 · Updated 2026-12-10T09:59:17.277896+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-11T17:52:19.329745+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.46
-Rationale: Research weakens the strong buy: HKEX 9M equity-adjusted profit +15.8% y/y is unchanged on the 10 Dec refresh, but Yahoo Q3 loss/negative revenue and vendor omissions still leave cheapness unconfirmed.
+Rationale: Research weakens the strong buy: HKEX 9M equity-adjusted profit +15.8% y/y holds on the 11 Dec refresh, but Yahoo Q3 statutory loss, negative revenue and vendor omissions leave cheapness unconfirmed.
 RiskTags: regulatory, cyclical, accounting, governance
 
 ## Weekly updates
@@ -285,3 +285,23 @@ Financials refresh at 07:12 UTC still carries forward annual income rows with ve
 News batch since the 10 Dec 07:12 UTC run returned no articles; no discrete China Life developments in supplied sources.  
 Sources refreshed at ~09:58–09:59 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
 Financials refresh still carries forward several annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-10T17:51:33.926252+00:00
+News since the 10 Dec 09:59 UTC run adds one TradingView options-volatility Google hit only; no discrete China Life developments in supplied sources.  
+HKEX index refreshed 17:51 UTC—2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
+Financials refresh at 17:51 UTC still carries forward several annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-10T21:36:39.613431+00:00
+News batch since the 10 Dec 17:51 UTC run returned no articles; no discrete China Life developments in supplied sources.  
+Sources refreshed at 21:36 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
+Financials refresh still carries forward annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-11T11:07:52.570428+00:00
+News since the 10 Dec 21:36 UTC run adds one generic Traders Union stock-price-history Google hit only; no discrete China Life developments in supplied sources.  
+Sources refreshed 11 Dec UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
+Financials refresh at 11:07 UTC still carries forward annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-11T17:52:19.329745+00:00
+News since the 11 Dec 11:07 UTC run adds one unrelated Snowflake Google News hit only; no discrete China Life developments in supplied sources.  
+Sources refreshed ~17:52 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
+Financials refresh still carries forward annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.

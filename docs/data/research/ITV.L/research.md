@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 29 · Updated 2026-12-10T10:46:44.350716+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-11T18:42:10.261827+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -145,3 +145,23 @@ Q3 trading-update body, ad-softness narrative, and FCF/dividend definition gaps 
 10:41 news batch since the 07:49 refresh is empty; no new trading or results RNS.  
 10 Dec CMA re-fetch (10:46) confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
 Q3 trading-update body, ad-softness narrative, and FCF/dividend definition gaps are unchanged since 9 Dec.
+
+### 2026-12-10T18:34:07.918553+00:00
+18:30 news batch since 10:46 is empty; no new trading or results RNS.  
+10 Dec CMA re-fetch (18:33) confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+Q3 trading-update narrative and FCF/dividend definition gaps are unchanged since the morning refresh.
+
+### 2026-12-10T22:20:13.182650+00:00
+22:16 news batch since the 18:34 refresh is empty; no new trading or results RNS.  
+10 Dec CMA re-fetch (22:19) confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+Q3 trading-update narrative and FCF/dividend definition gaps are unchanged since the afternoon refresh.
+
+### 2026-12-11T11:50:33.397405+00:00
+11:46 news batch since 10 Dec 22:20 is empty; no new trading or results RNS.  
+11 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+Q3 trading-update narrative and FCF/dividend definition gaps are unchanged since the 10 Dec refresh.
+
+### 2026-12-11T18:42:10.261827+00:00
+18:37 news batch since the 11:50 refresh is empty; no new trading or results RNS.  
+11 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+Q3 trading-update narrative and FCF/dividend definition gaps are unchanged since the morning refresh.

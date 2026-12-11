@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 16 · Updated 2026-12-10T10:47:27.801604+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-11T18:43:35.347839+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Empty 10 Dec news adds no filing-backed facts; ~$2.4bn TTM FCF still modestly confirms the strong-buy screen with prior risks unchanged.
+Rationale: Empty news batch since prior refresh; no new SEC filings; ~$2.4bn Yahoo TTM FCF unchanged, modestly confirming the strong-buy screen with prior risks intact.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -78,5 +78,25 @@ No material change.
 
 ### 2026-12-10T10:47:27.801604+00:00
 News batch since the 10 Dec 07:50 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change.
+
+### 2026-12-10T18:35:04.904570+00:00
+News batch since the 10 Dec 10:47 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change.
+
+### 2026-12-10T22:20:43.073357+00:00
+News batch since the 10 Dec 18:35 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change.
+
+### 2026-12-11T11:52:03.160795+00:00
+11 Dec batch: one Sands China CSR hygiene-kit headline; not confirmed in supplied filings and immaterial to the thesis.
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.
+No material change to filing-backed hold, capex or leverage since the 10 Dec refresh.
+
+### 2026-12-11T18:43:35.347839+00:00
+News batch since the 11 Dec 11:52 UTC refresh is empty; no new headlines or SEC filings in this pull.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change.

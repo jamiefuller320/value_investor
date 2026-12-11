@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 33 · Updated 2026-12-10T10:54:04.739082+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-11T18:50:47.439137+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty news since the morning refresh and no SEC filings after the 9 Dec repurchase 8-K leave research neutral on buy; Q1 beat, negative Sep FCF and zero families passing still temper conviction.
+Rationale: Empty news since the 11 Dec refresh; filings show no SEC items after the routine 10 Dec repurchase 8-K—research stays neutral on buy; Q1 beat, negative Sep FCF and zero families passing temper conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -163,5 +163,25 @@ Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-10T10:54:04.739082+00:00
 News batch since the 10 Dec morning refresh is empty; the 10:53 UTC filings index shows no SEC items after the routine 9 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-10T18:43:00.429589+00:00
+News batch since the 10 Dec morning refresh is empty; the 18:42 UTC filings index shows no SEC items after the routine 9 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-10T22:28:34.766021+00:00
+News batch since the 10 Dec afternoon refresh is empty; the 22:28 UTC filings index shows no SEC items after the routine 9 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-11T11:59:34.865023+00:00
+News batch since the 10 Dec afternoon refresh is empty; the 11:59 UTC filings index adds a routine 10 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme only.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-11T18:50:47.439137+00:00
+News batch since the 11 Dec morning refresh is empty; the 18:50 UTC filings index shows no SEC items after the routine 10 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.

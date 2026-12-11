@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 14 · Updated 2026-12-10T10:27:16.174169+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-11T18:22:46.095086+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: On-file filings and cash flow still support the screen buy; this batch adds only Trefis share-momentum commentary, with CRA, leverage and regulatory risks unchanged.
+Rationale: On-file filings and cash flow still support the screen buy; this batch adds only wait-to-buy timing commentary, with CRA, leverage and regulatory risks unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -67,4 +67,24 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 ### 2026-12-10T10:27:16.174169+00:00
 The 10:27 UTC batch adds one Trefis headline on an extended multi-day share decline (~9.2%); no new company SEC disclosures in this run.  
 On-file filings (through FY2026 10-K and interim 10-Qs) and the prior earnings narrative are unchanged.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-10T18:17:16.121892+00:00
+The 18:16 UTC batch adds one Seeking Alpha headline framing FICO as fairly valued after a ~43% share drop; no new SEC disclosures in this run.  
+On-file filings (through FY2026 10-K and interim 10-Qs) and the prior earnings narrative are unchanged.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-10T22:00:58.823727+00:00
+The 22:00 UTC batch adds one Simply Wall St headline on what has changed since a cited ~63% share fall; no new SEC disclosures in this run.  
+On-file filings (through FY2026 10-K and interim 10-Qs) and the prior earnings narrative are unchanged.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-11T11:33:32.571409+00:00
+The 11:33 UTC batch adds Barchart and Trefis headlines on tech-sector underperformance and a cited nine-day ~12% share decline, plus Yahoo option pages and quant commentary.  
+On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-11T18:22:46.095086+00:00
+The 18:22 UTC batch adds Yahoo/Trefis headlines on whether to wait before buying FICO; no new company SEC disclosures in this run.  
+On-file filings (through FY2026 10-K and Q3 FY2026 10-Q) and the prior earnings narrative are unchanged.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

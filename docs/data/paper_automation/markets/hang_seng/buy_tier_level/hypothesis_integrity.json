@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-10T07:54:50.453685+00:00",
-  "as_of": "2026-12-10T07:54:50.320658+00:00",
+  "updated_at": "2026-12-11T14:18:05.157599+00:00",
+  "as_of": "2026-12-11T14:18:05.012492+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,19 +16,19 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 15,
+  "holding_count": 14,
   "underwater_count": 5,
   "thesis_status_counts": {
-    "intact": 4,
-    "weakening": 10,
-    "broken": 1,
+    "intact": 3,
+    "weakening": 11,
+    "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 15,
+    "holding_count": 14,
     "loser_count": 5,
-    "loser_share": 0.3333,
-    "loser_nav_share": 0.3599,
+    "loser_share": 0.3571,
+    "loser_nav_share": 0.3664,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": false,
@@ -43,49 +43,17 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.1,
-      "quality": 0.2,
-      "dividend": 0.2,
-      "garp": 0.6,
-      "risk": 0.1
+      "cheapness": 0.0,
+      "quality": 0.1111,
+      "dividend": 0.1111,
+      "garp": 0.5556,
+      "risk": 0.0
     },
     "selection_feedback_flags": [],
     "balancing_hint": "trim_weakening_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
-    {
-      "ticker": "0001.HK",
-      "name": "0001.HK",
-      "thesis_status": "broken",
-      "recommended_action": "exit_candidate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 67.025,
-      "avg_cost": 67.025,
-      "signal": null,
-      "timing_signal": null,
-      "conviction_score": null,
-      "data_quality_score": null,
-      "passed_families": [],
-      "failed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "research_verdict": null,
-      "reasons": [
-        "cheapness lost and not in buy tier"
-      ],
-      "intact_reasons": [],
-      "weaken_reasons": [],
-      "broken_reasons": [
-        "cheapness lost and not in buy tier"
-      ]
-    },
     {
       "ticker": "1024.HK",
       "name": "Kuaishou Technology",
@@ -341,7 +309,7 @@
       "avg_cost": 21.6221,
       "signal": "strong_buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.3023,
+      "conviction_score": 0.3556,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -352,21 +320,20 @@
       "failed_families": [
         "garp"
       ],
-      "research_verdict": "caution",
+      "research_verdict": "neutral",
       "reasons": [
-        "research verdict caution",
-        "conviction 30% below intact floor",
+        "research verdict neutral",
         "still strong_buy",
         "cheapness family still passes"
       ],
       "intact_reasons": [
         "still strong_buy",
         "cheapness family still passes",
-        "data_quality 1.00"
+        "data_quality 1.00",
+        "conviction 36%"
       ],
       "weaken_reasons": [
-        "research verdict caution",
-        "conviction 30% below intact floor"
+        "research verdict neutral"
       ],
       "broken_reasons": []
     },
@@ -413,8 +380,8 @@
     {
       "ticker": "0300.HK",
       "name": "Midea Group Co., Ltd.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
       "unrealized_pct": 0.001,
@@ -422,7 +389,7 @@
       "avg_cost": 101.4,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.5337,
+      "conviction_score": 0.4837,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -432,22 +399,21 @@
         "risk"
       ],
       "failed_families": [],
-      "research_verdict": "accumulate",
+      "research_verdict": "neutral",
       "reasons": [
+        "research verdict neutral",
         "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 53%"
+        "cheapness family still passes"
       ],
       "intact_reasons": [
         "still buy",
-        "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 53%"
+        "conviction 48%"
       ],
-      "weaken_reasons": [],
+      "weaken_reasons": [
+        "research verdict neutral"
+      ],
       "broken_reasons": []
     },
     {

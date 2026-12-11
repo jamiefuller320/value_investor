@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 1 · Updated 2026-10-05T10:54:08.161430+00:00 · Mode: structured_verdict_
+_Version 5 · Updated 2026-12-11T18:54:58.488589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,28 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Annual and interim filings back a quality private-markets franchise (AuM growth, resilient management fees, ~63% EBITDA margin, proposed CHF 46 dividend), whilst H1 2026 profit reflects lower performance-income timing and planned executi...
-RiskTags: cyclical, key_person, leverage, competitive
+Confidence: 0.61
+Rationale: Deutsche Bank ‘sell’ flags slower fundraising and evergreen redemptions, nudging sentiment weaker; unchanged filings and prior deployment still partly support the screen buy, with TTM FCF unverified.
+RiskTags: cyclical, key_person, leverage, competitive, liquidity
+
+## Weekly updates
+
+### 2026-12-10T18:47:47.887734+00:00
+December headlines flag Kepler and earlier Goldman/Barclays downgrades, with press citing evergreen-fund outflows and share pressure after a weak year.
+November news includes a $7.2bn evergreen fund split (83% investor backing), reported KKR–EdgeCore sale talks, StraitNZ acquisition, and 10 Dec disclosure of ~$2bn infrastructure secondaries deployment in 12 months.
+Filings and H1 2025 metrics in the pack are unchanged since October; quarterly cash-flow data is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-10T22:32:36.411374+00:00
+No new articles in the 22:30 news batch since the 18:47 verdict refresh.  
+Earlier December themes in the pack are unchanged: sell-side downgrades, evergreen outflow press, and ~$2bn infrastructure secondaries deployment.  
+Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-11T12:03:00.933638+00:00
+The 11 Dec news batch adds one German comment piece on sub-CHF 600, ~7.8% dividend yield and evergreen-risk framing—no new company disclosures.  
+December downgrade, outflow and ~$2bn infrastructure secondaries themes in the pack are unchanged since the 10 Dec refresh.  
+Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-11T18:54:58.488589+00:00
+The 18:53 batch adds Deutsche Bank ‘sell’ citing slower fundraising, evergreen redemptions and weaker dealmaking, plus German price action below CHF 600—no new company disclosures.  
+Earlier December downgrade and outflow themes in the pack are unchanged since the 12:03 refresh.  
+Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

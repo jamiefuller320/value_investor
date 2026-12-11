@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 28 · Updated 2026-12-10T10:19:50.864278+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-11T18:15:33.593059+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: The 19 Nov trading update still supports the buy screen on value and leverage, but FY26 underlying EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
+Rationale: The 19 Nov trading update still supports the buy screen on value, but FY26 underlying EBITDA at the consensus low end and unchanged FCF-definition divergence limit conviction versus a full buy.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -140,3 +140,23 @@ No material change.
 The 10:19 news batch since the 07:28 refresh has no new articles; no additional indexed RNS since the 2 Dec director-details notice.  
 The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.
+
+### 2026-12-10T18:10:32.119553+00:00
+The 18:09 news batch since the 10:19 refresh has no new articles.  
+10 Dec indexed RNS is a routine PDMR open-market purchase by NED Clive Watson; no trading update or new accounts.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.
+
+### 2026-12-10T21:55:38.383970+00:00
+The 21:55 news batch since the 18:10 refresh has no new articles; no additional indexed RNS beyond the 10 Dec PDMR open-market purchase by NED Clive Watson.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-11T11:27:46.284635+00:00
+The 11:27 news batch since the 10 Dec refresh is third-party Yahoo cash-flow valuation commentary only; no trading update or new accounts.  
+No additional indexed RNS beyond the 10 Dec routine PDMR open-market purchase by NED Clive Watson.  
+The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.
+
+### 2026-12-11T18:15:33.593059+00:00
+11 Dec indexed RNS: routine TR-1 holding(s) in company — GLG Partners LP crossed 5% voting rights (5.01%) on 10 Dec; Kalkine repackages the same notice.  
+No trading update or new accounts since the 19 Nov trading update; H1 2026 interim results remain the latest financial disclosure.  
+Thesis and risk tags unchanged.

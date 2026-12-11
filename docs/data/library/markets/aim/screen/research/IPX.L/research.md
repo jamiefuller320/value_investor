@@ -1,6 +1,6 @@
 # Impax Asset Management Group Plc (IPX.L) — Research memo
 
-_Version 9 · Updated 2026-12-10T11:21:38.806352+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-11T19:15:54.244562+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.78
-Rationale: Research still weakens the strong buy: the 10 Dec afternoon batch is empty with no RNS after 3 Dec; FY26 filings show £7.8bn outflows while the screen leans on prior-year FCF/yield.
+Rationale: Research still weakens the strong buy: empty incremental news; FY26 filings show £7.8bn outflows while the screen leans on prior-year FCF/yield and pack TTM cash is weaker.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -53,3 +53,23 @@ The strong-buy screen still leans on prior-year FCF/yield while current-period p
 No material change: the 10 Dec 11:20 news batch since the morning refresh is empty and no new Impax RNS appears after the 3 Dec investor presentation.  
 Filings re-fetched at 11:21 are unchanged in substance: FY26 results (25 Nov) still show £20.0bn AUM, £7.8bn net outflows, 6.7p total dividend and lower earnings versus FY25.  
 The strong-buy screen still leans on prior-year FCF/yield while TTM operating cash in the pack remains well below FY25 levels.
+
+### 2026-12-10T19:09:45.871694+00:00
+No material change: the 10 Dec 19:08 news batch since the 11:21 refresh is empty and no new Impax RNS appears after the 3 Dec investor presentation.  
+Indexed filings re-fetched at 19:09 are unchanged: FY26 results (25 Nov) still show £20.0bn AUM, £7.8bn net outflows, 6.7p total dividend and lower earnings versus FY25.  
+The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
+
+### 2026-12-10T22:53:36.967071+00:00
+No material change: the 22:52 news batch since the 19:09 refresh is empty and no new primary news enters the pack.  
+Filings re-fetched at 22:53 index a 10 Dec AGM notice and a 4 Dec director shareholding RNS; binding FY26 results are unchanged (£20.0bn AUM, £7.8bn net outflows, 6.7p dividend).  
+The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
+
+### 2026-12-11T12:24:31.515580+00:00
+No material change: the 11 Dec news batch since the 22:53 refresh is wrong-ticker (IperionX) noise with no Impax primary items.  
+Filings re-fetched at 12:24 are unchanged in substance: FY26 results (25 Nov) still show £20.0bn AUM, £7.8bn net outflows and 6.7p total dividend.  
+The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
+
+### 2026-12-11T19:15:54.244562+00:00
+No material change: the 11 Dec 19:15 news batch since the 12:24 refresh is empty and no new Impax primary news enters the pack.  
+Filings re-fetched at 19:15 add only a routine 11 Dec TR-1 employee benefit trust holding disclosure; binding FY26 results are unchanged (£20.0bn AUM, £7.8bn net outflows, 6.7p dividend).  
+The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
