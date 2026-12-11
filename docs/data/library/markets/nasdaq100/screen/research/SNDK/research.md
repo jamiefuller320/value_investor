@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 7 · Updated 2026-12-11T12:08:24.203925+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:00:28.632924+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: FY26 cash flows still match the screen, but zero quality families pass and fresh CEO consumer caution plus memory cyclical headlines weaken the strong-buy case—no new SNDK filing.
+Rationale: FY26 cash flows still match the screen, but zero quality families pass and 11 Dec Bernstein peak plus reported weakness outweigh bullish commentary—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Reported Western Digital customer long-term supply commentary through 2031 is mi
 12:08 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
 Since the 22:38 verdict, news adds reported CEO caution on consumer demand, YMTC fab supply with share weakness, UBS omitting SNDK among memory picks, and Qualcomm-linked demand-reduction commentary—no SNDK filing or guidance.  
 Cyclical and competitive risks are unchanged and unresolved in the files.
+
+### 2026-12-11T19:00:28.632924+00:00
+19:00 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 12:08 verdict, news adds reported weekly share weakness and Bernstein memory-peak warnings, offset by Seeking Alpha bull commentary and UBS SLC supply-tightening points—no SNDK filing or guidance.  
+Cyclical downside and competitive supply debates remain unresolved in the files.

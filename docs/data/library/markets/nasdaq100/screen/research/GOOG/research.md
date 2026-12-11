@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 11 · Updated 2026-12-11T11:42:53.098867+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-11T18:33:39.946309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: Sell-side favour and Anthropic unlock headlines add noise only; unchanged TTM FCF and no new SEC filings keep research modestly aligned with the buy screen.
+Confidence: 0.57
+Rationale: Friday weakness and search-growth scepticism add headline drag, but unchanged TTM FCF and no new SEC filings leave research only modestly aligned with the buy screen.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Screening snapshot and filings index in sources are unchanged (TTM FCF ~$19.7bn;
 Since 10 Dec, Barron’s and other sell-side lists include Alphabet amid Nasdaq weakness; headlines also cite Anthropic’s 15 Dec share unlock and CoreWeave builder delays in AI infra.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest Alphabet 8-K 24 Nov); no new SEC disclosures in this batch.  
 No material change to the accumulate view.
+
+### 2026-12-11T18:33:39.946309+00:00
+Afternoon headlines cite Friday share weakness, sceptical 2027 search-growth commentary, and renewed capex-versus-negative-FCF framing; Benzinga flags AI weapons-policy scrutiny.  
+Smart-glasses launch and mixed Broadcom/Google chip-demand commentary are incremental; screening snapshot and filings index unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
+No new Alphabet SEC disclosures in this batch.

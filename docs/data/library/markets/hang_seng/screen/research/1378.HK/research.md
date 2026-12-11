@@ -1,6 +1,6 @@
 # China Hongqiao Group Limited (1378.HK) — Research memo
 
-_Version 55 · Updated 2026-12-11T11:07:31.438773+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-11T17:51:56.392761+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -274,4 +274,9 @@ Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unv
 ### 2026-12-11T11:07:31.438773+00:00
 Sources refreshed 11 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
 News batch since the 10 Dec evening memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-11T17:51:56.392761+00:00
+Sources refreshed 11 Dec 2026 (~17:51 UTC); filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filing bodies).  
+Afternoon news batch since the morning memo is empty; no new HKEX results or trading updates in sources.  
 Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.

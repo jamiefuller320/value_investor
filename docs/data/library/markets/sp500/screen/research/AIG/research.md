@@ -1,6 +1,6 @@
 # American International Group, Inc. (AIG) — Research memo
 
-_Version 3 · Updated 2026-12-11T12:16:17.497227+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T19:09:55.410672+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -22,4 +22,9 @@ Strong-buy screen unchanged; CEO transition, ~$1.4bn gross UTB and commercial pr
 ### 2026-12-11T12:16:17.497227+00:00
 News pull since 10 Dec returned no articles; nothing new versus the prior run.  
 No material change to on-file filings, screen signal or open succession/tax themes.  
+Strong-buy screen unchanged.
+
+### 2026-12-11T19:09:55.410672+00:00
+Afternoon news pull since 12:16 UTC returned no articles.  
+No material change to on-file filings, screen signal, or open CEO succession and tax/cycle themes.  
 Strong-buy screen unchanged.

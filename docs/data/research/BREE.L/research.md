@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 31 · Updated 2026-12-11T11:27:46.284635+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-11T18:15:33.593059+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -155,3 +155,8 @@ No material change.
 The 11:27 news batch since the 10 Dec refresh is third-party Yahoo cash-flow valuation commentary only; no trading update or new accounts.  
 No additional indexed RNS beyond the 10 Dec routine PDMR open-market purchase by NED Clive Watson.  
 The 19 Nov trading update and H1 2026 interim results remain the latest disclosure.
+
+### 2026-12-11T18:15:33.593059+00:00
+11 Dec indexed RNS: routine TR-1 holding(s) in company — GLG Partners LP crossed 5% voting rights (5.01%) on 10 Dec; Kalkine repackages the same notice.  
+No trading update or new accounts since the 19 Nov trading update; H1 2026 interim results remain the latest financial disclosure.  
+Thesis and risk tags unchanged.

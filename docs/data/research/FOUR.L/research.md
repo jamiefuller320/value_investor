@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 51 · Updated 2026-12-11T11:37:10.544566+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-11T18:27:38.272876+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: No new RNS; 11 Dec Yahoo piece questions whether ~£38.92 reflects sustainable cash flows though flows hold up; 14-week buy screen and dual FCF/dividend cover keep research neutral on the buy case.
+Rationale: No new RNS since 10 Nov and no fresh press in the evening batch; the 14-week buy screen and unresolved dual FCF/dividend cover keep research neutral on the buy case.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -251,4 +251,9 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 ### 2026-12-11T11:37:10.544566+00:00
 Yahoo Finance (11 Dec) carries a company-specific piece asking whether ~£38.92 is fully priced versus sustainable cash generation; the summary notes cash flow holding up after a cooler share price.  
 No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 14 weeks, stable trend; neutral timing; FCF basis mismatch on screen).
+
+### 2026-12-11T18:27:38.272876+00:00
+No material change since the 11 December morning refresh: the evening news batch has no company-specific articles (`articles` empty).
+No new 4imprint RNS since the 10 November trading update.
 Quantitative **buy** unchanged (7 models, 14 weeks, stable trend; neutral timing; FCF basis mismatch on screen).

@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 23 · Updated 2026-12-11T11:46:09.219748+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-11T18:37:07.459020+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Filing-backed FCF unchanged since 10 Dec admissions; routine CFO LTIP vesting adds nothing to fundamentals; research modestly confirms the buy case with regulatory, EPS-basis and governance watches unchanged.
+Rationale: No new filings since 10 Dec; 11 Dec press rehashes Underdog terms only; filing-backed FCF £486m unchanged—research modestly confirms buy with regulatory, EPS-basis and governance watches.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -114,4 +114,9 @@ Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EP
 ### 2026-12-11T11:46:09.219748+00:00
 10 Dec RNS in the filing set: CFO Clifford Abrahams LTIP vesting (service-based, no performance conditions)—separate from the CEO Underdog consideration PDMR already noted.  
 11 Dec press (TipRanks) only rehashes that CFO vesting; no new trading statements, accounts, or RNS since the 10 Dec admission notices.  
+Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-11T18:37:07.459020+00:00
+No new trading statements, accounts, or RNS since the 11:46 refresh; the 18:35 filing re-fetch adds nothing after the 10 Dec notices.  
+11 Dec press (Kalkine) discusses Underdog consideration (~$900m vs $1.1bn)—commentary only, not new beyond the 9 Dec completion RNS.  
 Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

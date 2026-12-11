@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 28 · Updated 2026-12-11T12:11:23.655639+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-11T19:04:36.528707+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -137,4 +137,9 @@ No material change.
 ### 2026-12-11T12:11:23.655639+00:00
 Since the 10 Dec refresh, headlines are a third-party share-price move piece and a StockTitan post-quantum cryptography item; no new company filings in the batch.  
 Refreshed annual and quarterly files (11 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.
+
+### 2026-12-11T19:04:36.528707+00:00
+Since the 12:11 UTC refresh, the incremental batch adds only a Moomoo options-chain headline; no new company filings.  
+Refreshed annual and quarterly files (11 Dec 19:04 UTC) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.

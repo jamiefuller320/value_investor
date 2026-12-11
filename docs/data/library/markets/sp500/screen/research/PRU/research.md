@@ -1,6 +1,6 @@
 # Prudential Financial, Inc. (PRU) — Research memo
 
-_Version 3 · Updated 2026-12-11T12:26:35.893924+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T19:21:02.837086+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.59
-Rationale: Empty 11 Dec news batch leaves Japan FSA suspension unresolved and zero model/family passes; research still weakens the strong buy case despite TTM cash flow well above dividends.
+Rationale: Afternoon batch is one generic share-movement headline; Japan FSA suspension remains unresolved and zero model passes still weaken the strong buy despite TTM OCF ~$10.6bn.
 RiskTags: regulatory, cyclical, leverage, accounting, governance
 
 ## Weekly updates
@@ -23,3 +23,8 @@ News flow is largely dividend commentary and RILA demand; no new resolution of J
 No material change: the 11 Dec news batch since the prior refresh contains no articles.  
 Japan subsidiary remediation (30 Nov filing) and unreleased FSA business suspension are unchanged in supplied sources.  
 Screen signal remains **strong_buy** with zero model/family passes; TTM operating cash flow ~$10.6bn is unchanged in the screening snapshot.
+
+### 2026-12-11T19:21:02.837086+00:00
+Afternoon news batch adds one Yahoo piece on intraday share movement and macro commentary; no company filings or Japan FSA resolution.  
+30 Nov Japan subsidiary remediation filing and unreleased FSA business suspension are unchanged in supplied sources.  
+Screen signal remains **strong_buy** with zero model/family passes; TTM operating cash flow ~$10.6bn is unchanged.

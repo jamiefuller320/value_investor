@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 31 · Updated 2026-12-11T11:28:40.232725+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-11T18:16:37.402452+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -154,3 +154,8 @@ Last substantive disclosure remains 13 October audited HY27, CyberOne and upgrad
 No material change since the 10 December refresh.  
 The 11 December news batch is two syndicated Yahoo pieces on the 7 December CFO appointment and valuation—nothing beyond prior RNS.  
 Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance.
+
+### 2026-12-11T18:16:37.402452+00:00
+No material change since the 11:28 UTC refresh on 11 December.  
+The 18:15 UTC news batch is empty; no new trading statement, guidance change or RNS.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).

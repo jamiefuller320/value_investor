@@ -1,6 +1,6 @@
 # Align Technology, Inc. (ALGN) — Research memo
 
-_Version 3 · Updated 2026-12-11T11:11:35.081733+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T17:56:14.551811+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -23,3 +23,8 @@ December coverage is mostly valuation and options noise; no new primary disclosu
 No new annual or interim filings since the 10 Dec refresh; the 11 Dec source pull still centres on the Q3 2026 cycle and ~$603m TTM FCF in screening inputs.  
 News since then is thin: a director (Ian Bell) reported zero shares (10 Dec) and options-chart headlines; nothing that resets the investment case.  
 No material change to thesis, risks or timing.
+
+### 2026-12-11T17:56:14.551811+00:00
+Afternoon 11 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$603m TTM FCF on the Q3 2026 stack.  
+News since the morning pull is only director Ian Bell’s Form 3 (no shares held)—not material to the case.  
+No material change.

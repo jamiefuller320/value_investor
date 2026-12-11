@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 3 · Updated 2026-12-11T12:00:31.134075+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T18:51:36.024654+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Empty 11 Dec news pull and unchanged filings since the Q3 10-Q; Service-led 9M rebound still supports the buy screen, but December margin commentary keeps conviction tempered pending Q4 evidence.
+Confidence: 0.70
+Rationale: No new filings after the Q3 10-Q; Service-led 9M still supports the buy screen, but China-drag press and unresolved Q4 service-margin risks keep conviction tempered.
 RiskTags: cyclical, competitive, leverage, pension, litigation, regulatory
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Dividend held at $0.44 (Oct); shares still lag benchmarks but October outlook co
 No material company news in the batch since the 10 Dec structured refresh.  
 SEC filing index re-fetched 11 Dec; nothing new after the 29 Oct Q3 10-Q in the pack.  
 Q3 Service strength vs unresolved early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-11T18:51:36.024654+00:00
+Afternoon batch adds one Seeking Alpha headline on China drag and a downgrade; no article detail in the pack.  
+11 Dec filing refresh unchanged—latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 margin commentary is unchanged.

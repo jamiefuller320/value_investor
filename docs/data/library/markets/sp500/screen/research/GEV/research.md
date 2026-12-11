@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 46 · Updated 2026-12-11T11:38:44.139016+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T18:29:16.991953+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.57
-Rationale: Filed FY25 FCF $3.71bn remains far below TTM ~$17.15bn; data-centre delay press sharpens timing risk atop oversupply and Wind retrenchment—research weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; Nscale-financing selloff press adds timing risk atop oversupply and offshore-wind retrenchment—research weakens the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
 
 ## Weekly updates
@@ -227,4 +227,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing noise
 ### 2026-12-11T11:38:44.139016+00:00
 11 Dec batch extends neocloud/data-centre financing-pause coverage; Yahoo cites roughly one-fifth of contracted gas capacity tied to data centres and backlog cash-conversion risk—unverified beyond press summaries.  
 11:38 UTC source refresh leaves filed FY2025 OCF ~$4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-11T18:29:16.991953+00:00
+Afternoon batch adds Jim Cramer dip-buy commentary and press tying a sector selloff to Nscale’s data-centre financing pause; Yahoo revisits ~$250bn backlog upside—all unverified beyond summaries.  
+18:29 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.

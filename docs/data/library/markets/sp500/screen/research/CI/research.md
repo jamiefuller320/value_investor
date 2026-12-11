@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 49 · Updated 2026-12-11T11:29:15.345597+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-11T18:17:09.793812+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -244,3 +244,8 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 Since the 10 Dec refresh, an 8-K (filed 11 Dec) Reg FD disclosure reaffirms full-year 2026 consolidated adjusted income from operations of at least $30.60 per share; no new GAAP metrics in the filing.  
 11 Dec Simply Wall St frames CI as possibly below fair value amid PBM pricing scrutiny; no new CI figures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-11T18:17:09.793812+00:00
+No material change since the 11 Dec 11:29 refresh.  
+The 18:16 batch is a Yahoo recap of the filed Reg FD reaffirmation of at least $30.60 adjusted EPS for 2026; no new metrics.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.

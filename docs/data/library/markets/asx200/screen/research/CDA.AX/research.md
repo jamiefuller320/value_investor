@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 6 · Updated 2026-12-11T11:28:59.814410+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-11T18:16:55.929723+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -37,4 +37,9 @@ Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-
 ### 2026-12-11T11:28:59.814410+00:00
 Since the 21:56 UTC refresh, the news batch adds one Kalkine headline on defence-tech “latest upgrade”; no new filing text in that window.  
 Yahoo annuals and filings re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still cites P/E 56.8 with FCF-yield/earnings-quality fails.
+
+### 2026-12-11T18:16:55.929723+00:00
+Since the 11:28 UTC refresh, the news batch adds one Kalkine headline on whether Codan can repeat ~20% revenue growth; no new filing text in that window.  
+Yahoo annuals re-fetched at 18:16 UTC are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior snapshot still cites P/E 56.8 with FCF-yield/earnings-quality fails.

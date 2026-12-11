@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 57 · Updated 2026-12-11T11:36:28.629610+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-11T18:26:56.704068+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Screen cheapness and yield support value, but Q1 miss, stalled CMRG overhang and cyclical risks temper strong buy; the 11 Dec batch adds only third-party commentary, no new disclosure.
+Rationale: Screen cheapness and yield support value, but Q1 miss, stalled CMRG overhang and cyclical risks temper strong buy; the latest incremental batch has no new articles or disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -283,3 +283,8 @@ No material change; no new indexed filing bodies in the pack.
 One Kalkine piece since the 10 Dec 22:05 UTC refresh frames stalled China Mineral Resources Group talks versus iron ore volumes—no company-specific disclosure in the pack.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative.  
 No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-11T18:26:56.704068+00:00
+No new articles in the 11 Dec 18:25 UTC incremental news batch since the morning refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change.

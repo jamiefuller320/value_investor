@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 48 · Updated 2026-12-11T11:31:08.085634+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T18:20:09.894191+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 profits and cash in filings still support accumulate; commentary-only headlines and undisclosed split/MA risks keep research below the strong-buy screen.
+Rationale: Q3 profits and cash in filings still support accumulate; news-only Omnicare sale and undisclosed split/MA risks keep research below the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -238,3 +238,8 @@ No material change to the accumulate overlay versus the 18:15 refresh.
 Since the 10 Dec 21:59 UTC refresh, the batch adds a Keystone Newsroom repeat of Somerset distribution-centre closure by end-2027 (news only, not filings).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 10 Dec refresh.
+
+### 2026-12-11T18:20:09.894191+00:00
+Since 11:31 UTC, headlines report GenieRx’s court-supervised acquisition of Omnicare from CVS (news only, not new filing extracts).  
+Flu-shot and Alex Morgan foundation items are consumer PR; retail–Aetna split economics remain undisclosed in filings.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 11:31 refresh.

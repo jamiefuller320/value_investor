@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 27 · Updated 2026-12-11T11:59:18.252609+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-11T18:50:29.000451+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Filed nine-month OCF ~$122.7B supports the screen, but 10-Q control weaknesses, agency probes and fresh Fed–AI sell-off press still weaken the strong buy case.
+Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q control weaknesses and afternoon Fed–AI, neocloud and Congress backlash press still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -131,3 +131,8 @@ Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, gove
 11 Dec coverage extends risk-off trading, with press that NVDA neared recent lows amid hawkish Fed reaction and AI financing or data-centre build-out worries.  
 The batch is largely market commentary, options pages and third-party valuation pieces—not new company or regulatory disclosures; the 11:59 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q.  
 Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 10 Dec refresh.
+
+### 2026-12-11T18:50:29.000451+00:00
+Since 11:59, Friday headlines add Fed-tightening and AI sell-off colour, neocloud revenue-exposure commentary and Huang–Congress backlash panels; afternoon press also cites a chip-sector rebound attempt.  
+No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains ~$122.7B on that filing.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.

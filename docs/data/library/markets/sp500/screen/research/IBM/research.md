@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 47 · Updated 2026-12-11T11:44:30.200659+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T18:35:06.800558+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Post-Quantum Day press repeats long-dated revenue targets and sceptical sell-side read-through with reported share weakness; with no new filings, research stays neutral on the buy case.
+Rationale: Post-Quantum Day follow-on cites split sell-side views on long-dated quantum targets; without new filings, research stays neutral on the buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -232,4 +232,9 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 ### 2026-12-11T11:44:30.200659+00:00
 Since the 22:14 run, follow-on headlines repeat the roughly $30bn quantum ambition, CEO Krishna’s Y2K-style encryption analogy, and Susquehanna’s Neutral quantum-roadmap rating amid a reported ~3% share decline.  
 Trefis and other third-party pieces contrast the target with past Watson ambitions and flag post-quantum cybersecurity themes; none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-11T18:35:06.800558+00:00
+Since the 11:44 run, headlines extend Quantum Day read-through: BofA and Oppenheimer flag quantum upside, Jefferies questions emphasis versus AI, and Citi reportedly lifts its target to $345 amid a cited ~14% monthly share rise.  
+Press repeats roughly $30bn quantum revenue potential and about $5bn annual bookings by 2030; none add filing-backed fundamentals beyond event commentary already in the library.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

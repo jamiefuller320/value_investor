@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 46 · Updated 2026-12-11T11:30:29.152852+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T18:19:20.605003+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: CFO ~US$9bn hyperscale outlook modestly confirms the buy screen; CISA Secure Email Gateway patching, post-rally valuation and governance still cap conviction.
+Rationale: CFO ~US$9bn hyperscale outlook modestly confirms the buy screen; Dec session gain and peer colour only—CISA patching, post-rally valuation and governance still cap conviction.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -227,4 +227,9 @@ No new SEC filing bodies in the supplied sources; CFO hyperscale-AI commentary a
 ### 2026-12-11T11:30:29.152852+00:00
 The 11 Dec news batch has no CSCO-specific articles since the 10 Dec evening pass (one unrelated CoreWeave headline only).  
 No new SEC filing bodies in supplied sources.  
+**Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue; CISA patching, CFO hyperscale commentary and governance themes are unchanged.
+
+### 2026-12-11T18:19:20.605003+00:00
+Since the 11:30 UTC pass, TradingKey cites a ~3.6% 11 Dec session gain and Yahoo runs a thin year-ahead CSCO piece; Arista, Ciena and Broadcom headlines are peer networking colour only.  
+No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue; CISA patching, CFO hyperscale commentary and governance themes are unchanged.

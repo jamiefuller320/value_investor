@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 2 · Updated 2026-12-11T11:51:27.280901+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-11T18:42:55.957997+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -18,3 +18,8 @@ RiskTags: cyclical, competitive
 No new company financial filings since the 29 Oct Q1 FY27 sales update (flat comps; October slowdown ahead of peak trading).
 News and a Good Guys MD succession filing (from Mar 2027) reiterate FY26 dividend lift and competitive, promotional trading—nothing that overturns filing-backed cash flow.
 Screen buy unchanged on ~A$614m OCF−capex FCF; Yahoo quarterly cash flow still empty, so TTM FCF remains filing-reconciled only.
+
+### 2026-12-11T18:42:55.957997+00:00
+No material change since the earlier 11 Dec refresh.  
+News batch since 11:51 UTC returned no articles; filings unchanged (last trading update 29 Oct Q1 FY27).  
+~A$614m filing-reconciled FCF screen buy case and accumulate view unchanged.

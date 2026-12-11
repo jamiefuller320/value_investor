@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 7 · Updated 2026-12-11T12:27:46.748320+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:23:42.535587+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Reaffirmed $72–82bn outlook is neutral-to-supportive, but deeply negative TTM FCF and live export-regulatory headlines still weaken blind reliance on the screen buy; no new controls evidence.
+Rationale: Afternoon headlines amplify Megaspeed indictment and Nvidia deal-blocking claims; deeply negative TTM FCF and absent controls evidence still weaken blind reliance on the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -43,3 +43,8 @@ Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn)
 10–11 Dec news has management reiterating $72–82bn FY revenue outlook and AI demand beyond 2027 (Barclays commentary).  
 Fresh Megaspeed/export-diversion Reuters coverage keeps partner-ecosystem regulatory headlines active; an AI-services uptime guarantee is product marketing only.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn); no new filings on controls or cash conversion.
+
+### 2026-12-11T19:23:42.535587+00:00
+Afternoon batch adds co-founder/Megaspeed indictment coverage, congressional Nvidia deal-blocking references, and Taiwan export-probe headlines alongside AI-sector sell-off pieces.  
+Commentary cites SMCI down ~14–22% and Jensen Huang system-ownership remarks; no new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn per quarterly TTM).

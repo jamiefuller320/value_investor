@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 9 · Updated 2026-12-11T11:25:24.958855+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-11T18:12:48.274956+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Third-party coverage headlines do not change the issuer case; filings and the stable buy screen still support cheapness and dividends, while regulatory, leverage and litigation risks stay unresolved.
+Rationale: Thin third-party valuation commentary aligns with the cheapness screen but adds no filing evidence; the stable buy signal and dividend/risk families still support accumulate while regulatory, leverage and litigation risks stay open.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -51,5 +51,10 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 
 ### 2026-12-11T11:25:24.958855+00:00
 Since the 10 Dec evening refresh, the batch has only Barclays sell-side notes on ISS A/S and Marvell—not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-11T18:12:48.274956+00:00
+Since the 11 Dec morning refresh, the batch has only a third-party piece ranking Barclays cheapest among HSBC and Standard Chartered on valuation—not new issuer accounts or capital-policy news.  
 The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

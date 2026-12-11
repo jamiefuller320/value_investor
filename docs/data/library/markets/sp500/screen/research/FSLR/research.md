@@ -1,6 +1,6 @@
 # First Solar, Inc. (FSLR) — Research memo
 
-_Version 7 · Updated 2026-12-11T12:20:41.821054+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:14:14.775578+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.67
-Rationale: A $150m accelerated buyback is outweighed by press on ~23% Q3 sales drop and drawdown sentiment, with no new filings—research still partly supports, not reinforces, the buy screen.
+Confidence: 0.66
+Rationale: Two afternoon headlines reiterate sales-forecast-cut debate and Tesla US solar scale; no new filings—research still partly supports, not reinforces, the buy screen.
 RiskTags: regulatory, cyclical, competitive, litigation, customer_concentration, liquidity
 
 ## Weekly updates
@@ -42,3 +42,7 @@ Lowered 2026 outlook, Q3 revenue/EPS snapshot, and nine-month operating cash use
 Yahoo reports a $150m accelerated share repurchase (30 Nov); most of the batch is options-chain noise.  
 Commentary stresses Q3 sales down ~23% versus higher profit, trading near $150 after a deep drawdown, and Tesla US solar scale as competitive sentiment—not new filing data.  
 No new SEC body extracts; lowered 2026 outlook and nine-month operating cash use ~$403m themes are unchanged.
+
+### 2026-12-11T19:14:14.775578+00:00
+Afternoon batch: Simply Wall St revisits whether the sales-forecast cut should prompt action; Yahoo repeats Tesla Texas solar-factory scale as competitive sentiment.  
+No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operating cash use ~$403m themes are unchanged.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 28 · Updated 2026-12-11T12:13:28.778724+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-11T19:07:15.302676+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.59
-Rationale: Zero quant passes and prior fair-value and FCF-return concerns still weaken the hold case; 11-Dec news adds only minor Form 144 sales, sector colour and a bullish opinion piece.
+Confidence: 0.60
+Rationale: Zero quant passes and fair-value and FCF-return concerns still weaken the hold case; CFO buyback and NAND-decoupling quotes are commentary only and do not offset those gaps.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -138,3 +138,8 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 11-Dec headlines add small Form 144 tax-covering sales (Morris, Romano), a third-party bullish valuation opinion, and Western Digital CFO cost-per-terabyte commentary; options pages and mis-tagged tickers are noise.  
 No new substantive company filings beyond Form 144 notices; fair-value-cut, limited FCF-return and zero-quant-pass themes from 10-Dec coverage are unchanged.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-11T19:07:15.302676+00:00
+Post-12:13 headlines cite the CFO pledging stepped-up buybacks from the March quarter with debt at about US$1.6bn, and that NAND contract moves do not drive data-centre HDD pricing.
+Chip-sector rebound and Western Digital opinion pieces are peer/sector colour; options pages are noise.
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.

@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 47 · Updated 2026-12-11T12:15:00.679219+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T19:09:00.559788+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: CFO press on slower cost-per-terabyte declines and a near-term margin speed bump mildly weakens the buy; unchanged TTM FCF and zero quant passes still leave research only partly aligned.
+Rationale: Friday press adds cyclical NAND colour and bullish third-party targets but no new filings; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -233,5 +233,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-11T12:15:00.679219+00:00
 Friday’s batch highlights 8 Dec CFO comments that cost per terabyte may rise slightly and margins face a three-to-four-quarter speed bump, plus thin third-party ownership narrative; much else is options quotes and a peer Seagate opinion piece.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-11T19:09:00.559788+00:00
+Friday’s evening batch pairs a bullish third-party earnings-multiple opinion with peer NAND softness and Seagate’s view that flash pricing need not set HDD data-centre pricing; WDC is cited in the Sandisk-led sell-off framing.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

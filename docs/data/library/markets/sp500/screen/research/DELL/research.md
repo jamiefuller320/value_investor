@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 52 · Updated 2026-12-11T11:32:39.426538+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-11T18:22:16.075148+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.55
-Rationale: Friday AI-hardware sell-off and data-centre delay headlines add cyclical noise; on-file Q3 8-K is unchanged, so research stays neutral on the hold case.
+Confidence: 0.52
+Rationale: Filed Q3 10-Q backs record revenue and ~$174bn RPO, yet Nvidia supply-model headlines and Friday's AI sell-off weaken the hold case without fresh Dell disclosure.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -258,3 +258,8 @@ On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**
 The 11 Dec batch extends the rate-hike-led AI-hardware sell-off (press cites Dell down again Friday) with data-centre delay and power-grid fear copy.  
 Michael Dell’s 2027 AI-agent outlook and dip-buy/undervalued commentary are promotional, not new disclosures.  
 On-file Q3 FY2027 8-K is unchanged; no new SEC extracts; screen remains **hold**.
+
+### 2026-12-11T18:22:16.075148+00:00
+The 18:21 UTC batch adds Nvidia regional-cloud rental headlines and press citing Dell down ~8–9% Friday alongside HPE and Supermicro.  
+The 8 Dec Q3 FY2027 10-Q (period ended 30 Oct) is on file: revenue $54.9bn, diluted EPS $8.82, ~$174bn RPO; debt ~$37.7bn and inventories $29.4bn are higher.  
+Screen remains **hold**; cyclical and competitive press is louder without new Dell guidance on Nvidia’s model shift.

@@ -1,6 +1,6 @@
 # Sandvik AB (publ) (SAND.ST) — Research memo
 
-_Version 7 · Updated 2026-12-11T12:27:23.493585+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:23:15.155932+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Filed Q3 earnings and FOCF still support the buy screen; an empty 11 Dec news batch leaves Del Rey, mining orders and cyclical/premium-valuation caps unchanged.
+Rationale: Filed Q3 profit and FOCF still support the buy screen; no on-company news in the 11 Dec batch, so Del Rey, mining orders and cyclical/premium-valuation caps are unchanged.
 RiskTags: cyclical
 
 ## Weekly updates
@@ -42,4 +42,9 @@ No new annual or interim filings in the supplied sources.
 ### 2026-12-11T12:27:23.493585+00:00
 11 Dec news batch since the 10 Dec refresh is empty; the indexed article pack is unchanged.  
 Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
+No material change.
+
+### 2026-12-11T19:23:15.155932+00:00
+19:21 UTC news batch since the 12:27 refresh adds one Google News hit on Volvo Cars; it is not Sandvik-specific.  
+Indexed pack is unchanged: Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order.  
 No material change.

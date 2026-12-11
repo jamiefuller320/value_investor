@@ -1,6 +1,6 @@
 # Marathon Petroleum Corporation (MPC) — Research memo
 
-_Version 3 · Updated 2026-12-11T12:24:44.297425+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T19:17:54.686321+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Filed Q3 EBITDA and capital returns still underpin the screen buy; post-period sources add little beyond sell-side tone, and ND crude disruption detail remains unknown.
+Rationale: Filed Q3 EBITDA and capital returns still underpin the screen buy; the latest batch adds only intraday price commentary, and ND crude disruption detail remains unknown.
 RiskTags: cyclical, leverage, regulatory, pension, litigation
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Share moved on multi-day declines and insider-selling coverage; refreshed librar
 TD Cowen kept MPC as its refining top pick (9 Dec), with the cited price target cut from $478 to $465; no new company filings appear in the news batch.  
 Coverage is mostly share-price, options, and refiner-sector commentary; North Dakota force majeure scope is still not described in supplied sources.  
 Filed Q3 2026 earnings, leverage, and pension themes are unchanged versus the prior verdict refresh.
+
+### 2026-12-11T19:17:54.686321+00:00
+No new company filings in the afternoon news batch; coverage is intraday share-price commentary only.  
+North Dakota force majeure scope and duration remain undescribed in supplied sources.  
+Filed Q3 2026 earnings, leverage, and pension themes are unchanged.

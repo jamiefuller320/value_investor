@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 32 · Updated 2026-12-11T12:10:49.125060+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-11T19:03:58.540143+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: 11 December pull is one third-party buyback article only; November trading statement and completed £100m buyback still support strong buy while cyclical risks and absent FY results cap conviction.
+Rationale: Evening pulls add no RNS or news since the morning refresh; the November trading statement and completed £100m buyback still support strong buy while cyclical risks and absent FY results cap conviction.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -159,4 +159,9 @@ Quant screen remains **strong buy** (two weeks, stable) with neutral timing; ful
 ### 2026-12-11T12:10:49.125060+00:00
 No trading update or full-year results since the 12 November statement; the 11 December filings pull still shows no RNS after the 1 December total voting rights filing.  
 One third-party Simply Wall St piece on buyback completion adds nothing beyond prior disclosure.  
+Quant screen remains **strong buy** (two weeks, stable) with neutral timing; full-year results date is not in the files.
+
+### 2026-12-11T19:03:58.540143+00:00
+No trading update or full-year results since the 12 November statement; the 11 December evening filings pull still shows no RNS after the 1 December total voting rights filing.  
+The news batch since the morning refresh is empty—no material new disclosure.  
 Quant screen remains **strong buy** (two weeks, stable) with neutral timing; full-year results date is not in the files.

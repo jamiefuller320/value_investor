@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 14 · Updated 2026-12-11T12:25:20.056929+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-11T19:18:48.449420+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.41
-Rationale: Three Kalkine commentaries since prior refresh; FY26 cyclical earnings pressure, hybrid offer in filings, and unverified TTM cashflow still weaken the hold case.
+Rationale: Yahoo and Kalkine commentary since prior refresh; FY26 cyclical pressure, hybrid offer in filings, and empty Yahoo quarterly cashflow still weaken the hold case.
 RiskTags: cyclical, accounting, leverage, other
 
 ## Weekly updates
@@ -68,5 +68,10 @@ Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen
 
 ### 2026-12-11T12:25:20.056929+00:00
 Three incremental Kalkine pieces on dividends, hybrid funding, and coal prices; third-party commentary only, not new filings in the supplied pack.  
+Filings and vendor financials re-fetched 11 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-11T19:18:48.449420+00:00
+Two incremental pieces since the prior refresh (Yahoo valuation stretch, Kalkine hybrid capital structure); third-party commentary only, not new filings in the supplied pack.  
 Filings and vendor financials re-fetched 11 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
 Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.

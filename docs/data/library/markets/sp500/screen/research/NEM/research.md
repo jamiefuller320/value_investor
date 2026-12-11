@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 46 · Updated 2026-12-11T11:58:59.858260+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T18:50:07.654353+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Dec 11 headlines reiterate gold-led weakness, cost headwinds and third-party strong-sell sentiment; ~$10.1bn TTM FCF and filings unchanged—research partly confirms the strong-buy screen, cyclical risk unchanged.
+Rationale: Thin Dec 11 headlines add gold-rebound macro colour only; ~$10.1bn TTM FCF and filings unchanged—research still partly confirms the strong-buy screen while cyclical and cost headwinds persist.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -230,3 +230,8 @@ No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and
 Since the 10 Dec evening refresh, two Yahoo pieces repeat the ~6% slide as gold slipped below $3,800, rising unit costs and production headwinds, and a third-party strong-sell rating amid cited ~15% quarterly share weakness.  
 Cadia Panel Caves and Tanami Expansion 2 are noted as continuing; nothing new on operations beyond prior cost/gold themes.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.
+
+### 2026-12-11T18:50:07.654353+00:00
+Since the 11 Dec morning refresh, Yahoo cites gold holding a rebound despite the 9 Dec Fed hike and lists NEM among potential beneficiaries; Zacks trending-traffic copy adds no operational detail.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+Headlines are macro and sentiment colour only; no material operational change versus the prior refresh.
