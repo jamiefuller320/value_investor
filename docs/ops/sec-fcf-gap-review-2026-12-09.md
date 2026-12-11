@@ -83,6 +83,26 @@ later cold-start cleaner:
    policy change moves a buy-tier signal. The twin measures FCF and flags, not
    signals.
 
+## Update 2026-12-10: step 1 done (N291)
+
+The SEC extractor now reads the reporting currency and sums the capex lines
+when no total is tagged (extract version 2,
+[sec-companyfacts.md](sec-companyfacts.md#how-it-is-populated)). All 282 US
+memo files were refetched. Effect on the 282 files:
+
+- 6 now read in the reporting currency (WIT, UMC, BIDU, JD, and PDD, which is in two markets).
+- 12 changed capex. EOG (6,594M) and HST (644M) now match Yahoo exactly;
+  CPT, UDR and VZ are within 3%. INCY, REG, ROP, TWLO and VZ had no SEC FCF
+  before and now do.
+- 11 picked up a newer filed fiscal year; 253 are unchanged.
+
+Twin on buy-tier policy changes, before → after: 62 → 74 names. By class:
+`currency_or_scale` 4 → 0, `capex_definition` 31 → 32, `immaterial` 13 → 18,
+`yahoo_rows_missing` 12 → 22, `ocf_definition` 2 → 2. The rise comes from the
+names now compared and the newer fiscal years, which Yahoo often lacks rows
+for. That is the trigger for step 2 (N292). The table below is the 2026-12-09
+snapshot.
+
 ## All 61 names
 
 Values in millions of the SEC unit (`Unit`). Yahoo capex is shown as a

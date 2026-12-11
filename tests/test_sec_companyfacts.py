@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from value_investor.research.sec_companyfacts import (
+    EXTRACT_VERSION,
     SOURCE_FILENAME,
     backfill_candidates,
     backfill_market_sec_companyfacts,
@@ -89,6 +90,67 @@ def test_extract_ifrs_non_usd_and_missing_capex():
     assert periods[0]["free_cashflow"] is None
 
 
+def test_extract_prefers_reporting_currency_over_usd_convenience_translation():
+    # JD-style 20-F: CNY for every year, USD convenience translation for the latest only.
+    cny = [
+        _fact("2024-01-01", "2024-12-31", 18991.0, form="20-F"),
+        _fact("2023-01-01", "2023-12-31", 59521.0, form="20-F"),
+    ]
+    usd = [_fact("2024-01-01", "2024-12-31", 2716.0, form="20-F")]
+    payload = {
+        "facts": {
+            "us-gaap": {
+                "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": usd, "CNY": cny}},
+                "PaymentsToAcquireProductiveAssets": {
+                    "units": {
+                        "USD": [_fact("2024-01-01", "2024-12-31", 1118.0, form="20-F")],
+                        "CNY": [
+                            _fact("2024-01-01", "2024-12-31", 7823.0, form="20-F"),
+                            _fact("2023-01-01", "2023-12-31", 4000.0, form="20-F"),
+                        ],
+                    }
+                },
+            }
+        }
+    }
+    latest = extract_annual_cashflow_facts(payload)[0]
+    assert latest["currency"] == "CNY"
+    assert latest["operating_cashflow"]["value"] == 18991.0
+    assert latest["free_cashflow"] == 18991.0 - 7823.0
+
+
+def test_extract_sums_capex_lines_when_no_total_is_tagged():
+    # EOG FY2025: oil and gas property and equipment plus other PP&E; the
+    # OilAndGasProperty subtotal is part of the first line and not added.
+    year = ("2025-01-01", "2025-12-31")
+    facts = {
+        "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [_fact(*year, 10044.0)]}},
+        "PaymentsToAcquireOilAndGasPropertyAndEquipment": {
+            "units": {"USD": [_fact(*year, 6115.0, filed="2026-02-20")]}
+        },
+        "PaymentsToAcquireOilAndGasProperty": {"units": {"USD": [_fact(*year, 269.0)]}},
+        "PaymentsToAcquireOtherPropertyPlantAndEquipment": {
+            "units": {"USD": [_fact(*year, 479.0)]}
+        },
+        "PaymentsToAcquireBusinessesNetOfCashAcquired": {"units": {"USD": [_fact(*year, 4451.0)]}},
+    }
+    latest = extract_annual_cashflow_facts({"facts": {"us-gaap": facts}})[0]
+    capex = latest["capital_expenditure"]
+    assert capex["value"] == 6594.0
+    assert [c["concept"] for c in capex["components"]] == [
+        "us-gaap:PaymentsToAcquireOilAndGasPropertyAndEquipment",
+        "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+    ]
+    assert capex["filed"] == "2026-02-20"
+    assert latest["free_cashflow"] == 10044.0 - 6594.0
+
+    # A tagged PP&E total is used on its own.
+    facts["PaymentsToAcquirePropertyPlantAndEquipment"] = {"units": {"USD": [_fact(*year, 6600.0)]}}
+    latest = extract_annual_cashflow_facts({"facts": {"us-gaap": facts}})[0]
+    assert latest["capital_expenditure"]["value"] == 6600.0
+    assert "components" not in latest["capital_expenditure"]
+
+
 def test_build_source_records_provenance():
     source = build_companyfacts_source(
         _payload([_fact("2025-01-01", "2025-12-31", 10.0)]),
@@ -98,6 +160,7 @@ def test_build_source_records_provenance():
     assert source["ticker"] == "EXM"
     assert source["url"].endswith("CIK0000000042.json")
     assert source["latest"]["period_end"] == "2025-12-31"
+    assert source["extract_version"] == EXTRACT_VERSION
 
 
 def test_refresh_writes_source_and_handles_unresolved(tmp_path: Path):
@@ -141,8 +204,16 @@ def _memo(root: Path, ticker: str, *, signal: str = "buy") -> Path:
     return ticker_dir / "sources"
 
 
-def _write_source(sources_dir: Path, *, fetched_at: datetime, fcf: float, year: str = "2025"):
+def _write_source(
+    sources_dir: Path,
+    *,
+    fetched_at: datetime,
+    fcf: float,
+    year: str = "2025",
+    extract_version: int | None = EXTRACT_VERSION,
+):
     source = {
+        "extract_version": extract_version,
         "fetched_at": fetched_at.isoformat(),
         "latest": {
             "period_end": f"{year}-12-31",
@@ -174,6 +245,11 @@ def test_backfill_candidates_missing_first_then_stale(tmp_path: Path):
 
     ordered = [ticker for ticker, _ in backfill_candidates(tmp_path, now=now)]
     assert ordered == ["AAA", "BBB", "CCC"]
+
+    old_rules = _memo(tmp_path, "EEE")
+    _write_source(old_rules, fetched_at=now - timedelta(days=2), fcf=1.0, extract_version=None)
+    ordered = [ticker for ticker, _ in backfill_candidates(tmp_path, now=now)]
+    assert ordered == ["AAA", "BBB", "CCC", "EEE"]
 
 
 def test_backfill_market_respects_cap_and_skips_non_us(tmp_path: Path):
