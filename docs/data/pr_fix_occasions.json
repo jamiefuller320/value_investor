@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T21:36:45.493727+00:00",
-  "occasion_count": 465,
+  "updated_at": "2026-12-11T22:04:04.228439+00:00",
+  "occasion_count": 469,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8454,6 +8454,78 @@
       ],
       "notes": "Outside allowed_paths: docs/data/companies_house_numbers.json, docs/deferred-ideas.json, docs/deferred-review.md, tests/test_ftse_gap_scan.py. Expand the task allowlist.",
       "details": {}
+    },
+    {
+      "id": "prf-20261210-007",
+      "recorded_at": "2026-12-10T07:54:04.849706+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "Stale test asserted empty L702 shadow manifest; scheduled job imported 3 pairs (main red too)",
+      "pr_number": 1571,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (2)"
+      ],
+      "notes": "Re-id from prf-20261210-001 after that id was already used on main for PR 1569.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-003",
+      "recorded_at": "2026-12-11T21:21:29.354945+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "Merge conflict: pr_fix_occasions id collision and superseded shadow-manifest test",
+      "pr_number": 1572,
+      "branch": "cursor/shadow-manifest-test-5ced",
+      "title": "Fix stale L702 shadow manifest test now that pairs are imported",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1572",
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Kept main's test_committed_manifest_keeps_the_scaled_rule, which already accepts imported pairs. Re-id'd this branch's PR 1571 occasion off the colliding prf-20261210-001. Re-id after #1574 took prf-20261211-001.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-004",
+      "recorded_at": "2026-12-11T21:44:28.654161+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test (1): Companies House corrections overwritten and stale FCF screen pins",
+      "pr_number": 1572,
+      "branch": "cursor/shadow-manifest-test-5ced",
+      "title": "Fix stale L702 shadow manifest test now that pairs are imported",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1572",
+      "task_id": null,
+      "head_sha": "ab6cc6c17fdd2bafd72979910e74a572ff1441e0",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (1)"
+      ],
+      "notes": "Skip-ci dashboard data reverted the 2026-12-09 Companies House map corrections and aligned screen_ttm onto filing_aligned for the pinned names. Re-id after #1574 took prf-20261211-002.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-005",
+      "recorded_at": "2026-12-11T22:04:04.228439+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "Merge conflict after #1574: company-number map, FCF pins, and prf ids",
+      "pr_number": 1572,
+      "branch": "cursor/shadow-manifest-test-5ced",
+      "title": "Fix stale L702 shadow manifest test now that pairs are imported",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1572",
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Kept main's company-number map and gap-scan pins from #1574. Re-id'd this PR's occasions past prf-20261211-002.",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -8703,11 +8775,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 246
+        "count": 248
       },
       {
         "kind": "merge_conflict",
-        "count": 218
+        "count": 220
       },
       {
         "kind": "ci_and_merge",
@@ -8717,7 +8789,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 459
+        "count": 463
       },
       {
         "source": "traffic_controller",
