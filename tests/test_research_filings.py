@@ -10546,6 +10546,22 @@ def test_parked_source_hunter_5e2_si_sti_has_fetchable_ir():
     assert valid, reason
 
 
+def test_parked_source_hunter_skip_0001_hk_hang_seng():
+    """eng-20261210-06: 0001.HK leftover IWB is Globe and Mail news shell, not missing HKEX filings."""
+    assert "0001.HK" in PARKED_SOURCE_HUNTER_SKIP
+    reason = PARKED_SOURCE_HUNTER_SKIP["0001.HK"]
+    assert "Globe and Mail" in reason
+    assert "google_news_asia" in reason
+    assert "hkex_direct" in reason
+    assert fetch_filings_ir_allowlist("0001.HK") == []
+    globe = (
+        "https://www.theglobeandmail.com/investing/markets/stocks/CKHUF/"
+        "pressreleases/3571678/ck-hutchison-sets-august-board-meeting-to-"
+        "approve-interim-results-and-consider-dividend/"
+    )
+    assert fetch_filing_body(globe) is None
+
+
 def test_parked_source_hunter_skip_0968_hk_hang_seng():
     """eng-20261017-11: 0968.HK leftover IWB is bot-gated TipRanks news, not missing HKEX filings."""
     assert "0968.HK" in PARKED_SOURCE_HUNTER_SKIP
