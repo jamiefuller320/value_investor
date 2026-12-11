@@ -1,6 +1,6 @@
 # Galp Energia, SGPS, S.A. (GALP.LS) — Research memo
 
-_Version 3 · Updated 2026-11-19T21:51:40.190413+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T19:14:41.796265+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Q3 cash and raised FY guidance support the buy screen; terminated Moeve talks and persistent Yahoo–IR FCF divergence modestly weaken conviction on cyclical and accounting risks.
+Rationale: Cash metrics still support the buy screen; syndicated undervaluation pieces add little, and ended Moeve talks plus Yahoo–IR FCF divergence continue to temper conviction.
 RiskTags: cyclical, accounting, governance, competitive
 
 ## Weekly updates
@@ -23,3 +23,7 @@ Yahoo quarterly cash (Q3 OCF €911m, TTM FCF ~€1.7bn) remains stronger than t
 No material change.
 The indexed news batch since the prior refresh returned zero articles.
 Prior Q3 cash guidance, collapsed Moeve talks and Yahoo–IR FCF divergence remain the active research themes.
+
+### 2026-12-11T19:14:41.796265+00:00
+Syndicated Zacks/Yahoo pieces cite possible undervaluation on cash-flow and DCF views; no company filings or operational releases in the batch.  
+Most new headlines are sector peers; prior Q3 guidance, collapsed Moeve talks and Yahoo–IR FCF divergence are unchanged.

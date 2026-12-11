@@ -2,18 +2,23 @@
   "schema_version": 2,
   "market_id": "euro_stoxx50",
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-09T08:47:57.976804+00:00",
+  "generated_at": "2026-12-11T08:47:56.924532+00:00",
   "observe_only": true,
   "open_count": 20,
-  "closed_count": 0,
+  "closed_count": 1,
   "by_exit_kind": {
     "grace": {
       "count": 0,
       "verdicts": {}
     },
     "screen_rotation": {
-      "count": 0,
-      "verdicts": {}
+      "count": 1,
+      "verdicts": {
+        "early_exit": 1
+      },
+      "avg_peak_since_exit_pct": 0.1532,
+      "avg_trough_since_exit_pct": -0.0182,
+      "avg_final_return_since_exit_pct": 0.0328
     },
     "stop": {
       "count": 0,
@@ -34,21 +39,31 @@
       "verdicts": {}
     },
     "screen_rotation_closed": {
-      "count": 0,
-      "verdicts": {}
+      "count": 1,
+      "verdicts": {
+        "early_exit": 1
+      },
+      "avg_peak_since_exit_pct": 0.1532,
+      "avg_trough_since_exit_pct": -0.0182,
+      "avg_final_return_since_exit_pct": 0.0328
     }
   },
   "first_episode": {
     "open_count": 14,
-    "closed_count": 0,
+    "closed_count": 1,
     "by_exit_kind": {
       "grace": {
         "count": 0,
         "verdicts": {}
       },
       "screen_rotation": {
-        "count": 0,
-        "verdicts": {}
+        "count": 1,
+        "verdicts": {
+          "early_exit": 1
+        },
+        "avg_peak_since_exit_pct": 0.1532,
+        "avg_trough_since_exit_pct": -0.0182,
+        "avg_final_return_since_exit_pct": 0.0328
       },
       "stop": {
         "count": 0,
@@ -69,12 +84,17 @@
         "verdicts": {}
       },
       "screen_rotation_closed": {
-        "count": 0,
-        "verdicts": {}
+        "count": 1,
+        "verdicts": {
+          "early_exit": 1
+        },
+        "avg_peak_since_exit_pct": 0.1532,
+        "avg_trough_since_exit_pct": -0.0182,
+        "avg_final_return_since_exit_pct": 0.0328
       }
     }
   },
-  "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-  "ingested_this_pass": 0,
-  "checkpoints_added_this_pass": 0
+  "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 1 closed exit(s) so far; wait for a thicker cohort.",
+  "ingested_this_pass": 1,
+  "checkpoints_added_this_pass": 2
 }

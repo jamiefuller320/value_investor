@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 49 · Updated 2026-12-09T17:53:50.270909+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-11T17:54:25.694632+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; post-earnings sentiment headlines add no new disclosed fundamentals.
+Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; the afternoon news is commentary-only, with no new disclosed fundamentals to confirm or weaken the case.
 RiskTags: cyclical, governance
 
 ## Weekly updates
@@ -245,3 +245,33 @@ No new Barrick regulatory filings with fundamentals in this pull.
 The 17:53 UTC batch adds a Yahoo piece on ABX down 9.3% since its last earnings report and a Newmont gold-price sector story; neither summary discloses new fundamentals.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-10T07:14:29.474042+00:00
+The 10 Dec batch adds one Yahoo piece on Canadian cash-flow undervaluation screeners amid higher rates; the summary gives no Barrick-specific operating or financial detail.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-10T10:01:27.516117+00:00
+No material change: the 10:01 UTC news batch since the 07:14 refresh returned zero Barrick articles.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-10T17:53:40.428633+00:00
+The 17:53 UTC batch adds four items, led by Kalkine reporting suspension of Reko Diq work after a deadly attack.  
+Yahoo notes Barrick among gold miners sliding with the market; other Kalkine pieces on metals, delivery and cash flows disclose no new fundamentals in the summaries.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.
+
+### 2026-12-10T21:38:27.985594+00:00
+No material change: the 21:38 UTC news batch since the 17:53 refresh returned zero Barrick articles.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Reko Diq work suspension reported in the earlier 10 Dec pull remains the latest operating headline; no new regulatory filings in this batch.
+
+### 2026-12-11T11:10:05.987724+00:00
+No material change: the 11 Dec news batch since the 21:38 UTC refresh returned zero Barrick articles.  
+Verified Q2 MD&A (debt net of cash at 30 Jun 2026), three filing bodies, and Yahoo Q3 diluted NI ($1.32bn) are unchanged on this pull.  
+No new Barrick regulatory filings with fundamentals in this batch.
+
+### 2026-12-11T17:54:25.694632+00:00
+The 17:54 UTC batch adds one Kalkine piece (11 Dec) on gold and mine execution as the S&P/TSX Composite retreats; the summary discloses no new fundamentals.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Reko Diq work suspension from the 10 Dec pull remains the latest operating headline; no new regulatory filings in this batch.

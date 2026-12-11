@@ -17323,6 +17323,17 @@ def test_parked_source_hunter_k_to_tsx60_has_fetchable_ir():
     assert len(body) >= 50000
 
 
+def test_parked_source_hunter_skip_cp_to_tsx60():
+    """eng-20261210-02: CP.TO leftover IWB is google_news_tsx PR noise, not missing 10-K/10-Q."""
+    assert "CP.TO" in PARKED_SOURCE_HUNTER_SKIP
+    reason = PARKED_SOURCE_HUNTER_SKIP["CP.TO"]
+    assert "google_news_tsx" in reason
+    assert "misattributed" in reason
+    assert "10-K" in reason
+    assert "sec_edgar" in reason
+    assert fetch_filings_ir_allowlist("CP.TO") == []
+
+
 def test_parked_source_hunter_skip_tri_to_tsx60():
     """eng-20260914-01: TRI.TO leftover IWB is SEC 6-K cover HTML, not missing 40-F/interim."""
     assert "TRI.TO" in PARKED_SOURCE_HUNTER_SKIP

@@ -1,6 +1,6 @@
 # BWP Trust (BWP.AX) — Research memo
 
-_Version 1 · Updated 2026-12-10T00:49:17.843286+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-11T02:39:22.485451+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: FY26 filings back low P/B vs NTA ($4.11), FFO growth and rising distributions, but statutory EPS is revaluation-heavy and H1 free cash flow was negative with distributions at ~99% of FFO—not simple FCF cover.
-RiskTags: customer_concentration, leverage, accounting
+Confidence: 0.70
+Rationale: FY26 filings confirm FFO growth, higher distributions and cheap P/B/NTA, but statutory earnings are revaluation-heavy and filing-aligned FCF (~$120m) lags total distributions (~$147m), tempering the screen’s dividend/FCF comfort.
+RiskTags: customer_concentration, leverage, cyclical

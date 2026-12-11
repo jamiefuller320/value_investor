@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 54 · Updated 2026-12-09T18:13:49.488224+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-11T18:18:12.875300+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Dip-buy and FCF-yield commentary do not overturn softer cRPO/Q4 guidance; the 3 Dec 10-Q and screen FCF (~$14.4bn) still support accumulate over full Strong Buy confirmation.
+Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and 11 Dec AI-disruption/Agentforce-disclosure headlines still weaken the Strong Buy case.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -265,3 +265,33 @@ Post-earnings cRPO/Q4 guidance, 3 Dec 10-Q leverage/Braze context, and competiti
 9 Dec headlines add Seeking Alpha and Globe and Mail Buy/upgrades and Yahoo on high FCF yield versus a depressed share price; Palantir and software-ETF pieces are sector-only.
 No new primary filings since the 3 Dec 10-Q; post-earnings cRPO/Q4 guidance and leverage/Braze context are unchanged.
 Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged; leverage and competitive themes persist.
+
+### 2026-12-10T07:31:23.193131+00:00
+10 Dec batch adds Google Cloud Geminiforce, Braze deal-completion checks after earnings, sector software weakness ahead of Adobe Q4, and Wednesday fall plus co-founder Harris sales in coverage.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+Softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.
+
+### 2026-12-10T10:23:13.485395+00:00
+The 10 Dec 10:22 UTC news batch adds no articles since the 07:31 UTC refresh.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-10T18:13:23.115164+00:00
+Since the 10:22 UTC refresh, headlines add a Yahoo piece on debt (~$42bn in coverage) and FCF stall risk after the new interest burden, Parker Harris’s reported ~$25m sale, Seeking Alpha upgrade/downgrade noise, and mixed dip-buy versus ServiceNow-relative-valuation commentary.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen inputs are unchanged in the supplied sources.
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.
+
+### 2026-12-10T21:57:42.587685+00:00
+10 Dec evening coverage compares CRM to ServiceNow: CRM is cheaper on earnings and cash flow; ServiceNow is framed as the faster grower with higher target upside.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in the supplied sources.
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive AI themes persist.
+
+### 2026-12-11T11:29:55.336614+00:00
+11 Dec Yahoo elaborates Google Cloud Geminiforce and OpenAI ChatGPTforce partnerships as an enterprise AI workflow hub; coverage is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
+
+### 2026-12-11T18:18:12.875300+00:00
+11 Dec afternoon headlines mix CNBC labelling CRM among AI-disruption casualties, dip-buy list inclusion, and SaaStr on omitted Agentforce ARR in the Q3 report—coverage only.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.

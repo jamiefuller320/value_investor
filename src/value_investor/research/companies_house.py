@@ -26,6 +26,7 @@ logger = logging.getLogger(__name__)
 CH_API_BASE = "https://api.company-information.service.gov.uk"
 CH_DOCUMENT_API_BASE = "https://document-api.company-information.service.gov.uk"
 DEFAULT_COMPANY_MAP_PATH = Path("docs/data/companies_house_numbers.json")
+NO_UK_COMPANY = "none"
 USER_AGENT = "value-investor-research/0.1 (+companies-house)"
 DEFAULT_MAX_ACCOUNTS = 2
 DEEPEN_MAX_ACCOUNTS = 5  # historical depth for memo tickers
@@ -199,7 +200,8 @@ def save_company_number_map(mapping: dict[str, str], path: Path | None = None) -
         "updated_at": datetime.now(UTC).isoformat(),
         "note": (
             "Yahoo ticker → Companies House company number. "
-            "Resolved via search API and cached; edit manually if wrong entity."
+            "Resolved via search API and cached; edit manually if wrong entity. "
+            f'"{NO_UK_COMPANY}" = issuer registered abroad; do not search.'
         ),
         "numbers": numbers,
     }
@@ -233,6 +235,7 @@ def search_company_number(
     epic = _base_epic(ticker).lower()
     name_l = company_name.lower()
     # Prefer active companies whose title overlaps the issuer name / EPIC.
+    tokens = [t for t in re.split(r"[^a-z0-9]+", name_l) if len(t) >= 4]
     ranked: list[tuple[int, str]] = []
     for item in items:
         number = str(item.get("company_number") or "").strip()
@@ -240,22 +243,24 @@ def search_company_number(
         status = str(item.get("company_status") or "").lower()
         if not number:
             continue
-        score = 0
         title_l = title.lower()
+        name_score = (4 if epic and epic in title_l else 0) + sum(
+            1 for t in tokens[:4] if t in title_l
+        )
+        # Status alone is not a match: an unrelated active company would otherwise
+        # be cached into the committed map and bind the wrong accounts.
+        if name_score <= 0:
+            continue
+        score = name_score
         if status == "active":
             score += 5
         elif status in {"dissolved", "dormant"}:
             score -= 8
-        if epic and epic in title_l:
-            score += 4
-        # Token overlap
-        tokens = [t for t in re.split(r"[^a-z0-9]+", name_l) if len(t) >= 4]
-        score += sum(1 for t in tokens[:4] if t in title_l)
         ranked.append((score, number))
     if not ranked:
         return None
     ranked.sort(key=lambda row: row[0], reverse=True)
-    return ranked[0][1] if ranked[0][0] > 0 else ranked[0][1]
+    return ranked[0][1] if ranked[0][0] > 0 else None
 
 
 def resolve_company_number(
@@ -271,7 +276,9 @@ def resolve_company_number(
     mapping = load_company_number_map(map_path)
     cached = mapping.get(ticker.upper()) or mapping.get(_base_epic(ticker))
     if cached:
-        return cached
+        # NO_UK_COMPANY marks issuers registered abroad whose CH namesakes are
+        # subsidiaries or strangers; searching again would re-bind one.
+        return None if cached.lower() == NO_UK_COMPANY else cached
     if not key:
         return None
     try:

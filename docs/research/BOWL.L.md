@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 15 · Updated 2026-12-09T11:31:25.373186+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-10T10:22:07.867786+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: FY26 unaudited finals confirm revenue and adj PBT growth with strong pre-investment FCF and net cash; statutory EPS fell and H1 FY27 UK LFL risk tempers timing but still supports accumulate on the buy screen.
+Rationale: FY26 unaudited finals support cash and net cash; statutory EPS weakness and H1 FY27 UK LFL caution temper pace but research still confirms accumulate on the buy screen.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -75,3 +75,13 @@ Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accou
 No material change: the 11:30 news pull adds no articles since the 06:11 refresh.  
 Filings re-fetched at 11:31 show no new trading, results or material RNS beyond the 2 Dec FY26 finals and 7 Dec director/PDMR notice.  
 Buy screen and accumulate timing unchanged; UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-09T18:10:46.463628+00:00
+No material change: the 18:10 news pull adds no articles since the 11:31 refresh.  
+Filings re-fetched at 18:10 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-10T10:22:07.867786+00:00
+No material change: the 10 Dec news pull adds no articles since the 9 Dec 18:10 refresh.  
+Filings re-fetched at 10:21 show no new trading, results, or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.

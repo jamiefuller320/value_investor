@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 1 · Updated 2026-12-10T00:50:03.240127+00:00 · Mode: structured_verdict_
+_Version 7 · Updated 2026-12-11T18:16:55.929723+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,37 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: FY26 filings align OCF (~$249m) with strong NPAT/EPS growth and ~2.6× filing-FCF dividend cover, but P/E 56.8 and conflict-heavy demand keep the screen’s Hold-adjusted FCF-yield tension versus the raw Buy.
+Rationale: Filing-aligned FY26 cash generation remains solid, yet cyclical order timing and screen FCF-yield/valuation fails mean research only partly supports the Hold signal.
 RiskTags: cyclical, customer_concentration, competitive
+
+## Weekly updates
+
+### 2026-12-10T07:30:02.252767+00:00
+Since the 00:50 UTC verdict refresh, the news batch adds two Kalkine headlines on a further earnings upgrade and tactical-comms margins; no new filing text in that window.
+Refreshed FY26 financials are unchanged: OCF ~$249m and FCF ~$186m; Yahoo quarterly cashflow is still empty (TTM FCF unverified).
+Screen detail still shows raw Buy with a Hold overlay (P/E 56.8; FCF yield/earnings-quality fail).
+
+### 2026-12-10T10:21:47.095311+00:00
+No new articles in the 10:20 UTC news pull since the 07:30 refresh.  
+Yahoo annuals re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; stored screen detail still cites P/E 56.8 with FCF-yield/earnings-quality fails.
+
+### 2026-12-10T18:12:21.537649+00:00
+No new articles in the 18:11 UTC news batch since the 10:21 refresh.  
+Yahoo annuals and filings re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still shows raw Buy with Hold overlay (P/E 56.8; FCF-yield/earnings-quality fail).
+
+### 2026-12-10T21:56:50.758419+00:00
+No new articles in the 21:56 UTC news batch since the 18:12 refresh.  
+Yahoo annuals re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-yield concerns are unchanged.
+
+### 2026-12-11T11:28:59.814410+00:00
+Since the 21:56 UTC refresh, the news batch adds one Kalkine headline on defence-tech “latest upgrade”; no new filing text in that window.  
+Yahoo annuals and filings re-fetched unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still cites P/E 56.8 with FCF-yield/earnings-quality fails.
+
+### 2026-12-11T18:16:55.929723+00:00
+Since the 11:28 UTC refresh, the news batch adds one Kalkine headline on whether Codan can repeat ~20% revenue growth; no new filing text in that window.  
+Yahoo annuals re-fetched at 18:16 UTC are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still cites P/E 56.8 with FCF-yield/earnings-quality fails.

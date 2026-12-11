@@ -1,6 +1,6 @@
 # Thai Beverage Public Company Limited (Y92.SI) — Research memo
 
-_Version 2 · Updated 2026-12-09T18:55:39.011365+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:02:40.759606+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Full-year commentary partly supports the buy screen on margins and cash metrics, but softer sales, input-cost and tax pressures, plus missing primary filings, leverage and family control, limit confirmation.
+Rationale: The buy screen still fits margins, dividend and annual FCF, but unverified TTM FCF plus leverage and family control keep research only partial confirmation.
 RiskTags: governance, leverage, cyclical, regulatory
 
 ## Weekly updates
@@ -18,3 +18,33 @@ RiskTags: governance, leverage, cyclical, regulatory
 Late-Nov H2 FY2026 earnings-call headlines report normalized profit up on spirits and beer margins despite softer sales; management cited higher tax rates and rising commodity costs.  
 Sep management/structural changes and Oct Vietnam expansion commentary; pack still has no primary annual regulatory extracts.  
 Buy screen on refreshed snapshot; Yahoo quarterly cashflow empty so TTM FCF stays unverified per screening prompts.
+
+### 2026-12-10T08:03:54.308129+00:00
+No material change.  
+News batch since 2026-12-09 is empty; H2 FY2026 call commentary, filing-pack gaps and Sep/Oct management items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-10T11:06:10.431639+00:00
+No material change.  
+News batch since 08:03 is empty; H2 FY2026 call themes, indexed annual/interim extracts and Sep/Oct items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-10T18:56:10.684333+00:00
+No material change.  
+Empty 18:55 news batch since 11:06; H2 FY2026 call themes, on-file SGX-linked annual/interim extracts and Sep/Oct items unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-10T22:40:04.917175+00:00
+No material change.  
+News batch since 18:56 is empty; H2 FY2026 call themes, filing-pack gaps and Sep/Oct items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-11T12:09:42.745345+00:00
+No material change.  
+News batch since 22:40 is empty; H2 FY2026 call themes, filing-pack gaps and Sep/Oct items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-11T19:02:40.759606+00:00
+No material change.  
+News batch since 12:09 is empty; H2 FY2026 call themes, filing-pack gaps and Sep/Oct items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.

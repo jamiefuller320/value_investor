@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "archive_near_miss",
-  "generated_at": "2026-12-08T07:27:37.297571+00:00",
+  "generated_at": "2026-12-10T07:48:54.257272+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -67,68 +67,61 @@
   },
   "readiness": {
     "ready_for_probability_analysis": true,
-    "hold_closed_count": 1776,
-    "swap_closed_count": 1776,
-    "hold_with_data_quality_count": 1801,
+    "hold_closed_count": 1826,
+    "swap_closed_count": 1826,
+    "hold_with_data_quality_count": 1826,
     "gaps": [],
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
   "hold_recovery": {
     "open": {
-      "count": 25,
-      "recovered_to_breakeven": 0,
-      "close_reasons": {
-        "open": 25
-      }
+      "count": 0
     },
     "closed": {
-      "count": 1776,
-      "recovered_to_breakeven": 1646,
+      "count": 1826,
+      "recovered_to_breakeven": 1680,
       "close_reasons": {
-        "recovered_max_window": 478,
-        "recovered_archive_end": 1168,
-        "underwater_max_window": 22,
-        "underwater_archive_end": 108
+        "recovered_max_window": 526,
+        "recovered_archive_end": 1154,
+        "underwater_max_window": 24,
+        "underwater_archive_end": 122
       }
     }
   },
   "swap_rotation": {
     "open": {
-      "count": 25,
-      "verdicts": {
-        "open": 25
-      }
+      "count": 0
     },
     "closed": {
-      "count": 1776,
+      "count": 1826,
       "verdicts": {
-        "replacement_outperformed": 1100,
-        "exit_outperformed": 625,
-        "inconclusive": 51
+        "replacement_outperformed": 1105,
+        "exit_outperformed": 620,
+        "inconclusive": 101
       }
     }
   },
   "note": "Archive near-miss + held-book observe sim \u2014 priors only; pair with live learning_tracks_exit_timing.json for paper-track evidence. Wider gate: min_conviction=0.28, max_episodes_per_week=25.",
   "scope": "archive_near_miss",
-  "snapshot_count": 75,
+  "snapshot_count": 76,
   "episodes_opened": {
-    "hold_recovery": 1801,
-    "hold_recovery_near_miss": 1801,
+    "hold_recovery": 1826,
+    "hold_recovery_near_miss": 1826,
     "hold_recovery_held_book": 0,
-    "swap_rotation": 1801,
-    "swap_rotation_near_miss": 1801,
+    "swap_rotation": 1826,
+    "swap_rotation_near_miss": 1826,
     "swap_rotation_log_book": 0
   },
   "by_conviction_band": {
     "high_ge_0.45": {
-      "closed_count": 804,
-      "recovered_to_breakeven_count": 753,
-      "recovery_rate": 0.9366
+      "closed_count": 828,
+      "recovered_to_breakeven_count": 764,
+      "recovery_rate": 0.9227
     },
     "pre_buy_0.28_0.45": {
-      "closed_count": 972,
-      "recovered_to_breakeven_count": 893,
-      "recovery_rate": 0.9187
+      "closed_count": 998,
+      "recovered_to_breakeven_count": 916,
+      "recovery_rate": 0.9178
     }
   }
 }

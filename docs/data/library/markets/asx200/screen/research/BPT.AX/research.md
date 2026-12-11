@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 41 · Updated 2026-12-09T19:03:30.929680+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-11T19:11:25.399357+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research still weakens the buy: sourced FY26 FCF trails cash dividends and TTM FCF is unverified; Taroom press adds no filings to resolve dividend coverage or leverage.
+Rationale: Research still weakens the buy: sourced FY26 FCF trails cash dividends, screen TTM FCF is unverified, and Taroom cash plus approvals leave dividend cover and leverage unresolved.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -205,3 +205,33 @@ Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain th
 The 9 Dec 19:02 batch adds Kalkine and Simply Wall St commentary on the Taroom deal; no new ASX disclosures in supplied sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures.
+
+### 2026-12-10T08:11:39.832179+00:00
+The 10 Dec batch adds only a generic ASX morning-market piece (Fed rates); nothing Beach-specific in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures.
+
+### 2026-12-10T11:15:31.942948+00:00
+The 10 Dec 11:15 news batch is empty since the 08:11 refresh; no new indexed press in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+No material change versus the prior structured verdict update.
+
+### 2026-12-10T19:03:38.543214+00:00
+The 10 Dec 19:03 news batch is empty since the 11:15 refresh; no new indexed press in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures.
+
+### 2026-12-10T22:47:26.866648+00:00
+The 10 Dec 22:46 news batch is empty since the 19:03 refresh; no new indexed press in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures.
+
+### 2026-12-11T12:17:41.598701+00:00
+The 11 Dec batch adds Kalkine Taroom commentary, a Yahoo dividend-income piece and a generic quote headline; no new ASX disclosures in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.
+
+### 2026-12-11T19:11:25.399357+00:00
+The 11 Dec 19:10 news batch is empty since the 12:17 refresh; no new indexed press in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.

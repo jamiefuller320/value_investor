@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 42 · Updated 2026-12-09T18:30:01.011816+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T18:35:06.800558+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: IBM–AWS AI and post-quantum initiatives plus analyst target lifts add strategic colour, but without new filings research stays neutral on the buy case and prior leverage, pension and competitive risks persist.
+Rationale: Post-Quantum Day follow-on cites split sell-side views on long-dated quantum targets; without new filings, research stays neutral on the buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -208,3 +208,33 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 06:31 run, headlines highlight the IBM–AWS joint transformation group for enterprise AI and post-quantum security, Wellcome Leap quantum-drug participation, and RBC/BofA $300 targets amid a reported ~16% weekly rally.
 Press pieces cite executives urging faster post-quantum migration; third-party commentary also flags deal-timing volatility and downside scenarios.
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T07:44:12.184424+00:00
+Since the 9 Dec run, headlines extend post-quantum momentum (a reported ~6.8% 8 Dec gain), preview IBM Quantum Day on 10 Dec at Yorktown Heights, and describe IBM–AWS engineers embedded to help firms migrate encryption.
+One Google quantum piece is sector context only; it adds no IBM issuer fundamentals.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T10:39:41.478263+00:00
+Since the 07:44 run, one headline restates the IBM–AWS Transformation Group pairing AI agents with post-quantum cryptography for legacy modernisation in regulated industries.  
+It adds no filing-backed issuer fundamentals beyond themes already in the 9 Dec batch.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T18:28:05.015234+00:00
+Since the 10:39 run, Quantum Day coverage cites roughly $30bn annual quantum revenue potential within a decade and about $5bn in annual booking revenue by 2030, with several pieces noting the shares moved lower despite those targets.  
+Press also highlights CEO Krishna on post-quantum migration absorbing roughly 2% of enterprise tech spend, plus peer valuation commentary flagging a richer multiple on slower sales growth.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-10T22:14:17.420055+00:00
+Since the 18:28 run, follow-on Quantum Day headlines repeat the roughly $30bn quantum revenue ambition and cite shares down about 3% on the day despite that target, with Wedbush and third-party bullish quantum pieces amid a broader quantum sell-off.  
+No new SEC filing bodies appear beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-11T11:44:30.200659+00:00
+Since the 22:14 run, follow-on headlines repeat the roughly $30bn quantum ambition, CEO Krishna’s Y2K-style encryption analogy, and Susquehanna’s Neutral quantum-roadmap rating amid a reported ~3% share decline.  
+Trefis and other third-party pieces contrast the target with past Watson ambitions and flag post-quantum cybersecurity themes; none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-11T18:35:06.800558+00:00
+Since the 11:44 run, headlines extend Quantum Day read-through: BofA and Oppenheimer flag quantum upside, Jefferies questions emphasis versus AI, and Citi reportedly lifts its target to $345 amid a cited ~14% monthly share rise.  
+Press repeats roughly $30bn quantum revenue potential and about $5bn annual bookings by 2030; none add filing-backed fundamentals beyond event commentary already in the library.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

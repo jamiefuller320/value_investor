@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 43 · Updated 2026-12-09T19:01:15.363559+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T19:08:38.877548+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly confirms the buy screen via accumulate overlay, but unresolved FCF basis gap and empty quarterly_income still cap conviction.
+Rationale: Research partly confirms the buy screen; filing and screen TTM FCF align at £35M, but the company-adj FCF gap and empty quarterly_income still limit conviction.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -215,3 +215,33 @@ Sources refreshed again 9 Dec 07:00; `quarterly_income` is still empty in the fi
 Quant screen eased to **buy** (deteriorating trend) with **neutral** timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
 The 19:00 UTC news batch has **no articles** since the 07:00 run—no new RNS or headlines.  
 Sources refreshed 9 Dec 19:00; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-10T08:08:34.798601+00:00
+No material change since the 9 Dec refresh: **buy** screen (deteriorating trend), neutral timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 10 Dec news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 10 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-10T11:12:13.333394+00:00
+No material change since the 10 Dec 08:08 UTC refresh: **buy** screen (deteriorating trend), neutral timing; three-way FCF gap unchanged (filing £35M / screen TTM £38.7M / company-adj $22.3M).  
+The 11:11 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 10 Dec 11:11; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-10T19:01:49.423921+00:00
+Quant screen remains **buy** with **stable** trend and **neutral** timing (was deteriorating at the 11:12 UTC run).
+Filing and screen TTM FCF both show **£35M** (screen TTM was £38.7M); company-adj **$22.3M** and FCF definition divergence are unchanged.
+The 19:01 UTC news batch has **no articles**; sources refreshed 10 Dec; `quarterly_income` is still empty in the financials extract.
+
+### 2026-12-10T22:44:34.843079+00:00
+No material change since the 10 Dec 19:01 UTC refresh: **buy** screen, **stable** trend, **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and FCF definition divergence unchanged.  
+The 22:43 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 10 Dec 22:43; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-11T12:14:31.396931+00:00
+No material change since the 10 Dec 22:44 UTC refresh: **buy** screen, **stable** trend, **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and FCF definition divergence unchanged.  
+The 11 Dec 12:14 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 11 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-11T19:08:38.877548+00:00
+No material change since the 11 Dec 12:14 UTC refresh: **buy** screen, **stable** trend, **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and FCF definition divergence unchanged.  
+The 11 Dec 19:08 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 11 Dec 19:08; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

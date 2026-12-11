@@ -28,6 +28,14 @@ HUNTER_AUTO_MERGE_ALLOWED_FILES = frozenset(
         "src/value_investor/research/filings.py",
         "tests/test_research_filings.py",
         "docs/data/engineering_tasks.json",
+        # Required when a human asks to record a CI fix on the PR branch.
+        "docs/data/pr_fix_occasions.json",
+        # Skip-ci shadow import fills manifest names. A hunter PR cannot clear
+        # test (2) without updating that committed-store assertion.
+        "tests/test_memo_shadow_comparison.py",
+        # A scope-list change has to be allowed on the hunter PR that needs it.
+        "src/value_investor/hunter_auto_merge.py",
+        "tests/test_hunter_auto_merge.py",
     }
 )
 HUNTER_MAX_NEW_URLS = 3

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T07:35:25.650094+00:00",
+  "generated_at": "2026-12-10T07:57:20.372526+00:00",
   "market_id": "euro_depth",
   "observe_only": true,
   "tracks": {
@@ -8,7 +8,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "rules",
-      "generated_at": "2026-12-08T07:34:44.627006+00:00",
+      "generated_at": "2026-12-10T07:56:14.047531+00:00",
       "observe_only": true,
       "open_count": 33,
       "closed_count": 1,
@@ -108,7 +108,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "ai_judgment",
-      "generated_at": "2026-12-08T07:34:50.789010+00:00",
+      "generated_at": "2026-12-10T07:56:19.304608+00:00",
       "observe_only": true,
       "open_count": 33,
       "closed_count": 1,
@@ -208,7 +208,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "momentum_grace",
-      "generated_at": "2026-12-08T07:35:11.709258+00:00",
+      "generated_at": "2026-12-10T07:56:54.901886+00:00",
       "observe_only": true,
       "open_count": 34,
       "closed_count": 0,
@@ -288,7 +288,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "graduated_allocation",
-      "generated_at": "2026-12-08T07:35:17.800893+00:00",
+      "generated_at": "2026-12-10T07:57:00.191809+00:00",
       "observe_only": true,
       "open_count": 33,
       "closed_count": 1,
@@ -388,7 +388,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "technical",
-      "generated_at": "2026-12-08T07:34:38.580144+00:00",
+      "generated_at": "2026-12-10T07:56:08.847349+00:00",
       "observe_only": true,
       "open_count": 0,
       "closed_count": 0,
@@ -468,24 +468,25 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-08T07:35:24.220639+00:00",
+      "generated_at": "2026-12-10T07:57:05.539627+00:00",
       "observe_only": true,
-      "open_count": 56,
-      "closed_count": 3,
+      "open_count": 55,
+      "closed_count": 4,
       "by_exit_kind": {
         "grace": {
           "count": 0,
           "verdicts": {}
         },
         "screen_rotation": {
-          "count": 3,
+          "count": 4,
           "verdicts": {
             "good_exit": 2,
-            "early_exit": 1
+            "early_exit": 1,
+            "neutral": 1
           },
-          "avg_peak_since_exit_pct": 0.0702,
-          "avg_trough_since_exit_pct": -0.0477,
-          "avg_final_return_since_exit_pct": 0.0329
+          "avg_peak_since_exit_pct": 0.1009,
+          "avg_trough_since_exit_pct": -0.0407,
+          "avg_final_return_since_exit_pct": 0.073
         },
         "stop": {
           "count": 0,
@@ -506,33 +507,35 @@
           "verdicts": {}
         },
         "screen_rotation_closed": {
-          "count": 3,
+          "count": 4,
           "verdicts": {
             "good_exit": 2,
-            "early_exit": 1
+            "early_exit": 1,
+            "neutral": 1
           },
-          "avg_peak_since_exit_pct": 0.0702,
-          "avg_trough_since_exit_pct": -0.0477,
-          "avg_final_return_since_exit_pct": 0.0329
+          "avg_peak_since_exit_pct": 0.1009,
+          "avg_trough_since_exit_pct": -0.0407,
+          "avg_final_return_since_exit_pct": 0.073
         }
       },
       "first_episode": {
-        "open_count": 40,
-        "closed_count": 3,
+        "open_count": 39,
+        "closed_count": 4,
         "by_exit_kind": {
           "grace": {
             "count": 0,
             "verdicts": {}
           },
           "screen_rotation": {
-            "count": 3,
+            "count": 4,
             "verdicts": {
               "good_exit": 2,
-              "early_exit": 1
+              "early_exit": 1,
+              "neutral": 1
             },
-            "avg_peak_since_exit_pct": 0.0702,
-            "avg_trough_since_exit_pct": -0.0477,
-            "avg_final_return_since_exit_pct": 0.0329
+            "avg_peak_since_exit_pct": 0.1009,
+            "avg_trough_since_exit_pct": -0.0407,
+            "avg_final_return_since_exit_pct": 0.073
           },
           "stop": {
             "count": 0,
@@ -553,18 +556,19 @@
             "verdicts": {}
           },
           "screen_rotation_closed": {
-            "count": 3,
+            "count": 4,
             "verdicts": {
               "good_exit": 2,
-              "early_exit": 1
+              "early_exit": 1,
+              "neutral": 1
             },
-            "avg_peak_since_exit_pct": 0.0702,
-            "avg_trough_since_exit_pct": -0.0477,
-            "avg_final_return_since_exit_pct": 0.0329
+            "avg_peak_since_exit_pct": 0.1009,
+            "avg_trough_since_exit_pct": -0.0407,
+            "avg_final_return_since_exit_pct": 0.073
           }
         }
       },
-      "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 3 closed exit(s) so far; wait for a thicker cohort.",
+      "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 4 closed exit(s) so far; wait for a thicker cohort.",
       "ingested_this_pass": 0,
       "checkpoints_added_this_pass": 0
     },
@@ -572,7 +576,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "buy_tier_level_dca",
-      "generated_at": "2026-12-08T07:34:56.932981+00:00",
+      "generated_at": "2026-12-10T07:56:24.562198+00:00",
       "observe_only": true,
       "open_count": 55,
       "closed_count": 0,
@@ -652,7 +656,7 @@
       "schema_version": 2,
       "market_id": "euro_depth",
       "track_id": "still_in_buy_set",
-      "generated_at": "2026-12-08T07:35:04.577660+00:00",
+      "generated_at": "2026-12-10T07:56:41.922552+00:00",
       "observe_only": true,
       "open_count": 13,
       "closed_count": 0,

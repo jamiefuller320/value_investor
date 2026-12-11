@@ -133,6 +133,22 @@ def test_validate_hunter_diff_scope_rejects_extra_files():
     assert "unexpected changed files" in reason
 
 
+def test_validate_hunter_diff_scope_allows_ci_fix_files():
+    ok, reason = validate_hunter_diff_scope(
+        [
+            "src/value_investor/research/filings.py",
+            "tests/test_research_filings.py",
+            "docs/data/engineering_tasks.json",
+            "docs/data/pr_fix_occasions.json",
+            "tests/test_memo_shadow_comparison.py",
+            "src/value_investor/hunter_auto_merge.py",
+            "tests/test_hunter_auto_merge.py",
+        ]
+    )
+    assert ok
+    assert reason == "scope ok"
+
+
 def test_analyze_hunter_pr_diff_detects_skip(tmp_path: Path):
     repo = tmp_path / "repo"
     repo.mkdir()

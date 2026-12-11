@@ -3,9 +3,9 @@
   "last_run": {
     "schema_version": 1,
     "trigger": "post_run_review_email",
-    "evaluated_at": "2026-12-09T13:27:07.740012+00:00",
+    "evaluated_at": "2026-12-10T13:08:45.814074+00:00",
     "review_source": "output/post_run_review.md",
-    "fingerprint": "819e8ad2704eef0f57da",
+    "fingerprint": "dfbc9d20ec9108211de9",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -16,22 +16,31 @@
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 5,
+      "open_count": 3,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
       "candidate_count": 5,
       "truncated_count": 0,
-      "post_run_plan_beyond_cap": []
+      "post_run_plan_beyond_cap": [
+        "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+      ]
     },
     "plan_alignment": {
-      "unlinked_plan_titles": [],
-      "terminal_only_titles": []
+      "unlinked_plan_titles": [
+        "Backfill bodies for buy-tier filing_coverage rows with `indexed_without_body` > 0 (IAG.L 21, JSG.L 7, RKT.L 7, BGEO.L 3) via Investegate/LSE direct URLs—not news redirects—",
+        "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+        "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+      ],
+      "terminal_only_titles": [
+        "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+        "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+      ]
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
     "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 5,
+      "open_count": 3,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
@@ -1067,6 +1076,52 @@
       "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
       "queue_after": {
         "open_count": 5,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-12-10T13:08:45.814074+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "dfbc9d20ec9108211de9",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": true,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 3,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 5,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": [
+          "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+        ]
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Backfill bodies for buy-tier filing_coverage rows with `indexed_without_body` > 0 (IAG.L 21, JSG.L 7, RKT.L 7, BGEO.L 3) via Investegate/LSE direct URLs—not news redirects—",
+          "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+          "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+        ],
+        "terminal_only_titles": [
+          "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+          "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)"
+        ]
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 3,
         "pr_open_count": 0
       },
       "tasks_added_estimate": 0,

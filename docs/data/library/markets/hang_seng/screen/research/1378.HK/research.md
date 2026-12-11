@@ -1,6 +1,6 @@
 # China Hongqiao Group Limited (1378.HK) — Research memo
 
-_Version 50 · Updated 2026-12-09T17:51:37.767096+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-11T17:51:56.392761+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~RMB39.0bn OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures and an empty news batch.
+Rationale: Filing-aligned ~RMB39.0bn OCF and proposed HK165c dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures in this refresh.
 RiskTags: cyclical, leverage, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -249,4 +249,34 @@ Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unv
 ### 2026-12-09T17:51:37.767096+00:00
 Sources refreshed 9 Dec 2026 (~17:50 UTC); filing-aligned FY2025 metrics unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
 News batch since the 06:05 UTC memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-10T07:12:38.996390+00:00
+Sources refreshed 10 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+Since the 9 Dec memo: one false-positive news hit (TradingView options chain); no Hongqiao-relevant items and no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-10T09:58:54.778282+00:00
+Sources refreshed 10 Dec 2026 (~09:58 UTC); filing-aligned FY2025 metrics unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filing bodies).  
+News batch since the 07:12 UTC memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-10T17:51:13.553618+00:00
+Sources refreshed 10 Dec 2026 (~17:50 UTC); filing-aligned FY2025 metrics unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+News batch since the ~09:58 UTC memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-10T21:36:03.889480+00:00
+Sources refreshed 10 Dec 2026 (~21:35 UTC); filing-aligned FY2025 metrics unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+News batch since the ~17:50 UTC memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-11T11:07:31.438773+00:00
+Sources refreshed 11 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filings).  
+News batch since the 10 Dec evening memo is empty; no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-11T17:51:56.392761+00:00
+Sources refreshed 11 Dec 2026 (~17:51 UTC); filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filing bodies).  
+Afternoon news batch since the morning memo is empty; no new HKEX results or trading updates in sources.  
 Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.

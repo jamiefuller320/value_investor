@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-09T12:00:01.849984+00:00
+Track: `buy_tier_level` · updated 2026-12-11T14:18:06.660448+00:00
 
 ## Portfolio loser feedback
 
@@ -13,10 +13,15 @@ Track: `buy_tier_level` · updated 2026-12-09T12:00:01.849984+00:00
 
 ## Holding reviews
 
-### G13.SI — weakening / watch_review (-5.4%)
+### G13.SI — weakening / watch_review (-6.4%)
 - research verdict caution
 - conviction 31% below intact floor
 - still buy
+- cheapness family still passes
+
+### J36.SI — weakening / watch_review (-2.8%)
+- research verdict caution
+- still strong_buy
 - cheapness family still passes
 
 ### Y92.SI — intact / hold_tolerate (-2.7%)
@@ -25,11 +30,6 @@ Track: `buy_tier_level` · updated 2026-12-09T12:00:01.849984+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 74%
-
-### J36.SI — weakening / watch_review (+0.3%)
-- research verdict caution
-- still strong_buy
-- cheapness family still passes
 
 ### BS6.SI — weakening / watch_review (+1.0%)
 - research verdict caution

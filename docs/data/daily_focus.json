@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-10",
+  "local_date": "2026-12-11",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-10T04:13:06.590729Z",
+  "generated_at": "2026-12-11T06:40:25.952421Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -146,7 +146,7 @@
   ],
   "status_report": {
     "schema_version": 1,
-    "local_date": "2026-12-10",
+    "local_date": "2026-12-11",
     "ops_overall": "warn",
     "ops_findings": [
       {
@@ -205,19 +205,19 @@
       },
       {
         "severity": "warn",
-        "title": "Strategy book observe failed",
+        "title": "Two-lot retention beats full exit in replay",
+        "auto_fixable": false,
+        "category": "paper"
+      },
+      {
+        "severity": "warn",
+        "title": "SEC filed FCF diverges from Yahoo basis on US buy-tier",
         "auto_fixable": false,
         "category": "research"
       },
       {
         "severity": "warn",
-        "title": "Strategy book memo-free shadow stale",
-        "auto_fixable": false,
-        "category": "research"
-      },
-      {
-        "severity": "warn",
-        "title": "Strategy book memo-ranking shadow stale",
+        "title": "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier",
         "auto_fixable": false,
         "category": "research"
       }
@@ -236,24 +236,39 @@
     },
     "engineering_open": [
       {
+        "id": "eng-20261210-01",
+        "status": "parked",
+        "title": "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)"
+      },
+      {
+        "id": "eng-20261210-03",
+        "status": "pr_open",
+        "title": "healthcare: Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samp"
+      },
+      {
+        "id": "eng-20261210-04",
+        "status": "pr_open",
+        "title": "Sync `operating_cashflow` (and related cash-flow fields) from Yahoo into `CompanyMetrics` when `financials_annual.json` already has values"
+      },
+      {
+        "id": "eng-20261210-05",
+        "status": "open",
+        "title": "Close `wired_missing_committed_verdicts` (2) and index the committed ticker in `committed_not_indexed_sample` (BNZL.L)"
+      },
+      {
         "id": "eng-20261209-01",
         "status": "parked",
         "title": "Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned"
       },
       {
-        "id": "eng-20261210-02",
+        "id": "eng-20261210-06",
         "status": "open",
-        "title": "Hunt fetchable IR source for parked tsx60 leftover CP.TO"
-      },
-      {
-        "id": "eng-20261210-01",
-        "status": "parked",
         "title": "Hunt fetchable IR source for parked hang_seng leftover 0001.HK"
       }
     ],
-    "queue_health_headline": "Agent lane active.",
+    "queue_health_headline": "2 open task(s) blocked by file clash or policy — parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)",
     "post_run_clearance": {
-      "evaluated_at": "2026-12-09T13:27:07.740012+00:00",
+      "evaluated_at": "2026-12-10T13:08:45.814074+00:00",
       "trigger": "post_run_review_email",
       "applied": true,
       "should_dispatch_engineering": true
@@ -262,12 +277,12 @@
       "met_count": 0,
       "unmet_count": 39,
       "met": [],
-      "generated_at": "2026-12-10T04:12:15.393923+00:00"
+      "generated_at": "2026-12-11T06:39:50.470012+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-10T04:09:27.309245+00:00",
+      "generated_at": "2026-12-11T06:36:51.715089+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -290,12 +305,12 @@
       {
         "id": "eng",
         "label": "Eng queue",
-        "value": "parked:eng-20261209-01, open:eng-20261210-02, parked:eng-20261210-01"
+        "value": "parked:eng-20261210-01, pr_open:eng-20261210-03, pr_open:eng-20261210-04"
       },
       {
         "id": "post_run",
         "label": "Post-run clearance",
-        "value": "2026-12-09T13:27:07.740012+00:00 trigger=post_run_review_email applied=True"
+        "value": "2026-12-10T13:08:45.814074+00:00 trigger=post_run_review_email applied=True"
       },
       {
         "id": "defer",
@@ -445,15 +460,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-11-29T14:17:46.822354+00:00",
-          "days_in_stage": 11,
-          "stage_duration": "11 days in stage",
+          "days_in_stage": 12,
+          "stage_duration": "12 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -489,8 +504,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-11-29T14:17:46.822354+00:00",
-        "days_in_stage": 11,
-        "stage_duration": "11 days in stage",
+        "days_in_stage": 12,
+        "stage_duration": "12 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -568,15 +583,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-27T10:46:58.731148+00:00",
-          "days_in_stage": 44,
-          "stage_duration": "44 days in stage",
+          "days_in_stage": 45,
+          "stage_duration": "45 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -612,8 +627,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-27T10:46:58.731148+00:00",
-        "days_in_stage": 44,
-        "stage_duration": "44 days in stage",
+        "days_in_stage": 45,
+        "stage_duration": "45 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -691,15 +706,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-06T21:33:21.615298+00:00",
-          "days_in_stage": 65,
-          "stage_duration": "65 days in stage",
+          "days_in_stage": 66,
+          "stage_duration": "66 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -735,8 +750,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-06T21:33:21.615298+00:00",
-        "days_in_stage": 65,
-        "stage_duration": "65 days in stage",
+        "days_in_stage": 66,
+        "stage_duration": "66 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -814,7 +829,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 2 attention-parked eng tasks",
@@ -842,13 +857,13 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "2 attention-parked eng tasks",
-          "updated_at": "2026-12-10T04:12:34.822679+00:00",
+          "updated_at": "2026-12-11T06:40:18.818650+00:00",
           "fingerprint": "3428b128ad94c368",
           "bullets": [
             "Parked tasks: 2 (attention ~2)",
-            "Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00",
             "Traffic pause active: False",
-            "eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK",
+            "eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
             "eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned"
           ],
           "source_keys": [
@@ -872,13 +887,13 @@
       "closed": false,
       "review_detail": {
         "headline": "2 attention-parked eng tasks",
-        "updated_at": "2026-12-10T04:12:34.822679+00:00",
+        "updated_at": "2026-12-11T06:40:18.818650+00:00",
         "fingerprint": "3428b128ad94c368",
         "bullets": [
           "Parked tasks: 2 (attention ~2)",
-          "Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00",
           "Traffic pause active: False",
-          "eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK",
+          "eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
           "eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned"
         ],
         "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
@@ -912,7 +927,7 @@
         "id": "rec-5aaff7b4bfc7",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00; Traffic pause active: False; eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00; Traffic pause active: False; eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -921,7 +936,7 @@
             "finding_fingerprint": "3428b128ad94c368"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-5aaff7b4bfc7` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00; Traffic pause active: False; eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK\nReview detail:\n- Parked tasks: 2 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00\n- Traffic pause active: False\n- eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK\n- eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-5aaff7b4bfc7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-5aaff7b4bfc7` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00; Traffic pause active: False; eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)\nReview detail:\n- Parked tasks: 2 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00\n- Traffic pause active: False\n- eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)\n- eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-5aaff7b4bfc7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1003,7 +1018,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1031,7 +1046,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-10T04:12:15.364943+00:00",
+          "updated_at": "2026-12-11T06:39:50.435361+00:00",
           "fingerprint": "653b9f9ca8ea3ac7",
           "bullets": [
             "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1060,7 +1075,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-10T04:12:15.364943+00:00",
+        "updated_at": "2026-12-11T06:39:50.435361+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1205,7 +1220,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Admitted shard epoch-0 watch · 22",
@@ -1233,12 +1248,12 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Admitted shard epoch-0 watch · 22",
-          "updated_at": "2026-12-10T03:47:19.691015+00:00",
+          "updated_at": "2026-12-11T05:47:26.425833+00:00",
           "fingerprint": "dab51f8108b1ddf9",
           "bullets": [
             "euro_depth: phase=3 ai=False knob=False holdings=35",
             "aex: phase=0 ai=False knob=False holdings=9",
-            "aim: phase=0 ai=False knob=False holdings=16",
+            "aim: phase=0 ai=False knob=False holdings=17",
             "atx: phase=0 ai=False knob=False holdings=4",
             "bel20: phase=0 ai=False knob=False holdings=1",
             "cac40: phase=1 ai=False knob=False holdings=13",
@@ -1263,12 +1278,12 @@
       "closed": false,
       "review_detail": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-10T03:47:19.691015+00:00",
+        "updated_at": "2026-12-11T05:47:26.425833+00:00",
         "fingerprint": "dab51f8108b1ddf9",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=35",
           "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=16",
+          "aim: phase=0 ai=False knob=False holdings=17",
           "atx: phase=0 ai=False knob=False holdings=4",
           "bel20: phase=0 ai=False knob=False holdings=1",
           "cac40: phase=1 ai=False knob=False holdings=13",
@@ -1306,7 +1321,7 @@
         "id": "rec-e635cb512d15",
         "task_id": "human:sunday-shard-epoch0-watch",
         "summary": "Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=16; atx: phase=0 ai=False knob=False holdings=4",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=17; atx: phase=0 ai=False knob=False holdings=4",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1315,7 +1330,7 @@
             "finding_fingerprint": "dab51f8108b1ddf9"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e635cb512d15` (human task `sunday-shard-epoch0-watch`):\nTitle: Watch shard epoch-0 and near-miss before forking AI\nSummary: Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=16; atx: phase=0 ai=False knob=False holdings=4\nReview detail:\n- euro_depth: phase=3 ai=False knob=False holdings=35\n- aex: phase=0 ai=False knob=False holdings=9\n- aim: phase=0 ai=False knob=False holdings=16\n- atx: phase=0 ai=False knob=False holdings=4\n- bel20: phase=0 ai=False knob=False holdings=1\n- cac40: phase=1 ai=False knob=False holdings=13\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e635cb512d15` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-e635cb512d15` (human task `sunday-shard-epoch0-watch`):\nTitle: Watch shard epoch-0 and near-miss before forking AI\nSummary: Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=17; atx: phase=0 ai=False knob=False holdings=4\nReview detail:\n- euro_depth: phase=3 ai=False knob=False holdings=35\n- aex: phase=0 ai=False knob=False holdings=9\n- aim: phase=0 ai=False knob=False holdings=17\n- atx: phase=0 ai=False knob=False holdings=4\n- bel20: phase=0 ai=False knob=False holdings=1\n- cac40: phase=1 ai=False knob=False holdings=13\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e635cb512d15` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 15,
         "options": [
           {
@@ -1397,7 +1412,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1425,7 +1440,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Ingest deviations · 3 open",
-          "updated_at": "2026-12-10T02:39:40.936379+00:00",
+          "updated_at": "2026-12-10T10:51:07.468350+00:00",
           "fingerprint": "b5d51361b433b28b",
           "bullets": [
             "Open deviations: 3",
@@ -1451,7 +1466,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-10T02:39:40.936379+00:00",
+        "updated_at": "2026-12-10T10:51:07.468350+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -1561,10 +1576,10 @@
       "close_payload": {
         "task_id": "monthly-pr-fix-common-issues",
         "decision": "ack_observe",
-        "finding_fingerprint": "e2862064d64e9c0b"
+        "finding_fingerprint": "daf84cdeddf46380"
       },
       "href": "#automation/human",
-      "recommendation_id": "rec-e180367f4303",
+      "recommendation_id": "rec-d92f7d2c9075",
       "status": {
         "state": "ready",
         "label": "Proposed",
@@ -1581,7 +1596,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: PR fix common issues",
@@ -1609,10 +1624,10 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "PR fix common issues",
-          "updated_at": "2026-12-09T19:25:09.112363+00:00",
-          "fingerprint": "e2862064d64e9c0b",
+          "updated_at": "2026-12-10T08:15:26.697917+00:00",
+          "fingerprint": "daf84cdeddf46380",
           "bullets": [
-            "Occasions logged: 457",
+            "Occasions logged: 463",
             "validate failed: 12",
             "PR mergeable=CONFLICTING against main: 7",
             "validate check failed: 7",
@@ -1638,10 +1653,10 @@
       "closed": false,
       "review_detail": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-09T19:25:09.112363+00:00",
-        "fingerprint": "e2862064d64e9c0b",
+        "updated_at": "2026-12-10T08:15:26.697917+00:00",
+        "fingerprint": "daf84cdeddf46380",
         "bullets": [
-          "Occasions logged: 457",
+          "Occasions logged: 463",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -1677,19 +1692,19 @@
         "observe_only": true
       },
       "recommendation": {
-        "id": "rec-e180367f4303",
+        "id": "rec-d92f7d2c9075",
         "task_id": "human:monthly-pr-fix-common-issues",
         "summary": "Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 457; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 463; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
             "task_id": "monthly-pr-fix-common-issues",
             "decision": "ack_observe",
-            "finding_fingerprint": "e2862064d64e9c0b"
+            "finding_fingerprint": "daf84cdeddf46380"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e180367f4303` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 457; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 457\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e180367f4303` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-d92f7d2c9075` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 463; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 463\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d92f7d2c9075` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 17,
         "options": [
           {
@@ -1700,7 +1715,7 @@
               "payload": {
                 "task_id": "monthly-pr-fix-common-issues",
                 "decision": "ack_observe",
-                "finding_fingerprint": "e2862064d64e9c0b"
+                "finding_fingerprint": "daf84cdeddf46380"
               }
             }
           },
@@ -1712,7 +1727,7 @@
               "payload": {
                 "task_id": "monthly-pr-fix-common-issues",
                 "decision": "defer",
-                "finding_fingerprint": "e2862064d64e9c0b"
+                "finding_fingerprint": "daf84cdeddf46380"
               }
             }
           },
@@ -1771,7 +1786,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Deferred ideas review",
@@ -1959,7 +1974,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 21 open",
@@ -2147,7 +2162,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 12 open",
@@ -2335,7 +2350,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2505,7 +2520,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2675,7 +2690,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2845,7 +2860,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3015,7 +3030,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3185,7 +3200,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3355,7 +3370,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3525,7 +3540,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3695,7 +3710,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3865,7 +3880,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4035,7 +4050,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4205,7 +4220,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4375,7 +4390,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4545,7 +4560,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4715,7 +4730,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4885,7 +4900,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5055,7 +5070,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5225,7 +5240,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5395,7 +5410,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5565,7 +5580,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5735,7 +5750,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -5905,7 +5920,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6075,7 +6090,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6245,7 +6260,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6415,7 +6430,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6585,7 +6600,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6755,7 +6770,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -6925,7 +6940,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7095,7 +7110,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7265,7 +7280,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7435,7 +7450,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7605,7 +7620,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7775,7 +7790,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -7945,7 +7960,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8115,7 +8130,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8285,7 +8300,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8455,7 +8470,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -8625,7 +8640,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Ingest review needs authorisation",
@@ -8761,7 +8776,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -8898,7 +8913,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -9032,7 +9047,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-10T04:13:06.590729Z",
+        "updated_at": "2026-12-11T06:40:25.952421Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -9228,7 +9243,7 @@
       "id": "rec-5aaff7b4bfc7",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00; Traffic pause active: False; eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00; Traffic pause active: False; eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -9237,7 +9252,7 @@
           "finding_fingerprint": "3428b128ad94c368"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-5aaff7b4bfc7` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00; Traffic pause active: False; eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK\nReview detail:\n- Parked tasks: 2 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-12-10T04:12:34.822679+00:00\n- Traffic pause active: False\n- eng-20261210-01: Hunt fetchable IR source for parked hang_seng leftover 0001.HK\n- eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-5aaff7b4bfc7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-5aaff7b4bfc7` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 2 attention-parked eng tasks detail: Parked tasks: 2 (attention ~2); Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00; Traffic pause active: False; eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)\nReview detail:\n- Parked tasks: 2 (attention ~2)\n- Queue-clearing pause active: False — evaluated 2026-12-11T06:40:18.818650+00:00\n- Traffic pause active: False\n- eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)\n- eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-5aaff7b4bfc7` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -9360,7 +9375,7 @@
       "id": "rec-e635cb512d15",
       "task_id": "human:sunday-shard-epoch0-watch",
       "summary": "Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=16; atx: phase=0 ai=False knob=False holdings=4",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=17; atx: phase=0 ai=False knob=False holdings=4",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -9369,7 +9384,7 @@
           "finding_fingerprint": "dab51f8108b1ddf9"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e635cb512d15` (human task `sunday-shard-epoch0-watch`):\nTitle: Watch shard epoch-0 and near-miss before forking AI\nSummary: Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=16; atx: phase=0 ai=False knob=False holdings=4\nReview detail:\n- euro_depth: phase=3 ai=False knob=False holdings=35\n- aex: phase=0 ai=False knob=False holdings=9\n- aim: phase=0 ai=False knob=False holdings=16\n- atx: phase=0 ai=False knob=False holdings=4\n- bel20: phase=0 ai=False knob=False holdings=1\n- cac40: phase=1 ai=False knob=False holdings=13\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e635cb512d15` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-e635cb512d15` (human task `sunday-shard-epoch0-watch`):\nTitle: Watch shard epoch-0 and near-miss before forking AI\nSummary: Review new analysis on “Watch shard epoch-0 and near-miss before forking AI”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Admitted shard epoch-0 watch · 22 detail: euro_depth: phase=3 ai=False knob=False holdings=35; aex: phase=0 ai=False knob=False holdings=9; aim: phase=0 ai=False knob=False holdings=17; atx: phase=0 ai=False knob=False holdings=4\nReview detail:\n- euro_depth: phase=3 ai=False knob=False holdings=35\n- aex: phase=0 ai=False knob=False holdings=9\n- aim: phase=0 ai=False knob=False holdings=17\n- atx: phase=0 ai=False knob=False holdings=4\n- bel20: phase=0 ai=False knob=False holdings=1\n- cac40: phase=1 ai=False knob=False holdings=13\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e635cb512d15` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 15,
       "options": [
         {
@@ -9477,19 +9492,19 @@
       ]
     },
     {
-      "id": "rec-e180367f4303",
+      "id": "rec-d92f7d2c9075",
       "task_id": "human:monthly-pr-fix-common-issues",
       "summary": "Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 457; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 463; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
           "task_id": "monthly-pr-fix-common-issues",
           "decision": "ack_observe",
-          "finding_fingerprint": "e2862064d64e9c0b"
+          "finding_fingerprint": "daf84cdeddf46380"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e180367f4303` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 457; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 457\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-e180367f4303` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-d92f7d2c9075` (human task `monthly-pr-fix-common-issues`):\nTitle: Review common PR check / merge fix-request reasons\nSummary: Review new analysis on “Review common PR check / merge fix-request reasons”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: PR fix common issues detail: Occasions logged: 463; validate failed: 12; PR mergeable=CONFLICTING against main: 7; validate check failed: 7\nReview detail:\n- Occasions logged: 463\n- validate failed: 12\n- PR mergeable=CONFLICTING against main: 7\n- validate check failed: 7\n- merge_conflict:dirty: 6\n- PR mergeable=CONFLICTING / mergeStateStatus=DIRTY against main: 5\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d92f7d2c9075` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 17,
       "options": [
         {
@@ -9500,7 +9515,7 @@
             "payload": {
               "task_id": "monthly-pr-fix-common-issues",
               "decision": "ack_observe",
-              "finding_fingerprint": "e2862064d64e9c0b"
+              "finding_fingerprint": "daf84cdeddf46380"
             }
           }
         },
@@ -9512,7 +9527,7 @@
             "payload": {
               "task_id": "monthly-pr-fix-common-issues",
               "decision": "defer",
-              "finding_fingerprint": "e2862064d64e9c0b"
+              "finding_fingerprint": "daf84cdeddf46380"
             }
           }
         },
@@ -12122,7 +12137,7 @@
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-10T04:13:06.590729Z",
+    "synced_at": "2026-12-11T06:40:25.952421Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {

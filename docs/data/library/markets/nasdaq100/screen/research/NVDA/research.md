@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 22 · Updated 2026-12-09T19:11:19.440436+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-11T18:50:29.000451+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.50
-Rationale: Filed ~$97B FCF fits the buy screen, but the absent Oct-quarter 10-Q body and sustained regulatory, governance and accounting overhang still weaken the case versus the signal.
+Confidence: 0.55
+Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q control weaknesses and afternoon Fed–AI, neocloud and Congress backlash press still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -106,3 +106,33 @@ Whether the 10-Q met the 5:30 p.m. ET deadline is unknown in this pack; accounti
 No material change in this pull: since 18:43 the batch is only Yahoo options-quote pages, not company or regulatory news.
 The 19:11 EDGAR pack is unchanged—still no Oct-quarter 10-Q body; filed OCF/FCF remain ~$103B/~$97B on the existing set.
 10-Q deadline outcome and earlier regulatory, governance and accounting press themes are unchanged versus the 18:43 refresh.
+
+### 2026-12-10T07:54:35.560058+00:00
+Nvidia filed its delayed Oct-25 quarter 10-Q on 9 Dec; the 07:54 EDGAR pack now includes the body, with material control weaknesses, ineffective disclosure controls, and SEC, DOJ and Commerce Megaspeed-related probes.
+The filing discloses multiple securities lawsuits, ongoing board investigations, and reasonably possible material fines on a Taiwan export-compliance review; press also notes Huang’s $1 salary and ARK trimming NVDA.
+Nine-month operating cash flow in the filing is $122.7B; regulatory, governance, accounting and litigation overhang persists versus the strong buy screen signal.
+
+### 2026-12-10T10:53:41.360969+00:00
+Post-07:54 news is options-quote pages, third-party valuation commentary and unrelated sector headlines—not new company or regulatory disclosures.  
+No further SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q already in the pack; nine-month operating cash flow remains $122.7B on the filing.  
+Regulatory, governance, accounting and litigation overhang from the 10-Q is unchanged versus the prior refresh.
+
+### 2026-12-10T18:42:31.569820+00:00
+10 Dec coverage adds a broad risk-off session with NVDA weaker, hawkish Fed and CPI context, and press recapping the filed 10-Q’s control weaknesses and Huang’s $1 salary.  
+Headlines flag Huang’s scheduled classified House Intelligence hearing and AI-financing stress elsewhere; the 18:42 EDGAR pack adds no filing bodies beyond the 9 Dec 10-Q.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-10T22:28:17.648910+00:00
+Post-18:42 press cites a sharper NVDA slide (~5%), hawkish Fed and financing worries, and更多 headlines tying weakness to the filed 10-Q’s possible fines and export-control risks.  
+Coverage adds Huang’s House Intelligence export-control statement and press that Nvidia will retain chip ownership to curb smuggling; the EDGAR pack is unchanged beyond the 9 Dec 10-Q.  
+Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 18:42 refresh.
+
+### 2026-12-11T11:59:18.252609+00:00
+11 Dec coverage extends risk-off trading, with press that NVDA neared recent lows amid hawkish Fed reaction and AI financing or data-centre build-out worries.  
+The batch is largely market commentary, options pages and third-party valuation pieces—not new company or regulatory disclosures; the 11:59 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q.  
+Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, governance, accounting and litigation overhang is unchanged versus the 10 Dec refresh.
+
+### 2026-12-11T18:50:29.000451+00:00
+Since 11:59, Friday headlines add Fed-tightening and AI sell-off colour, neocloud revenue-exposure commentary and Huang–Congress backlash panels; afternoon press also cites a chip-sector rebound attempt.  
+No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains ~$122.7B on that filing.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.

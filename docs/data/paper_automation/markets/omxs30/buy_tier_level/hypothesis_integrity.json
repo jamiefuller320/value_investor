@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-09T12:00:03.816196+00:00",
-  "as_of": "2026-12-09T12:00:03.647368+00:00",
+  "updated_at": "2026-12-11T14:18:08.811109+00:00",
+  "as_of": "2026-12-11T14:18:08.664918+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,56 +16,95 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 11,
-  "underwater_count": 2,
+  "holding_count": 9,
+  "underwater_count": 1,
   "thesis_status_counts": {
-    "intact": 10,
+    "intact": 8,
     "weakening": 1,
     "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 11,
-    "loser_count": 2,
-    "loser_share": 0.1818,
-    "loser_nav_share": 0.1773,
+    "holding_count": 9,
+    "loser_count": 1,
+    "loser_share": 0.1111,
+    "loser_nav_share": 0.1111,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
-    "intact_loser_count": 2,
+    "intact_loser_count": 1,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
       "quality": 0.0,
-      "dividend": 0.5,
+      "dividend": 0.0,
       "garp": 0.0,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
       "cheapness": 0.0,
       "quality": 0.0,
-      "dividend": 0.1111,
-      "garp": 0.3333,
+      "dividend": 0.125,
+      "garp": 0.25,
       "risk": 0.0
     },
-    "selection_feedback_flags": [
-      "dividend fails more often among losers (50% vs 11%)"
-    ],
+    "selection_feedback_flags": [],
     "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
     {
-      "ticker": "SKF-B.ST",
-      "name": "AB SKF (publ)",
+      "ticker": "BOL.ST",
+      "name": "Boliden AB (publ)",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0656,
-      "mark": 259.4,
-      "avg_cost": 277.6212,
+      "unrealized_pct": -0.0659,
+      "mark": 471.8,
+      "avg_cost": 505.088,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.7058,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 71%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 71%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "SKF-B.ST",
+      "name": "AB SKF (publ)",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0377,
+      "mark": 264.5,
+      "avg_cost": 274.8713,
       "signal": "strong_buy",
       "timing_signal": "neutral",
       "conviction_score": 0.8961,
@@ -80,7 +119,6 @@
       "failed_families": [],
       "research_verdict": "accumulate",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
@@ -102,11 +140,11 @@
       "name": "Sandvik AB (publ)",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
-      "underwater": true,
+      "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0501,
-      "mark": 343.7,
-      "avg_cost": 361.8452,
+      "unrealized_pct": -0.0313,
+      "mark": 348.4,
+      "avg_cost": 359.6711,
       "signal": "buy",
       "timing_signal": "neutral",
       "conviction_score": 0.5315,
@@ -122,7 +160,6 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still buy",
         "research accumulate",
         "cheapness family still passes",
@@ -135,46 +172,6 @@
         "cheapness family still passes",
         "data_quality 1.00",
         "conviction 53%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BOL.ST",
-      "name": "Boliden AB (publ)",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0286,
-      "mark": 497.5,
-      "avg_cost": 512.1711,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.6991,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 70%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 70%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -186,9 +183,9 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.018,
-      "mark": 44.65,
-      "avg_cost": 45.47,
+      "unrealized_pct": -0.0149,
+      "mark": 44.63,
+      "avg_cost": 45.3054,
       "signal": "buy",
       "timing_signal": "neutral",
       "conviction_score": 0.5329,
@@ -219,58 +216,18 @@
       "broken_reasons": []
     },
     {
-      "ticker": "TEL2-B.ST",
-      "name": "Tele2 AB (publ)",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0058,
-      "mark": 162.75,
-      "avg_cost": 161.8146,
-      "signal": "strong_buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.7927,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 79%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 79%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
       "ticker": "HM-B.ST",
       "name": "H & M Hennes & Mauritz AB (publ)",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.009,
-      "mark": 179.7,
-      "avg_cost": 178.1,
+      "unrealized_pct": -0.0085,
+      "mark": 176.15,
+      "avg_cost": 177.6524,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.631,
+      "conviction_score": 0.6377,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -286,14 +243,95 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 63%"
+        "conviction 64%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 63%"
+        "conviction 64%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "TEL2-B.ST",
+      "name": "Tele2 AB (publ)",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0096,
+      "mark": 163.8,
+      "avg_cost": 162.2366,
+      "signal": "strong_buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.7975,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 80%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 80%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "ESSITY-B.ST",
+      "name": "Essity AB (publ)",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0692,
+      "mark": 292.7,
+      "avg_cost": 273.7644,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.5981,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 60%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 60%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -305,9 +343,9 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.089,
-      "mark": 108.1,
-      "avg_cost": 99.2624,
+      "unrealized_pct": 0.0697,
+      "mark": 107.75,
+      "avg_cost": 100.7339,
       "signal": "buy",
       "timing_signal": "neutral",
       "conviction_score": 0.5945,
@@ -346,9 +384,9 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0953,
-      "mark": 346.1,
-      "avg_cost": 315.9751,
+      "unrealized_pct": 0.0886,
+      "mark": 348.7,
+      "avg_cost": 320.3216,
       "signal": "strong_buy",
       "timing_signal": "neutral",
       "conviction_score": 0.8019,
@@ -375,128 +413,6 @@
         "cheapness family still passes",
         "data_quality 1.00",
         "conviction 80%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "SKA-B.ST",
-      "name": "Skanska AB (publ)",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.096,
-      "mark": 322.0,
-      "avg_cost": 293.8,
-      "signal": "strong_buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.8346,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 83%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 83%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ESSITY-B.ST",
-      "name": "Essity AB (publ)",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.1032,
-      "mark": 296.7,
-      "avg_cost": 268.9445,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.5867,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 59%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 59%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ASSA-B.ST",
-      "name": "ASSA ABLOY AB (publ)",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.1158,
-      "mark": 410.5,
-      "avg_cost": 367.9042,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.4077,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 41%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 41%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []

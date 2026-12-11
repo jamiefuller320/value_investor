@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 5 · Updated 2026-11-19T18:03:31.954756+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:23:42.535587+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Screen buy persists on headline cheapness, but 19 Nov news is sentiment and peer pieces only; negative TTM FCF and uncured governance, liquidity and concentration risks still weaken blind sizing.
+Rationale: Afternoon headlines amplify Megaspeed indictment and Nvidia deal-blocking claims; deeply negative TTM FCF and absent controls evidence still weaken blind reliance on the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -33,3 +33,18 @@ No new filing evidence on controls, liquidity or cash conversion.
 19 Nov news adds peer value-comparison pieces, storage-sector momentum lists and AI-hardware sentiment (including SMCI trading higher); Dell–Nvidia linkage commentary flags sector volatility.  
 No new SMCI disclosure on controls, liquidity or cash conversion.  
 Screen snapshot unchanged: deeply negative TTM FCF; Q1 FY2027 operating cash use (~$434m) already in sources.
+
+### 2026-12-10T22:57:29.121232+00:00
+8 Dec coverage includes SMCI’s statement on a US DOJ superseding indictment and Megaspeed deal-blocking; Nvidia export-policy headlines add sector noise.  
+9–10 Dec mixes cheap-on-earnings commentary with a Fed-linked AI-server sell-off; no new filing on controls or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).
+
+### 2026-12-11T12:27:46.748320+00:00
+10–11 Dec news has management reiterating $72–82bn FY revenue outlook and AI demand beyond 2027 (Barclays commentary).  
+Fresh Megaspeed/export-diversion Reuters coverage keeps partner-ecosystem regulatory headlines active; an AI-services uptime guarantee is product marketing only.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn); no new filings on controls or cash conversion.
+
+### 2026-12-11T19:23:42.535587+00:00
+Afternoon batch adds co-founder/Megaspeed indictment coverage, congressional Nvidia deal-blocking references, and Taiwan export-probe headlines alongside AI-sector sell-off pieces.  
+Commentary cites SMCI down ~14–22% and Jensen Huang system-ownership remarks; no new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn per quarterly TTM).

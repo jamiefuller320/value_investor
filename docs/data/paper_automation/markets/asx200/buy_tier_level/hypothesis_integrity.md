@@ -1,61 +1,63 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-09T23:45:00.300517+00:00
+Track: `buy_tier_level` · updated 2026-12-11T00:48:09.432424+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 30 (20% count, 18% NAV)
+- Losers: **6** / 26 (23% count, 23% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
 
-### AAI.AX — weakening / watch_review (-19.9%)
+### AAI.AX — weakening / watch_review (-15.3%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
 
-### PMV.AX — intact / hold_tolerate (-10.3%)
+### PMV.AX — intact / hold_tolerate (-11.1%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 65%
+- conviction 67%
 
-### WHC.AX — weakening / watch_review (-7.9%)
+### WHC.AX — weakening / watch_review (-8.4%)
 - research verdict neutral
 - conviction 26% below intact floor
 - still buy
 - cheapness family still passes
 
-### A2M.AX — weakening / watch_review (-6.6%)
+### A2M.AX — weakening / watch_review (-8.0%)
 - research verdict caution
 - still buy
 - cheapness family still passes
 
-### HVN.AX — intact / hold_tolerate (-6.0%)
+### HVN.AX — intact / hold_tolerate (-7.6%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 54%
+- conviction 55%
 
-### TUA.AX — weakening / watch_review (-5.8%)
-- research verdict caution
-- conviction 31% below intact floor
-- still buy
-- cheapness family still passes
-
-### JBH.AX — intact / hold_tolerate (-4.8%)
+### ZIM.AX — intact / hold_tolerate (-6.4%)
+- price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 48%
+- conviction 52%
 
-### FMG.AX — intact / hold_tolerate (-3.5%)
+### JBH.AX — intact / hold_tolerate (-4.9%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 0.95
+- conviction 51%
+
+### FMG.AX — intact / hold_tolerate (-4.9%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -64,115 +66,86 @@ Track: `buy_tier_level` · updated 2026-12-09T23:45:00.300517+00:00
 
 ### PLS.AX — weakening / watch_review (-3.5%)
 - research verdict caution
-- conviction 30% below intact floor
 - still buy
 - cheapness family still passes
 
-### RRL.AX — intact / hold_tolerate (-1.6%)
+### RRL.AX — intact / hold_tolerate (-3.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 82%
+- conviction 81%
 
-### ARB.AX — weakening / watch_review (-1.5%)
-- research verdict caution
-- still buy
-- cheapness family still passes
-
-### ZIM.AX — intact / hold_tolerate (-0.7%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.95
-- conviction 52%
-
-### GGP.AX — intact / hold_tolerate (+0.1%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.95
-- conviction 47%
-
-### EBO.AX — weakening / watch_review (+0.2%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### CQR.AX — intact / hold_tolerate (+0.2%)
+### CQR.AX — intact / hold_tolerate (-0.7%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.90
 - conviction 79%
 
+### TUA.AX — weakening / watch_review (-0.3%)
+- research verdict caution
+- conviction 34% below intact floor
+- still buy
+- cheapness family still passes
+
+### RDX.AX — weakening / watch_review (+0.0%)
+- research verdict caution
+- conviction 28% below intact floor
+- still buy
+- cheapness family still passes
+
+### EBO.AX — weakening / watch_review (+1.2%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
 ### CLW.AX — weakening / watch_review (+3.1%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### WGX.AX — intact / hold_tolerate (+3.7%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.95
-- conviction 41%
-
-### PXA.AX — weakening / watch_review (+3.7%)
-- conviction 32% below intact floor
-- still buy
-- research accumulate
-
-### NWS.AX — weakening / watch_review (+4.5%)
+### WDS.AX — weakening / watch_review (+4.1%)
 - research verdict caution
 - still buy
 - cheapness family still passes
 
-### WDS.AX — weakening / watch_review (+5.2%)
-- research verdict caution
-- still buy
-- cheapness family still passes
-
-### WAF.AX — intact / hold_tolerate (+6.5%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.95
-- conviction 57%
-
-### YAL.AX — weakening / watch_review (+7.2%)
-- research verdict caution
-- conviction 20% below intact floor
-- still buy
-- cheapness family still passes
-
-### PRN.AX — intact / hold_tolerate (+7.5%)
+### PRN.AX — intact / hold_tolerate (+4.3%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
 - conviction 38%
 
-### ANN.AX — intact / hold_tolerate (+8.2%)
+### ANN.AX — intact / hold_tolerate (+4.9%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 68%
+- conviction 69%
 
-### NEM.AX — intact / hold_tolerate (+8.5%)
+### NWS.AX — weakening / watch_review (+5.0%)
+- research verdict caution
+- still buy
+- cheapness family still passes
+
+### PXA.AX — weakening / watch_review (+6.8%)
+- conviction 32% below intact floor
+- still buy
+- research accumulate
+
+### NEM.AX — intact / hold_tolerate (+7.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 63%
+- conviction 64%
 
-### CDA.AX — intact / hold_tolerate (+9.0%)
+### YAL.AX — weakening / watch_review (+8.1%)
+- research verdict caution
+- conviction 19% below intact floor
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 0.95
-- conviction 58%
 
 ### BWP.AX — intact / hold_tolerate (+9.7%)
 - still buy
@@ -181,22 +154,22 @@ Track: `buy_tier_level` · updated 2026-12-09T23:45:00.300517+00:00
 - data_quality 0.90
 - conviction 58%
 
-### BPT.AX — weakening / watch_review (+9.8%)
-- research verdict caution
-- conviction 33% below intact floor
-- still buy
-- cheapness family still passes
-
-### RMD.AX — intact / hold_tolerate (+15.5%)
+### RMD.AX — intact / hold_tolerate (+10.8%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 52%
 
-### CYL.AX — intact / hold_tolerate (+31.8%)
+### BPT.AX — weakening / watch_review (+14.4%)
+- research verdict caution
+- conviction 33% below intact floor
+- still buy
+- cheapness family still passes
+
+### CYL.AX — intact / hold_tolerate (+30.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 48%
+- conviction 47%

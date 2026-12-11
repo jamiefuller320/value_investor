@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 43 · Updated 2026-12-09T18:10:01.071397+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T18:13:54.114463+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Empty 9 Dec 18:09 news batch; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
+Rationale: UBS Buy upgrade cites IET order upside; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -213,5 +213,35 @@ No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earning
 
 ### 2026-12-09T18:10:01.071397+00:00
 No articles in the 9 Dec 18:09 UTC news batch since the 06:10 structured refresh.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-10T07:27:50.069829+00:00
+10 Dec batch adds only a generic Stock Traders Daily price-dynamics headline (9 Dec)—not a filing update.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-10T10:18:18.293823+00:00
+No articles in the 10 Dec 10:17 UTC news batch since the 07:27 structured refresh.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-10T18:09:02.547652+00:00
+10 Dec evening batch adds only a generic Business Insider stock-price/data headline—not a filing update.  
+Strong-buy screen unchanged; screening snapshot still shows Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-10T21:54:19.627954+00:00
+No articles in the 10 Dec 21:53 UTC news batch since the 18:09 structured refresh.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-11T11:26:25.225351+00:00
+11 Dec batch adds only a generic Yahoo Dec-2027 call-option quote headline—not a filing update.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-11T18:13:54.114463+00:00
+Afternoon 11 Dec batch adds a UBS Buy upgrade on industrial/energy-technology order potential, plus sector-underperformance and $64 price-target headlines—not filing updates.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.

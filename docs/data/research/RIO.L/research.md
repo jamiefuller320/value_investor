@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 14 · Updated 2026-12-09T18:52:07.359028+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-11T18:58:49.066627+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Buy screen persists (six weeks, stable); Kennecott/silver-stream press supports the copper pivot but statutory 0.73× FCF dividend cover, quality fails and secondary class-action noise still cap conviction.
+Rationale: Research is neutral on buy: empty afternoon batch adds no RNS; seven-week stable buy screen but ~0.73× statutory FCF dividend cover and screen quality gaps still cap conviction.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -70,3 +70,33 @@ Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earni
 Afternoon batch adds Franco-Nevada silver-stream commentary and repeats Kennecott Apex capex; secondary press also cites Australian class actions and weak FCF dividend cover—no RNS.  
 Buy screen now six weeks at signal with a stable trend.  
 Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-10T08:00:34.594901+00:00
+No articles or RNS in the batch since the 9 Dec afternoon verdict run.  
+Buy screen unchanged: six weeks at signal, stable trend (screening snapshot).  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-10T11:01:15.583368+00:00
+No articles or RNS in this batch since the 10 Dec morning verdict run.  
+Buy screen unchanged: six weeks at signal, stable trend (screening snapshot).  
+Filing view unchanged: statutory 0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-10T18:52:43.872565+00:00
+Afternoon batch adds secondary analyst takes on the $2.75bn Franco-Nevada Kennecott silver stream (Citi silver assumptions; Deutsche Bank year-end cash target)—no RNS.  
+Buy screen now seven weeks at signal, stable trend (screening snapshot).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-10T22:36:53.220350+00:00
+No articles or RNS in the batch since the 10 Dec afternoon verdict run.  
+Buy screen unchanged: seven weeks at signal, stable trend (screening snapshot).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-11T12:07:11.236297+00:00
+No articles or RNS in the batch since the 10 Dec evening verdict run (`news_batch_20261211_120517.json` is empty).  
+Buy screen unchanged: seven weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-11T18:58:49.066627+00:00
+No articles or RNS in `news_batch_20261211_185632.json` since the 11 Dec midday verdict run.  
+Buy screen unchanged: seven weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.

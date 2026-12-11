@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 52 · Updated 2026-12-09T18:22:43.149195+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-11T18:26:56.704068+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Screen cheapness and yield endure, but Q1 miss, CMRG and cyclical risks still temper strong buy; the 9 Dec afternoon batch adds no articles—no new disclosure.
+Rationale: Screen cheapness and yield support value, but Q1 miss, stalled CMRG overhang and cyclical risks temper strong buy; the latest incremental batch has no new articles or disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -258,3 +258,33 @@ No material change; no new indexed filing bodies in the pack.
 No new articles in the 9 Dec 18:21 UTC incremental news batch since the 06:22 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
 No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-10T07:38:07.746916+00:00
+Two third-party pieces since the 9 Dec evening batch: Simply Wall St on a US$3bn Panda bond debut; Kalkine on the FY26 modern slavery statement—no indexed company filing bodies in the pack.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative.  
+No material change.
+
+### 2026-12-10T10:31:51.728072+00:00
+No new articles in the 10 Dec 10:30 UTC incremental news batch since the 07:38 refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change.
+
+### 2026-12-10T18:21:28.436665+00:00
+No new articles in the 10 Dec 18:19 UTC incremental news batch since the 10:31 refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change.
+
+### 2026-12-10T22:05:31.443643+00:00
+No new articles in the 10 Dec 22:04 UTC incremental news batch since the 18:21 refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-11T11:36:28.629610+00:00
+One Kalkine piece since the 10 Dec 22:05 UTC refresh frames stalled China Mineral Resources Group talks versus iron ore volumes—no company-specific disclosure in the pack.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative.  
+No material change; no new indexed filing bodies in the pack.
+
+### 2026-12-11T18:26:56.704068+00:00
+No new articles in the 11 Dec 18:25 UTC incremental news batch since the morning refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and the US$1.5bn note issue remain the active narrative from the pack.  
+No material change.

@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 2 · Updated 2026-12-09T18:54:13.838307+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T19:00:28.632924+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.60
-Rationale: FY26 OCF/FCF in the 10-K match the screen, but no quality families pass and NAND cyclicality, Flash Ventures/Kioxia reliance, and same-day sell-off commentary weaken the strong-buy signal.
+Confidence: 0.58
+Rationale: FY26 cash flows still match the screen, but zero quality families pass and 11 Dec Bernstein peak plus reported weakness outweigh bullish commentary—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -18,3 +18,33 @@ RiskTags: cyclical, competitive, governance, other
 Screening snapshot refresh raised `data_quality_score` to 1.0; FY26 OCF/FCF are unchanged at $11.67B / $11.49B in sources.
 Since the 16:46 verdict, the news batch adds only buyback speculation (Micron analogues)—no company filing or guidance.
 Earlier 9 Dec commentary already highlighted NAND cyclicality warnings and a sharp sell-off after memory-sector notes.
+
+### 2026-12-10T08:01:44.589696+00:00
+Financial refresh on 10 Dec leaves FY26 OCF/FCF at $11.67B / $11.49B; still zero passing quality families on the screen snapshot.
+News since the 9 Dec verdict adds CEO/CFO commentary on data-centre mix and inference NAND demand, plus mixed sell-side notes (Goldman lead rank vs Bernstein memory-peak warnings)—no new company filing or guidance.
+NAND cyclicality debate is unchanged: constructive demand narrative versus sector pullback commentary.
+
+### 2026-12-10T11:02:57.738045+00:00
+11:02 source refresh leaves FY26 OCF/FCF unchanged at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 08:01 verdict, news adds reported YMTC NAND factory expansion (competitive supply) and Benzinga coverage of Thursday share weakness—no company filing or guidance.  
+Constructive inference-demand commentary in prior batches is unchanged; cyclical downside risk is not resolved in the files.
+
+### 2026-12-10T18:54:07.434089+00:00
+18:53 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 11:02 verdict, news adds UBS excluding Sandisk among memory picks, SemiAnalysis/NAND-peak timing, and further YMTC supply coverage with reported share weakness—no company filing or guidance.  
+Constructive low-capex bull points in prior batches are unchanged; cyclical downside is not resolved in the files.
+
+### 2026-12-10T22:38:01.626707+00:00
+22:37 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 18:54 verdict, news adds further reported share weakness (memory-trade giveback, hawkish Fed and AI financing fears) and peer valuation reassessment—no SNDK filing or guidance.  
+Reported Western Digital customer long-term supply commentary through 2031 is mildly constructive but does not resolve cyclical or quality gaps in the files.
+
+### 2026-12-11T12:08:24.203925+00:00
+12:08 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 22:38 verdict, news adds reported CEO caution on consumer demand, YMTC fab supply with share weakness, UBS omitting SNDK among memory picks, and Qualcomm-linked demand-reduction commentary—no SNDK filing or guidance.  
+Cyclical and competitive risks are unchanged and unresolved in the files.
+
+### 2026-12-11T19:00:28.632924+00:00
+19:00 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 12:08 verdict, news adds reported weekly share weakness and Bernstein memory-peak warnings, offset by Seeking Alpha bull commentary and UBS SLC supply-tightening points—no SNDK filing or guidance.  
+Cyclical downside and competitive supply debates remain unresolved in the files.

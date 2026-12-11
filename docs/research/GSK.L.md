@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 12 · Updated 2026-12-09T10:59:50.736982+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-10T09:12:39.221425+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Thin news mostly recaps BoA caution and Jideytro review commentary; persistent 26-week buy and resolved FCF support the screen, while earnings-basis gaps still temper conviction.
+Rationale: Empty news leaves prior BoA caution and earnings-basis gaps; a persistent 27-week buy with resolved FCF supports the screen, though conviction stays tempered.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -68,3 +68,8 @@ Buy screen remains persistent (25 weeks) with FCF bridge resolved; Q3 vaccine we
 Since 6 December, headlines are mostly commentary on Jideytro regulatory review and whether the share price lines up with earnings—not new company filings or guidance.
 Pieces revisit the early-December BoA underperform downgrade and ISA “hold?” questions; oncology/vaccine pipeline themes are unchanged from the prior week.
 Buy screen stays persistent (26 weeks) with FCF bridge resolved; statutory/adjusted earnings divergence and Q3 vaccine weakness are unchanged in supplied sources.
+
+### 2026-12-10T09:12:39.221425+00:00
+No new headlines in the 10 December news batch since the 9 December structured update; prior BoA, Jideytro review and valuation commentary themes stand.
+The buy screen is persistent at 27 weeks with the FCF bridge still resolved in the latest screening snapshot.
+No material change to company guidance, leverage, litigation, or Q3 vaccine / earnings-basis warnings in supplied sources.

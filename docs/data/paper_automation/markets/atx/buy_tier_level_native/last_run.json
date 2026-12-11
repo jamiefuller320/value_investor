@@ -1,15 +1,31 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-08T07:34:23.252072+00:00",
+    "local_time": "2026-12-10T07:55:31.353915+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-08T08:00:00+00:00",
-    "settle_at": "2026-12-08T09:15:00+00:00",
+    "market_open_at": "2026-12-10T08:00:00+00:00",
+    "settle_at": "2026-12-10T09:15:00+00:00",
     "can_act": false,
     "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "07040c82-c515-4f8e-b378-0111d8180600",
+      "fund_id": "491a3640-b3a1-4908-9e17-5c07f25ec1a2",
+      "acted_at": "2026-12-10T07:55:31.353915+00:00",
+      "ticker": "VOE.VI",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.306541,
+      "price": 33.74,
+      "gross": 10.34,
+      "cost": 0.0,
+      "net_cash": -10.35,
+      "note": "Automated buy",
+      "name": "Voestalpine AG"
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +39,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1024.23,
-    "cash": 10.52,
+    "nav": 1029.63,
+    "cash": 0.17,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,35 +52,35 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 256.06,
+    "target_sleeve_value": 257.41,
     "targets": [
-      {
-        "ticker": "STR.VI",
-        "name": "Strabag SE",
-        "signal": "strong_buy",
-        "conviction_score": 0.75,
-        "price": 111.0
-      },
-      {
-        "ticker": "OMV.VI",
-        "name": "OMV Aktiengesellschaft",
-        "signal": "strong_buy",
-        "conviction_score": 0.6882,
-        "price": 70.25
-      },
       {
         "ticker": "VOE.VI",
         "name": "Voestalpine AG",
         "signal": "buy",
-        "conviction_score": 0.5383,
-        "price": 33.76
+        "conviction_score": 0.5568000000000001,
+        "price": 33.74
       },
       {
         "ticker": "ANDR.VI",
         "name": "Andritz AG",
         "signal": "buy",
-        "conviction_score": 0.51,
-        "price": 84.3
+        "conviction_score": 0.542,
+        "price": 84.6
+      },
+      {
+        "ticker": "OMV.VI",
+        "name": "OMV Aktiengesellschaft",
+        "signal": "strong_buy",
+        "conviction_score": 0.540175,
+        "price": 70.25
+      },
+      {
+        "ticker": "STR.VI",
+        "name": "Strabag SE",
+        "signal": "buy",
+        "conviction_score": 0.46249999999999997,
+        "price": 113.0
       }
     ],
     "anticipated_exits": [],
@@ -74,32 +90,12 @@
     "anticipated_holds": [
       {
         "action": "hold",
-        "ticker": "STR.VI",
-        "name": "Strabag SE",
-        "reason": "Already near equal-weight target",
-        "value": 258.05,
-        "target_value": 256.06,
-        "conviction_score": 0.75,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "OMV.VI",
-        "name": "OMV Aktiengesellschaft",
-        "reason": "Already near equal-weight target",
-        "value": 255.92,
-        "target_value": 256.06,
-        "conviction_score": 0.6882,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "hold",
         "ticker": "VOE.VI",
         "name": "Voestalpine AG",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 247.21,
-        "target_value": 256.06,
-        "conviction_score": 0.5383,
+        "reason": "Already near equal-weight target",
+        "value": 257.41,
+        "target_value": 257.41,
+        "conviction_score": 0.5568000000000001,
         "signal": "buy"
       },
       {
@@ -107,15 +103,25 @@
         "ticker": "ANDR.VI",
         "name": "Andritz AG",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 252.53,
-        "target_value": 256.06,
-        "conviction_score": 0.51,
+        "value": 253.43,
+        "target_value": 257.41,
+        "conviction_score": 0.542,
         "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "OMV.VI",
+        "name": "OMV Aktiengesellschaft",
+        "reason": "Already near equal-weight target",
+        "value": 255.92,
+        "target_value": 257.41,
+        "conviction_score": 0.540175,
+        "signal": "strong_buy"
       }
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 4 near-target holding(s)."
+    "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 3 near-target holding(s)."
   },
   "alerts": [
     {
@@ -124,7 +130,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 111.0,
+      "mark": 113.0,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -146,7 +152,7 @@
       "source": "paper",
       "severity": "info",
       "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 33.76,
+      "mark": 33.74,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "accumulate"
@@ -157,7 +163,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 84.3,
+      "mark": 84.6,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -178,7 +184,7 @@
       "id": "491a3640-b3a1-4908-9e17-5c07f25ec1a2",
       "created_at": "2026-10-02T19:58:57.222029+00:00"
     },
-    "cash": 10.52,
+    "cash": 0.17,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -206,8 +212,8 @@
       },
       "VOE.VI": {
         "ticker": "VOE.VI",
-        "shares": 7.32258,
-        "avg_cost": 36.9792,
+        "shares": 7.629121,
+        "avg_cost": 36.849,
         "name": "Voestalpine AG",
         "sector": "Basic Materials",
         "currency": "EUR",
@@ -974,6 +980,21 @@
         "note": "Automated trim",
         "name": "Andritz AG",
         "avg_cost_at_exit": 82.5314
+      },
+      {
+        "id": "07040c82-c515-4f8e-b378-0111d8180600",
+        "fund_id": "491a3640-b3a1-4908-9e17-5c07f25ec1a2",
+        "acted_at": "2026-12-10T07:55:31.353915+00:00",
+        "ticker": "VOE.VI",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.306541,
+        "price": 33.74,
+        "gross": 10.34,
+        "cost": 0.0,
+        "net_cash": -10.35,
+        "note": "Automated buy",
+        "name": "Voestalpine AG"
       }
     ],
     "equity_curve": [
@@ -1960,9 +1981,41 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-09T12:00:02.321778+00:00",
+        "portfolio_value": 1024.23,
+        "cash": 10.52,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-10T07:55:31.353915+00:00",
+        "portfolio_value": 1029.63,
+        "cash": 0.17,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-08T07:34:23.252072+00:00",
+    "last_mark_at": "2026-12-10T07:55:31.353915+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -1970,12 +2023,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (1 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "atx",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-08T07:34:23.258166+00:00",
+    "generated_at": "2026-12-10T07:55:31.357744+00:00",
     "observe_only": true,
     "open_count": 5,
     "closed_count": 0,
@@ -2054,7 +2107,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-08T07:34:23.259242+00:00",
+    "generated_at": "2026-12-10T07:55:31.358600+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2151,7 +2204,7 @@
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -2159,8 +2212,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-08T07:34:23.260834+00:00",
-    "as_of": "2026-12-08T07:34:23.252072+00:00",
+    "updated_at": "2026-12-10T07:55:31.359689+00:00",
+    "as_of": "2026-12-10T07:55:31.353915+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2175,8 +2228,8 @@
     "holding_count": 4,
     "underwater_count": 1,
     "thesis_status_counts": {
-      "intact": 4,
-      "weakening": 0,
+      "intact": 3,
+      "weakening": 1,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -2184,7 +2237,7 @@
       "holding_count": 4,
       "loser_count": 1,
       "loser_share": 0.25,
-      "loser_nav_share": 0.2439,
+      "loser_nav_share": 0.25,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -2219,12 +2272,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0871,
-        "mark": 33.76,
-        "avg_cost": 36.9792,
+        "unrealized_pct": -0.0844,
+        "mark": 33.74,
+        "avg_cost": 36.849,
         "signal": "buy",
         "timing_signal": "accumulate",
-        "conviction_score": 0.5383,
+        "conviction_score": 0.5568,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2242,14 +2295,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 54%"
+          "conviction 56%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 54%"
+          "conviction 56%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -2257,8 +2310,8 @@
       {
         "ticker": "OMV.VI",
         "name": "OMV Aktiengesellschaft",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
         "unrealized_pct": -0.0168,
@@ -2266,7 +2319,7 @@
         "avg_cost": 71.4538,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.6882,
+        "conviction_score": 0.5402,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2277,22 +2330,21 @@
         "failed_families": [
           "quality"
         ],
-        "research_verdict": "accumulate",
+        "research_verdict": "caution",
         "reasons": [
+          "research verdict caution",
           "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 69%"
+          "cheapness family still passes"
         ],
         "intact_reasons": [
           "still strong_buy",
-          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 69%"
+          "conviction 54%"
         ],
-        "weaken_reasons": [],
+        "weaken_reasons": [
+          "research verdict caution"
+        ],
         "broken_reasons": []
       },
       {
@@ -2302,12 +2354,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0214,
-        "mark": 84.3,
+        "unrealized_pct": 0.0251,
+        "mark": 84.6,
         "avg_cost": 82.5314,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.51,
+        "conviction_score": 0.542,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2324,14 +2376,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 51%"
+          "conviction 54%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 51%"
+          "conviction 54%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -2343,12 +2395,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0859,
-        "mark": 111.0,
+        "unrealized_pct": 0.1055,
+        "mark": 113.0,
         "avg_cost": 102.2192,
-        "signal": "strong_buy",
+        "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.75,
+        "conviction_score": 0.4625,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2360,18 +2412,18 @@
         "failed_families": [],
         "research_verdict": "accumulate",
         "reasons": [
-          "still strong_buy",
+          "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 75%"
+          "conviction 46%"
         ],
         "intact_reasons": [
-          "still strong_buy",
+          "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 75%"
+          "conviction 46%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -2384,7 +2436,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-08T07:34:23.262856+00:00",
+    "generated_at": "2026-12-10T07:55:31.361135+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2459,7 +2511,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-08T07:34:23.265980+00:00",
+    "generated_at": "2026-12-10T07:55:31.363308+00:00",
     "open_count": 0,
     "closed_count": 4,
     "scored_count": 2,
@@ -2526,7 +2578,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-08T07:34:23.252072+00:00",
+    "generated_at": "2026-12-10T07:55:31.353915+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2583,7 +2635,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-08T07:34:23.252072+00:00",
+    "generated_at": "2026-12-10T07:55:31.353915+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2591,39 +2643,148 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "VOE.VI",
+        "name": "Voestalpine AG",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Effective screen_signal is buy and still_buyish is true\u2014name remains in the buyish cohort.",
+          "conviction_rank 1 with entry_rank 1 and rank_drop 0\u2014no rank deterioration versus sleeve entry (hold gate < 3).",
+          "research_verdict accumulate and overlay_bound true; fcf_basis_overlay false\u2014research overlay supports entry without FCF basis cap."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 1
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 1
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level_native",
+        "logged_at": "2026-12-10T07:55:31.353915+00:00",
+        "proposal_id": "buy_tier_level_native:VOE.VI:buy:2026-12-10T07:55:31.353915+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null
+      "fallback": null,
+      "llm_card_count": 1
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-08T07:34:23.252072+00:00",
+      "generated_at": "2026-12-10T07:55:31.353915+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2639,7 +2800,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-08T07:34:23.271242+00:00",
+  "generated_at": "2026-12-10T07:55:35.903706+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

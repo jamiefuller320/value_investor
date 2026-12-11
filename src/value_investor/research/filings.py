@@ -1428,6 +1428,13 @@ PARKED_SOURCE_HUNTER_SKIP: dict[str, str] = {
         "Cloudflare-gated (403) with no static statutory PDF hrefs; 10-K/10-Q are already "
         "bodied via sec_edgar."
     ),
+    "CP.TO": (
+        "tsx60 leftover IWB: nine google_news_tsx PR Newswire rows without body — six "
+        "misattributed CP ticker collisions (CJF journalism, unrelated PR); three CPKC "
+        "issuer rows fail live-fetch (newswire.ca 403); investor.cpkcr.com IR is JS-only "
+        "with no static statutory PDF hrefs; SEC 10-K/10-Q are already bodied via "
+        "sec_edgar."
+    ),
     "TRI": (
         "nasdaq100 leftover IWB: eight SEC 6-K cover HTML primaries below the "
         "substantiveness gate; linked EX-99.x exhibits are dividend/notice stubs "

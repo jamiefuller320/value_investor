@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 17 · Updated 2026-12-09T11:41:53.051741+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-09T18:32:03.613538+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.73
-Rationale: No new RNS or news since 8 Dec; research modestly confirms the buy screen on unchanged filing-backed FCF, while EPS-basis divergence and Jersey governance watches persist.
+Confidence: 0.72
+Rationale: 9 Dec Underdog completion adds ~6.7% dilution and clearer US regulatory exposure, but unchanged filing-backed FCF leaves research modestly aligned with the buy screen; EPS-basis and Jersey governance watches persist.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -85,3 +85,8 @@ EPS-basis divergence warnings and Jersey governance watch items persist.
 No new trading statements, accounts, or RNS since the 8 Dec refresh; the post-06:33 news batch is empty.  
 Buy screen unchanged on filing-backed FCF and yield (16 weeks, neutral timing; FCF £486m).  
 EPS-basis divergence warnings and Jersey governance watch items persist.
+
+### 2026-12-09T18:32:03.613538+00:00
+9 Dec RNS: completion of the Underdog acquisition effective today, with issue of 24,097,423 consideration shares (~6.7% of enlarged capital); RNS flags US daily fantasy sports and prediction-markets regulatory risk.
+Press (Kalkine) echoes the completion headline; filing-backed FCF (£486m) and the buy screen are otherwise unchanged.
+Statutory vs adjusted EPS divergence warnings and Jersey governance watch items persist.

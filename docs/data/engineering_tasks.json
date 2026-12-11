@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-10T07:41:19.141293+00:00",
+  "compiled_at": "2026-12-10T13:26:49.911345+00:00",
   "run_at": null,
-  "task_count": 350,
+  "task_count": 354,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -1005,6 +1005,164 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/876",
       "pr_number": 876,
       "merged_at": "2026-09-27T14:10:39.695497+00:00"
+    },
+    {
+      "id": "eng-20261210-01",
+      "area": "ingest",
+      "title": "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+      "summary": "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "PDF",
+          "UK",
+          "RNS",
+          "AEP.L",
+          "ITV.L"
+        ],
+        "plan_index": 2,
+        "narrow_scope_mode": "single",
+        "narrow_scope_reason": "topics=filings,companies_house paths=5",
+        "narrow_parent_title": "Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
+        "narrow_cohesion_bypass": false,
+        "narrow_topics": [
+          "filings",
+          "companies_house"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for PDF",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "tests/test_research_filings.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "parked",
+      "parked_reason": "automation waste reburn — 6 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-12-10T02:40:08.618599+00:00",
+      "parked_policy": "reburn_loop"
+    },
+    {
+      "id": "eng-20261210-02",
+      "area": "scoring",
+      "title": "fcf: Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples) [1",
+      "summary": "First-principle slice 1/2 of: Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples). topics=fcf paths=8",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "FCF"
+        ],
+        "plan_index": 4,
+        "narrow_scope_mode": "split",
+        "narrow_scope_reason": "topics=fcf paths=8",
+        "narrow_parent_title": "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)",
+        "narrow_cohesion_bypass": false,
+        "narrow_split_group_id": "56276b135f8f",
+        "narrow_split_index": 1,
+        "narrow_split_count": 2,
+        "narrow_topics": [
+          "fcf"
+        ]
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/scoring/fcf.py",
+        "src/value_investor/scoring/fcf_basis_overlay.py",
+        "src/value_investor/scoring/fcf_three_way_conviction_overlay.py",
+        "src/value_investor/scoring/screening_export_guard.py",
+        "src/value_investor/scoring/snapshot.py",
+        "src/value_investor/pipeline.py",
+        "tests/test_pipeline.py",
+        "tests/test_summary.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261210-02.md",
+      "branch_name": "cursor/eng-20261210-02-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1569",
+      "pr_number": 1569,
+      "completed_at": "2026-12-10T04:29:14.307860+00:00",
+      "merged_at": "2026-12-10T08:19:57.135177+00:00",
+      "no_diff_count": 0
+    },
+    {
+      "id": "eng-20261210-03",
+      "area": "scoring",
+      "title": "healthcare: Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samp",
+      "summary": "First-principle slice 2/2 of: Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples). topics=healthcare paths=6",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "FCF"
+        ],
+        "plan_index": 4,
+        "narrow_scope_mode": "split",
+        "narrow_scope_reason": "topics=healthcare paths=6",
+        "narrow_parent_title": "Sector override map + conditional overlays (plantation/agriculture peer set; healthcare cap when trailing FCF < 0 and Piotroski ≤ 4 per backlog samples)",
+        "narrow_cohesion_bypass": false,
+        "narrow_split_group_id": "56276b135f8f",
+        "narrow_split_index": 2,
+        "narrow_split_count": 2,
+        "narrow_topics": [
+          "healthcare"
+        ]
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/scoring/healthcare_overlay.py",
+        "src/value_investor/scoring/healthcare_price_erosion_overlay.py",
+        "src/value_investor/scoring/snapshot.py",
+        "src/value_investor/pipeline.py",
+        "tests/test_pipeline.py",
+        "tests/test_summary.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "pr_open",
+      "branch_name": "cursor/eng-20261210-03-1de3",
+      "pr_number": 1573,
+      "no_diff_count": 0,
+      "completed_at": "2026-12-10T15:20:51.869779+00:00"
     },
     {
       "id": "eng-20261209-02",
@@ -2702,6 +2860,54 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1565",
       "pr_number": 1565,
       "merged_at": "2026-12-09T20:14:04.155174+00:00"
+    },
+    {
+      "id": "eng-20261210-04",
+      "area": "ingest",
+      "title": "Sync `operating_cashflow` (and related cash-flow fields) from Yahoo into `CompanyMetrics` when `financials_annual.json` already has values",
+      "summary": "Sync `operating_cashflow` (and related cash-flow fields) from Yahoo into `CompanyMetrics` when `financials_annual.json` already has values (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 97.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [],
+        "plan_index": 3,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Sync `operating_cashflow` (and related cash-flow fields) from Yahoo into `CompanyMetrics` when `financials_annual.json` already has values",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261210-04.md",
+      "branch_name": "cursor/eng-20261210-04-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-10T14:34:06.155394+00:00"
     },
     {
       "id": "eng-20261209-03",
@@ -5365,6 +5571,52 @@
       "parked_policy": "no_diff_cap",
       "cancelled_reason": "backlog clearing: no-diff cap — duplicate CH PDF pipeline park",
       "cancelled_at": "2026-09-19T20:41:16.826860+00:00"
+    },
+    {
+      "id": "eng-20261210-05",
+      "area": "ingest",
+      "title": "Close `wired_missing_committed_verdicts` (2) and index the committed ticker in `committed_not_indexed_sample` (BNZL.L)",
+      "summary": "Close `wired_missing_committed_verdicts` (2) and index the committed ticker in `committed_not_indexed_sample` (BNZL.L) (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 95.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "BNZL.L"
+        ],
+        "plan_index": 5,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Close `wired_missing_committed_verdicts` (2) and index the committed ticker in `committed_not_indexed_sample` (BNZL.L)",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for BNZL.L",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261209-01",
@@ -18333,58 +18585,7 @@
       "merged_at": "2026-10-02T10:55:17.370432+00:00"
     },
     {
-      "id": "eng-20261210-02",
-      "area": "ingest",
-      "title": "Hunt fetchable IR source for parked tsx60 leftover CP.TO",
-      "summary": "Library market tsx60 (S&P/TSX 60) parked CP.TO after ingest avenues were exhausted (unfetchable_iwb). Look at this one ticker only: if a fetchable IR or statutory filing URL exists, add an allowlist entry and a regression test. If nothing fetchable exists, record a PARKED_SOURCE_HUNTER_SKIP reason in tests/test_research_filings.py — do not invent URLs. auto_merge is off; this task is priority=low so it sits at the back of the engineering queue. Revisit when: New 10-K/10-Q (or equivalent statutor",
-      "priority": "low",
-      "priority_score": 12.0,
-      "source": "parked_source_hunter",
-      "evidence": {
-        "market_id": "tsx60",
-        "library_market": "tsx60",
-        "hunter_market_id": "tsx60",
-        "hunter_ticker": "CP.TO",
-        "parked_reason": "unfetchable_iwb",
-        "parked_revisit_when": "New 10-K/10-Q (or equivalent statutory report) is indexed, or an IR allowlist body lands for the leftover rows",
-        "universe": "library",
-        "doc": "docs/ops/library-ingest-escalation.md"
-      },
-      "acceptance_criteria": [
-        "Inspect IR / exchange sources for CP.TO only — do not invent URLs",
-        "If a fetchable statutory/IR body exists, add allowlist + regression test",
-        "If none exists, add PARKED_SOURCE_HUNTER_SKIP with a one-line reason",
-        "No change to live FTSE 350 ingest path, blocked_paths, or paper-fund"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "pr_open",
-      "result_path": "output/engineering_result_eng-20261210-02.md",
-      "branch_name": "cursor/eng-20261210-02-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-10T04:29:14.307860+00:00"
-    },
-    {
-      "id": "eng-20261210-01",
+      "id": "eng-20261210-06",
       "area": "ingest",
       "title": "Hunt fetchable IR source for parked hang_seng leftover 0001.HK",
       "summary": "Library market hang_seng (Hang Seng) parked 0001.HK after ingest avenues were exhausted (unfetchable_iwb). Look at this one ticker only: if a fetchable IR or statutory filing URL exists, add an allowlist entry and a regression test. If nothing fetchable exists, record a PARKED_SOURCE_HUNTER_SKIP reason in tests/test_research_filings.py — do not invent URLs. auto_merge is off; this task is priority=low so it sits at the back of the engineering queue. Revisit when: New 10-K/10-Q (or equivalent sta",
@@ -18428,30 +18629,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
-      "parked_reason": "automation waste reburn — 6 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
-      "parked_policy": "reburn_loop",
-      "parked_at": "2026-12-10T02:40:08.618599+00:00",
-      "reburn_cause": {
-        "cause": "mixed",
-        "clash_prs": [],
-        "clash_run_ids": [],
-        "other_run_ids": [
-          "48439547328",
-          "48429572661",
-          "48419480501",
-          "48415128130"
-        ],
-        "unknown_run_ids": [
-          "48455933489",
-          "48447759404"
-        ],
-        "failure_checks": {
-          "pytest": 4
-        },
-        "failure_count": 6,
-        "at": "2026-12-10T02:40:08.586098+00:00"
-      }
+      "status": "open"
     },
     {
       "id": "eng-20261127-03",
@@ -22973,20 +23151,20 @@
     }
   ],
   "ingest_health": {
-    "snapshot_at": "2026-12-09T21:54:43.404057+00:00",
-    "buy_tier_count": 67,
-    "measured_tickers": 67,
+    "snapshot_at": "2026-12-10T13:26:31.302119+00:00",
+    "buy_tier_count": 77,
+    "measured_tickers": 77,
     "unmeasured_buy_tier": 0,
     "unmeasured_tickers": [],
     "zero_body_buy_tier": 0,
     "zero_body_tickers": [],
-    "indexed_without_body": 10,
-    "filings_with_body": 6909
+    "indexed_without_body": 18,
+    "filings_with_body": 7842
   },
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-10T07:09:01.793600+00:00",
+    "evaluated_at": "2026-12-11T17:37:16.293967+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -23050,7 +23228,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 2,
-    "evaluated_at": "2026-12-10T07:49:45.915463+00:00",
+    "evaluated_at": "2026-12-11T21:20:43.243885+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -23058,29 +23236,12 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "queue_block_notify": {
-    "last_fingerprint": "traffic_pause|project traffic pause (automation_waste) — automation waste hold; clear reburn / parked tasks before new PR generation",
-    "last_sent_at": "2026-12-10T02:51:14.289103+00:00",
-    "cooldown_hours": 12.0
-  },
-  "ingest_health_before": {
-    "snapshot_at": "2026-12-09T20:13:39.843585+00:00",
-    "buy_tier_count": 67,
-    "measured_tickers": 67,
-    "unmeasured_buy_tier": 0,
-    "unmeasured_tickers": [],
-    "zero_body_buy_tier": 0,
-    "zero_body_tickers": [],
-    "indexed_without_body": 10,
-    "filings_with_body": 6909
-  },
-  "reprioritized_at": "2026-12-09T21:54:43.404464+00:00",
-  "reprioritized_after_task": "eng-20261209-02",
   "micro_compile_source": "parked_source_hunter",
-  "library_market_id": "tsx60",
-  "hunter_ticker": "CP.TO",
-  "source_gap_closure_run_id": "igc-20261129-01",
-  "source_trial_id": "igc-20261129-01",
-  "source_chain_root_id": "igc-20261129-01",
-  "workflow_failure_compiled": true
+  "library_market_id": "hang_seng",
+  "hunter_ticker": "0001.HK",
+  "queue_block_notify": {
+    "last_fingerprint": "parallel_cap|parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)",
+    "last_sent_at": "2026-12-11T16:22:33.898567+00:00",
+    "cooldown_hours": 12.0
+  }
 }
