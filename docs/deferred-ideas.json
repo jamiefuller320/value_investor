@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T21:55:19+00:00",
+  "updated_at": "2026-12-11T21:26:08+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18804,6 +18804,21 @@
       "added_at": "2026-12-09T21:38:47+00:00",
       "updated_at": "2026-12-09T21:55:19+00:00",
       "status_note": "Fixed on PR #1567: a candidate needs name evidence (EPIC or name tokens) and the top hit must score > 0; map audit corrected 5 numbers and marked 11 foreign issuers none."
+    },
+    {
+      "id": "N293",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Restore Companies House numbers a dashboard commit reverted",
+      "summary": "Commit 4d84e97 audited companies_house_numbers.json and corrected 16 bindings. A later dashboard data commit restored the old numbers for ABF.L, ATYM.L, BGEO.L, BME.L, CAPD.L, GCP.L, GFTU.L, LRE.L, N91.L, NEW.L, POLN.L, PPH.L and PTEC.L. PR 1574 restores only SN.L, KGF.L and RHIM.L because those are what test_committed_map_corrections_hold checks.",
+      "revisit_when": "Next edit to docs/data/companies_house_numbers.json, or the next Companies House map audit",
+      "tags": [
+        "companies-house",
+        "data-quality"
+      ],
+      "status": "open",
+      "source": "https://github.com/jamiefuller320/value_investor/pull/1574",
+      "added_at": "2026-12-11T21:26:08+00:00"
     }
   ],
   "fragments": [
