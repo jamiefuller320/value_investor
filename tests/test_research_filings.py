@@ -6842,6 +6842,8 @@ def test_refresh_uk_filing_listings_merges_kgf_half_year_and_reconciles_orphan_b
 
 def test_classify_rns_headline_annual_interim_and_trading_update():
     assert classify_rns_headline("ME Group Full Year Results") == "annual"
+    assert classify_rns_headline("Annual Financial Report") == "annual"
+    assert classify_rns_headline("Half-year Financial Report") == "interim"
     assert classify_rns_headline("H1 FY27 Results") == "interim"
     assert classify_rns_headline("Half-year Results for the six months ended 30 June") == "interim"
     assert classify_rns_headline("ITV plc Q1 Trading Update") == "trading_update"
@@ -13673,6 +13675,20 @@ def test_parked_source_hunter_cne_l_ftse_smallcap_has_fetchable_ir():
     assert all("capricornenergy.com" in url for url in urls)
     assert any("capricorn_ar25_final.pdf" in url for url in urls)
     _first_fetchable_allowlist_body(urls)
+
+
+def test_fetch_filings_ir_allowlist_ftse350_bnzl_l_builtins(tmp_path: Path):
+    """eng-20261210-05: BNZL.L buy-tier no_key_bodies — bunzl.com / FCA NSM statutory annual pack."""
+    allowlist_path = tmp_path / "ir.json"
+    allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
+
+    rows = fetch_filings_ir_allowlist("BNZL.L", path=allowlist_path)
+    assert len(rows) == 2
+    assert all(row["source"] == "ir_allowlist" for row in rows)
+    assert all(row["period"] == "annual" for row in rows)
+    urls = [row["url"] for row in rows]
+    assert any("financial-statements-2025.pdf" in url for url in urls)
+    assert any("213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml" in url for url in urls)
 
 
 def test_fetch_filings_ir_allowlist_ftse_smallcap_lsl_l_builtins(tmp_path: Path):

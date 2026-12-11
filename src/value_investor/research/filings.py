@@ -178,6 +178,12 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.henryboot.co.uk/media/fv0nuosu/32326-henry-boot-ar2024-web.pdf",
         "https://www.henryboot.co.uk/media/tqvbhcvt/interim-results-25_main.pdf",
     ],
+    # eng-20261210-05: ftse350 BNZL.L buy-tier no_key_bodies — Investegate listing is buyback/TVR
+    # noise with zero annual rows; bunzl.com statutory pack + FCA NSM annual report fetch.
+    "BNZL.L": [
+        "https://www.bunzl.com/media/lm2jwlft/financial-statements-2025.pdf",
+        "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml",
+    ],
     # eng-20261106-01: ftse350 BARC.L intensive pin had 0 refetch (empty IR allowlist); home.barclays statutory PDFs.
     "BARC.L": [
         "https://home.barclays/content/dam/home-barclays/documents/investor-relations/reports-and-events/annual-reports/2025/Barclays-PLC-Annual-Report-2025.pdf",
@@ -1728,6 +1734,7 @@ _ANNUAL_PATTERNS = (
     r"\bfinal results\b",
     r"\bpreliminary results\b",
     r"\bresults for the year ended\b",
+    r"\bannual financial report\b",
     r"\bannual report\b",
     r"\bannual results\b",
     r"\bannual information form\b",
@@ -6576,6 +6583,9 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/Financial%20Information%20at%20September%2030%2c%202025.pdf": "interim",
     # eng-20261103-09: SMR.AX — "6.-Website-Report.pdf" has no half-year token (would classify other).
     "https://www.stanmore.au/wp-content/uploads/2026/08/6.-Website-Report.pdf": "interim",
+    # eng-20261210-05: BNZL.L — financial-statements slug lacks annual token; FCA LEI embeds false q1 hit.
+    "https://www.bunzl.com/media/lm2jwlft/financial-statements-2025.pdf": "annual",
+    "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml": "annual",
 }
 
 
