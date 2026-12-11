@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 8 · Updated 2026-12-11T19:23:42.535587+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-11T23:03:09.804236+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Afternoon headlines amplify Megaspeed indictment and Nvidia deal-blocking claims; deeply negative TTM FCF and absent controls evidence still weaken blind reliance on the screen buy.
+Rationale: Post-19:23 coverage is one bearish AI-demand piece only; deeply negative TTM FCF and still no filing evidence on controls or cash conversion weaken blind reliance on the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn)
 Afternoon batch adds co-founder/Megaspeed indictment coverage, congressional Nvidia deal-blocking references, and Taiwan export-probe headlines alongside AI-sector sell-off pieces.  
 Commentary cites SMCI down ~14–22% and Jensen Huang system-ownership remarks; no new SMCI filing on controls, liquidity or cash conversion.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn per quarterly TTM).
+
+### 2026-12-11T23:03:09.804236+00:00
+23:02 UTC batch since the 19:23 refresh is a single Seeking Alpha “AI bust” bearish take on SMCI; no new company disclosure.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).  
+No new filing evidence on controls, liquidity or cash conversion.

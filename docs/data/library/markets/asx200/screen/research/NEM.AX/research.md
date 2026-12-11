@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 41 · Updated 2026-12-11T19:05:45.282117+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-11T22:45:10.753031+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: File-set FCF still supports the buy screen; the latest batch adds only sentiment and macro colour, so earlier-week cost and bullion warnings in sources continue to mildly weaken near-term comfort.
+Rationale: File-set FCF still supports the buy screen; the empty batch adds nothing new, so earlier-week cost, rating and bullion volatility in sources continue to mildly weaken near-term comfort.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -205,3 +205,8 @@ Filings index refreshed at 12:12 on 11 Dec with 20 items (all with bodies); no n
 Since the 11 Dec 12:12 refresh, two yfinance items cite gold holding a rebound after the Fed’s 9 Dec hike (NEM among named miners) and Zacks “trending” coverage without operational detail.  
 Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed at 19:05 on 11 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-11T22:45:10.753031+00:00
+News batch since the 11 Dec 19:05 refresh is empty; no new articles in the supplied sources.  
+Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed at 22:44 on 11 Dec with 20 items (all with bodies); no new company-specific disclosure in the batch.

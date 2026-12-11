@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 47 · Updated 2026-12-11T19:04:19.567071+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:43:59.746414+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
-Rationale: TTM FCF ~$1.96bn supports the strong-buy screen, but VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage keep research at accumulate.
+Confidence: 0.75
+Rationale: TTM FCF ~$1.96bn supports the strong-buy screen, but the ~$185m LSB judgment (appeal pending), VBA 2027 recompete, probes and leverage keep research at accumulate.
 RiskTags: customer_concentration, regulatory, litigation, leverage, competitive, accounting
 
 ## Weekly updates
@@ -234,3 +234,8 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 This batch adds indexed headlines on ex-dividend timing, a Zacks attention piece and generic defence-contractor budget/shutdown commentary—no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the main research offsets.
+
+### 2026-12-11T22:43:59.746414+00:00
+Form 8-K (11 Dec) records a ~$185.4m final judgment against Leidos Engineering in the LSB ammonia-plant matter, after a November jury verdict; management intends to appeal.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
+VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets alongside the new judgment.

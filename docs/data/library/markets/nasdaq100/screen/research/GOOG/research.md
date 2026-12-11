@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 12 · Updated 2026-12-11T18:33:39.946309+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-11T22:10:55.202863+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.57
-Rationale: Friday weakness and search-growth scepticism add headline drag, but unchanged TTM FCF and no new SEC filings leave research only modestly aligned with the buy screen.
+Rationale: Waymo safety and sell-side 2027 support add modest offset to competitive AI headlines, but unchanged TTM FCF and no new filings leave research only modestly aligned with the buy screen.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -68,3 +68,8 @@ No material change to the accumulate view.
 Afternoon headlines cite Friday share weakness, sceptical 2027 search-growth commentary, and renewed capex-versus-negative-FCF framing; Benzinga flags AI weapons-policy scrutiny.  
 Smart-glasses launch and mixed Broadcom/Google chip-demand commentary are incremental; screening snapshot and filings index unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
 No new Alphabet SEC disclosures in this batch.
+
+### 2026-12-11T22:10:55.202863+00:00
+Since the 18:33 pass, headlines highlight a Swiss Re study on fewer Waymo injury claims versus human drivers, JPMorgan naming Alphabet among top 2027 internet picks (hyperscaler FCF trough narrative), and peer AI noise (OpenAI model launch, Amazon Alexa).
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest Alphabet 8-K 24 Nov); no new SEC disclosures in this batch.
+No material change to the accumulate view.

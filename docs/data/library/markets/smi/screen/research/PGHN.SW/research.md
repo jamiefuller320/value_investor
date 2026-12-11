@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 5 · Updated 2026-12-11T18:54:58.488589+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-11T22:33:29.272723+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: Deutsche Bank ‘sell’ flags slower fundraising and evergreen redemptions, nudging sentiment weaker; unchanged filings and prior deployment still partly support the screen buy, with TTM FCF unverified.
+Rationale: Empty news since the 18:54 refresh; sell-side and evergreen-pressure themes still weaken sentiment while unchanged filings partly support the screen buy, with TTM FCF unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -32,4 +32,9 @@ Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so scre
 ### 2026-12-11T18:54:58.488589+00:00
 The 18:53 batch adds Deutsche Bank ‘sell’ citing slower fundraising, evergreen redemptions and weaker dealmaking, plus German price action below CHF 600—no new company disclosures.  
 Earlier December downgrade and outflow themes in the pack are unchanged since the 12:03 refresh.  
+Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-11T22:33:29.272723+00:00
+No new articles in the 22:30 batch since the 18:54 verdict refresh.  
+December downgrade, evergreen outflow and ~$2bn infrastructure secondaries themes in the pack are unchanged.  
 Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

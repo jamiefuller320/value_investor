@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 32 · Updated 2026-12-11T18:15:33.593059+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-11T21:57:29.780847+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -160,3 +160,8 @@ The 19 Nov trading update and H1 2026 interim results remain the latest disclosu
 11 Dec indexed RNS: routine TR-1 holding(s) in company — GLG Partners LP crossed 5% voting rights (5.01%) on 10 Dec; Kalkine repackages the same notice.  
 No trading update or new accounts since the 19 Nov trading update; H1 2026 interim results remain the latest financial disclosure.  
 Thesis and risk tags unchanged.
+
+### 2026-12-11T21:57:29.780847+00:00
+The 21:56 news batch since the 18:15 refresh has no new articles; no additional indexed RNS beyond the 11 Dec GLG Partners holding notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure.  
+No material change.

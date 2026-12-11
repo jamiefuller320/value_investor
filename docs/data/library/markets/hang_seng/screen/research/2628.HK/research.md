@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 61 · Updated 2026-12-11T17:52:19.329745+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-11T21:37:24.682914+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -305,3 +305,8 @@ Financials refresh at 11:07 UTC still carries forward annual income rows with ve
 News since the 11 Dec 11:07 UTC run adds one unrelated Snowflake Google News hit only; no discrete China Life developments in supplied sources.  
 Sources refreshed ~17:52 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
 Financials refresh still carries forward annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-11T21:37:24.682914+00:00
+News batch since the 11 Dec 17:52 UTC run returned no articles; no discrete China Life developments in supplied sources.  
+Sources refreshed ~21:36 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 statutory loss are unchanged.  
+Financials refresh still carries forward several annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 48 · Updated 2026-12-11T18:35:06.800558+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T22:12:21.672493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Post-Quantum Day follow-on cites split sell-side views on long-dated quantum targets; without new filings, research stays neutral on the buy case.
+Rationale: Event-driven quantum headlines and mixed sell-side read-through do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -237,4 +237,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-11T18:35:06.800558+00:00
 Since the 11:44 run, headlines extend Quantum Day read-through: BofA and Oppenheimer flag quantum upside, Jefferies questions emphasis versus AI, and Citi reportedly lifts its target to $345 amid a cited ~14% monthly share rise.  
 Press repeats roughly $30bn quantum revenue potential and about $5bn annual bookings by 2030; none add filing-backed fundamentals beyond event commentary already in the library.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-11T22:12:21.672493+00:00
+Since the 18:35 run, headlines extend Quantum Day follow-on: CEO Krishna reportedly calls ~$30bn yearly quantum revenue conservative (a cited $30–100bn 2035 range), while BofA repeats a $300 target with caveats.  
+Press also cites shares down about 3% despite those targets, plus post-quantum cryptography standards in a WSJ roundup; peer quantum names remain weak.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

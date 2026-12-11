@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 47 · Updated 2026-12-11T19:07:01.227348+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:46:12.355380+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Research weakens the buy case: the buy screen stands but zero families pass, TTM FCF is still unverified with empty Yahoo quarterly cashflow, and operating filings are unchanged since Oct–Nov.
+Rationale: Empty batch and unchanged filings add nothing; research still weakens the buy as zero families pass and screen TTM FCF stays unverified with empty Yahoo quarterly cashflow.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -231,4 +231,9 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 ### 2026-12-11T19:07:01.227348+00:00
 Incremental news batch since the 12:03 UTC refresh is empty; filing index re-fetched at 19:06 UTC (31 items) is unchanged.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM materials; no new ASX operating filings.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-11T22:46:12.355380+00:00
+Incremental news batch since the 19:07 UTC refresh is empty; filing index re-fetched at 22:45 UTC (31 items) is unchanged.  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation plus 24 Nov AGM; no new ASX operating filings.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

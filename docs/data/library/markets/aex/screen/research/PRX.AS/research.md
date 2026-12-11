@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-11T18:55:46.085179+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T22:34:18.140657+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.56
-Rationale: FY26 group FCF US$1.5bn (~3× US$508m distributions) aligns with Yahoo, but the screen has no verified model passes and 1H26 FCF excluding the Tencent dividend is only US$59m—partly supporting the buy case, not fully confirming it.
+Rationale: FY26 filing group FCF US$1.5bn exceeds US$508m dividends and aligns with Yahoo, but zero quant model passes and 1H26 FCF ex-Tencent of US$59m only partly confirm the buy case.
 RiskTags: customer_concentration, governance, leverage, competitive
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Screen stays buy with zero quant model passes and timing accumulate on refreshed
 No new articles in the 18:54 news batch since the 12:04 verdict refresh.  
 Filing FY26 group FCF US$1,512m and Yahoo FY26 FCF US$1.4bn are unchanged; quarterly cash flow is still empty.  
 Screen snapshot refresh shows timing accumulate and conviction score ~0.67 with zero quant model passes.
+
+### 2026-12-11T22:34:18.140657+00:00
+No new articles in the 22:33 news batch since the 18:55 verdict refresh.  
+Filing FY26 group FCF US$1,512m and Yahoo FY26 FCF US$1.4bn are unchanged; quarterly cash flow remains empty.  
+Screen stays buy with timing accumulate, conviction ~0.67, and zero quant model passes.

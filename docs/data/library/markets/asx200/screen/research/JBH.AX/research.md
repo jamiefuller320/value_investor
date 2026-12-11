@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 3 · Updated 2026-12-11T18:42:55.957997+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T22:19:57.011138+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -23,3 +23,8 @@ Screen buy unchanged on ~A$614m OCF−capex FCF; Yahoo quarterly cash flow still
 No material change since the earlier 11 Dec refresh.  
 News batch since 11:51 UTC returned no articles; filings unchanged (last trading update 29 Oct Q1 FY27).  
 ~A$614m filing-reconciled FCF screen buy case and accumulate view unchanged.
+
+### 2026-12-11T22:19:57.011138+00:00
+No material change since the 18:42 UTC refresh.
+News batch since then returned no articles; filings re-indexed with no post–28 Oct FY27 sales update.
+~A$613.7m filing-reconciled FCF and accumulate overlay unchanged.

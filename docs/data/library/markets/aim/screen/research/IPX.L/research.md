@@ -1,6 +1,6 @@
 # Impax Asset Management Group Plc (IPX.L) — Research memo
 
-_Version 13 · Updated 2026-12-11T19:15:54.244562+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-11T22:57:27.536333+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -72,4 +72,9 @@ The strong-buy screen still leans on prior-year FCF/yield while pack TTM operati
 ### 2026-12-11T19:15:54.244562+00:00
 No material change: the 11 Dec 19:15 news batch since the 12:24 refresh is empty and no new Impax primary news enters the pack.  
 Filings re-fetched at 19:15 add only a routine 11 Dec TR-1 employee benefit trust holding disclosure; binding FY26 results are unchanged (£20.0bn AUM, £7.8bn net outflows, 6.7p dividend).  
+The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
+
+### 2026-12-11T22:57:27.536333+00:00
+No material change: the 11 Dec 22:56 news batch since the 19:15 refresh is empty and no new Impax primary news enters the pack.  
+Filings re-fetched at 22:57 are unchanged in substance: binding FY26 results remain £20.0bn AUM, £7.8bn net outflows and 6.7p total dividend.  
 The strong-buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.

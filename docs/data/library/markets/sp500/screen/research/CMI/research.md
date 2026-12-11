@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 57 · Updated 2026-12-11T18:17:40.523521+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-11T22:00:13.048016+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -285,3 +285,8 @@ The Morgan Stanley Equalweight downgrade and prior filing risk tags are unchange
 The 18:17 UTC news batch adds one Simply Wall St hydrogen-engine thematic since 11:29 UTC; the syndicated snippet carries no verified company disclosure.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.  
 The Morgan Stanley Equalweight downgrade and prior filing risk tags are unchanged; no new verified filing disclosure.
+
+### 2026-12-11T22:00:13.048016+00:00
+The 21:59 UTC news batch adds one Caterpillar peer piece (JPMorgan target cut); it is not Cummins-specific and adds no verified disclosure.
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a strong buy.
+The Morgan Stanley Equalweight downgrade, hydrogen sentiment, and prior filing risk tags are unchanged; no new verified filing disclosure.

@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 47 · Updated 2026-12-11T19:06:10.162418+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:45:27.334941+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Afternoon pre-Q2 commentary adds moat and valuation scepticism plus a cited downgrade; with no filings, research still weakens the buy on reset, payout strain and duty risks.
+Rationale: Commentary-only batch ahead of Q2 adds little beyond prior scepticism; with no new filings, research still weakens the buy on reset, payout strain and duty risks.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -234,4 +234,9 @@ Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-di
 ### 2026-12-11T19:06:10.162418+00:00
 Since the 11 Dec midday refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
 Headlines add moat-rank loss, premium valuation versus weak-demand debate, a cited Seeking Alpha downgrade, and turnaround execution uncertainty after a cited 44% 2026 share decline.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 remains outside the supplied sources.
+
+### 2026-12-11T22:45:27.334941+00:00
+Since the 19:06 refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
+Headlines repeat Dow 2026 laggard and daunting-challenge framing, an earnings-preview nod, and a LeBron endorsement piece citing large share decline—no new company disclosures.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 remains outside the supplied sources.

@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 3 · Updated 2026-12-11T18:51:11.903772+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-11T22:28:36.246014+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -22,4 +22,9 @@ This refresh indexed zero filing bodies, so primary disclosure text is not in th
 ### 2026-12-11T18:51:11.903772+00:00
 No material change: the news batch since the midday refresh contains no articles.
 Screen cash-flow inputs were refreshed again; filing-aligned FY26 FCF (~$808m) and Yahoo TTM (~$845m) are unchanged, with the same ~$37m gap.
+The filings index still shows zero bodies, so primary disclosure text is not in the pack.
+
+### 2026-12-11T22:28:36.246014+00:00
+No material change: the news batch since the evening refresh contains no articles.  
+Screen cash-flow inputs were refreshed again; filing-aligned FY26 FCF (~$808m) and Yahoo TTM (~$845m) are unchanged, with the same ~$37m gap.  
 The filings index still shows zero bodies, so primary disclosure text is not in the pack.

@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 49 · Updated 2026-12-11T18:19:40.345868+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-11T22:01:31.108817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -243,3 +243,8 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 The 11 Dec 18:19 batch adds one Yahoo headline on Citi reportedly cutting ~30% of outsourcing spend in 2026 with an AI coding agent—third-party commentary, not a CTSH disclosure.
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.
 Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-11T22:01:31.108817+00:00
+The 11 Dec 22:01 news batch since the 18:19 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

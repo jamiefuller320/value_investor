@@ -1,6 +1,6 @@
 # Perenti Limited (PRN.AX) — Research memo
 
-_Version 47 · Updated 2026-12-11T19:20:27.931030+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T23:00:30.927899+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -233,5 +233,10 @@ No new ASX filing bodies with accounts in this pack.
 
 ### 2026-12-11T19:20:27.931030+00:00
 No material change: the news batch since the prior refresh (after 12:26 UTC on 11 Dec) is empty.  
+Buy screen, Senegal/Geita backlog and syndicated buyback narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-11T23:00:30.927899+00:00
+No material change: the news batch since the prior refresh (after 19:20 UTC on 11 Dec) is empty.  
 Buy screen, Senegal/Geita backlog and syndicated buyback narrative, zero passed models, and suppressed Yahoo quarterly cashflow are unchanged.  
 No new ASX filing bodies with accounts in this pack.

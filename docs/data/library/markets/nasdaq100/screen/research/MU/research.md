@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 48 · Updated 2026-12-11T19:05:02.421120+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T22:44:34.847150+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.70
-Rationale: 11 Dec rebound and buyback headlines mildly support the screen ahead of 17 Dec results, but cyclical P/E debate and no new filings leave research only partly aligned with strong buy.
+Confidence: 0.71
+Rationale: Reported Samsung Q4 DRAM contract lifts modestly support near-term pricing versus Bernstein’s peak call, but no new filings and cyclical earnings risk keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -235,4 +235,9 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 ### 2026-12-11T19:05:02.421120+00:00
 On 11 Dec MU rallied roughly 7% as tech rebounded after Thursday’s AI-financing selloff; coverage repeats ~$35bn buyback restart from 9 Dec, Barron’s non–data-centre AI narrative and mixed Seeking Alpha earnings-preview pieces ahead of 17 Dec results.  
 Musk versus memory-bear low-P/E debate and a down-41%-from-peak piece add cyclical colour; Korean memory peers fell sharply on Friday.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-11T22:44:34.847150+00:00
+Evening headlines add reportedly ~20% Samsung Q4 DRAM contract price lifts, with coverage arguing Bernstein’s memory-peak downgrade may be early, plus repeated CEO custom-HBM margin colour versus Bernstein’s conventional-DRAM mix critique.  
+Earnings-preview and sector-rebound pieces dominate; automotive LPDDR6 sample narrative largely repeats earlier 11 Dec coverage.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

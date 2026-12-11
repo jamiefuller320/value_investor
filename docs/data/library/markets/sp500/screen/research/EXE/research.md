@@ -1,6 +1,6 @@
 # Expand Energy Corporation (EXE) — Research memo
 
-_Version 4 · Updated 2026-12-11T19:13:25.786436+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-11T22:54:34.594862+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: On-file value and cash-flow data still partly support the screen, but thin post-morning news, Nov CP facility, governance and cyclical/leverage risks keep conviction below strong buy.
+Rationale: On-file value and cash-flow still partly support the screen, but a syndicated UBS target trim, Nov CP facility and governance, cyclical and leverage risks keep conviction below strong buy.
 RiskTags: cyclical, governance, regulatory, leverage
 
 ## Weekly updates
@@ -27,4 +27,9 @@ Filing index adds the Nov 20 8-K; Q3 10-Q and leadership, derivative and covenan
 ### 2026-12-11T19:13:25.786436+00:00
 Afternoon batch: one syndicated Goldman Sachs rating headline with no action, target or detail in the extract.  
 Filing refresh unchanged since the 20 Nov commercial-paper 8-K.  
+On-file Q3 margin/FCF, interim leadership, derivatives and leverage themes are unchanged.
+
+### 2026-12-11T22:54:34.594862+00:00
+Evening batch: one syndicated UBS price-target trim headline; no level or rating detail in the extract.  
+Filings index unchanged since the 20 Nov commercial-paper 8-K.  
 On-file Q3 margin/FCF, interim leadership, derivatives and leverage themes are unchanged.

@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 28 · Updated 2026-12-11T18:50:29.000451+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-11T22:28:07.725407+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q control weaknesses and afternoon Fed–AI, neocloud and Congress backlash press still weaken the strong buy case.
+Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q control weaknesses and evening Capitol Hill and 52-week-low press still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -135,4 +135,9 @@ Nine-month operating cash flow remains ~$122.7B on that filing; regulatory, gove
 ### 2026-12-11T18:50:29.000451+00:00
 Since 11:59, Friday headlines add Fed-tightening and AI sell-off colour, neocloud revenue-exposure commentary and Huang–Congress backlash panels; afternoon press also cites a chip-sector rebound attempt.  
 No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains ~$122.7B on that filing.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-11T22:28:07.725407+00:00
+Since 18:50, evening press cites a reported 52-week low tied to Capitol Hill testimony recap and third-party 2027 chip-earnings scepticism—not new disclosures.  
+The 22:27 EDGAR pull adds no bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.  
 Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.

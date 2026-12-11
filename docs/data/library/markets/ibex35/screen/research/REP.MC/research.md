@@ -1,6 +1,6 @@
 # Repsol, S.A. (REP.MC) — Research memo
 
-_Version 2 · Updated 2026-12-11T19:21:49.471257+00:00 · Mode: structured_verdict_update_
+_Version 3 · Updated 2026-12-11T23:01:17.892811+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.56
-Rationale: Filing-backed FY2025–H1 2026 cash generation supports payouts, but empty model passes, cyclical leverage and Venezuela/regulatory exposure stop research fully endorsing the strong-buy screen.
+Rationale: Filing-backed FY2025–H1 2026 cash generation supports payouts, but zero model passes, cyclical leverage and Venezuela/regulatory exposure stop research fully endorsing the strong-buy screen.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -18,3 +18,8 @@ RiskTags: cyclical, leverage, regulatory
 IR pack now includes FY2025 consolidated annual and H1 2026 interim reports with bodies (replacing registry-only CNMV stubs); H1 cites €1.3bn free cash flow and 11.3% leverage.
 News since September: €950m share buyback, Eni/Repsol ~$2bn Venezuela commitment, and macro pieces on winter gas pressure for European integrated oils.
 Screen reads **strong_buy** (conviction ~0.84) though **zero** quantitative models pass; Yahoo still shows FY2025 FCF ~€1.6bn versus ~€1.2bn cash dividends.
+
+### 2026-12-11T23:01:17.892811+00:00
+No material change since the earlier 11 Dec filing-backed refresh.
+News batch since 19:21 UTC returned zero articles; screen remains **strong_buy** (~0.84) with zero quantitative models passing.
+Vendor financials refreshed; H1 2026 filing FCF €1.3bn and 11.3% leverage narrative unchanged.

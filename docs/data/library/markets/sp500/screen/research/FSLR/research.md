@@ -1,6 +1,6 @@
 # First Solar, Inc. (FSLR) — Research memo
 
-_Version 8 · Updated 2026-12-11T19:14:14.775578+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-11T22:54:56.143524+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.66
-Rationale: Two afternoon headlines reiterate sales-forecast-cut debate and Tesla US solar scale; no new filings—research still partly supports, not reinforces, the buy screen.
+Rationale: No new articles or filings this refresh; on-file lowered-outlook and lumpy-cash themes still partly support, not reinforce, the buy screen.
 RiskTags: regulatory, cyclical, competitive, litigation, customer_concentration, liquidity
 
 ## Weekly updates
@@ -46,3 +46,8 @@ No new SEC body extracts; lowered 2026 outlook and nine-month operating cash use
 ### 2026-12-11T19:14:14.775578+00:00
 Afternoon batch: Simply Wall St revisits whether the sales-forecast cut should prompt action; Yahoo repeats Tesla Texas solar-factory scale as competitive sentiment.  
 No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operating cash use ~$403m themes are unchanged.
+
+### 2026-12-11T22:54:56.143524+00:00
+News batch since the afternoon refresh returned no articles.  
+$150m ASR, lowered 2026 outlook, nine-month operating cash use ~$403m, and competitive-sentiment themes are unchanged.  
+No new SEC body extracts in this refresh.

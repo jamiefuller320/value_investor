@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 47 · Updated 2026-12-11T18:29:16.991953+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:39:04.233877+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.57
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; Nscale-financing selloff press adds timing risk atop oversupply and offshore-wind retrenchment—research weakens the buy case.
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; incremental GE-mixed press adds nothing filed—oversupply, offshore wind and neocloud timing continue to weaken the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
 
 ## Weekly updates
@@ -232,4 +232,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and F
 ### 2026-12-11T18:29:16.991953+00:00
 Afternoon batch adds Jim Cramer dip-buy commentary and press tying a sector selloff to Nscale’s data-centre financing pause; Yahoo revisits ~$250bn backlog upside—all unverified beyond summaries.  
 18:29 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-11T22:39:04.233877+00:00
+Late batch is one Yahoo piece blending GE Aerospace and GEV (engine demand, power/AI infrastructure)—commentary only; no new SEC filings in the pack.  
+22:38 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.

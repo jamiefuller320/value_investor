@@ -1,6 +1,6 @@
 # Teck Resources Limited (TECK-B.TO) — Research memo
 
-_Version 7 · Updated 2026-12-11T19:24:26.719172+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-11T23:03:41.534215+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -42,4 +42,9 @@ No material change.
 ### 2026-12-11T19:24:26.719172+00:00
 The 11 Dec evening news batch adds no Teck-specific articles since the midday refresh.  
 HVC strike, merger-approval and Q3 TTM cash themes in the pack are unchanged.  
+No material change.
+
+### 2026-12-11T23:03:41.534215+00:00
+The 11 Dec late-evening news batch adds no Teck-specific articles since the 19:24 UTC refresh.  
+HVC strike, Anglo merger-approval and Q3 TTM cash themes in the pack are unchanged.  
 No material change.

@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 47 · Updated 2026-12-11T18:50:07.654353+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:27:21.256253+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Thin Dec 11 headlines add gold-rebound macro colour only; ~$10.1bn TTM FCF and filings unchanged—research still partly confirms the strong-buy screen while cyclical and cost headwinds persist.
+Rationale: Empty post-evening batch and unchanged ~$10.1bn TTM FCF in filings—research still partly confirms the strong-buy screen while cyclical, cost and governance risks persist.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -235,3 +235,8 @@ No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and
 Since the 11 Dec morning refresh, Yahoo cites gold holding a rebound despite the 9 Dec Fed hike and lists NEM among potential beneficiaries; Zacks trending-traffic copy adds no operational detail.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 Headlines are macro and sentiment colour only; no material operational change versus the prior refresh.
+
+### 2026-12-11T22:27:21.256253+00:00
+News batch since the 11 Dec evening refresh is empty; no new articles in the supplied sources.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.

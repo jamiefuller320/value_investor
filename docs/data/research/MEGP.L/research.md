@@ -1,6 +1,6 @@
 # ME Group International plc (MEGP.L) — Research memo
 
-_Version 67 · Updated 2026-12-11T18:45:04.597331+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-11T22:22:34.576876+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: No new filings or news since 11 Dec 11:53 UTC; statutory 0.84× FCF cover plus H1 softness and the FY26 guidance cut still partly weaken the strong-buy screen at 40 weeks.
+Rationale: No new filings or news since 11 Dec 18:45 UTC; statutory 0.84× FCF cover plus H1 softness and the FY26 guidance cut still partly weaken the strong-buy screen at 40 weeks.
 RiskTags: accounting, cyclical, governance, competitive, key_person
 
 ## Weekly updates
@@ -333,5 +333,10 @@ H1 softness, the FY26 guidance cut and prior accounting/governance flags are unc
 
 ### 2026-12-11T18:45:04.597331+00:00
 No company filings or news in the batch since the 11 Dec 11:53 UTC refresh (`articles` empty as of 18:44 UTC).  
+Quantitative screen remains **strong buy** (40 weeks, stable); statutory FCF cover still below 1× (0.84× statutory vs 1.40× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2026-12-11T22:22:34.576876+00:00
+No company filings or news in the batch since the 11 Dec 18:45 UTC refresh (`articles` empty as of 22:22 UTC).  
 Quantitative screen remains **strong buy** (40 weeks, stable); statutory FCF cover still below 1× (0.84× statutory vs 1.40× management).  
 H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.

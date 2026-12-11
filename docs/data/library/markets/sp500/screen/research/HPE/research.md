@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 47 · Updated 2026-12-11T19:15:06.108836+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-11T22:56:37.067800+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: Friday headlines tie Dell and HPE falls to Nvidia business-model shifts; without audited Q4 filings, margin, inventory and leverage still weaken the strong buy screen.
+Rationale: Sector supply-chain headlines add noise; without an audited Q4 periodic report, margin, inventory and leverage still weaken the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -233,3 +233,8 @@ Post-Q4 margin, inventory and leverage worries versus the strong buy screen are 
 Since the midday refresh, headlines report Dell and HPE shares falling on coverage of a change to Nvidia’s business model, alongside sector AI-server selling tied to Nvidia testimony and export probes.  
 Micron supply-deal and broad tech-sector gain pieces are not HPE-specific.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (period ended 31 July 2026).
+
+### 2026-12-11T22:56:37.067800+00:00
+Since the afternoon refresh, the news batch adds only sector-wide Nvidia China chip-access and Samsung DRAM contract-price headlines; nothing HPE-specific.  
+No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (period ended 31 July 2026).  
+Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.

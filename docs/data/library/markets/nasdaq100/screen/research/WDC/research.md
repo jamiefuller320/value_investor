@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 48 · Updated 2026-12-11T19:09:00.559788+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-11T22:48:00.716207+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Friday press adds cyclical NAND colour and bullish third-party targets but no new filings; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
+Rationale: Immaterial manager open-market buys add no filing relief; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -238,5 +238,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-11T19:09:00.559788+00:00
 Friday’s evening batch pairs a bullish third-party earnings-multiple opinion with peer NAND softness and Seagate’s view that flash pricing need not set HDD data-centre pricing; WDC is cited in the Sandisk-led sell-off framing.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-11T22:48:00.716207+00:00
+The post-19:09 batch is thin: press reports executive Shihab manager-initiated open-market buys (about 47 shares at ~$171.52); no Form 4 body is in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

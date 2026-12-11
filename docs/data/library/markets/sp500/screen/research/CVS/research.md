@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 49 · Updated 2026-12-11T18:20:09.894191+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-11T22:01:48.619955+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -243,3 +243,8 @@ No material change to the accumulate overlay versus the 10 Dec refresh.
 Since 11:31 UTC, headlines report GenieRx’s court-supervised acquisition of Omnicare from CVS (news only, not new filing extracts).  
 Flu-shot and Alex Morgan foundation items are consumer PR; retail–Aetna split economics remain undisclosed in filings.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 11:31 refresh.
+
+### 2026-12-11T22:01:48.619955+00:00
+Since the 11 Dec 18:20 UTC refresh, the news batch is empty; no new CVS headlines in the supplied pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:20 refresh.

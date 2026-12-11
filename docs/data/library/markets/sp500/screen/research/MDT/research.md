@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 4 · Updated 2026-12-11T18:44:29.423450+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-11T22:22:07.733737+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,3 +28,8 @@ Prior Q2 10-Q, recall and separation themes remain the latest evidence.
 Reuters reports Medtronic may quit slower-growth China lines amid centralised procurement pressure; not reflected in new filings.  
 Press also flags EP share shifts (Citi survey) and robotic-surgery competition versus Intuitive; options listings only otherwise.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, leverage and litigation themes.
+
+### 2026-12-11T22:22:07.733737+00:00
+No material change since the earlier 11 Dec refresh.  
+The news batch since then only repeats Reuters/Seeking Alpha coverage of possible China segment exits; no new filings or disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

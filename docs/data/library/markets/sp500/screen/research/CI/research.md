@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 50 · Updated 2026-12-11T18:17:09.793812+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-11T21:59:57.345340+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: 11 Dec outlook reaffirmation supports the cheap adjusted-earnings case, while Evernorth margin pressure, IFP exit and PBM/CMS risks still modestly weaken the strong-buy overlay.
+Rationale: The 11 Dec outlook reaffirmation supports the cheap adjusted-earnings case, while Evernorth margin pressure, IFP exit and PBM/CMS risks still modestly weaken the strong-buy overlay.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -248,4 +248,9 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain uncha
 ### 2026-12-11T18:17:09.793812+00:00
 No material change since the 11 Dec 11:29 refresh.  
 The 18:16 batch is a Yahoo recap of the filed Reg FD reaffirmation of at least $30.60 adjusted EPS for 2026; no new metrics.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.
+
+### 2026-12-11T21:59:57.345340+00:00
+No material change since the 11 Dec 18:17 refresh.  
+The 21:59 news batch is empty; no new CI-specific disclosures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.

@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 60 · Updated 2026-12-11T18:18:12.875300+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-11T22:00:29.019064+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and 11 Dec AI-disruption/Agentforce-disclosure headlines still weaken the Strong Buy case.
+Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and AI-disruption sentiment still weaken the Strong Buy case.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -293,5 +293,10 @@ Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchan
 
 ### 2026-12-11T18:18:12.875300+00:00
 11 Dec afternoon headlines mix CNBC labelling CRM among AI-disruption casualties, dip-buy list inclusion, and SaaStr on omitted Agentforce ARR in the Q3 report—coverage only.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
+
+### 2026-12-11T22:00:29.019064+00:00
+Since the 18:18 UTC refresh, Yahoo adds an Arista versus Salesforce 2027 investor comparison framing CRM’s AI-driven CRM bet—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
