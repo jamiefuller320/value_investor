@@ -13955,22 +13955,15 @@ def _pick_financials_for_cashflow_backfill(
     """
     from value_investor.research.ingest import (
         CASHFLOW_METRIC_KEYS,
+        _cashflow_backfill_score,
         apply_cashflow_metrics_fallback,
+        company_metrics_cashflow_field_missing,
     )
 
     resolved_ticker = ticker or getattr(metrics, "ticker", None)
-    needed = [key for key in CASHFLOW_METRIC_KEYS if getattr(metrics, key, None) is None]
-    if not needed:
-        if financials is not None:
-            return _financials_with_merged_yahoo_cashflow(financials, sources_dir=sources_dir)
-        if resolved_ticker:
-            for raw in _iter_financials_annual_payloads(
-                str(resolved_ticker),
-                output_dir=output_dir,
-                sources_dir=sources_dir,
-            ):
-                return _financials_with_merged_yahoo_cashflow(raw, sources_dir=sources_dir)
-        return None
+    needed = [
+        key for key in CASHFLOW_METRIC_KEYS if company_metrics_cashflow_field_missing(metrics, key)
+    ]
 
     best: dict[str, Any] | None = None
     best_score = -1
@@ -13994,14 +13987,22 @@ def _pick_financials_for_cashflow_backfill(
         seen_payloads.add(payload_id)
 
         merged = _financials_with_merged_yahoo_cashflow(raw, sources_dir=sources_dir)
-        probe = dict.fromkeys(CASHFLOW_METRIC_KEYS)
-        apply_cashflow_metrics_fallback(probe, merged)
-        score = sum(1 for key in needed if probe.get(key) is not None)
-        if score > best_score:
-            best_score = score
-            best = merged
-        if score >= len(needed):
-            break
+        if needed:
+            probe = dict.fromkeys(CASHFLOW_METRIC_KEYS)
+            apply_cashflow_metrics_fallback(probe, merged)
+            score = sum(1 for key in needed if probe.get(key) is not None)
+            if score > best_score:
+                best_score = score
+                best = merged
+            if score >= len(needed):
+                break
+        else:
+            score = _cashflow_backfill_score(merged)
+            if score > best_score:
+                best_score = score
+                best = merged
+            if score >= len(CASHFLOW_METRIC_KEYS):
+                break
 
     return best
 

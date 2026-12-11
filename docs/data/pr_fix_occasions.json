@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T21:41:30.543129+00:00",
+  "updated_at": "2026-12-11T21:36:45.493727+00:00",
   "occasion_count": 465,
   "occasions": [
     {
@@ -8418,38 +8418,41 @@
     },
     {
       "id": "prf-20261211-001",
-      "recorded_at": "2026-12-11T21:20:44.968036+00:00",
+      "recorded_at": "2026-12-11T21:22:40.813404+00:00",
       "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "merge conflict with origin/main in docs/deferred-ideas.json and docs/deferred-review.md",
-      "pr_number": 1571,
-      "branch": "cursor/sec-unit-capex-fix-5ced",
+      "kind": "ci_check",
+      "failure_reason": "test shards import missing company_metrics_cashflow_field_missing; cashflow backfill assertions return None",
+      "pr_number": 1574,
+      "branch": "cursor/eng-20261210-04-1de3",
       "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": "dirty",
-      "failed_check_names": [],
-      "notes": "Resolved with git merge origin/main and ftse-defer rebase-ids --base origin/main --apply. No ID collisions. N291 stays done; N292 trigger kept; L747 from main kept.",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1574",
+      "task_id": "eng-20261210-04",
+      "head_sha": "77e10533ae82d54d6f43f34bd9eabf3dacdd0ea1",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (0)",
+        "test (1)"
+      ],
+      "notes": "Hunter-fix commit removed company_metrics_cashflow_field_missing while filings.py still imports it. test (0) ImportError plus OCF None assertions. test (1) companies_house and ftse_gap_scan figure mismatches on the same head.",
       "details": {}
     },
     {
       "id": "prf-20261211-002",
-      "recorded_at": "2026-12-11T21:41:30.543129+00:00",
+      "recorded_at": "2026-12-11T21:36:45.493727+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "pytest test (1): dashboard skip-ci refresh reverted Companies House map corrections and aligned screen TTM with filing-aligned FCF",
-      "pr_number": 1571,
-      "branch": "cursor/sec-unit-capex-fix-5ced",
+      "failure_reason": "engineering-path-guard: CI fix touched files outside eng-20261210-04 allowed_paths",
+      "pr_number": 1574,
+      "branch": "cursor/eng-20261210-04-1de3",
       "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1574",
+      "task_id": "eng-20261210-04",
+      "head_sha": "a4b72c2c49310185265bfaf51382bc1b6285589a",
       "mergeable_state": null,
       "failed_check_names": [
-        "test (1)"
+        "engineering-path-guard"
       ],
-      "notes": "Restore companies_house_numbers.json from 4d84e97. Stop pinning refreshed screen TTM figures in test_ftse_gap_scan.",
+      "notes": "Outside allowed_paths: docs/data/companies_house_numbers.json, docs/deferred-ideas.json, docs/deferred-review.md, tests/test_ftse_gap_scan.py. Expand the task allowlist.",
       "details": {}
     }
   ],
@@ -8700,11 +8703,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 245
+        "count": 246
       },
       {
         "kind": "merge_conflict",
-        "count": 219
+        "count": 218
       },
       {
         "kind": "ci_and_merge",

@@ -131,6 +131,27 @@ _TTM_CASHFLOW_METRIC_KEYS = (
 
 CASHFLOW_METRIC_KEYS = tuple(_CASHFLOW_LABEL_ALIASES.keys())
 
+
+def _cashflow_metric_value_missing(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, float) and pd.isna(value):
+        return True
+    try:
+        return bool(pd.isna(float(value)))
+    except (TypeError, ValueError):
+        return False
+
+
+def company_metrics_cashflow_field_missing(metrics: Any, key: str) -> bool:
+    """True when ``key`` is unset or NaN on a ``CompanyMetrics`` instance or metrics dict."""
+    if hasattr(metrics, key):
+        return _cashflow_metric_value_missing(getattr(metrics, key, None))
+    if isinstance(metrics, dict):
+        return _cashflow_metric_value_missing(metrics.get(key))
+    return True
+
+
 _YFINANCE_CASHFLOW_CAMEL_TO_LABEL: dict[str, str] = {
     "OperatingCashFlow": "Operating Cash Flow",
     "FreeCashFlow": "Free Cash Flow",

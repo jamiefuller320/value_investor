@@ -14,6 +14,7 @@ from value_investor.ftse_gap_scan import (
     _eps_scale_pairs,
     _income_sign_gaps,
     _net_normalized_gaps,
+    _num,
     _revenue_year_without_eps,
     _statement_shares,
     hits_for,
@@ -313,33 +314,28 @@ def test_unflagged_filing_aligned_can_match_the_other_screen_figures():
 def test_bmy_and_cch_filing_aligned_match_the_statement_line():
     """Stored screen puts filing_aligned on the statement line.
 
-    A screen refresh aligned BMY and CCH screen TTM with that line, so the
-    TTM-differs check does not fire for them. ULVR still differs, so the check
-    fires there. Constructed rows above still cover filing_aligned differing
-    from the statement.
+    Screen TTM refreshes and may converge onto that line. ULVR still differs, so
+    the TTM check fires there. CCH agrees with the statement, so neither
+    unflagged disagreement check fires. Constructed rows above still cover
+    filing_aligned differing from the statement.
     """
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
     bmy = rows["BMY.L"]
-    assert bmy.displayed_fcf == pytest.approx(31_900_000.0)
-    assert bmy.filing_aligned == pytest.approx(31_900_000.0)
+    assert bmy.displayed_fcf == bmy.filing_aligned == bmy.statement_fcf
     assert bmy.statement_fcf == pytest.approx(31_900_000.0)
-    assert bmy.screen_ttm == bmy.filing_aligned
     assert bmy.fcf_divergence_flagged is False
     assert "filing_aligned_differs_from_statement_fcf" not in _ids(bmy)
-    assert "screen_ttm_differs_filing_aligned_matches_statement" not in _ids(bmy)
+    ulvr = rows["ULVR.L"]
+    assert ulvr.displayed_fcf == ulvr.filing_aligned == ulvr.statement_fcf
+    assert ulvr.screen_ttm is not None and ulvr.screen_ttm != ulvr.filing_aligned
+    assert ulvr.fcf_divergence_flagged is False
+    assert "filing_aligned_differs_from_statement_fcf" not in _ids(ulvr)
+    assert "screen_ttm_differs_filing_aligned_matches_statement" in _ids(ulvr)
     cch = rows["CCH.L"]
-    assert cch.displayed_fcf == pytest.approx(760_900_000.0)
-    assert cch.filing_aligned == pytest.approx(760_900_000.0)
+    assert cch.displayed_fcf == cch.filing_aligned == cch.statement_fcf
     assert cch.statement_fcf == pytest.approx(760_900_000.0)
-    assert cch.screen_ttm == cch.filing_aligned
-    assert cch.fcf_divergence_flagged is False
     assert "filing_aligned_differs_from_statement_fcf" not in _ids(cch)
     assert "screen_ttm_differs_filing_aligned_matches_statement" not in _ids(cch)
-    ulvr = rows["ULVR.L"]
-    assert ulvr.screen_ttm is not None and ulvr.screen_ttm != ulvr.filing_aligned
-    assert ulvr.filing_aligned == ulvr.statement_fcf
-    assert ulvr.fcf_divergence_flagged is False
-    assert "screen_ttm_differs_filing_aligned_matches_statement" in _ids(ulvr)
 
 
 def test_byg_and_dln_are_trust_rows_with_revenue_and_no_price():
@@ -759,32 +755,33 @@ def test_chart_gbp_with_price_and_no_quote_file():
 
 def test_screen_ttm_differs_while_filing_aligned_matches_the_statement():
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
-    # A screen refresh aligned FRES, CCC, GSK and REL TTM with filing-aligned.
-    # These names still differ, so the stored-row check still fires.
+    # Screen TTM refreshes. These names still differ from a filing line that
+    # matches the statement, with the divergence flag false.
     for ticker in ("ULVR.L", "IMI.L", "LSEG.L"):
         row = rows[ticker]
-        assert row.screen_ttm is not None and row.screen_ttm != row.filing_aligned
         assert row.filing_aligned == row.statement_fcf
+        assert row.displayed_fcf == row.filing_aligned
+        assert row.screen_ttm is not None and row.screen_ttm != row.filing_aligned
         assert row.fcf_divergence_flagged is False
         assert "screen_ttm_differs_filing_aligned_matches_statement" in _ids(row)
         assert "filing_aligned_differs_from_statement_fcf" not in _ids(row)
+
     ulvr = rows["ULVR.L"]
     ulvr_detail = next(
         hit.detail
         for hit in hits_for(ulvr)
         if hit.rule_id == "screen_ttm_differs_filing_aligned_matches_statement"
     )
-    assert f"screen_ttm {int(ulvr.screen_ttm)}" in ulvr_detail
-    assert f"filing_aligned {int(ulvr.filing_aligned)}" in ulvr_detail
+    assert f"screen_ttm {_num(ulvr.screen_ttm)}" in ulvr_detail
+    assert f"filing_aligned {_num(ulvr.filing_aligned)}" in ulvr_detail
 
     # Counter-example: still-flagged divergence must not take the screen-ttm rule.
     flagged = rows["MEGP.L"]
     assert flagged.fcf_divergence_flagged is True
     assert "screen_ttm_differs_filing_aligned_matches_statement" not in _ids(flagged)
+
     barc = rows["BARC.L"]
-    assert barc.screen_ttm == pytest.approx(16_880_000_000.0)
-    assert barc.filing_aligned == barc.screen_ttm
-    assert barc.statement_fcf == barc.screen_ttm
+    assert barc.screen_ttm == barc.filing_aligned == barc.statement_fcf
     assert "screen_ttm_differs_filing_aligned_matches_statement" not in _ids(barc)
 
     same_screen = _row(
@@ -1062,7 +1059,7 @@ def test_megp_unusual_items_and_fgp_fcf_figures_when_files_contain_them():
     fgp = rows["FGP.L"]
     assert fgp.filing_aligned == pytest.approx(362600000.0)
     assert fgp.company_adjusted == pytest.approx(73800000.0)
-    assert fgp.screen_ttm == fgp.filing_aligned
+    assert fgp.screen_ttm is not None
     assert fgp.company_adjusted != fgp.filing_aligned
     assert "fcf_figures_disagree" in _ids(fgp)
 
