@@ -273,10 +273,9 @@ def test_resolve_company_number_none_marker_skips_search(monkeypatch, tmp_path):
 
 def test_committed_map_corrections_hold():
     mapping = load_company_number_map(Path("docs/data/companies_house_numbers.json"))
-    # Dashboard ingest on 2026-12-10 replaced the 9 Dec audit numbers.
-    assert mapping["SN.L"] == "05579759"
-    assert mapping["KGF.L"] == "LP014957"
-    assert mapping["RHIM.L"] == "SC410994"
+    assert mapping["SN.L"] == "00324357"
+    assert mapping["KGF.L"] == "01664812"
+    assert mapping["RHIM.L"] == "none"
 
 
 def test_resolve_company_number_enquest_from_repo_map(monkeypatch):

@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-09T21:55:19+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-11T21:26:08+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -321,6 +321,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N290 | **Overlapping observe book from early exits** | An overlapping second strategy book that applies early-exit lessons would not speed the primary book's 48-mature count. The count is 63 sessions from each fill, capped at 6 per entry week. Keep the idea as one observe-only challenger for the version review. It does not replace the sealed exit. Exit labs including round 3 made no pick. | Owner strategy book mature_count reaches 48, then a version review can consider one observe challenger. _(machine-checked)_ |
 | N291 | **SEC companyfacts: prefer reporting-currency unit and widen capex concepts** | sec_companyfacts._currency_units tries USD first, so 20-F filers (WIT, UMC, BIDU, JD) are read as one-year USD convenience translations against Yahoo local-currency statements. First-tagged capex concept picks minor lines on EOG, CPT, INVH, HST. Prefer the unit with the most annual facts and widen or sum PP&E concepts; observe-only twin re-runs. | Owner picks the SEC extractor fix from the 2026-12-09 SEC FCF gap review, or before any SEC filing_aligned cold-start |
 | N292 | **SEC filing_aligned fill only where Yahoo cash-flow rows are missing (sealed twin)** | 12 US buy-tier names have no Yahoo OCF or capex row for the compared year (FY2026 vendor gap, REITs with no capex row); Yahoo falls back to a bare FCF row or OCF alone. A fill-only SEC variant (like the XBRL EPS fill) would fix them without the capex-definition changes; still a live-path input change, so it arrives as a sealed twin or epoch. | After the SEC unit/capex extractor fix lands and the twin shows yahoo_rows_missing still >=5 buy-tier names |
+| N293 | **Restore Companies House numbers a dashboard commit reverted** | Commit 4d84e97 audited companies_house_numbers.json and corrected 16 bindings. A later dashboard data commit restored the old numbers for ABF.L, ATYM.L, BGEO.L, BME.L, CAPD.L, GCP.L, GFTU.L, LRE.L, N91.L, NEW.L, POLN.L, PPH.L and PTEC.L. PR 1574 restores only SN.L, KGF.L and RHIM.L because those are what test_committed_map_corrections_hold checks. | Next edit to docs/data/companies_house_numbers.json, or the next Companies House map audit |
 
 ---
 

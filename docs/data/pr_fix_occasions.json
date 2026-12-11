@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T21:47:37.731913+00:00",
-  "occasion_count": 465,
+  "updated_at": "2026-12-11T22:10:12.893305+00:00",
+  "occasion_count": 468,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -8418,7 +8418,46 @@
     },
     {
       "id": "prf-20261211-001",
-      "recorded_at": "2026-12-11T21:23:06.612778+00:00",
+      "recorded_at": "2026-12-11T21:22:40.813404+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test shards import missing company_metrics_cashflow_field_missing; cashflow backfill assertions return None",
+      "pr_number": 1574,
+      "branch": "cursor/eng-20261210-04-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1574",
+      "task_id": "eng-20261210-04",
+      "head_sha": "77e10533ae82d54d6f43f34bd9eabf3dacdd0ea1",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (0)",
+        "test (1)"
+      ],
+      "notes": "Hunter-fix commit removed company_metrics_cashflow_field_missing while filings.py still imports it. test (0) ImportError plus OCF None assertions. test (1) companies_house and ftse_gap_scan figure mismatches on the same head.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-002",
+      "recorded_at": "2026-12-11T21:36:45.493727+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "engineering-path-guard: CI fix touched files outside eng-20261210-04 allowed_paths",
+      "pr_number": 1574,
+      "branch": "cursor/eng-20261210-04-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1574",
+      "task_id": "eng-20261210-04",
+      "head_sha": "a4b72c2c49310185265bfaf51382bc1b6285589a",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "engineering-path-guard"
+      ],
+      "notes": "Outside allowed_paths: docs/data/companies_house_numbers.json, docs/deferred-ideas.json, docs/deferred-review.md, tests/test_ftse_gap_scan.py. Expand the task allowlist.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-003",
+      "recorded_at": "2026-12-11T22:10:12.876667+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "pytest shard failed on stale filing figures; hunter-fix then reverted the healthcare overlay",
@@ -8436,8 +8475,8 @@
       "details": {}
     },
     {
-      "id": "prf-20261211-002",
-      "recorded_at": "2026-12-11T21:47:37.731913+00:00",
+      "id": "prf-20261211-004",
+      "recorded_at": "2026-12-11T22:10:12.885663+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "test shard 1 still pins company numbers and screen TTM that a later dashboard ingest moved",
@@ -8452,6 +8491,23 @@
         "test (1)"
       ],
       "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261211-005",
+      "recorded_at": "2026-12-11T22:10:12.893305+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "pr_fix_occasions and gap-scan tests conflicted with PR 1574",
+      "pr_number": 1573,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "Kept main occasion ids prf-20261211-001 and 002. Appended this PR's occasions after them. Kept main's restored company-number map and main's gap-scan test.",
       "details": {}
     }
   ],
@@ -8702,11 +8758,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 246
+        "count": 248
       },
       {
         "kind": "merge_conflict",
-        "count": 218
+        "count": 219
       },
       {
         "kind": "ci_and_merge",
@@ -8716,7 +8772,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 459
+        "count": 462
       },
       {
         "source": "traffic_controller",

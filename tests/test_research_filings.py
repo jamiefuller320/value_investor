@@ -1792,6 +1792,59 @@ def test_eng_20261209_02_fetch_backfills_consistent_fcf_from_financials_annual(
     assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
 
 
+def test_eng_20261210_04_sync_company_metrics_cashflow_from_richest_financials_annual(
+    tmp_path: Path, monkeypatch
+):
+    """Regression (eng-20261210-04): sync OCF/FCF from committed annual JSON when output mirror is thin."""
+    monkeypatch.chdir(tmp_path)
+    output_sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    output_sources.mkdir(parents=True)
+    (output_sources / "financials_annual.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "cash_flow": {"2025": {"Free Cash Flow": 12_000_000.0}},
+                "cashflow_metrics": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    committed_sources = tmp_path / "docs" / "data" / "research" / "MEGP.L" / "sources"
+    committed_sources.mkdir(parents=True)
+    (committed_sources / "financials_annual.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "cashflow_metrics": {
+                    "operating_cashflow": 90_762_000.0,
+                    "free_cashflow": 25_153_000.0,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    metrics = CompanyMetrics(
+        ticker="MEGP.L",
+        operating_cashflow=12_000_000.0,
+        free_cashflow=12_000_000.0,
+    )
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert "operating_cashflow" in filled
+    assert "free_cashflow" in filled
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
     cashflow_df = pd.DataFrame(
         {"2024": [90_800_000.0, 55_000_000.0]},
