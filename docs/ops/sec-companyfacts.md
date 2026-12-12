@@ -38,6 +38,21 @@ tag separate lines. Per period, `capital_expenditure` is then the sum of
 first tagged line won, so the minor line was often read alone (EOG 479M other
 PP&E instead of 6,594M; Yahoo 6,594M).
 
+**Version 3 (2026-12-12, L748).** Three more standard concepts count as capex:
+`PaymentsToExploreAndDevelopOilAndGasProperties` (an alternative in the oil
+and gas line; APA tags nothing else, FY2025 2,740M vs Yahoo 2,766M),
+`PaymentsToAcquireMachineryAndEquipment` (its own line; RL from FY2024) and,
+after the PP&E-only IFRS totals, the IFRS single line
+`PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets`
+(SONY; it includes intangibles, as Yahoo capex does). Refetching all 282 US
+memo files changed capex on those three names only.
+
+**Still no SEC free cash flow.** Some buy-tier filers tag capex only under
+their own company extension concepts, which the companyfacts API does not
+publish: COP, PSX and VLO (refiners and E&P), FRT, PDD, INFY and FER. Insurers
+(AIG, CB, CI, EG, PFG, PRU, TRV, WRB) tag no capex line, which is expected for
+the sector. Both twin arms skip these names.
+
 **Unit.** Each concept is read in the unit with the most annual periods
 (`USD` breaks ties). 20-F filers tag their reporting currency for every year
 and a USD convenience translation for recent years only. Before version 2,
