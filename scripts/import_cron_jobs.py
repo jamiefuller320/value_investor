@@ -37,6 +37,8 @@ from value_investor.euro_depth_ingest_dispatch import (
     load_euro_ingest_dispatch,
 )
 from value_investor.paper_auto_scheduling import (
+    WEEKDAY_PAPER_CATCHUP_UTC_HOUR,
+    WEEKDAY_PAPER_CATCHUP_UTC_MINUTE,
     WEEKDAY_PAPER_UTC_HOUR,
     WEEKDAY_PAPER_UTC_MINUTE,
 )
@@ -185,6 +187,17 @@ def _job_specs() -> list[CronJobSpec]:
             body={"ref": REF, "inputs": {"suite": "weekday_paper", "force": "false"}},
             hours=[WEEKDAY_PAPER_UTC_HOUR],
             minutes=[WEEKDAY_PAPER_UTC_MINUTE],
+            wdays=[1, 2, 3, 4, 5],
+        ),
+        # GMT mornings: 08:25 UTC is before London 09:15 settle. This slot is the
+        # post-settle pass. The orchestrator skips it once after_settle is committed.
+        CronJobSpec(
+            key="orchestrator-weekday-paper-catchup",
+            title="FTSE orchestrator (weekday paper catch-up)",
+            workflow="automation-orchestrator.yml",
+            body={"ref": REF, "inputs": {"suite": "weekday_paper", "force": "false"}},
+            hours=[WEEKDAY_PAPER_CATCHUP_UTC_HOUR],
+            minutes=[WEEKDAY_PAPER_CATCHUP_UTC_MINUTE],
             wdays=[1, 2, 3, 4, 5],
         ),
         CronJobSpec(

@@ -269,13 +269,20 @@ jobs:
           import os
           from pathlib import Path
 
-          from value_investor.paper_auto_scheduling import paper_auto_artifacts_satisfied
+          from value_investor.paper_auto_scheduling import (
+              paper_auto_artifacts_satisfied,
+              paper_post_settle_redispatch_due,
+          )
 
-          satisfied = paper_auto_artifacts_satisfied(Path("docs/data/paper_automation"))
+          root = Path("docs/data/paper_automation")
+          satisfied = paper_auto_artifacts_satisfied(root)
+          due = paper_post_settle_redispatch_due(root)
           out = Path(os.environ["GITHUB_OUTPUT"])
           with out.open("a", encoding="utf-8") as handle:
               handle.write(f"satisfied={'true' if satisfied else 'false'}\n")
+              handle.write(f"post_settle_due={'true' if due else 'false'}\n")
           print(f"paper_auto_artifacts_satisfied={satisfied}")
+          print(f"paper_post_settle_redispatch_due={due}")
           PY
 
       - name: Dispatch child workflows
@@ -290,6 +297,7 @@ jobs:
           SURPLUS_ALLOW: ${{ needs.surplus_gate.outputs.allow_ladder }}
           SURPLUS_RESULT: ${{ needs.surplus_gate.result }}
           PAPER_ARTIFACTS_SATISFIED: ${{ steps.paper_artifacts.outputs.satisfied }}
+          PAPER_POST_SETTLE_DUE: ${{ steps.paper_artifacts.outputs.post_settle_due }}
         with:
           script: |
             const owner = context.repo.owner;
@@ -410,6 +418,17 @@ jobs:
               runLadder = process.env.SURPLUS_RESULT === 'success'
                 && process.env.SURPLUS_ALLOW === 'true';
               core.info(`surplus_check gate: result=${process.env.SURPLUS_RESULT} allow=${process.env.SURPLUS_ALLOW} => ladder=${runLadder}`);
+            }
+
+            // Winter 08:25 UTC is before London 09:15. A later run the same
+            // weekday — the 11:25 catch-up, or a GitHub cron that drifted past
+            // the 08–13 window and was labelled surplus_check — still dispatches
+            // paper-auto while the committed pass is pre-settle only.
+            if (!runPaper && process.env.PAPER_POST_SETTLE_DUE === 'true') {
+              core.info(
+                'London session is past open settle and paper-auto is still pre-settle — dispatching catch-up',
+              );
+              runPaper = true;
             }
 
             // Same-day catch-up safety: do not re-burn Actions minutes on successes.

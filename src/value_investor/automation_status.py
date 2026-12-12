@@ -18,13 +18,16 @@ WORKFLOW_SCHEDULES = {
         "cron_sunday": "17 6 * * 0",
         "cron_sunday_catchup": "17 9,12 * * 0",
         "cron_surplus": "30 5 * * *",
-        "cron_paper": "17 8 * * 1-5",
-        "cron_paper_catchup": "17 11 * * 1-5",
+        "cron_paper": "25 8 * * 1-5",
+        "cron_paper_catchup": "25 11 * * 1-5",
         "cadence": (
             "Dispatches child workflows via workflow_dispatch. "
             "Sunday 06:17 UTC quiet bundle (+ 09:17/12:17 catch-up); "
             "daily 05:30 UTC surplus-day ladder gate; "
-            "weekdays 08:25 UTC paper automation (+ 11:25 catch-up). "
+            "weekdays 08:25 UTC paper automation. "
+            "11:25 UTC catch-up is the post-settle pass when 08:25 is before "
+            "London 09:15 (GMT); a later weekday run also re-dispatches while "
+            "last_run is still pre-settle. "
             "Skips children that already succeeded today. "
             "External cron (primary): docs/ops/orchestrator-cron.md."
         ),
@@ -32,8 +35,12 @@ WORKFLOW_SCHEDULES = {
     },
     "paper_auto": {
         "name": "FTSE Paper Automation",
-        "cron": "17 8 * * 1-5",
-        "cadence": "Dispatched by orchestrator on weekdays 08:25 UTC (after London settle); 11:25 catch-up",
+        "cron": "25 8 * * 1-5",
+        "cadence": (
+            "Dispatched by orchestrator weekdays 08:25 UTC. "
+            "11:25 UTC catch-up is the post-settle pass in GMT "
+            "(08:25 UTC is before London 09:15)."
+        ),
         "workflow": "paper-auto.yml",
     },
     "library_ladder": {
