@@ -613,6 +613,23 @@ def test_p1_targets_order_and_scope(tmp_path: Path):
     assert [t.ticker for t in xe.p1_targets(data_dir=data, scope="library")] == ["FME.DE", "OR.PA"]
 
 
+def test_missing_latest_eps_detail_esef_lag_and_results_text_skip():
+    detail = xe.missing_latest_eps_detail(
+        latest_year="2026",
+        xbrl_source={
+            "status": "ok",
+            "filings": [{"period_end": "2025-06-30"}],
+        },
+        results_text={
+            "skipped": {
+                "2026": {"reason": "no_validated_reading", "estimate": 4.77},
+            }
+        },
+    )
+    assert "reported basic EPS not validated" in detail
+    assert "ESEF for 2026-06-30 not indexed" in detail
+
+
 def test_latest_year_ignores_stub_row_without_revenue_or_net_income():
     financials = _financials(
         {
@@ -654,6 +671,14 @@ def test_coverage_summary_and_findings(tmp_path: Path):
     assert findings[0]["title"] == xe.OPS_COVERAGE_TITLE
     assert findings[1]["title"] == xe.OPS_MISSING_TITLE
     assert "FME.DE FY2025 (holding)" in findings[1]["summary"]
+    assert (
+        xe.missing_latest_eps_detail(
+            latest_year="2025",
+            xbrl_source={"status": "lei_unresolved", "filings": []},
+            results_text=None,
+        )
+        == "XBRL LEI unresolved"
+    )
     assert all(f["auto_fixable"] is False for f in findings)
 
 
