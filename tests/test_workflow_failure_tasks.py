@@ -7,6 +7,7 @@ from pathlib import Path
 
 from value_investor.engineering_tasks import load_engineering_tasks
 from value_investor.workflow_failure_tasks import (
+    classify_workflow_failure,
     draft_workflow_failure_task,
     match_workflow_failure_signature,
 )
@@ -27,6 +28,24 @@ def test_match_ingest_loop_signature():
     assert spec["area"] == "ingest"
     assert "HTTP" in spec["title"] or "curl" in spec["title"].lower()
     assert not spec.get("skip_draft")
+
+
+PUSH_RACE_LOG = """
+ ! [rejected]            HEAD -> main (fetch first)
+error: failed to push some refs
+Failed to push ingest artifacts after 4 attempts
+##[error]Process completed with exit code 1.
+"""
+
+
+def test_match_ingest_loop_main_push_race_skips_draft():
+    spec = match_workflow_failure_signature("ingest-loop.yml", PUSH_RACE_LOG)
+    assert spec is not None
+    assert spec.get("skip_draft") is True
+    classified = classify_workflow_failure("ingest-loop.yml", PUSH_RACE_LOG)
+    assert classified["action"] == "ignore"
+    assert classified["kind"] == "skip_draft"
+    assert "unmatched" not in str(classified["kind"])
 
 
 def test_match_ingest_loop_timeout_skips_draft():
