@@ -676,6 +676,84 @@ def test_intensive_pin_disables_per_ticker_cap(tmp_path: Path):
     assert seen.get("deadline_monotonic") is not None
 
 
+def test_explicit_pin_ingests_name_whose_bodies_are_not_a_count_gap(tmp_path: Path):
+    """A pin must run even when every indexed row already has a body.
+
+    AKZA.AS / MELE.BR look maintained on with_body counts while flip-lag is
+    still no_key_bodies, because those bodies are period=other.
+    """
+    root = tmp_path / "library"
+    market = "aex"
+    filings = root / "markets" / market / "screen" / "research" / "AKZA.AS" / "sources" / "filings"
+    filings.mkdir(parents=True)
+    write_json(
+        filings / "filings_index.json",
+        {"summary": {"total": 3, "with_body": 3}, "filings": []},
+        compact=False,
+    )
+    reports = [_report("AKZA.AS"), _report("OTHER.AS")]
+    seen: list[str] = []
+
+    def _track_ingest(target, **kwargs):
+        seen.append(target.ticker)
+        return {"ticker": target.ticker, "improved": False, "ticker_budget_hit": False}
+
+    critical = type(
+        "CP",
+        (),
+        {
+            "force_discovery_scan": False,
+            "auto_pin_tickers": [],
+            "primary_blocker": None,
+            "thin_need_discovery": [],
+            "unmeasured": [],
+            "zero_body": [],
+            "indexed_without_body": [],
+            "to_dict": lambda self: {},
+        },
+    )()
+
+    with (
+        patch(
+            "value_investor.library_ingest_loop.load_library_buy_tier_reports",
+            return_value=reports,
+        ),
+        patch(
+            "value_investor.library_ingest_loop.snapshot_library_ingest_health",
+            return_value={"unmeasured_buy_tier": 0, "zero_body_buy_tier": 0},
+        ),
+        patch("value_investor.library_ingest_loop.append_library_ingest_health_log"),
+        patch(
+            "value_investor.library_ingest_loop._ingest_single_library_target",
+            side_effect=_track_ingest,
+        ),
+        patch(
+            "value_investor.ingest_critical_path.assess_library_ingest_critical_path",
+            return_value=critical,
+        ),
+        patch("value_investor.ingest_critical_path.persist_ingest_critical_path"),
+        patch(
+            "value_investor.ingest_critical_path.apply_critical_path_to_target_order",
+            side_effect=lambda targets, _c: targets,
+        ),
+    ):
+        result = run_library_ingest_loop(
+            market,
+            library_root=root,
+            max_targets=1,
+            max_runtime_seconds=600,
+            discovery_scan=False,
+            deepen_history=False,
+            pin_tickers=["AKZA.AS"],
+            pins_path=tmp_path / "no_pins.json",
+            deviations_path=tmp_path / "deviations.json",
+        )
+
+    assert seen == ["AKZA.AS"]
+    assert [row.ticker for row in result.targets] == ["AKZA.AS"]
+    assert result.targets[0].reason == "maintain"
+
+
 def test_blocker_cooldown_demotes_previous_hard_name(tmp_path: Path):
     from datetime import UTC, datetime
 

@@ -356,6 +356,8 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.umicore.com/files/secure-documents/8b39d7eb-8694-4c9b-9dfc-5b12a2d2cf81.pdf",
     ],
     "MELE.BR": [
+        # Consolidated IFRS group annual report (not the Belgian parent statutory PDF).
+        "https://media.melexis.com/-/media/files/documents/investor-relations/reports/annual-reports/en/2025-annual-report-melexis-en.pdf",
         "https://www.melexis.com/-/media/files/documents/investor-relations/2026/en/260204-melexis-q4-2025-investor-presentation.pdf?ts=20260205t0821293810",
         "https://www.melexis.com/-/media/files/documents/press-releases/2026/pr_eng_melexis_q4-2025.pdf?ts=20260203t1849342568",
         "https://www.melexis.com/-/media/files/documents/investor-relations/reports/statutory-reports/en/2024-statutory-report-melexis-en.pdf?ts=20250410t1351177737",
@@ -3291,6 +3293,18 @@ def _apply_headline_period(
         # Swedish report headlines ("Volvo Group – the second quarter 2026",
         # "Interim report 1 January - 30 June") carry no RNS period wording.
         period = str(item["cision_period"])
+    elif item.get("source") == "esef_direct":
+        # Headlines are "ESEF report period end YYYY-MM-DD". iXBRL extracts
+        # often start mid-statement, so RNS headline/body rules return other.
+        # The ESEF mandate is the annual financial report, including a June
+        # or September year-end (Pernod Ricard). An explicit interim marker
+        # is the only reason to consult the month.
+        esef_period = _esef_period_from_period_end(
+            str(item.get("period_end") or ""),
+            row=item,
+        )
+        if esef_period:
+            period = esef_period
     elif (
         period == "other"
         and body_snippet
@@ -4092,7 +4106,7 @@ def classify_rns_headline(
     elif re.search(r"\b(half[- ]year report|interim results|hy\d{2})\b", blob, re.I):
         return "interim"
     if "allowlist" in blob:
-        if re.search(r"(annual_report|full_year|ara\d{2})", blob, re.I):
+        if re.search(r"(annual[-_]report|full[-_]year|ara\d{2})", blob, re.I):
             return "annual"
         if re.search(r"hy\d{2}", blob, re.I):
             return "interim"
@@ -4207,6 +4221,14 @@ def classify_filing_entity_type(
         return "consolidated"
 
     if classify_filing_period(headline, category=category or None, form=row.get("form")) in {
+        "annual",
+        "interim",
+    }:
+        return "consolidated"
+
+    # Period was set from the ESEF period-end month; the headline does not
+    # contain "annual" / "interim", so the check above stays other.
+    if str(row.get("source") or "") == "esef_direct" and str(row.get("period") or "") in {
         "annual",
         "interim",
     }:
@@ -5074,6 +5096,117 @@ def _esef_one_report_per_period(rows: list[dict[str, Any]]) -> list[dict[str, An
     return [row for _period, row in ordered] + passthrough
 
 
+_ESEF_INTERIM_MARKER = re.compile(
+    r"\b(?:interim|half[- ]year|halfyear|semi[- ]annual|semestre|halbjahr)\b",
+    re.I,
+)
+_ESEF_PACKAGE_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+
+
+def _esef_row_has_interim_marker(row: dict[str, Any] | None) -> bool:
+    """True when the row itself says interim or half-year, not merely a month."""
+    if not row:
+        return False
+    blob = " ".join(str(row.get(key) or "") for key in ("headline", "summary", "url", "category"))
+    return bool(_ESEF_INTERIM_MARKER.search(blob))
+
+
+def _esef_period_from_period_end(
+    period_end: str | None,
+    *,
+    row: dict[str, Any] | None = None,
+) -> str | None:
+    """Classify an ESEF package as annual unless it is explicitly an interim.
+
+    ESEF covers the annual financial report, so the period-end month is not a
+    half-year signal. Pernod Ricard's 30 June year-end is an annual. June and
+    September become interim only when the row also carries an interim or
+    half-year marker. Returns None when ``period_end`` is missing or not a date.
+    """
+    text = str(period_end or "").strip()
+    if len(text) < 7 or not text[5:7].isdigit():
+        return None
+    month = int(text[5:7])
+    if month < 1 or month > 12:
+        return None
+    if _esef_row_has_interim_marker(row) and month in {6, 9}:
+        return "interim"
+    return "annual"
+
+
+def _esef_package_period_end(url: str) -> str | None:
+    """Period date embedded in the package filename, not the API directory.
+
+    filings.xbrl.org sometimes files a package under the wrong ``period_end``
+    directory. ``mele-2024-12-31-nl.xhtml`` stored under ``2025-12-31`` is the
+    FY2024 Dutch annual, the same report as the English ``mele-2024-12-31-en``
+    package.
+    """
+    name = str(url or "").rsplit("/", 1)[-1]
+    match = _ESEF_PACKAGE_DATE.search(name)
+    if match is None or _esef_period_end_dt(match.group(1)) is None:
+        return None
+    return match.group(1)
+
+
+def _esef_align_row_period_end(row: dict[str, Any]) -> dict[str, Any]:
+    """Trust the package filename when it disagrees with the indexed period end."""
+    if str(row.get("source") or "") != "esef_direct":
+        return row
+    package_end = _esef_package_period_end(str(row.get("url") or ""))
+    if not package_end:
+        return row
+    current = str(row.get("period_end") or "")[:10]
+    if current == package_end:
+        return row
+    item = dict(row)
+    item["period_end"] = package_end
+    period_dt = _esef_period_end_dt(package_end)
+    item["published_at"] = period_dt.isoformat() if period_dt else package_end
+    headline = f"ESEF report period end {package_end}"
+    item["headline"] = headline
+    item["summary"] = headline
+    return item
+
+
+def _esef_prefer_language_row(
+    current: dict[str, Any],
+    candidate: dict[str, Any],
+) -> dict[str, Any]:
+    """Keep the better language variant; English wins, then a row that has a body."""
+    current_score = _esef_report_language_score(str(current.get("url") or ""))
+    candidate_score = _esef_report_language_score(str(candidate.get("url") or ""))
+    if candidate_score != current_score:
+        return candidate if candidate_score > current_score else current
+    if candidate.get("has_body") and not current.get("has_body"):
+        return candidate
+    return current
+
+
+def _reconcile_esef_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Align package dates, then keep one ESEF row per period (English first)."""
+    aligned = [_esef_align_row_period_end(row) for row in rows]
+    best: dict[str, dict[str, Any]] = {}
+    for row in aligned:
+        if str(row.get("source") or "") != "esef_direct":
+            continue
+        period_end = str(row.get("period_end") or "").strip()
+        if not period_end:
+            continue
+        current = best.get(period_end)
+        best[period_end] = row if current is None else _esef_prefer_language_row(current, row)
+    kept = {id(row) for row in best.values()}
+    reconciled: list[dict[str, Any]] = []
+    for row in aligned:
+        if str(row.get("source") or "") != "esef_direct":
+            reconciled.append(row)
+            continue
+        period_end = str(row.get("period_end") or "").strip()
+        if not period_end or id(row) in kept:
+            reconciled.append(row)
+    return reconciled
+
+
 def _esef_period_end_dt(period_end: str) -> datetime | None:
     text = (period_end or "").strip()
     if not text:
@@ -5239,10 +5372,22 @@ def fetch_filings_esef_direct(
             report_path if report_path.startswith("http") else f"{ESEF_FILINGS_BASE}{report_path}"
         )
         headline = f"ESEF report period end {period_end or 'unknown'}"
+        package_end = _esef_package_period_end(file_url)
+        if package_end and package_end != (period_end or "")[:10]:
+            period_end = package_end
+            period_dt = _esef_period_end_dt(period_end)
+            published = period_dt.isoformat() if period_dt else period_end
+            headline = f"ESEF report period end {period_end}"
+        provisional = {
+            "headline": headline,
+            "summary": headline,
+            "url": file_url,
+            "category": "ESEF",
+            "period_end": period_end,
+        }
         period = classify_filing_period(headline, form="ESEF")
-        if period == "other" and period_end:
-            month = int(period_end[5:7]) if len(period_end) >= 7 else 0
-            period = "interim" if month in {6, 9} else "annual"
+        if period == "other":
+            period = _esef_period_from_period_end(period_end, row=provisional) or period
         raw_rows.append(
             {
                 "id": _filing_id("esef_direct", report_path),
@@ -13134,6 +13279,7 @@ def ingest_filings(
     )
 
     merged = merge_filings(*groups) if groups else []
+    merged = _reconcile_esef_rows(merged)
     merged = normalize_companies_house_index_rows(merged)
     if regime in {"uk_rns", "euro_filings"}:
         merged = enrich_filing_rows(

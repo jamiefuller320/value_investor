@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T06:00:12+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T09:33:02+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -321,6 +321,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N290 | **Overlapping observe book from early exits** | An overlapping second strategy book that applies early-exit lessons would not speed the primary book's 48-mature count. The count is 63 sessions from each fill, capped at 6 per entry week. Keep the idea as one observe-only challenger for the version review. It does not replace the sealed exit. Exit labs including round 3 made no pick. | Owner strategy book mature_count reaches 48, then a version review can consider one observe challenger. _(machine-checked)_ |
 | N293 | **Restore Companies House numbers a dashboard commit reverted** | Commit 4d84e97 audited companies_house_numbers.json and corrected 16 bindings. A later dashboard data commit restored the old numbers for ABF.L, ATYM.L, BGEO.L, BME.L, CAPD.L, GCP.L, GFTU.L, LRE.L, N91.L, NEW.L, POLN.L, PPH.L and PTEC.L. PR 1574 restores only SN.L, KGF.L and RHIM.L because those are what test_committed_map_corrections_hold checks. | Next edit to docs/data/companies_house_numbers.json, or the next Companies House map audit |
 | N294 | **Live SEC fill-only filing_aligned epoch for US names (after N292 ledger)** | Promote the N292 sealed fill-only arm (SEC OCF − capex only where Yahoo lacks the year's OCF or capex row) to the live US filing_aligned input as a named cold start, once its fill ledger shows SEC fills agree with Yahoo's later rows. REIT rows_missing fills need a capex-definition decision first. | sec_filing_aligned_twin.json fill_only.summary.ledger_agreed >= 15 with ledger_disagreed <= 3 _(machine-checked)_ |
+| N295 | **Key bodies should require the latest fiscal year** | key_bodies and buy-tier flip-lag are true when any annual row has a body. They do not compare period_end to the latest expected fiscal year. MELE.BR was ready on the English ESEF FY2024 package alone before the consolidated FY2025 annual was allowlisted. filings.xbrl.org still has no 20251231 package. A recency rule belongs with the key-bodies bind, separate from memo recency and from the index-write stamp bodies_at. The Belgian parent statutory PDF stays out of FCF and EPS. | When key_bodies or flip-lag is next changed, or when a buy-tier name's newest annual period_end is more than one fiscal year behind the decision date. |
 
 ---
 

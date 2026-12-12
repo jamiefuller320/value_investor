@@ -872,11 +872,17 @@ def run_library_ingest_loop(
         )
         result.recorded_gap_closure = True
 
+    # An explicit pin is one-name work. Names whose bodies are all ``other``
+    # (ESEF year-end packages demoted off annual) are not filing-count gaps, so
+    # gap-only selection would skip the pin and the cascade would never relabel
+    # the bodies it already fetched.
+    pinned_only = False
     if pin_tickers:
         pin_set = {str(t or "").strip().upper() for t in pin_tickers if str(t or "").strip()}
         pinned = [row for row in reports if row.ticker.upper() in pin_set]
         if pinned:
             reports = pinned
+            pinned_only = True
 
     # Wall clock covers discovery + deepen so schedule jobs exit before GHA timeout.
     # Discovery is capped so a forced full-universe listing scan cannot spend the
@@ -941,6 +947,7 @@ def run_library_ingest_loop(
         market_id=market_id,
         max_targets=max_targets,
         discovery_bonus_by_ticker=discovery_bonus_by_ticker,
+        gap_only=not pinned_only,
     )
     if not pin_tickers:
         result.targets = apply_critical_path_to_target_order(result.targets, critical)
