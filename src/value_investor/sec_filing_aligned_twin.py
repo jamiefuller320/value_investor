@@ -74,6 +74,50 @@ SAME_UNIT_OCF_RATIO = (0.5, 2.0)
 TWIN_FINDING_TITLE = "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier"
 STORE_FAILED_TITLE = "SEC filing_aligned twin observe failed"
 
+# N292 sealed fill-only arm: SEC enters filing_aligned only where Yahoo has no
+# OCF or capex row for SEC's latest fiscal year. Editing FILL_ONLY_RULES breaks
+# the sealed fingerprint test; a rule change is a new epoch id, not an edit.
+FILL_ONLY_EPOCH_ID = "sec-fill-only-twin-v0"
+FILL_ONLY_SEALED_AT = "2026-12-12"
+FILL_ONLY_LEARNING_QUESTION = (
+    "If SEC companyfacts OCF − capex filled US filing_aligned only where Yahoo "
+    "annual cash-flow lacks the OCF or capex row for SEC's latest fiscal year, "
+    "how many buy-tier memos would change policy FCF / basis, and do the fills "
+    "agree with the next Yahoo vendor refresh?"
+)
+FILL_YEAR_ABSENT = "year_absent"
+FILL_ROWS_MISSING = "rows_missing"
+SKIP_YAHOO_ROWS_PRESENT = "yahoo_rows_present"
+SKIP_NO_UNIT_ANCHOR = "no_unit_anchor"
+SKIP_UNIT_ANCHOR_MISMATCH = "unit_anchor_mismatch"
+FILL_ONLY_RULES: dict[str, Any] = {
+    "fill_when": [
+        f"{FILL_YEAR_ABSENT}: Yahoo cash_flow has no row for SEC latest fiscal_year_label",
+        f"{FILL_ROWS_MISSING}: Yahoo row lacks Operating Cash Flow or Capital Expenditure",
+    ],
+    "fill_value": "SEC latest free_cashflow (OCF − capex, extract version 2)",
+    "fiscal_year": "SEC latest fiscal_year_label",
+    "unit_anchor": (
+        "newest SEC annual period with a Yahoo Operating Cash Flow for the same "
+        "label; SEC/Yahoo OCF ratio must sit in SAME_UNIT_OCF_RATIO, else no fill"
+    ),
+    "same_unit_ocf_ratio": list(SAME_UNIT_OCF_RATIO),
+    "otherwise": "Yahoo filing_aligned unchanged",
+    "influences_live": False,
+}
+FILL_ONLY_FINDING_TITLE = (
+    "SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier"
+)
+# A fill is checked against Yahoo once the vendor publishes that year's rows.
+FILL_AGREE_GAP = 0.10
+
+
+def fill_only_rules_sha256() -> str:
+    import hashlib
+
+    blob = json.dumps(FILL_ONLY_RULES, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
 
 def _memo_signal(ticker_dir: Path) -> str:
     try:
@@ -227,6 +271,55 @@ def gap_decomposition(
     return out
 
 
+def _yahoo_year_rows(financials: dict[str, Any], label: str | None) -> dict[str, Any] | None:
+    cash_flow = financials.get("cash_flow") or {}
+    rows = cash_flow.get(label) if isinstance(cash_flow, dict) and label else None
+    return rows if isinstance(rows, dict) else None
+
+
+def fill_only_decision(
+    companyfacts: dict[str, Any],
+    financials: dict[str, Any],
+    year_label: str | None,
+) -> dict[str, Any]:
+    """Whether the sealed fill-only arm feeds SEC for this name, and why."""
+    rows = _yahoo_year_rows(financials, year_label)
+    if rows is None:
+        reason = FILL_YEAR_ABSENT
+    elif (
+        _annual_label_value(rows, _OPERATING_CASHFLOW_LABELS) is None
+        or _annual_label_value(rows, _CAPEX_LABELS) is None
+    ):
+        reason = FILL_ROWS_MISSING
+    else:
+        return {"filled": False, "reason": SKIP_YAHOO_ROWS_PRESENT}
+    periods = companyfacts.get("annual")
+    if not isinstance(periods, list) or not periods:
+        latest = companyfacts.get("latest")
+        periods = [latest] if isinstance(latest, dict) else []
+    for period in sorted(
+        (p for p in periods if isinstance(p, dict)),
+        key=lambda p: str(p.get("period_end") or ""),
+        reverse=True,
+    ):
+        sec_ocf = _fact_value(period, "operating_cashflow")
+        anchor_rows = _yahoo_year_rows(financials, str(period.get("fiscal_year_label") or ""))
+        yahoo_ocf = (
+            _annual_label_value(anchor_rows, _OPERATING_CASHFLOW_LABELS) if anchor_rows else None
+        )
+        if not sec_ocf or not yahoo_ocf:
+            continue
+        ratio = sec_ocf / yahoo_ocf
+        anchor = {
+            "anchor_year": str(period.get("fiscal_year_label")),
+            "anchor_ocf_ratio": round(ratio, 4),
+        }
+        if not SAME_UNIT_OCF_RATIO[0] <= ratio <= SAME_UNIT_OCF_RATIO[1]:
+            return {"filled": False, "reason": SKIP_UNIT_ANCHOR_MISMATCH, "gap": reason, **anchor}
+        return {"filled": True, "reason": reason, **anchor}
+    return {"filled": False, "reason": SKIP_NO_UNIT_ANCHOR, "gap": reason}
+
+
 def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
     """Compare Yahoo vs SEC filing_aligned inside reconcile_fcf for one memo."""
     sources_dir = ticker_dir / "sources"
@@ -272,6 +365,8 @@ def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
     yahoo_summary = _bundle_summary(yahoo_bundle)
     sec_summary = _bundle_summary(sec_bundle)
     changed = _policy_changed(yahoo_summary, sec_summary)
+    fill = fill_only_decision(companyfacts, financials, year_label)
+    fill["policy_changed"] = bool(fill["filled"] and changed)
     return {
         "ticker": ticker_dir.name,
         "signal": signal,
@@ -288,6 +383,7 @@ def twin_row(ticker_dir: Path) -> dict[str, Any] | None:
         "gap": gap_decomposition(
             companyfacts, rows, sec_fcf=float(sec_fcf), yahoo_fcf=float(yahoo_aligned)
         ),
+        "fill_only": fill,
         "influences_live": False,
     }
 
@@ -301,21 +397,153 @@ def gap_class_counts(rows: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
+def _ledger_key(market_id: str, ticker: str, fiscal_year: str) -> str:
+    return f"{market_id}:{ticker}:{fiscal_year}"
+
+
+def _resolve_fill(entry: dict[str, Any], financials: dict[str, Any] | None, now: str) -> None:
+    """Score an open fill once Yahoo publishes OCF and capex for that year."""
+    rows = _yahoo_year_rows(financials or {}, str(entry.get("fiscal_year") or ""))
+    if rows is None or _annual_label_value(rows, _OPERATING_CASHFLOW_LABELS) is None:
+        return
+    if _annual_label_value(rows, _CAPEX_LABELS) is None:
+        return
+    yahoo_fcf = _filing_aligned_fcf_from_year_rows(rows)
+    if yahoo_fcf is None:
+        return
+    gap = _rel_gap(float(entry["sec_fcf"]), float(yahoo_fcf))
+    entry.update(
+        {
+            "status": "agreed" if gap is not None and gap <= FILL_AGREE_GAP else "disagreed",
+            "resolved_at": now,
+            "yahoo_fcf_on_resolve": yahoo_fcf,
+            "resolve_gap": round(gap, 4) if gap is not None else None,
+        }
+    )
+
+
+def build_fill_only_section(
+    rows: list[dict[str, Any]],
+    *,
+    previous: dict[str, Any] | None,
+    financials_by_name: dict[tuple[str, str], dict[str, Any] | None],
+    now: str,
+) -> dict[str, Any]:
+    prior = (previous or {}).get("fill_only") if isinstance(previous, dict) else None
+    ledger: dict[str, dict[str, Any]] = {}
+    if isinstance(prior, dict) and prior.get("epoch_id") == FILL_ONLY_EPOCH_ID:
+        ledger = {
+            str(k): dict(v) for k, v in (prior.get("ledger") or {}).items() if isinstance(v, dict)
+        }
+    filled = [r for r in rows if (r.get("fill_only") or {}).get("filled")]
+    for row in filled:
+        key = _ledger_key(row["market_id"], row["ticker"], str(row["fiscal_year_label"]))
+        entry = ledger.setdefault(
+            key,
+            {
+                "market_id": row["market_id"],
+                "ticker": row["ticker"],
+                "fiscal_year": str(row["fiscal_year_label"]),
+                "reason": row["fill_only"]["reason"],
+                "sec_fcf": row["sec_fcf"],
+                "first_filled_at": now,
+                "status": "open",
+            },
+        )
+        entry["last_seen_at"] = now
+        if entry.get("status") == "open":
+            entry["sec_fcf"] = row["sec_fcf"]
+            entry["buy_tier"] = row["buy_tier"]
+    for entry in ledger.values():
+        if entry.get("status") == "open":
+            _resolve_fill(
+                entry,
+                financials_by_name.get((str(entry.get("market_id")), str(entry.get("ticker")))),
+                now,
+            )
+
+    reasons = (
+        FILL_YEAR_ABSENT,
+        FILL_ROWS_MISSING,
+        SKIP_YAHOO_ROWS_PRESENT,
+        SKIP_NO_UNIT_ANCHOR,
+        SKIP_UNIT_ANCHOR_MISMATCH,
+    )
+    buy = [r for r in rows if r["buy_tier"]]
+    decisions = {
+        name: sum(1 for r in buy if (r.get("fill_only") or {}).get("reason") == name)
+        for name in reasons
+    }
+    changed = [r for r in filled if r["fill_only"]["policy_changed"]]
+    changed.sort(key=lambda r: (0 if r["buy_tier"] else 1, r["market_id"], r["ticker"]))
+    statuses = [str(e.get("status")) for e in ledger.values()]
+    return {
+        "epoch_id": FILL_ONLY_EPOCH_ID,
+        "deferred_id": "N292",
+        "status": "sealed_observe_only",
+        "sealed_at": FILL_ONLY_SEALED_AT,
+        "rules": FILL_ONLY_RULES,
+        "rules_sha256": fill_only_rules_sha256(),
+        "learning_question": FILL_ONLY_LEARNING_QUESTION,
+        "observe_only": True,
+        "influences_live": False,
+        "summary": {
+            "filled": len(filled),
+            "filled_buy_tier": sum(1 for r in filled if r["buy_tier"]),
+            "policy_changed": len(changed),
+            "policy_changed_buy_tier": sum(1 for r in changed if r["buy_tier"]),
+            "decisions_buy_tier": decisions,
+            "ledger_open": statuses.count("open"),
+            "ledger_agreed": statuses.count("agreed"),
+            "ledger_disagreed": statuses.count("disagreed"),
+            "agree_gap": FILL_AGREE_GAP,
+        },
+        "policy_changed": [
+            {
+                "market_id": r["market_id"],
+                "ticker": r["ticker"],
+                "signal": r["signal"],
+                "buy_tier": r["buy_tier"],
+                "fiscal_year_label": r["fiscal_year_label"],
+                "reason": r["fill_only"]["reason"],
+                "sec_fcf": r["sec_fcf"],
+                "yahoo_filing_aligned": r["yahoo_filing_aligned"],
+                "yahoo": r["yahoo"],
+                "fill_twin": r["sec_twin"],
+            }
+            for r in changed[:MAX_LISTED_ROWS]
+        ],
+        "ledger": dict(sorted(ledger.items())),
+    }
+
+
 def build_sec_filing_aligned_twin(
     library_root: Path = DEFAULT_LIBRARY_ROOT,
     *,
     markets: tuple[str, ...] = US_SEC_MARKETS,
     now: datetime | None = None,
+    previous: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now = now or datetime.now(UTC)
     rows: list[dict[str, Any]] = []
     by_market: dict[str, Any] = {}
+    prior_fill = (previous or {}).get("fill_only") if isinstance(previous, dict) else None
+    open_names = {
+        (str(e.get("market_id")), str(e.get("ticker")))
+        for e in ((prior_fill or {}).get("ledger") or {}).values()
+        if isinstance(e, dict) and e.get("status") == "open"
+    }
+    financials_by_name: dict[tuple[str, str], dict[str, Any] | None] = {}
     for market_id in markets:
         research_dir = committed_research_dir(market_id, library_root=Path(library_root))
         if not research_dir.is_dir():
             continue
         market_rows: list[dict[str, Any]] = []
         for ticker_dir in sorted(p for p in research_dir.iterdir() if p.is_dir()):
+            if (market_id, ticker_dir.name) in open_names:
+                financials_by_name[(market_id, ticker_dir.name)] = _load_financials(
+                    ticker_dir / "sources"
+                )
             row = twin_row(ticker_dir)
             if row is None:
                 continue
@@ -368,6 +596,12 @@ def build_sec_filing_aligned_twin(
         },
         "markets": by_market,
         "policy_changed": changed[:MAX_LISTED_ROWS],
+        "fill_only": build_fill_only_section(
+            rows,
+            previous=previous,
+            financials_by_name=financials_by_name,
+            now=now.isoformat(),
+        ),
         "limitations": (
             "SEC capex is PP&E-tagged only; Yahoo CapEx can include software/intangibles. "
             "ADR unit/currency joins can inflate raw divergence. Twin does not rewrite live "
@@ -383,9 +617,14 @@ def refresh_sec_filing_aligned_twin(
     persist: bool = True,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    payload = build_sec_filing_aligned_twin(library_root, now=now)
+    path = Path(store_path)
+    previous: dict[str, Any] | None = None
+    if path.is_file():
+        # A corrupt store raises (observe-failed finding) rather than wiping the fill ledger.
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        previous = loaded if isinstance(loaded, dict) else None
+    payload = build_sec_filing_aligned_twin(library_root, now=now, previous=previous)
     if persist:
-        path = Path(store_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return payload
@@ -423,6 +662,50 @@ def ops_findings_from_sec_filing_aligned_twin(payload: dict[str, Any]) -> list[d
                 + f"Observe twin {payload.get('epoch_id')} "
                 f"(influences_live=false); live scoring still reads Yahoo. See "
                 "docs/ops/sec-companyfacts.md."
+            ),
+            "auto_fixable": False,
+        }
+    ]
+
+
+def ops_findings_from_fill_only_twin(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    section = payload.get("fill_only") or {}
+    summary = section.get("summary") or {}
+    filled = int(summary.get("filled_buy_tier") or 0)
+    if not filled:
+        return []
+    changed = int(summary.get("policy_changed_buy_tier") or 0)
+    decisions = summary.get("decisions_buy_tier") or {}
+    listed = "; ".join(
+        [
+            f"{r['ticker']} ({str(r.get('reason') or '').replace('_', ' ')}) "
+            f"Yahoo {_short_fcf((r.get('yahoo') or {}).get('policy_fcf'))} → "
+            f"SEC {_short_fcf((r.get('fill_twin') or {}).get('policy_fcf'))}"
+            for r in (section.get("policy_changed") or [])
+            if r.get("buy_tier")
+        ][:5]
+    )
+    skipped = int(decisions.get(SKIP_NO_UNIT_ANCHOR) or 0) + int(
+        decisions.get(SKIP_UNIT_ANCHOR_MISMATCH) or 0
+    )
+    return [
+        {
+            "severity": "info",
+            "category": "research",
+            "title": FILL_ONLY_FINDING_TITLE,
+            "summary": (
+                f"{filled} US buy-tier memo name(s) lack the Yahoo OCF or capex row for "
+                f"SEC's latest fiscal year ({decisions.get(FILL_YEAR_ABSENT, 0)} year not "
+                f"yet in Yahoo, {decisions.get(FILL_ROWS_MISSING, 0)} row missing); the "
+                f"sealed fill-only arm would change policy FCF/basis on {changed}"
+                + (f": {listed}" if listed else "")
+                + ". "
+                + (f"{skipped} skipped for no matching-unit anchor year. " if skipped else "")
+                + f"Fill ledger vs later Yahoo rows: {summary.get('ledger_agreed', 0)} agreed, "
+                f"{summary.get('ledger_disagreed', 0)} disagreed, "
+                f"{summary.get('ledger_open', 0)} open. Sealed twin "
+                f"{section.get('epoch_id')} (influences_live=false); live scoring still "
+                "reads Yahoo. See docs/ops/sec-companyfacts.md."
             ),
             "auto_fixable": False,
         }
