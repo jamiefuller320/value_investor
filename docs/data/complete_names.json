@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T02:38:17.668900+00:00",
+  "generated_at": "2026-12-12T06:37:10.101521+00:00",
   "as_of": "2026-12-12",
   "observe_only": true,
   "influences_live": false,
@@ -9,11 +9,13 @@
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "today": {
     "scope": 454,
-    "complete": 345,
-    "complete_share": 0.7599,
+    "complete": 346,
+    "complete_share": 0.7621,
     "complete_7d_ago": null,
     "prior_date": "2026-12-11",
-    "newly_complete": [],
+    "newly_complete": [
+      "ftse350:BNZL.L"
+    ],
     "dropped": [],
     "left_scope_while_complete": [],
     "by_market": {
@@ -51,7 +53,7 @@
       },
       "ftse350": {
         "scope": 77,
-        "complete": 72
+        "complete": 73
       },
       "ftse_mib": {
         "scope": 7,
@@ -112,7 +114,7 @@
       "decline_verdict": 13,
       "sector_verdict": 43,
       "price_chart": 2,
-      "filing_bodies": 7,
+      "filing_bodies": 6,
       "fcf_basis": 3,
       "research_overlay": 56
     },
@@ -162,7 +164,6 @@
         "asx200:IMD.AX",
         "atx:EVN.VI",
         "bel20:UMI.BR",
-        "ftse350:BNZL.L",
         "hang_seng:1109.HK",
         "nasdaq100:CEG"
       ],
@@ -189,120 +190,120 @@
         "euro_stoxx50:BAS.DE"
       ]
     },
-    "complete_with_fresh_memo": 183
+    "complete_with_fresh_memo": 184
   },
   "speed": {
     "days_measured_7d": 2,
-    "newly_complete_7d": 14,
+    "newly_complete_7d": 15,
     "dropped_7d": 7,
-    "net_7d": 7,
-    "newly_complete_per_day_7d": 7.0,
-    "median_days_to_complete_28d": 0,
-    "completions_with_known_entry_28d": 13
+    "net_7d": 8,
+    "newly_complete_per_day_7d": 7.5,
+    "median_days_to_complete_28d": 0.0,
+    "completions_with_known_entry_28d": 14
   },
   "ingest_schedule": {
     "available": true,
     "window_days": 7,
     "late_start_minutes": 60,
-    "runs_7d": 313,
-    "runner_hours_7d": 284.9,
-    "lost_7d": 36,
-    "late_scheduled_starts_7d": 105,
-    "issues_7d": 141,
+    "runs_7d": 323,
+    "runner_hours_7d": 296.7,
+    "lost_7d": 39,
+    "late_scheduled_starts_7d": 110,
+    "issues_7d": 149,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 120,
-        "runner_hours": 38.6,
-        "lost": 19,
-        "late_scheduled_starts": 11,
-        "scheduled_runs": 11,
-        "median_schedule_delay_minutes": 728,
+        "runs": 124,
+        "runner_hours": 42.3,
+        "lost": 22,
+        "late_scheduled_starts": 12,
+        "scheduled_runs": 12,
+        "median_schedule_delay_minutes": 774,
         "fetch_error": null
       },
       "euro-ingest-loop.yml": {
-        "runs": 25,
-        "runner_hours": 1.6,
+        "runs": 27,
+        "runner_hours": 1.7,
         "lost": 0,
-        "late_scheduled_starts": 21,
-        "scheduled_runs": 23,
-        "median_schedule_delay_minutes": 453,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 25,
+        "median_schedule_delay_minutes": 466,
         "fetch_error": null
       },
       "library-ingest-sprint.yml": {
-        "runs": 49,
-        "runner_hours": 65.1,
+        "runs": 50,
+        "runner_hours": 66.4,
         "lost": 1,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 23,
-        "median_schedule_delay_minutes": 438,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 24,
+        "median_schedule_delay_minutes": 447,
         "fetch_error": null
       },
       "library-ingest-sprint-2.yml": {
-        "runs": 49,
-        "runner_hours": 67.1,
+        "runs": 50,
+        "runner_hours": 69.6,
         "lost": 0,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 23,
-        "median_schedule_delay_minutes": 433,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 24,
+        "median_schedule_delay_minutes": 440,
         "fetch_error": null
       },
       "library-ingest-maintenance.yml": {
-        "runs": 49,
-        "runner_hours": 108.2,
+        "runs": 50,
+        "runner_hours": 112.4,
         "lost": 4,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 23,
-        "median_schedule_delay_minutes": 446,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 24,
+        "median_schedule_delay_minutes": 456,
         "fetch_error": null
       },
       "universe-filing-archive-pack.yml": {
-        "runs": 21,
+        "runs": 22,
         "runner_hours": 4.3,
         "lost": 12,
-        "late_scheduled_starts": 7,
-        "scheduled_runs": 7,
-        "median_schedule_delay_minutes": 514,
+        "late_scheduled_starts": 6,
+        "scheduled_runs": 6,
+        "median_schedule_delay_minutes": 542,
         "fetch_error": null
       }
     },
     "examples": [
-      "ingest-loop.yml: 19 lost, 11 late of 120 runs",
-      "euro-ingest-loop.yml: 0 lost, 21 late of 25 runs",
-      "library-ingest-sprint.yml: 1 lost, 22 late of 49 runs",
-      "library-ingest-sprint-2.yml: 0 lost, 22 late of 49 runs",
-      "library-ingest-maintenance.yml: 4 lost, 22 late of 49 runs",
-      "universe-filing-archive-pack.yml: 12 lost, 7 late of 21 runs"
+      "ingest-loop.yml: 22 lost, 12 late of 124 runs",
+      "euro-ingest-loop.yml: 0 lost, 23 late of 27 runs",
+      "library-ingest-sprint.yml: 1 lost, 23 late of 50 runs",
+      "library-ingest-sprint-2.yml: 0 lost, 23 late of 50 runs",
+      "library-ingest-maintenance.yml: 4 lost, 23 late of 50 runs",
+      "universe-filing-archive-pack.yml: 12 lost, 6 late of 22 runs"
     ],
-    "newly_complete_7d": 14,
-    "runner_hours_per_newly_complete_7d": 20.3
+    "newly_complete_7d": 15,
+    "runner_hours_per_newly_complete_7d": 19.8
   },
   "cold_store": {
     "available": true,
     "runbook": "docs/ops/universe-filing-archive-pack.md",
     "last_run": {
-      "at": "2026-12-11T22:03:52.039321+00:00",
+      "at": "2026-12-12T05:50:12.722660+00:00",
       "outcome": "apply_complete",
-      "objects_written": 32,
+      "objects_written": 18,
       "stage": 4,
       "max_units": 32
     },
-    "apply_runs_28d": 1,
-    "pairs_written_28d": 34,
-    "pairs_compared_28d": 0,
-    "pairs_rewritten_28d": 0,
-    "rewrite_share_28d": null,
-    "distinct_pairs_seen": 34,
-    "retained": null,
-    "entry_miss_rate": 0.2746,
-    "entry_miss_count": 145,
+    "apply_runs_28d": 2,
+    "pairs_written_28d": 52,
+    "pairs_compared_28d": 18,
+    "pairs_rewritten_28d": 2,
+    "rewrite_share_28d": 0.1111,
+    "distinct_pairs_seen": 50,
+    "retained": true,
+    "entry_miss_rate": 0.2727,
+    "entry_miss_count": 144,
     "entry_cohort": 528,
     "persistence": {
       "recorded": true,
       "backend": "s3",
-      "updated_at": "2026-12-11T22:24:03.703201+00:00",
+      "updated_at": "2026-12-12T05:57:31.884251+00:00",
       "configured": true,
-      "restored_indexes": 0,
-      "uploaded_files": 96,
+      "restored_indexes": 69,
+      "uploaded_files": 54,
       "ok": true,
       "error": null
     },
@@ -422,7 +423,7 @@
       "id": "filing_bodies",
       "kind": "completeness",
       "label": "filing bodies missing",
-      "count": 7,
+      "count": 6,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -446,7 +447,7 @@
       "id": "ingest_schedule",
       "kind": "capacity",
       "label": "ingest runs lost or started late",
-      "count": 141,
+      "count": 149,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -529,8 +530,8 @@
     {
       "date": "2026-12-12",
       "scope": 454,
-      "complete": 345,
-      "newly_complete": 0,
+      "complete": 346,
+      "newly_complete": 1,
       "dropped": 0,
       "gap_counts": {
         "bind_inventory_row": 1,
@@ -538,7 +539,7 @@
         "decline_verdict": 13,
         "sector_verdict": 43,
         "price_chart": 2,
-        "filing_bodies": 7,
+        "filing_bodies": 6,
         "fcf_basis": 3,
         "research_overlay": 56
       },
@@ -548,8 +549,8 @@
         "decline_annual_only": 238
       },
       "memo_not_ready": 7,
-      "ingest_schedule_issues": 141,
-      "ingest_runner_hours_7d": 284.9
+      "ingest_schedule_issues": 149,
+      "ingest_runner_hours_7d": 296.7
     }
   ],
   "tracking": {
@@ -982,6 +983,7 @@
         "ftse350:BARC.L",
         "ftse350:BGEO.L",
         "ftse350:BKG.L",
+        "ftse350:BNZL.L",
         "ftse350:BOWL.L",
         "ftse350:BREE.L",
         "ftse350:BT-A.L",
@@ -2061,7 +2063,8 @@
       "nasdaq100:GILD": "2026-12-11",
       "ftse350:BKG.L": "2026-12-11",
       "hang_seng:2359.HK": "2026-12-11",
-      "ftse350:DOCS.L": "2026-12-11"
+      "ftse350:DOCS.L": "2026-12-11",
+      "ftse350:BNZL.L": "2026-12-12"
     },
     "completions": [
       {
@@ -2133,6 +2136,11 @@
         "key": "sp500:CVX",
         "date": "2026-12-11",
         "days": 0
+      },
+      {
+        "key": "ftse350:BNZL.L",
+        "date": "2026-12-12",
+        "days": 1
       }
     ],
     "cold_store": {
@@ -2170,7 +2178,23 @@
         "2026-W50:euro_stoxx50|ADS.DE": "2026-12-11",
         "2026-W50:nasdaq100|ADBE": "2026-12-11",
         "2026-W50:atx|VER.VI": "2026-12-11",
-        "2026-W50:nasdaq100|AMD": "2026-12-11"
+        "2026-W50:nasdaq100|AMD": "2026-12-11",
+        "2026-W50:us_adr_asia|LI": "2026-12-12",
+        "2026-W50:aex|ASML.AS": "2026-12-12",
+        "2026-W50:us_adr_asia|XPEV": "2026-12-12",
+        "2026-W50:bel20|DIE.BR": "2026-12-12",
+        "2026-W50:atx|VOE.VI": "2026-12-12",
+        "2026-W50:iseq20|DQ7A.IR": "2026-12-12",
+        "2026-W50:sp500|ABNB": "2026-12-12",
+        "2026-W50:sp500|AKAM": "2026-12-12",
+        "2026-W50:psi20|EDPR.LS": "2026-12-12",
+        "2026-W50:psi20|CTT.LS": "2026-12-12",
+        "2026-W50:nasdaq100|AMAT": "2026-12-12",
+        "2026-W50:aex|ASM.AS": "2026-12-12",
+        "2026-W50:ftse_mib|BMED.MI": "2026-12-12",
+        "2026-W50:bel20|AZE.BR": "2026-12-12",
+        "2026-W50:nasdaq100|AAPL": "2026-12-12",
+        "2026-W50:atx|WIE.VI": "2026-12-12"
       },
       "runs": [
         {
@@ -2180,6 +2204,14 @@
           "rewrites": 0,
           "compared": false,
           "objects_written": 32
+        },
+        {
+          "run_id": "uap-20261212T055012Z-426c829c",
+          "date": "2026-12-12",
+          "writes": 18,
+          "rewrites": 2,
+          "compared": true,
+          "objects_written": 18
         }
       ]
     }
@@ -3649,10 +3681,8 @@
       "key": "ftse350:BNZL.L",
       "market": "ftse350",
       "ticker": "BNZL.L",
-      "complete": false,
-      "gaps": [
-        "filing_bodies"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [],
       "fcf_source_disagreement": null,
       "memo_recent": true

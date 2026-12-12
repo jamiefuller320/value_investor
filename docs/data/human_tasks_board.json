@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T02:43:36.081428+00:00",
+  "generated_at": "2026-12-12T06:43:51.209700+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -29,11 +29,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "2 attention-parked eng tasks",
-        "updated_at": "2026-12-12T02:41:01.547493+00:00",
+        "updated_at": "2026-12-12T06:40:39.104241+00:00",
         "fingerprint": "3428b128ad94c368",
         "bullets": [
           "Parked tasks: 2 (attention ~2)",
-          "Queue-clearing pause active: False — evaluated 2026-12-12T02:41:01.547493+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-12T06:40:39.104241+00:00",
           "Traffic pause active: False",
           "eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
           "eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned"
@@ -71,7 +71,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-12T02:40:45.272995+00:00",
+        "updated_at": "2026-12-12T06:40:20.671095+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -92,6 +92,48 @@
         "acked_at": "2026-10-09T15:43:43.187966+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "782b2addb6782b0b"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "sunday-shard-epoch0-watch",
+      "title": "Watch shard epoch-0 and near-miss before forking AI",
+      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/market-sharded-learning.md",
+      "doc_anchor": "what-enter-learning-means",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Admitted shard epoch-0 watch · 22",
+        "updated_at": "2026-12-12T05:39:33.933920+00:00",
+        "fingerprint": "dab51f8108b1ddf9",
+        "bullets": [
+          "euro_depth: phase=3 ai=False knob=False holdings=35",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=4",
+          "bel20: phase=0 ai=False knob=False holdings=1",
+          "cac40: phase=1 ai=False knob=False holdings=11",
+          "dax: phase=1 ai=False knob=False holdings=3",
+          "euro_stoxx50: phase=1 ai=False knob=False holdings=7"
+        ],
+        "source_keys": [
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -133,48 +175,6 @@
         "acked_at": "2026-10-22T23:04:33.170376+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "807d87df5a91ac47"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "sunday-shard-epoch0-watch",
-      "title": "Watch shard epoch-0 and near-miss before forking AI",
-      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/market-sharded-learning.md",
-      "doc_anchor": "what-enter-learning-means",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-11T18:38:29.521503+00:00",
-        "fingerprint": "dab51f8108b1ddf9",
-        "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=35",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17",
-          "atx: phase=0 ai=False knob=False holdings=4",
-          "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=11",
-          "dax: phase=1 ai=False knob=False holdings=3",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=7"
-        ],
-        "source_keys": [
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-21T22:54:00.304576+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -1457,7 +1457,7 @@
     {
       "id": "weekday-ingest-post-run-authorise",
       "title": "Authorise ingest review items outside the safe lanes",
-      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). A cross-market total of 3 or fewer is within the cap and is not left for authorisation; a total above 3 is still this kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review, N281). Ops-monitor does not ask again for that already-authorised batch. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
+      "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). A cross-market total of 3 or fewer is within the cap and is not left for authorisation; a total above 3 is still this kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review, N281). Ops-monitor does not ask again for that already-authorised batch. On 2026-12-12 James Fuller also authorised overlay-stale admitted rememos (auth-20261212-overlay-stale-rememo, scope overlay_stale_within_market_cap): the 2026-12-11 18:38 UTC batch of 20 names (reason overlay_stale_*, memo verdict behind the adjusted screen tier) plus later batches of that kind, with filing bodies and each market inside its own cap. A name whose memo landed in another research home is judged against the market that selected it. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
       "automated": false,
       "cadence": "weekday",
       "section_id": "weekday",

@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-12T02:33:40.558866+00:00",
+  "evaluated_at": "2026-12-12T06:34:01.871867+00:00",
   "streams": [
     {
       "id": "catalogue_walker",
       "detail": "last SPIl_EQ outcome miss",
-      "last_run_at": "2026-12-12T02:30:30.288697+00:00"
+      "last_run_at": "2026-12-12T05:36:59.090567+00:00"
     },
     {
       "id": "deepen_slot_1",
       "markets": [],
-      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-12T01:28:37.489462+00:00"
+      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-12T04:20:05.456500+00:00"
     },
     {
       "id": "deepen_slot_2",
       "markets": [],
-      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-12T01:28:37.489462+00:00"
+      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-12T04:20:05.456500+00:00"
     },
     {
       "id": "ftse_ingest_loop",
-      "detail": "ftse last run 2026-12-11T23:57:54.264292+00:00, improved 0, stalled False"
+      "detail": "ftse last run 2026-12-12T06:17:59.320791+00:00, improved 0, stalled False, runtime cutoff left with the next slot"
     },
     {
       "id": "seated_maintenance",
@@ -36,7 +36,7 @@
   },
   "seated_walk": {
     "last_completed": "omxs30",
-    "updated_at": "2026-12-12T01:28:37.489462+00:00",
+    "updated_at": "2026-12-12T04:20:05.456500+00:00",
     "books": [
       "sp500",
       "asx200",
@@ -149,26 +149,8 @@
     "note": "Both deepen slots walk this seated rotation. Reviewed once."
   },
   "pending_heals": [],
-  "authorisation": [
-    {
-      "kind": "rememo_widening",
-      "stream": "admitted_rememo",
-      "detail": "left unauthorised: asx200:A2M.AX, asx200:BWP.AX, asx200:RDX.AX, euro_depth:ANDR.VI, euro_depth:MELE.BR, aex:PRX.AS, ftse_smallcap:TRI.L, euro_stoxx50:TTE.PA, aim:CAM.L, aim:CRW.L, aim:POLR.L, ibex35:ACS.MC, aex:AKZA.AS, aex:ASM.AS, bel20:UMI.BR, hang_seng:0300.HK, hang_seng:2359.HK, hang_seng:6690.HK, atx:OMV.VI, atx:STR.VI"
-    }
-  ],
-  "authorised": [
-    {
-      "kind": "rememo_widening",
-      "stream": "admitted_rememo",
-      "detail": "rememoed 21 names, above the cap of 3",
-      "authorisation_id": "auth-20261130-admitted-rememo",
-      "authorised_by": "James Fuller",
-      "names": [
-        "tsx60:OTEX.TO"
-      ],
-      "apply": "already_rememoed"
-    }
-  ],
+  "authorisation": [],
+  "authorised": [],
   "lane_notes": [
     "Lane A keeps the next slot. A runtime cutoff is not a new task.",
     "Lane B micro-compile stays one ingest task. Sunday clearance and daily so-what are not re-run.",
