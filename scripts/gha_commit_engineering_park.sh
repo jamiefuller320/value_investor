@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Commit an engineering-agent park onto latest origin/main with fetch + retry.
 #
-# Preflight / workflow-permission parks previously ran only on the agent
-# working tree and exited 1 without pushing — the hourly queue redispatched
-# the still-open task and reburned Composer. Re-apply park-task on
-# origin/main each attempt so concurrent queue writers cannot drop the park.
+# Preflight parks re-apply park-task on origin/main each attempt so concurrent
+# queue writers cannot drop the park. The engineering-agent workflow exits 0
+# when this script succeeds so GHA does not count a reburn failure and
+# redispatch the still-open task.
 #
 # Usage:
 #   TASK_ID=eng-… PARK_REASON='…' PARKED_POLICY=preflight_clash \
