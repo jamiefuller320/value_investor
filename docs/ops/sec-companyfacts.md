@@ -82,6 +82,52 @@ House; no companyfacts call).
   policy changes by class, and the twin finding names the counts. First review:
   [sec-fcf-gap-review-2026-12-09.md](sec-fcf-gap-review-2026-12-09.md).
 
+## N292 sealed fill-only arm
+
+**Learning question:** if SEC OCF − capex filled US `filing_aligned` only where
+Yahoo lacks the OCF or capex row for SEC's latest fiscal year, how many
+buy-tier memos would change, and do the fills agree with Yahoo once the vendor
+publishes that year?
+
+The full twin above replaces Yahoo everywhere, so most of its deltas are capex
+definition differences. This arm, like the XBRL EPS fill, only fills a gap:
+where Yahoo has both rows for the year it stays on Yahoo.
+
+Rules (`FILL_ONLY_RULES` in `sec_filing_aligned_twin.py`, sealed 2026-12-12,
+epoch `sec-fill-only-twin-v0`):
+
+| Case | Fill? |
+|------|-------|
+| `year_absent`: Yahoo has no row for SEC's latest fiscal year (a 10-K filed before the vendor refresh) | Yes |
+| `rows_missing`: Yahoo row lacks Operating Cash Flow or Capital Expenditure (REITs with no capex row, a bare Free Cash Flow row) | Yes |
+| `yahoo_rows_present` | No, Yahoo unchanged |
+| `no_unit_anchor` / `unit_anchor_mismatch`: no SEC period with a Yahoo OCF for the same year, or the SEC/Yahoo OCF ratio outside 0.5–2 | No |
+
+The unit anchor uses the newest SEC period that Yahoo also has an OCF for,
+which can be the filled year itself on a `rows_missing` name.
+
+`rules_sha256` in the store fingerprints the rules, and
+`tests/test_sec_filing_aligned_twin.py` pins it. A rule change is a new epoch
+id with a fresh ledger, not an edit; a store written under another epoch id
+does not carry its ledger over.
+
+**Fill ledger.** `fill_only.ledger` keeps one entry per
+`market:ticker:fiscal_year` from its first fill. Once Yahoo publishes OCF and
+capex for that year, the entry is scored: `agreed` when the SEC fill is within
+10% of Yahoo's OCF + capex, else `disagreed`. Scored entries are kept. A
+corrupt store raises (observe-failed finding) rather than wiping the ledger.
+
+First run (2026-12-12): 30 buy-tier names filled (24 year absent, 6 rows
+missing), 25 with a policy FCF change. Year-absent fills carry real news, for
+example SWKS FY2026 OCF fell to 550M from 1,301M while Yahoo still serves the
+FY2025 figure. On the REIT `rows_missing` fills (BXP, DOC, REG) SEC capex
+includes capital improvements and development spend, so SEC FCF is far below
+Yahoo's bare Free Cash Flow row; read those as a definition question, not a
+Yahoo error.
+
+Live scoring still reads Yahoo (`influences_live=false`). A live fill-only
+epoch is a later, separate cold start once the ledger is thick.
+
 ## Ops findings
 
 Daily ops-monitor (`check_sec_companyfacts_coverage`) writes
@@ -94,6 +140,7 @@ compared / diverged counts, top 25 diverged rows).
 | **SEC companyfacts coverage below target on US memos** | info | Under 80% of US memo names have the file |
 | **SEC companyfacts coverage observe failed** | warn | The refresh raised |
 | **SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier** | info (1–2 names), warn (≥3) | L546 twin: feeding SEC into `reconcile_fcf` `filing_aligned` would change policy FCF/basis or mismatch flags vs Yahoo on a buy-tier memo (`docs/data/sec_filing_aligned_twin.json`) |
+| **SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier** | info | N292 arm fills at least one buy-tier name; names the split, policy changes and ledger counts |
 | **SEC filing_aligned twin observe failed** | warn | The twin refresh raised |
 
 `auto_fixable=False`. Some divergence is definitional: Yahoo capex can include
