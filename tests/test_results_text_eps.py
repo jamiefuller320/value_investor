@@ -25,10 +25,7 @@ US_CENTS_TABLE_TEXT = (
     "Basic earnings per ordinary share N 529 514\n"
     "Diluted earnings per ordinary share N 523 511"
 )
-PENCE_TABLE_TEXT = (
-    "Per share information (pence)\n"
-    "Basic earnings per ordinary share 2372 2169\n"
-)
+PENCE_TABLE_TEXT = "Per share information (pence)\nBasic earnings per ordinary share 2372 2169\n"
 HEADLINE_EPS_PRESS_TEXT = (
     "Earnings Per Share in decline of -19% to €5.85. "
     "Group share of Net Profit from Recurring Operations was €1,476m."

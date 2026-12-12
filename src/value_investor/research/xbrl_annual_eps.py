@@ -1604,6 +1604,7 @@ def ops_findings_from_eps_coverage(summary: dict[str, Any]) -> list[dict[str, An
     ]
     missing = summary.get("missing") or []
     if missing:
+
         def _missing_line(r: dict[str, Any]) -> str:
             line = (
                 f"{r['ticker']} FY{r.get('latest_year')} ({r['tier']}"
