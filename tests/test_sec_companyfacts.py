@@ -151,6 +151,55 @@ def test_extract_sums_capex_lines_when_no_total_is_tagged():
     assert "components" not in latest["capital_expenditure"]
 
 
+def test_extract_reads_explore_develop_machinery_and_ifrs_broad_capex():
+    year = ("2025-01-01", "2025-12-31")
+
+    def us_gaap(capex_concept: str, value: float) -> dict:
+        return {
+            "facts": {
+                "us-gaap": {
+                    "NetCashProvidedByUsedInOperatingActivities": {
+                        "units": {"USD": [_fact(*year, 4000.0)]}
+                    },
+                    capex_concept: {"units": {"USD": [_fact(*year, value)]}},
+                }
+            }
+        }
+
+    # APA FY2025 (Yahoo capex 2,766M).
+    apa = extract_annual_cashflow_facts(
+        us_gaap("PaymentsToExploreAndDevelopOilAndGasProperties", 2740.0)
+    )[0]
+    assert apa["capital_expenditure"]["value"] == 2740.0
+    assert apa["free_cashflow"] == 1260.0
+    # RL FY2026: machinery and equipment is the only capex line.
+    rl = extract_annual_cashflow_facts(us_gaap("PaymentsToAcquireMachineryAndEquipment", 408.0))[0]
+    assert rl["capital_expenditure"]["concept"] == "us-gaap:PaymentsToAcquireMachineryAndEquipment"
+
+    # SONY: IFRS single line for PP&E, intangibles and other non-current assets.
+    broad = (
+        "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwill"
+        "InvestmentPropertyAndOtherNoncurrentAssets"
+    )
+    sony = {
+        "facts": {
+            "ifrs-full": {
+                "CashFlowsFromUsedInOperatingActivities": {
+                    "units": {"JPY": [_fact(*year, 1_900_000.0, form="20-F")]}
+                },
+                broad: {"units": {"JPY": [_fact(*year, 647_527.0, form="20-F")]}},
+            }
+        }
+    }
+    latest = extract_annual_cashflow_facts(sony)[0]
+    assert latest["capital_expenditure"]["value"] == 647_527.0
+    # A PP&E-only IFRS total still wins over the broad line.
+    sony["facts"]["ifrs-full"][
+        "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"
+    ] = {"units": {"JPY": [_fact(*year, 500_000.0, form="20-F")]}}
+    assert extract_annual_cashflow_facts(sony)[0]["capital_expenditure"]["value"] == 500_000.0
+
+
 def test_build_source_records_provenance():
     source = build_companyfacts_source(
         _payload([_fact("2025-01-01", "2025-12-31", 10.0)]),
