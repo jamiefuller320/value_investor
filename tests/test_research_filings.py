@@ -8679,6 +8679,91 @@ def test_fetch_filings_esef_direct_parses_xbrl_api(mock_get):
     assert rows[0]["period"] == "annual"
 
 
+def test_apply_headline_period_keeps_esef_year_end_when_body_lacks_annual_word():
+    """ESEF iXBRL extracts often omit the word annual; period_end still counts.
+
+    AKZA.AS and MELE.BR stored year-end packages as period=other, so flip-lag
+    stayed on no_key_bodies. KPN.AS ESEF annuals are the fallback while
+    s202.q4cdn.com refuses cloud fetches and must not be demoted the same way.
+    """
+    row = {
+        "source": "esef_direct",
+        "headline": "ESEF report period end 2025-12-31",
+        "summary": "ESEF report period end 2025-12-31",
+        "category": "ESEF",
+        "period": "other",
+        "period_end": "2025-12-31",
+        "url": "https://filings.xbrl.org/724500XYIJUGXAA5QD70/2025-12-31/ESEF/NL/0/akzonobel.xhtml",
+    }
+    body = (
+        "Consolidated statement of comprehensive income 134 "
+        "Consolidated balance sheet 135 Consolidated statement of cash flows 136"
+    )
+    updated = _apply_headline_period(row, body_snippet=body)
+    assert updated["period"] == "annual"
+    assert updated["entity_type"] == "consolidated"
+
+    interim = {
+        **row,
+        "headline": "ESEF report period end 2025-06-30",
+        "summary": "ESEF report period end 2025-06-30",
+        "period_end": "2025-06-30",
+    }
+    assert _apply_headline_period(interim, body_snippet=body)["period"] == "interim"
+    september = {
+        **interim,
+        "period_end": "2025-09-30",
+        "headline": "ESEF report period end 2025-09-30",
+    }
+    assert _apply_headline_period(september)["period"] == "interim"
+    assert _apply_headline_period({**row, "period_end": ""})["period"] == "other"
+
+
+@patch("value_investor.research.filings._sec_edgar_supplement_allowed", return_value=False)
+@patch("value_investor.research.filings.fetch_filings_euro_news", return_value=[])
+@patch("value_investor.research.filings.fetch_filings_investegate_company", return_value=[])
+@patch("value_investor.research.filings.fetch_filings_belgium_official", return_value=[])
+@patch("value_investor.research.filings.fetch_filing_body", return_value=None)
+@patch("value_investor.research.filings.fetch_filings_esef_direct")
+@patch("value_investor.research.filings.fetch_filings_ir_allowlist", return_value=[])
+def test_ingest_filings_keeps_esef_year_end_period_annual(
+    _mock_ir,
+    mock_esef,
+    _mock_body,
+    _mock_belgium,
+    _mock_investegate,
+    _mock_news,
+    _mock_sec,
+    tmp_path: Path,
+):
+    mock_esef.return_value = [
+        {
+            "id": "esefakza2025",
+            "source": "esef_direct",
+            "headline": "ESEF report period end 2025-12-31",
+            "published_at": "2025-12-31T00:00:00+00:00",
+            "url": "https://filings.xbrl.org/724500XYIJUGXAA5QD70/2025-12-31/ESEF/NL/0/akzonobel.xhtml",
+            "period": "annual",
+            "period_end": "2025-12-31",
+            "category": "ESEF",
+            "summary": "ESEF report period end 2025-12-31",
+            "has_body": False,
+        }
+    ]
+    meta = ingest_filings(
+        ticker="AKZA.AS",
+        company_name="Akzo Nobel N.V.",
+        sources_dir=tmp_path,
+        market="aex",
+    )
+    index = json.loads(Path(meta["filings_index_path"]).read_text(encoding="utf-8"))
+    esef_rows = [row for row in index["filings"] if row.get("source") == "esef_direct"]
+    assert esef_rows
+    assert esef_rows[0]["period"] == "annual"
+    annual = (index.get("summary") or {}).get("period_coverage", {}).get("annual") or {}
+    assert int(annual.get("total") or 0) >= 1
+
+
 def test_resolve_sec_cik_uses_fallback_when_company_tickers_unreachable(monkeypatch):
     """Dual-listed alias resolution must survive SEC company_tickers.json outages."""
     import value_investor.research.filings as filings_mod

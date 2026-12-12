@@ -3291,6 +3291,16 @@ def _apply_headline_period(
         # Swedish report headlines ("Volvo Group – the second quarter 2026",
         # "Interim report 1 January - 30 June") carry no RNS period wording.
         period = str(item["cision_period"])
+    elif item.get("source") == "esef_direct":
+        # Headlines are "ESEF report period end YYYY-MM-DD". iXBRL extracts
+        # often start mid-statement, so RNS headline/body rules return other
+        # and wipe the annual tag. Buy-tier flip-lag then stays on no_key_bodies
+        # even though the year-end package body is already on disk (AKZA.AS,
+        # MELE.BR). The same pass would demote KPN.AS ESEF annuals, which are
+        # the fallback while s202.q4cdn.com refuses cloud fetches.
+        esef_period = _esef_period_from_period_end(str(item.get("period_end") or ""))
+        if esef_period:
+            period = esef_period
     elif (
         period == "other"
         and body_snippet
@@ -4212,6 +4222,14 @@ def classify_filing_entity_type(
     }:
         return "consolidated"
 
+    # Period was set from the ESEF period-end month; the headline does not
+    # contain "annual" / "interim", so the check above stays other.
+    if str(row.get("source") or "") == "esef_direct" and str(row.get("period") or "") in {
+        "annual",
+        "interim",
+    }:
+        return "consolidated"
+
     return "other"
 
 
@@ -5074,6 +5092,22 @@ def _esef_one_report_per_period(rows: list[dict[str, Any]]) -> list[dict[str, An
     return [row for _period, row in ordered] + passthrough
 
 
+def _esef_period_from_period_end(period_end: str | None) -> str | None:
+    """Map an ESEF ``period_end`` month to ``annual`` or ``interim``.
+
+    June and September packages are interim. Every other valid month, including
+    a 31 December year-end, is annual. Returns None when the date is missing
+    or not ``YYYY-MM-DD``.
+    """
+    text = str(period_end or "").strip()
+    if len(text) < 7 or not text[5:7].isdigit():
+        return None
+    month = int(text[5:7])
+    if month < 1 or month > 12:
+        return None
+    return "interim" if month in {6, 9} else "annual"
+
+
 def _esef_period_end_dt(period_end: str) -> datetime | None:
     text = (period_end or "").strip()
     if not text:
@@ -5240,9 +5274,8 @@ def fetch_filings_esef_direct(
         )
         headline = f"ESEF report period end {period_end or 'unknown'}"
         period = classify_filing_period(headline, form="ESEF")
-        if period == "other" and period_end:
-            month = int(period_end[5:7]) if len(period_end) >= 7 else 0
-            period = "interim" if month in {6, 9} else "annual"
+        if period == "other":
+            period = _esef_period_from_period_end(period_end) or period
         raw_rows.append(
             {
                 "id": _filing_id("esef_direct", report_path),
