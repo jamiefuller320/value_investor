@@ -20,6 +20,16 @@ BTRW_TEXT = (
     "Adjusted basic earnings per share before the impact of PPA adjustments (pence) "
     "28.5 32.1 Basic earnings per share (pence) 17.1 13.6 Net cash 772.8 772.6"
 )
+US_CENTS_TABLE_TEXT = (
+    "Per share information for the year from total operations (US cents)1 22\n"
+    "Basic earnings per ordinary share N 529 514\n"
+    "Diluted earnings per ordinary share N 523 511"
+)
+PENCE_TABLE_TEXT = "Per share information (pence)\nBasic earnings per ordinary share 2372 2169\n"
+HEADLINE_EPS_PRESS_TEXT = (
+    "Earnings Per Share in decline of -19% to €5.85. "
+    "Group share of Net Profit from Recurring Operations was €1,476m."
+)
 
 
 def _sources(tmp_path: Path, income: dict, balance: dict | None = None, bodies=()) -> Path:
@@ -45,6 +55,13 @@ def test_readings_cover_sentence_and_table_row_in_major_units():
     assert rt.readings(KGH_TEXT)[0]["current"] == 0.054
     btrw = rt.readings(BTRW_TEXT)
     assert [(r["kind"], r["current"], r["prior"]) for r in btrw] == [("table_row", 0.171, 0.136)]
+    us_cents = rt.readings(US_CENTS_TABLE_TEXT)
+    assert us_cents[0]["kind"] == "minor_unit_header_table"
+    assert us_cents[0]["current"] == 5.29 and us_cents[0]["prior"] == 5.14
+    pence = rt.readings(PENCE_TABLE_TEXT)
+    assert pence[0]["kind"] == "minor_unit_header_table"
+    assert pence[0]["current"] == 23.72 and pence[0]["prior"] == 21.69
+    assert rt.readings(HEADLINE_EPS_PRESS_TEXT) == []
 
 
 def test_readings_skip_adjusted_headline_and_diluted_labels():

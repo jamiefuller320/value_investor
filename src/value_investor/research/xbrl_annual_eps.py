@@ -1410,12 +1410,23 @@ def write_run_summary(
 # --------------------------------------------------------------------------- coverage / ops
 
 
+_SUBSTANTIVE_ANNUAL_LABELS = (
+    "Total Revenue",
+    "Operating Revenue",
+    "Net Income Common Stockholders",
+    "Net Income",
+)
+
+
+def _substantive_annual_row(row: Any) -> bool:
+    """Ignore stub rows (e.g. one normalised field from a partial vendor pull)."""
+    if not isinstance(row, dict):
+        return False
+    return any(_usable(row.get(label)) for label in _SUBSTANTIVE_ANNUAL_LABELS)
+
+
 def _latest_year(rows: dict[str, Any]) -> str | None:
-    years = [
-        str(y)
-        for y, row in rows.items()
-        if isinstance(row, dict) and any(_usable(v) for v in row.values())
-    ]
+    years = [str(y) for y, row in rows.items() if _substantive_annual_row(row)]
     return max(years, key=_year_sort) if years else None
 
 
@@ -1457,8 +1468,57 @@ def latest_year_eps_source(financials: Any) -> dict[str, Any]:
     return out
 
 
+def _expected_fiscal_period_end(latest_year: str, newest_filing_period_end: str) -> str | None:
+    """Infer period end for ``latest_year`` from the newest indexed ESEF filing."""
+    label = str(latest_year or "").strip()
+    anchor = str(newest_filing_period_end or "").strip()[:10]
+    if len(label) < 4 or len(anchor) < 10:
+        return None
+    return f"{label[:4]}-{anchor[5:10]}"
+
+
+def missing_latest_eps_detail(
+    *,
+    latest_year: str | None,
+    xbrl_source: dict[str, Any] | None,
+    results_text: dict[str, Any] | None,
+) -> str | None:
+    """Short, human reason when latest-year EPS is still missing (ops triage)."""
+    year = str(latest_year or "").strip()
+    if not year:
+        return "no substantive latest fiscal year on income statement"
+    parts: list[str] = []
+    skipped = (results_text or {}).get("skipped") if isinstance(results_text, dict) else None
+    skip_row = skipped.get(year) if isinstance(skipped, dict) else None
+    if isinstance(skip_row, dict):
+        reason = str(skip_row.get("reason") or "")
+        if reason == "no_validated_reading":
+            parts.append("reported basic EPS not validated in stored filing text")
+        elif reason:
+            parts.append(f"results text: {reason}")
+    source = xbrl_source if isinstance(xbrl_source, dict) else {}
+    status = str(source.get("status") or "")
+    if status == "lei_unresolved":
+        parts.append("XBRL LEI unresolved")
+    newest = None
+    for filing in source.get("filings") or []:
+        if not isinstance(filing, dict):
+            continue
+        period_end = str(filing.get("period_end") or "")[:10]
+        if period_end and (newest is None or period_end > newest):
+            newest = period_end
+    if newest and _year_sort(year) > _year_sort(newest[:4]):
+        expected = _expected_fiscal_period_end(year, newest)
+        if expected:
+            parts.append(f"ESEF for {expected} not indexed on filings.xbrl.org yet")
+    if not parts:
+        parts.append("reported basic EPS not on file")
+    return "; ".join(parts)
+
+
 def summarize_eps_coverage(targets: Iterable[EpsTarget]) -> dict[str, Any]:
     from value_investor.quarterly_history_backfill import load_financials_dict
+    from value_investor.research.results_text_eps import load_results_text_eps
 
     rows: list[dict[str, Any]] = []
     xbrl_rows = carried_rows = 0
@@ -1476,26 +1536,33 @@ def summarize_eps_coverage(targets: Iterable[EpsTarget]) -> dict[str, Any]:
             carried_names.add(target.ticker)
         latest = latest_year_eps_source(financials)
         source = load_xbrl_eps_source(target.sources_dir) or {}
-        rows.append(
-            {
-                "ticker": target.ticker,
-                "market_id": target.market_id,
-                "tier": target.tier,
-                "latest_year": latest.get("latest_year"),
-                "eps_source": latest.get("source"),
-                "xbrl_status": source.get("status"),
-                "xbrl_newest_filing": next(
-                    (
-                        f.get("period_end")
-                        for f in source.get("filings") or []
-                        if isinstance(f, dict) and f.get("period_end")
-                    ),
-                    None,
-                ),
-                "xbrl_rows": len(fills),
-                "carried_rows": len(carried),
-            }
+        text_eps = load_results_text_eps(target.sources_dir)
+        newest_filing = next(
+            (
+                f.get("period_end")
+                for f in source.get("filings") or []
+                if isinstance(f, dict) and f.get("period_end")
+            ),
+            None,
         )
+        row = {
+            "ticker": target.ticker,
+            "market_id": target.market_id,
+            "tier": target.tier,
+            "latest_year": latest.get("latest_year"),
+            "eps_source": latest.get("source"),
+            "xbrl_status": source.get("status"),
+            "xbrl_newest_filing": newest_filing,
+            "xbrl_rows": len(fills),
+            "carried_rows": len(carried),
+        }
+        if latest.get("source") == "missing":
+            row["missing_detail"] = missing_latest_eps_detail(
+                latest_year=latest.get("latest_year"),
+                xbrl_source=source,
+                results_text=text_eps,
+            )
+        rows.append(row)
     by_source: dict[str, int] = {}
     for row in rows:
         by_source[row["eps_source"]] = by_source.get(row["eps_source"], 0) + 1
@@ -1537,13 +1604,20 @@ def ops_findings_from_eps_coverage(summary: dict[str, Any]) -> list[dict[str, An
     ]
     missing = summary.get("missing") or []
     if missing:
-        listed = ", ".join(
-            f"{r['ticker']} FY{r.get('latest_year')} ({r['tier']}"
-            + (f", xbrl {r['xbrl_status']}" if r.get("xbrl_status") else "")
-            + (f" newest {r['xbrl_newest_filing']}" if r.get("xbrl_newest_filing") else "")
-            + ")"
-            for r in missing[:OPS_MISSING_LIST_LIMIT]
-        )
+
+        def _missing_line(r: dict[str, Any]) -> str:
+            line = (
+                f"{r['ticker']} FY{r.get('latest_year')} ({r['tier']}"
+                + (f", xbrl {r['xbrl_status']}" if r.get("xbrl_status") else "")
+                + (f" newest {r['xbrl_newest_filing']}" if r.get("xbrl_newest_filing") else "")
+                + ")"
+            )
+            detail = r.get("missing_detail")
+            if detail:
+                line += f" — {detail}"
+            return line
+
+        listed = ", ".join(_missing_line(r) for r in missing[:OPS_MISSING_LIST_LIMIT])
         more = len(missing) - OPS_MISSING_LIST_LIMIT
         findings.append(
             {

@@ -81,6 +81,15 @@ _ROW = re.compile(
     + r"(?=[ \t]|$)",
     re.I | re.M,
 )
+# Annual report table: a minor-units header nearby, then label + current/prior integers.
+# e.g. "(US cents)" then "Basic earnings per ordinary share N 529 514", or "(pence)" + pair.
+_MINOR_UNIT_HEADER = re.compile(r"\((?:US\s+)?(cents|cent|pence|p|gbx)\)", re.I)
+_HEADER_MINOR_PAIR = re.compile(
+    r"basic\s+earnings\s+per\s+(?:ordinary\s+)?share(?:\s+\w+){0,2}\s+"
+    r"(-?\d+(?:[.,]\d+)?)\s+(-?\d+(?:[.,]\d+)?)",
+    re.I | re.M,
+)
+_HEADER_LOOKBACK_CHARS = 200
 
 
 def _num(value: Any) -> float | None:
@@ -105,6 +114,16 @@ def _excluded(text: str, start: int) -> bool:
     return bool(_EXCLUDED_LABEL.search(text[max(0, start - 30) : start]))
 
 
+def _minor_unit_from_header(window: str) -> str | None:
+    match = _MINOR_UNIT_HEADER.search(window)
+    if not match:
+        return None
+    token = match.group(1).lower()
+    if token in {"pence", "p", "gbx"}:
+        return "pence"
+    return "cents"
+
+
 def readings(text: str) -> list[dict[str, Any]]:
     """Every (current, prior) basic-EPS pair in ``text``, in major units."""
     out: list[dict[str, Any]] = []
@@ -112,6 +131,10 @@ def readings(text: str) -> list[dict[str, Any]]:
         for match in pattern.finditer(text):
             if _excluded(text, match.start()) or _EXCLUDED_LABEL.search(match.group(0)):
                 continue
+            if kind == "table_row":
+                window = text[max(0, match.start() - _HEADER_LOOKBACK_CHARS) : match.start()]
+                if _minor_unit_from_header(window) and _HEADER_MINOR_PAIR.search(match.group(0)):
+                    continue
             groups = match.groups()
             label_unit = groups[0] if kind == "table_row" else None
             cur_raw, cur_unit, prior_raw, prior_unit = groups[-4:]
@@ -123,6 +146,22 @@ def readings(text: str) -> list[dict[str, Any]]:
                     "quote": " ".join(match.group(0).split())[:240],
                 }
             )
+    for match in _HEADER_MINOR_PAIR.finditer(text):
+        if _excluded(text, match.start()) or _EXCLUDED_LABEL.search(match.group(0)):
+            continue
+        window = text[max(0, match.start() - _HEADER_LOOKBACK_CHARS) : match.start()]
+        unit = _minor_unit_from_header(window)
+        if unit is None:
+            continue
+        cur_raw, prior_raw = match.groups()
+        out.append(
+            {
+                "kind": "minor_unit_header_table",
+                "current": _major_value(cur_raw, unit),
+                "prior": _major_value(prior_raw, unit),
+                "quote": " ".join(match.group(0).split())[:240],
+            }
+        )
     return out
 
 
@@ -138,6 +177,8 @@ def validate(
     reading: dict[str, Any], *, prior_eps: float, estimate: float
 ) -> tuple[float, float] | None:
     """``(value in the vendor's units, scale)`` when both checks pass, else None."""
+    if reading.get("prior") is None:
+        return None
     for scale in (1.0, 100.0):
         prior = reading["prior"] * scale
         if abs(prior - prior_eps) > max(
