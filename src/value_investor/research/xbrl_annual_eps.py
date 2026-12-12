@@ -66,6 +66,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from value_investor.research import esef_ixbrl
 from value_investor.storage import read_json, resolve_json_path, write_json
 
 logger = logging.getLogger(__name__)
@@ -78,6 +79,7 @@ SCHEMA_VERSION = 1
 # Bump when extraction rules change so cached extracts covering a needed year are re-read.
 EXTRACT_VERSION = 2
 SOURCE_NAME = "filings_xbrl_org"
+AMF_PACKAGE_SOURCE = esef_ixbrl.SOURCE
 
 FILL_KEY = "filled_from_xbrl"
 SKIP_KEY = "xbrl_fill_skipped"
@@ -875,6 +877,8 @@ class XbrlClient:
     """filings.xbrl.org access with one throttle and fail-soft JSON reads."""
 
     http_get: HttpGet | None = None
+    # AMF open data and ESEF package downloads (None: esef_ixbrl defaults).
+    amf_http_get: HttpGet | None = None
     sleep_s: float = REQUEST_SLEEP_S
     requests: int = 0
     errors: list[str] = field(default_factory=list)
@@ -1029,6 +1033,79 @@ def _filing_covers(filing: dict[str, Any], years: set[str]) -> bool:
     return bool({str(own), str(own - 1)} & years)
 
 
+def _amf_package_filings(
+    *,
+    ticker: str,
+    lei: str | None,
+    still: set[str],
+    known: list[dict[str, Any]],
+    client: XbrlClient,
+    now: datetime,
+    budget: int,
+) -> tuple[list[dict[str, Any]], int]:
+    """French issuers: ESEF packages on the AMF feed for years filings.xbrl.org lacks.
+
+    Each package is downloaded once; its extract is kept in ``filings`` like a
+    filings.xbrl.org filing (``source=amf_esef_package``).
+    """
+    from value_investor.research.amf_direct import _cached_identity, amf_eligible
+
+    if budget <= 0 or not still or not amf_eligible(ticker):
+        return [], 0
+    extracted = {str(f.get("fxo_id")) for f in known if f.get("extract_version") == EXTRACT_VERSION}
+    newest_needed = max(_year_sort(y) for y in still)
+    since = date(newest_needed - 1, 1, 1)
+    packages = esef_ixbrl.list_amf_esef_packages(
+        ticker, identity=_cached_identity(ticker), since=since, http_get=client.amf_http_get
+    )
+    concepts = {c for group in FIELD_CONCEPTS.values() for c in group}
+    added: list[dict[str, Any]] = []
+    downloads = 0
+    for package in packages:
+        fxo_id = f"amf:{package['uin']}"
+        if fxo_id in extracted:
+            continue
+        if lei and package.get("lei") and package["lei"] != lei:
+            continue
+        if downloads >= budget or not still:
+            break
+        result = esef_ixbrl.fetch_package_facts(
+            package["url"], concepts, http_get=client.amf_http_get
+        )
+        downloads += 1
+        if result is None:
+            client.errors.append(f"AMF ESEF package unreadable {package['url']}")
+            continue
+        payload = result["payload"]
+        if lei:
+            payload = {
+                "facts": {
+                    k: v
+                    for k, v in payload["facts"].items()
+                    if v["dimensions"].get("entity") in {"", lei}
+                }
+            }
+        years = extract_annual_facts(payload)
+        period_end = result.get("period_end") or str(package["published_at"])[:10]
+        added.append(
+            {
+                "fxo_id": fxo_id,
+                "source": esef_ixbrl.SOURCE,
+                "period_end": period_end,
+                "date_added": package["published_at"],
+                "country": "FR",
+                "json_url": package["url"],
+                "report": result.get("report"),
+                "years": years,
+                "extracted_at": now.isoformat(),
+                "annual_facts": bool(years),
+                "extract_version": EXTRACT_VERSION,
+            }
+        )
+        still -= set(years)
+    return added, downloads
+
+
 def refresh_xbrl_annual_eps(
     *,
     ticker: str,
@@ -1094,7 +1171,8 @@ def refresh_xbrl_annual_eps(
         "checked_at": now.isoformat(),
         "note": (
             "Annual EPS / weighted shares / owners' profit from ESEF-UKSEF xBRL-JSON "
-            "(filings.xbrl.org), plain facts only, currency units per share. Applied to "
+            "(filings.xbrl.org; French issuers also the AMF ESEF package when "
+            "filings.xbrl.org lacks the year), plain facts only, currency units per share. Applied to "
             "financials_annual.json only where the vendor row is missing (filled_from_xbrl)."
         ),
     }
@@ -1146,6 +1224,29 @@ def refresh_xbrl_annual_eps(
         filing["annual_facts"] = bool(years)
         filing["extract_version"] = EXTRACT_VERSION
         still -= set(years)
+    # filings.xbrl.org wins a period once it indexes it; AMF extracts fill the rest.
+    listed_periods = {f["period_end"] for f in merged_filings}
+    amf_kept = [
+        f
+        for f in filings
+        if f.get("source") == AMF_PACKAGE_SOURCE and f["period_end"] not in listed_periods
+    ]
+    for filing in merged_filings:
+        if filing.get("years"):
+            still -= set(filing["years"])
+    for filing in amf_kept:
+        still -= set(filing.get("years") or {})
+    amf_new, amf_downloads = _amf_package_filings(
+        ticker=ticker,
+        lei=str(out.get("lei") or "") or None,
+        still=still,
+        known=[f for f in filings if f.get("source") == AMF_PACKAGE_SOURCE],
+        client=client,
+        now=now,
+        budget=max(0, int(max_downloads)) - downloads,
+    )
+    downloads += amf_downloads
+    merged_filings = merged_filings + amf_kept + amf_new
     annual = merge_annual_view(merged_filings)
     out.update(
         status="ok" if merged_filings else "no_filings",

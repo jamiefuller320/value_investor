@@ -41,6 +41,21 @@ Module `src/value_investor/research/xbrl_annual_eps.py`, CLI `ftse-xbrl-eps`.
    cover a still-missing year, at most two per name per run. A filing reports
    its own year and the prior year as a comparative. The filings list is
    rechecked daily while a needed year is uncovered, weekly otherwise.
+   **French issuers (AMF package).** filings.xbrl.org can lag French ESEF
+   filings by months (Pernod Ricard FY2026: filed with the AMF 2026-09-16,
+   still unindexed in December). When a needed year is still uncovered after
+   the filings.xbrl.org pass and the name is AMF-eligible (`.PA`, or a cached
+   French LEI), `research/esef_ixbrl.py` queries the AMF / DILA open-data feed
+   for annual-report records (`002002` / `003000`, matched with `search()`
+   because packages are multi-tagged `["300005", "003000"]`) whose document is
+   an ESEF report package (`.xbri` / `.zip`, at most 250 MB). It downloads the
+   newest one inside the same two-download budget, reads the `ix:nonFraction`
+   facts for the concepts below from the package's `reports/` document (ixt
+   comma / dot decimals, `scale`, `sign`; contexts give the period and explicit
+   members; a fact whose entity is not the cached LEI is dropped) and stores
+   the extract in `filings` with `source: amf_esef_package` and
+   `fxo_id: amf:<uin>`. Each package is downloaded once. Once filings.xbrl.org
+   lists the same period, its filing replaces the AMF extract.
 5. **Extract.** Facts with no extra dimensions (`concept`, `entity`, `period`,
    `unit` only) and a 340–380 day duration:
    `ifrs-full:BasicEarningsLossPerShare`, `DilutedEarningsLossPerShare`,
@@ -62,7 +77,7 @@ Module `src/value_investor/research/xbrl_annual_eps.py`, CLI `ftse-xbrl-eps`.
    NaN after vendor carry-forward, and only for fiscal years the file already
    has. Vendor values always win. Each fill is listed under `filled_from_xbrl`
    with `year`, `label`, `value`, `basis`, `concept`, `currency`, `source_url`
-   (xBRL-JSON), `fxo_id` and `filing_period_end`.
+   (xBRL-JSON, or the AMF package URL), `fxo_id` and `filing_period_end`.
 
 ### Basis
 
@@ -188,6 +203,8 @@ finding. The scheduled pass already retries daily.
 3. `ok` but still missing: the newest annual report is not indexed yet (UK
    filers appear weeks after publication), or it tags neither EPS nor profit
    with a share count. Wait for the index; check `filings` in the source file.
+   French names also try the AMF package; no `amf_esef_package` row in
+   `filings` means the AMF feed has no package for the year yet.
 4. AIM and non-EEA names usually have no ESEF filing. The results-text
    fallback fills them when a stored results announcement passes both checks;
    `sources/results_text_eps.json` → `skipped` gives the reason otherwise
