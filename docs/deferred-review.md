@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T13:24:07+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T20:51:27+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -653,6 +653,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L742 | **Fetch relay for IR hosts that block cloud IPs** | Some IR hosts (www.emarketstorage.it, KPN's q4cdn tenant, ir.kpn.com) refuse every datacenter IP, so GitHub runners cannot fetch them at all. A small relay from a non-datacenter IP (or a manual upload path) would recover those bodies; today ingest skips them via docs/data/source_host_health.json and relies on alternative sources. | A host in source_host_health.json stays blocked for 90+ days on a holding or buy-tier name that has no alternative source (ESEF/XBRL, Companies House, SEC) |
 | L744 | **Checked-defect accuracy audit for complete names** | Sample complete names and check each input against its source to count real defects, so the Data pillar's accuracy goal gets an automatic improvement target. Today the scoreboard only reports cross-source signals (screen vs filing FCF disagreement on 188 of 373 library names), which say two sources differ, not which is wrong. | The complete-names improvement loop has closed or escalated the completeness targets, or the owner asks for an accuracy target |
 | L751 | **SEC capex from company-extension tags via the filing XBRL instance (COP, PSX, VLO, FRT, PDD, INFY, FER)** | These US buy-tier filers tag capex only in their own extension taxonomy, which the SEC companyfacts API omits, so they have no SEC free cash flow and both twin arms skip them. Reading the 10-K/20-F XBRL instance (or the filing's financial report) cash-flow statement would recover it; a larger build than a concept-list change. | An Investment why-not or memo cites missing filed FCF on one of these names, or N294 (live fill-only epoch) is triggered and these names block it |
+| L752 | **amf_direct periodic query misses multi-tagged AMF records** | AMF/DILA stores multi-tagged subtypes as one JSON-list string (e.g. Pernod URD ['300005', '003000']), so amf_direct's exact 'informationdeposee_inf_stp_inf in (...)' clause never matches them. esef_ixbrl uses search() instead. Check how many annual/half-year report rows amf_direct misses this way before switching its periodic clause. | A French holding or buy-tier name shows a missing annual or half-year report body that the AMF feed carries under a multi-tagged subtype |
 
 ### Ops / reliability
 

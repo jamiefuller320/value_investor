@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T13:24:07+00:00",
+  "updated_at": "2026-12-12T20:51:27+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18952,6 +18952,22 @@
       "status": "open",
       "source": "L748 build 2026-12-12",
       "added_at": "2026-12-12T13:24:07+00:00"
+    },
+    {
+      "id": "L752",
+      "category": "later",
+      "section": "research",
+      "title": "amf_direct periodic query misses multi-tagged AMF records",
+      "summary": "AMF/DILA stores multi-tagged subtypes as one JSON-list string (e.g. Pernod URD ['300005', '003000']), so amf_direct's exact 'informationdeposee_inf_stp_inf in (...)' clause never matches them. esef_ixbrl uses search() instead. Check how many annual/half-year report rows amf_direct misses this way before switching its periodic clause.",
+      "revisit_when": "A French holding or buy-tier name shows a missing annual or half-year report body that the AMF feed carries under a multi-tagged subtype",
+      "tags": [
+        "amf",
+        "filings",
+        "france"
+      ],
+      "status": "open",
+      "source": "AMF ESEF package EPS fallback 2026-12-12",
+      "added_at": "2026-12-12T20:51:27+00:00"
     }
   ],
   "fragments": [
