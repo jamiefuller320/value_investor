@@ -8679,12 +8679,70 @@ def test_fetch_filings_esef_direct_parses_xbrl_api(mock_get):
     assert rows[0]["period"] == "annual"
 
 
-def test_apply_headline_period_keeps_esef_year_end_when_body_lacks_annual_word():
-    """ESEF iXBRL extracts often omit the word annual; period_end still counts.
+@patch("value_investor.research.filings._http_get")
+def test_fetch_filings_esef_direct_june_fy_is_annual_and_package_date_wins(mock_get):
+    """Pernod Ricard June year-end is an annual. A mis-foldered package uses its filename date."""
+    entity_payload = {
+        "data": [{"attributes": {"name": "Pernod Ricard SA", "identifier": "549300IL1YHF0LU8CW66"}}]
+    }
+    filings_payload = {
+        "data": [
+            {
+                "attributes": {
+                    "period_end": "2026-06-30",
+                    "report_url": (
+                        "/549300IL1YHF0LU8CW66/2026-06-30/ESEF/FR/0/"
+                        "pernod-ricard-2026-06-30-en/reports/pernod-ricard-2026-06-30-en.xhtml"
+                    ),
+                }
+            },
+            {
+                "attributes": {
+                    "period_end": "2025-12-31",
+                    "report_url": (
+                        "/549300QRPSGOJRPUFO80/2025-12-31/ESEF/BE/0/"
+                        "mele-2024-12-31-nl/reports/mele-2024-12-31-nl.xhtml"
+                    ),
+                }
+            },
+            {
+                "attributes": {
+                    "period_end": "2024-12-31",
+                    "report_url": (
+                        "/549300QRPSGOJRPUFO80/2024-12-31/ESEF/BE/1/"
+                        "mele-2024-12-31-en/reports/mele-2024-12-31-en.xhtml"
+                    ),
+                }
+            },
+        ]
+    }
 
-    AKZA.AS and MELE.BR stored year-end packages as period=other, so flip-lag
-    stayed on no_key_bodies. KPN.AS ESEF annuals are the fallback while
-    s202.q4cdn.com refuses cloud fetches and must not be demoted the same way.
+    def _fake_get(url: str, **kwargs):
+        if "/entities?" in url:
+            return json.dumps(entity_payload).encode("utf-8")
+        return json.dumps(filings_payload).encode("utf-8")
+
+    mock_get.side_effect = _fake_get
+    rows = fetch_filings_esef_direct(
+        company_name="Pernod Ricard SA",
+        ticker="RI.PA",
+        lookback_days=2000,
+        official_annual_floor=3,
+        now=datetime(2026, 12, 12, tzinfo=UTC),
+    )
+    by_end = {row["period_end"]: row for row in rows}
+    assert set(by_end) == {"2026-06-30", "2024-12-31"}
+    assert by_end["2026-06-30"]["period"] == "annual"
+    assert by_end["2024-12-31"]["url"].endswith("mele-2024-12-31-en.xhtml")
+    assert by_end["2024-12-31"]["period"] == "annual"
+
+
+def test_apply_headline_period_keeps_esef_year_end_when_body_lacks_annual_word():
+    """ESEF iXBRL extracts often omit the word annual; the package is still annual.
+
+    A June or September period-end is a fiscal year-end (Pernod Ricard FY ends
+    30 June), not an interim. Only an explicit interim or half-year marker
+    consults the month.
     """
     row = {
         "source": "esef_direct",
@@ -8703,20 +8761,78 @@ def test_apply_headline_period_keeps_esef_year_end_when_body_lacks_annual_word()
     assert updated["period"] == "annual"
     assert updated["entity_type"] == "consolidated"
 
-    interim = {
+    pernod = {
         **row,
-        "headline": "ESEF report period end 2025-06-30",
-        "summary": "ESEF report period end 2025-06-30",
-        "period_end": "2025-06-30",
+        "headline": "ESEF report period end 2026-06-30",
+        "summary": "ESEF report period end 2026-06-30",
+        "period_end": "2026-06-30",
+        "url": (
+            "https://filings.xbrl.org/549300IL1YHF0LU8CW66/2026-06-30/ESEF/FR/0/"
+            "pernod-ricard-2026-06-30-en/reports/pernod-ricard-2026-06-30-en.xhtml"
+        ),
     }
-    assert _apply_headline_period(interim, body_snippet=body)["period"] == "interim"
+    assert _apply_headline_period(pernod, body_snippet=body)["period"] == "annual"
     september = {
-        **interim,
-        "period_end": "2025-09-30",
-        "headline": "ESEF report period end 2025-09-30",
+        **pernod,
+        "headline": "ESEF report period end 2026-09-30",
+        "summary": "ESEF report period end 2026-09-30",
+        "period_end": "2026-09-30",
     }
-    assert _apply_headline_period(september)["period"] == "interim"
+    assert _apply_headline_period(september)["period"] == "annual"
+
+    half_year = {
+        **pernod,
+        "headline": "ESEF half-year report period end 2026-06-30",
+        "summary": "ESEF half-year report period end 2026-06-30",
+    }
+    assert _apply_headline_period(half_year)["period"] == "interim"
+    marked_december = {
+        **row,
+        "headline": "ESEF interim report period end 2025-12-31",
+        "summary": "ESEF interim report period end 2025-12-31",
+    }
+    assert _apply_headline_period(marked_december)["period"] == "annual"
     assert _apply_headline_period({**row, "period_end": ""})["period"] == "other"
+
+
+def test_reconcile_esef_rows_drops_misdated_language_duplicate():
+    """MELE.BR's 2025-12-31 folder holds the FY2024 Dutch package filename."""
+    from value_investor.research.filings import _reconcile_esef_rows
+
+    english = {
+        "id": "en2024",
+        "source": "esef_direct",
+        "headline": "ESEF report period end 2024-12-31",
+        "summary": "ESEF report period end 2024-12-31",
+        "published_at": "2024-12-31T00:00:00+00:00",
+        "url": (
+            "https://filings.xbrl.org/549300QRPSGOJRPUFO80/2024-12-31/ESEF/BE/1/"
+            "mele-2024-12-31-en/reports/mele-2024-12-31-en.xhtml"
+        ),
+        "period": "annual",
+        "period_end": "2024-12-31",
+        "has_body": True,
+        "body_path": "bodies/en.txt",
+    }
+    dutch_misdated = {
+        "id": "nl2024",
+        "source": "esef_direct",
+        "headline": "ESEF report period end 2025-12-31",
+        "summary": "ESEF report period end 2025-12-31",
+        "published_at": "2025-12-31T00:00:00+00:00",
+        "url": (
+            "https://filings.xbrl.org/549300QRPSGOJRPUFO80/2025-12-31/ESEF/BE/0/"
+            "mele-2024-12-31-nl/reports/mele-2024-12-31-nl.xhtml"
+        ),
+        "period": "annual",
+        "period_end": "2025-12-31",
+        "has_body": True,
+        "body_path": "bodies/nl.txt",
+    }
+    rows = _reconcile_esef_rows([dutch_misdated, english])
+    assert [row["id"] for row in rows] == ["en2024"]
+    assert rows[0]["period_end"] == "2024-12-31"
+    assert rows[0]["has_body"] is True
 
 
 @patch("value_investor.research.filings._sec_edgar_supplement_allowed", return_value=False)
