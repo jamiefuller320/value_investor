@@ -1052,10 +1052,13 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "parked_reason": "automation waste reburn — 6 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
       "parked_at": "2026-12-10T02:40:08.618599+00:00",
-      "parked_policy": "reburn_loop"
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "Already on main: companies_house.py document-api PDF/iXBRL extract + name-evidence gate (2026-12-11); evidence tickers AEP.L filings_index 152/152 with_body (7 annual CH + Investegate direct) fetched 2026-12-12, ITV.L 16/16 annual+interim with_body (8 bodiless rows are routine PDMR/TVR only).",
+      "cancelled_policy": "resolved_gap_closure",
+      "cancelled_at": "2026-12-12T09:04:33.314530+00:00"
     },
     {
       "id": "eng-20261210-02",
@@ -5702,7 +5705,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "parked",
+      "status": "cancelled",
       "preflight_failures": [
         {
           "at": "2026-12-09T13:45:39.544979+00:00",
@@ -5797,7 +5800,10 @@
         },
         "failure_count": 6,
         "at": "2026-12-10T03:34:14.403062+00:00"
-      }
+      },
+      "cancelled_reason": "Already on main: filings.py Investegate company page + Google News→Investegate/LSE PDF resolve, refetch bodies, index-noise split (eng-20261206-01 keeps UK google_news_investegate until decode); regression tests in test_research_filings.py. Agent reburn pytest failures were redundant diffs vs that policy.",
+      "cancelled_policy": "resolved_gap_closure",
+      "cancelled_at": "2026-12-12T09:04:35.487293+00:00"
     },
     {
       "id": "eng-20261129-06",
@@ -23291,8 +23297,8 @@
     "resumed_at": "2026-12-10T04:12:34.861864+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 2,
-    "evaluated_at": "2026-12-12T06:40:39.104241+00:00",
+    "attention_parked_count": 0,
+    "evaluated_at": "2026-12-12T09:04:36.095931+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
