@@ -34,6 +34,55 @@
         "generic buy-tier pipeline (N280)",
         "changes to the strategy-book signed exception"
       ]
+    },
+    {
+      "id": "auth-20261212-overlay-stale-rememo",
+      "status": "open",
+      "checklist_task_id": "weekday-ingest-post-run-authorise",
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "scope": "overlay_stale_within_market_cap",
+      "authorised_by": "James Fuller",
+      "quote": "Happy to run the rememos for the ingest review.",
+      "authorised_at": "2026-12-12T05:38:00+00:00",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "batch": {
+        "run_at": "2026-12-11T18:38:30.506831+00:00",
+        "detail": "rememoed 21 names, above the cap of 3; 20 left unauthorised (reason overlay_stale_adjusted_*: memo verdict behind the adjusted screen tier)",
+        "names": [
+          "asx200:A2M.AX",
+          "asx200:BWP.AX",
+          "asx200:RDX.AX",
+          "euro_depth:ANDR.VI",
+          "euro_depth:MELE.BR",
+          "aex:PRX.AS",
+          "ftse_smallcap:TRI.L",
+          "euro_stoxx50:TTE.PA",
+          "aim:CAM.L",
+          "aim:CRW.L",
+          "aim:POLR.L",
+          "ibex35:ACS.MC",
+          "aex:AKZA.AS",
+          "aex:ASM.AS",
+          "bel20:UMI.BR",
+          "hang_seng:0300.HK",
+          "hang_seng:2359.HK",
+          "hang_seng:6690.HK",
+          "atx:OMV.VI",
+          "atx:STR.VI"
+        ]
+      },
+      "covers": "Admitted rememos whose reason is overlay-stale (overlay_stale_*: the memo verdict or FCF inputs lag the adjusted screen row) and that have filing bodies, while each market stays within its own effective cap (weekday 3, catch-up at most 5). The cross-market cap of 3 is unchanged; a batch above it is accepted for these names. The 2026-12-11 18:38 UTC batch already ran; accepting it does not run another memo.",
+      "refuses": [
+        "thin memos with no filing bodies",
+        "N138 off-buy-tier zero-filing memos",
+        "FTSE holdings and buy-tier memo_recent gap (observe-only)",
+        "reasons outside body-lag and overlay-stale rememo",
+        "a market above its own effective cap",
+        "new market sprint",
+        "generic buy-tier pipeline (N280)",
+        "changes to the strategy-book signed exception"
+      ]
     }
   ]
 }

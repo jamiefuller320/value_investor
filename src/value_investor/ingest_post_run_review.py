@@ -18,7 +18,9 @@ is within the cap and is not left for authorisation; a total above 3 is that
 kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review,
 N281). A mixed batch above that cap accepts only the names that qualify. The others stay for a
 person. Accepted names are recorded as already rememoed and are not asked
-again. The authorisation does not run a new memo. Thin memos without filing
+again. A second standing authorisation (2026-12-12) accepts overlay-stale
+admitted rememos (``overlay_stale_*``) on the same terms. The authorisation does
+not run a new memo. Thin memos without filing
 bodies, N138, a new sprint, N280, and the observe-only FTSE memo_recent gap
 stay refused.
 """
@@ -26,6 +28,7 @@ stay refused.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -74,6 +77,8 @@ AUTHORISATION_TITLE = "Ingest review needs authorisation"
 CHECKLIST_TASK_ID = "weekday-ingest-post-run-authorise"
 DEFAULT_AUTHORISATIONS_PATH = Path("docs/data/ingest_review_authorisations.json")
 AUTHORISATION_SCOPE = "further_body_lag_within_market_cap"
+OVERLAY_STALE_SCOPE = "overlay_stale_within_market_cap"
+AUTHORISATION_SCOPES = (AUTHORISATION_SCOPE, OVERLAY_STALE_SCOPE)
 # Cross-market total for admitted body-lag rememo before a pass is left for
 # authorisation. Per-market execution stays weekday 3 / catch-up at most 5.
 ADMITTED_BODY_LAG_REMEMO_CAP = DEFAULT_WEEKDAY_REMEMO_CAP
@@ -490,6 +495,16 @@ def _authorised_body_lag_reason(reason: str) -> bool:
     return _rememo_reason_allowed(text)
 
 
+def _overlay_stale_reason(reason: str) -> bool:
+    return str(reason or "").strip().startswith("overlay_stale_")
+
+
+_SCOPE_REASON = {
+    AUTHORISATION_SCOPE: _authorised_body_lag_reason,
+    OVERLAY_STALE_SCOPE: _overlay_stale_reason,
+}
+
+
 def _bodies_positive(grade: dict[str, Any]) -> bool:
     raw = grade.get("bodies", grade.get("disk_bodies"))
     if isinstance(raw, str) and "/" in raw:
@@ -530,7 +545,7 @@ def load_open_rememo_authorisations(path: Path | None = None) -> list[dict[str, 
             continue
         if str(row.get("stream") or "") != "admitted_rememo":
             continue
-        if str(row.get("scope") or "") != AUTHORISATION_SCOPE:
+        if str(row.get("scope") or "") not in AUTHORISATION_SCOPES:
             continue
         open_rows.append(row)
     return open_rows
@@ -547,8 +562,13 @@ def _market_within_cap(row: dict[str, Any]) -> bool:
     return 1 <= cap <= int(DEFAULT_CATCHUP_REMEMO_CAP) and len(selected) <= cap
 
 
-def _name_authorised(payload: dict[str, Any], name: str, blocked: set[str]) -> bool:
-    """True when this one name is inside the standing body-lag authorisation."""
+def _name_authorised(
+    payload: dict[str, Any],
+    name: str,
+    blocked: set[str],
+    reason_allowed: Callable[[str], bool] = _authorised_body_lag_reason,
+) -> bool:
+    """True when this one name is inside a standing authorisation's reasons."""
     parsed = _split_market_ticker(name)
     if parsed is None:
         return False
@@ -559,10 +579,15 @@ def _name_authorised(payload: dict[str, Any], name: str, blocked: set[str]) -> b
     if not isinstance(markets, dict):
         return False
     row = markets.get(market_id)
+    if not isinstance(row, dict) or ticker not in (row.get("selected") or []):
+        # ``rememoed`` names the research home; the cap row is the selecting market.
+        homes = [
+            candidate
+            for candidate in markets.values()
+            if isinstance(candidate, dict) and ticker in (candidate.get("selected") or [])
+        ]
+        row = homes[0] if len(homes) == 1 else None
     if not isinstance(row, dict) or not _market_within_cap(row):
-        return False
-    selected = row.get("selected")
-    if not isinstance(selected, list) or ticker not in selected:
         return False
     grades = row.get("grades_after")
     if not isinstance(grades, dict):
@@ -570,12 +595,15 @@ def _name_authorised(payload: dict[str, Any], name: str, blocked: set[str]) -> b
     grade = grades.get(ticker)
     if not isinstance(grade, dict):
         return False
-    if not _authorised_body_lag_reason(str(grade.get("reason") or "")):
+    if not reason_allowed(str(grade.get("reason") or "")):
         return False
     return _bodies_positive(grade)
 
 
-def split_admitted_body_lag(payload: dict[str, Any] | None) -> tuple[list[str], list[str]] | None:
+def split_admitted_body_lag(
+    payload: dict[str, Any] | None,
+    reason_allowed: Callable[[str], bool] = _authorised_body_lag_reason,
+) -> tuple[list[str], list[str]] | None:
     """Covered names and the names still left, or None when this is not that batch.
 
     The batch is an admitted rememo above the cross-market cap of 3.
@@ -609,9 +637,9 @@ def split_admitted_body_lag(payload: dict[str, Any] | None) -> tuple[list[str], 
     top_reasons = payload.get("reasons")
     if isinstance(top_reasons, dict):
         for ticker, reason in top_reasons.items():
-            if not _authorised_body_lag_reason(str(reason or "")):
+            if not reason_allowed(str(reason or "")):
                 blocked.add(str(ticker))
-    covered = [name for name in names if _name_authorised(payload, name, blocked)]
+    covered = [name for name in names if _name_authorised(payload, name, blocked, reason_allowed)]
     left = [name for name in names if name not in set(covered)]
     return covered, left
 
@@ -640,39 +668,70 @@ def _count_widening_notice(notice: dict[str, str]) -> bool:
     )
 
 
+def _admitted_names(payload: dict[str, Any] | None) -> list[str]:
+    split = split_admitted_body_lag(payload)
+    if split is None:
+        return []
+    names = set(split[0]) | set(split[1])
+    ordered: list[str] = []
+    for item in (payload or {}).get("rememoed") or []:
+        parsed = _split_market_ticker(str(item))
+        name = f"{parsed[0]}:{parsed[1]}" if parsed else ""
+        if name in names and name not in ordered:
+            ordered.append(name)
+    return ordered
+
+
 def accept_authorised_rememos(
     notices: list[dict[str, str]],
     admitted_payload: dict[str, Any] | None,
     authorisations: list[dict[str, Any]],
 ) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
-    """Record the names the standing authorisation already covers.
+    """Record the names the standing authorisations already cover.
 
     The memos already ran. Accepting them does not start another rememo.
-    Names outside the authorisation stay on the ask-again list.
+    Each open authorisation covers the reasons of its own scope (body-lag, or
+    overlay-stale since 2026-12-12). Names outside every one stay on the
+    ask-again list.
     """
     if not authorisations:
         return list(notices), []
-    split = split_admitted_body_lag(admitted_payload)
-    if split is None or not split[0]:
+    by_scope: dict[str, dict[str, Any]] = {}
+    for auth in authorisations:
+        by_scope.setdefault(str(auth.get("scope") or ""), auth)
+    covered_by: list[tuple[dict[str, Any], list[str]]] = []
+    seen: set[str] = set()
+    for scope in AUTHORISATION_SCOPES:
+        split = split_admitted_body_lag(admitted_payload, _SCOPE_REASON[scope])
+        if split is None:
+            return list(notices), []
+        auth = by_scope.get(scope)
+        if auth is None:
+            continue
+        covered = [name for name in split[0] if name not in seen]
+        if covered:
+            seen.update(covered)
+            covered_by.append((auth, covered))
+    if not covered_by:
         return list(notices), []
-    covered, left = split
-    auth = authorisations[0]
+    left = [name for name in _admitted_names(admitted_payload) if name not in seen]
     remaining: list[dict[str, str]] = []
     accepted: list[dict[str, Any]] = []
     consumed = False
     for notice in notices:
         if _count_widening_notice(notice) and not consumed:
-            accepted.append(
-                {
-                    "kind": notice["kind"],
-                    "stream": notice["stream"],
-                    "detail": notice["detail"],
-                    "authorisation_id": str(auth.get("id") or ""),
-                    "authorised_by": str(auth.get("authorised_by") or ""),
-                    "names": list(covered),
-                    "apply": "already_rememoed",
-                }
-            )
+            for auth, covered in covered_by:
+                accepted.append(
+                    {
+                        "kind": notice["kind"],
+                        "stream": notice["stream"],
+                        "detail": notice["detail"],
+                        "authorisation_id": str(auth.get("id") or ""),
+                        "authorised_by": str(auth.get("authorised_by") or ""),
+                        "names": list(covered),
+                        "apply": "already_rememoed",
+                    }
+                )
             consumed = True
             if left:
                 remaining.append(

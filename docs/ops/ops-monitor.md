@@ -341,6 +341,18 @@ FTSE holdings ∪ buy-tier `memo_recent` gap stay unauthorised. The strategy-boo
 signed exception is unchanged
 ([human task](human-tasks-checklist.md#monthly) `monthly-strategy-book-memo-spend-review`).
 
+**Overlay-stale authorisation (2026-12-12).** James Fuller authorised
+overlay-stale admitted rememos ("Happy to run the rememos for the ingest
+review"): `auth-20261212-overlay-stale-rememo`, scope
+`overlay_stale_within_market_cap`. A reason starting `overlay_stale_` means the
+memo verdict or FCF inputs lag the adjusted screen row. It covers the
+2026-12-11 18:38 UTC batch of 20 names and later passes of that kind, with the
+same filing-body and per-market cap conditions as the body-lag record. The
+cross-market cap of 3 is unchanged. Each accepted row names the authorisation
+that covered it. `rememoed` labels a name by its research home, so a name whose
+memo landed outside the selecting market (2026-12-11: euro_depth selected
+PRX.AS, memo in its aex home) is judged against the selecting market's row.
+
 Store: `docs/data/ingest_post_run_review.json`. The authorisation record is not
 rewritten by this job.
 
