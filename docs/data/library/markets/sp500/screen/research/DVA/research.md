@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 54 · Updated 2026-12-11T22:03:30.076906+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-12T09:26:39.686726+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -267,4 +267,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-11T22:03:30.076906+00:00
 No material change since the 11 December 18:22 UTC refresh.  
 The 22:03 UTC batch adds one Yahoo headline on Berkshire’s long DaVita holding, buybacks and balance-sheet leverage; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-12T09:26:39.686726+00:00
+No material change since the 11 December 22:03 UTC refresh.  
+The 12 December batch adds only generic Yahoo May 2027 call and Jan 2029 put quote pages; no new filings.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.

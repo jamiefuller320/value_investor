@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 48 · Updated 2026-12-11T22:45:27.334941+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-12T10:02:02.614944+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Commentary-only batch ahead of Q2 adds little beyond prior scepticism; with no new filings, research still weakens the buy on reset, payout strain and duty risks.
+Rationale: No new filings; thin commentary cites DTC strain and Hoka/On competition alongside dip-buy interest—research still weakens the buy on reset, payout strain and duty risks.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -240,3 +240,8 @@ Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-di
 Since the 19:06 refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
 Headlines repeat Dow 2026 laggard and daunting-challenge framing, an earnings-preview nod, and a LeBron endorsement piece citing large share decline—no new company disclosures.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged; Q2 remains outside the supplied sources.
+
+### 2026-12-12T10:02:02.614944+00:00
+Since the 11 Dec evening refresh, the batch is thin: options quotes and one Scott Galloway piece on DTC retail strain and Hoka/On competition, citing potential value after a large decline—no new SEC filings.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged in the file set.  
+Q2 FY27 on 17 Dec remains outside the supplied sources.

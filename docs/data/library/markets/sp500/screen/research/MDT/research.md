@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 6 · Updated 2026-12-12T02:37:51.677518+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-12T09:42:02.105981+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -38,3 +38,8 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 Press cites an 11 Dec Charlotte event targeting >5% organic revenue and high-single-digit normalised EPS growth through FY2030; not in new filings.
 No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; China exit, EP competition and recall themes unchanged.
 Latest filed evidence remains Q2 growth, MiniMed separation, leverage and litigation charges.
+
+### 2026-12-12T09:42:02.105981+00:00
+No material change since the earlier 12 Dec refresh.  
+The news batch since 02:37 UTC is empty; no new filings or company disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior Charlotte targets, China, competition, recall, leverage and litigation themes.

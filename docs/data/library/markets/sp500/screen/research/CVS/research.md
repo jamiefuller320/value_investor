@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 50 · Updated 2026-12-11T22:01:48.619955+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-12T09:24:59.112422+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -248,3 +248,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumula
 Since the 11 Dec 18:20 UTC refresh, the news batch is empty; no new CVS headlines in the supplied pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 18:20 refresh.
+
+### 2026-12-12T09:24:59.112422+00:00
+Since the 11 Dec 22:01 UTC refresh, one headline names LSE CVSG (UK veterinary), not CVS Health; BenefitsPRO repeats Tennessee PBM suit progress already in the 9 Dec batch (news only).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 11 Dec refresh.

@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 62 · Updated 2026-12-12T02:36:49.106310+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-12T09:23:28.967193+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -305,3 +305,8 @@ Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; le
 The 12 Dec news batch adds no articles since the 11 Dec 22:00 UTC refresh.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 No material change.
+
+### 2026-12-12T09:23:28.967193+00:00
+Seeking Alpha (12 Dec) adds ultra-bullish valuation commentary framing CRM near 2008 price/sales lows; not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.

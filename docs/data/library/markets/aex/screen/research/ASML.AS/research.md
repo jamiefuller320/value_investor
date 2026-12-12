@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 14 · Updated 2026-12-11T22:50:11.674027+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-12T10:07:07.733071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.65
-Rationale: Fresh export-control coverage names ASML equipment; without new filings, research stays neutral on the screen buy while sourced cash flow remains strong.
+Rationale: No new filings or indexed news; export-control coverage in the library still leaves research neutral on the buy screen while sourced cash flow stays strong.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -78,3 +78,8 @@ Indexed FCF and quarterly earnings in sources remain strong; the quantitative sc
 Since 19:10 UTC, headlines cite US lawmakers advancing December export curbs on advanced chips and equipment naming ASML, with China retaliation warnings, plus peer chip-equipment stress on rates and China exposure.  
 No new company filings or revisions appear in the supplied pack; macro and screening inputs are unchanged.  
 Indexed FCF and quarterly earnings in sources remain strong; the quantitative screen buy signal is unchanged.
+
+### 2026-12-12T10:07:07.733071+00:00
+No indexed news since the 11 Dec 22:50 UTC refresh (`news_batch_20261212_100612.json` is empty).  
+Library re-fetch shows no new company filings or revisions in the supplied pack; macro and screening inputs are unchanged.  
+Indexed FCF and quarterly earnings in sources remain strong; the quantitative **buy** screen signal is unchanged.

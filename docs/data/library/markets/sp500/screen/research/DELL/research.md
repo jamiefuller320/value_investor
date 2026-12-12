@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 54 · Updated 2026-12-11T22:03:17.054790+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-12T09:26:24.387003+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.50
-Rationale: Q3 10-Q still backs ~$174bn RPO, but Nvidia AI-server model-shift press and Friday's ~8% fall weaken the hold case with no new Dell disclosure.
+Rationale: On-file Q3 10-Q still shows ~$174bn RPO, but repeated Nvidia chip-strategy press (~9% Friday fall) weakens the hold case without new Dell guidance.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -268,3 +268,8 @@ Screen remains **hold**; cyclical and competitive press is louder without new De
 The 22:02 UTC batch adds Barchart copy on Nvidia’s AI-server model shift dragging Dell (~8.5% Friday), duplicate Friday-mover headlines, and Nvidia China chip-access themes; no new Dell SEC extracts.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt, $29.4bn inventories) is unchanged.  
 Screen remains **hold**; supplier-model press weakens sentiment without Dell guidance.
+
+### 2026-12-12T09:26:24.387003+00:00
+The 09:26 UTC batch largely repeats Friday Nvidia chip-supply model-shift copy (press cites ~8–9% fall) and generic forecast headlines; no new Dell SEC extracts.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt, $29.4bn inventories) is unchanged.  
+Screen remains **hold**; no material change beyond prior supplier-model sentiment.

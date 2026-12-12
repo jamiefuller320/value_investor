@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 50 · Updated 2026-12-11T22:01:31.108817+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-12T09:24:39.389259+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -246,5 +246,10 @@ Unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged
 
 ### 2026-12-11T22:01:31.108817+00:00
 The 11 Dec 22:01 news batch since the 18:19 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-12T09:24:39.389259+00:00
+The 12 Dec 09:24 news batch since the 11 Dec 22:01 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

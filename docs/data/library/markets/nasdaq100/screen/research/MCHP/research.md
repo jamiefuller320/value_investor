@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 30 · Updated 2026-12-11T22:44:12.478424+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-12T10:00:40.090823+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,3 +148,8 @@ No material change.
 Since the 19:04 UTC refresh, the batch adds Barclays conference coverage quoting the CFO on strong demand, a growing backlog and a “pretty positive 2027”, with data-centre spin-out progress; he cautioned that ~40% YoY growth will not continue.  
 No new company filings in the batch.  
 Refreshed annual and quarterly files (11 Dec 22:44 UTC) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.
+
+### 2026-12-12T10:00:40.090823+00:00
+Since the 11 Dec refresh, the batch adds third-party dividend-comparison and share-price headlines plus an unrelated Nasdaq-100 reshuffle item; no new company filings.  
+Refreshed annual and quarterly files (12 Dec) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.

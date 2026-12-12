@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 9 · Updated 2026-12-11T22:38:04.471669+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-12T09:54:33.690867+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: FY26 cash flows still match the screen, but zero quality families pass and TrendForce/Bernstein cycle warnings outweigh 11 Dec Barclays dip-buy commentary—no new SNDK filing.
+Rationale: FY26 cash flows still suit the screen, but zero quality families pass and falling spot NAND outweighs reported CFO contract-floor margin visibility—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -52,4 +52,9 @@ Cyclical downside and competitive supply debates remain unresolved in the files.
 ### 2026-12-11T22:38:04.471669+00:00
 22:37 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
 Since the 19:00 verdict, news adds Barclays’ bullish $288 target and dip-buy commentary, offset by TrendForce 2027 NAND price-decline forecasts and reported monthly share weakness—no SNDK filing or guidance.  
+Cyclical and competitive risks remain unresolved in the files.
+
+### 2026-12-12T09:54:33.690867+00:00
+09:54 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
+Since the 11 Dec verdict, news adds falling spot NAND coverage offset by reported CFO commentary on multiyear pricing floors supporting ~80% gross margin—no SNDK filing or guidance.  
 Cyclical and competitive risks remain unresolved in the files.

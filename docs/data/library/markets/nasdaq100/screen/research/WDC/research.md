@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 49 · Updated 2026-12-11T22:48:00.716207+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-12T10:04:47.101857+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Immaterial manager open-market buys add no filing relief; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
+Rationale: Thin options-only news adds no filing relief; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -243,5 +243,10 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 
 ### 2026-12-11T22:48:00.716207+00:00
 The post-19:09 batch is thin: press reports executive Shihab manager-initiated open-market buys (about 47 shares at ~$171.52); no Form 4 body is in the supplied files.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-12T10:04:47.101857+00:00
+The post-22:48 batch is thin: three Yahoo options contract quote pages only; no WDC-specific fundamentals in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.

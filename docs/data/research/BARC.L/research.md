@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 11 · Updated 2026-12-11T21:54:54.859570+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-12T09:19:03.042129+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Empty news flow adds no filing evidence; the stable buy screen and on-file payout metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
+Rationale: A single sell-side SanDisk note adds no filing evidence; the stable buy screen and on-file payout metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -62,4 +62,9 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 ### 2026-12-11T21:54:54.859570+00:00
 No new headlines in the batch since the 11 Dec evening refresh (`articles` is empty).
 The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-12T09:19:03.042129+00:00
+Since the 11 Dec evening refresh, the batch has only a Barclays sell-side note on SanDisk—not new issuer accounts or capital-policy news.  
+The buy screen (15 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

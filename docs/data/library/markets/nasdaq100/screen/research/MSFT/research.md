@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 27 · Updated 2026-12-12T02:35:07.273619+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-12T09:45:23.418109+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: EU DMA gatekeeper labelling on Azure adds obligations Microsoft has challenged; with no new financials, research still modestly confirms the buy screen amid prior overhangs.
+Rationale: Seeking Alpha downgrade chatter on Alphabet–Anthropic rivalry weighs on sentiment; Ives’s 2027 bull call is commentary only—with no new financials, research still modestly confirms the buy screen.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -137,3 +137,8 @@ No new SEC filings or sourced interim financials; the September filing-based pic
 Coverage reports the European Commission designating Azure a DMA gatekeeper, with new interoperability and anti-lock-in obligations Microsoft has publicly criticised.  
 Routine director unit grants and peripheral AI-sector or datacentre-deal headlines do not update company fundamentals.  
 No new interim or annual financials in this batch; prior OpenAI, capex and customer-concentration themes stand.
+
+### 2026-12-12T09:45:23.418109+00:00
+Since the 02:35 pass, headlines cite a Seeking Alpha rating downgrade framing Alphabet and Anthropic competitive pressure; Dan Ives names MSFT among 2027 AI winners amid volatile neocloud-financing commentary.  
+A peripheral crypto-and-AI-agents piece does not update Microsoft fundamentals.  
+No new SEC filings or sourced interim financials; the September filing-based picture is unchanged—DMA Azure gatekeeper and prior overhangs stand.

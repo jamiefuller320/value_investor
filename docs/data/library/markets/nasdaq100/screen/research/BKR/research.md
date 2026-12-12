@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 50 · Updated 2026-12-11T21:56:01.324499+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-12T09:19:31.925006+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Goldman coverage resumption joins prior UBS Buy; Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF support the strong-buy screen—normalised post-Chart earnings remain unverified in supplied filings.
+Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; UBS/Goldman Buy headlines are sentiment-only—normalised post-Chart BKR earnings remain unverified in supplied filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -248,5 +248,10 @@ No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earning
 
 ### 2026-12-11T21:56:01.324499+00:00
 Evening 11 Dec batch adds Goldman coverage resumption and a US rig-count piece (608 rigs; weaker oil prices cited)—not filing updates since the afternoon UBS headlines.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-12T09:19:31.925006+00:00
+12 Dec batch adds only a routine US rig-count headline (608 rigs nationally, up one; weaker prices cited)—not a filing update since the 11 Dec UBS/Goldman refresh.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.

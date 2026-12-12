@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 48 · Updated 2026-12-11T22:43:59.746414+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-12T10:00:26.166097+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -239,3 +239,8 @@ VBA 2027 recompete, open DOJ/SEC probes and post-Entrust leverage remain the mai
 Form 8-K (11 Dec) records a ~$185.4m final judgment against Leidos Engineering in the LSB ammonia-plant matter, after a November jury verdict; management intends to appeal.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
 VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets alongside the new judgment.
+
+### 2026-12-12T10:00:26.166097+00:00
+No material change since the 2026-12-11 refresh: this batch adds only a generic Yahoo Finance quote page—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
+The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.

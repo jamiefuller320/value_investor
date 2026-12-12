@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 34 · Updated 2026-12-11T22:38:18.885420+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-12T09:54:59.887386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Annual-only indexed filings and empty news leave current trading unverified; on-file cheapness still aligns with the screen, so research stays neutral on the strong buy case.
+Rationale: 12 Dec reconcile is still annual-only with an empty news batch; on-file cheapness aligns with the Strong Buy screen, so research stays neutral pending filing-verified trading.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -170,3 +170,8 @@ No filing-verified change to trading, completions or distributions; earlier unve
 Since the 11 Dec 19:00 refresh, the 22:38 news batch is empty and the 22:38 filings reconcile is still annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover are unchanged; price ~13% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions; earlier unverified Autumn-demand press themes stand.
+
+### 2026-12-12T09:54:59.887386+00:00
+Since the 11 Dec refresh, the 12 Dec news batch is empty and the 09:54 filings reconcile is still annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~13% below the 200-day MA.  
+No filing-verified change; earlier unverified Autumn-demand press themes stand.

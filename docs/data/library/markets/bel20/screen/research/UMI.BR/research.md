@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 4 · Updated 2026-12-11T22:38:42.001052+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-12T09:55:25.411495+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,3 +28,8 @@ Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still u
 No new articles in the 22:38 UTC news batch since the 19:02 verdict refresh.  
 Filings are unchanged: the on-file H1 2026 release still guides FY2026 adj. EBITDA slightly above €1bn and net debt at 1.52× LTM adj. EBITDA.  
 Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still unverified against filing-aligned figures.
+
+### 2026-12-12T09:55:25.411495+00:00
+No new articles in the 12 Dec 09:55 UTC news batch since the 11 Dec 22:38 verdict refresh.  
+Filings are unchanged on refresh: H1 2026 still guides FY2026 adj. EBITDA slightly above €1bn and net debt at 1.52× LTM adj. EBITDA.  
+Yahoo quarterly cash flow remains empty, so screen TTM FCF is still unverified; snapshot stays strong_buy with conviction ~0.71.

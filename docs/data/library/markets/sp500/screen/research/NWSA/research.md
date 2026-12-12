@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 38 · Updated 2026-12-11T22:28:22.329402+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-12T09:47:23.220059+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Empty news since the 11 Dec evening refresh; no filings after the routine 10 Dec repurchase 8-K—research stays neutral on buy; Q1 beat, negative Sep FCF and zero families passing temper conviction.
+Rationale: Wall Street Zen downgrade headline is opinion-only; no filings after the routine 10 Dec repurchase 8-K—research stays neutral on buy; Q1 beat, negative Sep FCF and zero families passing temper conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -190,3 +190,8 @@ Screen buy signal and accumulate research overlay unchanged.
 News batch since the 11 Dec evening refresh is empty; the 22:28 UTC filings index shows no SEC items after the routine 10 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-12T09:47:23.220059+00:00
+Press cites a Wall Street Zen rating downgrade (MarketBeat headline only); it adds no filing-backed operating detail.  
+The 09:47 UTC filings index shows no SEC items after the routine 10 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.

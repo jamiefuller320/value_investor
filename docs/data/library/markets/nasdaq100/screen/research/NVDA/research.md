@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 30 · Updated 2026-12-12T02:35:29.957671+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-12T09:47:01.442823+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Nine-month OCF ~$122.7B supports the screen, but the filed 10-Q weaknesses and probes plus the Dec 8-K conduct and pay disclosures still weaken the strong buy case.
+Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q weaknesses and probes plus the Dec 8-K conduct and pay disclosures still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -146,3 +146,8 @@ Regulatory, governance, accounting and litigation overhang is unchanged; quantit
 Since the 11 Dec evening refresh, the news pull is Yahoo options-quote pages only—not new company or regulatory headlines.  
 The 02:35 EDGAR pack adds a filed 9 Dec 8-K on Huang’s $1 salary through FY28, a November code-of-conduct resignation narrative, and executive retention RSUs; the 9 Dec Oct-quarter 10-Q is unchanged.  
 Nine-month operating cash flow remains $122.7B on that 10-Q; filed probes, control weaknesses, and governance themes persist versus the strong buy screen.
+
+### 2026-12-12T09:47:01.442823+00:00
+Since 02:35, the batch is mostly unrelated retail headlines; press cites a third-party NVDA downgrade, AI-trade pessimism and Cathie Wood-style AI bargain-hunting—not new company or regulatory disclosures.  
+The 09:46 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K already in the set; nine-month operating cash flow remains $122.7B on that filing.  
+Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 30 · Updated 2026-12-11T22:46:24.816058+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-12T10:03:03.079392+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Research still weakens hold: zero quant passes and fair-value/FCF-return concerns persist; EVP grant conversion is immaterial versus those gaps.
+Rationale: Research still weakens hold: zero quant passes, fair-value cuts and limited FCF return persist; CFO buyback headlines are unconfirmed in new filings.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -147,4 +147,9 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file OCF/FC
 ### 2026-12-11T22:46:24.816058+00:00
 Post-19:07 coverage is a Global Operations EVP Chong stock-grant conversion headline only; no new company filings in this batch.  
 CFO buyback and NAND-decoupling themes from the earlier 11-Dec refresh are unchanged.  
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-12T10:03:03.079392+00:00
+Post-22:46 headlines are Yahoo STX options contract pages only; no new company filings.  
+CFO buyback pledge, fair-value-cut and limited FCF-return themes from 10–11 Dec remain the last substantive coverage.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
