@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-11T21:26:08+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T05:51:41+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -810,6 +810,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L743 | **Archive pack saves each finished slice** | The nightly universe filing archive commits only after the whole apply. A 30-minute kill drops bodies already fetched, and the next night starts again at the same tickers because the pack index lives only on that runner. Successive sub-30-minute runs should commit each finished slice before the next hunt. Raising the timeout does not fix a kill before the single end commit. | The next scheduled universe-filing-archive-pack run is killed at 30 minutes before the commit step |
 | L745 | **Dashboard panel for the complete-names scoreboard** | Show complete names, speed trend, top gaps and the active improvement task from docs/data/complete_names.json on the dashboard. Today it is visible through the ops-monitor finding and email only. | After 30 days of scoreboard history, so the trend line has something to show |
 | L746 | **Per-slot ingest yield ledger for schedule tuning** | Record names improved and bodies added per ingest run for every lane (sprint, sprint 2, maintenance, euro, weekday loop), so the ingest-schedule target can be tuned on yield per slot rather than only on lost runs and late starts. Today only the weekday loop and maintenance capacity samples carry per-run outcomes. | The ingest_schedule improvement target has been improved or escalated once, or the owner asks to retime slots on yield |
+| L748 | **Verify cron-job.org primary jobs exist from ops-monitor** | The scheduled workflow watch catches a missing cron-job.org primary only when the GitHub fallback cron starts late. A daily read of the cron-job.org job list against scripts/import_cron_jobs.py specs would name a missing or disabled primary directly. | A workflow-overdue finding traced to a missing cron-job.org job, or CRONJOB_API_KEY is available to the ops-monitor workflow |
+| L749 | **Audit budget-cap stops outside the memo comparison for silent waits** | strategy_book_observe, the UK tape/replay, US rehearsal, memo ranking shadow and the Sharadar adapter record budget stops. Check each raises a finding while work is owed and the cap cannot pay, as the memo judge now does. | After the scheduled workflow watch and judge cap-blocked finding have run for two weeks without false alarms |
 
 ---
 
