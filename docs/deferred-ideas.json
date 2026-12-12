@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T05:51:41+00:00",
+  "updated_at": "2026-12-12T04:26:19+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18785,7 +18785,7 @@
         "twin",
         "us"
       ],
-      "status": "open",
+      "status": "done",
       "source": "docs/ops/sec-fcf-gap-review-2026-12-09.md",
       "added_at": "2026-12-09T17:04:17+00:00",
       "trigger": {
@@ -18798,7 +18798,8 @@
           }
         ]
       },
-      "updated_at": "2026-12-10T07:28:32+00:00"
+      "updated_at": "2026-12-12T04:26:19+00:00",
+      "status_note": "Shipped as the sealed fill-only arm (epoch sec-fill-only-twin-v0) inside docs/data/sec_filing_aligned_twin.json -> fill_only, with a fill ledger scored against later Yahoo rows; live path unchanged. Live flip queued separately."
     },
     {
       "id": "L747",
@@ -18834,36 +18835,54 @@
       "added_at": "2026-12-11T21:26:08+00:00"
     },
     {
-      "id": "L748",
-      "category": "later",
-      "section": "ops",
-      "title": "Verify cron-job.org primary jobs exist from ops-monitor",
-      "summary": "The scheduled workflow watch catches a missing cron-job.org primary only when the GitHub fallback cron starts late. A daily read of the cron-job.org job list against scripts/import_cron_jobs.py specs would name a missing or disabled primary directly.",
-      "revisit_when": "A workflow-overdue finding traced to a missing cron-job.org job, or CRONJOB_API_KEY is available to the ops-monitor workflow",
+      "id": "N294",
+      "category": "not_now",
+      "section": "research",
+      "title": "Live SEC fill-only filing_aligned epoch for US names (after N292 ledger)",
+      "summary": "Promote the N292 sealed fill-only arm (SEC OCF \u2212 capex only where Yahoo lacks the year's OCF or capex row) to the live US filing_aligned input as a named cold start, once its fill ledger shows SEC fills agree with Yahoo's later rows. REIT rows_missing fills need a capex-definition decision first.",
+      "revisit_when": "sec_filing_aligned_twin.json fill_only.summary.ledger_agreed >= 15 with ledger_disagreed <= 3",
       "tags": [
-        "ops-monitor",
-        "cron",
-        "silent-stop"
+        "sec",
+        "fcf",
+        "us",
+        "epoch"
       ],
       "status": "open",
-      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
-      "added_at": "2026-12-12T05:51:41+00:00"
+      "source": "N292 sealed fill-only twin",
+      "added_at": "2026-12-12T04:26:19+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/sec_filing_aligned_twin.json",
+            "path": "fill_only.summary.ledger_agreed",
+            "op": ">=",
+            "value": 15
+          },
+          {
+            "file": "docs/data/sec_filing_aligned_twin.json",
+            "path": "fill_only.summary.ledger_disagreed",
+            "op": "<=",
+            "value": 3
+          }
+        ]
+      }
     },
     {
-      "id": "L749",
+      "id": "L748",
       "category": "later",
-      "section": "ops",
-      "title": "Audit budget-cap stops outside the memo comparison for silent waits",
-      "summary": "strategy_book_observe, the UK tape/replay, US rehearsal, memo ranking shadow and the Sharadar adapter record budget stops. Check each raises a finding while work is owed and the cap cannot pay, as the memo judge now does.",
-      "revisit_when": "After the scheduled workflow watch and judge cap-blocked finding have run for two weeks without false alarms",
+      "section": "research",
+      "title": "SEC capex for filers with no recognised capex concept (COP, VLO, PSX, RL, insurers)",
+      "summary": "15 US buy-tier memos (AIG, APA, CB, CI, COP, EG, FRT, PFG, PRU, PSX, RL, TRV, VLO, WRB, PDD/INFY/SONY) have SEC OCF but no capex under the extract-version-2 concepts, so no SEC free_cashflow and neither twin arm covers them. Likely company-extension or other us-gaap capex tags; insurers may legitimately have none.",
+      "revisit_when": "After N292 ledger first scores, or when an Investment why-not cites missing FCF on one of these names",
       "tags": [
-        "ops-monitor",
-        "budget",
-        "silent-stop"
+        "sec",
+        "fcf",
+        "capex",
+        "us"
       ],
       "status": "open",
-      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
-      "added_at": "2026-12-12T05:51:41+00:00"
+      "source": "N292 build 2026-12-12",
+      "added_at": "2026-12-12T04:26:19+00:00"
     }
   ],
   "fragments": [
