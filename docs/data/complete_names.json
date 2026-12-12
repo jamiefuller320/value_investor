@@ -1,51 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T06:37:25.395616+00:00",
-  "as_of": "2026-12-11",
+  "generated_at": "2026-12-12T00:50:09.161908+00:00",
+  "as_of": "2026-12-12",
   "observe_only": true,
   "influences_live": false,
   "guiding_objective": "Produce complete, usable names for the strategy. Supporting goals: speed (complete names per day) and quality (accuracy, and differentiation between similar names).",
   "definition_doc": "docs/PROJECT_OBJECTIVE.md#what-counts-as-a-complete-name",
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "today": {
-    "scope": 455,
+    "scope": 454,
     "complete": 345,
-    "complete_share": 0.7582,
+    "complete_share": 0.7599,
     "complete_7d_ago": null,
-    "prior_date": "2026-12-10",
-    "newly_complete": [
-      "aim:YNGA.L",
-      "ftse350:BKG.L",
-      "ftse350:BT-A.L",
-      "ftse350:DOCS.L",
-      "ftse350:DOM.L",
-      "ftse350:HLN.L",
-      "ftse350:MOON.L",
-      "ftse350:TPK.L",
-      "ftse350:VCT.L",
-      "ftse350:WIX.L",
-      "hang_seng:2359.HK",
-      "nasdaq100:GILD",
-      "nasdaq100:LRCX",
-      "sp500:CVX"
-    ],
-    "dropped": [
-      "asx200:CDA.AX",
-      "atx:ANDR.VI",
-      "atx:VOE.VI",
-      "cac40:TTE.PA",
-      "hang_seng:0001.HK",
-      "sp500:URI",
-      "tsx60:CP.TO"
-    ],
-    "left_scope_while_complete": [
-      "asx200:ARB.AX",
-      "asx200:GGP.AX",
-      "ftse350:DSCV.L",
-      "sp500:COR",
-      "sp500:PCAR",
-      "sp500:REGN"
-    ],
+    "prior_date": "2026-12-11",
+    "newly_complete": [],
+    "dropped": [],
+    "left_scope_while_complete": [],
     "by_market": {
       "aex": {
         "scope": 10,
@@ -120,7 +90,7 @@
         "complete": 5
       },
       "sp500": {
-        "scope": 143,
+        "scope": 142,
         "complete": 113
       },
       "sti": {
@@ -137,7 +107,7 @@
       }
     },
     "gap_counts": {
-      "bind_inventory_row": 2,
+      "bind_inventory_row": 1,
       "screen_row": 0,
       "decline_verdict": 13,
       "sector_verdict": 43,
@@ -148,8 +118,7 @@
     },
     "gap_examples": {
       "bind_inventory_row": [
-        "asx200:CDA.AX",
-        "sp500:URI"
+        "asx200:CDA.AX"
       ],
       "screen_row": [],
       "decline_verdict": [
@@ -220,14 +189,14 @@
         "euro_stoxx50:BAS.DE"
       ]
     },
-    "complete_with_fresh_memo": 170
+    "complete_with_fresh_memo": 183
   },
   "speed": {
-    "days_measured_7d": 1,
+    "days_measured_7d": 2,
     "newly_complete_7d": 14,
     "dropped_7d": 7,
     "net_7d": 7,
-    "newly_complete_per_day_7d": 14.0,
+    "newly_complete_per_day_7d": 7.0,
     "median_days_to_complete_28d": 0,
     "completions_with_known_entry_28d": 13
   },
@@ -235,61 +204,61 @@
     "available": true,
     "window_days": 7,
     "late_start_minutes": 60,
-    "runs_7d": 343,
-    "runner_hours_7d": 295.3,
-    "lost_7d": 38,
-    "late_scheduled_starts_7d": 115,
-    "issues_7d": 153,
+    "runs_7d": 317,
+    "runner_hours_7d": 283.5,
+    "lost_7d": 37,
+    "late_scheduled_starts_7d": 104,
+    "issues_7d": 141,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 141,
-        "runner_hours": 39.1,
+        "runs": 122,
+        "runner_hours": 37.7,
         "lost": 18,
-        "late_scheduled_starts": 12,
-        "scheduled_runs": 12,
-        "median_schedule_delay_minutes": 671,
+        "late_scheduled_starts": 11,
+        "scheduled_runs": 11,
+        "median_schedule_delay_minutes": 728,
         "fetch_error": null
       },
       "euro-ingest-loop.yml": {
-        "runs": 27,
-        "runner_hours": 1.7,
+        "runs": 25,
+        "runner_hours": 1.6,
         "lost": 0,
-        "late_scheduled_starts": 24,
-        "scheduled_runs": 25,
-        "median_schedule_delay_minutes": 393,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 23,
+        "median_schedule_delay_minutes": 453,
         "fetch_error": null
       },
       "library-ingest-sprint.yml": {
-        "runs": 50,
-        "runner_hours": 65.0,
+        "runs": 49,
+        "runner_hours": 63.9,
         "lost": 1,
-        "late_scheduled_starts": 24,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 369,
+        "late_scheduled_starts": 22,
+        "scheduled_runs": 23,
+        "median_schedule_delay_minutes": 438,
         "fetch_error": null
       },
       "library-ingest-sprint-2.yml": {
-        "runs": 50,
-        "runner_hours": 66.2,
-        "lost": 1,
-        "late_scheduled_starts": 24,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 367,
+        "runs": 48,
+        "runner_hours": 67.1,
+        "lost": 0,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 22,
+        "median_schedule_delay_minutes": 401,
         "fetch_error": null
       },
       "library-ingest-maintenance.yml": {
-        "runs": 50,
-        "runner_hours": 117.9,
-        "lost": 3,
-        "late_scheduled_starts": 24,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 379,
+        "runs": 49,
+        "runner_hours": 108.2,
+        "lost": 4,
+        "late_scheduled_starts": 22,
+        "scheduled_runs": 23,
+        "median_schedule_delay_minutes": 446,
         "fetch_error": null
       },
       "universe-filing-archive-pack.yml": {
-        "runs": 25,
-        "runner_hours": 5.4,
-        "lost": 15,
+        "runs": 24,
+        "runner_hours": 5.0,
+        "lost": 14,
         "late_scheduled_starts": 7,
         "scheduled_runs": 7,
         "median_schedule_delay_minutes": 514,
@@ -297,32 +266,32 @@
       }
     },
     "examples": [
-      "ingest-loop.yml: 18 lost, 12 late of 141 runs",
-      "euro-ingest-loop.yml: 0 lost, 24 late of 27 runs",
-      "library-ingest-sprint.yml: 1 lost, 24 late of 50 runs",
-      "library-ingest-sprint-2.yml: 1 lost, 24 late of 50 runs",
-      "library-ingest-maintenance.yml: 3 lost, 24 late of 50 runs",
-      "universe-filing-archive-pack.yml: 15 lost, 7 late of 25 runs"
+      "ingest-loop.yml: 18 lost, 11 late of 122 runs",
+      "euro-ingest-loop.yml: 0 lost, 21 late of 25 runs",
+      "library-ingest-sprint.yml: 1 lost, 22 late of 49 runs",
+      "library-ingest-sprint-2.yml: 0 lost, 21 late of 48 runs",
+      "library-ingest-maintenance.yml: 4 lost, 22 late of 49 runs",
+      "universe-filing-archive-pack.yml: 14 lost, 7 late of 24 runs"
     ],
     "newly_complete_7d": 14,
-    "runner_hours_per_newly_complete_7d": 21.1
+    "runner_hours_per_newly_complete_7d": 20.2
   },
   "cold_store": {
     "available": true,
     "runbook": "docs/ops/universe-filing-archive-pack.md",
     "last_run": {
-      "at": "2026-12-10T10:18:25.599033+00:00",
-      "outcome": "quiet_only",
-      "objects_written": 0,
+      "at": "2026-12-11T22:03:52.039321+00:00",
+      "outcome": "apply_complete",
+      "objects_written": 32,
       "stage": 4,
       "max_units": 32
     },
-    "apply_runs_28d": 0,
-    "pairs_written_28d": 0,
+    "apply_runs_28d": 1,
+    "pairs_written_28d": 34,
     "pairs_compared_28d": 0,
     "pairs_rewritten_28d": 0,
     "rewrite_share_28d": null,
-    "distinct_pairs_seen": 0,
+    "distinct_pairs_seen": 34,
     "retained": null,
     "entry_miss_rate": 0.2746,
     "entry_miss_count": 145,
@@ -330,10 +299,10 @@
     "persistence": {
       "recorded": true,
       "backend": "s3",
-      "updated_at": "2026-12-10T10:18:26.893328+00:00",
+      "updated_at": "2026-12-11T22:24:03.703201+00:00",
       "configured": true,
       "restored_indexes": 0,
-      "uploaded_files": 0,
+      "uploaded_files": 96,
       "ok": true,
       "error": null
     },
@@ -347,9 +316,9 @@
       "note": "Cross-source signals only. FCF disagreement is the screen figure against the filing figure on library rows that carry both. No checked-defect audit exists yet."
     },
     "differentiation": {
-      "scope": 455,
+      "scope": 454,
       "counts": {
-        "sector_earnings_fallback": 369,
+        "sector_earnings_fallback": 368,
         "sector_regional_basis": 46,
         "decline_annual_only": 238
       },
@@ -410,10 +379,10 @@
   },
   "memo_delivery": {
     "window_days": 28,
-    "primary_fills": 79,
+    "primary_fills": 84,
     "memo_not_ready": 7,
     "memo_blocked": 0,
-    "not_ready_share": 0.0814,
+    "not_ready_share": 0.0769,
     "examples": [
       "ftse_mib:MONC.MI",
       "nasdaq100:INTU",
@@ -477,7 +446,7 @@
       "id": "ingest_schedule",
       "kind": "capacity",
       "label": "ingest runs lost or started late",
-      "count": 153,
+      "count": 141,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -485,7 +454,7 @@
       "id": "sector_earnings_fallback",
       "kind": "differentiation",
       "label": "sector verdict leans on the screen earnings fallback",
-      "count": 369,
+      "count": 368,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -556,12 +525,37 @@
       "memo_not_ready": 7,
       "ingest_schedule_issues": 153,
       "ingest_runner_hours_7d": 295.3
+    },
+    {
+      "date": "2026-12-12",
+      "scope": 454,
+      "complete": 345,
+      "newly_complete": 0,
+      "dropped": 0,
+      "gap_counts": {
+        "bind_inventory_row": 1,
+        "screen_row": 0,
+        "decline_verdict": 13,
+        "sector_verdict": 43,
+        "price_chart": 2,
+        "filing_bodies": 7,
+        "fcf_basis": 3,
+        "research_overlay": 56
+      },
+      "differentiation": {
+        "sector_earnings_fallback": 368,
+        "sector_regional_basis": 46,
+        "decline_annual_only": 238
+      },
+      "memo_not_ready": 7,
+      "ingest_schedule_issues": 141,
+      "ingest_runner_hours_7d": 283.5
     }
   ],
   "tracking": {
     "bootstrap_date": "2026-12-10",
     "prior_day": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -582,16 +576,14 @@
         "aim:PMI.L",
         "aim:POLR.L",
         "aim:WJG.L",
+        "aim:YNGA.L",
         "aim:YNGN.L",
         "asx200:AAI.AX",
-        "asx200:ARB.AX",
         "asx200:BPT.AX",
         "asx200:BWP.AX",
-        "asx200:CDA.AX",
         "asx200:CLW.AX",
         "asx200:CQR.AX",
         "asx200:FMG.AX",
-        "asx200:GGP.AX",
         "asx200:HVN.AX",
         "asx200:JBH.AX",
         "asx200:NEM.AX",
@@ -606,10 +598,8 @@
         "asx200:WHC.AX",
         "asx200:YAL.AX",
         "asx200:ZIM.AX",
-        "atx:ANDR.VI",
         "atx:OMV.VI",
         "atx:STR.VI",
-        "atx:VOE.VI",
         "cac40:CA.PA",
         "cac40:CAP.PA",
         "cac40:DG.PA",
@@ -621,7 +611,6 @@
         "cac40:RI.PA",
         "cac40:SAN.PA",
         "cac40:SGO.PA",
-        "cac40:TTE.PA",
         "cac40:URW.PA",
         "cac40:VIE.PA",
         "dax:DHL.DE",
@@ -642,8 +631,10 @@
         "ftse350:BAG.L",
         "ftse350:BARC.L",
         "ftse350:BGEO.L",
+        "ftse350:BKG.L",
         "ftse350:BOWL.L",
         "ftse350:BREE.L",
+        "ftse350:BT-A.L",
         "ftse350:BTRW.L",
         "ftse350:BYIT.L",
         "ftse350:CKN.L",
@@ -652,7 +643,8 @@
         "ftse350:CURY.L",
         "ftse350:DATA.L",
         "ftse350:DNLM.L",
-        "ftse350:DSCV.L",
+        "ftse350:DOCS.L",
+        "ftse350:DOM.L",
         "ftse350:EDV.L",
         "ftse350:FGP.L",
         "ftse350:FOUR.L",
@@ -665,6 +657,7 @@
         "ftse350:HBR.L",
         "ftse350:HFD.L",
         "ftse350:HIK.L",
+        "ftse350:HLN.L",
         "ftse350:HOC.L",
         "ftse350:IAG.L",
         "ftse350:IGG.L",
@@ -680,6 +673,7 @@
         "ftse350:MEGP.L",
         "ftse350:MGNS.L",
         "ftse350:MONY.L",
+        "ftse350:MOON.L",
         "ftse350:N91.L",
         "ftse350:NWG.L",
         "ftse350:OSB.L",
@@ -696,15 +690,17 @@
         "ftse350:SHAW.L",
         "ftse350:SHEL.L",
         "ftse350:SN.L",
+        "ftse350:TPK.L",
         "ftse350:TW.L",
+        "ftse350:VCT.L",
         "ftse350:VLX.L",
         "ftse350:VTY.L",
+        "ftse350:WIX.L",
         "ftse_mib:BZU.MI",
         "ftse_mib:ENI.MI",
         "ftse_mib:IG.MI",
         "ftse_mib:MONC.MI",
         "ftse_smallcap:CARD.L",
-        "hang_seng:0001.HK",
         "hang_seng:0101.HK",
         "hang_seng:0291.HK",
         "hang_seng:0300.HK",
@@ -712,6 +708,7 @@
         "hang_seng:1099.HK",
         "hang_seng:1113.HK",
         "hang_seng:1378.HK",
+        "hang_seng:2359.HK",
         "hang_seng:2382.HK",
         "hang_seng:2628.HK",
         "hang_seng:6618.HK",
@@ -735,10 +732,12 @@
         "nasdaq100:CSX",
         "nasdaq100:FANG",
         "nasdaq100:GEHC",
+        "nasdaq100:GILD",
         "nasdaq100:GOOG",
         "nasdaq100:HON",
         "nasdaq100:INTU",
         "nasdaq100:KDP",
+        "nasdaq100:LRCX",
         "nasdaq100:MAR",
         "nasdaq100:MCHP",
         "nasdaq100:MDLZ",
@@ -797,10 +796,10 @@
         "sp500:CI",
         "sp500:CMCSA",
         "sp500:CMI",
-        "sp500:COR",
         "sp500:CRM",
         "sp500:CTSH",
         "sp500:CVS",
+        "sp500:CVX",
         "sp500:DECK",
         "sp500:DHI",
         "sp500:DPZ",
@@ -861,7 +860,6 @@
         "sp500:OTIS",
         "sp500:OXY",
         "sp500:PAYX",
-        "sp500:PCAR",
         "sp500:PEP",
         "sp500:PFE",
         "sp500:PHM",
@@ -869,7 +867,6 @@
         "sp500:PPG",
         "sp500:PSX",
         "sp500:QCOM",
-        "sp500:REGN",
         "sp500:ROP",
         "sp500:SMCI",
         "sp500:SNA",
@@ -882,7 +879,6 @@
         "sp500:TXT",
         "sp500:UNH",
         "sp500:UPS",
-        "sp500:URI",
         "sp500:VLO",
         "sp500:VRSK",
         "sp500:VRSN",
@@ -897,7 +893,6 @@
         "sti:J36.SI",
         "sti:Y92.SI",
         "tsx60:ABX.TO",
-        "tsx60:CP.TO",
         "tsx60:L.TO",
         "tsx60:MG.TO",
         "tsx60:MRU.TO",
@@ -910,7 +905,7 @@
       ]
     },
     "last_day": {
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -1573,7 +1568,6 @@
       "sp500:VZ": "2026-12-10",
       "asx200:RRL.AX": "2026-12-10",
       "sp500:UPS": "2026-12-10",
-      "sp500:URI": "2026-12-10",
       "nasdaq100:PYPL": "2026-12-10",
       "sp500:CPT": "2026-12-10",
       "nasdaq100:AMGN": "2026-12-10",
@@ -1960,7 +1954,6 @@
       "sp500:VZ": "2026-12-10",
       "asx200:RRL.AX": "2026-12-10",
       "sp500:UPS": "2026-12-10",
-      "sp500:URI": "2026-12-10",
       "nasdaq100:AMGN": "2026-12-10",
       "sp500:CTSH": "2026-12-10",
       "aex:AD.AS": "2026-12-10",
@@ -2143,8 +2136,52 @@
       }
     ],
     "cold_store": {
-      "keys": {},
-      "runs": []
+      "keys": {
+        "2026-W50:ftse_mib|AMP.MI": "2026-12-11",
+        "2026-W50:euro_stoxx50|ADYEN.AS": "2026-12-11",
+        "2026-W50:us_adr_asia|BABA": "2026-12-11",
+        "2026-W50:ibex35|ACS.MC": "2026-12-11",
+        "2026-W50:euro_depth|ADS.DE": "2026-12-11",
+        "2026-W50:euro_depth|ADYEN.AS": "2026-12-11",
+        "2026-W50:cac40|AI.PA": "2026-12-11",
+        "2026-W50:ibex35|ACX.MC": "2026-12-11",
+        "2026-W50:smi|RO.SW": "2026-12-11",
+        "2026-W50:aex|ADYEN.AS": "2026-12-11",
+        "2026-W50:cac40|AC.PA": "2026-12-11",
+        "2026-W50:iseq20|BIRG.IR": "2026-12-11",
+        "2026-W50:aex|ABN.AS": "2026-12-11",
+        "2026-W50:bel20|ABI.BR": "2026-12-11",
+        "2026-W50:atx|EBS.VI": "2026-12-11",
+        "2026-W50:psi20|BCP.LS": "2026-12-11",
+        "2026-W50:sp500|MMM": "2026-12-11",
+        "2026-W50:sp500|AOS": "2026-12-11",
+        "2026-W50:ftse_smallcap|APTD.L": "2026-12-11",
+        "2026-W49:sp500|ABT": "2026-12-11",
+        "2026-W50:tsx60|ATD.TO": "2026-12-11",
+        "2026-W50:iseq20|A5G.IR": "2026-12-11",
+        "2026-W50:ftse_mib|A2A.MI": "2026-12-11",
+        "2026-W50:bel20|ACKB.BR": "2026-12-11",
+        "2026-W50:ftse_smallcap|AEWU.L": "2026-12-11",
+        "2026-W50:us_adr_asia|PDD": "2026-12-11",
+        "2026-W50:psi20|ALTR.LS": "2026-12-11",
+        "2026-W50:tsx60|AEM.TO": "2026-12-11",
+        "2026-W50:smi|NOVN.SW": "2026-12-11",
+        "2026-W49:sp500|ABBV": "2026-12-11",
+        "2026-W50:euro_stoxx50|ADS.DE": "2026-12-11",
+        "2026-W50:nasdaq100|ADBE": "2026-12-11",
+        "2026-W50:atx|VER.VI": "2026-12-11",
+        "2026-W50:nasdaq100|AMD": "2026-12-11"
+      },
+      "runs": [
+        {
+          "run_id": "uap-20261211T220352Z-300f7098",
+          "date": "2026-12-11",
+          "writes": 34,
+          "rewrites": 0,
+          "compared": false,
+          "objects_written": 32
+        }
+      ]
     }
   },
   "improvement": {
@@ -2226,7 +2263,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "aex:KPN.AS",
@@ -2696,7 +2733,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "asx200:IMD.AX",
@@ -2726,7 +2763,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "asx200:NEM.AX",
@@ -4909,7 +4946,7 @@
         "sector_regional_basis"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "iseq20:C5H.IR",
@@ -4952,7 +4989,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "iseq20:OIZ.IR",
@@ -5672,7 +5709,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "smi:ALC.SW",
@@ -5750,7 +5787,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:ACN",
@@ -5879,7 +5916,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:APTV",
@@ -6033,7 +6070,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:CHTR",
@@ -6072,7 +6109,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:CMCSA",
@@ -6162,7 +6199,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:DECK",
@@ -6242,7 +6279,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:EME",
@@ -6270,7 +6307,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:EQT",
@@ -6295,7 +6332,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:EXPE",
@@ -6405,7 +6442,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:FTV",
@@ -6522,7 +6559,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:HII",
@@ -6700,7 +6737,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:KHC",
@@ -6755,7 +6792,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:LDOS",
@@ -6933,7 +6970,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "sp500:MU",
@@ -7437,20 +7474,6 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
-    },
-    {
-      "key": "sp500:URI",
-      "market": "sp500",
-      "ticker": "URI",
-      "complete": false,
-      "gaps": [
-        "bind_inventory_row"
-      ],
-      "differentiation_flags": [
-        "sector_earnings_fallback"
-      ],
-      "fcf_source_disagreement": null,
       "memo_recent": false
     },
     {
