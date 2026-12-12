@@ -1321,3 +1321,20 @@ def test_owner_ratings_freeze_the_empty_reply_retry(repo: Path) -> None:
     (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
     (store / "ratings.json").write_text('{"names": {}}', encoding="utf-8")
     assert mmc.due_for_judge(repo) is False
+
+
+def test_an_empty_reply_retry_the_judge_cap_cannot_pay_for_is_not_due(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+    _judge(repo, FakeJudge())
+    store = mmc.store_dir(repo)
+    record_path = store / "judgements" / "sp500__T0" / "BA.json"
+    record = json.loads(record_path.read_text())
+    record.update({"ok": False, "raw_text": "", "problems": ["no JSON object"]})
+    record_path.write_text(json.dumps(record), encoding="utf-8")
+    status = json.loads((store / "judge_status.json").read_text())
+    status["pairs"]["sp500__T0"]["orders"]["BA"]["ok"] = False
+    status["pairs"]["sp500__T0"]["attempts"]["BA"] = mmc.JUDGE_MAX_ATTEMPTS
+    manifest = json.loads((store / "manifest.json").read_text())
+    status["spend"]["estimated_usd"] = mmc.judge_cap_usd(manifest) - 0.01
+    (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
+    assert mmc.due_for_judge(repo) is False

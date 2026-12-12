@@ -3,7 +3,7 @@
   "comparison_id": "memo-model-comparison-grok47-v1",
   "decision_rule_version": "v2",
   "judge_model": "gpt-5.6-luna",
-  "state": "incomplete",
+  "state": "ready_for_calibration",
   "pairs": {
     "ftse350__SCT.L": {
       "orders": {
@@ -210,9 +210,6 @@
           "total_tokens": null,
           "latency_seconds": 3.516
         }
-      },
-      "empty_replies": {
-        "BA": 1
       }
     },
     "sp500__ADM": {
@@ -432,14 +429,14 @@
     "cap_usd": 29.0
   },
   "errors": [
-    "stopped: judge cap $29.00 reached at $28.20"
+    "sp500__SNDK BA: invalid judge output (no JSON object)"
   ],
   "started_at": "2026-12-02T09:05:16.818135+00:00",
   "observe_only": true,
   "influences_live": false,
-  "last_run_at": "2026-12-11T03:54:44.302740+00:00",
+  "last_run_at": "2026-12-08T00:04:19.665299+00:00",
   "runtime_check": {
-    "checked_at": "2026-12-11T03:54:44.302740+00:00",
+    "checked_at": "2026-12-08T00:04:19.665299+00:00",
     "judge_model": "gpt-5.6-luna",
     "judge_family": "openai",
     "available": true
@@ -459,9 +456,5 @@
       "nasdaq100__STX BA"
     ]
   },
-  "ready_at": "2026-12-08T00:04:19.665299+00:00",
-  "budget_stop": {
-    "kind": "cap",
-    "detail": "judge cap $29.00 reached at $28.20"
-  }
+  "ready_at": "2026-12-08T00:04:19.665299+00:00"
 }
