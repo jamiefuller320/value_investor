@@ -43,9 +43,10 @@ DECLARED_ON = "2026-12-01"
 JOB = "memo_model_comparison_grok47"
 TITLE_PREFIX = "Grok-4.7 "
 OPS_DOC = "docs/ops/memo-model-comparison.md#grok-47-comparison-l701"
-# Owner, 2026-12-06: one more judge call for sp500 SNDK BA. $29 covers
-# $27.26 + $0.94 and does not cover a second call ($29.14). Not a new weekly budget.
-JUDGE_CAP_USD = 29.0
+# Owner, 2026-12-06: $29 for one more sp500 SNDK BA call. Owner, 2026-12-12: $40,
+# so the owed empty-reply retry is paid with headroom. Not a new weekly budget.
+EARLIER_JUDGE_CAP_USD = 29.0
+JUDGE_CAP_USD = 40.0
 NAMES_NOTE = (
     "The 12 names frozen on 2026-11-10 for the first comparison. Not re-selected. "
     "The L702 shadow-pair comparison is a different run and stays on grok-4.6."
@@ -69,18 +70,33 @@ def apply_owner_judge_cap(manifest: dict[str, Any]) -> dict[str, Any]:
     judge["cap_usd"] = JUDGE_CAP_USD
     updated["judge"] = judge
     updated["judge_cap_override"] = {
-        "amended_on": "2026-12-06",
+        "amended_on": "2026-12-12",
         "owner": "James Fuller",
-        "previous_judge_cap_usd": previous,
+        "owner_quote": "Let's increase the judge's budget to $40.",
+        "previous_judge_cap_usd": EARLIER_JUDGE_CAP_USD,
         "judge_cap_usd": JUDGE_CAP_USD,
         "comparison_cap_usd": budget["comparison_cap_usd"],
         "reason": (
-            "Spend stopped at $27.26. One more sp500 SNDK BA judge call is about $0.94. "
-            f"The cap is ${JUDGE_CAP_USD:.0f}, one dollar over $28, enough for that call and not "
-            "a second one after it. The memo cap stays $22. The weekly_ops reserve is unchanged. "
-            "Does not rememo. Does not start L702."
+            "Spend is $28.20 of $29. The sp500 SNDK BA order still owes its empty-reply "
+            "retry (about $0.94), which $29 cannot pay. $40 pays it with headroom. The "
+            "usable-data decision does not read the judge, so the retry does not change it. "
+            "The memo cap stays $22. The weekly_ops reserve is unchanged. Does not rememo. "
+            "Does not start L702."
         ),
         "doc": OPS_DOC,
+        "earlier": {
+            "amended_on": "2026-12-06",
+            "owner": "James Fuller",
+            "previous_judge_cap_usd": previous,
+            "judge_cap_usd": EARLIER_JUDGE_CAP_USD,
+            "comparison_cap_usd": round(memo_cap + EARLIER_JUDGE_CAP_USD, 2),
+            "reason": (
+                "Spend stopped at $27.26. One more sp500 SNDK BA judge call is about $0.94. "
+                "The cap is $29, one dollar over $28, enough for that call and not "
+                "a second one after it. The memo cap stays $22. The weekly_ops reserve is "
+                "unchanged. Does not rememo. Does not start L702."
+            ),
+        },
     }
     return updated
 

@@ -128,11 +128,12 @@ def test_committed_manifest_matches_declaration(source_root: Path) -> None:
     committed = json.loads(Path("docs/data/memo_model_comparison_grok47/manifest.json").read_text())
     fresh = g47.declare_manifest(source_root, datetime.fromisoformat(committed["generated_at"]))
     assert committed == g47.apply_owner_judge_cap(fresh)
-    assert committed["judge"]["cap_usd"] == 29.0
-    assert committed["budget"]["judge_cap_usd"] == 29.0
+    assert committed["judge"]["cap_usd"] == 40.0
+    assert committed["budget"]["judge_cap_usd"] == 40.0
     assert committed["budget"]["cap_usd"] == 22.0
-    assert committed["budget"]["comparison_cap_usd"] == 51.0
-    assert committed["judge_cap_override"]["previous_judge_cap_usd"] == 28.0
+    assert committed["budget"]["comparison_cap_usd"] == 62.0
+    assert committed["judge_cap_override"]["previous_judge_cap_usd"] == 29.0
+    assert committed["judge_cap_override"]["earlier"]["previous_judge_cap_usd"] == 28.0
 
 
 def test_declare_refuses_once_generation_output_exists(source_root: Path) -> None:
