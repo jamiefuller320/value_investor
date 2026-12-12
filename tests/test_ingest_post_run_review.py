@@ -904,3 +904,85 @@ def test_check_omits_the_warn_for_the_authorised_batch(tmp_path: Path) -> None:
     saved = json.loads(store.read_text(encoding="utf-8"))
     assert saved["authorisation"] == []
     assert saved["authorised"] == []
+
+
+_DEC11_OVERLAY_GRADES = {
+    "asx200:A2M.AX": ("overlay_stale_adjusted_buy_vs_verdict_caution", "3/3"),
+    "asx200:BWP.AX": ("overlay_stale_adjusted_buy_vs_verdict_accumulate", "22/22"),
+    "euro_stoxx50:TTE.PA": ("overlay_stale_adjusted_strong_buy_vs_verdict_accumulate", "161/161"),
+    "aim:CAM.L": ("overlay_stale_adjusted_hold_vs_verdict_neutral", "52/52"),
+    "tsx60:OTEX.TO": ("stale_adequate_grade_zero_body_catchup_12", "12/12"),
+}
+
+
+def test_overlay_stale_batch_is_accepted_by_its_own_authorisation(tmp_path: Path) -> None:
+    """Owner, 2026-12-12: overlay-stale rememos with bodies, inside each market cap."""
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(_DEC11_OVERLAY_GRADES),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert report["authorisation"] == []
+    by_id = {row["authorisation_id"]: row["names"] for row in report["authorised"]}
+    assert by_id == {
+        "auth-20261130-admitted-rememo": ["tsx60:OTEX.TO"],
+        "auth-20261212-overlay-stale-rememo": [
+            "asx200:A2M.AX",
+            "asx200:BWP.AX",
+            "euro_stoxx50:TTE.PA",
+            "aim:CAM.L",
+        ],
+    }
+    assert AUTHORISATION_TITLE not in {row["title"] for row in findings_for_review(report)}
+
+
+def test_overlay_stale_without_bodies_or_over_cap_stays_unauthorised(tmp_path: Path) -> None:
+    grades = dict(_DEC11_OVERLAY_GRADES)
+    grades["aim:CAM.L"] = ("overlay_stale_adjusted_hold_vs_verdict_neutral", "0/52")
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(grades),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    left = next(row for row in report["authorisation"] if "left unauthorised" in row["detail"])
+    assert left["detail"] == "left unauthorised: aim:CAM.L"
+    over = _review_admitted(
+        tmp_path,
+        _admitted_payload(_DEC11_OVERLAY_GRADES, cap=6),
+        authorisations=DEFAULT_AUTHORISATIONS_PATH,
+    )
+    assert over["authorised"] == []
+
+
+def test_overlay_stale_is_not_covered_by_the_body_lag_authorisation(tmp_path: Path) -> None:
+    path = tmp_path / "authorisations.json"
+    payload = json.loads(DEFAULT_AUTHORISATIONS_PATH.read_text(encoding="utf-8"))
+    payload["authorisations"] = [
+        row for row in payload["authorisations"] if row["id"] == "auth-20261130-admitted-rememo"
+    ]
+    _write(path, payload)
+    report = _review_admitted(
+        tmp_path,
+        _admitted_payload(_DEC11_OVERLAY_GRADES),
+        authorisations=path,
+    )
+    assert [row["names"] for row in report["authorised"]] == [["tsx60:OTEX.TO"]]
+    left = next(row for row in report["authorisation"] if "left unauthorised" in row["detail"])
+    assert "asx200:A2M.AX" in left["detail"]
+
+
+def test_rememoed_research_home_uses_the_selecting_market_row(tmp_path: Path) -> None:
+    """2026-12-11: euro_depth selected PRX.AS and the memo landed in its aex home."""
+    payload = _admitted_payload(
+        {
+            **_DEC11_OVERLAY_GRADES,
+            "euro_depth:PRX.AS": ("overlay_stale_adjusted_hold_vs_verdict_accumulate", "5/5"),
+        }
+    )
+    payload["rememoed"] = [
+        "aex:PRX.AS" if name == "euro_depth:PRX.AS" else name for name in payload["rememoed"]
+    ]
+    report = _review_admitted(tmp_path, payload, authorisations=DEFAULT_AUTHORISATIONS_PATH)
+    assert report["authorisation"] == []
+    names = [name for row in report["authorised"] for name in row["names"]]
+    assert "aex:PRX.AS" in names
