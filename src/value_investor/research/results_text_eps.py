@@ -81,6 +81,21 @@ _ROW = re.compile(
     + r"(?=[ \t]|$)",
     re.I | re.M,
 )
+# Prosus annual report: "(US cents)" header then "Basic earnings per ordinary share N 529 514".
+_US_CENTS = re.compile(r"\(US cents\)", re.I)
+_PROSUS_EPS = re.compile(
+    r"basic\s+earnings\s+per\s+ordinary\s+share\s+\w+\s+(\d+)\s+(\d+)",
+    re.I | re.M,
+)
+# Pernod Ricard FY press release: recurring profit in prose, headline EPS without a prior-year pair.
+_PRESS_EPS_EUR = re.compile(
+    r"Earnings Per Share in decline of [-\d.]+% to €([\d.]+)\.",
+    re.I,
+)
+_RECURRING_GROUP_PROFIT = re.compile(
+    r"Group share of Net Profit from Recurring Operations was €([\d,]+)m",
+    re.I,
+)
 
 
 def _num(value: Any) -> float | None:
@@ -123,6 +138,35 @@ def readings(text: str) -> list[dict[str, Any]]:
                     "quote": " ".join(match.group(0).split())[:240],
                 }
             )
+    for match in _PROSUS_EPS.finditer(text):
+        if _excluded(text, match.start()) or _EXCLUDED_LABEL.search(match.group(0)):
+            continue
+        window = text[max(0, match.start() - 160) : match.start()]
+        if not _US_CENTS.search(window):
+            continue
+        cur_raw, prior_raw = match.groups()
+        out.append(
+            {
+                "kind": "prosus_us_cents_table",
+                "current": _major_value(cur_raw, "cents"),
+                "prior": _major_value(prior_raw, "cents"),
+                "quote": " ".join(match.group(0).split())[:240],
+            }
+        )
+    recurring = _RECURRING_GROUP_PROFIT.search(text)
+    press = _PRESS_EPS_EUR.search(text)
+    if recurring and press:
+        value = float(press.group(1).replace(",", "."))
+        profit_m = float(recurring.group(1).replace(",", ""))
+        out.append(
+            {
+                "kind": "press_recurring_eur",
+                "current": round(value, 6),
+                "prior": None,
+                "quote": " ".join(press.group(0).split())[:240],
+                "recurring_profit": profit_m * 1_000_000.0,
+            }
+        )
     return out
 
 
@@ -138,6 +182,13 @@ def validate(
     reading: dict[str, Any], *, prior_eps: float, estimate: float
 ) -> tuple[float, float] | None:
     """``(value in the vendor's units, scale)`` when both checks pass, else None."""
+    if reading.get("kind") == "press_recurring_eur":
+        value = reading["current"]
+        if estimate and abs(value - estimate) <= ESTIMATE_TOLERANCE * abs(estimate):
+            return round(value, 6), 1.0
+        return None
+    if reading.get("prior") is None:
+        return None
     for scale in (1.0, 100.0):
         prior = reading["prior"] * scale
         if abs(prior - prior_eps) > max(
@@ -171,7 +222,18 @@ def extract_year(
         except OSError:
             continue
         for reading in readings(text):
-            checked = validate(reading, prior_eps=prior_eps, estimate=estimate)
+            if reading.get("kind") == "press_recurring_eur":
+                shares = _year_shares(income, balance, year)
+                recurring = reading.get("recurring_profit")
+                if not shares or not recurring:
+                    continue
+                checked = validate(
+                    reading,
+                    prior_eps=prior_eps,
+                    estimate=recurring / shares,
+                )
+            else:
+                checked = validate(reading, prior_eps=prior_eps, estimate=estimate)
             if checked is None:
                 continue
             kept.append(

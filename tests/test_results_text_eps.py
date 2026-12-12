@@ -20,6 +20,16 @@ BTRW_TEXT = (
     "Adjusted basic earnings per share before the impact of PPA adjustments (pence) "
     "28.5 32.1 Basic earnings per share (pence) 17.1 13.6 Net cash 772.8 772.6"
 )
+PROSUS_TEXT = (
+    "Per share information for the year from total operations (US cents)1 22\n"
+    "Basic earnings per ordinary share N 529 514\n"
+    "Diluted earnings per ordinary share N 523 511"
+)
+RI_PRESS_TEXT = (
+    "Group share of Net Profit from Recurring Operations was €1,476m, down -19%. "
+    "Group Share of Net Profit was €1,203m, down -26%, with higher non-recurring costs, "
+    "primarily due to restructuring charges. Earnings Per Share in decline of -19% to €5.85."
+)
 
 
 def _sources(tmp_path: Path, income: dict, balance: dict | None = None, bodies=()) -> Path:
@@ -45,6 +55,12 @@ def test_readings_cover_sentence_and_table_row_in_major_units():
     assert rt.readings(KGH_TEXT)[0]["current"] == 0.054
     btrw = rt.readings(BTRW_TEXT)
     assert [(r["kind"], r["current"], r["prior"]) for r in btrw] == [("table_row", 0.171, 0.136)]
+    prosus = rt.readings(PROSUS_TEXT)
+    assert prosus[0]["kind"] == "prosus_us_cents_table"
+    assert prosus[0]["current"] == 5.29 and prosus[0]["prior"] == 5.14
+    press = rt.readings(RI_PRESS_TEXT)
+    assert press[-1]["kind"] == "press_recurring_eur"
+    assert press[-1]["current"] == 5.85
 
 
 def test_readings_skip_adjusted_headline_and_diluted_labels():

@@ -1410,12 +1410,23 @@ def write_run_summary(
 # --------------------------------------------------------------------------- coverage / ops
 
 
+_SUBSTANTIVE_ANNUAL_LABELS = (
+    "Total Revenue",
+    "Operating Revenue",
+    "Net Income Common Stockholders",
+    "Net Income",
+)
+
+
+def _substantive_annual_row(row: Any) -> bool:
+    """Ignore stub rows (e.g. one normalised field from a partial vendor pull)."""
+    if not isinstance(row, dict):
+        return False
+    return any(_usable(row.get(label)) for label in _SUBSTANTIVE_ANNUAL_LABELS)
+
+
 def _latest_year(rows: dict[str, Any]) -> str | None:
-    years = [
-        str(y)
-        for y, row in rows.items()
-        if isinstance(row, dict) and any(_usable(v) for v in row.values())
-    ]
+    years = [str(y) for y, row in rows.items() if _substantive_annual_row(row)]
     return max(years, key=_year_sort) if years else None
 
 

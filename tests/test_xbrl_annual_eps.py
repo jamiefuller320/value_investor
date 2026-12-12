@@ -613,6 +613,20 @@ def test_p1_targets_order_and_scope(tmp_path: Path):
     assert [t.ticker for t in xe.p1_targets(data_dir=data, scope="library")] == ["FME.DE", "OR.PA"]
 
 
+def test_latest_year_ignores_stub_row_without_revenue_or_net_income():
+    financials = _financials(
+        {
+            "2025": {"Normalized Income": 25.0},
+            "2024": {"Total Revenue": 100.0, "Basic EPS": 0.2},
+        }
+    )
+    assert xe.latest_year_eps_source(financials) == {
+        "latest_year": "2024",
+        "source": "vendor",
+        "label": "Basic EPS",
+    }
+
+
 def test_coverage_summary_and_findings(tmp_path: Path):
     data = _data_dir(tmp_path)
     barc = data / "research" / "BARC.L" / "sources"
