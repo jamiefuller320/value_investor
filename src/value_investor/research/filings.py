@@ -356,6 +356,8 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.umicore.com/files/secure-documents/8b39d7eb-8694-4c9b-9dfc-5b12a2d2cf81.pdf",
     ],
     "MELE.BR": [
+        # Consolidated IFRS group annual report (not the Belgian parent statutory PDF).
+        "https://media.melexis.com/-/media/files/documents/investor-relations/reports/annual-reports/en/2025-annual-report-melexis-en.pdf",
         "https://www.melexis.com/-/media/files/documents/investor-relations/2026/en/260204-melexis-q4-2025-investor-presentation.pdf?ts=20260205t0821293810",
         "https://www.melexis.com/-/media/files/documents/press-releases/2026/pr_eng_melexis_q4-2025.pdf?ts=20260203t1849342568",
         "https://www.melexis.com/-/media/files/documents/investor-relations/reports/statutory-reports/en/2024-statutory-report-melexis-en.pdf?ts=20250410t1351177737",
@@ -4104,7 +4106,7 @@ def classify_rns_headline(
     elif re.search(r"\b(half[- ]year report|interim results|hy\d{2})\b", blob, re.I):
         return "interim"
     if "allowlist" in blob:
-        if re.search(r"(annual_report|full_year|ara\d{2})", blob, re.I):
+        if re.search(r"(annual[-_]report|full[-_]year|ara\d{2})", blob, re.I):
             return "annual"
         if re.search(r"hy\d{2}", blob, re.I):
             return "interim"

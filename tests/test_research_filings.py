@@ -8962,6 +8962,19 @@ def test_fetch_filings_ir_allowlist_euro_depth_belgian_builtins(tmp_path: Path):
         assert all(row["source"] == "ir_allowlist" for row in rows)
 
 
+def test_mele_fy2025_annual_report_is_annual_consolidated(tmp_path: Path):
+    """The group annual report is annual and consolidated; the parent statutory PDF is not."""
+    allowlist_path = tmp_path / "ir.json"
+    allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
+    rows = fetch_filings_ir_allowlist("MELE.BR", path=allowlist_path)
+    annual = next(row for row in rows if row["url"].endswith("2025-annual-report-melexis-en.pdf"))
+    tagged = _apply_headline_period(annual)
+    assert tagged["period"] == "annual"
+    assert tagged["entity_type"] == "consolidated"
+    statutory = next(row for row in rows if "statutory-report" in row["url"])
+    assert _apply_headline_period(statutory)["period"] == "other"
+
+
 def test_fetch_filings_ir_allowlist_euro_depth_ackb_br_builtins(tmp_path: Path):
     """Regression: ACKB.BR thin/parked — avh.be annual + VFB regulated H1 2025 press release."""
     allowlist_path = tmp_path / "ir.json"
