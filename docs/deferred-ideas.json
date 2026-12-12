@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T09:33:02+00:00",
+  "updated_at": "2026-12-12T13:24:07+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18880,9 +18880,11 @@
         "capex",
         "us"
       ],
-      "status": "open",
+      "status": "done",
       "source": "N292 build 2026-12-12",
-      "added_at": "2026-12-12T04:26:19+00:00"
+      "added_at": "2026-12-12T04:26:19+00:00",
+      "updated_at": "2026-12-12T13:24:07+00:00",
+      "status_note": "Extract version 3 reads PaymentsToExploreAndDevelopOilAndGasProperties (APA), PaymentsToAcquireMachineryAndEquipment (RL) and the IFRS PP&E+intangibles purchase line (SONY); all three now within 6% of Yahoo FCF. COP/PSX/VLO/FRT/PDD/INFY/FER use company-extension capex tags not in companyfacts (queued separately); insurers tag no capex."
     },
     {
       "id": "L749",
@@ -18932,6 +18934,24 @@
       "status": "open",
       "source": "https://cursor.com/agents/bc-6b14ed50-4917-599b-bbb4-693d405998e1",
       "added_at": "2026-12-12T09:33:02+00:00"
+    },
+    {
+      "id": "L751",
+      "category": "later",
+      "section": "research",
+      "title": "SEC capex from company-extension tags via the filing XBRL instance (COP, PSX, VLO, FRT, PDD, INFY, FER)",
+      "summary": "These US buy-tier filers tag capex only in their own extension taxonomy, which the SEC companyfacts API omits, so they have no SEC free cash flow and both twin arms skip them. Reading the 10-K/20-F XBRL instance (or the filing's financial report) cash-flow statement would recover it; a larger build than a concept-list change.",
+      "revisit_when": "An Investment why-not or memo cites missing filed FCF on one of these names, or N294 (live fill-only epoch) is triggered and these names block it",
+      "tags": [
+        "sec",
+        "fcf",
+        "capex",
+        "xbrl",
+        "us"
+      ],
+      "status": "open",
+      "source": "L748 build 2026-12-12",
+      "added_at": "2026-12-12T13:24:07+00:00"
     }
   ],
   "fragments": [

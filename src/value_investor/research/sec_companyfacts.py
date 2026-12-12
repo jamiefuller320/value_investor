@@ -34,7 +34,9 @@ SOURCE_FILENAME = "sec_companyfacts.json"
 SCHEMA_VERSION = 1
 # Bump when extraction rules change; older files are refetched as stale.
 # 2 (2026-12-09): reporting-currency unit first; capex components summed.
-EXTRACT_VERSION = 2
+# 3 (2026-12-12): explore-and-develop oil and gas, machinery and equipment and
+# the IFRS PP&E + intangibles purchase total read as capex.
+EXTRACT_VERSION = 3
 MAX_ANNUAL_PERIODS = 5
 DEFAULT_MAX_AGE_DAYS = 30
 DEFAULT_BACKFILL_MAX_TICKERS = 40
@@ -60,6 +62,12 @@ METRIC_CONCEPTS: dict[str, tuple[tuple[str, str], ...]] = {
         ("us-gaap", "PaymentsToAcquireProductiveAssets"),
         ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
         ("ifrs-full", "PurchaseOfPropertyPlantAndEquipment"),
+        # SONY: one line for PP&E, intangibles and other non-current assets.
+        (
+            "ifrs-full",
+            "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwill"
+            "InvestmentPropertyAndOtherNoncurrentAssets",
+        ),
     ),
     "dividends_paid": (
         ("us-gaap", "PaymentsOfDividends"),
@@ -74,13 +82,16 @@ METRIC_CONCEPTS: dict[str, tuple[tuple[str, str], ...]] = {
 # 479M; HST: other productive assets 362M + capital improvements 282M). Summed
 # per period when no total is tagged. Each group is one line; within a group
 # the first tagged concept wins (OilAndGasProperty is part of
-# OilAndGasPropertyAndEquipment).
+# OilAndGasPropertyAndEquipment; APA tags only ExploreAndDevelop).
 CAPEX_COMPONENTS: tuple[tuple[tuple[str, str], ...], ...] = (
     (
         ("us-gaap", "PaymentsToAcquireOilAndGasPropertyAndEquipment"),
         ("us-gaap", "PaymentsToAcquireOilAndGasProperty"),
+        ("us-gaap", "PaymentsToExploreAndDevelopOilAndGasProperties"),
     ),
     (("us-gaap", "PaymentsToAcquireOtherPropertyPlantAndEquipment"),),
+    # RL from FY2024: the only capex line it tags.
+    (("us-gaap", "PaymentsToAcquireMachineryAndEquipment"),),
     (("us-gaap", "PaymentsToAcquireOtherProductiveAssets"),),
     (("us-gaap", "PaymentsForCapitalImprovements"),),
     (("us-gaap", "PaymentsToDevelopRealEstateAssets"),),
