@@ -14,6 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from value_investor import workflow_schedule_watch as schedule_watch
 from value_investor.agent_model_policy import weekly_ops_budget_status
 from value_investor.automation_status import WORKFLOW_SCHEDULES
 from value_investor.backtest_health import (
@@ -172,6 +173,10 @@ LANE_WORKFLOW_HEALS: dict[str, str] = {
     "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
 }
 ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
+# A cancelled or timed-out run stops as silently as a failure when nothing follows it.
+STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset(
+    {"failure", "cancelled", "timed_out", "startup_failure"}
+)
 
 # Earliest UTC (hour, minute) when a workflow overdue finding is actionable on a
 # scheduled day. Before this wall-clock time, morning ops email is deferred so
@@ -515,19 +520,24 @@ def recent_workflow_failures(
     repo: str | None = None,
     token: str | None = None,
     within_hours: int = 24,
+    conclusions: frozenset[str] = frozenset({"failure"}),
 ) -> list[dict[str, Any]]:
     repo = repo or _github_repo()
     token = token or _github_token()
     if not repo or not token:
         return []
     owner, name = repo.split("/", 1)
+    status = "failure" if conclusions == {"failure"} else "completed"
     payload = github_api_get(
-        f"/repos/{owner}/{name}/actions/workflows/{workflow_file}/runs?per_page=10&status=failure",
+        f"/repos/{owner}/{name}/actions/workflows/{workflow_file}/runs"
+        f"?per_page={10 if status == 'failure' else 30}&status={status}",
         token=token,
     )
     cutoff = datetime.now(UTC) - timedelta(hours=within_hours)
     failures: list[dict[str, Any]] = []
     for row in list((payload or {}).get("workflow_runs") or []):
+        if str(row.get("conclusion") or "") not in conclusions:
+            continue
         created = str(row.get("created_at") or "")
         try:
             run_at = datetime.fromisoformat(created.replace("Z", "+00:00"))
@@ -1045,12 +1055,110 @@ def _workflow_past_email_ready(key: str, now: datetime) -> bool:
     return (now.hour, now.minute) >= ready
 
 
+def _unresolved_failure_finding(
+    name: str,
+    workflow: str,
+    unresolved: list[dict[str, Any]],
+    *,
+    repo: str | None,
+    token: str | None,
+) -> OpsFinding:
+    run_ids = ", ".join(str(item.get("id")) for item in unresolved[:3])
+    kinds = sorted({str(item.get("conclusion") or "failure") for item in unresolved})
+    finding = OpsFinding(
+        severity="warn",
+        category="workflows",
+        title=f"Recent workflow failure: {name}",
+        summary=(
+            f"{len(unresolved)} unresolved run(s) since last success "
+            f"({', '.join(kinds)}; runs: {run_ids})."
+        ),
+    )
+    active = active_workflow_runs(workflow, repo=repo, token=token)
+    if active:
+        # Dedicated responders (ladder / workflow-failure) may already be
+        # re-running — suppress from email until the recovery settles.
+        finding.fixed = True
+        finding.action_taken = (
+            f"Recovery run in flight (#{active[0].get('id')}); suppressed from alert"
+        )
+    return finding
+
+
+def _check_schedule_derived_workflows(
+    findings: list[OpsFinding],
+    checks: list[dict[str, Any]],
+    *,
+    repo: str | None,
+    token: str | None,
+    now: datetime,
+    workflows_dir: Path | None,
+) -> None:
+    """Watch every scheduled workflow the hand-tuned list does not already cover."""
+    if workflows_dir is None or not Path(workflows_dir).is_dir():
+        return
+    covered = {str(spec["workflow"]) for spec in MONITORED_WORKFLOWS}
+    for scheduled in schedule_watch.scheduled_workflows(Path(workflows_dir)):
+        if scheduled.workflow in covered or scheduled.workflow in schedule_watch.EXEMPT:
+            continue
+        last_success = latest_workflow_run(
+            scheduled.workflow, repo=repo, token=token, status="success"
+        )
+        last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
+        overdue, due = schedule_watch.is_overdue(scheduled.crons, last_run_at, now)
+        failures = recent_workflow_failures(
+            scheduled.workflow,
+            repo=repo,
+            token=token,
+            within_hours=24,
+            conclusions=STOPPED_RUN_CONCLUSIONS,
+        )
+        unresolved = filter_unresolved_workflow_failures(failures, last_run_at)
+        checks.append(
+            {
+                "workflow": scheduled.workflow,
+                "name": scheduled.name,
+                "source": "schedule",
+                "crons": list(scheduled.crons),
+                "last_due_at": due.isoformat() if due else None,
+                "last_success_at": last_run_at.isoformat() if last_run_at else None,
+                "stale": overdue,
+                "recent_failures_24h": len(failures),
+                "unresolved_failures_24h": len(unresolved),
+            }
+        )
+        if unresolved:
+            findings.append(
+                _unresolved_failure_finding(
+                    scheduled.name, scheduled.workflow, unresolved, repo=repo, token=token
+                )
+            )
+        if overdue:
+            if active_workflow_runs(scheduled.workflow, repo=repo, token=token):
+                continue
+            findings.append(
+                OpsFinding(
+                    severity="warn",
+                    category="workflows",
+                    title=f"Workflow overdue: {scheduled.name}",
+                    summary=(
+                        f"No successful run started since the {due:%Y-%m-%d %H:%M} UTC slot "
+                        f"({', '.join(scheduled.crons)}; last success: "
+                        f"{last_run_at.isoformat() if last_run_at else 'never'}). Check the "
+                        "cron-job.org primary trigger exists and the run was not cancelled. "
+                        "See docs/ops/ops-monitor.md#scheduled-workflow-watch."
+                    ),
+                )
+            )
+
+
 def check_workflow_freshness(
     *,
     repo: str | None = None,
     token: str | None = None,
     now: datetime | None = None,
     queue_status: dict[str, Any] | None = None,
+    workflows_dir: Path | None = schedule_watch.DEFAULT_WORKFLOWS_DIR,
 ) -> tuple[list[OpsFinding], list[dict[str, Any]]]:
     findings: list[OpsFinding] = []
     checks: list[dict[str, Any]] = []
@@ -1082,7 +1190,13 @@ def check_workflow_freshness(
         past_ready = _workflow_past_email_ready(key, now)
         # Age alone is not overdue until the day's first expected fire window.
         stale = expected_today and past_ready and (last_run_at is None or age > max_age)
-        failures = recent_workflow_failures(workflow, repo=repo, token=token, within_hours=12)
+        failures = recent_workflow_failures(
+            workflow,
+            repo=repo,
+            token=token,
+            within_hours=12,
+            conclusions=STOPPED_RUN_CONCLUSIONS,
+        )
         unresolved = filter_unresolved_workflow_failures(failures, last_run_at)
 
         row = {
@@ -1101,25 +1215,11 @@ def check_workflow_freshness(
         checks.append(row)
 
         if unresolved:
-            run_ids = ", ".join(str(item.get("id")) for item in unresolved[:3])
-            failure_finding = OpsFinding(
-                severity="warn",
-                category="workflows",
-                title=f"Recent workflow failure: {row['name']}",
-                summary=(
-                    f"{len(unresolved)} unresolved failure(s) since last success (runs: {run_ids})."
-                ),
-            )
-            active = active_workflow_runs(workflow, repo=repo, token=token)
-            if active:
-                # Dedicated responders (ladder / workflow-failure) may already be
-                # re-running — suppress from email until the recovery settles.
-                active_id = active[0].get("id")
-                failure_finding.fixed = True
-                failure_finding.action_taken = (
-                    f"Recovery run in flight (#{active_id}); suppressed from alert"
+            findings.append(
+                _unresolved_failure_finding(
+                    str(row["name"]), workflow, unresolved, repo=repo, token=token
                 )
-            findings.append(failure_finding)
+            )
         if stale:
             overdue = OpsFinding(
                 severity="fail" if expected_today else "warn",
@@ -1139,6 +1239,15 @@ def check_workflow_freshness(
                 token=token,
             )
             findings.append(overdue)
+
+    _check_schedule_derived_workflows(
+        findings,
+        checks,
+        repo=repo,
+        token=token,
+        now=now,
+        workflows_dir=workflows_dir,
+    )
 
     recovery_active, recovery_detail = recovery_bundle_in_flight(repo=repo, token=token)
     if recovery_active:

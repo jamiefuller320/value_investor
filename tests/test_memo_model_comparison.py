@@ -1338,3 +1338,16 @@ def test_an_empty_reply_retry_the_judge_cap_cannot_pay_for_is_not_due(repo: Path
     status["spend"]["estimated_usd"] = mmc.judge_cap_usd(manifest) - 0.01
     (store / "judge_status.json").write_text(json.dumps(status), encoding="utf-8")
     assert mmc.due_for_judge(repo) is False
+    found = {f["title"]: f for f in mmc.findings(repo, NOW)}
+    blocked = found[mmc.TITLE_CAP_BLOCKED]
+    assert blocked["severity"] == "warn"
+    assert "sp500__T0 BA" in blocked["summary"]
+    assert "Raise the cap" in blocked["summary"]
+    assert mmc.TITLE_FAILED not in found
+
+
+def test_no_cap_blocked_finding_once_the_cap_can_pay(repo: Path) -> None:
+    _generate(repo, FakeRunner())
+    _judge(repo, FakeJudge())
+    titles = [f["title"] for f in mmc.findings(repo, NOW)]
+    assert mmc.TITLE_CAP_BLOCKED not in titles

@@ -74,6 +74,7 @@ TITLE_READY = "Memo model comparison ready for owner calibration"
 TITLE_STALE = "Memo model comparison owner calibration stale"
 TITLE_DECIDED = "Memo model comparison decided"
 TITLE_FAILED = "Memo model comparison failed"
+TITLE_CAP_BLOCKED = "Memo model comparison judge retry blocked by cap"
 
 STATE_SELECTED = "selected"
 STATE_INCOMPLETE = "incomplete"
@@ -2020,23 +2021,20 @@ def judge_attempt_cap(row: dict[str, Any], order: str) -> int:
     return JUDGE_MAX_ATTEMPTS + min(JUDGE_EMPTY_REPLY_RETRIES, empties)
 
 
-def _empty_reply_retry_left(store: Path, judge_status: dict[str, Any]) -> bool:
-    """True when a settled judge still owes an empty-reply retry the owner has not frozen.
+def _owed_empty_reply_retries(store: Path, judge_status: dict[str, Any]) -> list[str]:
+    """``slug order`` keys a settled judge still owes an empty-reply retry, cap aside.
 
     Judges that settled before ``empty_replies`` was counted never get the retry
     ``judge_attempt_cap`` allows, because a ready judge is otherwise not due.
+    Empty once the owner has started rating or recorded a decision other than
+    ``usable-data-v1``.
     """
     decision = load_json(store / "decision.json") or {}
     if (store / "ratings.json").is_file() or (
         decision and decision.get("rule") != "usable-data-v1"
     ):
-        return False
-    # A retry the cap cannot pay for would only knock the judge back to incomplete.
-    manifest = load_json(store / "manifest.json") or {}
-    spent = float((judge_status.get("spend") or {}).get("estimated_usd") or 0.0)
-    judge_model = (manifest.get("judge") or {}).get("model") or JUDGE_MODEL
-    if spent + estimated_memo_usd(judge_model) > judge_cap_usd(manifest):
-        return False
+        return []
+    owed: list[str] = []
     for slug, row in (judge_status.get("pairs") or {}).items():
         if row.get("input_mismatch"):
             continue
@@ -2046,8 +2044,28 @@ def _empty_reply_retry_left(store: Path, judge_status: dict[str, Any]) -> bool:
             if probe.get("orders", {}).get(order, {}).get("ok"):
                 continue
             if int(probe.get("attempts", {}).get(order) or 0) < judge_attempt_cap(probe, order):
-                return True
-    return False
+                owed.append(f"{slug} {order}")
+    return owed
+
+
+def _judge_headroom(store: Path, judge_status: dict[str, Any]) -> tuple[float, float, float]:
+    """Spent, the next call's estimate, and the judge cap."""
+    manifest = load_json(store / "manifest.json") or {}
+    spent = float((judge_status.get("spend") or {}).get("estimated_usd") or 0.0)
+    judge_model = (manifest.get("judge") or {}).get("model") or JUDGE_MODEL
+    return spent, estimated_memo_usd(judge_model), judge_cap_usd(manifest)
+
+
+def _empty_reply_retry_left(store: Path, judge_status: dict[str, Any]) -> bool:
+    """True when a settled judge owes an empty-reply retry the cap can pay for.
+
+    A retry the cap cannot pay for would only knock the judge back to incomplete;
+    ``findings`` raises it as blocked by the cap instead.
+    """
+    spent, call, cap = _judge_headroom(store, judge_status)
+    if spent + call > cap:
+        return False
+    return bool(_owed_empty_reply_retries(store, judge_status))
 
 
 def _note_empty_replies(store: Path, slug: str, jp: dict[str, Any]) -> None:
@@ -2747,6 +2765,20 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
                 )
             )
         return out
+    owed = _owed_empty_reply_retries(store, judge)
+    spent, call, cap = _judge_headroom(store, judge)
+    if owed and spent + call > cap:
+        out.append(
+            _finding(
+                "warn",
+                TITLE_CAP_BLOCKED,
+                f"Owed empty-reply retry not run: {', '.join(owed[:4])}. Spend ${spent:.2f} "
+                f"plus the next call (~${call:.2f}) is over the ${cap:.2f} judge cap, so the "
+                f"judge stays settled and these orders stay unusable. Raise the cap to at least "
+                f"${spent + call * len(owed):.2f} on the manifest (owner call) or accept the gap. "
+                "Observe-only.",
+            )
+        )
     ratings = load_json(store / "ratings.json")
     done, total = ratings_progress(ratings or load_json(store / "ratings_template.json"))
     if ratings and total and done == total:
@@ -2835,6 +2867,7 @@ __all__ = [
     "SELECTION_RULE",
     "TITLE_AWAITING",
     "TITLE_AWAITING_JUDGE",
+    "TITLE_CAP_BLOCKED",
     "TITLE_DECIDED",
     "TITLE_FAILED",
     "TITLE_READY",
