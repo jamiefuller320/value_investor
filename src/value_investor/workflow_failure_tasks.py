@@ -68,6 +68,32 @@ _WORKFLOW_SIGNATURES: tuple[dict[str, Any], ...] = (
             "tests/test_ingest_loop.py",
         ],
     },
+    # Prefer the main-moved push race before the broad ingest patterns.
+    # 12 Dec 2026 runs 48904804066 and 48941404934 exhausted 4 attempts
+    # (`fetch first`) and were left as unmatched:ingest-loop.yml.
+    {
+        "workflow": "ingest-loop.yml",
+        "patterns": (
+            r"(?:fetch first|cannot lock ref|non-fast-forward)"
+            r".*Failed to push ingest artifacts after \d+ attempts",
+            r"Failed to push ingest artifacts after \d+ attempts while main moved",
+        ),
+        "title": "Workflow fix: ingest-loop main push race on main",
+        "area": "ingest",
+        "skip_draft": True,
+        "skip_reason": (
+            "Weekday ingest artifacts were written; the push lost a main-moved "
+            "race (fetch first / cannot lock ref). "
+            "scripts/push_ingest_loop_artifacts.sh retries that rejection until "
+            "the commit lands or the same artifacts are already on main. "
+            "Do not mint a high-priority eng task that blocks compile-cap drain."
+        ),
+        "allowed_paths": [
+            "scripts/push_ingest_loop_artifacts.sh",
+            "tests/test_push_ingest_loop_artifacts.py",
+            "tests/test_workflow_failure_tasks.py",
+        ],
+    },
     {
         "workflow": "ingest-loop.yml",
         "patterns": (r"ingest.improvement", r"ftse-ingest-loop"),

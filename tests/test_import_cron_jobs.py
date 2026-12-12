@@ -532,3 +532,32 @@ def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):
     assert mod._job_enabled(specs["euro-ingest-loop-morning"]) is False
     assert mod._job_enabled(specs["library-ingest-maintenance"]) is True
     assert mod._job_enabled(specs["library-ingest-maintenance-evening"]) is True
+
+
+def test_import_cron_jobs_dry_run_weekday_paper_catchup():
+    script = Path("scripts/import_cron_jobs.py")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--job",
+            "orchestrator-weekday-paper-catchup",
+            "--dry-run",
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert len(rows) == 1
+    payload = rows[0]["payload"]["job"]
+    assert payload["title"] == "FTSE orchestrator (weekday paper catch-up)"
+    assert payload["schedule"]["timezone"] == "UTC"
+    assert payload["schedule"]["hours"] == [11]
+    assert payload["schedule"]["minutes"] == [25]
+    assert payload["schedule"]["wdays"] == [1, 2, 3, 4, 5]
+    assert "automation-orchestrator.yml" in payload["url"]
+    body = json.loads(payload["extendedData"]["body"])
+    assert body["inputs"]["suite"] == "weekday_paper"
+    assert body["inputs"]["force"] == "false"

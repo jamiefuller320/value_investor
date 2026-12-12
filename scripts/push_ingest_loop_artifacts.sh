@@ -9,6 +9,10 @@ set -euo pipefail
 
 COMMIT_MESSAGE="${1:-chore: weekday ingest loop [skip ci]}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
+# Main-moved rejections only. A hook or auth failure still uses MAX_ATTEMPTS.
+# 12 Dec 2026 runs 48904804066 and 48941404934 each lost four fetch-first
+# races (~45s per attempt) while other jobs kept landing on main.
+RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-40}"
 
 # Only these paths may be restored from the stash and committed.
 INGEST_ARTIFACT_PATHS=(
@@ -42,6 +46,73 @@ path_is_allowed() {
   return 1
 }
 
+# Stage only the files this job changed. `git add` of docs/data/research walks
+# the whole tree and keeps the fetch-to-push gap open while the next commit lands.
+stage_dirty_artifacts() {
+  local path
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if ! path_is_allowed "$path"; then
+      continue
+    fi
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      git add -- "$path" 2>/dev/null || true
+    else
+      git add -u -- "$path" 2>/dev/null || true
+    fi
+  done < "$DIRTY_LIST"
+}
+
+# True when every path this job changed already matches HEAD (origin/main
+# after the sync checkout).
+artifacts_already_on_main() {
+  local path
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      if ! git cat-file -e "HEAD:$path" 2>/dev/null; then
+        return 1
+      fi
+      if ! git diff --quiet HEAD -- "$path"; then
+        return 1
+      fi
+    elif git cat-file -e "HEAD:$path" 2>/dev/null; then
+      return 1
+    fi
+  done < "$DIRTY_LIST"
+  return 0
+}
+
+main_moved_under_push() {
+  grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
+}
+
+race_pause() {
+  local base="${RACE_RETRY_SLEEP:-1}"
+  if [ "$base" = "0" ]; then
+    return 0
+  fi
+  sleep "$base.$((RANDOM % 400))"
+}
+
+finish_synced() {
+  local ref="$1" reason="$2"
+  echo "$reason"
+  if [ -n "$ref" ]; then
+    git stash drop "$ref" 2>/dev/null || true
+  fi
+  exit 0
+}
+
+skip_or_refuse() {
+  local ref="$1" reason="$2"
+  if artifacts_already_on_main; then
+    finish_synced "$ref" "$reason"
+  fi
+  echo "Finished ingest artifacts are not on main; refusing to skip the commit" >&2
+  exit 1
+}
+
 stage_ingest_artifacts() {
   local path
   for path in "${INGEST_ARTIFACT_PATHS[@]}"; do
@@ -73,7 +144,7 @@ stash_ref_for_label() {
 
 STASH_LABEL="ingest-loop-artifacts-$(date +%s)"
 DIRTY_LIST="$(mktemp)"
-trap 'rm -f "$DIRTY_LIST"' EXIT
+trap 'rm -f "$DIRTY_LIST" "${push_log:-}"' EXIT
 
 stage_ingest_artifacts
 if git diff --cached --quiet && [ -z "$(git status --porcelain -- "${INGEST_ARTIFACT_PATHS[@]}" 2>/dev/null || true)" ]; then
@@ -87,8 +158,13 @@ collect_dirty_artifact_paths > "$DIRTY_LIST"
 git stash push -u -m "$STASH_LABEL" -- docs/data/
 
 attempt=1
+race_attempt=0
 while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
-  echo "Push attempt $attempt/$MAX_ATTEMPTS"
+  if [ "$race_attempt" -gt 0 ]; then
+    echo "Push attempt $((race_attempt + 1))/$RACE_MAX_ATTEMPTS after main moved"
+  else
+    echo "Push attempt $attempt/$MAX_ATTEMPTS"
+  fi
   git_clean_state
   git fetch origin main
   git checkout -B main origin/main
@@ -105,13 +181,10 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
     done < "$DIRTY_LIST"
   fi
 
-  stage_ingest_artifacts
+  stage_dirty_artifacts
   if git diff --cached --quiet; then
-    echo "No ingest artifact changes after sync"
-    if [ -n "${ref:-}" ]; then
-      git stash drop "$ref" 2>/dev/null || true
-    fi
-    exit 0
+    skip_or_refuse "${ref:-}" \
+      "No ingest artifact changes after sync — finished artifacts already on main"
   fi
 
   while IFS= read -r path; do
@@ -124,24 +197,42 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   done < <(git diff --cached --name-only)
 
   if git diff --cached --quiet; then
-    echo "No ingest artifact changes after allowlist filter"
-    if [ -n "${ref:-}" ]; then
-      git stash drop "$ref" 2>/dev/null || true
-    fi
-    exit 0
+    skip_or_refuse "${ref:-}" \
+      "No ingest artifact changes after allowlist filter — finished artifacts already on main"
   fi
 
   git commit -m "$COMMIT_MESSAGE"
-  if git push origin HEAD:main; then
+  push_log="$(mktemp)"
+  if git push origin HEAD:main >"$push_log" 2>&1; then
+    cat "$push_log"
+    rm -f "$push_log"
     echo "Ingest artifacts pushed to main"
     if [ -n "${ref:-}" ]; then
       git stash drop "$ref" 2>/dev/null || true
     fi
     exit 0
   fi
+  cat "$push_log" >&2
 
+  if main_moved_under_push "$push_log"; then
+    rm -f "$push_log"
+    race_attempt=$((race_attempt + 1))
+    if [ "$race_attempt" -ge "$RACE_MAX_ATTEMPTS" ]; then
+      echo "Failed to push ingest artifacts after $RACE_MAX_ATTEMPTS attempts while main moved" >&2
+      exit 1
+    fi
+    echo "Main moved — retrying so the finished ingest artifacts are not dropped"
+    race_pause
+    continue
+  fi
+
+  rm -f "$push_log"
+  if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+    echo "Failed to push ingest artifacts after $MAX_ATTEMPTS attempts" >&2
+    exit 1
+  fi
   echo "Push failed — retrying after backoff"
-  sleep $((4 * attempt))
+  sleep "${PUSH_BACKOFF_SECONDS:-$((4 * attempt))}"
   attempt=$((attempt + 1))
 done
 

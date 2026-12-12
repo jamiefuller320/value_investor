@@ -174,3 +174,137 @@ def test_push_preserves_untouched_engineering_tasks(tmp_path: Path):
     assert "eng-20260911-02" in tasks, f"engineering_tasks.json was clobbered:\n{tasks}"
     assert '"status":"pr_open"' in tasks.replace(" ", "") or '"status": "pr_open"' in tasks
     assert '"ok": true' in health.replace(" ", "") or '"ok":true' in health.replace(" ", "")
+
+
+def test_push_retries_when_main_moves_during_the_push(tmp_path: Path):
+    """12 Dec 2026 ingest-loop runs failed after four fetch-first rejections.
+
+    MAX_ATTEMPTS stays 2 here. The main-moved retries are what carry the commit.
+    """
+    remote = tmp_path / "remote.git"
+    work = tmp_path / "work"
+    other = tmp_path / "other"
+    _git(tmp_path, "init", "--bare", str(remote))
+    _git(tmp_path, "-C", str(remote), "symbolic-ref", "HEAD", "refs/heads/main")
+    _git(tmp_path, "clone", str(remote), str(work))
+    _git(work, "config", "user.email", "test@example.com")
+    _git(work, "config", "user.name", "test")
+
+    data = work / "docs" / "data"
+    data.mkdir(parents=True)
+    (data / "ops_status.json").write_text('{"run_at":"old"}\n', encoding="utf-8")
+    (data / "ingest_health_log.json").write_text('{"entries":[]}\n', encoding="utf-8")
+    (work / "scripts").mkdir()
+    script_src = Path("scripts/push_ingest_loop_artifacts.sh").read_text(encoding="utf-8")
+    (work / "scripts" / "push_ingest_loop_artifacts.sh").write_text(script_src, encoding="utf-8")
+    os.chmod(work / "scripts" / "push_ingest_loop_artifacts.sh", 0o755)
+    _git(work, "add", "docs/data", "scripts")
+    _git(work, "commit", "-m", "seed")
+    _git(work, "branch", "-M", "main")
+    _git(work, "push", "-u", "origin", "main")
+
+    _git(tmp_path, "clone", str(remote), str(other))
+    _git(other, "config", "user.email", "test@example.com")
+    _git(other, "config", "user.name", "test")
+
+    (data / "ingest_health_log.json").write_text(
+        '{"entries":[{"ok":true}]}\n',
+        encoding="utf-8",
+    )
+
+    git_real = shutil_which_git()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    advance = tmp_path / "advance.sh"
+    advance.write_text(
+        "\n".join(
+            [
+                "#!/bin/bash",
+                "set -euo pipefail",
+                'n=$(cat "$RACE_COUNT_FILE")',
+                f'printf \'%s\\n\' "{{\\"run_at\\":\\"raced-$n\\"}}" > {other}/docs/data/ops_status.json',
+                f"{git_real} -C {other} add docs/data/ops_status.json",
+                f'{git_real} -C {other} commit -m "chore: racing ops $n [skip ci]"',
+                f"{git_real} -C {other} push origin HEAD:main",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    advance.chmod(0o755)
+    wrapper = bin_dir / "git"
+    wrapper.write_text(
+        textwrap.dedent(
+            """\
+            #!/bin/bash
+            set -u
+            real="$GIT_REAL"
+            is_main_push=0
+            if [ "${1:-}" = "push" ]; then
+              for arg in "$@"; do
+                if [ "$arg" = "HEAD:main" ]; then
+                  is_main_push=1
+                  break
+                fi
+              done
+            fi
+            if [ "$is_main_push" -eq 1 ]; then
+              n=0
+              if [ -f "$RACE_COUNT_FILE" ]; then
+                n=$(cat "$RACE_COUNT_FILE")
+              fi
+              n=$((n + 1))
+              printf '%s\\n' "$n" > "$RACE_COUNT_FILE"
+              if [ "$n" -le "${RACE_REJECTS:-0}" ]; then
+                bash "$RACE_ADVANCE_SCRIPT" || exit 1
+              fi
+            fi
+            exec "$real" "$@"
+            """
+        ),
+        encoding="utf-8",
+    )
+    wrapper.chmod(0o755)
+    env = {
+        **os.environ,
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
+        "GIT_REAL": git_real,
+        "RACE_COUNT_FILE": str(tmp_path / "push_count"),
+        "RACE_ADVANCE_SCRIPT": str(advance),
+        "RACE_REJECTS": "3",
+        "MAX_ATTEMPTS": "2",
+        "RACE_MAX_ATTEMPTS": "6",
+        "RACE_RETRY_SLEEP": "0",
+        "PUSH_BACKOFF_SECONDS": "0",
+    }
+    result = subprocess.run(
+        ["bash", "scripts/push_ingest_loop_artifacts.sh", "chore: weekday ingest loop [skip ci]"],
+        cwd=work,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, textwrap.dedent(
+        f"""
+        push script failed
+        stdout: {result.stdout}
+        stderr: {result.stderr}
+        """
+    )
+    assert "Main moved — retrying" in result.stdout
+    assert int((tmp_path / "push_count").read_text(encoding="utf-8")) == 4
+
+    _git(work, "fetch", "origin")
+    health = _git(work, "show", "origin/main:docs/data/ingest_health_log.json").stdout
+    ops = _git(work, "show", "origin/main:docs/data/ops_status.json").stdout
+    assert '"ok":true' in health.replace(" ", "")
+    assert '"run_at":"raced-3"' in ops.replace(" ", "")
+
+
+def shutil_which_git() -> str:
+    import shutil
+
+    found = shutil.which("git")
+    assert found
+    return found
