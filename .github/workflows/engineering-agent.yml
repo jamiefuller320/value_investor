@@ -375,7 +375,12 @@ jobs:
             export PARKED_POLICY=preflight_clash
             export PREFLIGHT_JSON_PATH=/tmp/preflight.json
             bash scripts/gha_commit_engineering_park.sh
-            exit 1
+            PARK_RC=$?
+            if [ "$PARK_RC" -eq 0 ]; then
+              echo "Preflight park committed on main — ending run successfully (no reburn redispatch)."
+              exit 0
+            fi
+            exit "$PARK_RC"
           fi
 
           if [ "$(gh pr list --head "$BRANCH" --base main --json number --jq 'length')" = "0" ]; then
