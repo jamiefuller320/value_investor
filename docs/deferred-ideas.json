@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T04:26:19+00:00",
+  "updated_at": "2026-12-12T06:00:12+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18883,6 +18883,38 @@
       "status": "open",
       "source": "N292 build 2026-12-12",
       "added_at": "2026-12-12T04:26:19+00:00"
+    },
+    {
+      "id": "L749",
+      "category": "later",
+      "section": "ops",
+      "title": "Verify cron-job.org primary jobs exist from ops-monitor",
+      "summary": "The scheduled workflow watch catches a missing cron-job.org primary only when the GitHub fallback cron starts late. A daily read of the cron-job.org job list against scripts/import_cron_jobs.py specs would name a missing or disabled primary directly.",
+      "revisit_when": "A workflow-overdue finding traced to a missing cron-job.org job, or CRONJOB_API_KEY is available to the ops-monitor workflow",
+      "tags": [
+        "ops-monitor",
+        "cron",
+        "silent-stop"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-12T06:00:12+00:00"
+    },
+    {
+      "id": "L750",
+      "category": "later",
+      "section": "ops",
+      "title": "Audit budget-cap stops outside the memo comparison for silent waits",
+      "summary": "strategy_book_observe, the UK tape/replay, US rehearsal, memo ranking shadow and the Sharadar adapter record budget stops. Check each raises a finding while work is owed and the cap cannot pay, as the memo judge now does.",
+      "revisit_when": "After the scheduled workflow watch and judge cap-blocked finding have run for two weeks without false alarms",
+      "tags": [
+        "ops-monitor",
+        "budget",
+        "silent-stop"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a25bb8-e5fb-7afb-a339-c99d03aadd34",
+      "added_at": "2026-12-12T06:00:12+00:00"
     }
   ],
   "fragments": [
