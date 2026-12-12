@@ -4321,6 +4321,7 @@ def check_sec_filing_aligned_twin(
         DEFAULT_LIBRARY_ROOT,
         DEFAULT_STORE_PATH,
         STORE_FAILED_TITLE,
+        ops_findings_from_fill_only_twin,
         ops_findings_from_sec_filing_aligned_twin,
         refresh_sec_filing_aligned_twin,
     )
@@ -4352,7 +4353,10 @@ def check_sec_filing_aligned_twin(
             summary=str(finding["summary"]),
             auto_fixable=False,
         )
-        for finding in ops_findings_from_sec_filing_aligned_twin(payload)
+        for finding in (
+            ops_findings_from_sec_filing_aligned_twin(payload)
+            + ops_findings_from_fill_only_twin(payload)
+        )
     ]
 
 
