@@ -893,6 +893,33 @@ Engineering queue reliability depends on external cron (`engineering-queue` job 
 `import_cron_jobs.py`); GitHub `schedule` is backup only. Dashboard bridge uses the
 same pattern (`dashboard-bridge` job — weekday every 10 minutes).
 
+### Scheduled workflow watch {#scheduled-workflow-watch}
+
+Added 2026-12-12 so a scheduled job cannot stop without a finding. The table
+above is hand-tuned. Every other workflow with a `schedule:` cron line in
+`.github/workflows/` is watched from its own cron lines
+(`src/value_investor/workflow_schedule_watch.py`, called inside
+`check_workflow_freshness`). Examples are `strategy-book-forward`,
+`strategy-book-demo-near-close`, `universe-filing-archive-pack`, the library
+ingest slots, `memo-model-comparison`, `project-traffic` and the Sunday learning
+reviews. A new scheduled workflow is watched with no list to edit.
+
+- **Workflow overdue: <name>** (warn). The newest slot at least 3h old has no
+  successful run that started at or after it, allowing 30 minutes early. A run
+  in flight suppresses it. A missing cron-job.org primary shows up here: the
+  GitHub fallback cron alone usually starts hours late. The 2026-12-09 and 12-10
+  archive slots would have raised this at the 02:30 UTC pass.
+- **Recent workflow failure: <name>** (warn). A failed, **cancelled**, timed-out
+  or startup-failed run newer than the last success, in the last 24h (12h for
+  the hand-tuned table). Cancelled runs count because a preempted run stops as
+  quietly as a failure. A superseding run that succeeds clears it.
+- Each watched workflow writes a row with `source: schedule` in the workflow
+  checks of `docs/data/ops_status.json`.
+- `EXEMPT` in that module holds any workflow whose schedule is not a freshness
+  promise, with a reason. It is empty.
+- `tests/test_workflow_schedule_watch.py` fails if a cron-job.org job in
+  `scripts/import_cron_jobs.py` targets a workflow with no watch.
+
 ## Workflow failure recovery
 
 When a Sunday bundle child fails on **main**, dedicated responders classify the
