@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 61 · Updated 2026-12-11T22:00:29.019064+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-12T02:36:49.106310+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -300,3 +300,8 @@ Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; le
 Since the 18:18 UTC refresh, Yahoo adds an Arista versus Salesforce 2027 investor comparison framing CRM’s AI-driven CRM bet—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Post-earnings cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
+
+### 2026-12-12T02:36:49.106310+00:00
+The 12 Dec news batch adds no articles since the 11 Dec 22:00 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+No material change.

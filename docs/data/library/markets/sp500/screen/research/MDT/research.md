@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 5 · Updated 2026-12-11T22:22:07.733737+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-12T02:37:51.677518+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Filed Q2 organic growth and MiniMed separation still support value; unfiled China pricing and competitive narratives modestly temper the strong-buy screen.
+Rationale: Q2 filings and separation still support value; unfiled investor-event growth targets help slightly but China, competition and recall themes modestly temper the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, leverage 
 No material change since the earlier 11 Dec refresh.  
 The news batch since then only repeats Reuters/Seeking Alpha coverage of possible China segment exits; no new filings or disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2026-12-12T02:37:51.677518+00:00
+Press cites an 11 Dec Charlotte event targeting >5% organic revenue and high-single-digit normalised EPS growth through FY2030; not in new filings.
+No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; China exit, EP competition and recall themes unchanged.
+Latest filed evidence remains Q2 growth, MiniMed separation, leverage and litigation charges.

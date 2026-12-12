@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T00:52:21.530521+00:00",
+  "generated_at": "2026-12-12T02:40:36.484088+00:00",
   "epoch_id": "sec-filing-aligned-twin-v0",
   "learning_question": "If SEC companyfacts OCF \u2212 PP&E replaced Yahoo annual cash-flow as US filing_aligned in reconcile_fcf, how often would policy FCF / basis / mismatch flags change on buy-tier memos?",
   "observe_only": true,
@@ -16,12 +16,12 @@
     "compared": 262,
     "policy_changed": 84,
     "policy_changed_buy_tier": 74,
-    "raw_diverged_buy_tier": 16,
+    "raw_diverged_buy_tier": 15,
     "gap_classes_buy_tier": {
       "immaterial": 18,
-      "yahoo_rows_missing": 22,
+      "yahoo_rows_missing": 21,
       "currency_or_scale": 0,
-      "capex_definition": 32,
+      "capex_definition": 33,
       "ocf_definition": 2
     }
   },
@@ -30,7 +30,7 @@
       "compared": 203,
       "policy_changed": 63,
       "policy_changed_buy_tier": 56,
-      "raw_diverged_buy_tier": 11
+      "raw_diverged_buy_tier": 10
     },
     "nasdaq100": {
       "compared": 54,
@@ -548,57 +548,6 @@
         "sec_ocf": 1118211000.0,
         "yahoo_ocf": null,
         "sec_capex": 306502000.0,
-        "yahoo_capex": null,
-        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-        "sec_unit": "USD",
-        "gap_class": "yahoo_rows_missing"
-      },
-      "influences_live": false,
-      "market_id": "sp500"
-    },
-    {
-      "ticker": "FICO",
-      "signal": "buy",
-      "buy_tier": true,
-      "fiscal_year_label": "2026",
-      "currency": "USD",
-      "sec_fcf": 1069925000.0,
-      "yahoo_filing_aligned": 739400000.0,
-      "divergence": 0.3089,
-      "raw_diverged": true,
-      "policy_changed": true,
-      "yahoo": {
-        "filing_aligned": 739400000.0,
-        "filing_aligned_source": "yahoo_annual",
-        "canonical": 739400000.0,
-        "policy_fcf": 739400000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_fallback_filing_aligned",
-        "fiscal_year": "2025",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "sec_twin": {
-        "filing_aligned": 1069925000.0,
-        "filing_aligned_source": "sec_companyfacts",
-        "canonical": 1069925000.0,
-        "policy_fcf": 1069925000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_fallback_filing_aligned",
-        "fiscal_year": "2026",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "gap": {
-        "sec_ocf": 1072065000.0,
-        "yahoo_ocf": null,
-        "sec_capex": 2140000.0,
         "yahoo_capex": null,
         "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
         "sec_unit": "USD",
@@ -1317,6 +1266,57 @@
         "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
         "sec_unit": "USD",
         "gap_class": "capex_definition"
+      },
+      "influences_live": false,
+      "market_id": "sp500"
+    },
+    {
+      "ticker": "HPQ",
+      "signal": "strong_buy",
+      "buy_tier": true,
+      "fiscal_year_label": "2026",
+      "currency": "USD",
+      "sec_fcf": 3185000000.0,
+      "yahoo_filing_aligned": 2800000000.0,
+      "divergence": 0.1209,
+      "raw_diverged": false,
+      "policy_changed": true,
+      "yahoo": {
+        "filing_aligned": 2800000000.0,
+        "filing_aligned_source": "yahoo_annual",
+        "canonical": 2800000000.0,
+        "policy_fcf": 2800000000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_fallback_filing_aligned",
+        "fiscal_year": "2025",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "sec_twin": {
+        "filing_aligned": 3185000000.0,
+        "filing_aligned_source": "sec_companyfacts",
+        "canonical": 3185000000.0,
+        "policy_fcf": 3185000000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_fallback_filing_aligned",
+        "fiscal_year": "2026",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 3976000000.0,
+        "yahoo_ocf": null,
+        "sec_capex": 791000000.0,
+        "yahoo_capex": null,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquireProductiveAssets",
+        "sec_unit": "USD",
+        "gap_class": "yahoo_rows_missing"
       },
       "influences_live": false,
       "market_id": "sp500"
