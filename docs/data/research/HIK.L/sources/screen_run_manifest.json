@@ -1,26 +1,29 @@
 {
   "ticker": "HIK.L",
-  "run_at": "2026-09-15T07:43:57.741887+00:00",
-  "attached_at": "2026-09-20T22:08:01.017999+00:00",
-  "history_run_path": "docs/data/history/run_20260915_074357.json.gz",
-  "history_models_path": "docs/data/history/models_20260915_074357.json.gz",
+  "run_at": "2026-12-10T08:26:39.597941+00:00",
+  "attached_at": "2026-12-12T04:32:09.762171+00:00",
+  "history_run_path": "docs/data/history/run_20261210_082639.json.gz",
+  "history_models_path": "docs/data/history/models_20261210_082639.json.gz",
   "universe_meta": {
-    "company_count": 248,
+    "company_count": 247,
     "signal_counts": {
-      "strong_buy": 17,
-      "buy": 45,
-      "hold": 144,
-      "avoid": 42
+      "strong_buy": 16,
+      "buy": 61,
+      "hold": 117,
+      "avoid": 53
     },
-    "strong_buy_count": 17,
+    "strong_buy_count": 16,
     "universe": "ftse350",
     "universe_label": "FTSE 350",
-    "excluded_investment_vehicles": 102,
+    "excluded_investment_vehicles": 103,
     "include_investment_trusts": false,
     "screen_trusts": true,
-    "trust_count": 102,
+    "trust_count": 103,
     "trust_signal_counts": {
-      "insufficient_data": 102
+      "strong_buy": 18,
+      "buy": 30,
+      "hold": 46,
+      "avoid": 9
     },
     "broker_overlay": "trading212",
     "t212_overlay": true,
@@ -29,39 +32,46 @@
   },
   "ticker_signal": {
     "ticker": "HIK.L",
-    "signal": "strong_buy",
-    "conviction_score": 0.5909327499999999,
+    "signal": "buy",
+    "conviction_score": 0.33502324999999994,
     "data_quality_score": 1.0,
     "name": "Hikma Pharmaceuticals PLC",
     "sector": "Healthcare",
-    "timing_signal": "neutral",
-    "timing_score": 0.625,
-    "action_note": "Strong Buy — neutral timing | FCF basis mismatch: filing $119M | screen TTM (unverified) $14.4M | FCF definition divergence: statutory 0.64× vs management 1.31× dividend coverage",
-    "models_passed": 12.0,
-    "weighted_model_score": 0.6274818181818183,
-    "research_verdict": null,
-    "adjusted_signal": "buy",
-    "research_as_of": null,
-    "research_confidence": null,
+    "timing_signal": "accumulate",
+    "timing_score": 0.75,
+    "action_note": "Buy — favourable entry timing | FCF filing-aligned $119M vs screen TTM $119M | FCF definition divergence",
+    "models_passed": 6.0,
+    "weighted_model_score": 0.5372590909090909,
+    "research_verdict": "accumulate",
+    "adjusted_signal": "hold",
+    "research_as_of": "2026-12-09T11:44:05.077801+00:00",
+    "research_confidence": 0.72,
     "fcf_basis_overlay": true,
+    "media_cyclical_thin_fcf_overlay": false,
+    "advertising_revenue_share": NaN,
+    "dividend_sustainability_overlay": false,
+    "statutory_fcf_moat_leverage_overlay": true,
+    "interim_dividend_cut_flagged": false,
+    "interim_dividend_cut_pct": NaN,
     "interim_quality_overlay": false,
     "earnings_basis_overlay": false,
-    "interim_eps_decline_pct": null,
-    "adjusted_eps_growth_pct": 0.017462504438255602,
+    "interim_eps_decline_pct": NaN,
+    "adjusted_eps_growth_pct": NaN,
+    "yahoo_normalized_income_growth_pct": 0.017462504438255602,
     "signal_trend": "stable",
-    "weeks_at_signal": 17,
-    "passed_families": "cheapness,quality,dividend,garp,risk",
-    "price_vs_sma200_pct": 0.0363236895666151,
+    "weeks_at_signal": 2,
+    "passed_families": "cheapness,quality,garp,risk",
+    "price_vs_sma200_pct": 0.09894091830695882,
     "core_order": "limit",
-    "core_limit": 1528.56,
-    "core_allocation_pct": 0.6,
-    "tactical_limit": 1466.8,
-    "tactical_allocation_pct": 0.4,
-    "tactical_stop_loss": 1377.87,
-    "tactical_take_profit": 1598.08,
-    "trade_plan_summary": "Trade plan: core 60% limit £1528.56; tactical 40% limit £1466.80; tactical stop £1377.87, target £1598.08.",
-    "atr_14": 40.8862,
-    "volume_ratio_20": 0.016,
+    "core_limit": 1651.32,
+    "core_allocation_pct": 0.65,
+    "tactical_limit": 1517.83,
+    "tactical_allocation_pct": 0.35,
+    "tactical_stop_loss": 1472.29,
+    "tactical_take_profit": 1801.44,
+    "trade_plan_summary": "Trade plan: core 65% limit £1651.32; tactical 35% limit £1517.83; tactical stop £1472.29, target £1801.44.",
+    "atr_14": 38.5537,
+    "volume_ratio_20": 0.0266,
     "operating_cashflow": 436000000.0,
     "operating_cashflow_gross": 560000000.0,
     "fcf_dividend_coverage_gross": 1.3135135135135134,
@@ -77,14 +87,21 @@
         "label": "Management cash-generated−CapEx",
         "ratio": 1.3135135135135134
       }
-    }
+    },
+    "research_prompts": [
+      "Report dual FCF/dividend cover explicitly: statutory OCF−CapEx vs management cash-generated−CapEx (do not conflate the two definitions). Prefer ir_presentation_metrics.json reconciliation bridges as primary evidence. Screen baseline: statutory 0.64× vs management 1.31×."
+    ],
+    "fcf_three_way_conviction_overlay": false,
+    "profit_to_cash_current_pct": NaN,
+    "profit_to_cash_prior_pct": NaN,
+    "profit_to_cash_yoy_decline_pp": NaN
   },
   "ticker_models": [
     {
       "ticker": "HIK.L",
       "model_id": "graham_defensive",
       "passed": false,
-      "score": 0.75
+      "score": 0.5
     },
     {
       "ticker": "HIK.L",
@@ -113,20 +130,20 @@
     {
       "ticker": "HIK.L",
       "model_id": "earnings_yield",
-      "passed": true,
-      "score": 0.7016
+      "passed": false,
+      "score": 0.6545
     },
     {
       "ticker": "HIK.L",
       "model_id": "fcf_yield",
       "passed": false,
-      "score": 0.3723
+      "score": 0.3446
     },
     {
       "ticker": "HIK.L",
       "model_id": "low_pe_high_yield",
-      "passed": true,
-      "score": 1.0
+      "passed": false,
+      "score": 0.0
     },
     {
       "ticker": "HIK.L",
@@ -138,12 +155,12 @@
       "ticker": "HIK.L",
       "model_id": "neff_pegy",
       "passed": true,
-      "score": 0.9719
+      "score": 0.2138
     },
     {
       "ticker": "HIK.L",
       "model_id": "quality_value",
-      "passed": true,
+      "passed": false,
       "score": 1.0
     },
     {
@@ -162,31 +179,31 @@
       "ticker": "HIK.L",
       "model_id": "high_dividend",
       "passed": false,
-      "score": 0.7315
+      "score": 0.687
     },
     {
       "ticker": "HIK.L",
       "model_id": "dividend_growth",
-      "passed": true,
-      "score": 0.6667
+      "passed": false,
+      "score": 1.0
     },
     {
       "ticker": "HIK.L",
       "model_id": "magic_formula",
       "passed": true,
-      "score": 0.7392
+      "score": 0.7071
     },
     {
       "ticker": "HIK.L",
       "model_id": "acquirers_multiple",
       "passed": true,
-      "score": 0.7991
+      "score": 0.7455
     },
     {
       "ticker": "HIK.L",
       "model_id": "dreman_contrarian",
-      "passed": true,
-      "score": 0.7116
+      "passed": false,
+      "score": 0.665
     },
     {
       "ticker": "HIK.L",
@@ -197,8 +214,8 @@
     {
       "ticker": "HIK.L",
       "model_id": "composite_value",
-      "passed": true,
-      "score": 0.7773
+      "passed": false,
+      "score": 0.7188
     },
     {
       "ticker": "HIK.L",
@@ -213,6 +230,6 @@
       "score": 1.0
     }
   ],
-  "models_passed": 12,
+  "models_passed": 6,
   "models_total": 22
 }
