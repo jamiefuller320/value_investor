@@ -2031,6 +2031,12 @@ def _empty_reply_retry_left(store: Path, judge_status: dict[str, Any]) -> bool:
         decision and decision.get("rule") != "usable-data-v1"
     ):
         return False
+    # A retry the cap cannot pay for would only knock the judge back to incomplete.
+    manifest = load_json(store / "manifest.json") or {}
+    spent = float((judge_status.get("spend") or {}).get("estimated_usd") or 0.0)
+    judge_model = (manifest.get("judge") or {}).get("model") or JUDGE_MODEL
+    if spent + estimated_memo_usd(judge_model) > judge_cap_usd(manifest):
+        return False
     for slug, row in (judge_status.get("pairs") or {}).items():
         if row.get("input_mismatch"):
             continue
