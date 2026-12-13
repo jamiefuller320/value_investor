@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 13 · Updated 2026-12-10T09:12:39.221425+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-13T08:12:43.944037+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Empty news leaves prior BoA caution and earnings-basis gaps; a persistent 27-week buy with resolved FCF supports the screen, though conviction stays tempered.
+Rationale: Commentary on momentum and HIV cliffs adds no new filings; 28-week persistent buy with resolved FCF supports the screen, though earnings-basis gaps and BoA caution temper conviction.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -73,3 +73,8 @@ Buy screen stays persistent (26 weeks) with FCF bridge resolved; statutory/adjus
 No new headlines in the 10 December news batch since the 9 December structured update; prior BoA, Jideytro review and valuation commentary themes stand.
 The buy screen is persistent at 27 weeks with the FCF bridge still resolved in the latest screening snapshot.
 No material change to company guidance, leverage, litigation, or Q3 vaccine / earnings-basis warnings in supplied sources.
+
+### 2026-12-13T08:12:43.944037+00:00
+11 December headlines mostly recap Shingrix cardiovascular phase III and Jideytro sNDA themes, Hutchmed partnership trial timing, and momentum/HIV-cliff commentary—not new company guidance or filings.  
+The buy screen is persistent at 28 weeks with the FCF bridge still resolved in the latest screening snapshot.  
+No material change to Q3 vaccine weakness, statutory/adjusted earnings divergence, leverage, litigation, or patent-cliff risks in supplied sources.

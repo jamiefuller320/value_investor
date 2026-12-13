@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T08:44:42.758555+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-13T07:49:04.747328+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: H1 profit fell ~30%, FY27 PBT guide was cut to ~£265m and reservations weakened, which weakens the buy case; buybacks and discount commentary do not offset the cyclical hit.
+Rationale: Research weakens the buy case: H1 profit fell, FY27 guidance was cut and reservations weakened; thin post-10 Dec news does not offset cyclical and litigation overhangs.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -43,3 +43,8 @@ No material change to demand, policy or capital-return narratives in supplied so
 H1 to Oct 2026: ~£178m pre-tax profit (~30% fall) and press flagged the weakest margin in a decade; FY27 PBT guide cut to ~£265m from ~£450m as reservations fell ~25%, with a sharp share fall around 2 Dec.  
 Headlines cite slower development spend, NAV protection, ~£93m buybacks and four board appointments (9 Dec); Nov discount/DCF commentary is unchanged in tone.  
 June housebuilder litigation and the April land-buy pause remain unchanged overhangs in this batch.
+
+### 2026-12-13T07:49:04.747328+00:00
+Since 10 Dec, sources are thin: minor NED buying (241 shares) and Yahoo/LSE pages rehashing the H1 profit fall and cut FY27 PBT guidance.  
+No new trading statement, results RNS or filings in this batch.  
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs.

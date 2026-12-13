@@ -1,6 +1,6 @@
 # Drax Group plc (DRX.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T16:47:09.510064+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-13T09:54:12.175968+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: pass
 Risk: medium
-Confidence: 0.59
-Rationale: CMD trading upgrades soften near-term earnings risk but research still confirms avoid: persistent FCF/dividend-cover mismatch, weak liquidity and elevated leverage limits outweigh optionality.
+Confidence: 0.60
+Rationale: Research weakens hold: the screen moved to hold but liquidity, leverage and gross FCF/dividend-cover stress persist; the biomass audit closes Ofgem’s 2023/24 review yet Latvia misstatement keeps reporting risk live.
 RiskTags: regulatory, cyclical, leverage, competitive, accounting, liquidity
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Oct–Nov routine BSIF Rule 19.6(b), voting rights and share issues only; no new
 23 Nov RNS: trading update and CMD lift 2026 Adj. EBITDA well above consensus; €1bn notes and £0.3bn term loan repaid BSIF bridge; long-term leverage target moves to ~2.5x net debt/EBITDA.  
 20 Nov: Bluefield Services acquisition (£9.15m); FID on c.130MW solar under 15-year CfDs.  
 Quant screen still **avoid**; FCF/dividend-cover mismatch and weak liquidity unchanged on the snapshot; Dec routine equity and PDMR only.
+
+### 2026-12-13T09:54:12.175968+00:00
+Quant screen is **hold** (stable, since 6 Dec); prior memo still referenced **avoid** on the snapshot.  
+8 Dec RNS: £65m sale of 25% Lyceum Solar JV; 9 Dec RNS: Forvis Mazars biomass audit ends—Ofgem treats corrected Latvia misstatement as closed for 2023/24.  
+Otherwise routine Dec equity/voting rights and PDMR; news is third-party CMD/solar/data-centre commentary; weak liquidity and FCF/dividend-cover mismatch unchanged.

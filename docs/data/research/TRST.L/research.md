@@ -1,6 +1,6 @@
 # Trustpilot Group plc (TRST.L) — Research memo
 
-_Version 4 · Updated 2026-11-29T11:03:43.303819+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-13T09:32:26.540658+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.64
-Rationale: The GM circular adds governance and accounting colour but no new trading; prior H1 regulatory and balance-sheet overhangs are unchanged, so research stays neutral on the screen hold.
+Confidence: 0.65
+Rationale: The 8 Dec GM approved regularising past buybacks and EBT funding per RNS, but with no post-H1 trading update, prior regulatory and balance-sheet overhangs are unchanged—research stays neutral on hold.
 RiskTags: regulatory, governance, liquidity, accounting, competitive
 
 ## Weekly updates
@@ -28,3 +28,8 @@ Prior regulatory, governance and balance-sheet risks unchanged.
 12 Nov RNS: shareholder circular and 8 Dec GM to remedy Companies Act issues on past buybacks (~£40m) and EBT funding (~£5m); board states no historical or current balance-sheet impact.  
 Routine buyback notices through 23 Nov; headlines mostly rehash H1 North America new-sales growth and valuation angles—still no post-H1 trading RNS.  
 Several articles are wrong-ticker (NASDAQ TRST) or quote noise.
+
+### 2026-12-13T09:32:26.540658+00:00
+8 Dec RNS: GM passed the buyback/EBT regularisation resolution (~99.96% for); deed of release completed, with no material change since the November circular.  
+30 Nov TVR, routine buyback notice and 9 Dec PDMR sale (2m shares); still no post-H1 trading or results RNS.  
+Headlines are mostly valuation/accounting commentary and quote noise; some are wrong-ticker.

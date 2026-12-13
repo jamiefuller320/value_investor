@@ -1,15 +1,15 @@
 # Morgan Advanced Materials plc (MGAM.L) — Research memo
 
-_Version 6 · Updated 2026-11-29T10:31:07.636012+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-13T09:21:19.795565+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.72
-Rationale: Q3 RNS still supports the screen buy on sales and upper-end FY26 profit guidance; FCF basis mismatch and undisclosed post-October debt refinancing keep medium-risk leverage checks.
+Confidence: 0.70
+Rationale: Q3 trading RNS is still the latest operating filing and supports FY26 profit delivery; hold fits neutral timing, FCF cover definition gaps and still-undisclosed leverage refinancing.
 RiskTags: cyclical, leverage, key_person, accounting, competitive, pension, other
 
 ## Weekly updates
@@ -38,3 +38,8 @@ Indexed filings do not disclose October 2026 debt refinancing; H2 cash flow and 
 No new Morgan RNS since the 5 November Q3 trading update and directorate change.  
 Since 7 November, only Kalkine and Simply Wall St commentary on profit-range timing; none corroborated in indexed filings.  
 Indexed sources still do not disclose October 2026 debt refinancing; H2 cash flow and leverage remain the main checkpoints.
+
+### 2026-12-13T09:21:19.795565+00:00
+No new results or trading RNS since 5 November; only 2 and 8 December Holding(s) in Company, including Janus Henderson crossing 5%.  
+Kalkine and third-party pieces on momentum, fair value and Thermal sale hopes are not corroborated in new operating filings.  
+Indexed sources still do not disclose post-October debt refinancing; H2 cash and leverage remain the checkpoints.
