@@ -131,6 +131,7 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "IMB.L": [
         "https://www.rns-pdf.londonstockexchange.com/rns/8727D_1-2026-5-11.pdf",
     ],
+    # eng-20261213-03: legacy photo-me.co.uk IR PDFs use a broken TLS cert; me-group.com paths serve.
     "MEGP.L": [
         "https://me-group.com/wp-content/uploads/2026/03/ME-Group-Annual-Report-2025.pdf",
         "https://me-group.com/wp-content/uploads/2026/03/ME-Group-2025-Annual-Results.pdf",
@@ -6393,6 +6394,27 @@ _IR_ALLOWLIST_TICKER_URL_CANONICAL: dict[str, dict[str, str]] = {
     },
 }
 
+# Hostnames that fail TLS or 404 but share wp-content paths on a live issuer domain.
+_IR_ALLOWLIST_HOST_ALIASES: dict[str, str] = {
+    "photo-me.co.uk": "me-group.com",
+    "www.photo-me.co.uk": "me-group.com",
+}
+
+
+def _rewrite_ir_allowlist_host_alias(url: str) -> str:
+    """Map dead or mis-certificate IR hosts onto the live fetch domain (MEGP.L legacy photo-me)."""
+    cleaned = str(url or "").strip()
+    if not cleaned:
+        return cleaned
+    parsed = urllib.parse.urlparse(cleaned)
+    host = parsed.netloc.lower()
+    replacement = _IR_ALLOWLIST_HOST_ALIASES.get(host)
+    if not replacement and host.startswith("www."):
+        replacement = _IR_ALLOWLIST_HOST_ALIASES.get(host[4:])
+    if not replacement:
+        return cleaned
+    return urllib.parse.urlunparse(parsed._replace(netloc=replacement))
+
 
 def _resolve_ir_allowlist_canonical(url: str, ticker: str = "") -> str:
     cleaned = str(url or "").strip()
@@ -6403,8 +6425,9 @@ def _resolve_ir_allowlist_canonical(url: str, ticker: str = "") -> str:
         for key in _ir_allowlist_ticker_keys(ticker):
             override = (_IR_ALLOWLIST_TICKER_URL_CANONICAL.get(key) or {}).get(cleaned)
             if override:
-                return override
-    return _IR_ALLOWLIST_URL_CANONICAL.get(cleaned, cleaned)
+                return _rewrite_ir_allowlist_host_alias(override)
+    mapped = _IR_ALLOWLIST_URL_CANONICAL.get(cleaned, cleaned)
+    return _rewrite_ir_allowlist_host_alias(mapped)
 
 
 def _canonicalize_ir_url_list(urls: list[str], *, ticker: str = "") -> list[str]:
@@ -6854,15 +6877,16 @@ def fetch_filings_ir_allowlist(
                 seen_urls.add(cleaned)
     rows: list[dict[str, Any]] = []
     for url in urls:
-        period = _ir_allowlist_period_from_url(url)
-        digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+        canon = _resolve_ir_allowlist_canonical(url, ticker)
+        period = _ir_allowlist_period_from_url(canon)
+        digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
         rows.append(
             {
                 "id": f"ir_{digest}",
                 "source": "ir_allowlist",
-                "headline": f"IR allowlist document — {url.rsplit('/', 1)[-1] or url}",
+                "headline": f"IR allowlist document — {canon.rsplit('/', 1)[-1] or canon}",
                 "published_at": None,
-                "url": url,
+                "url": canon,
                 "period": period,
                 "category": "ir_allowlist",
                 "summary": "Manual IR/results URL from docs/data/research_ir_urls.json",
@@ -7365,7 +7389,7 @@ def _fetch_ir_allowlist_body(
     ``investegate_html``, or ``None``. Bodies must pass title/period/hash validation before
     acceptance; alternate PDF parsers are tried when the primary extract fails validation.
     """
-    url = str(row.get("url") or "")
+    url = _resolve_ir_allowlist_canonical(str(row.get("url") or "").strip(), ticker)
     if not url:
         return None, None
 
