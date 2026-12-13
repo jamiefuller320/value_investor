@@ -132,6 +132,23 @@ _TTM_CASHFLOW_METRIC_KEYS = (
 CASHFLOW_METRIC_KEYS = tuple(_CASHFLOW_LABEL_ALIASES.keys())
 
 
+def _canonical_financials_ticker(ticker: str) -> str:
+    from value_investor.fetch import repair_mangled_yahoo_ticker, resolve_yahoo_ticker
+
+    return resolve_yahoo_ticker(repair_mangled_yahoo_ticker(str(ticker or ""))).strip().upper()
+
+
+def financials_annual_matches_ticker(financials: dict[str, Any], ticker: str) -> bool:
+    """True when ``financials_annual.json`` payload belongs to the requested ticker."""
+    expected = _canonical_financials_ticker(ticker)
+    if not expected:
+        return False
+    payload_ticker = str(financials.get("ticker") or "").strip()
+    if not payload_ticker:
+        return True
+    return _canonical_financials_ticker(payload_ticker) == expected
+
+
 def _cashflow_metric_value_missing(value: Any) -> bool:
     if value is None:
         return True
@@ -417,13 +434,15 @@ def _reference_cashflow_metrics_from_financials(
 
 def apply_cashflow_metrics_fallback(
     metrics: dict[str, Any],
-    financials: dict[str, Any],
+    financials: dict[str, Any] | None,
 ) -> list[str]:
     """Fill missing cash-flow fields on a metrics dict from annual Yahoo statements."""
+    if not isinstance(financials, dict):
+        return []
     extracted = _reference_cashflow_metrics_from_financials(financials)
     filled: list[str] = []
     for key in CASHFLOW_METRIC_KEYS:
-        if metrics.get(key) is not None:
+        if not _cashflow_metric_value_missing(metrics.get(key)):
             continue
         value = extracted.get(key)
         if value is not None:
@@ -439,9 +458,23 @@ def validate_company_metrics_cashflow_against_financials(
     metrics: dict[str, Any],
     financials: dict[str, Any],
     *,
+    ticker: str | None = None,
     relative_tolerance: float = CASHFLOW_VALIDATION_REL_TOLERANCE,
 ) -> dict[str, Any]:
     """Compare OCF/FCF on a metrics dict with values mirrored in ``financials_annual.json``."""
+    resolved_ticker = ticker or metrics.get("ticker")
+    if resolved_ticker and not financials_annual_matches_ticker(financials, str(resolved_ticker)):
+        return {
+            "aligned": False,
+            "mismatches": {
+                "ticker": {
+                    "expected": _canonical_financials_ticker(str(resolved_ticker)),
+                    "actual": _canonical_financials_ticker(str(financials.get("ticker") or "")),
+                }
+            },
+            "reference": {},
+        }
+
     reference = _reference_cashflow_metrics_from_financials(financials)
 
     mismatches: dict[str, dict[str, float]] = {}
@@ -560,6 +593,8 @@ def _resolve_cached_annual_financials(
             continue
         if not isinstance(payload, dict):
             continue
+        if not financials_annual_matches_ticker(payload, normalized):
+            continue
         from value_investor.research.filings import _financials_with_merged_yahoo_cashflow
 
         merge_sources = resolved.parent if resolved.name == "financials_annual.json" else None
@@ -589,13 +624,18 @@ def supplement_company_metrics_cashflow(
     Prefers a supplied ``financials`` payload, then cached ``financials_annual.json``, then
     optionally a live Yahoo annual-statement fetch when ``allow_live_fetch`` is True.
     """
-    needs_fallback = any(getattr(metrics, key, None) is None for key in CASHFLOW_METRIC_KEYS)
-    if not needs_fallback:
-        return []
-
     resolved_ticker = ticker or getattr(metrics, "ticker", None)
     if not resolved_ticker:
         return []
+
+    needs_fallback = any(
+        company_metrics_cashflow_field_missing(metrics, key) for key in CASHFLOW_METRIC_KEYS
+    )
+
+    if isinstance(financials, dict) and not financials_annual_matches_ticker(
+        financials, str(resolved_ticker)
+    ):
+        financials = None
 
     from value_investor.research.filings import _pick_financials_for_cashflow_backfill
 
@@ -606,15 +646,26 @@ def supplement_company_metrics_cashflow(
         output_dir=output_dir,
         sources_dir=sources_dir,
     )
-    if allow_live_fetch and (payload is None or _cashflow_backfill_score(payload) == 0):
+    if (
+        needs_fallback
+        and allow_live_fetch
+        and (payload is None or _cashflow_backfill_score(payload) == 0)
+    ):
         payload = fetch_annual_financials(str(resolved_ticker))
     if isinstance(payload, dict):
-        payload = _financials_with_merged_cashflow_metrics(payload)
+        if not financials_annual_matches_ticker(payload, str(resolved_ticker)):
+            payload = None
+        else:
+            payload = _financials_with_merged_cashflow_metrics(payload)
 
     metrics_dict = metrics.to_dict() if hasattr(metrics, "to_dict") else dict(metrics)
     filled = apply_cashflow_metrics_fallback(metrics_dict, payload)
     if payload and filled:
-        validation = validate_company_metrics_cashflow_against_financials(metrics_dict, payload)
+        validation = validate_company_metrics_cashflow_against_financials(
+            metrics_dict,
+            payload,
+            ticker=str(resolved_ticker),
+        )
         if not validation.get("aligned"):
             logger.debug(
                 "Cash-flow backfill validation mismatch for %s: %s",

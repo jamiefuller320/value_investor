@@ -14114,7 +14114,10 @@ def _iter_financials_annual_payloads(
         except (OSError, ValueError, TypeError):
             return
         if isinstance(payload, dict):
-            payloads.append(payload)
+            from value_investor.research.ingest import financials_annual_matches_ticker
+
+            if financials_annual_matches_ticker(payload, ticker):
+                payloads.append(payload)
 
     if sources_dir is not None:
         add_path(sources_dir / "financials_annual.json")
@@ -14124,7 +14127,9 @@ def _iter_financials_annual_payloads(
         output_dir=output_dir,
         sources_dir=sources_dir,
     )
-    if isinstance(primary, dict):
+    from value_investor.research.ingest import financials_annual_matches_ticker
+
+    if isinstance(primary, dict) and financials_annual_matches_ticker(primary, ticker):
         payloads.append(primary)
 
     for path in _financials_candidates(ticker, output_dir):
@@ -14163,8 +14168,12 @@ def _pick_financials_for_cashflow_backfill(
     best: dict[str, Any] | None = None
     best_score = -1
     seen_payloads: set[int] = set()
+    from value_investor.research.ingest import financials_annual_matches_ticker
+
     candidates: list[dict[str, Any]] = []
-    if financials is not None:
+    if financials is not None and (
+        not resolved_ticker or financials_annual_matches_ticker(financials, str(resolved_ticker))
+    ):
         candidates.append(financials)
     if resolved_ticker:
         candidates.extend(
