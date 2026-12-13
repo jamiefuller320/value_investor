@@ -1848,6 +1848,71 @@ def test_eng_20261210_04_sync_company_metrics_cashflow_from_richest_financials_a
     assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
 
 
+def test_eng_20261213_02_rejects_mismatched_ticker_financials_annual(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261213-02): do not backfill OCF from another ticker's financials_annual.json."""
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    wrong = {
+        "ticker": "OTHER.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 999_000_000.0,
+                "Free Cash Flow": 888_000_000.0,
+            },
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(wrong), encoding="utf-8")
+
+    metrics = CompanyMetrics(ticker="MEGP.L", operating_cashflow=None, free_cashflow=None)
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert filled == []
+    assert metrics.operating_cashflow is None
+    assert metrics.free_cashflow is None
+
+
+def test_eng_20261213_02_backfills_ocf_when_metric_nan(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261213-02): NaN OCF on CompanyMetrics still backfills from annual JSON."""
+    import math
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    metrics = CompanyMetrics(
+        ticker="MEGP.L",
+        operating_cashflow=math.nan,
+        free_cashflow=None,
+    )
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert "operating_cashflow" in filled
+    assert "free_cashflow" in filled
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+
+
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
     cashflow_df = pd.DataFrame(
         {"2024": [90_800_000.0, 55_000_000.0]},
