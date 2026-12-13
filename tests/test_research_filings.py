@@ -35,11 +35,14 @@ from value_investor.research.filings import (
     _ir_allowlist_row_needs_body_refetch,
     _ir_body_content_hash,
     _is_investegate_ai_summary_body,
+    _is_lse_rns_pdf_url,
+    _is_lse_rns_url,
     _is_other_results_rns_row,
     _is_statutory_results_headline,
     _issuer_matches_sec_name,
     _match_ir_row_to_investegate,
     _normalize_rns_document_url,
+    _resolve_lse_news_article_embedded_pdf,
     _rns_row_needs_body_refetch,
     _sanitize_investegate_announcement_url,
     _scrub_misattributed_filing_rows,
@@ -20385,6 +20388,64 @@ def test_eng_20261206_01_write_bodies_fetches_rns_google_news_wrapper(tmp_path, 
     assert updated[0]["has_body"] is True
     assert updated[0]["url"] == lse_pdf
     assert (bodies_dir / "iag_fy_gnews.txt").exists()
+
+
+def test_eng_20261213_01_resolve_investegate_document_url_finds_rns_attachment_pdf():
+    """eng-20261213-01: Investegate pages may embed main-market rns-attachment PDF hrefs."""
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    html = f'<p>View PDF <a href="{attachment}">document</a></p>'
+    assert resolve_investegate_document_url(html) == attachment
+
+
+def test_eng_20261213_01_is_lse_rns_pdf_url_recognizes_rns_attachment():
+    """eng-20261213-01: unified RNS fetch must treat rns-attachment paths as LSE PDFs."""
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    news_article = (
+        "https://www.londonstockexchange.com/news-article/TSCO/interim-results-2026-27/17825401"
+    )
+    assert _is_lse_rns_url(attachment) is True
+    assert _is_lse_rns_pdf_url(attachment) is True
+    assert _is_lse_rns_url(news_article) is True
+    assert _is_lse_rns_pdf_url(news_article) is False
+
+
+def test_eng_20261213_01_resolve_investegate_news_article_to_rns_pdf(monkeypatch):
+    """eng-20261213-01: Investegate treasury shells link to LSE news-article wrappers."""
+    article = (
+        "https://www.londonstockexchange.com/news-article/TSCO/interim-results-2026-27/17825401"
+    )
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/5705V_1-2026-9-21.pdf"
+    investegate_html = f"""
+    <p>BETA Close X Tesco PLC interim results.</p>
+    <p>Disclaimer* copy available at: {article}</p>
+    """
+    article_html = f'<a href="{lse_pdf}">PDF</a>'
+
+    def fake_get(url, headers=None, timeout=60):
+        if url == article:
+            return article_html.encode("utf-8")
+        raise AssertionError(url)
+
+    monkeypatch.setattr("value_investor.research.filings._http_get", fake_get)
+    assert _resolve_lse_news_article_embedded_pdf(investegate_html) == lse_pdf
+
+
+def test_eng_20261213_01_fetch_rns_filing_body_rns_attachment_pdf(monkeypatch):
+    """eng-20261213-01: body fetch upgrades Investegate HTML to rns-attachment PDF extract."""
+    investegate_url = "https://www.investegate.co.uk/announcement/rns/itv--itv/fy/1"
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    pdf_text = "ITV plc full year results revenue operating profit " + ("x" * 220)
+    monkeypatch.setattr(
+        "value_investor.research.filings.standardise_investegate_lse_fetch_url",
+        lambda url: attachment if "investegate" in str(url) else url,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url, **kwargs: pdf_text if url == attachment else None,
+    )
+    body, headline = fetch_rns_filing_body(investegate_url)
+    assert body == pdf_text
+    assert headline is None
 
 
 def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Path):
