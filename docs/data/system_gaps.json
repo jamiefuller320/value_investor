@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "assessed_at": "2026-12-06T10:38:10.049888+00:00",
+  "assessed_at": "2026-12-13T10:39:40.783768+00:00",
   "purpose": "Latent learning-path gaps that healthy ops counters hide. Split produce / persist / publish / apply, and filing parity vs learning clock. Existence is not quality; unused budget is not demand met.",
   "probe_questions": [
     "Is the learning consumer seeing the research we already paid for?",
@@ -16,19 +16,19 @@
   "layers": {
     "produce": {
       "ladder_research": {
-        "run_at": "2026-12-06T06:24:41.689653+00:00",
+        "run_at": "2026-12-10T06:55:23.835328+00:00",
         "focus_market": "euro_depth",
         "allow_research": true,
-        "executed": 1,
-        "created": 1,
+        "executed": 7,
+        "created": 7,
         "updated": 0,
         "skipped": false,
-        "budget_flag": "near_limit",
+        "budget_flag": "enforced",
         "constraining": false,
-        "remaining_usd_before": 121.94,
-        "already_researched_count": 569,
-        "dedupe_skipped_count": 399,
-        "rememo_eligible_count": 0,
+        "remaining_usd_before": 335.38,
+        "already_researched_count": 570,
+        "dedupe_skipped_count": 388,
+        "rememo_eligible_count": 7,
         "research_markets": [
           "euro_depth",
           "sp500",
@@ -57,62 +57,62 @@
         "dedupe_note": "Exact Yahoo ticker match; earlier queue market wins. Each market queue puts no-memo buy-tier first, then rememo. Fresh memos are skipped; thin / body-lag memos rememo after ingest.",
         "skipped_sample": [
           {
-            "market": "euro_depth",
-            "ticker": "UMI.BR",
+            "market": "sp500",
+            "ticker": "FIS",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "DG.PA",
+            "market": "sp500",
+            "ticker": "TXT",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "AD.AS",
+            "market": "sp500",
+            "ticker": "CMCSA",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "STR.VI",
+            "market": "sp500",
+            "ticker": "CTSH",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "C5H.IR",
+            "market": "sp500",
+            "ticker": "CRM",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "DTE.DE",
+            "market": "sp500",
+            "ticker": "APA",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "EG7.IR",
+            "market": "sp500",
+            "ticker": "SWK",
             "reason": "fresh_memo"
           },
           {
-            "market": "euro_depth",
-            "ticker": "ERIC-B.ST",
+            "market": "sp500",
+            "ticker": "GL",
             "reason": "fresh_memo"
           }
         ]
       },
       "weekly_ops": {
-        "remaining_weekly_ops_usd": 111.14,
+        "remaining_weekly_ops_usd": 45.78,
         "flag": "near_limit",
         "constraining": false,
-        "estimated_spend_weekly_ops_usd_this_week": 528.86
+        "estimated_spend_weekly_ops_usd_this_week": 594.22
       },
       "live_committed": {
-        "committed_count": 105,
-        "committed_with_verdict": 105,
+        "committed_count": 108,
+        "committed_with_verdict": 108,
         "thin_or_zero_body": 0,
         "mode_initial": 0
       },
       "focus_library_research": {
         "market_id": "euro_depth",
-        "buy_tier_count": 43,
+        "buy_tier_count": 42,
         "memo_count": 27,
         "sampled": 27,
         "thin_or_zero_body": 0,
@@ -214,30 +214,30 @@
         ],
         "research_markets": [
           "us_adr_asia",
-          "bel20",
           "sti",
-          "euro_depth",
+          "sp500",
           "nasdaq100",
-          "ftse_mib",
           "ftse_smallcap",
+          "smi",
           "ibex35",
-          "aex",
+          "hang_seng",
+          "iseq20",
           "omxs30",
           "cac40",
-          "sp500",
-          "hang_seng",
-          "aim",
-          "iseq20",
-          "dax",
-          "smi",
+          "tsx60",
           "psi20",
-          "asx200",
           "euro_stoxx50",
+          "euro_depth",
+          "aim",
           "atx",
-          "tsx60"
+          "asx200",
+          "bel20",
+          "dax",
+          "aex",
+          "ftse_mib"
         ],
         "starved": [],
-        "weekday_backlog": 0
+        "weekday_backlog": 23
       }
     },
     "persist": {
@@ -401,15 +401,15 @@
       "persist_hole": false
     },
     "publish": {
-      "research_index_count": 105,
+      "research_index_count": 108,
       "index_missing_committed_verdicts": 0,
       "committed_not_indexed_sample": []
     },
     "apply": {
-      "buy_tier_count": 70,
-      "buy_tier_wired_count": 70,
-      "strong_buy_count": 19,
-      "strong_buy_wired_count": 19,
+      "buy_tier_count": 78,
+      "buy_tier_wired_count": 78,
+      "strong_buy_count": 17,
+      "strong_buy_wired_count": 17,
       "wired_missing_committed_verdicts": 1,
       "buy_tier_unwired_with_committed_verdict": [],
       "strong_buy_unwired_with_committed_verdict": []
@@ -422,29 +422,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 71,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 73
-        },
-        {
-          "market_id": "sp500",
-          "filing_ready": false,
-          "learning_ready": false,
-          "trajectory_ready": true,
-          "screen_stale": false,
-          "unique_days": 73,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 99
-        },
-        {
-          "market_id": "dax",
-          "filing_ready": null,
-          "learning_ready": null,
-          "trajectory_ready": null,
-          "screen_stale": false,
-          "unique_days": 58,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 75
+          "unique_days": 74,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 76
         },
         {
           "market_id": "asx200",
@@ -452,9 +432,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 71,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 96
+          "unique_days": 74,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 99
         },
         {
           "market_id": "cac40",
@@ -462,9 +442,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 58,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 66
+          "unique_days": 61,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 69
         },
         {
           "market_id": "iseq20",
@@ -472,9 +452,19 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 39,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 40
+          "unique_days": 42,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 43
+        },
+        {
+          "market_id": "sp500",
+          "filing_ready": true,
+          "learning_ready": true,
+          "trajectory_ready": true,
+          "screen_stale": false,
+          "unique_days": 76,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 104
         },
         {
           "market_id": "ftse_smallcap",
@@ -482,9 +472,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 64,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 86
+          "unique_days": 67,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 89
         },
         {
           "market_id": "tsx60",
@@ -492,9 +482,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 66,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 79
+          "unique_days": 69,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 83
         },
         {
           "market_id": "euro_stoxx50",
@@ -502,9 +492,9 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 64,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 77
+          "unique_days": 67,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 80
         },
         {
           "market_id": "nasdaq100",
@@ -512,9 +502,19 @@
           "learning_ready": null,
           "trajectory_ready": null,
           "screen_stale": false,
-          "unique_days": 60,
-          "last_screen": "2026-12-06",
-          "observe_snapshots": 77
+          "unique_days": 63,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 80
+        },
+        {
+          "market_id": "dax",
+          "filing_ready": null,
+          "learning_ready": null,
+          "trajectory_ready": null,
+          "screen_stale": false,
+          "unique_days": 61,
+          "last_screen": "2026-12-10",
+          "observe_snapshots": 78
         }
       ],
       "filing_ready_learning_stale": [],
