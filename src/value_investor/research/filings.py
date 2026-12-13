@@ -1922,6 +1922,11 @@ _LSE_RNS_PDF_HOSTS = ("rns-pdf.londonstockexchange.com", "docs.londonstockexchan
 _INVESTEGATE_LSE_PDF_PATTERNS = (
     r'https?://(?:www\.)?rns-pdf\.londonstockexchange\.com/rns/[^"\s<>]+\.pdf',
     r'https?://(?:www\.)?docs\.londonstockexchange\.com/[^"\s<>]+\.pdf',
+    r'https?://(?:www\.)?londonstockexchange\.com/rns-attachment/pdf/[^"\s<>]+\.pdf',
+)
+_LSE_RNS_NEWS_ARTICLE_URL_RE = re.compile(
+    r'https?://(?:www\.)?londonstockexchange\.com(?:/en)?/news-article/[^"\s<>]+',
+    re.I,
 )
 # Stub RNS pages ("publishes annual report") often link to IR microsites instead of LSE PDFs.
 _INVESTEGATE_PUBLISHER_LINK_PATTERNS = (r"https?://annualreport\.[a-z0-9.-]+",)
@@ -2431,11 +2436,20 @@ def fetch_filings_investegate_company(
 def _is_lse_rns_url(url: str | None) -> bool:
     """True for LSE RNS hosts including HTML wrapper pages and direct PDFs."""
     lower = (url or "").lower()
-    return any(host in lower for host in _LSE_RNS_PDF_HOSTS)
+    if any(host in lower for host in _LSE_RNS_PDF_HOSTS):
+        return True
+    if "londonstockexchange.com" in lower:
+        return "/rns-attachment/" in lower or "/news-article/" in lower
+    return False
 
 
 def _is_lse_rns_pdf_url(url: str | None) -> bool:
-    return _is_lse_rns_url(url) and (url or "").lower().endswith(".pdf")
+    lower = (url or "").lower()
+    if not _is_lse_rns_url(url):
+        return False
+    if "/rns-attachment/" in lower and lower.rstrip("/").endswith(".pdf"):
+        return True
+    return lower.endswith(".pdf")
 
 
 def resolve_lse_document_url(html: str) -> str | None:
@@ -3204,9 +3218,28 @@ def _resolve_investegate_publisher_annual_report_pdf(html: str) -> str | None:
     return None
 
 
+def _resolve_lse_news_article_embedded_pdf(html: str) -> str | None:
+    """
+    Follow an LSE ``news-article`` link embedded in Investegate RNS HTML to the PDF.
+
+    Treasury-service and similar RNS pages often only paste a main-market news-article URL
+    rather than an ``rns-pdf`` href (eng-20261213-01).
+    """
+    match = _LSE_RNS_NEWS_ARTICLE_URL_RE.search(html or "")
+    if not match:
+        return None
+    article_url = match.group(0).rstrip("/\"'")
+    if _is_lse_rns_pdf_url(article_url):
+        return article_url
+    return resolve_lse_rns_document_url(article_url)
+
+
 def resolve_investegate_document_url(html: str) -> str | None:
     """Extract a direct document URL embedded in an Investegate announcement page."""
     pdf_url = resolve_lse_document_url(html)
+    if pdf_url:
+        return pdf_url
+    pdf_url = _resolve_lse_news_article_embedded_pdf(html)
     if pdf_url:
         return pdf_url
     return _resolve_investegate_publisher_annual_report_pdf(html)
