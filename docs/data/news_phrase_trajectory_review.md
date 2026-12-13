@@ -1,48 +1,46 @@
 # News phrase ↔ trajectory panel (observe-only)
 
-- Generated: `2026-12-06T10:37:44.429799+00:00`
+- Generated: `2026-12-13T10:39:30.867325+00:00`
 - Source pool: `buy_boundary`
 - Mode: `rolling`
-- Cohort tickers: **128** (with news: **84**)
-- Articles walked: **11532**
-- Phrase observations: **342457**
-- Train cutoff: `2026-10-26T00:06:08+00:00`
-- Lexicon generation: **9**
+- Cohort tickers: **136** (with news: **93**)
+- Articles walked: **13860**
+- Phrase observations: **412257**
+- Train cutoff: `2026-11-02T11:24:00+00:00`
+- Lexicon generation: **10**
 
 ## Self-improve delta
 
-- Newly promoted: 3
-- Demoted: 2
+- Newly promoted: 1
+- Demoted: 1
 - Continued promoted: 1
 
 ## Top promoted phrases
 
 | rank | phrase | lift 4w | test lift 4w | tickers | n |
 |---:|---|---:|---:|---:|---:|
-| 2 | `gold` | 0.071131 | 0.032635 | 10 | 122 |
-| 29 | `agree` | 0.159861 | 0.002094 | 2 | 4 |
-| 31 | `drag` | 0.11512 | 0.034361 | 3 | 8 |
-| 44 | `listing` | 0.080982 | 0.015899 | 12 | 19 |
+| 1 | `gold` | 0.073099 | 0.022524 | 11 | 126 |
+| 77 | `court` | 0.082782 | 0.004398 | 6 | 12 |
 
 ## Top watch candidates (train lift; awaiting test labels)
 
 | rank | phrase | train lift 4w | reason | tickers | n |
 |---:|---|---:|---|---:|---:|
-| 3 | `breaking` | 0.212467 | insufficient_test_labels | 2 | 4 |
-| 4 | `apollo global` | 0.198571 | insufficient_test_labels | 2 | 4 |
-| 5 | `global management` | 0.198571 | insufficient_test_labels | 2 | 4 |
-| 6 | `apollo global management` | 0.198571 | insufficient_test_labels | 2 | 4 |
-| 1 | `apollo` | 0.181571 | insufficient_test_labels | 2 | 6 |
-| 15 | `lse focus kalkine` | 0.175148 | insufficient_test_labels | 3 | 4 |
-| 20 | `explain` | 0.165228 | insufficient_test_labels | 3 | 4 |
-| 16 | `stockwatch` | 0.157177 | insufficient_test_labels | 2 | 5 |
-| 33 | `safe-haven demand` | 0.156083 | insufficient_test_labels | 3 | 4 |
-| 37 | `golden opportunity` | 0.153985 | insufficient_test_labels | 2 | 4 |
-| 7 | `lse greatland` | 0.149754 | insufficient_test_labels | 2 | 7 |
-| 47 | `lse focus gold` | 0.14959 | insufficient_test_labels | 2 | 4 |
-| 26 | `lse valuation` | 0.145539 | insufficient_test_labels | 2 | 5 |
-| 51 | `stay article` | 0.145154 | insufficient_test_labels | 3 | 4 |
-| 52 | `article see` | 0.145154 | insufficient_test_labels | 3 | 4 |
+| 7 | `stockwatch` | 0.159209 | insufficient_test_labels | 2 | 5 |
+| 16 | `safe-haven demand` | 0.158115 | insufficient_test_labels | 3 | 4 |
+| 19 | `golden opportunity` | 0.156017 | insufficient_test_labels | 2 | 4 |
+| 2 | `lse greatland` | 0.151786 | insufficient_test_labels | 2 | 7 |
+| 29 | `lse focus gold` | 0.151622 | insufficient_test_labels | 2 | 4 |
+| 30 | `downside risk` | 0.15085 | insufficient_test_labels | 2 | 4 |
+| 35 | `strategic progress` | 0.148546 | insufficient_test_labels | 2 | 4 |
+| 14 | `lse valuation` | 0.147571 | insufficient_test_labels | 2 | 5 |
+| 40 | `grg` | 0.145122 | insufficient_test_labels | 2 | 4 |
+| 10 | `lse hoc` | 0.141632 | insufficient_test_labels | 2 | 6 |
+| 17 | `greatland gold` | 0.141542 | insufficient_test_labels | 2 | 5 |
+| 18 | `media lse greatland` | 0.141542 | insufficient_test_labels | 2 | 5 |
+| 47 | `lse hochschild` | 0.140933 | insufficient_test_labels | 2 | 4 |
+| 48 | `media lse hochschild` | 0.140933 | insufficient_test_labels | 2 | 4 |
+| 73 | `lse greatland gold` | 0.132579 | insufficient_test_labels | 2 | 4 |
 
 ## Coverage notes
 
