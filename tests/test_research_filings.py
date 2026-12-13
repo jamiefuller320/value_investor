@@ -20513,6 +20513,171 @@ def test_eng_20261213_01_fetch_rns_filing_body_rns_attachment_pdf(monkeypatch):
     assert headline is None
 
 
+def test_eng_20261213_03_resolve_ir_allowlist_canonical_photo_me_host():
+    """eng-20261213-03: photo-me.co.uk IR PDFs canonicalize to me-group.com (TLS mismatch)."""
+    from value_investor.research.filings import _resolve_ir_allowlist_canonical
+
+    legacy = (
+        "https://photo-me.co.uk/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    live = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    assert _resolve_ir_allowlist_canonical(legacy, "MEGP.L") == live
+    www_legacy = legacy.replace("://photo-me", "://www.photo-me")
+    assert _resolve_ir_allowlist_canonical(www_legacy, "MEGP.L") == live
+
+
+def test_eng_20261213_03_load_ir_allowlist_merges_hik_megp_presentation_decks():
+    """eng-20261213-03: builtin allowlist ships HIK/MEGP results-presentation PDFs for ingest IR."""
+    from value_investor.research.filings import fetch_filings_ir_allowlist
+
+    hik_fy = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    megp_h1 = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    hik_urls = {row["url"] for row in fetch_filings_ir_allowlist("HIK.L")}
+    megp_urls = {row["url"] for row in fetch_filings_ir_allowlist("MEGP.L")}
+    assert hik_fy in hik_urls
+    assert megp_h1 in megp_urls
+
+
+def test_eng_20261213_03_refetch_megp_photo_me_url_fetches_via_me_group(
+    tmp_path: Path, monkeypatch
+):
+    """eng-20261213-03: indexed photo-me.co.uk presentation rows migrate and fetch me-group.com."""
+    import hashlib
+
+    from value_investor.research.filings import refetch_ir_allowlist_filing_bodies
+
+    legacy = (
+        "https://photo-me.co.uk/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    live = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+
+    def _ir_id(url: str) -> str:
+        return f"ir_{hashlib.sha256(url.encode()).hexdigest()[:16]}"
+
+    filings_dir = tmp_path / "filings"
+    bodies_dir = filings_dir / "bodies"
+    bodies_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "filings": [
+                    {
+                        "id": _ir_id(legacy),
+                        "source": "ir_allowlist",
+                        "headline": "IR allowlist document — legacy photo-me presentation",
+                        "url": legacy,
+                        "period": "interim",
+                        "has_body": False,
+                        "priority": 125,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    fetched_urls: list[str] = []
+
+    def _fake_ir_fetch(row, **kwargs):
+        fetched_urls.append(str(row.get("url") or ""))
+        return (
+            "ME Group International plc Interim Results H1 2026\nCore Business Activity\n"
+            "Photo.ME Wash.ME segment tables\n"
+            "Core operating margin 12.0% 13.5% 11.0% 12.5%\n"
+            "Proposed interim dividend of 3.6 pence per share\n" + ("detail " * 400),
+            "pdf",
+        )
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.load_ir_url_allowlist",
+        lambda path=None: {"MEGP.L": [legacy]},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_ir_allowlist_body",
+        _fake_ir_fetch,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filings_investegate_company",
+        lambda **kwargs: [],
+    )
+    result = refetch_ir_allowlist_filing_bodies(
+        filings_dir,
+        "MEGP.L",
+        company_name="ME Group International plc",
+        max_bodies=2,
+    )
+    assert result["fetched"] >= 1
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    row = next(
+        f for f in saved["filings"] if f.get("source") == "ir_allowlist" and f.get("has_body")
+    )
+    assert row["url"] == live
+    assert live in fetched_urls
+
+
+def test_eng_20261213_03_refetch_ir_presentation_writes_segment_margin_metrics(
+    tmp_path: Path, monkeypatch
+):
+    """eng-20261213-03: HIK FY deck refetch extracts segment operating margin table metrics."""
+    from value_investor.research.filings import refetch_ir_presentation_sources
+
+    fy_url = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    sample_body = (
+        "Hikma Pharmaceuticals 2025 Full year results\n"
+        "Three high quality businesses\n"
+        "Injectables Branded Hikma Rx\n"
+        "Core operating margin 18.5% 17.2% 16.0% 15.1% 14.0% 13.2%\n"
+        "Cash flow, capex, and balance sheet\n"
+        "Dec 2024 Dec 2025 Operating cash flow 564 436\n" + ("detail " * 400)
+    )
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    sources_dir = tmp_path / "sources"
+    sources_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.load_ir_url_allowlist",
+        lambda path=None: {"HIK.L": [fy_url]},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url: sample_body if url == fy_url else None,
+    )
+    result = refetch_ir_presentation_sources(
+        filings_dir,
+        ticker="HIK.L",
+        company_name="Hikma Pharmaceuticals PLC",
+        sources_dir=sources_dir,
+        max_bodies=1,
+    )
+    assert result["fetched"] >= 1
+    summary = result["ir_presentation_metrics"]
+    assert summary["segment_split_count"] >= 1
+    saved = json.loads((sources_dir / "ir_presentation_metrics.json").read_text(encoding="utf-8"))
+    split_types = {row["split_type"] for row in saved["segment_revenue_splits"]}
+    assert "segment_operating_margin" in split_types
+
+
 def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Path):
     """eng-20261209-03: strong full-body memos rememo when overlay adjusted ≠ verdict."""
     from value_investor.research.filings import rememo_eligibility_from_research_meta
