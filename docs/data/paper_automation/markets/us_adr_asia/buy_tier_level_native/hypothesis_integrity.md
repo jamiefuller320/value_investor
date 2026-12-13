@@ -1,23 +1,24 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-10T07:55:15.061318+00:00
+Track: `buy_tier_level_native` · updated 2026-12-13T21:21:24.421544+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **0** / 2 (0% count, 0% NAV)
-- Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `maintain`
+- Losers: **1** / 2 (50% count, 49% NAV)
+- Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
+- Balancing hint: `hold_intact_review_selection`
 
 ## Holding reviews
 
-### SONY — intact / hold_tolerate (-4.7%)
+### SONY — intact / hold_tolerate (-6.9%)
+- price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 70%
 
-### WIT — weakening / watch_review (+11.9%)
+### WIT — weakening / watch_review (+8.4%)
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes

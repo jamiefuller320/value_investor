@@ -1,23 +1,26 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-10T07:55:36.232838+00:00
+Track: `buy_tier_level_native` · updated 2026-12-13T21:22:00.540246+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **0** / 2 (0% count, 0% NAV)
-- Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `maintain`
+- Losers: **1** / 2 (50% count, 49% NAV)
+- Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
+- Balancing hint: `hold_intact_review_selection`
+- Selection feedback:
+  - garp fails more often among losers (100% vs 0%)
 
 ## Holding reviews
 
-### GALP.LS — intact / hold_tolerate (-4.3%)
+### GALP.LS — intact / hold_tolerate (-9.5%)
+- price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 43%
+- conviction 45%
 
-### COR.LS — weakening / watch_review (-0.6%)
+### COR.LS — weakening / watch_review (-1.8%)
 - research verdict caution
 - still buy
 - cheapness family still passes

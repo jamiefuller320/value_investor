@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-11T14:17:57.872371+00:00",
-  "as_of": "2026-12-11T14:17:57.850240+00:00",
+  "updated_at": "2026-12-13T21:19:02.976704+00:00",
+  "as_of": "2026-12-13T21:19:02.958597+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -17,7 +17,7 @@
     "skip_underwater_urgency_when_intact": true
   },
   "holding_count": 3,
-  "underwater_count": 3,
+  "underwater_count": 2,
   "thesis_status_counts": {
     "intact": 2,
     "weakening": 1,
@@ -26,31 +26,32 @@
   },
   "portfolio_feedback": {
     "holding_count": 3,
-    "loser_count": 3,
-    "loser_share": 1.0,
-    "loser_nav_share": 1.0,
+    "loser_count": 2,
+    "loser_share": 0.6667,
+    "loser_nav_share": 0.6631,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": false,
-    "intact_loser_count": 2,
+    "intact_loser_count": 1,
     "weakening_loser_count": 1,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
-      "quality": 0.6667,
-      "dividend": 0.3333,
-      "garp": 0.3333,
+      "quality": 0.5,
+      "dividend": 0.5,
+      "garp": 0.5,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
       "cheapness": 0.0,
-      "quality": 0.0,
+      "quality": 1.0,
       "dividend": 0.0,
       "garp": 0.0,
       "risk": 0.0
     },
     "selection_feedback_flags": [
-      "quality fails more often among losers (67% vs 0%)"
+      "dividend fails more often among losers (50% vs 0%)",
+      "garp fails more often among losers (50% vs 0%)"
     ],
     "balancing_hint": "trim_weakening_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
@@ -63,11 +64,11 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.1024,
-      "mark": 94.2,
+      "unrealized_pct": -0.0623,
+      "mark": 98.4,
       "avg_cost": 104.9408,
       "signal": "strong_buy",
-      "timing_signal": "neutral",
+      "timing_signal": "accumulate",
       "conviction_score": 0.8292,
       "data_quality_score": 1.0,
       "passed_families": [
@@ -93,48 +94,6 @@
         "cheapness family still passes",
         "data_quality 1.00",
         "conviction 83%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "CARD.L",
-      "name": "Card Factory plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0693,
-      "mark": 77.0,
-      "avg_cost": 82.7313,
-      "signal": "strong_buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.6987,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [
-        "quality"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 70%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 70%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -178,6 +137,47 @@
         "research verdict caution",
         "conviction 21% below intact floor"
       ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "CARD.L",
+      "name": "Card Factory plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0427,
+      "mark": 79.2,
+      "avg_cost": 82.7313,
+      "signal": "strong_buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.6894,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "quality"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 69%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 69%"
+      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     }
   ],

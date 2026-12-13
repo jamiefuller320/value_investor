@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-11T14:18:08.099522+00:00",
-  "as_of": "2026-12-11T14:18:07.971262+00:00",
+  "updated_at": "2026-12-13T21:22:09.712938+00:00",
+  "as_of": "2026-12-13T21:22:09.593806+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -17,7 +17,7 @@
     "skip_underwater_urgency_when_intact": true
   },
   "holding_count": 5,
-  "underwater_count": 0,
+  "underwater_count": 1,
   "thesis_status_counts": {
     "intact": 4,
     "weakening": 1,
@@ -26,31 +26,31 @@
   },
   "portfolio_feedback": {
     "holding_count": 5,
-    "loser_count": 0,
-    "loser_share": 0.0,
-    "loser_nav_share": 0.0,
+    "loser_count": 1,
+    "loser_share": 0.2,
+    "loser_nav_share": 0.1847,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
-    "intact_loser_count": 0,
+    "intact_loser_count": 1,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
       "quality": 0.0,
       "dividend": 0.0,
-      "garp": 0.0,
+      "garp": 1.0,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
       "cheapness": 0.0,
-      "quality": 0.4,
-      "dividend": 0.4,
-      "garp": 0.8,
+      "quality": 0.5,
+      "dividend": 0.5,
+      "garp": 0.75,
       "risk": 0.0
     },
     "selection_feedback_flags": [],
-    "balancing_hint": "maintain",
+    "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
@@ -59,10 +59,10 @@
       "name": "Partners Group Holding AG",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
-      "underwater": false,
+      "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0269,
-      "mark": 618.0,
+      "unrealized_pct": -0.0788,
+      "mark": 585.0,
       "avg_cost": 635.0557,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -79,6 +79,7 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
+        "price drawdown alone does not invalidate value thesis",
         "still buy",
         "research accumulate",
         "cheapness family still passes",
@@ -96,14 +97,55 @@
       "broken_reasons": []
     },
     {
+      "ticker": "LOGN.SW",
+      "name": "Logitech International S.A.",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0287,
+      "mark": 81.52,
+      "avg_cost": 83.926,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.4201,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 42%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 42%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
       "ticker": "ALC.SW",
       "name": "Alcon Inc.",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0185,
-      "mark": 63.98,
+      "unrealized_pct": 0.0127,
+      "mark": 63.62,
       "avg_cost": 62.82,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -137,55 +179,14 @@
       "broken_reasons": []
     },
     {
-      "ticker": "LOGN.SW",
-      "name": "Logitech International S.A.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0261,
-      "mark": 86.12,
-      "avg_cost": 83.926,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.4141,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 41%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 41%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
       "ticker": "NOVN.SW",
       "name": "Novartis AG",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0889,
-      "mark": 133.64,
+      "unrealized_pct": 0.0718,
+      "mark": 131.54,
       "avg_cost": 122.7311,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -225,8 +226,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.1631,
-      "mark": 37.14,
+      "unrealized_pct": 0.1725,
+      "mark": 37.44,
       "avg_cost": 31.931,
       "signal": "strong_buy",
       "timing_signal": "neutral",

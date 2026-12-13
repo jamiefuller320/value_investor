@@ -1,6 +1,6 @@
 # Andritz AG (ANDR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-11T02:40:58.042950+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-13T21:02:50.632899+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: FY2025 filings back liquidity, margins and dividend cover, but revenue and net income fell versus 2024; screen FCF yield aligns with filing OCF yet diverges from FY capex (269.5 MEUR vs vendor 198 MEUR).
-RiskTags: cyclical, pension
+Confidence: 0.70
+Rationale: FY2025 filings show strong operating cash flow and FCF comfortably above cash dividends, but revenue and net income fell versus 2024 whilst the screen’s FCF-yield and ~12% earnings growth lean on Yahoo TTM, not filing FY trends.
+RiskTags: cyclical, pension, competitive

@@ -1,35 +1,36 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-11T15:18:02.509399+00:00
+Track: `buy_tier_level` · updated 2026-12-13T21:19:04.191669+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **0** / 8 (0% count, 0% NAV)
+- Losers: **2** / 8 (25% count, 24% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `maintain`
+- Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
 
-### OTEX.TO — weakening / watch_review (-4.9%)
+### OTEX.TO — weakening / watch_review (-9.1%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
 
-### TECK-B.TO — intact / hold_tolerate (-4.5%)
+### TECK-B.TO — intact / hold_tolerate (-8.7%)
+- price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 76%
+- conviction 78%
 
-### ABX.TO — intact / hold_tolerate (-0.6%)
+### ABX.TO — intact / hold_tolerate (-4.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 44%
+- conviction 45%
 
-### SAP.TO — weakening / watch_review (-0.1%)
+### SAP.TO — weakening / watch_review (-0.4%)
 - research verdict caution
 - still buy
 - cheapness family still passes
@@ -39,21 +40,21 @@ Track: `buy_tier_level` · updated 2026-12-11T15:18:02.509399+00:00
 - still buy
 - research accumulate
 
-### MG.TO — weakening / watch_review (+1.7%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### L.TO — intact / hold_tolerate (+2.1%)
+### L.TO — intact / hold_tolerate (+3.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
 
-### WSP.TO — intact / hold_tolerate (+8.9%)
+### MG.TO — weakening / watch_review (+4.5%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### WSP.TO — intact / hold_tolerate (+9.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 79%
+- conviction 77%

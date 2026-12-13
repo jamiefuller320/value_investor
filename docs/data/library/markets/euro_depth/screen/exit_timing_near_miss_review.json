@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "archive_near_miss",
-  "generated_at": "2026-12-10T07:48:54.257272+00:00",
+  "generated_at": "2026-12-13T21:13:54.233468+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -67,9 +67,9 @@
   },
   "readiness": {
     "ready_for_probability_analysis": true,
-    "hold_closed_count": 1826,
-    "swap_closed_count": 1826,
-    "hold_with_data_quality_count": 1826,
+    "hold_closed_count": 1851,
+    "swap_closed_count": 1851,
+    "hold_with_data_quality_count": 1851,
     "gaps": [],
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
@@ -78,13 +78,13 @@
       "count": 0
     },
     "closed": {
-      "count": 1826,
-      "recovered_to_breakeven": 1680,
+      "count": 1851,
+      "recovered_to_breakeven": 1690,
       "close_reasons": {
-        "recovered_max_window": 526,
-        "recovered_archive_end": 1154,
-        "underwater_max_window": 24,
-        "underwater_archive_end": 122
+        "recovered_max_window": 574,
+        "recovered_archive_end": 1116,
+        "underwater_max_window": 26,
+        "underwater_archive_end": 135
       }
     }
   },
@@ -93,35 +93,35 @@
       "count": 0
     },
     "closed": {
-      "count": 1826,
+      "count": 1851,
       "verdicts": {
-        "replacement_outperformed": 1105,
-        "exit_outperformed": 620,
-        "inconclusive": 101
+        "replacement_outperformed": 1139,
+        "exit_outperformed": 636,
+        "inconclusive": 76
       }
     }
   },
   "note": "Archive near-miss + held-book observe sim \u2014 priors only; pair with live learning_tracks_exit_timing.json for paper-track evidence. Wider gate: min_conviction=0.28, max_episodes_per_week=25.",
   "scope": "archive_near_miss",
-  "snapshot_count": 76,
+  "snapshot_count": 77,
   "episodes_opened": {
-    "hold_recovery": 1826,
-    "hold_recovery_near_miss": 1826,
+    "hold_recovery": 1851,
+    "hold_recovery_near_miss": 1851,
     "hold_recovery_held_book": 0,
-    "swap_rotation": 1826,
-    "swap_rotation_near_miss": 1826,
+    "swap_rotation": 1851,
+    "swap_rotation_near_miss": 1851,
     "swap_rotation_log_book": 0
   },
   "by_conviction_band": {
     "high_ge_0.45": {
-      "closed_count": 828,
-      "recovered_to_breakeven_count": 764,
-      "recovery_rate": 0.9227
+      "closed_count": 842,
+      "recovered_to_breakeven_count": 769,
+      "recovery_rate": 0.9133
     },
     "pre_buy_0.28_0.45": {
-      "closed_count": 998,
-      "recovered_to_breakeven_count": 916,
-      "recovery_rate": 0.9178
+      "closed_count": 1009,
+      "recovered_to_breakeven_count": 921,
+      "recovery_rate": 0.9128
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-11T15:18:04.033032+00:00",
+  "generated_at": "2026-12-13T21:19:32.415128+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,29 +55,29 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 48,
-    "swap_closed_count": 0,
-    "hold_with_data_quality_count": 77,
+    "hold_closed_count": 55,
+    "swap_closed_count": 1,
+    "hold_with_data_quality_count": 80,
     "gaps": [
-      "swap_rotation closed rotations=0 (target >=10)"
+      "swap_rotation closed rotations=1 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
-      "count": 30,
-      "recovered_to_breakeven": 22,
+      "count": 26,
+      "recovered_to_breakeven": 17,
       "close_reasons": {
-        "open": 30
+        "open": 26
       }
     },
     "closed": {
-      "count": 48,
-      "recovered_to_breakeven": 46,
+      "count": 55,
+      "recovered_to_breakeven": 51,
       "close_reasons": {
         "sold_while_recovered": 45,
-        "recovered_max_window": 1,
-        "underwater_max_window": 1,
+        "recovered_max_window": 6,
+        "underwater_max_window": 3,
         "sold_while_underwater": 1
       }
     }
@@ -90,16 +90,19 @@
       }
     },
     "closed": {
-      "count": 0
+      "count": 1,
+      "verdicts": {
+        "replacement_outperformed": 1
+      }
     }
   },
   "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
   "ingested_this_pass": {
-    "hold_episodes": 0,
+    "hold_episodes": 3,
     "swap_rotations": 1
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 7,
-    "swap_rotations": 1
+    "hold_episodes": 9,
+    "swap_rotations": 3
   }
 }
