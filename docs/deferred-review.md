@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-12T13:24:07+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-13T10:59:19+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -82,6 +82,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261203-02 | Spike lab 2026-12-03: the 1-session and plain 10% spike sales had a positive mean gain per trigger only in 2000-2006 (+1.2 to +6.2 pts), from a few large falls after a spike, while medians were negative everywhere. Selling into spikes behaved like rare crash insurance paid for by missed runners, not an edge; a forward look would only matter if a version review wants a crash hedge on held names. | strategy-book, spike-lab, tail-risk, us-rehearsal |
 | frag-20261206-01 | If `boundary_summary.pre_buy` (n=23) and `strong_buy_candidate` (n=10) names with `mean_weeks_on_boundary` ~10 precede bad 1w flip outcomes, monthly scan could test “slow boundary dwell” as a downgrade **warning** feature instead of post-flip penalties only. | hypothesis, trajectory, boundary |
 | frag-20261206-02 | **u5** shows positive `cumulative_exclusion_alpha` (+1.47%) while recommended **u2** is negative — speculative: optimize “cohort floor vs pool size” on the ladder objective rather than maximal exclude rate, and treat u2 selection rule as mis-specified for FTSE timing-wait cohort. | hypothesis, exclusion, u5 |
+| frag-20261213-01 | If most 1w “misses” are `signal_unchanged` rather than explicit flips, the portfolio may be over-penalizing stability—monthly scan: treat “no change” as its own calibration stratum vs forcing flip-sensitive metrics on 1539 events. | trajectory, hypothesis |
+| frag-20261213-02 | Positive historical alpha at **u5** with negative **u2** selection suggests the ladder optimizer may be trading off pool size vs tail quality—cluster whether **u5** lift is concentrated in avoid/timing-wait names or conviction tails before any rung storytelling. | exclusion, hypothesis |
 
 ---
 
