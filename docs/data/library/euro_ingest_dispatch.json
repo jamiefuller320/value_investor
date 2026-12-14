@@ -1,62 +1,68 @@
 {
-  "market_id": "dax",
+  "market_id": "euro_depth",
   "focus_market": "euro_depth",
   "mode": "exhausted",
-  "reason": "Ingest avenues exhausted — parked 6 leftover thin/IWB name(s) (BAS.DE, BNR.DE, DTE.DE, DTG.DE, HEN3.DE, MTX.DE); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
+  "reason": "Ingest avenues exhausted — parked 8 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, IFX.DE, UCB.BR, UNA.AS); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
   "ingest_parity_met": false,
   "ingest_exhausted": true,
   "ingest_sprint_complete": true,
   "parked_tickers": [
+    "ACKB.BR",
+    "APAM.AS",
     "BAS.DE",
-    "BNR.DE",
-    "DTE.DE",
-    "DTG.DE",
-    "HEN3.DE",
-    "MTX.DE"
+    "DQ7A.IR",
+    "ESSITY-B.ST",
+    "IFX.DE",
+    "UCB.BR",
+    "UNA.AS"
   ],
   "phase3_ready": false,
-  "current_phase": 1,
-  "next_phase": 1,
+  "current_phase": 3,
+  "next_phase": 3,
   "phase_blockers": [
-    "dax not in ladder.weekly_paper_shard_markets"
+    "need 8 closed exit-shadow episodes (have 1)"
   ],
   "filing_health": {
-    "snapshot_at": "2026-12-14T06:57:35.415642+00:00",
-    "market_id": "dax",
-    "buy_tier_count": 9,
+    "snapshot_at": "2026-12-14T06:36:57.298523+00:00",
+    "market_id": "euro_depth",
+    "buy_tier_count": 41,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
     "thin_body_buy_tier": 5,
     "indexed_without_body": 2,
     "bodies_min": 1,
-    "bodies_median": 2,
-    "bodies_max": 50,
+    "bodies_median": 5,
+    "bodies_max": 150,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
     "unmeasured_tickers": [],
     "zero_body_tickers": [],
     "thin_body_tickers": [
-      "DTE.DE",
-      "DTG.DE",
-      "MTX.DE",
-      "HEN3.DE",
-      "BAS.DE"
+      "ACKB.BR",
+      "APAM.AS",
+      "BAS.DE",
+      "UCB.BR",
+      "DQ7A.IR"
     ],
     "indexed_without_body_tickers": [
-      "BNR.DE"
+      "ESSITY-B.ST",
+      "UCB.BR"
     ],
     "indexed_without_body_by_ticker": {
-      "BNR.DE": 2
+      "ESSITY-B.ST": 1,
+      "UCB.BR": 1
     },
     "parked_tickers": [
+      "ACKB.BR",
+      "APAM.AS",
       "BAS.DE",
-      "BNR.DE",
-      "DTE.DE",
-      "DTG.DE",
-      "HEN3.DE",
-      "MTX.DE"
+      "DQ7A.IR",
+      "ESSITY-B.ST",
+      "IFX.DE",
+      "UCB.BR",
+      "UNA.AS"
     ],
-    "parked_count": 6,
+    "parked_count": 8,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
     "effective_indexed_without_body": 0,
@@ -66,9 +72,9 @@
   "filing_gaps": 0,
   "max_daily_successes": 8,
   "max_targets": 62,
-  "priority_slot_width": null,
-  "priority_slot_unfilled": null,
-  "priority_slot_ceiling": null,
+  "priority_slot_width": 0,
+  "priority_slot_unfilled": 0,
+  "priority_slot_ceiling": 24,
   "cron_morning": false,
   "cron_afternoon": false,
   "cron_midafternoon": false,
@@ -78,7 +84,7 @@
   "should_run_sprint_ingest": false,
   "should_run_maintenance_ingest": true,
   "should_run_ingest": false,
-  "evaluated_at": "2026-12-14T06:57:35.452712+00:00",
+  "evaluated_at": "2026-12-14T06:36:57.333878+00:00",
   "maintenance_markets": [
     "aex",
     "aim",
@@ -129,9 +135,97 @@
   ],
   "parallel_sprint_markets": [],
   "parallel_sprint_status": [],
-  "parallel_sprint_2_markets": [],
-  "parallel_sprint_2_status": [],
-  "sprint_markets": [],
+  "parallel_sprint_2_markets": [
+    "dax"
+  ],
+  "parallel_sprint_2_status": [
+    {
+      "market_id": "dax",
+      "focus_market": "euro_depth",
+      "mode": "sprint",
+      "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=5, indexed_without_body=2)",
+      "ingest_parity_met": false,
+      "ingest_exhausted": false,
+      "ingest_sprint_complete": false,
+      "parked_tickers": [
+        "BAS.DE",
+        "BNR.DE",
+        "DTE.DE",
+        "DTG.DE",
+        "HEN3.DE"
+      ],
+      "phase3_ready": false,
+      "current_phase": 1,
+      "next_phase": 1,
+      "phase_blockers": [
+        "dax not in ladder.weekly_paper_shard_markets"
+      ],
+      "filing_health": {
+        "snapshot_at": "2026-12-14T06:37:22.713297+00:00",
+        "market_id": "dax",
+        "buy_tier_count": 9,
+        "unmeasured_buy_tier": 0,
+        "zero_body_buy_tier": 0,
+        "thin_body_buy_tier": 5,
+        "indexed_without_body": 2,
+        "bodies_min": 1,
+        "bodies_median": 2,
+        "bodies_max": 50,
+        "coverage_scope": "canonical_plus_shards",
+        "ftse_equivalent": false,
+        "unmeasured_tickers": [],
+        "zero_body_tickers": [],
+        "thin_body_tickers": [
+          "DTE.DE",
+          "DTG.DE",
+          "MTX.DE",
+          "HEN3.DE",
+          "BAS.DE"
+        ],
+        "indexed_without_body_tickers": [
+          "BNR.DE"
+        ],
+        "indexed_without_body_by_ticker": {
+          "BNR.DE": 2
+        },
+        "parked_tickers": [
+          "BAS.DE",
+          "BNR.DE",
+          "DTE.DE",
+          "DTG.DE",
+          "HEN3.DE"
+        ],
+        "parked_count": 5,
+        "effective_thin_body_buy_tier": 1,
+        "effective_thin_body_tickers": [
+          "MTX.DE"
+        ],
+        "effective_indexed_without_body": 0,
+        "effective_indexed_without_body_tickers": [],
+        "ingest_exhausted": false
+      },
+      "filing_gaps": 0,
+      "max_daily_successes": 4,
+      "max_targets": 24,
+      "priority_slot_width": null,
+      "priority_slot_unfilled": null,
+      "priority_slot_ceiling": null,
+      "cron_morning": true,
+      "cron_afternoon": true,
+      "cron_midafternoon": true,
+      "cron_evening": true,
+      "cron_ladder_weekday": true,
+      "cron_maintenance": false,
+      "should_run_sprint_ingest": true,
+      "should_run_maintenance_ingest": false,
+      "should_run_ingest": true,
+      "evaluated_at": "2026-12-14T06:37:22.737833+00:00",
+      "should_run_parallel_ingest": true
+    }
+  ],
+  "sprint_markets": [
+    "dax"
+  ],
   "market_queue": [
     "sp500",
     "asx200",
@@ -184,6 +278,8 @@
     }
   },
   "scheduler_stream_1_markets": [],
-  "scheduler_stream_2_markets": [],
+  "scheduler_stream_2_markets": [
+    "dax"
+  ],
   "should_run_library_maintenance": true
 }

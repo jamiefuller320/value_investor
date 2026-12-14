@@ -1,13 +1,13 @@
 # Alphabet Inc. (GOOGL) — Research memo
 
-_Version 1 · Updated 2026-12-13T20:57:37.518983+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-14T06:48:45.348808+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: SEC FY2025 OCF–capex (~$73bn) and >7× dividend cover support quality; near-term TTM FCF is negative and Yahoo statutory earnings growth is −26%, so cash/dividend overlays behind adjusted Hold remain—raw Buy only partly confirmed.
-RiskTags: regulatory, litigation, competitive, leverage
+Confidence: 0.72
+Rationale: FY25 SEC filing OCF−capex FCF of USD 73bn and ~7.3× dividend cover support the buy, but Yahoo TTM FCF ~USD 20bn after surging capex weakens near-term FCF-yield alignment.
+RiskTags: regulatory, competitive, litigation
