@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-14T05:12:43.940219+00:00",
+  "run_at": "2026-12-14T06:56:32.921245+00:00",
   "market_id": "dax",
   "targets": [
     "MTX.DE"
@@ -87,7 +87,7 @@
   "runtime_cutoff": false,
   "partial": false,
   "health_before": {
-    "snapshot_at": "2026-12-14T05:12:02.659748+00:00",
+    "snapshot_at": "2026-12-14T06:53:12.759303+00:00",
     "market_id": "dax",
     "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
@@ -131,7 +131,7 @@
     "ingest_exhausted": false
   },
   "health_after": {
-    "snapshot_at": "2026-12-14T05:12:36.105395+00:00",
+    "snapshot_at": "2026-12-14T06:53:39.050308+00:00",
     "market_id": "dax",
     "buy_tier_count": 9,
     "unmeasured_buy_tier": 0,
@@ -163,16 +163,15 @@
       "BNR.DE",
       "DTE.DE",
       "DTG.DE",
-      "HEN3.DE"
-    ],
-    "parked_count": 5,
-    "effective_thin_body_buy_tier": 1,
-    "effective_thin_body_tickers": [
+      "HEN3.DE",
       "MTX.DE"
     ],
+    "parked_count": 6,
+    "effective_thin_body_buy_tier": 0,
+    "effective_thin_body_tickers": [],
     "effective_indexed_without_body": 0,
     "effective_indexed_without_body_tickers": [],
-    "ingest_exhausted": false
+    "ingest_exhausted": true
   },
   "stalled": false,
   "micro_compiled": false,
@@ -181,12 +180,61 @@
   "gap_closure_compiled": false,
   "gap_closure_compile": {},
   "discovery_scan": null,
-  "maintenance_mode": true,
+  "maintenance_mode": false,
   "parity_handoff": null,
-  "parallel_sprint_handoff": null,
+  "parallel_sprint_handoff": {
+    "advanced": true,
+    "parallel_stream": 2,
+    "from_market": "dax",
+    "to_market": null,
+    "stream_markets_after": [],
+    "parity_event": {
+      "recorded": false,
+      "reason": "ingest_exhausted_leftover_gaps",
+      "market_id": "dax",
+      "ingest_exhausted": true,
+      "exhausted_maintenance_recorded": true,
+      "parked_tickers": [
+        "BAS.DE",
+        "BNR.DE",
+        "DTE.DE",
+        "DTG.DE",
+        "HEN3.DE",
+        "MTX.DE"
+      ],
+      "learning_admitted_changed": false,
+      "learning_admitted": true
+    },
+    "screen_refresh": null,
+    "at": "2026-12-14T06:54:09.182671+00:00",
+    "ingest_parity_recorded": false,
+    "gap_market_id": "dax",
+    "window_days": 2,
+    "gaps_before": {
+      "unmeasured": 1,
+      "zero_body": 0,
+      "thin": 4,
+      "indexed_without_body": 2,
+      "filing_gaps": 1
+    },
+    "gaps_after": {
+      "unmeasured": 0,
+      "zero_body": 0,
+      "thin": 5,
+      "indexed_without_body": 2,
+      "filing_gaps": 0
+    },
+    "gap_delta": {
+      "unmeasured": -1,
+      "zero_body": 0,
+      "thin": 1,
+      "indexed_without_body": 0,
+      "filing_gaps": -1
+    }
+  },
   "critical_path": {
     "market_id": "dax",
-    "assessed_at": "2026-12-14T05:12:03.274294+00:00",
+    "assessed_at": "2026-12-14T06:53:13.531284+00:00",
     "unmeasured": [],
     "zero_body": [],
     "indexed_without_body": [
@@ -224,9 +272,9 @@
       "thin_need_bodies": 0
     }
   },
-  "used_seconds": 32.31632255300019,
-  "budget_seconds": 5052.4157128334045,
-  "leftover_seconds": 5020.099390280404,
+  "used_seconds": 24.751787320000005,
+  "budget_seconds": 4119.983613729477,
+  "leftover_seconds": 4095.231826409477,
   "blocker_ticker": null,
   "per_ticker_max_seconds": null,
   "pin_tickers": [
@@ -236,9 +284,9 @@
   "exhaustion": {
     "schema_version": 1,
     "market_id": "dax",
-    "updated_at": "2026-12-14T05:12:36.132196+00:00",
-    "exhausted": false,
-    "complete_zero_improve_runs": 1,
+    "updated_at": "2026-12-14T06:53:39.085399+00:00",
+    "exhausted": true,
+    "complete_zero_improve_runs": 2,
     "min_zero_runs": 3,
     "parked": [
       {
@@ -300,6 +348,18 @@
         "indexed_without_body": 2,
         "thin": false,
         "source_surface": "euro_filings+ir_allowlist_direct"
+      },
+      {
+        "ticker": "MTX.DE",
+        "reason": "awaiting_periodic_report",
+        "revisit_when": "Next statutory annual or interim report is issued and indexed",
+        "parked_at": "2026-12-14T06:53:39.085399+00:00",
+        "park_via": "straggler_soft_park",
+        "filings_total": 2,
+        "filings_with_body": 2,
+        "indexed_without_body": 0,
+        "thin": true,
+        "source_surface": "euro_filings+ir_allowlist_direct"
       }
     ],
     "note": "Leftover thin / indexed-without-body names parked after complete 0-improve sprints, or via straggler soft-park when a few leftovers starve the market-wide streak while peers still improve. Unmeasured and zero-body names are never parked.",
@@ -314,22 +374,46 @@
       "HEN3.DE",
       "MTX.DE"
     ],
-    "unparked_leftover": [
-      "MTX.DE"
-    ],
+    "unparked_leftover": [],
     "surface_released": [],
     "path": "docs/data/library/markets/dax/ingest_exhaustion.json"
   },
   "exhausted_maintenance": {
-    "skipped": true,
-    "reason": "not_exhausted",
-    "market_id": "dax"
+    "recorded": true,
+    "first_time": false,
+    "market_id": "dax",
+    "ingest_exhausted_markets": [
+      "aex",
+      "aim",
+      "asx200",
+      "atx",
+      "bel20",
+      "cac40",
+      "dax",
+      "euro_depth",
+      "euro_stoxx50",
+      "ftse_mib",
+      "ftse_smallcap",
+      "hang_seng",
+      "ibex35",
+      "iseq20",
+      "nasdaq100",
+      "omxs30",
+      "psi20",
+      "smi",
+      "sp500",
+      "sti",
+      "tsx60",
+      "us_adr_asia"
+    ],
+    "learning_admitted": true,
+    "learning_admitted_changed": false
   },
   "parked_hunter_compile": {
     "compiled_count": 0,
     "reason": "no parked leftover tickers remaining for hunter",
     "tried_count": 78,
-    "candidate_count": 65,
+    "candidate_count": 66,
     "skipped_resolved_tickers": [
       "ACKB.BR",
       "APAM.AS",
