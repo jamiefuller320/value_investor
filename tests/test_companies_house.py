@@ -274,8 +274,24 @@ def test_resolve_company_number_none_marker_skips_search(monkeypatch, tmp_path):
 def test_committed_map_corrections_hold():
     mapping = load_company_number_map(Path("docs/data/companies_house_numbers.json"))
     assert mapping["SN.L"] == "00324357"
+    assert mapping["ABF.L"] == "00293262"
     assert mapping["KGF.L"] == "01664812"
+    assert mapping["N91.L"] == "12245293"
+    assert mapping["BGEO.L"] == "10917019"
     assert mapping["RHIM.L"] == "none"
+    for ticker in (
+        "BME.L",
+        "CAPD.L",
+        "POLN.L",
+        "GCP.L",
+        "PTEC.L",
+        "PPH.L",
+        "ATYM.L",
+        "LRE.L",
+        "GFTU.L",
+        "NEW.L",
+    ):
+        assert mapping[ticker] == "none"
 
 
 def test_resolve_company_number_enquest_from_repo_map(monkeypatch):
