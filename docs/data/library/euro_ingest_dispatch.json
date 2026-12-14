@@ -1,90 +1,72 @@
 {
-  "market_id": "euro_depth",
+  "market_id": "nasdaq100",
   "focus_market": "euro_depth",
-  "mode": "exhausted",
-  "reason": "Ingest avenues exhausted — parked 8 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, IFX.DE, UCB.BR, UNA.AS); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
+  "mode": "sprint",
+  "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=0, indexed_without_body=9)",
   "ingest_parity_met": false,
-  "ingest_exhausted": true,
-  "ingest_sprint_complete": true,
+  "ingest_exhausted": false,
+  "ingest_sprint_complete": false,
   "parked_tickers": [
-    "ACKB.BR",
-    "APAM.AS",
-    "BAS.DE",
-    "DQ7A.IR",
-    "ESSITY-B.ST",
-    "IFX.DE",
-    "UCB.BR",
-    "UNA.AS"
+    "PDD"
   ],
   "phase3_ready": false,
-  "current_phase": 3,
-  "next_phase": 3,
+  "current_phase": 1,
+  "next_phase": 1,
   "phase_blockers": [
-    "need 8 closed exit-shadow episodes (have 1)"
+    "nasdaq100 not in ladder.weekly_paper_shard_markets"
   ],
   "filing_health": {
-    "snapshot_at": "2026-12-14T09:28:44.775772+00:00",
-    "market_id": "euro_depth",
-    "buy_tier_count": 41,
+    "snapshot_at": "2026-12-14T09:31:03.407497+00:00",
+    "market_id": "nasdaq100",
+    "buy_tier_count": 43,
     "unmeasured_buy_tier": 0,
     "zero_body_buy_tier": 0,
-    "thin_body_buy_tier": 5,
-    "indexed_without_body": 2,
-    "bodies_min": 1,
-    "bodies_median": 5,
-    "bodies_max": 150,
+    "thin_body_buy_tier": 0,
+    "indexed_without_body": 9,
+    "bodies_min": 17,
+    "bodies_median": 22,
+    "bodies_max": 106,
     "coverage_scope": "canonical_plus_shards",
     "ftse_equivalent": false,
     "unmeasured_tickers": [],
     "zero_body_tickers": [],
-    "thin_body_tickers": [
-      "ACKB.BR",
-      "APAM.AS",
-      "BAS.DE",
-      "UCB.BR",
-      "DQ7A.IR"
-    ],
+    "thin_body_tickers": [],
     "indexed_without_body_tickers": [
-      "ESSITY-B.ST",
-      "UCB.BR"
+      "PDD",
+      "TRI"
     ],
     "indexed_without_body_by_ticker": {
-      "ESSITY-B.ST": 1,
-      "UCB.BR": 1
+      "PDD": 1,
+      "TRI": 8
     },
     "parked_tickers": [
-      "ACKB.BR",
-      "APAM.AS",
-      "BAS.DE",
-      "DQ7A.IR",
-      "ESSITY-B.ST",
-      "IFX.DE",
-      "UCB.BR",
-      "UNA.AS"
+      "PDD"
     ],
-    "parked_count": 8,
+    "parked_count": 1,
     "effective_thin_body_buy_tier": 0,
     "effective_thin_body_tickers": [],
-    "effective_indexed_without_body": 0,
-    "effective_indexed_without_body_tickers": [],
-    "ingest_exhausted": true
+    "effective_indexed_without_body": 8,
+    "effective_indexed_without_body_tickers": [
+      "TRI"
+    ],
+    "ingest_exhausted": false
   },
   "filing_gaps": 0,
-  "max_daily_successes": 8,
-  "max_targets": 62,
-  "priority_slot_width": 0,
-  "priority_slot_unfilled": 0,
-  "priority_slot_ceiling": 24,
-  "cron_morning": false,
-  "cron_afternoon": false,
-  "cron_midafternoon": false,
-  "cron_evening": false,
+  "max_daily_successes": 4,
+  "max_targets": 24,
+  "priority_slot_width": null,
+  "priority_slot_unfilled": null,
+  "priority_slot_ceiling": null,
+  "cron_morning": true,
+  "cron_afternoon": true,
+  "cron_midafternoon": true,
+  "cron_evening": true,
   "cron_ladder_weekday": true,
   "cron_maintenance": true,
-  "should_run_sprint_ingest": false,
-  "should_run_maintenance_ingest": true,
-  "should_run_ingest": false,
-  "evaluated_at": "2026-12-14T09:28:44.816351+00:00",
+  "should_run_sprint_ingest": true,
+  "should_run_maintenance_ingest": false,
+  "should_run_ingest": true,
+  "evaluated_at": "2026-12-14T09:31:03.409459+00:00",
   "maintenance_markets": [
     "aex",
     "aim",
@@ -133,8 +115,82 @@
     "tsx60",
     "us_adr_asia"
   ],
-  "parallel_sprint_markets": [],
-  "parallel_sprint_status": [],
+  "parallel_sprint_markets": [
+    "nasdaq100"
+  ],
+  "parallel_sprint_status": [
+    {
+      "market_id": "nasdaq100",
+      "focus_market": "euro_depth",
+      "mode": "sprint",
+      "reason": "Ingest sprint: FTSE-standard depth gaps (unmeasured=0, zero_body=0, thin=0, indexed_without_body=9)",
+      "ingest_parity_met": false,
+      "ingest_exhausted": false,
+      "ingest_sprint_complete": false,
+      "parked_tickers": [
+        "PDD"
+      ],
+      "phase3_ready": false,
+      "current_phase": 1,
+      "next_phase": 1,
+      "phase_blockers": [
+        "nasdaq100 not in ladder.weekly_paper_shard_markets"
+      ],
+      "filing_health": {
+        "snapshot_at": "2026-12-14T09:31:43.872177+00:00",
+        "market_id": "nasdaq100",
+        "buy_tier_count": 43,
+        "unmeasured_buy_tier": 0,
+        "zero_body_buy_tier": 0,
+        "thin_body_buy_tier": 0,
+        "indexed_without_body": 9,
+        "bodies_min": 17,
+        "bodies_median": 22,
+        "bodies_max": 106,
+        "coverage_scope": "canonical_plus_shards",
+        "ftse_equivalent": false,
+        "unmeasured_tickers": [],
+        "zero_body_tickers": [],
+        "thin_body_tickers": [],
+        "indexed_without_body_tickers": [
+          "PDD",
+          "TRI"
+        ],
+        "indexed_without_body_by_ticker": {
+          "PDD": 1,
+          "TRI": 8
+        },
+        "parked_tickers": [
+          "PDD"
+        ],
+        "parked_count": 1,
+        "effective_thin_body_buy_tier": 0,
+        "effective_thin_body_tickers": [],
+        "effective_indexed_without_body": 8,
+        "effective_indexed_without_body_tickers": [
+          "TRI"
+        ],
+        "ingest_exhausted": false
+      },
+      "filing_gaps": 0,
+      "max_daily_successes": 4,
+      "max_targets": 24,
+      "priority_slot_width": null,
+      "priority_slot_unfilled": null,
+      "priority_slot_ceiling": null,
+      "cron_morning": true,
+      "cron_afternoon": true,
+      "cron_midafternoon": true,
+      "cron_evening": true,
+      "cron_ladder_weekday": true,
+      "cron_maintenance": false,
+      "should_run_sprint_ingest": true,
+      "should_run_maintenance_ingest": false,
+      "should_run_ingest": true,
+      "evaluated_at": "2026-12-14T09:31:43.874006+00:00",
+      "should_run_parallel_ingest": true
+    }
+  ],
   "parallel_sprint_2_markets": [
     "aim"
   ],
@@ -155,7 +211,7 @@
         "no benchmark configured for aim"
       ],
       "filing_health": {
-        "snapshot_at": "2026-12-14T09:29:16.911662+00:00",
+        "snapshot_at": "2026-12-14T09:31:46.301292+00:00",
         "market_id": "aim",
         "buy_tier_count": 18,
         "unmeasured_buy_tier": 0,
@@ -201,11 +257,12 @@
       "should_run_sprint_ingest": true,
       "should_run_maintenance_ingest": false,
       "should_run_ingest": true,
-      "evaluated_at": "2026-12-14T09:29:16.912432+00:00",
+      "evaluated_at": "2026-12-14T09:31:46.302181+00:00",
       "should_run_parallel_ingest": true
     }
   ],
   "sprint_markets": [
+    "nasdaq100",
     "aim"
   ],
   "market_queue": [
@@ -235,13 +292,13 @@
   "ingest_cascade": {
     "enabled": true,
     "head_market": "euro_depth",
-    "head_at_parity": true,
-    "head_needs_fat_slot": false,
+    "head_at_parity": false,
+    "head_needs_fat_slot": true,
     "hour_utc": 9,
     "skip_stream_2_now": false,
-    "stream_1_mode": "full",
-    "stream_2_mode": "full",
-    "reason": "Head euro_depth is at ingest parity — spare streams return to full caps (priority slot may shift on the next focus advance).",
+    "stream_1_mode": "spare",
+    "stream_2_mode": "spare",
+    "reason": "Head euro_depth still has filing gaps; spare width is each strand's unfilled names capped by host budget left and time left.",
     "config": {
       "enabled": true,
       "stream_1_target_fraction": 0.5,
@@ -259,7 +316,9 @@
       "scheduler_enabled": true
     }
   },
-  "scheduler_stream_1_markets": [],
+  "scheduler_stream_1_markets": [
+    "nasdaq100"
+  ],
   "scheduler_stream_2_markets": [
     "aim"
   ],
