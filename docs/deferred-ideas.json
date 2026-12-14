@@ -18830,9 +18830,11 @@
         "companies-house",
         "data-quality"
       ],
-      "status": "open",
+      "status": "done",
       "source": "https://github.com/jamiefuller320/value_investor/pull/1574",
-      "added_at": "2026-12-11T21:26:08+00:00"
+      "added_at": "2026-12-11T21:26:08+00:00",
+      "updated_at": "2026-12-14T00:33:24+00:00",
+      "status_note": "Numbers restored for ABF.L, ATYM.L, BGEO.L, BME.L, CAPD.L, GCP.L, GFTU.L, LRE.L, N91.L, NEW.L, POLN.L, PPH.L and PTEC.L from the PR 1567 correction (dacb8358). SN.L, KGF.L and RHIM.L were already correct on main. Newer filing rows were left in place."
     },
     {
       "id": "N294",
@@ -18952,6 +18954,22 @@
       "status": "open",
       "source": "L748 build 2026-12-12",
       "added_at": "2026-12-12T13:24:07+00:00"
+    },
+    {
+      "id": "N296",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Stop dashboard commits reverting corrected Companies House numbers",
+      "summary": "Email-report owns all of docs/data and commits with [skip ci]. A job that loaded companies_house_numbers.json before PR 1567 saved the old bindings back over the correction, because the file uses updated_at rather than generated_at and the overlay freshness check does not keep origin's numbers. The same path can revert the N293 restore.",
+      "revisit_when": "The next chore: update dashboard data commit that changes docs/data/companies_house_numbers.json, or before the following email-report run after the N293 restore merges",
+      "tags": [
+        "companies-house",
+        "dashboard",
+        "data-quality"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-66de5207-e212-5d67-a108-9ac3f358547f",
+      "added_at": "2026-12-14T00:33:24+00:00"
     },
     {
       "id": "L752",
