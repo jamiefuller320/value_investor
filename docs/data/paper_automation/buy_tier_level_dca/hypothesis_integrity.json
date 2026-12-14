@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level_dca",
-  "updated_at": "2026-12-11T08:31:08.176314+00:00",
-  "as_of": "2026-12-11T08:30:55.869969+00:00",
+  "updated_at": "2026-12-14T08:31:39.780970+00:00",
+  "as_of": "2026-12-14T08:31:22.196865+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -20,15 +20,15 @@
   "underwater_count": 19,
   "thesis_status_counts": {
     "intact": 38,
-    "weakening": 37,
-    "broken": 0,
+    "weakening": 36,
+    "broken": 1,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
     "holding_count": 75,
     "loser_count": 19,
     "loser_share": 0.2533,
-    "loser_nav_share": 0.2403,
+    "loser_nav_share": 0.2392,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
@@ -39,11 +39,11 @@
       "cheapness": 0.0,
       "quality": 0.2105,
       "dividend": 0.3684,
-      "garp": 0.6316,
+      "garp": 0.6842,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.0,
+      "cheapness": 0.0179,
       "quality": 0.2679,
       "dividend": 0.4464,
       "garp": 0.7857,
@@ -55,18 +55,57 @@
   },
   "holdings": [
     {
+      "ticker": "DSCV.L",
+      "name": "discoverIE Group plc",
+      "thesis_status": "broken",
+      "recommended_action": "exit_candidate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0516,
+      "mark": 774.0,
+      "avg_cost": 736.0,
+      "signal": "hold",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.175,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "cheapness",
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "neutral",
+      "reasons": [
+        "cheapness lost and not in buy tier"
+      ],
+      "intact_reasons": [
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "left buy tier (hold)",
+        "research verdict neutral",
+        "conviction 18% below intact floor"
+      ],
+      "broken_reasons": [
+        "cheapness lost and not in buy tier"
+      ]
+    },
+    {
       "ticker": "AEP.L",
       "name": "AEP Plantations Plc",
       "thesis_status": "intact",
       "recommended_action": "watch_review",
       "underwater": true,
       "deep_underwater": true,
-      "unrealized_pct": -0.2301,
-      "mark": 144.2,
+      "unrealized_pct": -0.2215,
+      "mark": 145.8,
       "avg_cost": 187.2931,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.89,
+      "conviction_score": 0.8948,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -78,7 +117,7 @@
       "failed_families": [],
       "research_verdict": "accumulate",
       "reasons": [
-        "deep drawdown (-23.0%) \u2014 re-check facts; thesis still intact",
+        "deep drawdown (-22.2%) \u2014 re-check facts; thesis still intact",
         "price drawdown alone does not invalidate value thesis",
         "still strong_buy",
         "research accumulate",
@@ -96,96 +135,14 @@
       "broken_reasons": []
     },
     {
-      "ticker": "JSG.L",
-      "name": "Johnson Service Group PLC",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": true,
-      "deep_underwater": true,
-      "unrealized_pct": -0.1784,
-      "mark": 116.7,
-      "avg_cost": 142.0421,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2487,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "caution",
-      "reasons": [
-        "research verdict caution",
-        "conviction 25% below intact floor",
-        "still strong_buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "research verdict caution",
-        "conviction 25% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "FOUR.L",
-      "name": "4imprint Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.1434,
-      "mark": 3884.0,
-      "avg_cost": 4534.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.239,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "neutral",
-      "reasons": [
-        "research verdict neutral",
-        "conviction 24% below intact floor",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "research verdict neutral",
-        "conviction 24% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
       "ticker": "HOC.L",
       "name": "Hochschild Mining plc",
       "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "recommended_action": "watch_review",
       "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.1351,
-      "mark": 437.1,
+      "deep_underwater": true,
+      "unrealized_pct": -0.1626,
+      "mark": 423.2,
       "avg_cost": 505.3609,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -202,12 +159,12 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
+        "deep drawdown (-16.3%) \u2014 re-check facts; thesis still intact",
         "price drawdown alone does not invalidate value thesis",
         "still buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 55%"
+        "data_quality 1.00"
       ],
       "intact_reasons": [
         "still buy",
@@ -220,14 +177,55 @@
       "broken_reasons": []
     },
     {
+      "ticker": "VTY.L",
+      "name": "Vistry Group PLC",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.1418,
+      "mark": 55.85,
+      "avg_cost": 65.076,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2295,
+      "data_quality_score": 0.95,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "caution",
+      "reasons": [
+        "research verdict caution",
+        "conviction 23% below intact floor",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 0.95"
+      ],
+      "weaken_reasons": [
+        "research verdict caution",
+        "conviction 23% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
       "ticker": "PAF.L",
       "name": "Pan African Resources PLC",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.1288,
-      "mark": 99.65,
+      "unrealized_pct": -0.1414,
+      "mark": 98.2,
       "avg_cost": 114.3785,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
@@ -261,18 +259,143 @@
       "broken_reasons": []
     },
     {
+      "ticker": "JSG.L",
+      "name": "Johnson Service Group PLC",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.1319,
+      "mark": 123.3,
+      "avg_cost": 142.0421,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2944,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "caution",
+      "reasons": [
+        "research verdict caution",
+        "conviction 29% below intact floor",
+        "still strong_buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "research verdict caution",
+        "conviction 29% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "FRES.L",
+      "name": "Fresnillo plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.1179,
+      "mark": 2348.9431,
+      "avg_cost": 2662.8842,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5429,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 54%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 54%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "RIO.L",
+      "name": "Rio Tinto Group",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.1101,
+      "mark": 6049.0,
+      "avg_cost": 6797.3508,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.6558,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 66%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 66%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
       "ticker": "VLX.L",
       "name": "Volex plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.1281,
-      "mark": 486.5,
+      "unrealized_pct": -0.1048,
+      "mark": 499.5,
       "avg_cost": 558.0,
-      "signal": "buy",
+      "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.2237,
+      "conviction_score": 0.2445,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -285,18 +408,59 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 22% below intact floor",
-        "still buy",
+        "conviction 24% below intact floor",
+        "still strong_buy",
         "research accumulate"
       ],
       "intact_reasons": [
-        "still buy",
+        "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "conviction 22% below intact floor"
+        "conviction 24% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "FOUR.L",
+      "name": "4imprint Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.1015,
+      "mark": 4074.0,
+      "avg_cost": 4534.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.255,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "neutral",
+      "reasons": [
+        "research verdict neutral",
+        "conviction 25% below intact floor",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "research verdict neutral",
+        "conviction 25% below intact floor"
       ],
       "broken_reasons": []
     },
@@ -307,12 +471,12 @@
       "recommended_action": "watch_review",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.1251,
-      "mark": 2876.0,
+      "unrealized_pct": -0.1002,
+      "mark": 2958.0,
       "avg_cost": 3287.4109,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.2475,
+      "conviction_score": 0.2465,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -348,12 +512,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.1107,
-      "mark": 69.22,
+      "unrealized_pct": -0.097,
+      "mark": 70.284,
       "avg_cost": 77.8366,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3946,
+      "conviction_score": 0.4553,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -371,223 +535,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 39%"
+        "conviction 46%"
       ],
       "intact_reasons": [
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 39%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "RIO.L",
-      "name": "Rio Tinto Group",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.1086,
-      "mark": 6059.0,
-      "avg_cost": 6797.3508,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.6558,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 66%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 66%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "FRES.L",
-      "name": "Fresnillo plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.1062,
-      "mark": 2380.0,
-      "avg_cost": 2662.8842,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5429,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 54%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 54%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "VTY.L",
-      "name": "Vistry Group PLC",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0934,
-      "mark": 59.0,
-      "avg_cost": 65.076,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2328,
-      "data_quality_score": 0.95,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "caution",
-      "reasons": [
-        "research verdict caution",
-        "conviction 23% below intact floor",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 0.95"
-      ],
-      "weaken_reasons": [
-        "research verdict caution",
-        "conviction 23% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "NWG.L",
-      "name": "NatWest Group plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0852,
-      "mark": 575.6,
-      "avg_cost": 629.1913,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.4005,
-      "data_quality_score": 0.75,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.75",
-        "conviction 40%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.75",
-        "conviction 40%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "KLR.L",
-      "name": "Keller Group plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0837,
-      "mark": 2859.8889,
-      "avg_cost": 3121.1815,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5204,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 52%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 52%"
+        "conviction 46%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -599,8 +554,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0823,
-      "mark": 769.5,
+      "unrealized_pct": -0.0888,
+      "mark": 764.0,
       "avg_cost": 838.5,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -635,18 +590,60 @@
       "broken_reasons": []
     },
     {
+      "ticker": "KLR.L",
+      "name": "Keller Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.083,
+      "mark": 2862.0,
+      "avg_cost": 3121.1815,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.4473,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 45%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 45%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
       "ticker": "MEGP.L",
       "name": "ME Group International plc",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0785,
-      "mark": 103.8,
+      "unrealized_pct": -0.0767,
+      "mark": 104.0,
       "avg_cost": 112.6403,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.4271,
+      "conviction_score": 0.4261,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -677,19 +674,19 @@
       "broken_reasons": []
     },
     {
-      "ticker": "GEN.L",
-      "name": "Genuit Group plc",
+      "ticker": "NWG.L",
+      "name": "NatWest Group plc",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0769,
-      "mark": 245.8,
-      "avg_cost": 266.2798,
-      "signal": "strong_buy",
+      "unrealized_pct": -0.0696,
+      "mark": 585.4,
+      "avg_cost": 629.1913,
+      "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.5479,
-      "data_quality_score": 1.0,
+      "conviction_score": 0.4014,
+      "data_quality_score": 0.75,
       "passed_families": [
         "cheapness",
         "dividend",
@@ -702,101 +699,18 @@
       "research_verdict": "accumulate",
       "reasons": [
         "price drawdown alone does not invalidate value thesis",
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 55%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 55%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "N91.L",
-      "name": "Ninety One Group",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0721,
-      "mark": 154.5,
-      "avg_cost": 166.5,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.7299,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 73%"
+        "data_quality 0.75",
+        "conviction 40%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 73%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ABDN.L",
-      "name": "Aberdeen Group Plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0613,
-      "mark": 225.8,
-      "avg_cost": 240.544,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5622,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 56%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 56%"
+        "data_quality 0.75",
+        "conviction 40%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -808,8 +722,8 @@
       "recommended_action": "watch_review",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0538,
-      "mark": 249.9982,
+      "unrealized_pct": -0.0651,
+      "mark": 247.0,
       "avg_cost": 264.2,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -842,14 +756,220 @@
       "broken_reasons": []
     },
     {
+      "ticker": "N91.L",
+      "name": "Ninety One Group",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0607,
+      "mark": 156.4,
+      "avg_cost": 166.5,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5257,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 53%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 53%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "GEN.L",
+      "name": "Genuit Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0521,
+      "mark": 252.4,
+      "avg_cost": 266.2798,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5463,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 55%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 55%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "ABDN.L",
+      "name": "Aberdeen Group Plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": true,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0505,
+      "mark": 228.4,
+      "avg_cost": 240.544,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5872,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "price drawdown alone does not invalidate value thesis",
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 59%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 59%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "LRE.L",
+      "name": "Lancashire Holdings Limited",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0446,
+      "mark": 654.5,
+      "avg_cost": 685.0579,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.4895,
+      "data_quality_score": 0.95,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "neutral",
+      "reasons": [
+        "research verdict neutral",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 0.95",
+        "conviction 49%"
+      ],
+      "weaken_reasons": [
+        "research verdict neutral"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "SHEL.L",
+      "name": "Shell plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0411,
+      "mark": 3603.5,
+      "avg_cost": 3758.0216,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2834,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 28% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 28% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
       "ticker": "GNS.L",
       "name": "Genus plc",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0486,
-      "mark": 2090.0,
+      "unrealized_pct": -0.0377,
+      "mark": 2114.0,
       "avg_cost": 2196.7104,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -883,43 +1003,42 @@
       "broken_reasons": []
     },
     {
-      "ticker": "BTRW.L",
-      "name": "Barratt Redrow plc",
+      "ticker": "ITV.L",
+      "name": "ITV plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0471,
-      "mark": 283.3,
-      "avg_cost": 297.3,
+      "unrealized_pct": -0.0368,
+      "mark": 65.05,
+      "avg_cost": 67.5362,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3351,
+      "conviction_score": 0.0568,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
-        "quality",
-        "dividend",
         "risk"
       ],
       "failed_families": [
+        "quality",
+        "dividend",
         "garp"
       ],
-      "research_verdict": "caution",
+      "research_verdict": "accumulate",
       "reasons": [
-        "research verdict caution",
-        "conviction 34% below intact floor",
+        "conviction 6% below intact floor",
         "still buy",
-        "cheapness family still passes"
+        "research accumulate"
       ],
       "intact_reasons": [
         "still buy",
+        "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "research verdict caution",
-        "conviction 34% below intact floor"
+        "conviction 6% below intact floor"
       ],
       "broken_reasons": []
     },
@@ -930,12 +1049,12 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0467,
-      "mark": 686.5,
+      "unrealized_pct": -0.0335,
+      "mark": 696.0,
       "avg_cost": 720.1395,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.1917,
+      "conviction_score": 0.1853,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -970,12 +1089,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0462,
-      "mark": 398.1,
+      "unrealized_pct": -0.0318,
+      "mark": 404.1,
       "avg_cost": 417.3861,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.4365,
+      "conviction_score": 0.4388,
       "data_quality_score": 0.75,
       "passed_families": [
         "cheapness",
@@ -1002,613 +1121,6 @@
         "conviction 44%"
       ],
       "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "LRE.L",
-      "name": "Lancashire Holdings Limited",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0424,
-      "mark": 656.0,
-      "avg_cost": 685.0579,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.4895,
-      "data_quality_score": 0.95,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "neutral",
-      "reasons": [
-        "research verdict neutral",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 0.95",
-        "conviction 49%"
-      ],
-      "weaken_reasons": [
-        "research verdict neutral"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BREE.L",
-      "name": "Breedon Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.037,
-      "mark": 307.3,
-      "avg_cost": 319.1031,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.1804,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 18% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 18% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ITV.L",
-      "name": "ITV plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0359,
-      "mark": 65.11,
-      "avg_cost": 67.5362,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.0572,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 6% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 6% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "CCC.L",
-      "name": "Computacenter plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0311,
-      "mark": 4294.0,
-      "avg_cost": 4432.0,
-      "signal": "hold",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.3799,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "left buy tier (hold)",
-        "research accumulate",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 38%"
-      ],
-      "weaken_reasons": [
-        "left buy tier (hold)"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BYIT.L",
-      "name": "Bytes Technology Group plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0289,
-      "mark": 429.2,
-      "avg_cost": 441.9584,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5822,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 58%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 58%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "CURY.L",
-      "name": "Currys plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0263,
-      "mark": 139.7,
-      "avg_cost": 143.4703,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.7564,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 76%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 76%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "RS1.L",
-      "name": "RS Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0253,
-      "mark": 770.0,
-      "avg_cost": 790.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.1573,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 16% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 16% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BAG.L",
-      "name": "A.G. BARR p.l.c.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0253,
-      "mark": 579.0,
-      "avg_cost": 594.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.4638,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 46%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 46%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "MAB.L",
-      "name": "Mitchells & Butlers plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0249,
-      "mark": 299.0,
-      "avg_cost": 306.6428,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.3001,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 30% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 30% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "SHEL.L",
-      "name": "Shell plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0226,
-      "mark": 3673.0,
-      "avg_cost": 3758.0216,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2409,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 24% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 24% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "DOCS.L",
-      "name": "Dr. Martens plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0218,
-      "mark": 47.05,
-      "avg_cost": 48.1,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2309,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "caution",
-      "reasons": [
-        "research verdict caution",
-        "conviction 23% below intact floor",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "research verdict caution",
-        "conviction 23% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "SCT.L",
-      "name": "Softcat plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.021,
-      "mark": 1777.0,
-      "avg_cost": 1815.0551,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.6158,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 62%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 62%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "OSB.L",
-      "name": "OSB Group Plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0191,
-      "mark": 484.2,
-      "avg_cost": 493.6462,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.4729,
-      "data_quality_score": 0.75,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.75",
-        "conviction 47%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.75",
-        "conviction 47%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ABF.L",
-      "name": "Associated British Foods plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0142,
-      "mark": 1843.0,
-      "avg_cost": 1869.5935,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.1852,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "caution",
-      "reasons": [
-        "research verdict caution",
-        "conviction 19% below intact floor",
-        "still buy",
-        "cheapness family still passes"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "research verdict caution",
-        "conviction 19% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "HFD.L",
-      "name": "Halfords Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0137,
-      "mark": 251.5,
-      "avg_cost": 255.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2493,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 25% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 25% below intact floor"
-      ],
       "broken_reasons": []
     },
     {
@@ -1618,12 +1130,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0135,
-      "mark": 80.68,
+      "unrealized_pct": -0.0297,
+      "mark": 79.349,
       "avg_cost": 81.78,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3563,
+      "conviction_score": 0.3935,
       "data_quality_score": 0.85,
       "passed_families": [
         "cheapness",
@@ -1640,355 +1152,32 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 0.85",
-        "conviction 36%"
+        "conviction 39%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 0.85",
-        "conviction 36%"
+        "conviction 39%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "IGG.L",
-      "name": "IG Group Holdings plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0117,
-      "mark": 960.0,
-      "avg_cost": 971.4,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.623,
-      "data_quality_score": 0.9,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.90",
-        "conviction 62%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.90",
-        "conviction 62%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BWY.L",
-      "name": "Bellway p.l.c.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0109,
-      "mark": 2014.0,
-      "avg_cost": 2036.1744,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5182,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 52%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 52%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "RKT.L",
-      "name": "Reckitt Benckiser Group plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.01,
-      "mark": 5528.0,
-      "avg_cost": 5584.0024,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.7054,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 71%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 71%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "PFD.L",
-      "name": "Premier Foods plc",
+      "ticker": "BTRW.L",
+      "name": "Barratt Redrow plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0073,
-      "mark": 195.5,
-      "avg_cost": 196.9378,
+      "unrealized_pct": -0.0269,
+      "mark": 289.3,
+      "avg_cost": 297.3,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.2352,
+      "conviction_score": 0.3251,
       "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 24% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 24% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "EDV.L",
-      "name": "Endeavour Mining plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0019,
-      "mark": 3650.0,
-      "avg_cost": 3657.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2369,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 24% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 24% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "HIK.L",
-      "name": "Hikma Pharmaceuticals PLC",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0018,
-      "mark": 1648.0,
-      "avg_cost": 1650.9966,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2057,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 21% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 21% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "DSCV.L",
-      "name": "discoverIE Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0014,
-      "mark": 737.0,
-      "avg_cost": 736.0,
-      "signal": "hold",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2329,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "neutral",
-      "reasons": [
-        "left buy tier (hold)",
-        "research verdict neutral",
-        "conviction 23% below intact floor",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "intact_reasons": [
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "left buy tier (hold)",
-        "research verdict neutral",
-        "conviction 23% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "JD.L",
-      "name": "JD Sports Fashion Plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0037,
-      "mark": 79.7,
-      "avg_cost": 79.4038,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.2005,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 20% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 20% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "BGEO.L",
-      "name": "Lion Finance Group PLC",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0044,
-      "mark": 12370.0,
-      "avg_cost": 12316.3683,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5779,
-      "data_quality_score": 0.7,
       "passed_families": [
         "cheapness",
         "quality",
@@ -1998,22 +1187,22 @@
       "failed_families": [
         "garp"
       ],
-      "research_verdict": "accumulate",
+      "research_verdict": "caution",
       "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.70",
-        "conviction 58%"
+        "research verdict caution",
+        "conviction 33% below intact floor",
+        "still buy",
+        "cheapness family still passes"
       ],
       "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
+        "still buy",
         "cheapness family still passes",
-        "data_quality 0.70",
-        "conviction 58%"
+        "data_quality 1.00"
       ],
-      "weaken_reasons": [],
+      "weaken_reasons": [
+        "research verdict caution",
+        "conviction 33% below intact floor"
+      ],
       "broken_reasons": []
     },
     {
@@ -2023,8 +1212,8 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0044,
-      "mark": 286.5,
+      "unrealized_pct": -0.0247,
+      "mark": 278.222,
       "avg_cost": 285.257,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -2057,18 +1246,139 @@
       "broken_reasons": []
     },
     {
-      "ticker": "DATA.L",
-      "name": "GlobalData Plc",
+      "ticker": "EDV.L",
+      "name": "Endeavour Mining plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0063,
-      "mark": 61.1,
-      "avg_cost": 60.718,
+      "unrealized_pct": -0.0219,
+      "mark": 3577.0,
+      "avg_cost": 3657.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2707,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 27% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 27% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BAG.L",
+      "name": "A.G. BARR p.l.c.",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0219,
+      "mark": 581.0,
+      "avg_cost": 594.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.4734,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 47%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 47%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BOWL.L",
+      "name": "Hollywood Bowl Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0174,
+      "mark": 252.5,
+      "avg_cost": 256.9661,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.7648,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 76%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 76%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "CURY.L",
+      "name": "Currys plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0142,
+      "mark": 141.44,
+      "avg_cost": 143.4703,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3001,
+      "conviction_score": 0.7474,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2081,41 +1391,42 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 30% below intact floor",
         "still strong_buy",
-        "research accumulate"
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 75%"
       ],
       "intact_reasons": [
         "still strong_buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00"
+        "data_quality 1.00",
+        "conviction 75%"
       ],
-      "weaken_reasons": [
-        "conviction 30% below intact floor"
-      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "RHIM.L",
-      "name": "RHI Magnesita N.V.",
+      "ticker": "RS1.L",
+      "name": "RS Group plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0065,
-      "mark": 2335.0,
-      "avg_cost": 2320.0,
+      "unrealized_pct": -0.0139,
+      "mark": 779.0,
+      "avg_cost": 790.0,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.2089,
+      "conviction_score": 0.2094,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
+        "quality",
         "risk"
       ],
       "failed_families": [
-        "quality",
         "dividend",
         "garp"
       ],
@@ -2137,18 +1448,58 @@
       "broken_reasons": []
     },
     {
-      "ticker": "GFRD.L",
-      "name": "Galliford Try Holdings plc",
+      "ticker": "IGG.L",
+      "name": "IG Group Holdings plc",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0067,
-      "mark": 695.0,
-      "avg_cost": 690.406,
+      "unrealized_pct": -0.0138,
+      "mark": 958.0,
+      "avg_cost": 971.4,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.7396,
+      "conviction_score": 0.623,
+      "data_quality_score": 0.9,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.90",
+        "conviction 62%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.90",
+        "conviction 62%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "RKT.L",
+      "name": "Reckitt Benckiser Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0129,
+      "mark": 5512.0,
+      "avg_cost": 5584.0024,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.7158,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2164,31 +1515,31 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 74%"
+        "conviction 72%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 74%"
+        "conviction 72%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "GFTU.L",
-      "name": "Grafton Group plc",
+      "ticker": "MAB.L",
+      "name": "Mitchells & Butlers plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0136,
-      "mark": 969.8,
-      "avg_cost": 956.7523,
-      "signal": "strong_buy",
+      "unrealized_pct": -0.0104,
+      "mark": 303.4493,
+      "avg_cost": 306.6428,
+      "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.1756,
+      "conviction_score": 0.2927,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2201,7 +1552,88 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 18% below intact floor",
+        "conviction 29% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 29% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BYIT.L",
+      "name": "Bytes Technology Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0099,
+      "mark": 437.6,
+      "avg_cost": 441.9584,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5761,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 58%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 58%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "HIK.L",
+      "name": "Hikma Pharmaceuticals PLC",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0079,
+      "mark": 1638.0,
+      "avg_cost": 1650.9966,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.1714,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 17% below intact floor",
         "still strong_buy",
         "research accumulate"
       ],
@@ -2212,23 +1644,184 @@
         "data_quality 1.00"
       ],
       "weaken_reasons": [
+        "conviction 17% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BREE.L",
+      "name": "Breedon Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.006,
+      "mark": 317.2,
+      "avg_cost": 319.1031,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.1765,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 18% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
         "conviction 18% below intact floor"
       ],
       "broken_reasons": []
     },
     {
-      "ticker": "BT-A.L",
-      "name": "BT Group plc",
+      "ticker": "OSB.L",
+      "name": "OSB Group Plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0017,
+      "mark": 492.8,
+      "avg_cost": 493.6462,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.4686,
+      "data_quality_score": 0.75,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.75",
+        "conviction 47%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.75",
+        "conviction 47%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "PFD.L",
+      "name": "Premier Foods plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.016,
-      "mark": 215.8,
-      "avg_cost": 212.4,
+      "unrealized_pct": 0.001,
+      "mark": 197.13,
+      "avg_cost": 196.9378,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3427,
+      "conviction_score": 0.2778,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 28% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 28% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "HFD.L",
+      "name": "Halfords Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0012,
+      "mark": 255.299,
+      "avg_cost": 255.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2487,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 25% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 25% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "DOCS.L",
+      "name": "Dr. Martens plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.002,
+      "mark": 48.196,
+      "avg_cost": 48.1,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2737,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2239,10 +1832,10 @@
       "failed_families": [
         "garp"
       ],
-      "research_verdict": "neutral",
+      "research_verdict": "caution",
       "reasons": [
-        "research verdict neutral",
-        "conviction 34% below intact floor",
+        "research verdict caution",
+        "conviction 27% below intact floor",
         "still buy",
         "cheapness family still passes"
       ],
@@ -2252,24 +1845,227 @@
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "research verdict neutral",
-        "conviction 34% below intact floor"
+        "research verdict caution",
+        "conviction 27% below intact floor"
       ],
       "broken_reasons": []
     },
     {
-      "ticker": "BOWL.L",
-      "name": "Hollywood Bowl Group plc",
+      "ticker": "CCC.L",
+      "name": "Computacenter plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0045,
+      "mark": 4452.0,
+      "avg_cost": 4432.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.3283,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 33% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 33% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "ABF.L",
+      "name": "Associated British Foods plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0085,
+      "mark": 1885.5,
+      "avg_cost": 1869.5935,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.1863,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "caution",
+      "reasons": [
+        "research verdict caution",
+        "conviction 19% below intact floor",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "research verdict caution",
+        "conviction 19% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "DATA.L",
+      "name": "GlobalData Plc",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0196,
-      "mark": 262.0,
-      "avg_cost": 256.9661,
+      "unrealized_pct": 0.0112,
+      "mark": 61.4,
+      "avg_cost": 60.718,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5541,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 55%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 55%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "SCT.L",
+      "name": "Softcat plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0164,
+      "mark": 1844.8735,
+      "avg_cost": 1815.0551,
+      "signal": "hold",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.3628,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "left buy tier (hold)",
+        "research accumulate",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 36%"
+      ],
+      "weaken_reasons": [
+        "left buy tier (hold)"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BWY.L",
+      "name": "Bellway p.l.c.",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0166,
+      "mark": 2070.0,
+      "avg_cost": 2036.1744,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.3662,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 37%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 37%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "GFRD.L",
+      "name": "Galliford Try Holdings plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0168,
+      "mark": 702.0,
+      "avg_cost": 690.406,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.7484,
+      "conviction_score": 0.7403,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2285,31 +2081,31 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 75%"
+        "conviction 74%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 75%"
+        "conviction 74%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
     },
     {
-      "ticker": "DNLM.L",
-      "name": "Dunelm Group plc",
+      "ticker": "JD.L",
+      "name": "JD Sports Fashion Plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0283,
-      "mark": 841.01,
-      "avg_cost": 817.8958,
+      "unrealized_pct": 0.0213,
+      "mark": 81.0989,
+      "avg_cost": 79.4038,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.2302,
+      "conviction_score": 0.2321,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2338,31 +2134,112 @@
       "broken_reasons": []
     },
     {
-      "ticker": "KIE.L",
-      "name": "Kier Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
+      "ticker": "BGEO.L",
+      "name": "Lion Finance Group PLC",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0294,
-      "mark": 319.52,
-      "avg_cost": 310.4,
-      "signal": "buy",
+      "unrealized_pct": 0.0263,
+      "mark": 12640.0,
+      "avg_cost": 12316.3683,
+      "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3142,
-      "data_quality_score": 1.0,
+      "conviction_score": 0.5739,
+      "data_quality_score": 0.7,
       "passed_families": [
         "cheapness",
+        "quality",
         "dividend",
         "risk"
       ],
       "failed_families": [
-        "quality",
         "garp"
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 31% below intact floor",
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.70",
+        "conviction 57%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.70",
+        "conviction 57%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "GFTU.L",
+      "name": "Grafton Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0289,
+      "mark": 984.4,
+      "avg_cost": 956.7523,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.209,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 21% below intact floor",
+        "still strong_buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 21% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "RHIM.L",
+      "name": "RHI Magnesita N.V.",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0345,
+      "mark": 2400.0,
+      "avg_cost": 2320.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2082,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 21% below intact floor",
         "still buy",
         "research accumulate"
       ],
@@ -2373,23 +2250,23 @@
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "conviction 31% below intact floor"
+        "conviction 21% below intact floor"
       ],
       "broken_reasons": []
     },
     {
       "ticker": "POLN.L",
       "name": "Pollen Street Group Limited",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0359,
-      "mark": 946.706,
+      "unrealized_pct": 0.0406,
+      "mark": 951.0,
       "avg_cost": 913.8746,
-      "signal": "buy",
+      "signal": "hold",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.4019,
+      "conviction_score": 0.2804,
       "data_quality_score": 0.9,
       "passed_families": [
         "cheapness",
@@ -2402,141 +2279,141 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.90",
-        "conviction 40%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.90",
-        "conviction 40%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "JUP.L",
-      "name": "Jupiter Fund Management Plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0415,
-      "mark": 174.8756,
-      "avg_cost": 167.9147,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.6527,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 65%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 65%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "ALFA.L",
-      "name": "Alfa Financial Software Holdings PLC",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0415,
-      "mark": 166.4,
-      "avg_cost": 159.7753,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.8418,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 84%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 84%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "MGAM.L",
-      "name": "Morgan Advanced Materials plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0425,
-      "mark": 268.4,
-      "avg_cost": 257.4462,
-      "signal": "hold",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.1191,
-      "data_quality_score": 0.95,
-      "passed_families": [
-        "cheapness",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
         "left buy tier (hold)",
-        "conviction 12% below intact floor",
+        "conviction 28% below intact floor",
         "research accumulate",
         "cheapness family still passes"
       ],
       "intact_reasons": [
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 0.95"
+        "data_quality 0.90"
       ],
       "weaken_reasons": [
         "left buy tier (hold)",
-        "conviction 12% below intact floor"
+        "conviction 28% below intact floor"
       ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "DNLM.L",
+      "name": "Dunelm Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0411,
+      "mark": 851.5,
+      "avg_cost": 817.8958,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.2274,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "risk"
+      ],
+      "failed_families": [
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 23% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 23% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "BT-A.L",
+      "name": "BT Group plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0433,
+      "mark": 221.6,
+      "avg_cost": 212.4,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.4021,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "neutral",
+      "reasons": [
+        "research verdict neutral",
+        "still buy",
+        "cheapness family still passes"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 40%"
+      ],
+      "weaken_reasons": [
+        "research verdict neutral"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "KIE.L",
+      "name": "Kier Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0457,
+      "mark": 324.6,
+      "avg_cost": 310.4,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.3516,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 35%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 35%"
+      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
@@ -2546,12 +2423,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0429,
-      "mark": 256.5,
+      "unrealized_pct": 0.0511,
+      "mark": 258.5,
       "avg_cost": 245.9394,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.6269,
+      "conviction_score": 0.6253,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2576,86 +2453,6 @@
         "cheapness family still passes",
         "data_quality 1.00",
         "conviction 63%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "DOM.L",
-      "name": "Domino's Pizza Group plc",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0497,
-      "mark": 227.0,
-      "avg_cost": 216.2447,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.3389,
-      "data_quality_score": 0.9,
-      "passed_families": [
-        "cheapness",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 34% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.90"
-      ],
-      "weaken_reasons": [
-        "conviction 34% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "MGNS.L",
-      "name": "Morgan Sindall Group plc",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0507,
-      "mark": 4286.0,
-      "avg_cost": 4079.2081,
-      "signal": "strong_buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.8774,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 88%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 88%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -2667,12 +2464,12 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0624,
-      "mark": 81.409,
+      "unrealized_pct": 0.0519,
+      "mark": 80.6,
       "avg_cost": 76.6254,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.1936,
+      "conviction_score": 0.2227,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -2685,7 +2482,7 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 19% below intact floor",
+        "conviction 22% below intact floor",
         "still buy",
         "research accumulate"
       ],
@@ -2696,8 +2493,210 @@
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "conviction 19% below intact floor"
+        "conviction 22% below intact floor"
       ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "CNA.L",
+      "name": "Centrica plc",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0526,
+      "mark": 158.6,
+      "avg_cost": 150.6695,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.1245,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "dividend",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "conviction 12% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "conviction 12% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "ALFA.L",
+      "name": "Alfa Financial Software Holdings PLC",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0527,
+      "mark": 168.2,
+      "avg_cost": 159.7753,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.8604,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 86%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 86%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "CKN.L",
+      "name": "Clarkson PLC",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0596,
+      "mark": 4694.0,
+      "avg_cost": 4430.0,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.5555,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 56%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 56%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "DOM.L",
+      "name": "Domino's Pizza Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0608,
+      "mark": 229.4,
+      "avg_cost": 216.2447,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.3788,
+      "data_quality_score": 0.9,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "quality",
+        "garp"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.90",
+        "conviction 38%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 0.90",
+        "conviction 38%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "JUP.L",
+      "name": "Jupiter Fund Management Plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0613,
+      "mark": 178.2,
+      "avg_cost": 167.9147,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.6733,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 67%"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 67%"
+      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
@@ -2741,19 +2740,59 @@
       "broken_reasons": []
     },
     {
-      "ticker": "CNA.L",
-      "name": "Centrica plc",
+      "ticker": "MGNS.L",
+      "name": "Morgan Sindall Group plc",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0703,
+      "mark": 4365.9346,
+      "avg_cost": 4079.2081,
+      "signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.8719,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 87%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 87%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "MGAM.L",
+      "name": "Morgan Advanced Materials plc",
       "thesis_status": "weakening",
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0755,
-      "mark": 162.05,
-      "avg_cost": 150.6695,
-      "signal": "buy",
+      "unrealized_pct": 0.074,
+      "mark": 276.5,
+      "avg_cost": 257.4462,
+      "signal": "hold",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.1245,
-      "data_quality_score": 1.0,
+      "conviction_score": 0.1377,
+      "data_quality_score": 0.95,
       "passed_families": [
         "cheapness",
         "risk"
@@ -2763,21 +2802,64 @@
         "dividend",
         "garp"
       ],
+      "research_verdict": "neutral",
+      "reasons": [
+        "left buy tier (hold)",
+        "research verdict neutral",
+        "conviction 14% below intact floor",
+        "cheapness family still passes",
+        "data_quality 0.95"
+      ],
+      "intact_reasons": [
+        "cheapness family still passes",
+        "data_quality 0.95"
+      ],
+      "weaken_reasons": [
+        "left buy tier (hold)",
+        "research verdict neutral",
+        "conviction 14% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "PPH.L",
+      "name": "PPHE Hotel Group Limited",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0967,
+      "mark": 1632.0,
+      "avg_cost": 1488.0397,
+      "signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.6628,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "risk"
+      ],
+      "failed_families": [
+        "garp"
+      ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 12% below intact floor",
         "still buy",
-        "research accumulate"
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 66%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00"
+        "data_quality 1.00",
+        "conviction 66%"
       ],
-      "weaken_reasons": [
-        "conviction 12% below intact floor"
-      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
@@ -2787,12 +2869,12 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0852,
-      "mark": 990.0,
+      "unrealized_pct": 0.1006,
+      "mark": 1004.0,
       "avg_cost": 912.2577,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3043,
+      "conviction_score": 0.3452,
       "data_quality_score": 0.95,
       "passed_families": [
         "cheapness",
@@ -2805,7 +2887,7 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 30% below intact floor",
+        "conviction 35% below intact floor",
         "still buy",
         "research accumulate"
       ],
@@ -2816,23 +2898,23 @@
         "data_quality 0.95"
       ],
       "weaken_reasons": [
-        "conviction 30% below intact floor"
+        "conviction 35% below intact floor"
       ],
       "broken_reasons": []
     },
     {
       "ticker": "IAG.L",
       "name": "International Consolidated Airlines Group S.A.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0872,
-      "mark": 457.2,
+      "unrealized_pct": 0.1183,
+      "mark": 470.293,
       "avg_cost": 420.5397,
-      "signal": "strong_buy",
+      "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.4545,
+      "conviction_score": 0.3482,
       "data_quality_score": 0.95,
       "passed_families": [
         "cheapness",
@@ -2845,102 +2927,19 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.95",
-        "conviction 45%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 0.95",
-        "conviction 45%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "CKN.L",
-      "name": "Clarkson PLC",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0995,
-      "mark": 4871.0,
-      "avg_cost": 4430.0,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.5465,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
-      ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
+        "conviction 35% below intact floor",
         "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 55%"
+        "research accumulate"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 55%"
+        "data_quality 0.95"
       ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "PPH.L",
-      "name": "PPHE Hotel Group Limited",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.1062,
-      "mark": 1646.0,
-      "avg_cost": 1488.0397,
-      "signal": "buy",
-      "timing_signal": "insufficient_data",
-      "conviction_score": 0.6634,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "risk"
+      "weaken_reasons": [
+        "conviction 35% below intact floor"
       ],
-      "failed_families": [
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 66%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 66%"
-      ],
-      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
@@ -2950,8 +2949,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.1565,
-      "mark": 1204.5,
+      "unrealized_pct": 0.1878,
+      "mark": 1237.0,
       "avg_cost": 1041.4605,
       "signal": "buy",
       "timing_signal": "insufficient_data",
@@ -2991,12 +2990,12 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.2238,
-      "mark": 234.6,
+      "unrealized_pct": 0.2447,
+      "mark": 238.6,
       "avg_cost": 191.6978,
       "signal": "strong_buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.3046,
+      "conviction_score": 0.2999,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -3031,12 +3030,12 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.2528,
-      "mark": 234.2,
+      "unrealized_pct": 0.2646,
+      "mark": 236.4,
       "avg_cost": 186.9358,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.6201,
+      "conviction_score": 0.6251,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -3053,14 +3052,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 62%"
+        "conviction 63%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 62%"
+        "conviction 63%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
@@ -3072,12 +3071,12 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.3457,
-      "mark": 3545.0,
+      "unrealized_pct": 0.3935,
+      "mark": 3671.0,
       "avg_cost": 2634.3306,
       "signal": "buy",
       "timing_signal": "insufficient_data",
-      "conviction_score": 0.1927,
+      "conviction_score": 0.2305,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -3090,7 +3089,7 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "conviction 19% below intact floor",
+        "conviction 23% below intact floor",
         "still buy",
         "research accumulate"
       ],
@@ -3101,7 +3100,7 @@
         "data_quality 1.00"
       ],
       "weaken_reasons": [
-        "conviction 19% below intact floor"
+        "conviction 23% below intact floor"
       ],
       "broken_reasons": []
     }
