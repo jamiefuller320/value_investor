@@ -1957,6 +1957,66 @@ def _research_ticker_key(value: Any) -> str:
     return str(value or "").strip().upper()
 
 
+def _normalized_research_verdict(value: Any) -> str:
+    return str(value or "").strip().lower()
+
+
+def _committed_verdict_map(committed_root: Path) -> dict[str, str]:
+    from value_investor.storage import read_json
+
+    verdicts: dict[str, str] = {}
+    if not committed_root.is_dir():
+        return verdicts
+    for path in sorted(committed_root.glob("*/research.json")):
+        meta = read_json(path)
+        if not isinstance(meta, dict):
+            continue
+        ticker = _research_ticker_key(meta.get("ticker") or path.parent.name)
+        verdict = _normalized_research_verdict(meta.get("research_verdict"))
+        if ticker and verdict:
+            verdicts[ticker] = verdict
+    return verdicts
+
+
+def _committed_index_verdict_gaps(
+    *,
+    index_rows: list[dict[str, Any]],
+    committed_verdicts: dict[str, str],
+) -> list[str]:
+    """Committed verdicts missing or stale on ``latest.json`` research[] (eng-20261213-04)."""
+    by_ticker = {
+        _research_ticker_key(row.get("ticker")): row for row in index_rows if row.get("ticker")
+    }
+    gaps: list[str] = []
+    for ticker in sorted(committed_verdicts):
+        committed = committed_verdicts[ticker]
+        row = by_ticker.get(ticker)
+        if row is None:
+            gaps.append(ticker)
+            continue
+        if _normalized_research_verdict(row.get("research_verdict")) != committed:
+            gaps.append(ticker)
+    return gaps
+
+
+def _report_verdict_gaps_in_universe(
+    *,
+    reports: list[dict[str, Any]],
+    committed_verdicts: dict[str, str],
+) -> list[str]:
+    """In-universe report rows whose overlay verdict lags committed (eng-20261213-04)."""
+    gaps: list[str] = []
+    for row in reports:
+        ticker = _research_ticker_key(row.get("ticker"))
+        if not ticker or ticker not in committed_verdicts:
+            continue
+        committed = committed_verdicts[ticker]
+        report_verdict = _normalized_research_verdict(row.get("research_verdict"))
+        if report_verdict != committed:
+            gaps.append(ticker)
+    return sorted(gaps)
+
+
 def research_index_cohesion_metrics(
     *,
     data_dir: Path,
@@ -1999,7 +2059,16 @@ def research_index_cohesion_metrics(
             committed_rows.append({"ticker": ticker, "verdict": verdict, "path": path})
 
     verdict_tickers = {row["ticker"] for row in committed_rows if row["verdict"]}
-    committed_not_indexed = sorted(verdict_tickers - index_tickers)
+    committed_verdicts = {
+        row["ticker"]: _normalized_research_verdict(row["verdict"])
+        for row in committed_rows
+        if row["verdict"]
+    }
+    committed_not_indexed = _committed_index_verdict_gaps(
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
+    index_absent = sorted(verdict_tickers - index_tickers)
     counts_match = indexed_verdict_count == len(verdict_tickers)
 
     return {
@@ -2010,6 +2079,7 @@ def research_index_cohesion_metrics(
         "index_missing_committed_verdicts": len(committed_not_indexed),
         "committed_not_indexed": committed_not_indexed,
         "committed_not_indexed_sample": committed_not_indexed[:12],
+        "index_absent_committed_verdicts": index_absent,
         "counts_match": counts_match,
         "cohesive": not committed_not_indexed and counts_match and len(verdict_tickers) > 0,
     }
@@ -2203,9 +2273,14 @@ def research_overlay_cohesion_metrics(
             if str(meta.get("research_verdict") or "").strip():
                 verdict_tickers.add(ticker)
 
+    committed_verdicts = _committed_verdict_map(committed_root)
     in_universe = verdict_tickers & report_tickers
     off_universe = sorted(verdict_tickers - report_tickers)
     committed_not_wired_in_universe = sorted(in_universe - wired_tickers)
+    report_verdict_drift_in_universe = _report_verdict_gaps_in_universe(
+        reports=reports,
+        committed_verdicts=committed_verdicts,
+    )
     buy_unwired_with_committed = [
         ticker for ticker in buy_tier_unwired if ticker in verdict_tickers
     ]
@@ -2219,11 +2294,16 @@ def research_overlay_cohesion_metrics(
         "off_universe_committed_verdicts": off_universe,
         "off_universe_committed_count": len(off_universe),
         "committed_not_wired_in_universe": committed_not_wired_in_universe,
+        "report_verdict_drift_in_universe": report_verdict_drift_in_universe,
         "wired_missing_committed_verdicts_in_universe": len(committed_not_wired_in_universe),
         # Off-universe committed names (e.g. dropped from FTSE screen) cannot wire on reports[].
         "wired_missing_committed_verdicts": len(committed_not_wired_in_universe),
         "buy_tier_unwired_with_committed_verdict": buy_unwired_with_committed,
-        "cohesive": not committed_not_wired_in_universe and not buy_unwired_with_committed,
+        "cohesive": (
+            not committed_not_wired_in_universe
+            and not report_verdict_drift_in_universe
+            and not buy_unwired_with_committed
+        ),
     }
 
 
@@ -2254,13 +2334,15 @@ def reconcile_committed_research_overlay(
         committed_root=committed_root,
     )
     unwired = list(before.get("committed_not_wired_in_universe") or [])
+    drift = list(before.get("report_verdict_drift_in_universe") or [])
+    overlay_targets = sorted(set(unwired) | set(drift))
     if tickers:
         wanted = {_research_ticker_key(t) for t in tickers if str(t).strip()}
-        unwired = [t for t in unwired if t in wanted]
+        overlay_targets = [t for t in overlay_targets if t in wanted]
 
     refreshed = False
     documents_applied = 0
-    if unwired and latest_path.is_file():
+    if overlay_targets and latest_path.is_file():
         documents_applied = refresh_dashboard_bundle(
             latest_path,
             output_dir=output_dir,
@@ -2277,7 +2359,68 @@ def reconcile_committed_research_overlay(
         **after,
         "refreshed": refreshed,
         "documents_applied": documents_applied,
-        "overlay_targets": unwired,
+        "overlay_targets": overlay_targets,
+    }
+
+
+def research_publish_triangle_metrics(
+    *,
+    data_dir: Path,
+    latest_path: Path | None = None,
+    committed_root: Path | None = None,
+) -> dict[str, Any]:
+    """
+    Committed store vs ``research[]`` index vs ``reports[]`` overlay (eng-20261213-04).
+    """
+    data_dir = Path(data_dir)
+    latest_path = Path(latest_path or data_dir / "latest.json")
+    committed_root = Path(committed_root or data_dir / "research")
+
+    index_metrics = research_index_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    overlay_metrics = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    index_report_drift: list[str] = []
+    if latest_path.is_file():
+        from value_investor.storage import read_json
+
+        payload = read_json(latest_path)
+        if isinstance(payload, dict):
+            index_by = {
+                _research_ticker_key(row.get("ticker")): _normalized_research_verdict(
+                    row.get("research_verdict")
+                )
+                for row in (payload.get("research") or [])
+                if isinstance(row, dict) and row.get("ticker")
+            }
+            for row in payload.get("reports") or []:
+                if not isinstance(row, dict):
+                    continue
+                ticker = _research_ticker_key(row.get("ticker"))
+                if not ticker:
+                    continue
+                index_v = index_by.get(ticker)
+                report_v = _normalized_research_verdict(row.get("research_verdict"))
+                if index_v and report_v and index_v != report_v:
+                    index_report_drift.append(ticker)
+            index_report_drift = sorted(set(index_report_drift))
+
+    cohesive = (
+        index_metrics.get("cohesive") is True
+        and overlay_metrics.get("cohesive") is True
+        and not index_report_drift
+    )
+    return {
+        "cohesive": cohesive,
+        "index": index_metrics,
+        "overlay": overlay_metrics,
+        "index_report_verdict_drift": index_report_drift,
     }
 
 

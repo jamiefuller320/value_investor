@@ -393,9 +393,23 @@ def test_research_overlay_cohesion_wires_in_universe_committed_verdicts_in_repo(
 
     metrics = research_overlay_cohesion_metrics(data_dir=Path("docs/data"))
     assert metrics["wired_missing_committed_verdicts_in_universe"] == 0
+    assert metrics["report_verdict_drift_in_universe"] == []
     assert metrics["buy_tier_unwired_with_committed_verdict"] == []
     assert metrics["cohesive"] is True
     assert metrics["buy_tier_wired_count"] <= metrics["buy_tier_count"]
+
+
+def test_research_publish_triangle_cohesive_in_repo():
+    """eng-20261213-04: committed, research[] index, and reports[] overlay must agree."""
+    from pathlib import Path
+
+    from value_investor.research.ingest import research_publish_triangle_metrics
+
+    metrics = research_publish_triangle_metrics(data_dir=Path("docs/data"))
+    assert metrics["cohesive"] is True
+    assert metrics["index_report_verdict_drift"] == []
+    assert metrics["index"]["index_missing_committed_verdicts"] == 0
+    assert metrics["overlay"]["wired_missing_committed_verdicts_in_universe"] == 0
 
 
 def test_reconcile_committed_research_overlay_binds_report_verdict(tmp_path: Path):
@@ -481,6 +495,63 @@ def test_reconcile_committed_research_overlay_binds_report_verdict(tmp_path: Pat
     report = read_json(latest_path)["reports"][0]
     assert report["research_verdict"] == "caution"
     assert report["adjusted_signal"] == "hold"
+
+
+def test_reconcile_committed_research_index_refreshes_stub_without_verdict(tmp_path: Path):
+    """eng-20261213-04: research[] row without verdict must merge committed metadata (MKS.L-style)."""
+    from value_investor.research.ingest import (
+        reconcile_committed_research_index,
+        research_index_cohesion_metrics,
+    )
+    from value_investor.storage import read_json, write_json
+
+    data_dir = tmp_path / "data"
+    committed = data_dir / "research" / "MKS.L"
+    committed.mkdir(parents=True)
+    write_json(
+        committed / "research.json",
+        {
+            "ticker": "MKS.L",
+            "name": "Marks and Spencer Group plc",
+            "research_verdict": "accumulate",
+            "version": 2,
+        },
+        compact=True,
+    )
+    (committed / "research.md").write_text("# MKS\n", encoding="utf-8")
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [
+                {
+                    "ticker": "MKS.L",
+                    "name": "Marks and Spencer Group plc",
+                    "version": 1,
+                    "memo_path": "research/MKS.L.md",
+                }
+            ],
+            "reports": [{"ticker": "MKS.L", "signal": "buy"}],
+        },
+        compact=True,
+    )
+
+    before = research_index_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert "MKS.L" in before["committed_not_indexed"]
+
+    result = reconcile_committed_research_index(
+        data_dir=data_dir,
+        dest_dir=tmp_path / "docs",
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert result["reconciled"] == ["MKS.L"]
+    entry = read_json(latest_path)["research"][0]
+    assert entry["research_verdict"] == "accumulate"
 
 
 def test_reconcile_committed_research_index_merges_bnzl_l_from_output_markdown(tmp_path: Path):
@@ -753,6 +824,49 @@ def test_reconcile_committed_research_publish_indexes_all_missing_verdicts(tmp_p
     )
     assert set(full["index"]["reconciled"]) == {"ENQ.L", "HBR.L"}
     assert full["index"]["index_missing_committed_verdicts"] == 0
+
+
+@patch("value_investor.research.overlay_refresh.refresh_dashboard_bundle", return_value=1)
+def test_reconcile_committed_research_overlay_refreshes_stale_report_verdict(
+    mock_refresh, tmp_path: Path
+):
+    """eng-20261213-04: wired overlay with wrong verdict must trigger dashboard refresh."""
+    from value_investor.research.ingest import reconcile_committed_research_overlay
+    from value_investor.storage import write_json
+
+    data_dir = tmp_path / "data"
+    committed = data_dir / "research"
+    write_json(
+        committed / "MKS.L" / "research.json",
+        {"ticker": "MKS.L", "research_verdict": "accumulate", "version": 2},
+        compact=True,
+    )
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [],
+            "reports": [
+                {
+                    "ticker": "MKS.L",
+                    "signal": "buy",
+                    "research_verdict": "neutral",
+                    "adjusted_signal": "hold",
+                }
+            ],
+        },
+        compact=True,
+    )
+
+    result = reconcile_committed_research_overlay(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed,
+        output_dir=tmp_path / "output",
+    )
+    assert result["refreshed"] is True
+    assert result["overlay_targets"] == ["MKS.L"]
+    mock_refresh.assert_called_once()
 
 
 @patch("value_investor.research.overlay_refresh.refresh_dashboard_bundle", return_value=1)
