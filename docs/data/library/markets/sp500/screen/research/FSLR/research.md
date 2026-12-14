@@ -1,6 +1,6 @@
 # First Solar, Inc. (FSLR) — Research memo
 
-_Version 9 · Updated 2026-12-11T22:54:56.143524+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-14T22:54:51.824892+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.66
-Rationale: No new articles or filings this refresh; on-file lowered-outlook and lumpy-cash themes still partly support, not reinforce, the buy screen.
+Confidence: 0.67
+Rationale: Seeking Alpha upgrade and policy-demand headlines mildly support the buy screen; on-file lowered 2026 outlook and lumpy nine-month cash use still cap how far research confirms it.
 RiskTags: regulatory, cyclical, competitive, litigation, customer_concentration, liquidity
 
 ## Weekly updates
@@ -51,3 +51,8 @@ No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operat
 News batch since the afternoon refresh returned no articles.  
 $150m ASR, lowered 2026 outlook, nine-month operating cash use ~$403m, and competitive-sentiment themes are unchanged.  
 No new SEC body extracts in this refresh.
+
+### 2026-12-14T22:54:51.824892+00:00
+Seeking Alpha flags a rating upgrade and “entry point”; Yahoo cites Dow underperformance with fairly bullish analyst tone and a renewables/grid-demand policy piece.
+Most of the batch is options-chain noise; no new FSLR fundamentals in filing extracts.
+No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operating cash use ~$403m themes are unchanged.

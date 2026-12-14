@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:35:02.977489+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-14T22:14:13.180250+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Follow-on quantum headlines and split analyst fair-value read-through do not refresh filing-backed fundamentals, leaving research neutral on the screen buy case.
+Rationale: Stifel target uplift and repeated quantum/post-quantum press do not refresh filing-backed fundamentals, leaving research neutral on the screen buy case.
 RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
 
 ## Weekly updates
@@ -247,4 +247,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-12T09:35:02.977489+00:00
 Since the 11 Dec run, headlines largely repeat the roughly $30bn quantum revenue ambition; one piece cites a fair-value estimate rise to about $263.52 amid split views on monetising quantum and post-quantum security.
 Other coverage includes bullish analyst mentions and a dividend-yield comparison; neither adds filing-backed issuer fundamentals.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-14T22:14:13.180250+00:00
+Since the 12 Dec run, headlines extend Quantum Day follow-on: Stifel reportedly lifts its target to $285 and cites durable quantum leadership, while pieces repeat the ~$30bn ambition and CEO “conservative” framing amid a cited ~11% monthly gain.  
+Coverage restates IBM–AWS transformation and marketplace themes, NVIDIA AI-quantum convergence read-through, and US quantum export controls as sector context; a Salesforce comparison adds no issuer fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

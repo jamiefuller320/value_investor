@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 9 · Updated 2026-12-11T23:03:09.804236+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-14T23:02:27.186805+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Post-19:23 coverage is one bearish AI-demand piece only; deeply negative TTM FCF and still no filing evidence on controls or cash conversion weaken blind reliance on the screen buy.
+Rationale: 12–14 Dec adds AI-capex downgrade commentary and open-model regulation risk via the Nvidia ecosystem; DCBBS uptime is marketing only; deeply negative TTM FCF and no new controls filings weaken the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -53,3 +53,8 @@ Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn 
 23:02 UTC batch since the 19:23 refresh is a single Seeking Alpha “AI bust” bearish take on SMCI; no new company disclosure.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).  
 No new filing evidence on controls, liquidity or cash conversion.
+
+### 2026-12-14T23:02:27.186805+00:00
+12–14 Dec batch is mostly sector AI-capex slowdown and Dell peer pieces; Sacks commentary flags open-model regulation risk for Nvidia-linked builders including SMCI.  
+12 Dec DCBBS/SuperCloud uptime coverage is product marketing only; no new SMCI disclosure on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).

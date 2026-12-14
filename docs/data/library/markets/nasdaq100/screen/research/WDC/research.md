@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 50 · Updated 2026-12-12T10:04:47.101857+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-14T22:49:44.626462+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.64
-Rationale: Thin options-only news adds no filing relief; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
+Confidence: 0.65
+Rationale: Press-led storage rebound and CEO HDD pricing runway add cycle colour but zero quant passes and no filing since 20 Nov keep research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -250,3 +250,8 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 The post-22:48 batch is thin: three Yahoo options contract quote pages only; no WDC-specific fundamentals in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-14T22:49:44.626462+00:00
+Sunday’s batch reports a storage rebound (WDC cited up about 6–7%) on JPMorgan memory optimism, a Bank of America $2tn 2030 memory estimate and CEO commentary that HDD price gains may run three to four quarters before plateauing; TrackFlex/UltraSMR and duopoly pricing pieces add product and competitive colour.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K; near-peak memory warnings in peer coverage are cyclical colour only.

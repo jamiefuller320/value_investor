@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 55 · Updated 2026-12-12T09:26:24.387003+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-14T22:04:52.835309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.50
-Rationale: On-file Q3 10-Q still shows ~$174bn RPO, but repeated Nvidia chip-strategy press (~9% Friday fall) weakens the hold case without new Dell guidance.
+Rationale: On-file Q3 10-Q (~$174bn RPO) supports scale, but Friday Nvidia-leasing selloff and memory-cost margin press weaken the strong-buy case without fresh Dell guidance.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -273,3 +273,8 @@ Screen remains **hold**; supplier-model press weakens sentiment without Dell gui
 The 09:26 UTC batch largely repeats Friday Nvidia chip-supply model-shift copy (press cites ~8–9% fall) and generic forecast headlines; no new Dell SEC extracts.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt, $29.4bn inventories) is unchanged.  
 Screen remains **hold**; no material change beyond prior supplier-model sentiment.
+
+### 2026-12-14T22:04:52.835309+00:00
+Since 12 Dec, press mixes a Monday ~3.8% rebound, Susquehanna/Seeking Alpha on 2027 server demand and export exposure, and bullish valuation copy with Friday ~8–9% Nvidia-leasing selloff and memory-cost PC margin warnings.  
+Executive share-sale and stalled Nscale data-centre headlines are news only; on-file Q3 FY2027 10-Q (~$174bn RPO) is unchanged with no new SEC extracts.  
+Quantitative screen is now **strong_buy**; supplier-model and cyclical risks are unchanged.

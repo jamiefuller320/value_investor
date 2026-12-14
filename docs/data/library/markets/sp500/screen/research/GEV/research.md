@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 49 · Updated 2026-12-12T09:56:00.025070+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-14T22:40:40.663194+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.57
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; 12 Dec news is options-only—oversupply, offshore wind and neocloud timing continue to weaken the buy case.
+Confidence: 0.58
+Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; 14 Dec Citi Buy is commentary-only—oversupply, offshore wind and the FCF-basis gap still weaken the buy case.
 RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
 
 ## Weekly updates
@@ -242,4 +242,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and F
 ### 2026-12-12T09:56:00.025070+00:00
 Since 11 Dec 22:39 UTC, the incremental batch is three options-page headlines only; no new SEC filings or sourced financial changes.  
 09:55 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-14T22:40:40.663194+00:00
+14 Dec batch centres on Citigroup’s upgrade to Buy (price target $988) and a ~4% share move, plus backlog/AI-power commentary; no new SEC filings in the pack.  
+22:40 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.

@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 51 · Updated 2026-12-11T23:03:55.282705+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-14T23:04:26.596653+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: Break-up and Medicare-for-All commentary is sentiment only; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the buy screen case.
+Rationale: Valuation and sell-side rebound pieces are sentiment only; unresolved CMS star-rating litigation, Medicare Advantage exits and Medicaid margin risk still weaken the strong-buy screen case.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -254,4 +254,9 @@ No new interim SEC filing body; firm-specific CMS payment impact remains unquant
 ### 2026-12-11T23:03:55.282705+00:00
 Since the 19:25 refresh, headlines add a modest session decline (~1.1%) and Mark Cuban commentary linking Medicare-for-All to break-up risk for UNH’s insurance–Optum structure.  
 CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-14T23:04:26.596653+00:00
+12–14 Dec news adds Medicaid funding-gap margin risk, 228-county 2027 Medicare Advantage exits, and bargain/rebound pieces after recent weakness; Morgan Stanley cites upside against unchanged CMS audit and star-rating stress.
+CMS star-rating litigation and Goldman’s conviction-list exit are unchanged; screen strong_buy cash metrics are unchanged.
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.

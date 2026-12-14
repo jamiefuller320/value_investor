@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:49:32.912152+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-14T22:31:38.978855+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.71
-Rationale: Research still weakens the buy case: split fair-value commentary only, no filings after Q3; leverage, litigation, dividend cover and patent-cliff risks persist.
+Rationale: Research still weakens the buy case: ELREXFIO Phase 3 is press-only and filings still end at Q3; leverage, litigation, dividend cover and patent-cliff risks persist.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -246,3 +246,8 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and di
 The 12 Dec batch adds press on fair value edging higher (about US$29.72 to US$30.45) and split analyst targets on pipeline, earnings and capital returns; commentary only.  
 A Google-news Pembina Pipeline (PPL-PFE.TO) quote page is not Pfizer; no new issuer fundamentals beyond press.  
 No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-14T22:31:38.978855+00:00
+The 14 Dec batch adds press that MagnetisMM-5 ELREXFIO beat a daratumumab-based triplet in relapsed multiple myeloma; not corroborated in new SEC filings.  
+Commentary repeats HSBC’s Buy and US$35 target, a scheduled 2027 financial outlook discussion, and dividend–FCF or obesity-pipeline pieces; most items are options quote pages.  
+No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.

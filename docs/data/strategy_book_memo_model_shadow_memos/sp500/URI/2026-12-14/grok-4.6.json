@@ -1,0 +1,20 @@
+{
+  "finished_at": "2026-12-14T23:10:19.684365+00:00",
+  "influences_live": false,
+  "inputs": {
+    "basis": "committed_head",
+    "files": 33,
+    "filing_bodies": 21,
+    "git_commit": "523b202eb0610e4a82d5c34cd235161bd015d9e5",
+    "sha256": "cf3cd24661e4d733ca444e4e38494688a98b5469ef20c3a476efc3a3a981d132"
+  },
+  "market": "sp500",
+  "model": "grok-4.6",
+  "rationale": "Research weakens the buy: dividend screens pass while statutory OCF\u2212CapEx dividend cover is below 1.0\u00d7 (FY2024 0.96\u00d7; 9M 2026 0.85\u00d7), screen TTM FCF $1.71bn is not filing-aligned, and $14.7bn debt plus cyclicality persist.",
+  "raw_sha256": "cbc1fed25a4f2c4950baaec02f6a42b806114c7979bdfdca0a8cd85a568ebdd3",
+  "raw_text": "RESEARCH VERDICT\nVerdict: caution\nRisk: high\nConfidence: 0.68\nRationale: Research weakens the buy: dividend screens pass while statutory OCF\u2212CapEx dividend cover is below 1.0\u00d7 (FY2024 0.96\u00d7; 9M 2026 0.85\u00d7), screen TTM FCF $1.71bn is not filing-aligned, and $14.7bn debt plus cyclicality persist.\nRiskTags: cyclical, leverage, liquidity, competitive\n\nEVIDENCE\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Net cash provided by operating activities 4,934 3,934 Cash Flows From Investing Activities: Payments for purchases of rental equipment ( 4,339 ) ( 3,576 )\" \u2014 9M 2026 statutory OCF $4.934bn versus rental capex $4.339bn (plus $280m other equipment purchases), so OCF\u2212CapEx is $315m before dividends.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Dividends paid ( 371 ) ( 350 ) Net cash used in financing activities ( 1,284 ) ( 1,129 )\" \u2014 9M 2026 dividends $371m exceed that $315m statutory OCF\u2212CapEx (cover 0.85\u00d7); FY2024 SEC XBRL was already 0.96\u00d7 ($416m FCF vs $434m dividends).\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"On October 21, 2026, our Board of Directors declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026.\" \u2014 No interim cut is flagged, so the dividend-family pass sits in tension with sub-1.0\u00d7 filing cover rather than a cut overlay.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Common stock repurchased, including tax withholdings for compensation ( 1,191 ) ( 1,338 )\" \u2014 9M 2026 buybacks of $1.191bn dwarf statutory FCF, so capital returns are not funded by OCF\u2212CapEx.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"significant indebtedness, which totaled $14.7 billion at September 30, 2026 and requires a significant amount of cash for debt service\" \u2014 Leverage and liquidity remain open: adjusted_signal stayed buy because Financial Health failed in the screen but cyclical/dividend-sustainability overlays did not fire.\n- [filings/bodies/65d6a6cd66ee9843.txt] \"At December 31, 2025, our total indebtedness was $14.2 billion.\" \u2014 Year-end 2025 debt of $14.2bn (SEC OCF $5.19bn) underpins the screen\u2019s high D/E and weak current-ratio fails; FY2025 XBRL capex is untagged so statutory FCF is unknown versus Yahoo FCF $662m.\n- [filings/bodies/65d6a6cd66ee9843.txt] \"the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry;\" \u2014 Construction/industrial cyclicality is explicit in the 10-K, yet the snapshot has cyclical_exposure_detected false, so that overlay tension is still open.",
+  "role": "challenger",
+  "session": "2026-12-14",
+  "ticker": "URI",
+  "verdict": "caution"
+}

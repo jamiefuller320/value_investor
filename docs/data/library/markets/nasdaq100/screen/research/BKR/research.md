@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 51 · Updated 2026-12-12T09:19:31.925006+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-14T21:57:43.462599+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; UBS/Goldman Buy headlines are sentiment-only—normalised post-Chart BKR earnings remain unverified in supplied filings.
+Confidence: 0.76
+Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the screen; the 14 Dec 8-K SSPS–Expro sale advances portfolio shift but pro-forma BKR earnings post-close remain unverified in supplied filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -255,3 +255,8 @@ No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earning
 12 Dec batch adds only a routine US rig-count headline (608 rigs nationally, up one; weaker prices cited)—not a filing update since the 11 Dec UBS/Goldman refresh.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 20 Nov 8-K; normalised post-Chart BKR earnings remain unverified in supplied primary filings.
+
+### 2026-12-14T21:57:43.462599+00:00
+14 Dec 8-K confirms ~$3.5bn SSPS sale to Expro (cash, Expro ordinary/preferred shares, holdback); UBS headlines frame it as a higher-margin portfolio shift.  
+Strong-buy screen unchanged with Q3 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+Pro-forma post-divestiture BKR earnings and transaction close remain unverified beyond the Purchase Agreement summary in the 8-K.

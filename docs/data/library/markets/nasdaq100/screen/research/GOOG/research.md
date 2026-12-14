@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 14 · Updated 2026-12-12T09:33:55.838146+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-14T22:13:20.719782+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.57
-Rationale: Ives’s 2027 pick is a modest bull offset, but repeated negative-FCF and search-competition commentary without new filings keeps research only modestly aligned with the buy screen.
+Confidence: 0.58
+Rationale: JPMorgan and Jefferies 2027 AI commentary modestly supports the buy screen, but unchanged TTM negative-FCF and no new Alphabet filings keep research only modestly aligned.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -78,3 +78,8 @@ No material change to the accumulate view.
 Since the 22:10 pass, headlines add Ives naming Alphabet among 2027 AI winners, Gil Luria’s negative-FCF framing, Meta-versus-search competition, and commentary on a ~6% weekly share drop.  
 Anthropic/antitrust consolidation stories are incremental peer noise, not new Alphabet SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).
+
+### 2026-12-14T22:13:20.719782+00:00
+Since 12 Dec, JPMorgan names Alphabet among its top 2027 Magnificent Seven ideas; Jefferies highlights longer-term AI-agent positioning versus Meta despite early Gemini-vs-Muse tests.  
+Arnold Foundation’s reported 13F is concentrated in Alphabet; Seeking Alpha rating pieces and a sub-$283 technical headline are commentary only—not company filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).

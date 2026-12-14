@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 51 · Updated 2026-12-12T09:24:39.389259+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-14T22:03:08.643739+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Steady Q3 revenue and FCF still support the screen, but the Citi outsourcing-cut anecdote mildly weakens the strong-buy case; M&A and regulatory themes remain unconfirmed in EDGAR.
+Rationale: Refreshed Q3 revenue and FCF still support the screen, but unconfirmed Citi outsourcing-cut and AI-peer headlines mildly weaken the strong-buy case; no new EDGAR after 29 Oct 2026.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
 
 ## Weekly updates
@@ -253,3 +253,8 @@ Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green
 The 12 Dec 09:24 news batch since the 11 Dec 22:01 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-14T22:03:08.643739+00:00
+The 14 Dec batch since 12 Dec adds Form 144 officer sale intent, Yahoo relative-performance commentary, and an Accenture peer headline—not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

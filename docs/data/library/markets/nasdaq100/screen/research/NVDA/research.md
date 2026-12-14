@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 31 · Updated 2026-12-12T09:47:01.442823+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-14T22:28:33.552012+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q weaknesses and probes plus the Dec 8-K conduct and pay disclosures still weaken the strong buy case.
+Rationale: Filed nine-month OCF ~$122.7B supports the screen, but the 9 Dec 10-Q control weaknesses and probes plus Washington and AI risk-off press still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -151,3 +151,8 @@ Nine-month operating cash flow remains $122.7B on that 10-Q; filed probes, contr
 Since 02:35, the batch is mostly unrelated retail headlines; press cites a third-party NVDA downgrade, AI-trade pessimism and Cathie Wood-style AI bargain-hunting—not new company or regulatory disclosures.  
 The 09:46 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K already in the set; nine-month operating cash flow remains $122.7B on that filing.  
 Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-14T22:28:33.552012+00:00
+13–14 Dec press cites AI-led risk-off, NVDA weakness and reported lows, with Huang’s post-reinstatement rally fully reversed in coverage; analysts reportedly cut targets amid neocloud-funding and scrutiny themes.  
+Headlines flag Washington as the next catalyst, including press on a 17 Dec Senate session; commentary on the filed 10-Q and export controls dominates—not new company disclosures.  
+The 22:28 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K; nine-month operating cash flow remains $122.7B on that filing.

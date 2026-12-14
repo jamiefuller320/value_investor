@@ -1,6 +1,6 @@
 # Jack Henry & Associates, Inc. (JKHY) — Research memo
 
-_Version 3 · Updated 2026-12-12T09:40:58.318742+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-14T22:21:20.107234+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Filing-backed Q1 FY27 growth and ~$507m FCF still support the screen buy; no new news corroborates or refutes the Dec investor-solicitation headline; AI/competitive and FY27 outlook overhang unchanged.
+Rationale: Q1 FY27 filings and ~$507m FCF still support the screen buy; post-12 Dec news is only a syndicated forecast headline with no new SEC fact; competitive, regulatory and litigation overhangs are unchanged.
 RiskTags: competitive, regulatory, litigation
 
 ## Weekly updates
@@ -21,3 +21,8 @@ The essay body still ends at Q3 FY26; the screen remains **buy** on refreshed ca
 
 ### 2026-12-12T09:40:58.318742+00:00
 No material change. The news batch since the 11 Dec verdict is empty; filings and screen inputs were re-fetched with the same Q1 FY27/FY26 10-K picture and ~$507m FCF buy signal.
+
+### 2026-12-14T22:21:20.107234+00:00
+No material change since 12 Dec: the news batch has one syndicated stock-forecast headline (13 Dec), with no new SEC or operational detail.  
+The screen remains **buy** on ~$507m FCF; the Q1 FY27 and FY26 10-K picture is unchanged.  
+The December investor-solicitation headline is still uncorroborated in SEC extracts.

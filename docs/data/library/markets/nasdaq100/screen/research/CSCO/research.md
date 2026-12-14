@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 49 · Updated 2026-12-12T09:24:11.381477+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-14T22:02:53.489757+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Options and chart noise only since the last pull; CFO hyperscale outlook still modestly supports the buy screen—CISA patching, post-rally valuation and governance cap conviction.
+Rationale: A cited ~$100bn campus-refresh opportunity and Splunk SecOps colour modestly support the buy screen; GuruFocus DCF overvaluation, rally headlines and no new SEC bodies cap conviction.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -243,3 +243,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 11 Dec evening pass, the batch adds only generic Yahoo options quotes and a StockTitan chart page; nothing company-specific.  
 No new SEC filing bodies in the supplied sources.  
 **Buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue; CISA patching, CFO hyperscale commentary and governance themes are unchanged.
+
+### 2026-12-14T22:02:53.489757+00:00
+Since the 12 Dec pass, Yahoo cites a ~$100bn campus-network refresh opportunity from AI and security; headlines also note a ~3.7% 14 Dec session gain and GuruFocus DCF overvaluation.  
+Splunk SecOps and export-scandal cybersecurity colour are narrative only; Arista, Ciena and HPE are peer noise, with many options-quote items.  
+No new SEC filing bodies; **buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue per the snapshot.

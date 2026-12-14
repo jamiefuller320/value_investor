@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 22 · Updated 2026-12-12T09:01:31.501757+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-14T21:39:36.300073+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.51
-Rationale: Research stays neutral on hold: zero models pass; filings and IR still empty; FY2025 OCF ~S$1.07bn unchanged; DPU cover unverified and vendor revenue/EBITDA gaps persist.
+Rationale: Research stays neutral on hold: one TipRanks headline on fee-unit issuance lacks filing detail; filings and IR still empty; zero models pass; FY2025 OCF ~S$1.07bn unchanged; DPU cover unverified.
 RiskTags: leverage, cyclical, liquidity
 
 ## Weekly updates
@@ -109,3 +109,8 @@ FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flo
 No new articles in the 12 Dec news batch since the 11 Dec structured verdict.  
 12 Dec source refresh: filings index and IR presentation metrics remain empty; zero models still pass on hold.  
 FY2025 filing-aligned operating cash flow is still ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows carried forward again.
+
+### 2026-12-14T21:39:36.300073+00:00
+One new headline in the 14 Dec batch (TipRanks: units issued for acquisition fee); other hits are peer REIT or index-ETF pages, not CLAR announcements.  
+14 Dec source refresh: filings index and IR presentation metrics still empty; zero quantitative models pass on hold.  
+FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow suppressed; revenue and EBITDA vendor rows carried forward.

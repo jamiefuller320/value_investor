@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 35 · Updated 2026-12-12T10:00:14.276441+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-14T22:44:49.765075+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: December pulls add nothing new; the November trading statement and completed £100m buyback support the strong buy screen, while cyclical risks and no FY full-year results in the files cap conviction.
+Rationale: Planned board succession and commentary-only news do not change November guidance; research modestly supports the buy screen while cyclical exposure and no FY results date in the files cap conviction.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -175,3 +175,8 @@ Quant screen remains **strong buy** (two weeks, stable) with neutral timing; ful
 No trading update or full-year results since the 12 November statement; the 12 December filings pull still shows no RNS after the 1 December total voting rights filing.  
 The news batch since the 11 December late-evening refresh is empty—no material new disclosure.  
 Quant screen remains **strong buy** (two weeks, stable) with neutral timing; full-year results date is not in the files.
+
+### 2026-12-14T22:44:49.765075+00:00
+14 December RNS sets planned board changes: Laurie Bowen joins as independent NED from March 2027; Paula Bell to retire at the May 2027 AGM; Stephen King to chair Audit and Risk—no trading or results disclosure.  
+News is one Kalkine piece on record order book momentum, in line with the 12 November trading statement only.  
+Quant screen is **buy** (one week, deteriorating from strong buy) with neutral timing; full-year results date is not in the files.

@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 31 · Updated 2026-12-12T10:03:03.079392+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-14T22:47:51.384589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Research still weakens hold: zero quant passes, fair-value cuts and limited FCF return persist; CFO buyback headlines are unconfirmed in new filings.
+Confidence: 0.61
+Rationale: Research still weakens the buy case: zero quant passes and limited FCF return remain, whilst bullish 2027 visibility and CFO cycle comments are press-only, not new filings.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -153,3 +153,8 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 Post-22:46 headlines are Yahoo STX options contract pages only; no new company filings.  
 CFO buyback pledge, fair-value-cut and limited FCF-return themes from 10–11 Dec remain the last substantive coverage.  
 Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-14T22:47:51.384589+00:00
+14-Dec coverage highlights output largely committed through 2027 and CFO comments that the HDD upcycle can continue, plus a cited ~5% rally; autumn-style price rises may not repeat and valuation remains debated.  
+Peer WDC plateau timing and memory-sector rally are sector colour only; no new company filings in this batch.  
+Quantitative screen is now **buy** (new), but zero models pass; on-file OCF/FCF metrics are unchanged.

@@ -1,15 +1,15 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 3 · Updated 2026-12-12T10:10:14.635100+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-14T22:54:08.761271+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.72
-Rationale: Filing-backed Q2–Q3 earnings recovery still supports the screen buy, but renewed Brent weakness and the share sell-off keep cyclical and balance-sheet risks in focus.
+Confidence: 0.68
+Rationale: Unchanged Q2–Q3 filings and mixed sell-side revisions (Morgan Stanley target trims, Scotiabank Sector Perform) leave research neutral on the screen hold amid crude volatility.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -23,3 +23,8 @@ On 11 Dec, crude fell to four-month lows and energy shares including CVX sold of
 No new SEC filings since the 11 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.
 Coverage highlights Brent below $85 (lowest since August) and about a 5% fall in Chevron and peer energy shares.
 CEO Mike Wirth is quoted saying near-term oil prices do not drive capital plans, with a cited 2027 budget of about $18bn.
+
+### 2026-12-14T22:54:08.761271+00:00
+No new SEC filings since the 12 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Morgan Stanley trimmed CVX price targets on Friday while keeping buy ratings; Scotiabank initiated at Sector Perform ($241); press notes an overnight rebound after the crude-led weekly drop.  
+Coverage recaps the 11 Dec ~5.5% sell-off, Guyana free-cash-flow commentary, and near-term oil/geopolitical volatility without new company disclosures.

@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 9 · Updated 2026-12-12T09:21:57.810131+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-14T22:00:53.570796+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Filing-aligned FY26 cash generation remains solid, yet cyclical order timing and screen FCF-yield/valuation fails mean research only partly supports the Hold signal.
+Rationale: FY26 filing-aligned cash is unchanged; the Kalkine Minelab/dividend item is uncorroborated, and cyclicality plus screen FCF-yield/valuation fails mean research only partly supports Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -53,3 +53,8 @@ Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-
 No new articles in the 09:21 UTC news batch since the 21:59 refresh.  
 Yahoo annuals re-fetched at 09:21 UTC are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-yield concerns are unchanged.
+
+### 2026-12-14T22:00:53.570796+00:00
+Since the 12 Dec refresh, the news batch adds one Kalkine headline on higher fully franked dividends and Minelab sales above AUD 360m; no new filing text in that window.  
+Yahoo annuals re-fetched 14 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior snapshot still shows raw Buy with Hold overlay (P/E 56.8; FCF-yield/earnings-quality fail).

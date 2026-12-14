@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 51 · Updated 2026-12-12T09:24:59.112422+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-14T22:03:29.089392+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 profits and cash in filings still support accumulate; news-only Omnicare sale and undisclosed split/MA risks keep research below the strong-buy screen.
+Rationale: Q3 and annual filing profits and cash still support accumulate; post-12 Dec news is valuation commentary and PR only—split and MA risks keep research below the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -253,3 +253,8 @@ No material change to the accumulate overlay versus the 18:20 refresh.
 Since the 11 Dec 22:01 UTC refresh, one headline names LSE CVSG (UK veterinary), not CVS Health; BenefitsPRO repeats Tennessee PBM suit progress already in the 9 Dec batch (news only).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 11 Dec refresh.
+
+### 2026-12-14T22:03:29.089392+00:00
+Since the 12 Dec refresh, headlines add dividend and undervaluation commentary, a Seeking Alpha valuation-versus-risks piece, Omnicare interim-CEO PR, and Aetna maternal-care initiatives (news only, not filings).  
+UnitedHealth Medicare Advantage commentary still frames sector pressure including CVS; retail-media and seasonal consumer items are operational noise.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.

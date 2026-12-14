@@ -1,6 +1,6 @@
 # Boliden AB (publ) (BOL.ST) — Research memo
 
-_Version 5 · Updated 2026-11-19T02:56:23.252943+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-14T22:53:02.395015+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Q3 2026 interim and 2025 ESEF back solid cyclical earnings and governance, but capex-heavy FCF, Nexa-linked leverage and metal-price dependence only partly confirm the screen buy case.
+Confidence: 0.67
+Rationale: UBS upgrade and Nexa-deal press modestly support valuation after price falls, but filed Q3 metrics still show capex-heavy TTM FCF and leverage, only partly confirming the screen buy.
 RiskTags: cyclical, leverage, pension, regulatory, other
 
 ## Weekly updates
@@ -33,3 +33,8 @@ No material change.
 No new articles in the news batch since the 23:46 UTC refresh; filings and Yahoo financials were re-fetched without changing the in-file narrative.  
 Q3 interim, Nexa-linked leverage and capex-heavy FCF themes stand as before.  
 No material change.
+
+### 2026-12-14T22:53:02.395015+00:00
+News since 19 Nov: four third-party pieces (UBS buy upgrade 30 Nov, Nexa/deal and bargain-themed articles, 1 Dec supply-chain mining list); not company filings.  
+Yahoo refresh 14 Dec: TTM FCF ~SEK 3.75bn, Q3 cash ~SEK 5.81bn; capex and debt themes match the Q3 interim narrative.  
+No new regulatory releases after Q3 2026; core leverage and cyclical risks unchanged.

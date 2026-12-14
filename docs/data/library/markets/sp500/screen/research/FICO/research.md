@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 21 · Updated 2026-12-12T09:27:11.978225+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-14T22:05:22.332746+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: On-file FY2026 10-K and cash flow still support the screen buy; the 09:26 UTC batch adds only Seeking Alpha monopoly/VantageScore commentary, with CRA, leverage and regulatory risks unchanged.
+Rationale: On-file FY2026 10-K and cash flow still support the screen buy; the 14 Dec batch adds fall/guidance headlines and bullish analyst takes but no new filings—CRA, leverage and regulatory risks unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -102,4 +102,9 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 ### 2026-12-12T09:27:11.978225+00:00
 The 09:26 UTC batch adds two Seeking Alpha headlines on monopoly status and VantageScore competitive timing (headline cites 2028); no new company SEC disclosures in this run.  
 On-file filings (through FY2026 10-K and Q3 FY2026 10-Q) and the prior earnings narrative are unchanged.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-14T22:05:22.332746+00:00
+The 22:05 UTC batch adds Yahoo/Trefis share-fall and withheld FY2027 guidance commentary, Trefis on a cited 10-day ~14% slide, Seeking Alpha upgrade and a Barclays Buy headline; mostly options pages otherwise.  
+On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

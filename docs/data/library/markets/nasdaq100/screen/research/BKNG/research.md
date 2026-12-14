@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:19:13.835625+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-14T21:57:17.680873+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: One options headline only since the last pull; filings unchanged. Research still confirms FCF and screen cheapness, but unchanged cyclical, regulatory, competitive and leverage risks keep accumulate.
+Rationale: Filings unchanged; news is mostly options stubs plus repeat Burry and Chewy-comparison headlines. Research still confirms FCF and screen cheapness; prior risk mix unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -250,3 +250,8 @@ No material change.
 Since the 11 Dec 21:55 UTC verdict, the 12 Dec batch adds one Yahoo options-chart stub only; the supplied summary adds no fundamental detail.  
 EDGAR re-fetch at 09:19 UTC still shows 23 filings and 22 bodies with no new extracts.  
 No material change.
+
+### 2026-12-14T21:57:17.680873+00:00
+Since the 12 Dec verdict, readable flow is a repeat Chewy comparison, another Michael Burry cheapness headline, and mostly options-chart stubs; Virgin Hotels coverage is unrelated.  
+EDGAR re-fetch at 21:56 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.

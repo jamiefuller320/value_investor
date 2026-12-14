@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 39 · Updated 2026-12-12T09:47:23.220059+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-14T22:29:26.981973+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Wall Street Zen downgrade headline is opinion-only; no filings after the routine 10 Dec repurchase 8-K—research stays neutral on buy; Q1 beat, negative Sep FCF and zero families passing temper conviction.
+Rationale: Zacks Hold and repurchase 8-K press are opinion or routine disclosure only; no operating filings after 10 Dec—research neutral on buy; Q1 beat, negative Sep FCF and zero families passing temper conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -194,4 +194,9 @@ Screen buy signal and accumulate research overlay unchanged.
 ### 2026-12-12T09:47:23.220059+00:00
 Press cites a Wall Street Zen rating downgrade (MarketBeat headline only); it adds no filing-backed operating detail.  
 The 09:47 UTC filings index shows no SEC items after the routine 10 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-14T22:29:26.981973+00:00
+Filings index adds a routine 14 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme; body matches prior buyback disclosures only.  
+Press cites Zacks Hold downgrade (12 Dec), GuruFocus/Quantisnow on the 8-K, plus price and chart pages—no filing-backed operating detail.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.

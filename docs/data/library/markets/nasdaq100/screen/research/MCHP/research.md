@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 31 · Updated 2026-12-12T10:00:40.090823+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-14T22:45:20.208144+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.58
-Rationale: Demand and backlog commentary modestly supports recovery, but on-file FY2026 FCF still trails common dividends and thin cash versus net debt leaves research neutral on the screen buy.
+Rationale: Third-party demand and DCS spin-out pieces mildly support the cycle, but on-file FY2026 FCF still trails common dividends and cash remains thin versus net debt, so research stays neutral on the buy screen.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
 
 ## Weekly updates
@@ -153,3 +153,8 @@ Refreshed annual and quarterly files (11 Dec 22:44 UTC) still show FY2026 FCF be
 Since the 11 Dec refresh, the batch adds third-party dividend-comparison and share-price headlines plus an unrelated Nasdaq-100 reshuffle item; no new company filings.  
 Refreshed annual and quarterly files (12 Dec) still show FY2026 FCF below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.
+
+### 2026-12-14T22:45:20.208144+00:00
+Since the 12 Dec refresh, headlines add third-party DCS spin-out and demand-recovery commentary, a post-quantum cryptography rollout piece, and Ethernet portfolio expansion; no new company filings in the batch.  
+Refreshed annual and quarterly files (14 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change to the filing-backed balance-sheet or dividend-coverage picture.

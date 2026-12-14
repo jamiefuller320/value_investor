@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 28 · Updated 2026-12-12T09:45:23.418109+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-14T22:27:12.271811+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Seeking Alpha downgrade chatter on Alphabet–Anthropic rivalry weighs on sentiment; Ives’s 2027 bull call is commentary only—with no new financials, research still modestly confirms the buy screen.
+Confidence: 0.66
+Rationale: Azure/M365 outages and IIS-linked breach headlines weigh on sentiment without new disclosures; the September filing picture is unchanged, so research still modestly confirms the buy screen.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -142,3 +142,8 @@ No new interim or annual financials in this batch; prior OpenAI, capex and custo
 Since the 02:35 pass, headlines cite a Seeking Alpha rating downgrade framing Alphabet and Anthropic competitive pressure; Dan Ives names MSFT among 2027 AI winners amid volatile neocloud-financing commentary.  
 A peripheral crypto-and-AI-agents piece does not update Microsoft fundamentals.  
 No new SEC filings or sourced interim financials; the September filing-based picture is unchanged—DMA Azure gatekeeper and prior overhangs stand.
+
+### 2026-12-14T22:27:12.271811+00:00
+A global Azure disruption—from a cited storage bug, not a cyberattack—affected M365 in West Europe, third-party apps and airline operations; Microsoft reported recovery.  
+Headlines link patched flaws to an Etherscan breach and hacks at many US agencies; Monday tech weakness on AI and Fed fears added pressure.  
+No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.

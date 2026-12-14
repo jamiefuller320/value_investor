@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 50 · Updated 2026-12-12T10:00:59.001970+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-14T22:45:37.432287+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.71
-Rationale: Automotive-memory and contract/supply editorials modestly support demand versus cyclical pullback pieces, but no new filings ahead of 17 Dec results—research still only partly aligns with strong buy.
+Rationale: Earnings-week editorials mix beat-preview and buyback bulls with target cuts and memory-glut pieces; no new filings—research still only partly aligns with strong buy before 17 Dec.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -246,3 +246,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Follow-on headlines add automotive-memory leadership and mixed cyclical buy-versus-wait editorials (~36% off highs), plus week-ahead focus on 17 Dec earnings; Friday’s tech bounce is macro colour only.  
 No new filings or sourced financials in this batch.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-14T22:45:37.432287+00:00
+14 Dec coverage centres on 17 Dec Q1 results after a wave of analyst target cuts, offset by beat-preview and buyback-restart bulls and MU gaining on the session despite a wider tech selloff.  
+Headlines tie Oracle earnings week to AI-trade scrutiny; Seeking Alpha mixes memory-glut concern with strong-buy editorials—editorial only.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.

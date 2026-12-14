@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 13 · Updated 2026-12-13T09:04:51.239492+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-14T21:56:52.606886+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Singapore CEO succession and sell-side or macro headlines add no filing evidence; the stable buy screen and on-file payout metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
+Rationale: RTO review and third-party sell-side headlines add no issuer filings; the stable buy screen and on-file payout metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -72,4 +72,9 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 ### 2026-12-13T09:04:51.239492+00:00
 Since the 12 Dec refresh, the batch adds a reported Singapore CEO appointment (Alexander Harrison retiring), commentary on recent share-price weakness, and Barclays sell-side or macro research on other names—not new issuer accounts.  
 The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-14T21:56:52.606886+00:00
+Since the 13 Dec refresh, headlines include a reported staff pushback prompting review of the two-day return-to-office policy, Barclays sell-side notes on Hims & Hers, and a private-bank India interview—not new issuer accounts.
+Third-party commentary on recent share-price weakness and earnings-linked valuation; the buy screen (16 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.

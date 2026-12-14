@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 63 · Updated 2026-12-12T09:23:28.967193+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2026-12-14T22:02:00.512304+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and AI-disruption sentiment still weaken the Strong Buy case.
+Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and ServiceNow rivalry coverage still weaken the Strong Buy case.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -310,3 +310,8 @@ No material change.
 Seeking Alpha (12 Dec) adds ultra-bullish valuation commentary framing CRM near 2008 price/sales lows; not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
+
+### 2026-12-14T22:02:00.512304+00:00
+14 Dec headlines stack peer-group cheapness and dip-buy cases against ServiceNow coverage citing ~40% growth in large CRM deals as a renewal threat.  
+Snowflake-led AI-winner narratives contrast CRM’s reported YTD drawdown; sector AI-agent commentary is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
