@@ -35,11 +35,14 @@ from value_investor.research.filings import (
     _ir_allowlist_row_needs_body_refetch,
     _ir_body_content_hash,
     _is_investegate_ai_summary_body,
+    _is_lse_rns_pdf_url,
+    _is_lse_rns_url,
     _is_other_results_rns_row,
     _is_statutory_results_headline,
     _issuer_matches_sec_name,
     _match_ir_row_to_investegate,
     _normalize_rns_document_url,
+    _resolve_lse_news_article_embedded_pdf,
     _rns_row_needs_body_refetch,
     _sanitize_investegate_announcement_url,
     _scrub_misattributed_filing_rows,
@@ -1843,6 +1846,71 @@ def test_eng_20261210_04_sync_company_metrics_cashflow_from_richest_financials_a
     assert metrics.free_cashflow == pytest.approx(25_153_000.0)
     assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
     assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
+def test_eng_20261213_02_rejects_mismatched_ticker_financials_annual(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261213-02): do not backfill OCF from another ticker's financials_annual.json."""
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    wrong = {
+        "ticker": "OTHER.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 999_000_000.0,
+                "Free Cash Flow": 888_000_000.0,
+            },
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(wrong), encoding="utf-8")
+
+    metrics = CompanyMetrics(ticker="MEGP.L", operating_cashflow=None, free_cashflow=None)
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert filled == []
+    assert metrics.operating_cashflow is None
+    assert metrics.free_cashflow is None
+
+
+def test_eng_20261213_02_backfills_ocf_when_metric_nan(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261213-02): NaN OCF on CompanyMetrics still backfills from annual JSON."""
+    import math
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    metrics = CompanyMetrics(
+        ticker="MEGP.L",
+        operating_cashflow=math.nan,
+        free_cashflow=None,
+    )
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert "operating_cashflow" in filled
+    assert "free_cashflow" in filled
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
 
 
 def test_fetch_annual_financials_includes_cashflow_metrics(monkeypatch):
@@ -20385,6 +20453,229 @@ def test_eng_20261206_01_write_bodies_fetches_rns_google_news_wrapper(tmp_path, 
     assert updated[0]["has_body"] is True
     assert updated[0]["url"] == lse_pdf
     assert (bodies_dir / "iag_fy_gnews.txt").exists()
+
+
+def test_eng_20261213_01_resolve_investegate_document_url_finds_rns_attachment_pdf():
+    """eng-20261213-01: Investegate pages may embed main-market rns-attachment PDF hrefs."""
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    html = f'<p>View PDF <a href="{attachment}">document</a></p>'
+    assert resolve_investegate_document_url(html) == attachment
+
+
+def test_eng_20261213_01_is_lse_rns_pdf_url_recognizes_rns_attachment():
+    """eng-20261213-01: unified RNS fetch must treat rns-attachment paths as LSE PDFs."""
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    news_article = (
+        "https://www.londonstockexchange.com/news-article/TSCO/interim-results-2026-27/17825401"
+    )
+    assert _is_lse_rns_url(attachment) is True
+    assert _is_lse_rns_pdf_url(attachment) is True
+    assert _is_lse_rns_url(news_article) is True
+    assert _is_lse_rns_pdf_url(news_article) is False
+
+
+def test_eng_20261213_01_resolve_investegate_news_article_to_rns_pdf(monkeypatch):
+    """eng-20261213-01: Investegate treasury shells link to LSE news-article wrappers."""
+    article = (
+        "https://www.londonstockexchange.com/news-article/TSCO/interim-results-2026-27/17825401"
+    )
+    lse_pdf = "http://www.rns-pdf.londonstockexchange.com/rns/5705V_1-2026-9-21.pdf"
+    investegate_html = f"""
+    <p>BETA Close X Tesco PLC interim results.</p>
+    <p>Disclaimer* copy available at: {article}</p>
+    """
+    article_html = f'<a href="{lse_pdf}">PDF</a>'
+
+    def fake_get(url, headers=None, timeout=60):
+        if url == article:
+            return article_html.encode("utf-8")
+        raise AssertionError(url)
+
+    monkeypatch.setattr("value_investor.research.filings._http_get", fake_get)
+    assert _resolve_lse_news_article_embedded_pdf(investegate_html) == lse_pdf
+
+
+def test_eng_20261213_01_fetch_rns_filing_body_rns_attachment_pdf(monkeypatch):
+    """eng-20261213-01: body fetch upgrades Investegate HTML to rns-attachment PDF extract."""
+    investegate_url = "https://www.investegate.co.uk/announcement/rns/itv--itv/fy/1"
+    attachment = "https://www.londonstockexchange.com/rns-attachment/pdf/abc/itv-fy2025.pdf"
+    pdf_text = "ITV plc full year results revenue operating profit " + ("x" * 220)
+    monkeypatch.setattr(
+        "value_investor.research.filings.standardise_investegate_lse_fetch_url",
+        lambda url: attachment if "investegate" in str(url) else url,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url, **kwargs: pdf_text if url == attachment else None,
+    )
+    body, headline = fetch_rns_filing_body(investegate_url)
+    assert body == pdf_text
+    assert headline is None
+
+
+def test_eng_20261213_03_resolve_ir_allowlist_canonical_photo_me_host():
+    """eng-20261213-03: photo-me.co.uk IR PDFs canonicalize to me-group.com (TLS mismatch)."""
+    from value_investor.research.filings import _resolve_ir_allowlist_canonical
+
+    legacy = (
+        "https://photo-me.co.uk/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    live = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    assert _resolve_ir_allowlist_canonical(legacy, "MEGP.L") == live
+    www_legacy = legacy.replace("://photo-me", "://www.photo-me")
+    assert _resolve_ir_allowlist_canonical(www_legacy, "MEGP.L") == live
+
+
+def test_eng_20261213_03_load_ir_allowlist_merges_hik_megp_presentation_decks():
+    """eng-20261213-03: builtin allowlist ships HIK/MEGP results-presentation PDFs for ingest IR."""
+    from value_investor.research.filings import fetch_filings_ir_allowlist
+
+    hik_fy = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    megp_h1 = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    hik_urls = {row["url"] for row in fetch_filings_ir_allowlist("HIK.L")}
+    megp_urls = {row["url"] for row in fetch_filings_ir_allowlist("MEGP.L")}
+    assert hik_fy in hik_urls
+    assert megp_h1 in megp_urls
+
+
+def test_eng_20261213_03_refetch_megp_photo_me_url_fetches_via_me_group(
+    tmp_path: Path, monkeypatch
+):
+    """eng-20261213-03: indexed photo-me.co.uk presentation rows migrate and fetch me-group.com."""
+    import hashlib
+
+    from value_investor.research.filings import refetch_ir_allowlist_filing_bodies
+
+    legacy = (
+        "https://photo-me.co.uk/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+    live = (
+        "https://me-group.com/wp-content/uploads/2026/07/"
+        "260713-ME-Group-2026-Interim-Results-Presentation.pdf"
+    )
+
+    def _ir_id(url: str) -> str:
+        return f"ir_{hashlib.sha256(url.encode()).hexdigest()[:16]}"
+
+    filings_dir = tmp_path / "filings"
+    bodies_dir = filings_dir / "bodies"
+    bodies_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "ticker": "MEGP.L",
+                "filings": [
+                    {
+                        "id": _ir_id(legacy),
+                        "source": "ir_allowlist",
+                        "headline": "IR allowlist document — legacy photo-me presentation",
+                        "url": legacy,
+                        "period": "interim",
+                        "has_body": False,
+                        "priority": 125,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    fetched_urls: list[str] = []
+
+    def _fake_ir_fetch(row, **kwargs):
+        fetched_urls.append(str(row.get("url") or ""))
+        return (
+            "ME Group International plc Interim Results H1 2026\nCore Business Activity\n"
+            "Photo.ME Wash.ME segment tables\n"
+            "Core operating margin 12.0% 13.5% 11.0% 12.5%\n"
+            "Proposed interim dividend of 3.6 pence per share\n" + ("detail " * 400),
+            "pdf",
+        )
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.load_ir_url_allowlist",
+        lambda path=None: {"MEGP.L": [legacy]},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_ir_allowlist_body",
+        _fake_ir_fetch,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filings_investegate_company",
+        lambda **kwargs: [],
+    )
+    result = refetch_ir_allowlist_filing_bodies(
+        filings_dir,
+        "MEGP.L",
+        company_name="ME Group International plc",
+        max_bodies=2,
+    )
+    assert result["fetched"] >= 1
+    saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    row = next(
+        f for f in saved["filings"] if f.get("source") == "ir_allowlist" and f.get("has_body")
+    )
+    assert row["url"] == live
+    assert live in fetched_urls
+
+
+def test_eng_20261213_03_refetch_ir_presentation_writes_segment_margin_metrics(
+    tmp_path: Path, monkeypatch
+):
+    """eng-20261213-03: HIK FY deck refetch extracts segment operating margin table metrics."""
+    from value_investor.research.filings import refetch_ir_presentation_sources
+
+    fy_url = (
+        "https://www.hikma.com/media/d54itxkb/"
+        "hikma-pharmaceuticals-plc-2025-fy-presentation-vfinal-260226.pdf"
+    )
+    sample_body = (
+        "Hikma Pharmaceuticals 2025 Full year results\n"
+        "Three high quality businesses\n"
+        "Injectables Branded Hikma Rx\n"
+        "Core operating margin 18.5% 17.2% 16.0% 15.1% 14.0% 13.2%\n"
+        "Cash flow, capex, and balance sheet\n"
+        "Dec 2024 Dec 2025 Operating cash flow 564 436\n" + ("detail " * 400)
+    )
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    sources_dir = tmp_path / "sources"
+    sources_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.load_ir_url_allowlist",
+        lambda path=None: {"HIK.L": [fy_url]},
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filing_body",
+        lambda url: sample_body if url == fy_url else None,
+    )
+    result = refetch_ir_presentation_sources(
+        filings_dir,
+        ticker="HIK.L",
+        company_name="Hikma Pharmaceuticals PLC",
+        sources_dir=sources_dir,
+        max_bodies=1,
+    )
+    assert result["fetched"] >= 1
+    summary = result["ir_presentation_metrics"]
+    assert summary["segment_split_count"] >= 1
+    saved = json.loads((sources_dir / "ir_presentation_metrics.json").read_text(encoding="utf-8"))
+    split_types = {row["split_type"] for row in saved["segment_revenue_splits"]}
+    assert "segment_operating_margin" in split_types
 
 
 def test_eng_20261209_03_overlay_rememo_adjusted_signal_vs_verdict(tmp_path: Path):

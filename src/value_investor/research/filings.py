@@ -131,6 +131,7 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "IMB.L": [
         "https://www.rns-pdf.londonstockexchange.com/rns/8727D_1-2026-5-11.pdf",
     ],
+    # eng-20261213-03: legacy photo-me.co.uk IR PDFs use a broken TLS cert; me-group.com paths serve.
     "MEGP.L": [
         "https://me-group.com/wp-content/uploads/2026/03/ME-Group-Annual-Report-2025.pdf",
         "https://me-group.com/wp-content/uploads/2026/03/ME-Group-2025-Annual-Results.pdf",
@@ -1922,6 +1923,11 @@ _LSE_RNS_PDF_HOSTS = ("rns-pdf.londonstockexchange.com", "docs.londonstockexchan
 _INVESTEGATE_LSE_PDF_PATTERNS = (
     r'https?://(?:www\.)?rns-pdf\.londonstockexchange\.com/rns/[^"\s<>]+\.pdf',
     r'https?://(?:www\.)?docs\.londonstockexchange\.com/[^"\s<>]+\.pdf',
+    r'https?://(?:www\.)?londonstockexchange\.com/rns-attachment/pdf/[^"\s<>]+\.pdf',
+)
+_LSE_RNS_NEWS_ARTICLE_URL_RE = re.compile(
+    r'https?://(?:www\.)?londonstockexchange\.com(?:/en)?/news-article/[^"\s<>]+',
+    re.I,
 )
 # Stub RNS pages ("publishes annual report") often link to IR microsites instead of LSE PDFs.
 _INVESTEGATE_PUBLISHER_LINK_PATTERNS = (r"https?://annualreport\.[a-z0-9.-]+",)
@@ -2431,11 +2437,20 @@ def fetch_filings_investegate_company(
 def _is_lse_rns_url(url: str | None) -> bool:
     """True for LSE RNS hosts including HTML wrapper pages and direct PDFs."""
     lower = (url or "").lower()
-    return any(host in lower for host in _LSE_RNS_PDF_HOSTS)
+    if any(host in lower for host in _LSE_RNS_PDF_HOSTS):
+        return True
+    if "londonstockexchange.com" in lower:
+        return "/rns-attachment/" in lower or "/news-article/" in lower
+    return False
 
 
 def _is_lse_rns_pdf_url(url: str | None) -> bool:
-    return _is_lse_rns_url(url) and (url or "").lower().endswith(".pdf")
+    lower = (url or "").lower()
+    if not _is_lse_rns_url(url):
+        return False
+    if "/rns-attachment/" in lower and lower.rstrip("/").endswith(".pdf"):
+        return True
+    return lower.endswith(".pdf")
 
 
 def resolve_lse_document_url(html: str) -> str | None:
@@ -3204,9 +3219,28 @@ def _resolve_investegate_publisher_annual_report_pdf(html: str) -> str | None:
     return None
 
 
+def _resolve_lse_news_article_embedded_pdf(html: str) -> str | None:
+    """
+    Follow an LSE ``news-article`` link embedded in Investegate RNS HTML to the PDF.
+
+    Treasury-service and similar RNS pages often only paste a main-market news-article URL
+    rather than an ``rns-pdf`` href (eng-20261213-01).
+    """
+    match = _LSE_RNS_NEWS_ARTICLE_URL_RE.search(html or "")
+    if not match:
+        return None
+    article_url = match.group(0).rstrip("/\"'")
+    if _is_lse_rns_pdf_url(article_url):
+        return article_url
+    return resolve_lse_rns_document_url(article_url)
+
+
 def resolve_investegate_document_url(html: str) -> str | None:
     """Extract a direct document URL embedded in an Investegate announcement page."""
     pdf_url = resolve_lse_document_url(html)
+    if pdf_url:
+        return pdf_url
+    pdf_url = _resolve_lse_news_article_embedded_pdf(html)
     if pdf_url:
         return pdf_url
     return _resolve_investegate_publisher_annual_report_pdf(html)
@@ -6360,6 +6394,27 @@ _IR_ALLOWLIST_TICKER_URL_CANONICAL: dict[str, dict[str, str]] = {
     },
 }
 
+# Hostnames that fail TLS or 404 but share wp-content paths on a live issuer domain.
+_IR_ALLOWLIST_HOST_ALIASES: dict[str, str] = {
+    "photo-me.co.uk": "me-group.com",
+    "www.photo-me.co.uk": "me-group.com",
+}
+
+
+def _rewrite_ir_allowlist_host_alias(url: str) -> str:
+    """Map dead or mis-certificate IR hosts onto the live fetch domain (MEGP.L legacy photo-me)."""
+    cleaned = str(url or "").strip()
+    if not cleaned:
+        return cleaned
+    parsed = urllib.parse.urlparse(cleaned)
+    host = parsed.netloc.lower()
+    replacement = _IR_ALLOWLIST_HOST_ALIASES.get(host)
+    if not replacement and host.startswith("www."):
+        replacement = _IR_ALLOWLIST_HOST_ALIASES.get(host[4:])
+    if not replacement:
+        return cleaned
+    return urllib.parse.urlunparse(parsed._replace(netloc=replacement))
+
 
 def _resolve_ir_allowlist_canonical(url: str, ticker: str = "") -> str:
     cleaned = str(url or "").strip()
@@ -6370,8 +6425,9 @@ def _resolve_ir_allowlist_canonical(url: str, ticker: str = "") -> str:
         for key in _ir_allowlist_ticker_keys(ticker):
             override = (_IR_ALLOWLIST_TICKER_URL_CANONICAL.get(key) or {}).get(cleaned)
             if override:
-                return override
-    return _IR_ALLOWLIST_URL_CANONICAL.get(cleaned, cleaned)
+                return _rewrite_ir_allowlist_host_alias(override)
+    mapped = _IR_ALLOWLIST_URL_CANONICAL.get(cleaned, cleaned)
+    return _rewrite_ir_allowlist_host_alias(mapped)
 
 
 def _canonicalize_ir_url_list(urls: list[str], *, ticker: str = "") -> list[str]:
@@ -6821,15 +6877,16 @@ def fetch_filings_ir_allowlist(
                 seen_urls.add(cleaned)
     rows: list[dict[str, Any]] = []
     for url in urls:
-        period = _ir_allowlist_period_from_url(url)
-        digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+        canon = _resolve_ir_allowlist_canonical(url, ticker)
+        period = _ir_allowlist_period_from_url(canon)
+        digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
         rows.append(
             {
                 "id": f"ir_{digest}",
                 "source": "ir_allowlist",
-                "headline": f"IR allowlist document — {url.rsplit('/', 1)[-1] or url}",
+                "headline": f"IR allowlist document — {canon.rsplit('/', 1)[-1] or canon}",
                 "published_at": None,
-                "url": url,
+                "url": canon,
                 "period": period,
                 "category": "ir_allowlist",
                 "summary": "Manual IR/results URL from docs/data/research_ir_urls.json",
@@ -7332,7 +7389,7 @@ def _fetch_ir_allowlist_body(
     ``investegate_html``, or ``None``. Bodies must pass title/period/hash validation before
     acceptance; alternate PDF parsers are tried when the primary extract fails validation.
     """
-    url = str(row.get("url") or "")
+    url = _resolve_ir_allowlist_canonical(str(row.get("url") or "").strip(), ticker)
     if not url:
         return None, None
 
@@ -14081,7 +14138,10 @@ def _iter_financials_annual_payloads(
         except (OSError, ValueError, TypeError):
             return
         if isinstance(payload, dict):
-            payloads.append(payload)
+            from value_investor.research.ingest import financials_annual_matches_ticker
+
+            if financials_annual_matches_ticker(payload, ticker):
+                payloads.append(payload)
 
     if sources_dir is not None:
         add_path(sources_dir / "financials_annual.json")
@@ -14091,7 +14151,9 @@ def _iter_financials_annual_payloads(
         output_dir=output_dir,
         sources_dir=sources_dir,
     )
-    if isinstance(primary, dict):
+    from value_investor.research.ingest import financials_annual_matches_ticker
+
+    if isinstance(primary, dict) and financials_annual_matches_ticker(primary, ticker):
         payloads.append(primary)
 
     for path in _financials_candidates(ticker, output_dir):
@@ -14130,8 +14192,12 @@ def _pick_financials_for_cashflow_backfill(
     best: dict[str, Any] | None = None
     best_score = -1
     seen_payloads: set[int] = set()
+    from value_investor.research.ingest import financials_annual_matches_ticker
+
     candidates: list[dict[str, Any]] = []
-    if financials is not None:
+    if financials is not None and (
+        not resolved_ticker or financials_annual_matches_ticker(financials, str(resolved_ticker))
+    ):
         candidates.append(financials)
     if resolved_ticker:
         candidates.extend(

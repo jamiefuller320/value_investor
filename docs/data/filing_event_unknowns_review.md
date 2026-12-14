@@ -1,10 +1,10 @@
 # Filing event unknowns (observe-only, no extra calls)
 
-- Generated: `2026-12-06T10:37:46.535348+00:00`
-- Filings walked: **8291**
-- Routine dropped: **7001**
-- Known event class: **157**
-- Leftover candidates: **1133**
+- Generated: `2026-12-13T10:39:32.246767+00:00`
+- Filings walked: **9949**
+- Routine dropped: **8439**
+- Known event class: **178**
+- Leftover candidates: **1332**
 
 ## Recurring leftover phrases
 
@@ -13,26 +13,26 @@ These are taxonomy holes — not live scores.
 
 | n tickers | n headlines | phrase |
 |---:|---:|---|
-| 10 | 12 | `capital markets` |
+| 11 | 12 | `non-executive director` |
+| 10 | 13 | `board committee` |
+| 10 | 13 | `dividend declaration` |
+| 9 | 11 | `capital markets` |
 | 8 | 10 | `capital markets event` |
 | 8 | 10 | `markets event` |
-| 8 | 9 | `non-executive director` |
-| 8 | 8 | `appointment joint` |
-| 8 | 8 | `joint corporate` |
-| 7 | 9 | `dividend declaration` |
-| 7 | 8 | `board committee` |
-| 7 | 7 | `appointment joint corporate` |
-| 7 | 7 | `corporate broker` |
+| 8 | 9 | `appointment joint` |
+| 8 | 9 | `committee changes` |
+| 7 | 9 | `additional listing` |
+| 7 | 8 | `publication prospectus` |
+| 7 | 7 | `joint corporate` |
 | 6 | 9 | `payments governments` |
 | 6 | 9 | `quarter results` |
 | 6 | 9 | `report payments` |
 | 6 | 9 | `report payments governments` |
-| 6 | 8 | `additional listing` |
-| 6 | 6 | `joint corporate broker` |
-| 5 | 7 | `annual results` |
-| 5 | 7 | `disclosure table` |
-| 5 | 6 | `committee changes` |
-| 5 | 6 | `publication prospectus` |
+| 6 | 8 | `repurchase programme` |
+| 6 | 7 | `share purchase` |
+| 6 | 6 | `appointment joint corporate` |
+| 6 | 6 | `corporate broker` |
+| 5 | 13 | `publication supplementary` |
 
 ## Sample leftover headlines
 
@@ -54,6 +54,7 @@ These are taxonomy holes — not live scores.
 | `ALFA.L` | interim | Alfa Systems’ Software Evolution IR Video |
 | `AO.L` | interim | AO breaks Trustpilot review record - Investegate |
 | `AO.L` | interim | First Patient Dosed with new Formulation of AO-252 - Investegate |
+| `ASHM.L` | other | Alliance |
 | `ATYM.L` | annual | 2025 Annual Results |
 | `ATYM.L` | interim | Notice of Q2 and H1 2025 Financial Results |
 | `ATYM.L` | interim | Q2 and H1 2025 Financial Results |
@@ -64,19 +65,6 @@ These are taxonomy holes — not live scores.
 | `ATYM.L` | interim | Q2 and H1 2026 Financial Results |
 | `ATYM.L` | interim | Notice of Q3 and YTD 2026 Financial Results |
 | `ATYM.L` | interim | Q3 and YTD 2026 Financial Results |
-| `ATYM.L` | other | Retail Offer by RetailBook |
-| `ATYM.L` | other | Proposed Fundraise to Accelerate Copper Project |
-| `ATYM.L` | other | Successful Fundraise |
-| `ATYM.L` | other | Proposed placing - in Atalaya Mining Copper, S.A. |
-| `ATYM.L` | other | Results of placing in Atalaya Mining Copper, S.A. |
-| `ATYM.L` | other | Investment in Lara Exploration Ltd. |
-| `ATYM.L` | other | TR-1 |
-| `ATYM.L` | other | Grant of Conditional Share Awards |
-| `ATYM.L` | other | AGM 2026 – Voting Results |
-| `ATYM.L` | other | Secondary placing in Atalaya Mining Copper SA |
-| `ATYM.L` | other | Results secondary placing Atalaya Mining Copper SA |
-| `ATYM.L` | other | TR-1 |
-| `ATYM.L` | other | Touro Declared Strategic Project |
 | `ATYM.L` | trading_update | Q2 2025 Operations Update |
 | `ATYM.L` | trading_update | Q3 2025 Operations Update |
 | `ATYM.L` | trading_update | Q4 Operations Update and 2026 Production Guidance |
@@ -91,17 +79,25 @@ These are taxonomy holes — not live scores.
 | `ATYM.L` | other | Result of Secondary Placing |
 | `ATYM.L` | other | Notice for Holders of Physical Share Certificates |
 | `ATYM.L` | other | Statement Regarding Shareholder Consultation |
+| `ATYM.L` | other | Retail Offer by RetailBook |
+| `ATYM.L` | other | Proposed Fundraise to Accelerate Copper Project |
+| `ATYM.L` | other | Successful Fundraise |
+| `ATYM.L` | other | Proposed placing - in Atalaya Mining Copper, S.A. |
+| `ATYM.L` | other | Results of placing in Atalaya Mining Copper, S.A. |
+| `ATYM.L` | other | Investment in Lara Exploration Ltd. |
+| `ATYM.L` | other | TR-1 |
+| `ATYM.L` | other | Grant of Conditional Share Awards |
+| `ATYM.L` | other | AGM 2026 – Voting Results |
+| `ATYM.L` | other | Secondary placing in Atalaya Mining Copper SA |
+| `ATYM.L` | other | Results secondary placing Atalaya Mining Copper SA |
+| `ATYM.L` | other | TR-1 |
+| `ATYM.L` | other | Touro Declared Strategic Project |
+| `ATYM.L` | other | Positive Environmental Impact Statement for Touro |
+| `BAG.L` | annual | Launch of IRN-BRU 'ZERO' |
+| `BAG.L` | other | Appointment of New Chair |
+| `BAG.L` | interim | Launch of IRN-BRU Summer Campaign |
 | `BAG.L` | trading_update | Capital Markets Event |
 | `BAG.L` | other | Appointment of Non-Executive Director |
-| `BAG.L` | annual | Launch of IRN-BRU 'ZERO' |
-| `BAG.L` | interim | Launch of IRN-BRU Summer Campaign |
-| `BAG.L` | other | Appointment of New Chair |
-| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
-| `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
-| `BARC.L` | other | Form8.5EPT/NonRIIMPERIALBRANDSPLC Replacement |
-| `BARC.L` | other | Form 38.5 B DCC ENERGY PLC |
-| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
-| `BARC.L` | other | Form8.5EPT/NonRIRHIMAGNESITAN.V.ANDRHIMAGNESITAHOL |
 | `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
@@ -118,6 +114,10 @@ These are taxonomy holes — not live scores.
 | `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
 | `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
 | `BARC.L` | other | Publication of a Supplementary Prospectus |
+| `BARC.L` | other | IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC |
+| `BARC.L` | other | Irish Form 38.5 B DCC ENERGY PLC |
+| `BARC.L` | other | Form8.5EPT/NonRIGAMMACOMMUNICATIONSPLC Replacement |
+| `BARC.L` | other | Form8.5EPT/NonRICABPAYMENTSHOLDINGSPLC Replacement |
 
 ## Notes
 

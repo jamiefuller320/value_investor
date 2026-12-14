@@ -1,6 +1,6 @@
 # Melexis NV (MELE.BR) — Research memo
 
-_Version 1 · Updated 2026-12-11T02:42:02.231351+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-13T21:03:29.912538+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,5 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.68
-Rationale: FY2025 regulated results show −10% sales, −34% EPS and ~€97m FCF vs ~€148m dividends paid, while the screen’s dividend/GARP passes and ~14.7% growth rely on metrics that diverge from those filings—partially weakening the strong buy.
+Rationale: Filings confirm quality and a stable EUR 3.70 dividend, but FY2025 EPS fell 34% and FCF (~EUR 97m) did not cover dividends (~EUR 148m), weakening screen buy support built on Yahoo ~14.7% growth and screen TTM FCF.
 RiskTags: cyclical, customer_concentration, leverage

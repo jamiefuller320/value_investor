@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 46 · Updated 2026-12-09T18:46:05.769923+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-12T09:49:10.819123+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Openway and 12 Nov H1 modestly confirm the buy screen; routine 9 Dec PDMR, empty news and unconfirmed Openway completion leave FCF, ROE and liquidity gaps unresolved.
+Rationale: H1 and Openway RNS modestly confirm buy; 12 Dec refresh adds no filings or news; unconfirmed Openway completion and FCF, ROE and liquidity gaps keep the overlay measured.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -232,3 +232,43 @@ Strong-buy screen persists (fifth week); no material change to the accumulate ov
 Indexed filings add only a routine 9 Dec PDMR (GC LTIP exercise and partial sale); no separate Openway completion RNS despite the 8 Dec expected date in the agreement.  
 The 18:45 UTC news batch is empty since the morning refresh.  
 Buy screen persists (deteriorating, new week); latest material disclosure remains the 7 Dec Openway agreement—accumulate overlay unchanged.
+
+### 2026-12-10T07:56:14.218739+00:00
+No new RNS or indexed filings since the 9 Dec refresh; the 10 Dec news batch is empty.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (deteriorating, new week); accumulate overlay unchanged.
+
+### 2026-12-10T10:56:13.579272+00:00
+No new RNS or indexed filings since the 9 Dec refresh; the 10:55 UTC news batch is empty since the morning update.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (deteriorating, new week); no material change to the accumulate overlay.
+
+### 2026-12-10T18:44:52.023497+00:00
+No new RNS or indexed filings since the 10 Dec morning refresh; latest material disclosure remains the 7 Dec Openway agreement RNS, with separate completion not confirmed in indexed filings.  
+The 10 Dec afternoon news batch adds only syndicated Kalkine Openway commentary—no new filing-backed facts.  
+Buy screen persists (second week, stable); no material change to the accumulate overlay.
+
+### 2026-12-10T22:30:30.340112+00:00
+No new RNS or indexed filings since the 10 Dec afternoon refresh; the 22:29 UTC news batch is empty.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (second week, stable); no material change to the accumulate overlay.
+
+### 2026-12-11T12:01:44.437467+00:00
+No new RNS or indexed filings since the 10 Dec refresh; the 11 Dec 12:01 UTC news batch is empty since 22:30 UTC on 10 Dec.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (second week, stable); no material change to the accumulate overlay.
+
+### 2026-12-11T18:53:01.592825+00:00
+Indexed filings add only a routine 11 Dec PDMR (General Counsel share sale/purchase and PCA transfer); no Openway completion RNS.  
+The 11 Dec 18:52 UTC news batch is empty since the 12:01 UTC refresh.  
+Buy screen persists (second week, stable); no material change to the accumulate overlay.
+
+### 2026-12-11T22:30:31.290801+00:00
+No new RNS or indexed filings since the 18:53 UTC refresh; latest material disclosure remains the 7 Dec Openway agreement RNS, with completion not confirmed in indexed filings.  
+The 11 Dec 22:29 UTC news batch is empty since the afternoon update.  
+Buy screen persists (second week, stable); no material change to the accumulate overlay.
+
+### 2026-12-12T09:49:10.819123+00:00
+No new RNS or indexed filings since the 11 Dec refresh; latest material disclosure remains the 7 Dec Openway agreement RNS, with completion not confirmed in indexed filings.  
+The 12 Dec news batch is empty since the 11 Dec 22:29 UTC update.  
+Buy screen persists (third week, stable); no material change to the accumulate overlay.

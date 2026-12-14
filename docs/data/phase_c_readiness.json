@@ -1,17 +1,17 @@
 {
-  "assessed_at": "2026-12-06T10:38:04.023122+00:00",
-  "ready": false,
-  "summary": "Phase C not ready: rebalance_log_span=fail",
+  "assessed_at": "2026-12-13T10:39:44.744703+00:00",
+  "ready": true,
+  "summary": "Phase C prerequisites satisfied \u2014 freeze writer may proceed.",
   "checks": [
     {
       "id": "phase_b_slim",
       "title": "Phase B structured-verdict slim in flight or done",
       "status": "pass",
       "required": true,
-      "detail": "Found 105 structured-verdict docs (legacy essay modes still present: 0).",
+      "detail": "Found 108 structured-verdict docs (legacy essay modes still present: 0).",
       "evidence": {
-        "sampled_docs": 105,
-        "structured_docs": 105,
+        "sampled_docs": 108,
+        "structured_docs": 108,
         "essay_docs": 0,
         "examples": [
           "ABDN.L:structured_verdict_update",
@@ -26,17 +26,17 @@
     {
       "id": "rebalance_log_span",
       "title": "Primary-track rebalance_log \u22658 weeks with buy-tier/candidates",
-      "status": "fail",
+      "status": "pass",
       "required": true,
-      "detail": "Span 48.0 days across 42 entries (42 with buy-tier/candidates). Need \u226556 days and universe fields on \u226580% of rows.",
+      "detail": "Span 56.0 days across 46 entries (46 with buy-tier/candidates). Need \u226556 days and universe fields on \u226580% of rows.",
       "evidence": {
         "path": "docs/data/paper_automation/ai_judgment_matched30_fair/rebalance_log.json",
-        "entry_count": 42,
-        "span_days": 48.0,
+        "entry_count": 46,
+        "span_days": 56.0,
         "min_span_days": 56,
-        "with_universe_fields": 42,
+        "with_universe_fields": 46,
         "first": "2026-10-16T08:28:08.941674+00:00",
-        "last": "2026-12-03T08:29:58.312561+00:00"
+        "last": "2026-12-11T08:30:30.313886+00:00"
       }
     },
     {
@@ -44,11 +44,11 @@
       "title": "FTSE holdings/buy-tier feature flags non-trivial",
       "status": "pass",
       "required": true,
-      "detail": "70/70 sampled buy-tier/held rows show a positive filing/FCF/overlay/verdict feature (100%; need \u226525%).",
+      "detail": "78/78 sampled buy-tier/held rows show a positive filing/FCF/overlay/verdict feature (100%; need \u226525%).",
       "evidence": {
         "path": "docs/data/latest.json",
-        "sampled": 70,
-        "positive": 70,
+        "sampled": 78,
+        "positive": 78,
         "coverage": 1.0,
         "min_coverage": 0.25
       }

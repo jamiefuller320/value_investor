@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T06:43:51.209700+00:00",
+  "generated_at": "2026-12-14T04:35:07.622018+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -28,15 +28,14 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "2 attention-parked eng tasks",
-        "updated_at": "2026-12-12T06:40:39.104241+00:00",
-        "fingerprint": "3428b128ad94c368",
+        "headline": "1 attention-parked eng tasks",
+        "updated_at": "2026-12-14T04:30:31.213316+00:00",
+        "fingerprint": "7861f5346f80cef1",
         "bullets": [
-          "Parked tasks: 2 (attention ~2)",
-          "Queue-clearing pause active: False — evaluated 2026-12-12T06:40:39.104241+00:00",
+          "Parked tasks: 1 (attention ~1)",
+          "Queue-clearing pause active: False — evaluated 2026-12-14T04:30:31.213316+00:00",
           "Traffic pause active: False",
-          "eng-20261210-01: Implement Companies House document-api PDF download + text extract for UK-listed names when RNS bodies are empty or thin (backlog theme on AEP.L, ITV.L)",
-          "eng-20261209-01: Implement authoritative RNS body fetch (Investegate/LSE direct URL + PDF text extract) and fail indexing when only Google News wrappers are returned"
+          "eng-20261213-04: Close committed ↔ index ↔ overlay triangle"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -71,7 +70,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-12T06:40:20.671095+00:00",
+        "updated_at": "2026-12-14T04:29:53.166682+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -112,17 +111,17 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-12T05:39:33.933920+00:00",
-        "fingerprint": "dab51f8108b1ddf9",
+        "updated_at": "2026-12-13T21:29:36.474089+00:00",
+        "fingerprint": "8cdae02a6007496a",
         "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=35",
+          "euro_depth: phase=3 ai=False knob=False holdings=34",
+          "nasdaq100: phase=1 ai=False knob=False holdings=37",
+          "dax: phase=1 ai=False knob=False holdings=4",
           "aex: phase=0 ai=False knob=False holdings=9",
           "aim: phase=0 ai=False knob=False holdings=17",
           "atx: phase=0 ai=False knob=False holdings=4",
           "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=11",
-          "dax: phase=1 ai=False knob=False holdings=3",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=7"
+          "cac40: phase=1 ai=False knob=False holdings=11"
         ],
         "source_keys": [
           "market_status"
@@ -272,11 +271,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Triage queue · 21 open",
+        "headline": "Triage queue · 26 open",
         "updated_at": null,
         "fingerprint": "94a61a029a0ec514",
         "bullets": [
-          "Open/proposed: 21 / 21",
+          "Open/proposed: 26 / 26",
           "ana-20260728-04: Exit-shadow cohort thickness dashboard: alert when any track reaches ≥10 closed exits with grace vs screen_rotation split — prerequisite before any momentum_grace knob experiment.",
           "ana-20260921-01: Exclusion-universe step u3 (conviction ≥ 0.25, cumulative_exclusion_alpha +0.00261) replay on ai_judgment candidate pool vs baseline — expected learning value: quantify whether priors improve filtered",
           "ana-20260921-02: Offline family-weight stress test for quality/dividend failures on avoid cohort (pattern AAL.L / AML.L opinion-flip triggers) — expected learning value: test whether tightening quality+dividend gates",
@@ -312,11 +311,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Triage queue · 12 open",
+        "headline": "Triage queue · 18 open",
         "updated_at": null,
         "fingerprint": "f76a8b91a2cfe4ed",
         "bullets": [
-          "Open/proposed: 12 / 12",
+          "Open/proposed: 18 / 18",
           "plr-20261108-01: Run `ftse-rebalance-log buffered-hold` on `buy_tier_level` and `buy_tier_level_dca` with `--exit-confirm-variants 1,2` and `--lookback-days 28` (paper root `output/paper_automation`) — expected learni",
           "plr-20261108-02: Re-run buffered-hold on `ai_judgment_matched30_fair` and `buy_tier_matched30_fair` with `--lookback-days 28` and variants 1,2 only — expected learning value: test whether the 7d panel’s primary `trade",
           "plr-20261108-03: Cross-read active-book `exit_shadow` open cohorts (`buy_tier_matched30_fair` `open_count` 23 vs `closed_count` 0; primary `open_count` 9) with churn `full_exits_in_window` (3 primary, 6 control) under",
@@ -1500,7 +1499,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-11T08:31:13.593664+00:00",
+        "updated_at": "2026-12-13T10:37:50.278949+00:00",
         "fingerprint": "284e936b7d72bc0c",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -2496,7 +2495,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Buy-cross archive review",
-        "updated_at": "2026-12-06T10:37:32.413162+00:00",
+        "updated_at": "2026-12-13T10:37:53.659822+00:00",
         "fingerprint": "d4d0703511ed9b06",
         "bullets": [],
         "source_keys": [
@@ -2529,7 +2528,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-11T08:31:13.590161+00:00",
+        "updated_at": "2026-12-13T10:23:31.646481+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2892,7 +2891,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Sunday analysis review synthesis",
-        "updated_at": "2026-12-10T13:08:45.488804+00:00",
+        "updated_at": "2026-12-13T10:39:26.982485+00:00",
         "fingerprint": "489f92d878371fa0",
         "bullets": [],
         "source_keys": [

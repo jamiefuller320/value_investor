@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 8 · Updated 2026-12-10T09:08:58.656852+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-13T08:08:15.386705+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: The 2 December FY27 outlook cut and follow-on analyst target trims weaken the strong buy: cheap multiples reflect cyclical churn and balance-sheet risks, not a confirmed earnings recovery.
+Rationale: The 2 December outlook cut and balance-sheet risks are unchanged; modest director buying does not offset cyclical churn, so research still weakens the strong buy case.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Material downgrade versus 8 September H1: weaker volumes, churn and cost pressur
 Secondary pieces (9 Dec) reiterate the 2 Dec hospitality squeeze and FY27 outlook; Yahoo notes fair-value and target cuts while some houses retain Buy ratings.
 Indexed RNS since 2 Dec is routine only (1 Dec voting rights, 8 Dec buyback)—no revised company guidance.
 No material change versus the 2 December trading update; the screen’s strong buy reflects valuation and timing, not improved fundamentals.
+
+### 2026-12-13T08:08:15.386705+00:00
+11 December RNS: Senior Independent Director Nicola Keach bought 9,861 shares at about 121.6p; secondary coverage echoes the insider purchase.
+Indexed sources since 10 December add no trading update or revised FY26/FY27 guidance—only the PDMR notice and routine 8 December buybacks.
+No material change versus the 2 December trading update; the strong buy screen still reflects valuation and timing, not improved fundamentals.

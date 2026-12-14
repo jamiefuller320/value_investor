@@ -1,15 +1,79 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-10T07:54:02.024927+00:00",
+    "local_time": "2026-12-13T21:20:14.726466+00:00",
     "trading_day": true,
-    "after_settle": false,
-    "market_open_at": "2026-12-10T08:00:00+00:00",
-    "settle_at": "2026-12-10T09:15:00+00:00",
-    "can_act": false,
-    "reason": "before market open"
+    "after_settle": true,
+    "market_open_at": "2026-12-13T08:00:00+00:00",
+    "settle_at": "2026-12-13T09:15:00+00:00",
+    "can_act": true,
+    "reason": "ok"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "01205f36-de57-4342-8f16-a55174f606b4",
+      "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+      "acted_at": "2026-12-13T21:20:14.726466+00:00",
+      "ticker": "DHL.DE",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 1.43824,
+      "price": 58.06,
+      "gross": 83.5,
+      "cost": 0.02,
+      "net_cash": 83.48,
+      "note": "Automated trim",
+      "name": "DHL AG",
+      "avg_cost_at_exit": 59.1243
+    },
+    {
+      "id": "f6a4832d-e4b5-4b84-ae54-6c5483ee8032",
+      "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+      "acted_at": "2026-12-13T21:20:14.726466+00:00",
+      "ticker": "FME.DE",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 2.333984,
+      "price": 37.37,
+      "gross": 87.22,
+      "cost": 0.02,
+      "net_cash": 87.2,
+      "note": "Automated trim",
+      "name": "Fresenius Medical Care AG",
+      "avg_cost_at_exit": 39.1462
+    },
+    {
+      "id": "398ec155-35db-4a19-b954-c7e224ec09c5",
+      "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+      "acted_at": "2026-12-13T21:20:14.726466+00:00",
+      "ticker": "MTX.DE",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.473474,
+      "price": 360.4,
+      "gross": 170.64,
+      "cost": 0.04,
+      "net_cash": -170.68,
+      "note": "Automated buy",
+      "name": "MTU Aero Engines AG"
+    },
+    {
+      "id": "33cbc807-a655-4a42-a3a7-8671702541d2",
+      "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+      "acted_at": "2026-12-13T21:20:14.726466+00:00",
+      "ticker": "VOW3.DE",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 1.559875,
+      "price": 64.42,
+      "gross": 100.49,
+      "cost": 0.03,
+      "net_cash": 100.46,
+      "note": "Automated trim",
+      "name": "Volkswagen AG",
+      "avg_cost_at_exit": 64.7914
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +87,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1106.12,
-    "cash": 0.0,
+    "nav": 1084.47,
+    "cash": 100.46,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,66 +100,88 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 368.71,
+    "target_sleeve_value": 271.12,
     "targets": [
       {
         "ticker": "DHL.DE",
         "name": "DHL AG",
         "signal": "strong_buy",
-        "conviction_score": 0.7075,
-        "price": 60.84
+        "conviction_score": 0.6900000000000001,
+        "price": 58.06
       },
       {
         "ticker": "FME.DE",
         "name": "Fresenius Medical Care AG",
         "signal": "strong_buy",
-        "conviction_score": 0.575195,
-        "price": 37.75
+        "conviction_score": 0.561,
+        "price": 37.37
+      },
+      {
+        "ticker": "MTX.DE",
+        "name": "MTU Aero Engines AG",
+        "signal": "buy",
+        "conviction_score": 0.45039999999999997,
+        "price": 360.4
       },
       {
         "ticker": "VOW3.DE",
         "name": "Volkswagen AG",
         "signal": "buy",
         "conviction_score": 0.32121500000000003,
-        "price": 64.58
+        "price": 64.42
       }
     ],
     "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [],
+    "anticipated_buys": [
+      {
+        "action": "buy",
+        "ticker": "MTX.DE",
+        "name": "MTU Aero Engines AG",
+        "reason": "Top-up to equal weight",
+        "value": 100.46,
+        "price": 360.4,
+        "target_value": 271.12,
+        "conviction_score": 0.45039999999999997,
+        "signal": "buy"
+      }
+    ],
     "anticipated_holds": [
       {
         "action": "hold",
         "ticker": "DHL.DE",
         "name": "DHL AG",
         "reason": "Already near equal-weight target",
-        "value": 371.61,
-        "target_value": 368.71,
-        "conviction_score": 0.7075,
+        "value": 271.12,
+        "target_value": 271.12,
+        "conviction_score": 0.6900000000000001,
         "signal": "strong_buy"
-      }
-    ],
-    "skipped": [
+      },
       {
+        "action": "hold",
         "ticker": "FME.DE",
         "name": "Fresenius Medical Care AG",
-        "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 368.71,
-        "conviction_score": 0.575195,
+        "reason": "Already near equal-weight target",
+        "value": 271.12,
+        "target_value": 271.12,
+        "conviction_score": 0.561,
         "signal": "strong_buy"
-      }
-    ],
-    "waitlisted": [
+      },
       {
-        "ticker": "HEI.DE",
-        "name": "Heidelberg Materials AG",
-        "signal": "buy",
-        "conviction_score": 0.43629999999999997,
-        "reason": "timing_signal=wait \u2014 skipped until timing improves"
+        "action": "hold",
+        "ticker": "VOW3.DE",
+        "name": "Volkswagen AG",
+        "reason": "Already near equal-weight target",
+        "value": 271.12,
+        "target_value": 271.12,
+        "conviction_score": 0.32121500000000003,
+        "signal": "buy"
       }
     ],
-    "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 1 near-target holding(s)."
+    "skipped": [],
+    "waitlisted": [],
+    "summary": "Next rebalance would target 4 equal-weight sleeve(s); deploy cash into 1 buy(s); leave 3 near-target holding(s)."
   },
   "alerts": [
     {
@@ -104,7 +190,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 37.75,
+      "mark": 37.37,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -115,7 +201,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 60.84,
+      "mark": 58.06,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -126,7 +212,18 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 64.58,
+      "mark": 64.42,
+      "stop_loss": null,
+      "take_profit": null,
+      "timing_signal": "neutral"
+    },
+    {
+      "ticker": "MTX.DE",
+      "name": "MTU Aero Engines AG",
+      "source": "paper",
+      "severity": "info",
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 360.4,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -147,13 +244,13 @@
       "id": "206b974c-fad3-4844-8c6e-61db875f69c7",
       "created_at": "2026-09-25T07:28:45.490111+00:00"
     },
-    "cash": 0.0,
+    "cash": 100.46,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
       "FME.DE": {
         "ticker": "FME.DE",
-        "shares": 9.589074,
+        "shares": 7.25509,
         "avg_cost": 39.1462,
         "name": "Fresenius Medical Care AG",
         "sector": "Healthcare",
@@ -164,7 +261,7 @@
       },
       "DHL.DE": {
         "ticker": "DHL.DE",
-        "shares": 6.107955,
+        "shares": 4.669715,
         "avg_cost": 59.1243,
         "name": "DHL AG",
         "sector": "Industrials",
@@ -175,7 +272,7 @@
       },
       "VOW3.DE": {
         "ticker": "VOW3.DE",
-        "shares": 5.768496,
+        "shares": 4.208621,
         "avg_cost": 64.7914,
         "name": "Volkswagen AG",
         "sector": "Consumer Cyclical",
@@ -183,6 +280,17 @@
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-26T07:38:14.631280+00:00"
+      },
+      "MTX.DE": {
+        "ticker": "MTX.DE",
+        "shares": 0.473474,
+        "avg_cost": 360.4,
+        "name": "MTU Aero Engines AG",
+        "sector": "Industrials",
+        "currency": "EUR",
+        "stop_loss": null,
+        "take_profit": null,
+        "opened_at": "2026-12-13T21:20:14.726466+00:00"
       }
     },
     "trades": [
@@ -1688,6 +1796,69 @@
         "net_cash": -93.63,
         "note": "Automated buy",
         "name": "Volkswagen AG"
+      },
+      {
+        "id": "01205f36-de57-4342-8f16-a55174f606b4",
+        "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+        "acted_at": "2026-12-13T21:20:14.726466+00:00",
+        "ticker": "DHL.DE",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.43824,
+        "price": 58.06,
+        "gross": 83.5,
+        "cost": 0.02,
+        "net_cash": 83.48,
+        "note": "Automated trim",
+        "name": "DHL AG",
+        "avg_cost_at_exit": 59.1243
+      },
+      {
+        "id": "f6a4832d-e4b5-4b84-ae54-6c5483ee8032",
+        "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+        "acted_at": "2026-12-13T21:20:14.726466+00:00",
+        "ticker": "FME.DE",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 2.333984,
+        "price": 37.37,
+        "gross": 87.22,
+        "cost": 0.02,
+        "net_cash": 87.2,
+        "note": "Automated trim",
+        "name": "Fresenius Medical Care AG",
+        "avg_cost_at_exit": 39.1462
+      },
+      {
+        "id": "398ec155-35db-4a19-b954-c7e224ec09c5",
+        "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+        "acted_at": "2026-12-13T21:20:14.726466+00:00",
+        "ticker": "MTX.DE",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.473474,
+        "price": 360.4,
+        "gross": 170.64,
+        "cost": 0.04,
+        "net_cash": -170.68,
+        "note": "Automated buy",
+        "name": "MTU Aero Engines AG"
+      },
+      {
+        "id": "33cbc807-a655-4a42-a3a7-8671702541d2",
+        "fund_id": "206b974c-fad3-4844-8c6e-61db875f69c7",
+        "acted_at": "2026-12-13T21:20:14.726466+00:00",
+        "ticker": "VOW3.DE",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.559875,
+        "price": 64.42,
+        "gross": 100.49,
+        "cost": 0.03,
+        "net_cash": 100.46,
+        "note": "Automated trim",
+        "name": "Volkswagen AG",
+        "avg_cost_at_exit": 64.7914
       }
     ],
     "equity_curve": [
@@ -2802,9 +2973,41 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-11T14:18:00.005549+00:00",
+        "portfolio_value": 1106.12,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-13T21:20:14.726466+00:00",
+        "portfolio_value": 1084.47,
+        "cash": 100.46,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-10T07:54:02.024927+00:00",
+    "last_mark_at": "2026-12-13T21:20:14.726466+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -2812,12 +3015,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (4 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "dax",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-10T07:54:02.031906+00:00",
+    "generated_at": "2026-12-13T21:20:14.734153+00:00",
     "observe_only": true,
     "open_count": 22,
     "closed_count": 0,
@@ -2891,12 +3094,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 0
+    "checkpoints_added_this_pass": 3
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-10T07:54:02.033265+00:00",
+    "generated_at": "2026-12-13T21:20:14.735742+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2978,9 +3181,9 @@
     },
     "swap_rotation": {
       "open": {
-        "count": 14,
+        "count": 15,
         "verdicts": {
-          "open": 14
+          "open": 15
         }
       },
       "closed": {
@@ -2990,11 +3193,11 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 1
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -3002,8 +3205,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-10T07:54:02.034873+00:00",
-    "as_of": "2026-12-10T07:54:02.024927+00:00",
+    "updated_at": "2026-12-13T21:20:14.737550+00:00",
+    "as_of": "2026-12-13T21:20:14.726466+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3015,16 +3218,16 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 3,
+    "holding_count": 4,
     "underwater_count": 0,
     "thesis_status_counts": {
-      "intact": 1,
+      "intact": 2,
       "weakening": 2,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 3,
+      "holding_count": 4,
       "loser_count": 0,
       "loser_share": 0.0,
       "loser_nav_share": 0.0,
@@ -3043,9 +3246,9 @@
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
-        "quality": 0.3333,
+        "quality": 0.25,
         "dividend": 0.0,
-        "garp": 1.0,
+        "garp": 0.75,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
@@ -3060,12 +3263,12 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0357,
-        "mark": 37.75,
+        "unrealized_pct": -0.0454,
+        "mark": 37.37,
         "avg_cost": 39.1462,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.5752,
+        "conviction_score": 0.561,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -3086,11 +3289,52 @@
           "still strong_buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 58%"
+          "conviction 56%"
         ],
         "weaken_reasons": [
           "research verdict caution"
         ],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "DHL.DE",
+        "name": "DHL AG",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.018,
+        "mark": 58.06,
+        "avg_cost": 59.1243,
+        "signal": "strong_buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.69,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 69%"
+        ],
+        "intact_reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 69%"
+        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       },
       {
@@ -3100,8 +3344,8 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0033,
-        "mark": 64.58,
+        "unrealized_pct": -0.0057,
+        "mark": 64.42,
         "avg_cost": 64.7914,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -3135,42 +3379,41 @@
         "broken_reasons": []
       },
       {
-        "ticker": "DHL.DE",
-        "name": "DHL AG",
+        "ticker": "MTX.DE",
+        "name": "MTU Aero Engines AG",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.029,
-        "mark": 60.84,
-        "avg_cost": 59.1243,
-        "signal": "strong_buy",
+        "unrealized_pct": 0.0,
+        "mark": 360.4,
+        "avg_cost": 360.4,
+        "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.7075,
+        "conviction_score": 0.4504,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
           "quality",
           "dividend",
+          "garp",
           "risk"
         ],
-        "failed_families": [
-          "garp"
-        ],
+        "failed_families": [],
         "research_verdict": "accumulate",
         "reasons": [
-          "still strong_buy",
+          "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 71%"
+          "conviction 45%"
         ],
         "intact_reasons": [
-          "still strong_buy",
+          "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 71%"
+          "conviction 45%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -3183,7 +3426,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-10T07:54:02.036925+00:00",
+    "generated_at": "2026-12-13T21:20:14.739822+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -3257,8 +3500,8 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-10T07:54:02.040778+00:00",
-    "open_count": 1,
+    "generated_at": "2026-12-13T21:20:14.744002+00:00",
+    "open_count": 2,
     "closed_count": 12,
     "scored_count": 7,
     "scored_count_all": 12,
@@ -3319,14 +3562,14 @@
       "recommit_scored": 5
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "marked_this_pass": 1,
     "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-10T07:54:02.024927+00:00",
+    "generated_at": "2026-12-13T21:20:14.726466+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -3353,8 +3596,8 @@
     "open_count": 8,
     "closed_count": 3,
     "open_by_capital_status": {
-      "on_book": 3,
-      "off_book": 5,
+      "on_book": 4,
+      "off_book": 4,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -3376,14 +3619,14 @@
     "ingested_this_pass": {
       "opened": 0,
       "closed": 0,
-      "tagged_on_book": 0,
+      "tagged_on_book": 1,
       "tagged_off_book": 0
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-10T07:54:02.024927+00:00",
+    "generated_at": "2026-12-13T21:20:14.726466+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -3399,7 +3642,7 @@
       "abstain": 0
     },
     "by_algo_action": {
-      "rebuy_skip": {
+      "buy": {
         "agree": 1,
         "veto": 0,
         "abstain": 0
@@ -3408,23 +3651,17 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
-        "ticker": "FME.DE",
-        "name": "Fresenius Medical Care AG",
-        "algo_action": "rebuy_skip",
-        "algo_reason": "Insufficient cash after higher-conviction fills",
+        "ticker": "MTX.DE",
+        "name": "MTU Aero Engines AG",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
         "shadow_verdict": "agree",
         "reasons": [
-          "Algo cites insufficient cash after higher-conviction fills; rebuy_skip is an explicit capacity constraint, not a thesis exit.",
-          "still_buyish true with screen_signal buy and rank_drop 0 vs entry_rank 2\u2014no decisive leave-buy-cohort signal that would veto skipping for cash.",
-          "conviction_rank 2 unchanged from entry_rank supports holding the sleeve thesis while deferring rebuy until cash is available.",
-          "research_verdict caution and overlay_bound true are noted but do not override the operational rebuy block in supplied evidence."
+          "Screen signal is buy and still_buyish is true, so the name remains in the buyish cohort at decision time.",
+          "Conviction rank 3 matches entry_rank 3 with rank_drop 0, so there is no rank deterioration relative to the hold gate threshold cited in evidence.",
+          "Research verdict accumulate with overlay_bound true aligns with adding exposure rather than deferring entry."
         ],
         "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Insufficient cash after higher-conviction fills"
-          },
           {
             "kind": "screen_signal",
             "source": "candidates",
@@ -3435,13 +3672,13 @@
             "kind": "conviction_rank",
             "source": "candidates",
             "detail": "1-based conviction rank among buyish names",
-            "value": 2
+            "value": 3
           },
           {
             "kind": "entry_rank",
             "source": "rebalance_state",
             "detail": "Conviction rank recorded at sleeve entry",
-            "value": 2
+            "value": 3
           },
           {
             "kind": "rank_drop",
@@ -3453,7 +3690,7 @@
             "kind": "research_verdict",
             "source": "candidates",
             "detail": "Research overlay verdict at decision time",
-            "value": "caution"
+            "value": "accumulate"
           },
           {
             "kind": "still_buyish",
@@ -3473,13 +3710,13 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-10T07:54:02.024927+00:00",
-        "proposal_id": "buy_tier_level_native:FME.DE:rebuy_skip:2026-12-10T07:54:02.024927+00:00",
+        "logged_at": "2026-12-13T21:20:14.726466+00:00",
+        "proposal_id": "buy_tier_level_native:MTX.DE:buy:2026-12-13T21:20:14.726466+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
           "rank_drop_exit_min": 3,
-          "research_verdict": "caution",
+          "research_verdict": "accumulate",
           "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
           "judge_spec_id": "heuristic.v1",
           "p1_live_inputs": {
@@ -3493,7 +3730,7 @@
           "heuristic_baseline": {
             "shadow_verdict": "agree",
             "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
+              "Buy into buyish target set \u2014 agree with algo selection."
             ],
             "judge_spec_id": "heuristic.v1"
           },
@@ -3513,7 +3750,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-10T07:54:02.024927+00:00",
+      "generated_at": "2026-12-13T21:20:14.726466+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -3527,7 +3764,7 @@
         "abstain": 0
       },
       "by_algo_action": {
-        "rebuy_skip": {
+        "buy": {
           "agree": 1,
           "veto": 0,
           "abstain": 0
@@ -3548,7 +3785,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-10T07:54:06.929500+00:00",
+  "generated_at": "2026-12-13T21:20:23.782785+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,
