@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T04:35:05.182250+00:00",
+  "generated_at": "2026-12-14T07:53:03.978789+00:00",
   "observe_only": true,
   "headline": "Observe utilization surface is stale/incomplete — do not trust absolute counts.",
   "surface_freshness": "stale",
-  "ops_run_at": "2026-12-14T04:24:23.179778+00:00",
-  "warn_instrument_count": 2,
+  "ops_run_at": "2026-12-14T07:48:07.440131+00:00",
+  "warn_instrument_count": 1,
   "trajectory_summary": {
     "improving": 0,
-    "worsening": 1,
-    "flat": 7,
+    "worsening": 0,
+    "flat": 8,
     "unknown": 0,
     "history_points": 28,
     "note": "Deltas vs prior dashboard cycle (warn/gap counts; lower is better). Raw instrument stores commit with ops-monitor (L460)."
@@ -20,52 +20,121 @@
       "title": "Buy-tier flip → usable",
       "finding_title": "New buy-tier not yet usable",
       "observe_only": true,
-      "warn_active": true,
-      "severity": "warn",
-      "finding_summary": "1 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across dax: dax/MTX.DE (no_key_bodies, 28.41h since flip). Blocking: no_key_bodies=1.",
+      "warn_active": false,
+      "severity": "ok",
+      "finding_summary": null,
       "metrics": {
-        "warn_not_usable": 1,
-        "open_not_usable": 19,
-        "cohort_count": 116,
+        "warn_not_usable": 0,
+        "open_not_usable": 18,
+        "cohort_count": 115,
         "usable_in_window": 97,
         "market_count": 23,
         "blocking_stage_counts": {
-          "no_accumulate_verdict": 18,
-          "no_key_bodies": 1
+          "no_accumulate_verdict": 18
         },
         "sibling_home_open_count": 0,
         "true_no_memo_open_count": 0,
         "warn_sample": [
           {
-            "ticker": "MTX.DE",
-            "market_id": "dax",
-            "blocking_stage": "no_key_bodies",
+            "ticker": "RHIM.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
             "has_memo": true,
-            "memo_home_market": "dax",
+            "memo_home_market": "ftse350",
             "has_index": true,
-            "index_home_market": "dax",
-            "hours_since_flip": 28.41
+            "index_home_market": "ftse350",
+            "hours_since_flip": 463.8
+          },
+          {
+            "ticker": "ABF.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 367.8
+          },
+          {
+            "ticker": "IMB.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 367.8
+          },
+          {
+            "ticker": "BTRW.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 295.8
+          },
+          {
+            "ticker": "VTY.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 295.8
+          },
+          {
+            "ticker": "EDV.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 199.8
+          },
+          {
+            "ticker": "RS1.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 199.8
+          },
+          {
+            "ticker": "INCH.L",
+            "market_id": "ftse350",
+            "blocking_stage": "no_accumulate_verdict",
+            "has_memo": true,
+            "memo_home_market": "ftse350",
+            "has_index": true,
+            "index_home_market": "ftse350",
+            "hours_since_flip": 127.8
           }
         ]
       },
       "primary_metric": "warn_not_usable",
-      "primary_value": 1,
+      "primary_value": 0,
       "primary_label": "Warn cohort (≥24h path-incomplete)",
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 0.2h ago.",
-        "as_of": "2026-12-14T04:24:27.070590+00:00",
-        "age_hours": 0.18,
+        "detail": "Last refresh 0.1h ago.",
+        "as_of": "2026-12-14T07:48:10.861209+00:00",
+        "age_hours": 0.08,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
       "trajectory": {
-        "delta": 1,
-        "direction": "worsening",
-        "label": "Worse since last cycle",
+        "delta": 0,
+        "direction": "flat",
+        "label": "Unchanged vs last cycle",
         "prior_value": 0,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -96,9 +165,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 0.2h ago.",
-        "as_of": "2026-12-14T04:25:05.210890+00:00",
-        "age_hours": 0.17,
+        "detail": "Last refresh 0.1h ago.",
+        "as_of": "2026-12-14T07:48:37.614196+00:00",
+        "age_hours": 0.07,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -107,7 +176,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 4,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -270,9 +339,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 0.2h ago.",
-        "as_of": "2026-12-14T04:25:06.138700+00:00",
-        "age_hours": 0.17,
+        "detail": "Last refresh 0.1h ago.",
+        "as_of": "2026-12-14T07:48:38.309886+00:00",
+        "age_hours": 0.07,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -281,7 +350,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 15,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -306,9 +375,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 0.2h ago.",
-        "as_of": "2026-12-14T04:25:06.503942+00:00",
-        "age_hours": 0.17,
+        "detail": "Last refresh 0.1h ago.",
+        "as_of": "2026-12-14T07:48:38.618273+00:00",
+        "age_hours": 0.07,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -317,7 +386,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 0,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -342,9 +411,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 0.2h ago.",
-        "as_of": "2026-12-14T04:25:06.507789+00:00",
-        "age_hours": 0.17,
+        "detail": "Last refresh 0.1h ago.",
+        "as_of": "2026-12-14T07:48:38.621770+00:00",
+        "age_hours": 0.07,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -353,7 +422,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 0,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -417,10 +486,10 @@
       "freshness": {
         "state": "stale",
         "label": "Stale",
-        "detail": "Last refresh 356.8h ago (limit 30h).",
+        "detail": "Last refresh 360.1h ago (limit 30h).",
         "as_of": "2026-11-29T07:47:47.877311+00:00",
-        "age_hours": 356.79,
-        "store_lag_hours": 356.61,
+        "age_hours": 360.09,
+        "store_lag_hours": 360.01,
         "stale_after_hours": 30.0
       },
       "trajectory_note": "Activity delta vs prior cycle — not a warn/gap instrument; rising open/closed is expected while the walker runs. Stratify pre/post density via mid_flight_tune.knob_epoch_started_at (+ epoch_history); MoM stubs null — do not claim continuous median across open-cap epochs.",
@@ -429,7 +498,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 50,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -458,10 +527,10 @@
       "freshness": {
         "state": "stale",
         "label": "Stale",
-        "detail": "Last refresh 356.8h ago (limit 30h).",
+        "detail": "Last refresh 360.1h ago (limit 30h).",
         "as_of": "2026-11-29T07:47:48.096053+00:00",
-        "age_hours": 356.79,
-        "store_lag_hours": 356.61,
+        "age_hours": 360.09,
+        "store_lag_hours": 360.01,
         "stale_after_hours": 30.0
       },
       "trajectory_note": "Activity delta vs prior cycle — looking→entered/abandoned is expected; not a P1 gap instrument.",
@@ -470,7 +539,7 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 40,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     },
     {
@@ -563,10 +632,10 @@
       "freshness": {
         "state": "stale",
         "label": "Stale",
-        "detail": "Last refresh 356.8h ago (limit 30h).",
+        "detail": "Last refresh 360.1h ago (limit 30h).",
         "as_of": "2026-11-29T07:47:47.877311+00:00",
-        "age_hours": 356.79,
-        "store_lag_hours": 356.61,
+        "age_hours": 360.09,
+        "store_lag_hours": 360.01,
         "stale_after_hours": 30.0
       },
       "trajectory_note": "Learning-volume delta vs prior cycle — rising marks expected while the lab/lenses score; not a P1 gap instrument. Fair-cost primary; drawdown / concurrence×outcome / gap themes are companions.",
@@ -575,97 +644,11 @@
         "direction": "flat",
         "label": "Unchanged vs last cycle",
         "prior_value": 177,
-        "prior_at": "2026-12-13T02:41:37.833345+00:00"
+        "prior_at": "2026-12-14T07:53:01.557413+00:00"
       }
     }
   ],
   "history": [
-    {
-      "at": "2026-11-28T02:37:17.321839+00:00",
-      "buy_tier_flip_lag": {
-        "primary_value": 3,
-        "warn_active": true,
-        "freshness_state": "fresh"
-      },
-      "decision_input_inventory": {
-        "primary_value": 9,
-        "warn_active": true,
-        "freshness_state": "fresh"
-      },
-      "universe_filing_archive_miss_rate": {
-        "primary_value": 17,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "shard_nav_fx_warp": {
-        "primary_value": 0,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "combined_tagged_learning": {
-        "primary_value": 0,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "cue_consumer_mft": {
-        "primary_value": 50,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "parallel_timing_lenses": {
-        "primary_value": 40,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "lab_learning_progress": {
-        "primary_value": 177,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      }
-    },
-    {
-      "at": "2026-11-29T02:37:13.220946+00:00",
-      "buy_tier_flip_lag": {
-        "primary_value": 2,
-        "warn_active": true,
-        "freshness_state": "fresh"
-      },
-      "decision_input_inventory": {
-        "primary_value": 15,
-        "warn_active": true,
-        "freshness_state": "fresh"
-      },
-      "universe_filing_archive_miss_rate": {
-        "primary_value": 17,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "shard_nav_fx_warp": {
-        "primary_value": 0,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "combined_tagged_learning": {
-        "primary_value": 0,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "cue_consumer_mft": {
-        "primary_value": 50,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "parallel_timing_lenses": {
-        "primary_value": 40,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      },
-      "lab_learning_progress": {
-        "primary_value": 177,
-        "warn_active": false,
-        "freshness_state": "fresh"
-      }
-    },
     {
       "at": "2026-11-30T02:38:08.029362+00:00",
       "buy_tier_flip_lag": {
@@ -1746,6 +1729,92 @@
       "buy_tier_flip_lag": {
         "primary_value": 1,
         "warn_active": true,
+        "freshness_state": "fresh"
+      },
+      "decision_input_inventory": {
+        "primary_value": 4,
+        "warn_active": true,
+        "freshness_state": "fresh"
+      },
+      "universe_filing_archive_miss_rate": {
+        "primary_value": 15,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "shard_nav_fx_warp": {
+        "primary_value": 0,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "combined_tagged_learning": {
+        "primary_value": 0,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "cue_consumer_mft": {
+        "primary_value": 50,
+        "warn_active": false,
+        "freshness_state": "stale"
+      },
+      "parallel_timing_lenses": {
+        "primary_value": 40,
+        "warn_active": false,
+        "freshness_state": "stale"
+      },
+      "lab_learning_progress": {
+        "primary_value": 177,
+        "warn_active": false,
+        "freshness_state": "stale"
+      }
+    },
+    {
+      "at": "2026-12-14T07:53:01.557413+00:00",
+      "buy_tier_flip_lag": {
+        "primary_value": 0,
+        "warn_active": true,
+        "freshness_state": "fresh"
+      },
+      "decision_input_inventory": {
+        "primary_value": 4,
+        "warn_active": true,
+        "freshness_state": "fresh"
+      },
+      "universe_filing_archive_miss_rate": {
+        "primary_value": 15,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "shard_nav_fx_warp": {
+        "primary_value": 0,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "combined_tagged_learning": {
+        "primary_value": 0,
+        "warn_active": false,
+        "freshness_state": "fresh"
+      },
+      "cue_consumer_mft": {
+        "primary_value": 50,
+        "warn_active": false,
+        "freshness_state": "stale"
+      },
+      "parallel_timing_lenses": {
+        "primary_value": 40,
+        "warn_active": false,
+        "freshness_state": "stale"
+      },
+      "lab_learning_progress": {
+        "primary_value": 177,
+        "warn_active": false,
+        "freshness_state": "stale"
+      }
+    },
+    {
+      "at": "2026-12-14T07:53:03.978789+00:00",
+      "buy_tier_flip_lag": {
+        "primary_value": 0,
+        "warn_active": false,
         "freshness_state": "fresh"
       },
       "decision_input_inventory": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T04:25:55.612801+00:00",
+  "generated_at": "2026-12-14T07:49:28.398334+00:00",
   "as_of": "2026-12-14",
   "observe_only": true,
   "influences_live": false,
@@ -9,14 +9,15 @@
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "today": {
     "scope": 457,
-    "complete": 349,
-    "complete_share": 0.7637,
+    "complete": 350,
+    "complete_share": 0.7659,
     "complete_7d_ago": null,
     "prior_date": "2026-12-13",
     "newly_complete": [
       "asx200:AMC.AX",
       "asx200:ARB.AX",
       "bel20:UMI.BR",
+      "dax:MTX.DE",
       "ftse350:AO.L",
       "ftse350:ASHM.L",
       "ftse350:CCC.L",
@@ -70,7 +71,7 @@
       },
       "dax": {
         "scope": 9,
-        "complete": 2
+        "complete": 3
       },
       "euro_stoxx50": {
         "scope": 10,
@@ -139,7 +140,7 @@
       "decline_verdict": 14,
       "sector_verdict": 44,
       "price_chart": 4,
-      "filing_bodies": 5,
+      "filing_bodies": 4,
       "fcf_basis": 4,
       "research_overlay": 54
     },
@@ -191,7 +192,6 @@
       "filing_bodies": [
         "asx200:IMD.AX",
         "atx:EVN.VI",
-        "dax:MTX.DE",
         "hang_seng:1109.HK",
         "nasdaq100:CEG"
       ],
@@ -219,30 +219,30 @@
         "euro_stoxx50:BAS.DE"
       ]
     },
-    "complete_with_fresh_memo": 185
+    "complete_with_fresh_memo": 194
   },
   "speed": {
     "days_measured_7d": 4,
-    "newly_complete_7d": 29,
+    "newly_complete_7d": 30,
     "dropped_7d": 9,
-    "net_7d": 20,
-    "newly_complete_per_day_7d": 7.25,
-    "median_days_to_complete_28d": 0.0,
-    "completions_with_known_entry_28d": 26
+    "net_7d": 21,
+    "newly_complete_per_day_7d": 7.5,
+    "median_days_to_complete_28d": 0,
+    "completions_with_known_entry_28d": 27
   },
   "ingest_schedule": {
     "available": true,
     "window_days": 7,
     "late_start_minutes": 60,
-    "runs_7d": 309,
-    "runner_hours_7d": 281.1,
-    "lost_7d": 29,
-    "late_scheduled_starts_7d": 107,
-    "issues_7d": 136,
+    "runs_7d": 320,
+    "runner_hours_7d": 280.9,
+    "lost_7d": 30,
+    "late_scheduled_starts_7d": 114,
+    "issues_7d": 144,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 118,
-        "runner_hours": 40.2,
+        "runs": 122,
+        "runner_hours": 39.6,
         "lost": 21,
         "late_scheduled_starts": 12,
         "scheduled_runs": 12,
@@ -250,39 +250,39 @@
         "fetch_error": null
       },
       "euro-ingest-loop.yml": {
-        "runs": 26,
-        "runner_hours": 1.6,
+        "runs": 27,
+        "runner_hours": 1.7,
         "lost": 0,
-        "late_scheduled_starts": 23,
-        "scheduled_runs": 25,
-        "median_schedule_delay_minutes": 578,
+        "late_scheduled_starts": 24,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 581,
         "fetch_error": null
       },
       "library-ingest-sprint.yml": {
-        "runs": 50,
+        "runs": 52,
         "runner_hours": 66.9,
         "lost": 1,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 533,
+        "late_scheduled_starts": 24,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 570,
         "fetch_error": null
       },
       "library-ingest-sprint-2.yml": {
-        "runs": 50,
-        "runner_hours": 62.1,
+        "runs": 52,
+        "runner_hours": 63.7,
         "lost": 0,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 528,
+        "late_scheduled_starts": 24,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 568,
         "fetch_error": null
       },
       "library-ingest-maintenance.yml": {
-        "runs": 50,
-        "runner_hours": 106.9,
-        "lost": 4,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 24,
-        "median_schedule_delay_minutes": 541,
+        "runs": 52,
+        "runner_hours": 105.6,
+        "lost": 5,
+        "late_scheduled_starts": 24,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 575,
         "fetch_error": null
       },
       "universe-filing-archive-pack.yml": {
@@ -296,15 +296,15 @@
       }
     },
     "examples": [
-      "ingest-loop.yml: 21 lost, 12 late of 118 runs",
-      "euro-ingest-loop.yml: 0 lost, 23 late of 26 runs",
-      "library-ingest-sprint.yml: 1 lost, 22 late of 50 runs",
-      "library-ingest-sprint-2.yml: 0 lost, 22 late of 50 runs",
-      "library-ingest-maintenance.yml: 4 lost, 22 late of 50 runs",
+      "ingest-loop.yml: 21 lost, 12 late of 122 runs",
+      "euro-ingest-loop.yml: 0 lost, 24 late of 27 runs",
+      "library-ingest-sprint.yml: 1 lost, 24 late of 52 runs",
+      "library-ingest-sprint-2.yml: 0 lost, 24 late of 52 runs",
+      "library-ingest-maintenance.yml: 5 lost, 24 late of 52 runs",
       "universe-filing-archive-pack.yml: 3 lost, 6 late of 15 runs"
     ],
-    "newly_complete_7d": 29,
-    "runner_hours_per_newly_complete_7d": 9.7
+    "newly_complete_7d": 30,
+    "runner_hours_per_newly_complete_7d": 9.4
   },
   "cold_store": {
     "available": true,
@@ -340,7 +340,7 @@
   },
   "quality": {
     "accuracy": {
-      "fcf_source_disagreement": 190,
+      "fcf_source_disagreement": 189,
       "fcf_source_evaluated": 373,
       "provenance_missing_episodes": 0,
       "note": "Cross-source signals only. FCF disagreement is the screen figure against the filing figure on library rows that carry both. No checked-defect audit exists yet."
@@ -350,7 +350,7 @@
       "counts": {
         "sector_earnings_fallback": 370,
         "sector_regional_basis": 45,
-        "decline_annual_only": 242
+        "decline_annual_only": 236
       },
       "examples": {
         "sector_earnings_fallback": [
@@ -388,7 +388,6 @@
           "cac40:SAN.PA"
         ],
         "decline_annual_only": [
-          "aex:AD.AS",
           "aex:ADYEN.AS",
           "aex:AKZA.AS",
           "aex:ASM.AS",
@@ -402,7 +401,8 @@
           "aim:PAF.L",
           "aim:PMI.L",
           "aim:POLR.L",
-          "aim:TFW.L"
+          "aim:TFW.L",
+          "aim:WJG.L"
         ]
       }
     }
@@ -449,17 +449,17 @@
       "stalled": false
     },
     {
-      "id": "filing_bodies",
+      "id": "fcf_basis",
       "kind": "completeness",
-      "label": "filing bodies missing",
-      "count": 5,
+      "label": "FCF basis not bound",
+      "count": 4,
       "count_7d_ago": null,
       "stalled": false
     },
     {
-      "id": "fcf_basis",
+      "id": "filing_bodies",
       "kind": "completeness",
-      "label": "FCF basis not bound",
+      "label": "filing bodies missing",
       "count": 4,
       "count_7d_ago": null,
       "stalled": false
@@ -484,7 +484,7 @@
       "id": "ingest_schedule",
       "kind": "capacity",
       "label": "ingest runs lost or started late",
-      "count": 136,
+      "count": 144,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -500,7 +500,7 @@
       "id": "decline_annual_only",
       "kind": "differentiation",
       "label": "decline verdict from annual figures only",
-      "count": 242,
+      "count": 236,
       "count_7d_ago": null,
       "stalled": false
     },
@@ -617,8 +617,8 @@
     {
       "date": "2026-12-14",
       "scope": 457,
-      "complete": 349,
-      "newly_complete": 13,
+      "complete": 350,
+      "newly_complete": 14,
       "dropped": 2,
       "gap_counts": {
         "bind_inventory_row": 2,
@@ -626,18 +626,18 @@
         "decline_verdict": 14,
         "sector_verdict": 44,
         "price_chart": 4,
-        "filing_bodies": 5,
+        "filing_bodies": 4,
         "fcf_basis": 4,
         "research_overlay": 54
       },
       "differentiation": {
         "sector_earnings_fallback": 370,
         "sector_regional_basis": 45,
-        "decline_annual_only": 242
+        "decline_annual_only": 236
       },
       "memo_not_ready": 7,
-      "ingest_schedule_issues": 136,
-      "ingest_runner_hours_7d": 281.1
+      "ingest_schedule_issues": 144,
+      "ingest_runner_hours_7d": 280.9
     }
   ],
   "tracking": {
@@ -1059,6 +1059,7 @@
         "cac40:VIE.PA",
         "dax:DHL.DE",
         "dax:FME.DE",
+        "dax:MTX.DE",
         "euro_stoxx50:AD.AS",
         "euro_stoxx50:DG.PA",
         "euro_stoxx50:DHL.DE",
@@ -2164,7 +2165,8 @@
       "nasdaq100:STX": "2026-12-14",
       "ftse350:AO.L": "2026-12-14",
       "bel20:UMI.BR": "2026-12-14",
-      "asx200:ARB.AX": "2026-12-14"
+      "asx200:ARB.AX": "2026-12-14",
+      "dax:MTX.DE": "2026-12-14"
     },
     "completions": [
       {
@@ -2261,6 +2263,11 @@
         "key": "bel20:UMI.BR",
         "date": "2026-12-14",
         "days": null
+      },
+      {
+        "key": "dax:MTX.DE",
+        "date": "2026-12-14",
+        "days": 0
       },
       {
         "key": "ftse350:AO.L",
@@ -2449,11 +2456,10 @@
       "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback",
-        "sector_regional_basis",
-        "decline_annual_only"
+        "sector_regional_basis"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "aex:ADYEN.AS",
@@ -2575,7 +2581,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "aim:ASY.L",
@@ -2587,7 +2593,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "aim:CAM.L",
@@ -3072,7 +3078,7 @@
         "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "asx200:PLS.AX",
@@ -3416,7 +3422,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": false,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "cac40:EN.PA",
@@ -3605,7 +3611,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "dax:DTE.DE",
@@ -3670,10 +3676,8 @@
       "key": "dax:MTX.DE",
       "market": "dax",
       "ticker": "MTX.DE",
-      "complete": false,
-      "gaps": [
-        "filing_bodies"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback",
         "decline_annual_only"
@@ -3703,8 +3707,7 @@
       "complete": true,
       "gaps": [],
       "differentiation_flags": [
-        "sector_earnings_fallback",
-        "decline_annual_only"
+        "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
       "memo_recent": false
@@ -4691,7 +4694,7 @@
         "decline_annual_only"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "ftse_mib:FCT.MI",
@@ -5296,8 +5299,8 @@
         "sector_regional_basis",
         "decline_annual_only"
       ],
-      "fcf_source_disagreement": true,
-      "memo_recent": false
+      "fcf_source_disagreement": false,
+      "memo_recent": true
     },
     {
       "key": "nasdaq100:ADBE",
@@ -5412,11 +5415,10 @@
       "complete": true,
       "gaps": [],
       "differentiation_flags": [
-        "sector_earnings_fallback",
-        "decline_annual_only"
+        "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "nasdaq100:CPRT",
@@ -5525,11 +5527,10 @@
       "complete": true,
       "gaps": [],
       "differentiation_flags": [
-        "sector_earnings_fallback",
-        "decline_annual_only"
+        "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
-      "memo_recent": false
+      "memo_recent": true
     },
     {
       "key": "nasdaq100:INTU",
@@ -6400,8 +6401,7 @@
       "complete": true,
       "gaps": [],
       "differentiation_flags": [
-        "sector_earnings_fallback",
-        "decline_annual_only"
+        "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
       "memo_recent": false
@@ -6852,8 +6852,7 @@
       "complete": true,
       "gaps": [],
       "differentiation_flags": [
-        "sector_earnings_fallback",
-        "decline_annual_only"
+        "sector_earnings_fallback"
       ],
       "fcf_source_disagreement": true,
       "memo_recent": false
