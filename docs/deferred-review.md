@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-14T00:33:24+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-14T02:20:01+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -84,6 +84,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261206-02 | **u5** shows positive `cumulative_exclusion_alpha` (+1.47%) while recommended **u2** is negative — speculative: optimize “cohort floor vs pool size” on the ladder objective rather than maximal exclude rate, and treat u2 selection rule as mis-specified for FTSE timing-wait cohort. | hypothesis, exclusion, u5 |
 | frag-20261213-01 | If most 1w “misses” are `signal_unchanged` rather than explicit flips, the portfolio may be over-penalizing stability—monthly scan: treat “no change” as its own calibration stratum vs forcing flip-sensitive metrics on 1539 events. | trajectory, hypothesis |
 | frag-20261213-02 | Positive historical alpha at **u5** with negative **u2** selection suggests the ladder optimizer may be trading off pool size vs tail quality—cluster whether **u5** lift is concentrated in avoid/timing-wait names or conviction tails before any rung storytelling. | exclusion, hypothesis |
+| frag-20261214-01 | With `weeks_to_realization.median_weeks` **1.0** but 12w `prediction_hit_rate` still **47.8%**, monthly scan: treat “fast label resolution” as a separate scoring objective from multi-week hold predictions—optimizing 1w flip metrics may be the wrong loss function for a 30-position monthly rebalance book. | calibration, hypothesis |
+| frag-20261214-02 | **35** names on `trajectory_evidence.boundary_summary.by_core_tag.pre_buy` vs primary `hypothesis_integrity` showing all **9** holdings **intact** suggests the actionable pain sits in the pre-buy cloud, not funded positions—what if sleeve allocation optimized boundary clearance rate instead of in-book conviction rank? | cohort_drift, hypothesis |
 
 ---
 

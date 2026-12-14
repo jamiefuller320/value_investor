@@ -1,6 +1,6 @@
 # News Corporation (NWS.AX) — Research memo
 
-_Version 1 · Updated 2026-10-14T08:40:33.097930+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-14T00:41:04.391323+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,13 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.68
-Rationale: Filings support solid FY25 FCF ($571m) and balance sheet, but the screen’s ~61% yield and ~$1.05bn TTM FCF (vs filing/Yahoo ~$811m TTM) overstate the dividend case; rich P/E (~30.6) and post-Foxtel statutory EPS drop weaken the buy overlay.
+Confidence: 0.70
+Rationale: Q1 FY27 filing supports earnings momentum, but negative quarterly FCF and TTM FCF near US$718m versus screen cash/yield inputs still overstate the dividend case for the buy signal.
 RiskTags: governance, key_person, competitive, cyclical, litigation, other
+
+## Weekly updates
+
+### 2026-12-14T00:41:04.391323+00:00
+FY2027 Q1 earnings (filed 4 Nov) show revenue up 6% and total segment EBITDA up 19%, but quarterly free cash flow was negative US$89m on working-capital timing.  
+Buyback disclosures indicate about US$598m used of the US$1bn programme; NY Post expanded Keith Poole’s role amid an ongoing CEO search after Sean Giancola’s October exit.  
+No company results after Q1; indexed news is mostly daily repurchase notices and third-party sector commentary.
