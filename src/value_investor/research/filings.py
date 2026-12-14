@@ -236,15 +236,13 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "PAF.L": [
         "https://www.panafricanresources.com/wp-content/uploads/2026/09/Pan-African-Resources-integrated-annual-report-2026.pdf",
     ],
-    # eng-20261214-01: AIM leftover ASY.L parked unfetchable_iwb. Five Companies House annual
+    # eng-20261214-01: AIM leftover ASY.L parked unfetchable_iwb. Companies House annual
     # account PDFs fail extraction; andrews-sykes.com/wp-content/uploads statutory AR PDFs fetch
     # (investor hub is Cloudflare-gated; bare GET on direct upload paths works).
     "ASY.L": [
         "https://www.andrews-sykes.com/wp-content/uploads/2026/05/ASG-annual-report-2025.pdf",
         "https://www.andrews-sykes.com/wp-content/uploads/2025/05/ASG-annual-report-2024.pdf",
         "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2023-indexed-linked.pdf",
-        "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Annual-Report-2022-1.pdf",
-        "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2021.pdf",
     ],
     # eng-20261102-01: ftse350 EZJ.L gap-closure had empty IR allowlist (0 refetch); Q4 CDN issuer PDFs.
     "EZJ.L": [
@@ -6803,9 +6801,8 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     # eng-20261210-05: BNZL.L — financial-statements slug lacks annual token; FCA LEI embeds false q1 hit.
     "https://www.bunzl.com/media/lm2jwlft/financial-statements-2025.pdf": "annual",
     "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml": "annual",
-    # eng-20261214-01: ASY.L — AR2021/AR2023 slugs lack annual token (would classify other).
+    # eng-20261214-01: ASY.L — AR2023 slug lacks annual token (would classify other).
     "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2023-indexed-linked.pdf": "annual",
-    "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2021.pdf": "annual",
 }
 
 

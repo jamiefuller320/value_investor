@@ -14146,12 +14146,12 @@ def test_parked_source_hunter_paf_l_aim_has_fetchable_ir():
 
 
 def test_fetch_filings_ir_allowlist_asy_l_aim_builtin(tmp_path: Path):
-    """eng-20261214-01: AIM ASY.L unfetchable_iwb — FY2021–2025 statutory annual report PDFs."""
+    """eng-20261214-01: AIM ASY.L unfetchable_iwb — FY2023–2025 statutory annual report PDFs."""
     allowlist_path = tmp_path / "empty_ir.json"
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("ASY.L", path=allowlist_path)
-    assert len(rows) == 5
+    assert len(rows) == 3
     assert all(row["source"] == "ir_allowlist" for row in rows)
     assert all(row["period"] == "annual" for row in rows)
     urls = [row["url"] for row in rows]
@@ -14165,7 +14165,7 @@ def test_parked_source_hunter_asy_l_aim_has_fetchable_ir():
     """eng-20261214-01: ASY.L FY2025 statutory annual report PDF live-fetches from wp-content."""
     assert "ASY.L" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("ASY.L")
-    assert len(rows) == 5
+    assert len(rows) == 3
     fy25 = next(row for row in rows if "ASG-annual-report-2025.pdf" in row["url"])
     assert fy25["period"] == "annual"
     body = _live_fetch_filing_body(fy25["url"])
