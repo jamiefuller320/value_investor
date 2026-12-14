@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
+Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **19** / 37 (51% count, 52% NAV)
+- Losers: **18** / 38 (47% count, 49% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -66,12 +66,6 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - cheapness family still passes
 - data_quality 1.00
 
-### ADBE — weakening / watch_review (-17.0%)
-- left buy tier (hold)
-- conviction 21% below intact floor
-- research accumulate
-- cheapness family still passes
-
 ### WDC — intact / watch_review (-16.7%)
 - deep drawdown (-16.7%) — re-check facts; thesis still intact
 - price drawdown alone does not invalidate value thesis
@@ -91,7 +85,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 67%
+- conviction 68%
 
 ### FANG — intact / hold_tolerate (-11.4%)
 - price drawdown alone does not invalidate value thesis
@@ -99,7 +93,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 66%
+- conviction 67%
 
 ### TMUS — intact / hold_tolerate (-9.3%)
 - price drawdown alone does not invalidate value thesis
@@ -141,7 +135,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 54%
 
 ### CEG — weakening / watch_review (-4.8%)
 - research verdict neutral
@@ -166,7 +160,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 52%
+- conviction 40%
 
 ### AMAT — weakening / watch_review (-2.2%)
 - research verdict neutral
@@ -204,7 +198,19 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 48%
+- conviction 62%
+
+### ROP — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 89%
+
+### STX — weakening / watch_review (+0.0%)
+- research verdict caution
+- still buy
+- cheapness family still passes
 
 ### ADP — intact / hold_tolerate (+0.6%)
 - still buy
@@ -230,7 +236,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:19:32.420873+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 57%
+- conviction 74%
 
 ### AMGN — weakening / watch_review (+6.4%)
 - cheapness family no longer passes

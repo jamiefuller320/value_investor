@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "archive_near_miss",
-  "generated_at": "2026-12-13T21:16:14.032807+00:00",
+  "generated_at": "2026-12-14T07:39:17.110524+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -69,13 +69,17 @@
     "ready_for_probability_analysis": true,
     "hold_closed_count": 781,
     "swap_closed_count": 781,
-    "hold_with_data_quality_count": 781,
+    "hold_with_data_quality_count": 791,
     "gaps": [],
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
   "hold_recovery": {
     "open": {
-      "count": 0
+      "count": 10,
+      "recovered_to_breakeven": 0,
+      "close_reasons": {
+        "open": 10
+      }
     },
     "closed": {
       "count": 781,
@@ -90,26 +94,29 @@
   },
   "swap_rotation": {
     "open": {
-      "count": 0
+      "count": 10,
+      "verdicts": {
+        "open": 10
+      }
     },
     "closed": {
       "count": 781,
       "verdicts": {
-        "replacement_outperformed": 309,
-        "exit_outperformed": 442,
+        "replacement_outperformed": 312,
+        "exit_outperformed": 439,
         "inconclusive": 30
       }
     }
   },
   "note": "Archive near-miss + held-book observe sim \u2014 priors only; pair with live learning_tracks_exit_timing.json for paper-track evidence. Wider gate: min_conviction=0.28, max_episodes_per_week=25.",
   "scope": "archive_near_miss",
-  "snapshot_count": 60,
+  "snapshot_count": 61,
   "episodes_opened": {
-    "hold_recovery": 781,
-    "hold_recovery_near_miss": 781,
+    "hold_recovery": 791,
+    "hold_recovery_near_miss": 791,
     "hold_recovery_held_book": 0,
-    "swap_rotation": 781,
-    "swap_rotation_near_miss": 781,
+    "swap_rotation": 791,
+    "swap_rotation_near_miss": 791,
     "swap_rotation_log_book": 0
   },
   "by_conviction_band": {

@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:19:30.051272+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:43:26.223852+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 7 (14% count, 14% NAV)
+- Losers: **1** / 8 (12% count, 12% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -31,6 +31,13 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:30.051272+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 50%
+
+### SGO.PA — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 69%
 
 ### DHL.DE — intact / hold_tolerate (+0.0%)
 - still strong_buy

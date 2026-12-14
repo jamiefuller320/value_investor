@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-13T21:20:44.877924+00:00
+Track: `buy_tier_level` · updated 2026-12-14T07:45:46.854597+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **2** / 3 (67% count, 66% NAV)
+- Losers: **2** / 3 (67% count, 67% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -23,9 +23,9 @@ Track: `buy_tier_level` · updated 2026-12-13T21:20:44.877924+00:00
 - data_quality 1.00
 - conviction 79%
 
-### IG.MI — intact / hold_tolerate (+0.6%)
+### BZU.MI — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 44%

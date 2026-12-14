@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:43:59.343023+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **15** / 38 (39% count, 42% NAV)
+- Losers: **14** / 38 (37% count, 39% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -85,13 +85,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 67%
-
-### ADBE — weakening / watch_review (-13.0%)
-- left buy tier (hold)
-- conviction 21% below intact floor
-- research accumulate
-- cheapness family still passes
+- conviction 68%
 
 ### FANG — intact / hold_tolerate (-9.5%)
 - price drawdown alone does not invalidate value thesis
@@ -99,7 +93,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 66%
+- conviction 67%
 
 ### KDP — intact / hold_tolerate (-7.4%)
 - price drawdown alone does not invalidate value thesis
@@ -159,7 +153,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 52%
+- conviction 40%
 
 ### AMAT — weakening / watch_review (-2.4%)
 - research verdict neutral
@@ -202,7 +196,14 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 48%
+- conviction 62%
+
+### ROP — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 89%
 
 ### HON — weakening / watch_review (+2.9%)
 - research verdict neutral
@@ -228,7 +229,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 57%
+- conviction 74%
 
 ### MDLZ — intact / hold_tolerate (+6.1%)
 - still buy
@@ -247,7 +248,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:19:46.252107+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 54%
 
 ### CSCO — intact / hold_tolerate (+14.2%)
 - still buy

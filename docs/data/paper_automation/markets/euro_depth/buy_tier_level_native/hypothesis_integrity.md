@@ -1,17 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:18:43.470366+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:42:19.881937+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **9** / 32 (28% count, 28% NAV)
+- Losers: **9** / 33 (27% count, 28% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
-
-### ALC.SW — broken / exit_candidate (+2.1%)
-- cheapness lost and not in buy tier
 
 ### VOE.VI — intact / watch_review (-23.8%)
 - deep drawdown (-23.8%) — re-check facts; thesis still intact
@@ -128,12 +125,26 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:18:43.470366+00:00
 - data_quality 1.00
 - conviction 76%
 
+### SGO.PA — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 69%
+
+### SKA-B.ST — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 65%
+
 ### SKF-B.ST — intact / hold_tolerate (+0.4%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 57%
 
 ### DHL.DE — intact / hold_tolerate (+0.6%)
 - still buy
@@ -215,7 +226,7 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:18:43.470366+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 80%
+- conviction 81%
 
 ### ERIC-B.ST — intact / hold_tolerate (+11.9%)
 - still strong_buy

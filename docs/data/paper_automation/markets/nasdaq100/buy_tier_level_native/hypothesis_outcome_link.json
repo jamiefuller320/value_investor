@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-13T21:19:46.257911+00:00",
+  "generated_at": "2026-12-14T07:43:59.349081+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 45,
+    "closed_total": 46,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 34,
+    "open_with_thesis": 33,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 27,
-        "recovery_rate": 0.963,
-        "sold_underwater_rate": 0.037,
-        "mean_peak_unrealized_pct": 0.1193,
-        "mean_trough_unrealized_pct": -0.0018,
+        "closed_count": 28,
+        "recovery_rate": 0.9643,
+        "sold_underwater_rate": 0.0357,
+        "mean_peak_unrealized_pct": 0.1198,
+        "mean_trough_unrealized_pct": -0.0063,
         "outcome_labels": {
-          "recovered": 26,
+          "recovered": 27,
           "sold_underwater": 1
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 45,
+    "hold_closed_with_thesis": 46,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -346,7 +346,7 @@
       "ticker": "ADBE",
       "name": "Adobe Inc.",
       "started_at": "2026-09-27T03:04:18.011644-04:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -404,9 +404,9 @@
       "peak_unrealized_pct": 0.1323,
       "trough_unrealized_pct": -0.1299,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-14T02:43:59.315179-05:00",
+      "linked_sell_trade_id": "d2a867ef-1819-4453-b9bc-6fd957581061"
     },
     {
       "episode_id": "buy_tier_level_native:MDLZ:2026-09-27T03:04:18.011644-04:00",
@@ -4145,7 +4145,16 @@
       "conviction_score": 0.4348,
       "exit_streak_at_start": 0,
       "momentum_grace": false,
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-14T02:43:59.315179-05:00",
+          "days_after": 7,
+          "price": 309.87,
+          "unrealized_pct": -0.0244,
+          "peak_unrealized_pct": 0.0263,
+          "trough_unrealized_pct": -0.0244
+        }
+      ],
       "peak_unrealized_pct": 0.0263,
       "trough_unrealized_pct": -0.0244,
       "recovered_to_breakeven": true,
@@ -4188,7 +4197,16 @@
       "conviction_score": 0.4029,
       "exit_streak_at_start": 0,
       "momentum_grace": false,
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-14T02:43:59.315179-05:00",
+          "days_after": 7,
+          "price": 338.61,
+          "unrealized_pct": -0.0328,
+          "peak_unrealized_pct": -0.0131,
+          "trough_unrealized_pct": -0.0328
+        }
+      ],
       "peak_unrealized_pct": -0.0131,
       "trough_unrealized_pct": -0.0328,
       "recovered_to_breakeven": null,
@@ -5473,6 +5491,13 @@
           "avg_sell_return": -0.1121,
           "avg_buy_return": -0.13,
           "replacement_delta": -0.0178
+        },
+        {
+          "scored_at": "2026-12-14T02:43:59.315179-05:00",
+          "days_after": 28,
+          "avg_sell_return": -0.1408,
+          "avg_buy_return": -0.1193,
+          "replacement_delta": 0.0214
         }
       ],
       "sell_returns_since_rotation": {
@@ -6102,6 +6127,90 @@
       },
       "buy_returns_since_rotation": {
         "MAR": 0.0,
+        "LRCX": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-12-14T02:43:59.315179-05:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-12-14T02:43:59.315179-05:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "ADBE",
+          "price": 207.89,
+          "shares": 0.119551,
+          "gross": 24.85,
+          "cost": 0.01,
+          "avg_cost_at_exit": 238.93,
+          "realized_pct": -0.1299,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": -0.1299
+        },
+        {
+          "ticker": "MU",
+          "price": 756.75,
+          "shares": 0.013879,
+          "gross": 10.5,
+          "cost": 0.0,
+          "avg_cost_at_exit": 903.0342,
+          "realized_pct": -0.162,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still strong_buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": -0.162
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "ROP",
+          "price": 467.47,
+          "shares": 0.050045,
+          "gross": 23.39,
+          "cost": 0.01
+        },
+        {
+          "ticker": "LRCX",
+          "price": 182.15,
+          "shares": 0.065575,
+          "gross": 11.94,
+          "cost": 0.0
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "ADBE": 0.0,
+        "MU": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "ROP": 0.0,
         "LRCX": 0.0
       },
       "verdict": null,

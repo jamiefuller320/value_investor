@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_dca` · updated 2026-12-13T21:23:30.195703+00:00
+Track: `buy_tier_level_dca` · updated 2026-12-14T07:49:42.217531+00:00
 
 ## Portfolio loser feedback
 
@@ -96,7 +96,7 @@ Track: `buy_tier_level_dca` · updated 2026-12-13T21:23:30.195703+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 57%
 
 ### KRX.IR — weakening / watch_review (-2.6%)
 - research verdict neutral
@@ -105,7 +105,6 @@ Track: `buy_tier_level_dca` · updated 2026-12-13T21:23:30.195703+00:00
 
 ### COR.LS — weakening / watch_review (-2.4%)
 - research verdict caution
-- conviction 30% below intact floor
 - still strong_buy
 - cheapness family still passes
 
@@ -210,14 +209,14 @@ Track: `buy_tier_level_dca` · updated 2026-12-13T21:23:30.195703+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 70%
+- conviction 69%
 
 ### STR.VI — intact / hold_tolerate (+8.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 80%
+- conviction 81%
 
 ### AD.AS — intact / hold_tolerate (+9.7%)
 - still strong_buy

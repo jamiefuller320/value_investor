@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-13T21:20:44.880830+00:00",
+  "generated_at": "2026-12-14T07:45:46.857933+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 15,
+    "closed_total": 16,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 3,
+    "open_with_thesis": 2,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 8,
+        "closed_count": 9,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0482,
-        "mean_trough_unrealized_pct": -0.0164,
+        "mean_peak_unrealized_pct": 0.0463,
+        "mean_trough_unrealized_pct": -0.0165,
         "outcome_labels": {
-          "recovered": 8
+          "recovered": 9
         }
       },
       "broken": {
@@ -62,7 +62,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 15,
+    "hold_closed_with_thesis": 16,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -863,7 +863,7 @@
       "ticker": "IG.MI",
       "name": "Italgas S.p.A.",
       "started_at": "2026-11-22T07:16:53.979659+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -905,9 +905,9 @@
       "peak_unrealized_pct": 0.0309,
       "trough_unrealized_pct": -0.0177,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-14T07:45:46.786755+00:00",
+      "linked_sell_trade_id": "28c6c0d7-c631-412c-bb99-c7ac05e2ee71"
     },
     {
       "episode_id": "buy_tier_level:TIT.MI:2026-11-26T07:38:34.327177+00:00",
@@ -2436,6 +2436,13 @@
           "avg_sell_return": -0.0713,
           "avg_buy_return": -0.0715,
           "replacement_delta": -0.0002
+        },
+        {
+          "scored_at": "2026-12-14T07:45:46.786755+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0045,
+          "avg_buy_return": -0.071,
+          "replacement_delta": -0.0755
         }
       ],
       "sell_returns_since_rotation": {
@@ -3146,6 +3153,58 @@
         "ENI.MI": -0.0479,
         "MONC.MI": -0.0132,
         "IG.MI": -0.0032
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-14T07:45:46.786755+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-14T07:45:46.786755+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "IG.MI",
+          "price": 9.206,
+          "shares": 39.082493,
+          "gross": 359.79,
+          "cost": 0.63,
+          "avg_cost_at_exit": 9.1527,
+          "realized_pct": 0.0058,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0058
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "BZU.MI",
+          "price": 44.01,
+          "shares": 8.007336,
+          "gross": 352.4,
+          "cost": 0.62
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "IG.MI": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "BZU.MI": 0.0
       },
       "verdict": null,
       "closed_at": null

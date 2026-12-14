@@ -1,15 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:20:05.175146+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:44:30.728234+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 11 (9% count, 9% NAV)
+- Losers: **1** / 13 (8% count, 8% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
 - Selection feedback:
-  - quality fails more often among losers (100% vs 30%)
-  - garp fails more often among losers (100% vs 60%)
+  - quality fails more often among losers (100% vs 25%)
 
 ## Holding reviews
 
@@ -35,6 +34,20 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:20:05.175146+00:00
 - conviction 32% below intact floor
 - still buy
 - cheapness family still passes
+
+### SGO.PA — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 58%
+
+### VIE.PA — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 52%
 
 ### MC.PA — intact / hold_tolerate (+0.6%)
 - still buy

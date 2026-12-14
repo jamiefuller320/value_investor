@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `ai_judgment` · updated 2026-12-13T21:23:21.585561+00:00
+Track: `ai_judgment` · updated 2026-12-14T07:49:36.629616+00:00
 
 ## Portfolio loser feedback
 

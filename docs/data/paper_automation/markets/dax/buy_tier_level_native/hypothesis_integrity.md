@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:20:14.737550+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:44:51.809124+00:00
 
 ## Portfolio loser feedback
 
@@ -33,4 +33,4 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:20:14.737550+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 45%
+- conviction 61%

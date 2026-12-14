@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `rules` · updated 2026-12-13T21:23:13.359403+00:00
+Track: `rules` · updated 2026-12-14T07:49:31.012894+00:00
 
 ## Portfolio loser feedback
 

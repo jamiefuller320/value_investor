@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-13T21:24:30.752562+00:00
+Track: `buy_tier_level` · updated 2026-12-14T07:50:19.180294+00:00
 
 ## Portfolio loser feedback
 
@@ -78,7 +78,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:24:30.752562+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 57%
 
 ### POST.VI — intact / hold_tolerate (-3.6%)
 - still buy
@@ -219,7 +219,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:24:30.752562+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 80%
+- conviction 81%
 
 ### SAN.PA — intact / hold_tolerate (+14.4%)
 - still buy
@@ -233,7 +233,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:24:30.752562+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 70%
+- conviction 69%
 
 ### SKA-B.ST — intact / hold_tolerate (+20.1%)
 - still buy

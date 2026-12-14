@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-13T21:20:25.514584+00:00
+Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 
 ## Portfolio loser feedback
 
@@ -55,7 +55,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:20:25.514584+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 65%
+- conviction 74%
 
 ### JHD.L — weakening / watch_review (-4.2%)
 - research verdict neutral
@@ -112,7 +112,7 @@ Track: `buy_tier_level` · updated 2026-12-13T21:20:25.514584+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 48%
+- conviction 55%
 
 ### CRW.L — weakening / watch_review (+4.2%)
 - research verdict caution

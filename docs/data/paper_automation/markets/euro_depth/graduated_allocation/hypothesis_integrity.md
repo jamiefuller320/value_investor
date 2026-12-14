@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `graduated_allocation` · updated 2026-12-13T21:24:21.878278+00:00
+Track: `graduated_allocation` · updated 2026-12-14T07:50:13.515085+00:00
 
 ## Portfolio loser feedback
 

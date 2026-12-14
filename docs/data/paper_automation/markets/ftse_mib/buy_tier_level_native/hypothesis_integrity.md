@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-13T21:20:44.944796+00:00
+Track: `buy_tier_level_native` · updated 2026-12-14T07:45:58.898602+00:00
 
 ## Portfolio loser feedback
 
@@ -23,9 +23,9 @@ Track: `buy_tier_level_native` · updated 2026-12-13T21:20:44.944796+00:00
 - data_quality 1.00
 - conviction 79%
 
-### IG.MI — intact / hold_tolerate (+0.6%)
+### BZU.MI — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 44%

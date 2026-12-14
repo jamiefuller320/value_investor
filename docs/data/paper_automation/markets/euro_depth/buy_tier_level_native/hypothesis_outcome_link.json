@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-13T21:18:43.475959+00:00",
+  "generated_at": "2026-12-14T07:42:19.888652+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 64,
+    "closed_total": 65,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 27,
+    "open_with_thesis": 26,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 47,
-        "recovery_rate": 0.9362,
-        "sold_underwater_rate": 0.0638,
+        "closed_count": 48,
+        "recovery_rate": 0.9375,
+        "sold_underwater_rate": 0.0625,
         "mean_peak_unrealized_pct": 0.0566,
-        "mean_trough_unrealized_pct": -0.015,
+        "mean_trough_unrealized_pct": -0.0147,
         "outcome_labels": {
-          "recovered": 44,
+          "recovered": 45,
           "sold_underwater": 3
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 64,
+    "hold_closed_with_thesis": 65,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -4465,7 +4465,7 @@
       "ticker": "ALC.SW",
       "name": "Alcon Inc.",
       "started_at": "2026-11-22T08:16:03.766850+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -4508,9 +4508,9 @@
       "peak_unrealized_pct": 0.0562,
       "trough_unrealized_pct": -0.0006,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-14T08:42:19.626807+01:00",
+      "linked_sell_trade_id": "288eaf64-7665-4962-b330-cdefeee69cb4"
     },
     {
       "episode_id": "buy_tier_level_native:KRX.IR:2026-11-26T08:36:09.974458+01:00",
@@ -4738,7 +4738,16 @@
       "conviction_score": 0.4427,
       "exit_streak_at_start": 1,
       "momentum_grace": false,
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-14T08:42:19.626807+01:00",
+          "days_after": 7,
+          "price": 26.23,
+          "unrealized_pct": -0.0542,
+          "peak_unrealized_pct": 0.006,
+          "trough_unrealized_pct": -0.0542
+        }
+      ],
       "peak_unrealized_pct": 0.006,
       "trough_unrealized_pct": -0.0542,
       "recovered_to_breakeven": true,
@@ -6971,6 +6980,13 @@
           "avg_sell_return": -0.0055,
           "avg_buy_return": -0.0229,
           "replacement_delta": -0.0173
+        },
+        {
+          "scored_at": "2026-12-14T08:42:19.626807+01:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0027,
+          "avg_buy_return": 0.0115,
+          "replacement_delta": 0.0088
         }
       ],
       "sell_returns_since_rotation": {
@@ -7203,6 +7219,64 @@
         "AD.AS": 0.0135,
         "PHIA.AS": -0.0551,
         "EVN.VI": -0.0415
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-12-14T08:42:19.626807+01:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-12-14T08:42:19.626807+01:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "ALC.SW",
+          "price": 63.62,
+          "shares": 0.551335,
+          "gross": 35.08,
+          "cost": 0.01,
+          "avg_cost_at_exit": 62.32,
+          "realized_pct": 0.0209,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.0209
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "SGO.PA",
+          "price": 74.56,
+          "shares": 0.409836,
+          "gross": 30.56,
+          "cost": 0.01
+        },
+        {
+          "ticker": "SKA-B.ST",
+          "price": 317.8,
+          "shares": 0.014141,
+          "gross": 4.49,
+          "cost": 0.0
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "ALC.SW": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "SGO.PA": 0.0,
+        "SKA-B.ST": 0.0
       },
       "verdict": null,
       "closed_at": null

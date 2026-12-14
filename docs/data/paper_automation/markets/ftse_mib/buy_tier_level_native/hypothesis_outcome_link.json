@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-13T21:20:44.947195+00:00",
+  "generated_at": "2026-12-14T07:45:58.901455+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 11,
+    "closed_total": 12,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 3,
+    "open_with_thesis": 2,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 7,
+        "closed_count": 8,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0551,
-        "mean_trough_unrealized_pct": -0.0201,
+        "mean_peak_unrealized_pct": 0.0521,
+        "mean_trough_unrealized_pct": -0.0198,
         "outcome_labels": {
-          "recovered": 7
+          "recovered": 8
         }
       },
       "broken": {
@@ -62,7 +62,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 11,
+    "hold_closed_with_thesis": 12,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -696,7 +696,7 @@
       "ticker": "IG.MI",
       "name": "Italgas S.p.A.",
       "started_at": "2026-11-22T07:16:57.052693+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -738,9 +738,9 @@
       "peak_unrealized_pct": 0.0309,
       "trough_unrealized_pct": -0.0178,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-14T07:45:58.887008+00:00",
+      "linked_sell_trade_id": "3c82acde-4ac2-4558-b26d-b030ec4525ee"
     },
     {
       "episode_id": "buy_tier_level_native:TIT.MI:2026-11-26T07:38:41.911736+00:00",
@@ -2039,6 +2039,13 @@
           "avg_sell_return": -0.0602,
           "avg_buy_return": -0.0653,
           "replacement_delta": -0.0051
+        },
+        {
+          "scored_at": "2026-12-14T07:45:58.887008+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0045,
+          "avg_buy_return": -0.071,
+          "replacement_delta": -0.0755
         }
       ],
       "sell_returns_since_rotation": {
@@ -2525,6 +2532,58 @@
         "MONC.MI": -0.0516,
         "IG.MI": -0.0135,
         "BZU.MI": -0.024
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level_native:2026-12-14T07:45:58.887008+00:00",
+      "track_id": "buy_tier_level_native",
+      "logged_at": "2026-12-14T07:45:58.887008+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0003,
+      "sells": [
+        {
+          "ticker": "IG.MI",
+          "price": 9.206,
+          "shares": 39.64112,
+          "gross": 364.94,
+          "cost": 0.09,
+          "avg_cost_at_exit": 9.1531,
+          "realized_pct": 0.0058,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0058
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "BZU.MI",
+          "price": 44.01,
+          "shares": 8.138189,
+          "gross": 358.16,
+          "cost": 0.09
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "IG.MI": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "BZU.MI": 0.0
       },
       "verdict": null,
       "closed_at": null
