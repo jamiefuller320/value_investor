@@ -1,13 +1,13 @@
 # Redox Limited (RDX.AX) — Research memo
 
-_Version 1 · Updated 2026-12-14T06:40:03.536153+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-15T06:05:58.124081+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: caution
+Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: FY25 filings show dividends (~$66m) above OCF less PPE capex (~$43m) and softer underlying earnings, while screen FCF (~$64m/$84m Yahoo) is not FY25 cash-flow aligned; net cash and low leverage partly offset.
-RiskTags: cyclical, key_person, competitive
+Confidence: 0.68
+Rationale: FY26 results (NPAT +19%, OCF $88m, zero net debt) and FY25 leverage support the buy screen, but dividend-family pass is tense versus FY25 statutory FCF cover &lt;1× and filing-aligned FCF ~$63.6m vs ~$84m Yahoo FY26 OCF−CapEx.
+RiskTags: cyclical, governance, key_person, competitive
