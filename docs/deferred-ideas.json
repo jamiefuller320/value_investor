@@ -19017,6 +19017,57 @@
       "status": "open",
       "source": "https://cursor.com/agents/bc-2b5a0dcf-e161-56a9-8103-9e626fbf7d2c",
       "added_at": "2026-12-15T19:36:10+00:00"
+    },
+    {
+      "id": "N299",
+      "category": "not_now",
+      "section": "universe",
+      "title": "German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)",
+      "summary": "Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity.",
+      "revisit_when": "Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired.",
+      "tags": [
+        "catalogue",
+        "P2",
+        "filings",
+        "DE"
+      ],
+      "status": "open",
+      "source": "cursor/catalogue-parity-rule-06f4",
+      "added_at": "2026-12-15T19:34:01+00:00"
+    },
+    {
+      "id": "N300",
+      "category": "not_now",
+      "section": "universe",
+      "title": "US OTC non-SEC filing source for catalogue buy tier",
+      "summary": "Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers.",
+      "revisit_when": "Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired.",
+      "tags": [
+        "catalogue",
+        "P2",
+        "filings",
+        "US",
+        "OTC"
+      ],
+      "status": "open",
+      "source": "cursor/catalogue-parity-rule-06f4",
+      "added_at": "2026-12-15T19:34:01+00:00"
+    },
+    {
+      "id": "L753",
+      "category": "later",
+      "section": "universe",
+      "title": "Catalogue: pre-10-K US listings without SEC annual forms",
+      "summary": "Names like BSEM/ARXS ingest 10-Q/8-K from SEC but have no 10-K/20-F in submissions; key-body parity stays false. Consider IR supplement, home-market filings, or a dedicated set-aside reason distinct from 6-K-heavy foreign issuers after SEC annual reservation fix.",
+      "revisit_when": "Open fillable slice still shows annual-total-0 US names after parity migrate plus SEC annual fetch fix shipped",
+      "tags": [
+        "catalogue",
+        "P2",
+        "SEC"
+      ],
+      "status": "open",
+      "source": "PR1596 ingest probe BSEM/ARXS",
+      "added_at": "2026-12-15T20:06:48+00:00"
     }
   ],
   "fragments": [

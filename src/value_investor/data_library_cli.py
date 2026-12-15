@@ -853,6 +853,25 @@ def build_parser() -> argparse.ArgumentParser:
     handoff_p.add_argument("--json-path", type=Path, default=None)
     handoff_p.set_defaults(func=cmd_catalogue_handoff)
 
+    parity_migrate_p = sub.add_parser(
+        "catalogue-parity-migrate",
+        help=("Recompute catalogue buy-tier filing_parity / set-aside fields without re-ingesting"),
+    )
+    parity_migrate_p.add_argument(
+        "--root",
+        type=Path,
+        default=Path("docs/data/library"),
+        help="Library root containing catalogue_explorer.json",
+    )
+    parity_migrate_p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Report counts without writing catalogue_explorer.json",
+    )
+    parity_migrate_p.add_argument("--json", action="store_true")
+    parity_migrate_p.add_argument("--json-path", type=Path, default=None)
+    parity_migrate_p.set_defaults(func=cmd_catalogue_parity_migrate)
+
     ingest_sched_p = sub.add_parser(
         "ingest-schedule",
         parents=[common],
@@ -2651,6 +2670,31 @@ def cmd_catalogue_handoff(args: argparse.Namespace) -> int:
         _emit_cli_json(payload, args)
     else:
         print(payload.get("action"), payload.get("t212_ticker") or payload.get("reason"))
+    return 0
+
+
+def cmd_catalogue_parity_migrate(args: argparse.Namespace) -> int:
+    from value_investor.catalogue_explorer import migrate_catalogue_filing_parity
+
+    payload = migrate_catalogue_filing_parity(
+        args.root,
+        persist=not bool(args.dry_run),
+    )
+    if args.json or args.json_path is not None:
+        _emit_cli_json(payload, args)
+    else:
+        before = payload.get("before") or {}
+        after = payload.get("after") or {}
+        print(
+            "catalogue parity migrate "
+            f"stored_filing_parity={before.get('stored_filing_parity_true')} "
+            f"key_bodies={before.get('key_bodies_rule')}→{after.get('at_parity')} "
+            f"awaiting_home={after.get('awaiting_home_listing')} "
+            f"set_aside={after.get('set_aside')} "
+            f"open_fillable={after.get('open_fillable')} "
+            f"buy_tier={after.get('buy_tier')} "
+            f"persisted={payload.get('persisted')}"
+        )
     return 0
 
 
