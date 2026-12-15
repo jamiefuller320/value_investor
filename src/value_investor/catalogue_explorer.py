@@ -1179,12 +1179,36 @@ def _buy_tier_handoffs(state: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _stored_complete_key_regression_reason(summary: dict[str, Any]) -> str:
+    """Why a strict-complete handoff fails F9-B key bodies (not N295)."""
+    pc = summary.get("period_coverage") or {}
+    annual = pc.get("annual") or {}
+    interim = pc.get("interim") or {}
+    other = pc.get("other") or {}
+    annual_bodies = int(annual.get("with_body") or 0)
+    interim_total = int(interim.get("total") or 0)
+    interim_bodies = int(interim.get("with_body") or 0)
+    other_total = int(other.get("total") or 0)
+    if annual_bodies >= 1:
+        if interim_total > 0 and interim_bodies < 1:
+            return "interim_indexed_no_body"
+        return "other_key_bind_miss"
+    if interim_total > 0 and other_total > 0:
+        return "no_annual_only_interim_and_other_indexed"
+    if interim_total > 0:
+        return "no_annual_only_interim_indexed"
+    if other_total > 0:
+        return "no_annual_only_other_indexed"
+    return "no_annual_in_period_coverage"
+
+
 def catalogue_parity_migration_metrics(
     rows: list[dict[str, Any]],
     *,
     library_root: Path | None = None,
 ) -> dict[str, Any]:
     """Snapshot counts before rewriting handoff parity fields."""
+    del library_root
     stored_filing_parity_true = sum(1 for row in rows if row.get("filing_parity") is True)
     strict_all_bodies = 0
     key_bodies = 0
@@ -1224,10 +1248,37 @@ def catalogue_parity_migration_metrics(
         )
         < 1
     )
+    regression_reasons: dict[str, int] = {}
+    regression_examples: dict[str, list[dict[str, str]]] = {}
+    key_not_stored = 0
+    for row in rows:
+        summary = filings_summary_of(row)
+        stored = row.get("filing_parity") is True
+        key = catalogue_key_bodies_parity(summary)
+        if not stored and key:
+            key_not_stored += 1
+        if not stored or key:
+            continue
+        reason = _stored_complete_key_regression_reason(summary)
+        regression_reasons[reason] = regression_reasons.get(reason, 0) + 1
+        bucket = regression_examples.setdefault(reason, [])
+        if len(bucket) < 3:
+            bucket.append(
+                {
+                    "t212_ticker": str(row.get("t212_ticker") or ""),
+                    "yahoo": str(row.get("yahoo") or ""),
+                }
+            )
+    net_key_gain = key_bodies - stored_filing_parity_true
     return {
         "stored_filing_parity_true": stored_filing_parity_true,
         "strict_all_bodies_rule": strict_all_bodies,
         "key_bodies_rule": key_bodies,
+        "key_complete_not_stored_field": key_not_stored,
+        "stored_complete_regression_from_key_bodies": sum(regression_reasons.values()),
+        "stored_complete_regression_reasons": regression_reasons,
+        "stored_complete_regression_examples": regression_examples,
+        "net_key_body_gain_vs_stored_field": net_key_gain,
         "us_listed_partial_not_strict": len(us_partial_not_strict),
         "us_listed_partial_newly_key_complete": newly_key_from_us_partial,
         "us_listed_partial_still_open": still_open_us_partial,
