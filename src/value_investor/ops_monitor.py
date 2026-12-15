@@ -2089,12 +2089,23 @@ def check_catalogue_explorer(
             ]
     else:
         state = None
+    home_listings = None
+    cache_path = path.with_name("catalogue_home_listings.json")
+    if cache_path.exists():
+        from value_investor.catalogue_home_listing import load_home_listings
+
+        home_listings = load_home_listings(cache_path.parent)
+    ticker_case = explorer.ticker_case_map(path.parent)
     return [
         OpsFinding(
             severity="info",
             category="ingest",
             title=explorer.EXPLORER_TITLE,
-            summary=explorer.finding_summary(state),
+            summary=explorer.finding_summary(
+                state,
+                home_listings=home_listings,
+                ticker_case=ticker_case,
+            ),
             auto_fixable=False,
         )
     ]

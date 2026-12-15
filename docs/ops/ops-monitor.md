@@ -213,19 +213,28 @@ lane change and readiness gate (see N152 / P1 pin rules).
 - **Ingest post-run review** — `check_ingest_post_run_review` reads the last run of the catalogue walker, both deepen slots, the live FTSE ingest loop, and seated-market maintenance. A corrupt FTSE health log and one stalled-ingest micro-compile are the existing safe heals (`auto_fixable=true` only while pending). Rememo widening, a new market sprint, N280, thin memos, and N138 are **Ingest review needs authorisation** (`auto_fixable=false`). Store `docs/data/ingest_post_run_review.json` is in `GHA_COMMIT_OPTIONAL`. See [Ingest post-run review](#ingest-post-run-review).
 - **Catalogue explorer** — `check_catalogue_explorer` reads
   `docs/data/library/catalogue_explorer.json` and files an info finding
-  (`auto_fixable=false`). It quotes the last name, venue, total seconds, and
-  screen seconds, plus names screened, seconds per screen, signals, buys
-  handed off, buys ingested, and skips. Stream 1 screens names until the
-  110-minute job must stop for the commit. Stream 2 does not take catalogue
-  names; it ingests the buy queue one name at a time, and an empty queue
-  exits. The 2400-second wait is only for a real euro fetch or a real stream-1
-  index fetch. A stream-1 catalogue screen is not that wait. Manual drill-down
-  is `ftse-library catalogue-explore --one` and
+  (`auto_fixable=false`). The title stays **Catalogue explorer**. It quotes
+  the last name, venue, total seconds, and screen seconds, plus names
+  screened, seconds per screen, signals, buys handed off, buys ingested, and
+  skips. It also counts names screened per venue, and home-listing resolutions
+  by basis (`isin`, `lei`, `library_sibling`, `manual`) plus unresolved, from
+  `docs/data/library/catalogue_home_listings.json` when that cache exists.
+  Stream 1 screens one unheld stock at a time, US then Xetra then LSE, then
+  CA, PA, MC, SW, BE, AT, AS, PT, and BB (Euronext Brussels, Yahoo `.BR`).
+  A name already screened `insufficient_data`, or a buy with no filings, is
+  re-screened once when a home listing resolves, without clearing the rest of
+  the cursor. Stream 2 does not take catalogue names; it ingests the buy queue
+  one name at a time, and an empty queue exits. The 2400-second wait is only
+  for a real euro fetch or a real stream-1 index fetch. A stream-1 catalogue
+  screen is not that wait. Both streams already run in
+  `library-ingest-sprint.yml` and `library-ingest-sprint-2.yml`. Manual
+  drill-down is `ftse-library catalogue-explore --one` and
   `ftse-library catalogue-handoff --one`. The check does not fetch and does
   not add a screener. An unreadable state file warns **Catalogue explorer
   state unreadable** (`auto_fixable=false`) and is left in place: replacing it
   with an empty cursor would drop the walk. The screen and handoff loaders
-  refuse to save over that file.
+  refuse to save over that file. See
+  [t212-catalogue-refresh.md](t212-catalogue-refresh.md#catalogue-explorer).
 - **Missing-IR allowlist stall** — ops finding when focus **or spare sprint**
   `unmeasured_stuck` / `zero_body_stuck` tickers still have empty IR allowlist
   after ≥2 intensive 0-improve pins (`check_missing_ir_allowlist_stall`,
@@ -622,7 +631,7 @@ They do **not** deepen ingest or rememo.
 | `check_universe_filing_archive_pack_bottleneck` | **Universe archive pack bottleneck review stale** / **… processing bottleneck** | Bottleneck review missing/stale (>36h) or dominant stage / errors on an allowed dry pass; suspend/quiet_only outcomes do **not** warn. A stale review is `auto_fixable` only inside the quiet window, and then ops-monitor dispatches `universe-filing-archive-pack.yml` with that workflow's own gate (no outside-quiet override, no cap override). Errors and a dominant-stage note stay observe-only. `head_needs_fat_slot` is not an archive suspend | `docs/data/universe_filing_archive_bottleneck_review.json` (owned by `universe-filing-archive-pack.yml` @ 22:00 UTC nightly) | Gated dry lane live |
 | `check_universe_filing_archive_auto_widen` | **Cold-store archive pack auto-widened** / **Cold-store archive ceiling raise held** / **Cold-store archive ceiling issue healed** | Info when the quiet-night rule recently raised one documented step (≤36h), when an observe-only archive issue holds the next raise, or when a drifted cap was snapped back onto the rung (heal already applied, `fixed=true`). Static table through stage 5 (64/256); further clean streaks append the next double. Streak resets on suspend/isolation fail. Held issues stay `auto_fixable=false` — no eng-spray / fourth sprint (N180/N181). Dashboard: Automation → Archive (`#automation/archive`). See [universe-filing-archive-pack.md](universe-filing-archive-pack.md#scale--revisit) | `docs/data/universe_filing_archive_status.json` → `stage_ladder` | Live |
 | `check_ingest_occupancy_mismatch` | **Ingest occupancy mismatch** | Euro market-status `ingest` badge says `sprint` while dispatch `ingest_cascade.head_needs_fat_slot` is false. Observe-only (`auto_fixable=false`). Does not turn sprint back on, clear a park, or add a stream. The row also records dispatch mode, `should_run_sprint_ingest`, euro `ingest_reason`, cold-store gate time vs dispatch `evaluated_at`, spare `should_run_parallel_ingest`, and eng open count. | `docs/data/ingest_occupancy.json` (ops-monitor `GHA_COMMIT_OPTIONAL`); also `queue_health.ingest_occupancy` | Live |
-| `check_catalogue_explorer` | **Catalogue explorer** | Info each ops-monitor run (`auto_fixable=false`). Quotes the last name and its seconds, and counts names screened, seconds per screen, signals, buys handed off, buys ingested, and skips. Missing state means the walk has not started. An unreadable file warns **Catalogue explorer state unreadable** (`auto_fixable=false`) and is left in place. Does not fetch, add a screener, or seat a market. | `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests the buy queue) | Live |
+| `check_catalogue_explorer` | **Catalogue explorer** | Info each ops-monitor run (`auto_fixable=false`). Quotes the last name and its seconds, and counts names screened, seconds per screen, signals, buys handed off, buys ingested, skips, names screened per venue, and home listings resolved by basis (`isin`, `lei`, `library_sibling`, `manual`) plus unresolved. Missing state means the walk has not started. An unreadable file warns **Catalogue explorer state unreadable** (`auto_fixable=false`) and is left in place. Does not fetch, add a screener, or seat a market. | `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests the buy queue); home-listing counts from `docs/data/library/catalogue_home_listings.json` | Live |
 | `check_ingest_post_run_review` | **Ingest post-run review** (info) / **Ingest post-run review safe heal** (info, `auto_fixable=true` only while a heal is pending) / **Ingest review needs authorisation** (warn, `auto_fixable=false`) | Daily. Reviews the last run of the catalogue walker, both deepen slots, the live FTSE ingest loop, and seated-market maintenance. See [Ingest post-run review](#ingest-post-run-review). | `docs/data/ingest_post_run_review.json` (ops-monitor `GHA_COMMIT_OPTIONAL`) | Live |
 
 Thin **L521** Ops panel: `docs/data/universe_filing_archive_status.json` (last outcome,

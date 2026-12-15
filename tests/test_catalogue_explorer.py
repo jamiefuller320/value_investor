@@ -79,7 +79,8 @@ def test_us_catalogue_ticker_is_not_fetched_as_london(monkeypatch):
 
 
 def test_venue_order_is_us_then_xetra_then_lse_and_one_name_at_a_time():
-    assert VENUE_ORDER == ("US", "DE", "LSE")
+    assert VENUE_ORDER[:3] == ("US", "DE", "LSE")
+    assert VENUE_ORDER[-1] == "BB"
     first = next_unheld(_rows(), held=set(), completed=set())
     assert first is not None
     assert first["ticker"] == "AAA_US_EQ"
@@ -711,3 +712,330 @@ def test_buy_tier_work_stays_on_the_handoff_and_does_not_open_a_book(tmp_path: P
         ingest=lambda *_args: (_ for _ in ()).throw(AssertionError("opened a hold")),
     )
     assert held["reason"] == "not_buy_tier"
+
+
+def _catalogue_rows() -> list[dict]:
+    return [
+        {"ticker": "HOLDY_US_EQ", "type": "STOCK", "isin": "US0000000001", "shortName": "HOLDY"},
+        {
+            "ticker": "AAGIY_US_EQ",
+            "type": "STOCK",
+            "isin": "US0013172053",
+            "shortName": "AAGIY",
+            "name": "AIA",
+        },
+        {
+            "ticker": "FSZ_CA_EQ",
+            "type": "STOCK",
+            "isin": "CA31660A1030",
+            "shortName": "FSZ",
+            "name": "Fiera",
+        },
+    ]
+
+
+def test_new_venues_follow_the_three_and_use_the_quote_market():
+    from value_investor.catalogue_explorer import _VENUE_QUOTE_MARKET
+    from value_investor.fetch import normalize_yahoo_ticker
+
+    assert yahoo_ticker("FSZ_CA_EQ") == "FSZ.TO"
+    assert yahoo_ticker("FSZ_CA_EQ", canada_board="V") == "FSZ.V"
+    assert yahoo_ticker("BBDB_CA_EQ", "BBD/B") == "BBD-B.TO"
+    assert yahoo_ticker("FLUIes_EQ", "FDR") == "FDR.MC"
+    assert yahoo_ticker("VASTB_BB_EQ") == "VASTB.BR"
+    assert yahoo_ticker("EXM_BE_EQ") == "EXM.BR"
+    assert yahoo_ticker("SUp_EQ") == "SU.PA"
+    assert yahoo_ticker("NESNs_EQ") == "NESN.SW"
+    assert yahoo_ticker("JMT_PT_EQ") == "JMT.LS"
+    assert yahoo_ticker("SWUT_AT_EQ") == "SWUT.VI"
+    assert yahoo_ticker("ABNa_EQ") == "ABN.AS"
+    assert _VENUE_QUOTE_MARKET["BB"] == "bel20"
+    assert _VENUE_QUOTE_MARKET["CA"] == "tsx60"
+    assert normalize_yahoo_ticker("ABC.V", "tsx60") == "ABC.V"
+    assert normalize_yahoo_ticker("FSZ.TO", "tsx60") == "FSZ.TO"
+    nxt = next_unheld(
+        _rows() + [{"ticker": "FSZ_CA_EQ", "type": "STOCK", "isin": "CA1", "shortName": "FSZ"}],
+        held={"US1", "US2", "DE1", "GB1"},
+        completed=set(),
+    )
+    assert nxt is not None
+    assert nxt["ticker"] == "FSZ_CA_EQ"
+
+
+def test_xetra_foreign_line_screens_the_home_symbol(monkeypatch, tmp_path: Path):
+    seen: list[tuple[str, str | None]] = []
+
+    def post(url: str, body: list) -> bytes:
+        del url
+        assert body[0]["idValue"] == "FI4000297767"
+        payload = [
+            {
+                "data": [
+                    {
+                        "ticker": "NDA-FI",
+                        "exchCode": "FH",
+                        "marketSector": "Equity",
+                        "securityType2": "Common Stock",
+                    }
+                ]
+            }
+        ]
+        return json.dumps(payload).encode()
+
+    def fail_get(url: str) -> bytes:
+        raise AssertionError(f"GLEIF was not needed for {url}")
+
+    def fake_metrics(ticker: str, name: str | None = None, market: str | None = None):
+        del name
+        seen.append((ticker, market))
+
+        class Metrics:
+            def to_dict(self) -> dict:
+                return {"ticker": ticker}
+
+        return Metrics()
+
+    monkeypatch.setattr("value_investor.catalogue_home_listing._default_post", post)
+    monkeypatch.setattr("value_investor.catalogue_home_listing._default_get", fail_get)
+    monkeypatch.setattr("value_investor.fetch.fetch_company_metrics", fake_metrics)
+    foreign = default_walk(
+        {
+            "ticker": "04Qd_EQ",
+            "type": "STOCK",
+            "isin": "FI4000297767",
+            "shortName": "04Q",
+            "name": "Nordea Bank",
+        },
+        library_root=tmp_path,
+        filings_fetch=lambda _row: [],
+    )
+    assert seen == [("NDA-FI.HE", "euro_depth")]
+    assert foreign["home_listing"]["basis"] == "isin"
+    assert foreign["home_listing"]["home_yahoo"] == "NDA-FI.HE"
+    assert foreign["home_listing"]["quoted_yahoo"] == "04Q.DE"
+    seen.clear()
+    calls: list[str] = []
+
+    def post_unused(url: str, body: list) -> bytes:
+        del url, body
+        calls.append("post")
+        return b"[{}]"
+
+    monkeypatch.setattr("value_investor.catalogue_home_listing._default_post", post_unused)
+    home = default_walk(
+        {
+            "ticker": "BAYNd_EQ",
+            "type": "STOCK",
+            "isin": "DE000BAY0017",
+            "shortName": "BAYN",
+            "name": "Bayer",
+        },
+        library_root=tmp_path,
+        filings_fetch=lambda _row: [],
+    )
+    assert seen == [("BAYN.DE", "dax")]
+    assert calls == []
+    assert home["home_listing"]["resolved"] is False
+
+
+def test_rescreen_picks_up_a_resolved_adr_and_leaves_a_scored_row(monkeypatch, tmp_path: Path):
+    from value_investor.catalogue_explorer import save_state
+
+    save_state(
+        {
+            "schema_version": 1,
+            "cursor_epoch": CURSOR_EPOCH,
+            "completed": ["HOLDY_US_EQ", "AAGIY_US_EQ"],
+            "runs": [],
+            "handoffs": [],
+            "totals": {
+                "screened": 2,
+                "signals": {"hold": 1, "insufficient_data": 1},
+                "signals_n": 2,
+                "screen_seconds_sum": 2.0,
+                "screen_seconds_n": 2,
+                "outcomes": {"miss": 2},
+            },
+        },
+        tmp_path,
+    )
+    names = tmp_path / "catalogue_explorer" / "names"
+    names.mkdir(parents=True)
+    (names / "HOLDY_US_EQ.json").write_text(
+        json.dumps(
+            {
+                "t212_ticker": "HOLDY_US_EQ",
+                "signal": "hold",
+                "screen_seconds": 1.0,
+                "outcome": "miss",
+                "rows": 1,
+                "isin": "US0000000001",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (names / "AAGIY_US_EQ.json").write_text(
+        json.dumps(
+            {
+                "t212_ticker": "AAGIY_US_EQ",
+                "signal": "insufficient_data",
+                "screen_seconds": 1.0,
+                "outcome": "miss",
+                "rows": 0,
+                "isin": "US0013172053",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "rows": {
+                    "AAGIY_US_EQ": {
+                        "t212_ticker": "AAGIY_US_EQ",
+                        "second_listing": True,
+                        "resolved": True,
+                        "basis": "lei",
+                        "home_yahoo": "1299.HK",
+                        "quoted_yahoo": "AAGIY",
+                        "isin": "US0013172053",
+                    },
+                    "HOLDY_US_EQ": {
+                        "t212_ticker": "HOLDY_US_EQ",
+                        "second_listing": True,
+                        "resolved": True,
+                        "basis": "lei",
+                        "home_yahoo": "0005.HK",
+                        "quoted_yahoo": "HOLDY",
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    seen: list[str] = []
+
+    def fake_metrics(ticker: str, name: str | None = None, market: str | None = None):
+        del name, market
+        seen.append(ticker)
+
+        class Metrics:
+            def to_dict(self) -> dict:
+                return {"ticker": ticker}
+
+        return Metrics()
+
+    monkeypatch.setattr("value_investor.fetch.fetch_company_metrics", fake_metrics)
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.screen_metrics_row",
+        lambda _row: {"signal": "insufficient_data", "fits": False},
+    )
+    monkeypatch.setattr("value_investor.catalogue_explorer.default_fetch", lambda _row: [])
+    payload = explore_one(tmp_path, instruments=_catalogue_rows(), held=set())
+    assert payload["t212_ticker"] == "AAGIY_US_EQ"
+    assert payload["rescreen"] is True
+    assert seen == ["1299.HK"]
+    assert payload["home_yahoo"] == "1299.HK"
+    assert payload["yahoo"] == "AAGIY"
+    saved = json.loads((tmp_path / "catalogue_explorer.json").read_text(encoding="utf-8"))
+    assert "AAGIY_US_EQ" in saved["completed"]
+    assert "HOLDY_US_EQ" in saved["completed"]
+    assert "HOLDY_US_EQ" in saved["home_rescreen_done"]
+    assert saved["totals"]["signals"]["insufficient_data"] == 1
+    assert saved["totals"]["screened"] == 2
+
+
+def test_uppercased_xetra_cursor_rescreens_the_home_line(monkeypatch, tmp_path: Path):
+    from value_investor.catalogue_explorer import save_state
+
+    save_state(
+        {
+            "schema_version": 1,
+            "cursor_epoch": CURSOR_EPOCH,
+            "completed": ["04QD_EQ"],
+            "runs": [],
+            "handoffs": [],
+            "totals": {
+                "screened": 1,
+                "signals": {"insufficient_data": 1},
+                "signals_n": 1,
+                "screen_seconds_sum": 1.0,
+                "screen_seconds_n": 1,
+                "outcomes": {"miss": 1},
+            },
+        },
+        tmp_path,
+    )
+    names = tmp_path / "catalogue_explorer" / "names"
+    names.mkdir(parents=True)
+    (names / "04Qd_EQ.json").write_text(
+        json.dumps(
+            {
+                "t212_ticker": "04Qd_EQ",
+                "signal": "insufficient_data",
+                "screen_seconds": 1.0,
+                "outcome": "miss",
+                "rows": 0,
+                "isin": "FI4000297767",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "rows": {
+                    "04QD_EQ": {
+                        "t212_ticker": "04QD_EQ",
+                        "second_listing": True,
+                        "resolved": True,
+                        "basis": "isin",
+                        "home_yahoo": "NDA-FI.HE",
+                        "quoted_yahoo": "04Q.DE",
+                        "isin": "FI4000297767",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    seen: list[tuple[str, str | None]] = []
+
+    def fake_metrics(ticker: str, name: str | None = None, market: str | None = None):
+        del name
+        seen.append((ticker, market))
+
+        class Metrics:
+            def to_dict(self) -> dict:
+                return {"ticker": ticker}
+
+        return Metrics()
+
+    monkeypatch.setattr("value_investor.fetch.fetch_company_metrics", fake_metrics)
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.screen_metrics_row",
+        lambda _row: {"signal": "insufficient_data", "fits": False},
+    )
+    monkeypatch.setattr("value_investor.catalogue_explorer.default_fetch", lambda _row: [])
+    payload = explore_one(
+        tmp_path,
+        instruments=[
+            {
+                "ticker": "04Qd_EQ",
+                "type": "STOCK",
+                "isin": "FI4000297767",
+                "shortName": "04Q",
+                "name": "Nordea Bank",
+            }
+        ],
+        held=set(),
+    )
+    assert payload["t212_ticker"] == "04Qd_EQ"
+    assert payload["rescreen"] is True
+    assert seen == [("NDA-FI.HE", "euro_depth")]
+    summary = finding_summary({"completed": ["04QD_EQ", "AAA_US_EQ"]})
+    assert "DE 1" in summary
+    assert "US 1" in summary
+    assert "other" not in summary

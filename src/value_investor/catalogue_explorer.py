@@ -3,7 +3,8 @@
 After the seated backlog has nothing left to fetch, stream 1 screens the next
 STOCK the library does not already hold, commits, and takes another, until the
 job must stop so that commit can finish. Venue order is US, then Xetra (DE),
-then LSE. Stream 2 does not take catalogue names. It ingests the buy queue one
+then LSE, then CA, Paris, Madrid, SIX, Brussels (BE and BB), Vienna, Amsterdam,
+and Lisbon. Stream 2 does not take catalogue names. It ingests the buy queue one
 name at a time and commits each one. An empty queue exits.
 
 Each new row stores the ticker, venue, total seconds, screen seconds, signal,
@@ -27,6 +28,11 @@ A cursor saved before the venue-market quote (``cursor_epoch`` below
 ``CURSOR_EPOCH``) is cleared on the next screen or handoff. Those rows were
 scored on the wrong Yahoo symbol. A later merge keeps the new epoch and does
 not union the old names back.
+
+A second listing (an OTC ADR, or a line whose ISIN country is not the venue's)
+is screened on the home Yahoo symbol. Names already scored ``insufficient_data``,
+or a buy-tier name with no filings, are queued again once that home listing
+resolves. Rows that already scored on a usable line stay on the cursor.
 """
 
 from __future__ import annotations
@@ -38,14 +44,76 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from value_investor.catalogue_home_listing import quoted_yahoo_symbol
 from value_investor.data_library import DEFAULT_LIBRARY_ROOT
 from value_investor.storage import read_json, write_json
-from value_investor.t212_coverage import t212_symbol, t212_venue
+from value_investor.t212_coverage import (
+    T212_LOWERCASE_VENUES,
+    t212_symbol,
+    t212_venue,
+    yahoo_suffix,
+)
 
-VENUE_ORDER = ("US", "DE", "LSE")
-# Yahoo market ids for the three catalogue venues. A bare US symbol is rewritten
-# to ``.L`` when the quote is fetched with no market.
-_VENUE_QUOTE_MARKET = {"US": "us", "DE": "dax", "LSE": "lse"}
+VENUE_ORDER = (
+    "US",
+    "DE",
+    "LSE",
+    "CA",
+    "PA",
+    "MC",
+    "SW",
+    "BE",
+    "AT",
+    "AS",
+    "PT",
+    "BB",
+)
+# Yahoo market ids for each catalogue venue. A bare US symbol is rewritten
+# to ``.L`` when the quote is fetched with no market. BB is Euronext Brussels
+# (Trading 212 exchange BB), quoted on the same market as BE.
+_VENUE_QUOTE_MARKET = {
+    "US": "us",
+    "DE": "dax",
+    "LSE": "lse",
+    "CA": "tsx60",
+    "PA": "cac40",
+    "MC": "ibex35",
+    "SW": "smi",
+    "BE": "bel20",
+    "AT": "atx",
+    "AS": "aex",
+    "PT": "psi20",
+    "BB": "bel20",
+}
+# Market id for a home symbol that is not the quoted venue. The id is one
+# ``resolve_yahoo_ticker_for_market`` already preserves that suffix for.
+_SUFFIX_QUOTE_MARKET = {
+    "": "us",
+    ".L": "lse",
+    ".DE": "dax",
+    ".PA": "cac40",
+    ".AS": "aex",
+    ".BR": "bel20",
+    ".MC": "ibex35",
+    ".SW": "smi",
+    ".VI": "atx",
+    ".LS": "psi20",
+    ".TO": "tsx60",
+    ".V": "tsx60",
+    ".HK": "hang_seng",
+    ".HE": "euro_depth",
+    ".ST": "omxs30",
+    ".CO": "euro_depth",
+    ".OL": "euro_depth",
+    ".MI": "ftse_mib",
+    ".AX": "asx200",
+    ".SI": "sti",
+    ".IR": "iseq20",
+}
+# How many completed names one screen may inspect while looking for a home
+# listing to walk again. A hit is screened instead of a new name. A miss still
+# leaves room for the next venue.
+HOME_RESCREEN_INSPECT_BUDGET = 50
 # Bump when a saved cursor must be walked again. Epoch 1 was the London-symbol
 # screen. Epoch 2 rescreens US, Xetra, and LSE with the venue market.
 CURSOR_EPOCH = 2
@@ -71,6 +139,8 @@ BUY_SIGNALS = frozenset({"buy", "strong_buy"})
 # indexed filings present as bodies, and at least this many of them.
 FILING_PARITY_MIN_BODIES = 3
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
+# Longest marker first so ``es`` (Madrid) is not read as a Swiss ``s``.
+_LOWER_MARKERS = tuple(sorted(T212_LOWERCASE_VENUES, key=len, reverse=True))
 
 FetchFn = Callable[[dict[str, Any]], Any]
 
@@ -125,6 +195,8 @@ def restart_cursor(state: dict[str, Any]) -> bool:
     state["handoffs"] = []
     state["last"] = None
     state["totals"] = _empty_totals()
+    state["home_rescreen_done"] = []
+    state["home_rescreen_complete"] = False
     state["schema_version"] = 1
     state["updated_at"] = datetime.now(UTC).isoformat()
     return True
@@ -154,19 +226,24 @@ def save_state(state: dict[str, Any], library_root: Path | None = None) -> Path:
     return path
 
 
-def yahoo_ticker(t212_ticker: str) -> str | None:
-    """Map a catalogue ticker onto the symbol the filing fetchers expect."""
-    venue = t212_venue(t212_ticker)
-    symbol = t212_symbol(t212_ticker)
-    if not venue or not symbol:
+def yahoo_ticker(
+    t212_ticker: str,
+    short_name: str | None = None,
+    *,
+    canada_board: str | None = None,
+) -> str | None:
+    """Map a catalogue ticker onto the Yahoo symbol of the quoted line."""
+    return quoted_yahoo_symbol(t212_ticker, short_name, canada_board=canada_board)
+
+
+def quote_market_for_symbol(symbol: str) -> str | None:
+    """Market id whose quote path keeps this symbol's suffix and currency."""
+    suffix = yahoo_suffix(symbol)
+    if suffix in _SUFFIX_QUOTE_MARKET:
+        return _SUFFIX_QUOTE_MARKET[suffix]
+    if suffix:
         return None
-    if venue == "US":
-        return symbol
-    if venue == "DE":
-        return f"{symbol}.DE"
-    if venue == "LSE":
-        return f"{symbol}.L"
-    return None
+    return "us"
 
 
 def load_held_keys(library_root: Path | None = None) -> set[str]:
@@ -195,7 +272,7 @@ def load_held_keys(library_root: Path | None = None) -> set[str]:
 
 
 def count_skipped_held(instruments: list[dict[str, Any]], held: set[str]) -> int:
-    """Held STOCK lines on US, Xetra, and LSE. A count, not a second queue."""
+    """Held STOCK lines on the catalogue venues. A count, not a second queue."""
     skipped = 0
     for row in instruments:
         if not isinstance(row, dict):
@@ -291,7 +368,7 @@ def _fetch_record(
     record = {
         "t212_ticker": ticker,
         "venue": t212_venue(ticker),
-        "yahoo": yahoo_ticker(ticker),
+        "yahoo": yahoo_ticker(ticker, instrument.get("shortName")),
         "isin": instrument.get("isin"),
         "name": instrument.get("shortName") or instrument.get("name"),
         "seconds": round(time.perf_counter() - started, 3),
@@ -299,8 +376,23 @@ def _fetch_record(
         "at": (now or datetime.now(UTC)).isoformat(),
         **detail,
     }
+    _flatten_home_listing(record)
     _stamp_screen_fields(record)
     return record
+
+
+def _flatten_home_listing(record: dict[str, Any]) -> None:
+    home = record.get("home_listing")
+    if not isinstance(home, dict):
+        return
+    record["quoted_yahoo"] = home.get("quoted_yahoo") or record.get("yahoo")
+    record["screen_yahoo"] = home.get("screen_yahoo")
+    record["home_yahoo"] = home.get("home_yahoo")
+    record["home_basis"] = home.get("basis")
+    record["library_market"] = home.get("library_market")
+    record["library_ticker"] = home.get("library_ticker")
+    record["home_resolved"] = bool(home.get("resolved"))
+    record.pop("home_listing", None)
 
 
 def complete_one(
@@ -317,21 +409,44 @@ def complete_one(
 
 
 def default_fetch(instrument: dict[str, Any]) -> list[dict[str, Any]]:
-    """Filing list for one name, then up to four bodies. No index membership."""
+    """Filing list for one name, then up to four bodies. No index membership.
+
+    A resolved home listing reuses the library index when that ticker already
+    has one, and otherwise lists filings for the home symbol. Bodies already
+    stored on the library ticker are not downloaded again.
+    """
     ticker = str(instrument.get("ticker") or "")
     venue = t212_venue(ticker)
-    yahoo = yahoo_ticker(ticker) or ""
+    home = (
+        instrument.get("_home_listing")
+        if isinstance(instrument.get("_home_listing"), dict)
+        else None
+    )
+    yahoo = str(instrument.get("_screen_yahoo") or yahoo_ticker(ticker) or "")
+    if home and home.get("resolved") and home.get("home_yahoo"):
+        yahoo = str(home["home_yahoo"])
     company = str(instrument.get("shortName") or instrument.get("name") or yahoo)
+    library_root = instrument.get("_library_root")
+    if yahoo and library_root:
+        from value_investor.catalogue_home_listing import (
+            filing_rows_from_index,
+            library_filings_index,
+        )
+
+        index = library_filings_index(Path(library_root), yahoo)
+        if index is not None:
+            return filing_rows_from_index(index)
     rows: list[dict[str, Any]] = []
-    if venue == "US":
+    regime = _filing_regime(yahoo, venue)
+    if regime == "US":
         from value_investor.research.filings import fetch_filings_sec_edgar
 
         rows = list(fetch_filings_sec_edgar(ticker=yahoo) or [])
-    elif venue == "DE":
+    elif regime == "EU":
         from value_investor.research.filings import fetch_filings_esef_direct
 
         rows = list(fetch_filings_esef_direct(company_name=company, ticker=yahoo) or [])
-    elif venue == "LSE":
+    elif regime == "LSE":
         from value_investor.research.companies_house import fetch_filings_companies_house
 
         rows = list(fetch_filings_companies_house(ticker=yahoo, company_name=company) or [])
@@ -361,6 +476,8 @@ def _unpack_fetch(payload: Any) -> tuple[list[Any], dict[str, Any]]:
             extra["screen"] = payload["screen"]
         if payload.get("full_ingest") is not None:
             extra["full_ingest"] = payload["full_ingest"]
+        if isinstance(payload.get("home_listing"), dict):
+            extra["home_listing"] = payload["home_listing"]
         return filings, extra
     if payload is None:
         return [], {}
@@ -426,17 +543,79 @@ def _slim_ingest(result: dict[str, Any], *, seconds: float) -> dict[str, Any]:
     }
 
 
+_EU_FILING_SUFFIXES = frozenset(
+    {
+        ".DE",
+        ".PA",
+        ".AS",
+        ".BR",
+        ".MC",
+        ".SW",
+        ".VI",
+        ".LS",
+        ".HE",
+        ".ST",
+        ".CO",
+        ".MI",
+        ".IR",
+        ".OL",
+    }
+)
+
+
+def _filing_regime(yahoo: str, venue: str | None) -> str | None:
+    """Which listing fetch to use. A bare symbol is the US line, not the quoted venue."""
+    suffix = yahoo_suffix(yahoo)
+    if suffix == ".L":
+        return "LSE"
+    if suffix == "":
+        return "US"
+    if suffix in _EU_FILING_SUFFIXES:
+        return "EU"
+    if venue == "LSE":
+        return "LSE"
+    if venue == "DE":
+        return "EU"
+    if venue == "US":
+        return "US"
+    return None
+
+
+def _ingest_yahoo(instrument: dict[str, Any]) -> str:
+    home = str(instrument.get("home_yahoo") or "").strip()
+    if home:
+        return home
+    ticker = str(instrument.get("ticker") or "")
+    return yahoo_ticker(ticker, instrument.get("shortName")) or ticker
+
+
 def default_full_ingest(
     instrument: dict[str, Any],
     screen: dict[str, Any],
     library_root: Path,
 ) -> dict[str, Any]:
-    """Research ingest for one name that already fits the buy screen."""
+    """Research ingest for one name that already fits the buy screen.
+
+    Filings are the home issuer's. A library index is referenced in place.
+    """
+    from value_investor.catalogue_home_listing import (
+        filings_summary_from_index,
+        library_filings_index,
+    )
+
+    yahoo = _ingest_yahoo(instrument)
+    company = str(instrument.get("shortName") or instrument.get("name") or yahoo)
+    existing = library_filings_index(Path(library_root), yahoo)
+    if existing is not None:
+        return {
+            "filings_summary": filings_summary_from_index(existing),
+            "snapshot_path": str(existing),
+            "reused_library_filings": True,
+            "financial_years": None,
+            "error": None,
+        }
     from value_investor.research.ingest import ingest_research_sources
 
-    ticker = str(instrument.get("ticker") or "")
-    yahoo = yahoo_ticker(ticker) or ticker
-    company = str(instrument.get("shortName") or instrument.get("name") or yahoo)
     safe = _SAFE.sub("_", yahoo)
     sources = Path(library_root) / "catalogue_explorer" / "research" / safe / "sources"
     return ingest_research_sources(
@@ -452,6 +631,39 @@ def default_full_ingest(
     )
 
 
+def _screen_target(
+    instrument: dict[str, Any],
+    *,
+    library_root: Path | None,
+) -> tuple[str, str | None, dict[str, Any] | None, str]:
+    """Screen symbol, quote market, home listing, and the venue's own Yahoo symbol.
+
+    The screened symbol is the home listing when one resolves. Price and
+    fundamentals then come from that one line. The fourth value stays the
+    Trading 212 line so a Canada venture suffix is not recomputed as Toronto.
+    """
+    from value_investor.catalogue_home_listing import (
+        canada_board_for,
+        is_second_listing,
+        resolve_home_listing,
+    )
+
+    raw_ticker = str(instrument.get("ticker") or "")
+    venue = t212_venue(raw_ticker)
+    board = None
+    if venue == "CA":
+        board = canada_board_for(instrument, library_root=library_root)
+    quoted = yahoo_ticker(raw_ticker, instrument.get("shortName"), canada_board=board) or ""
+    market = _VENUE_QUOTE_MARKET.get(venue or "")
+    listing = None
+    if is_second_listing(venue, t212_symbol(raw_ticker), instrument.get("isin")):
+        listing = resolve_home_listing(instrument, library_root=library_root)
+    if listing and listing.get("resolved") and listing.get("home_yahoo"):
+        quoted_home = str(listing["home_yahoo"])
+        return quoted_home, quote_market_for_symbol(quoted_home), listing, quoted
+    return quoted, market, listing, quoted
+
+
 def default_walk(
     instrument: dict[str, Any],
     *,
@@ -461,32 +673,49 @@ def default_walk(
     screen: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Filing list and a buy signal. Research ingest is a later handoff."""
-    del library_root
+    screen_yahoo, market, listing, quoted = _screen_target(instrument, library_root=library_root)
+    enriched = {
+        **instrument,
+        "_home_listing": listing,
+        "_screen_yahoo": screen_yahoo,
+        "_library_root": str(library_root) if library_root is not None else None,
+    }
     fetch_rows = filings_fetch or default_fetch
-    filings = list(fetch_rows(instrument) or [])
+    filings = list(fetch_rows(enriched) or [])
     screen_started = time.perf_counter()
     screen_result: dict[str, Any]
     try:
         if screen is not None:
-            screen_result = dict(screen(instrument))
+            screen_result = dict(screen(enriched))
         else:
             from value_investor.fetch import fetch_company_metrics
 
-            raw_ticker = str(instrument.get("ticker") or "")
-            yahoo = yahoo_ticker(raw_ticker) or ""
-            company = str(instrument.get("shortName") or instrument.get("name") or yahoo)
-            market = _VENUE_QUOTE_MARKET.get(t212_venue(raw_ticker) or "")
+            company = str(instrument.get("shortName") or instrument.get("name") or screen_yahoo)
             if metrics_fetch is not None:
-                metrics = metrics_fetch(yahoo, company)
+                metrics = metrics_fetch(screen_yahoo, company)
             else:
-                metrics = fetch_company_metrics(yahoo, company, market=market)
+                metrics = fetch_company_metrics(screen_yahoo, company, market=market)
             row = metrics.to_dict() if hasattr(metrics, "to_dict") else dict(metrics)
-            row.setdefault("ticker", yahoo)
+            row.setdefault("ticker", screen_yahoo)
             screen_result = screen_metrics_row(row)
     except Exception as exc:  # noqa: BLE001 — the cursor still records the screen miss
         screen_result = {"signal": None, "fits": False, "error": str(exc)}
     screen_result["seconds"] = round(time.perf_counter() - screen_started, 3)
-    return {"filings": filings, "screen": screen_result}
+    home_fields = {
+        "quoted_yahoo": quoted,
+        "screen_yahoo": screen_yahoo,
+        "home_yahoo": (listing or {}).get("home_yahoo") if isinstance(listing, dict) else None,
+        "basis": (listing or {}).get("basis") if isinstance(listing, dict) else None,
+        "library_market": (listing or {}).get("library_market")
+        if isinstance(listing, dict)
+        else None,
+        "library_ticker": (listing or {}).get("library_ticker")
+        if isinstance(listing, dict)
+        else None,
+        "resolved": bool(isinstance(listing, dict) and listing.get("resolved")),
+        "screen_market": market,
+    }
+    return {"filings": filings, "screen": screen_result, "home_listing": home_fields}
 
 
 def _instrument_rows(index: dict[str, Any]) -> list[dict[str, Any]]:
@@ -514,6 +743,273 @@ def write_name_artifact(
     return path
 
 
+def _handoff_instrument(row: dict[str, Any]) -> dict[str, Any]:
+    """Tradable catalogue line plus the home ticker the filings belong to."""
+    return {
+        "ticker": row.get("t212_ticker") or row.get("ticker"),
+        "shortName": row.get("name") or row.get("shortName"),
+        "name": row.get("name"),
+        "home_yahoo": row.get("home_yahoo"),
+        "screen_yahoo": row.get("screen_yahoo"),
+        "library_ticker": row.get("library_ticker"),
+        "library_market": row.get("library_market"),
+        "home_basis": row.get("home_basis"),
+    }
+
+
+def _copy_home_handoff_fields(item: dict[str, Any], record: dict[str, Any]) -> None:
+    item["yahoo"] = record.get("quoted_yahoo") or record.get("yahoo")
+    for key in ("home_yahoo", "screen_yahoo", "library_ticker", "library_market", "home_basis"):
+        if record.get(key) is not None:
+            item[key] = record.get(key)
+
+
+def _drop_unfiled_handoff(state: dict[str, Any], ticker: str) -> None:
+    """Drop a buy queued on the quoted line once a rescreen is no longer a buy."""
+    token = ticker.upper()
+    kept: list[dict[str, Any]] = []
+    for row in state.get("handoffs") or []:
+        if not isinstance(row, dict) or str(row.get("t212_ticker") or "").upper() != token:
+            if isinstance(row, dict):
+                kept.append(row)
+            continue
+        if _summary_int(filings_summary_of(row), "total") > 0:
+            kept.append(row)
+    state["handoffs"] = kept
+
+
+def _ticker_candidates(token: str) -> list[str]:
+    """Original-case spellings of an uppercased completed ticker.
+
+    The cursor stores ``04Qd_EQ`` as ``04QD_EQ``, which drops the Xetra marker.
+    Upper-venue tickers (``AAPL_US_EQ``) already parse and are returned as-is.
+    """
+    text = str(token or "").strip()
+    if not text or t212_venue(text):
+        return [text] if text else []
+    if not text.upper().endswith("_EQ"):
+        return [text]
+    head = text[:-3]
+    found: list[str] = []
+    for marker in _LOWER_MARKERS:
+        if len(head) <= len(marker) or not head.upper().endswith(marker.upper()):
+            continue
+        restored = head[: -len(marker)] + marker.lower() + "_EQ"
+        if t212_venue(restored) and restored not in found:
+            found.append(restored)
+    return found or [text]
+
+
+def catalogue_ticker(token: str) -> str:
+    """One original-case ticker. The catalogue row wins when the caller has it."""
+    candidates = _ticker_candidates(token)
+    return candidates[0] if candidates else str(token or "").strip()
+
+
+def ticker_case_map(library_root: Path | None = None) -> dict[str, str]:
+    """Uppercased catalogue ticker to the spelling the venue marker needs."""
+    from value_investor.t212_coverage import load_catalogue_index
+
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    try:
+        index = load_catalogue_index(root)
+    except (OSError, ValueError, TypeError):
+        return {}
+    by_ticker = index.get("by_ticker") if isinstance(index, dict) else None
+    if not isinstance(by_ticker, dict):
+        return {}
+    mapped: dict[str, str] = {}
+    for key, row in by_ticker.items():
+        ticker = (
+            str((row or {}).get("ticker") or key or "").strip()
+            if isinstance(row, dict)
+            else str(key)
+        )
+        if ticker:
+            mapped[ticker.upper()] = ticker
+    return mapped
+
+
+def _read_name_artifact(library_root: Path, ticker: str) -> dict[str, Any] | None:
+    safe = _SAFE.sub("_", ticker)
+    path = Path(library_root) / "catalogue_explorer" / "names" / f"{safe}.json"
+    if not path.is_file():
+        return None
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _needs_home_rescreen(artifact: dict[str, Any] | None, handoff: dict[str, Any] | None) -> bool:
+    """True for insufficient_data, or a buy tier name that still has no filings."""
+    if isinstance(artifact, dict) and artifact.get("home_resolved") and artifact.get("home_yahoo"):
+        return False
+    signal = str(artifact.get("signal") or "") if isinstance(artifact, dict) else ""
+    if signal == "insufficient_data":
+        return True
+    buy = signal in BUY_SIGNALS
+    if isinstance(handoff, dict) and str(handoff.get("signal") or "") in BUY_SIGNALS:
+        buy = True
+    if not buy:
+        return False
+    if _summary_int(filings_summary_of(handoff), "total") > 0:
+        return False
+    rows = 0
+    if isinstance(artifact, dict):
+        try:
+            rows = int(artifact.get("rows") or 0)
+        except (TypeError, ValueError):
+            rows = 0
+    return rows == 0
+
+
+def pick_home_rescreen(
+    state: dict[str, Any],
+    instruments: list[dict[str, Any]],
+    *,
+    library_root: Path,
+    held: set[str],
+) -> dict[str, Any]:
+    """One completed second listing whose home symbol should be screened now.
+
+    Ordinary completed names are left in place. At most
+    ``HOME_RESCREEN_INSPECT_BUDGET`` candidates are opened per call.
+    """
+    from value_investor.catalogue_home_listing import is_second_listing, resolve_home_listing
+
+    empty = {"instrument": None, "checked": [], "complete": True, "previous": None}
+    if state.get("home_rescreen_complete"):
+        return empty
+    done = {str(item).upper() for item in (state.get("home_rescreen_done") or [])}
+    by_ticker: dict[str, dict[str, Any]] = {}
+    for row in instruments:
+        if not isinstance(row, dict):
+            continue
+        token = str(row.get("ticker") or "").strip().upper()
+        if token:
+            by_ticker[token] = row
+    handoffs = {
+        str(row.get("t212_ticker") or "").upper(): row
+        for row in (state.get("handoffs") or [])
+        if isinstance(row, dict)
+    }
+    checked: list[str] = []
+    exhausted = True
+    for token in _completed_tokens(state):
+        if token in done:
+            continue
+        row = by_ticker.get(token)
+        if isinstance(row, dict) and str(row.get("ticker") or "").strip():
+            original = str(row.get("ticker") or "").strip()
+        else:
+            original = catalogue_ticker(token)
+        venue = t212_venue(original)
+        symbol = t212_symbol(original)
+        isin = row.get("isin") if isinstance(row, dict) else None
+        artifact: dict[str, Any] | None = None
+        if not isinstance(row, dict):
+            artifact = _read_name_artifact(library_root, original)
+            isin = (artifact or {}).get("isin")
+        if not is_second_listing(venue, symbol, str(isin) if isin else None):
+            continue
+        checked.append(token)
+        if artifact is None:
+            artifact = _read_name_artifact(library_root, original)
+        probe = row if isinstance(row, dict) else {"ticker": original, "isin": isin}
+        if _held(probe, held) or not _needs_home_rescreen(artifact, handoffs.get(token)):
+            if len(checked) >= HOME_RESCREEN_INSPECT_BUDGET:
+                exhausted = False
+                break
+            continue
+        instrument = (
+            row
+            if isinstance(row, dict)
+            else {
+                "ticker": original,
+                "isin": isin,
+                "shortName": (artifact or {}).get("name"),
+                "name": (artifact or {}).get("name"),
+                "type": "STOCK",
+            }
+        )
+        listing = resolve_home_listing(instrument, library_root=library_root)
+        if isinstance(listing, dict) and listing.get("retry"):
+            checked.pop()
+            exhausted = False
+            break
+        quoted = yahoo_ticker(original, instrument.get("shortName"))
+        home = str((listing or {}).get("home_yahoo") or "")
+        resolved = bool(isinstance(listing, dict) and listing.get("resolved") and home)
+        if not resolved or home.upper() == str(quoted or "").upper():
+            if len(checked) >= HOME_RESCREEN_INSPECT_BUDGET:
+                exhausted = False
+                break
+            continue
+        return {
+            "instrument": instrument,
+            "checked": checked,
+            "complete": False,
+            "previous": artifact,
+        }
+    return {"instrument": None, "checked": checked, "complete": exhausted, "previous": None}
+
+
+def _apply_rescreen_progress(state: dict[str, Any], pick: dict[str, Any]) -> None:
+    done = [
+        str(item).upper() for item in (state.get("home_rescreen_done") or []) if str(item).strip()
+    ]
+    seen = set(done)
+    for token in pick.get("checked") or []:
+        upper = str(token).upper()
+        if upper and upper not in seen:
+            seen.add(upper)
+            done.append(upper)
+    if done:
+        state["home_rescreen_done"] = done
+    if pick.get("complete"):
+        state["home_rescreen_complete"] = True
+
+
+def _remove_completed(state: dict[str, Any], ticker: str, previous: dict[str, Any] | None) -> None:
+    token = ticker.upper()
+    completed = [item for item in _completed_tokens(state) if item != token]
+    if len(completed) == len(_completed_tokens(state)):
+        return
+    if isinstance(previous, dict):
+        _subtract_row_from_totals(state, previous)
+    state["completed"] = completed
+    if isinstance(state.get("totals"), dict):
+        state["totals"]["screened"] = len(completed)
+
+
+def _subtract_row_from_totals(state: dict[str, Any], record: dict[str, Any]) -> None:
+    totals = state.get("totals")
+    if not isinstance(totals, dict):
+        return
+    signals = totals.get("signals")
+    if not isinstance(signals, dict):
+        signals = {}
+    signal = _row_signal(record) or "none"
+    if int(signals.get(signal) or 0) > 0:
+        signals[signal] = int(signals[signal]) - 1
+        totals["signals_n"] = max(0, int(totals.get("signals_n") or 0) - 1)
+    totals["signals"] = signals
+    seconds = _row_screen_seconds(record)
+    if seconds is not None and int(totals.get("screen_seconds_n") or 0) > 0:
+        totals["screen_seconds_sum"] = float(totals.get("screen_seconds_sum") or 0.0) - float(
+            seconds
+        )
+        totals["screen_seconds_n"] = int(totals.get("screen_seconds_n") or 0) - 1
+    outcomes = totals.get("outcomes")
+    if isinstance(outcomes, dict):
+        outcome = str(record.get("outcome") or "")
+        if outcome and int(outcomes.get(outcome) or 0) > 0:
+            outcomes[outcome] = int(outcomes[outcome]) - 1
+            totals["outcomes"] = outcomes
+
+
 def explore_one(
     library_root: Path | None = None,
     *,
@@ -521,7 +1017,7 @@ def explore_one(
     instruments: list[dict[str, Any]] | None = None,
     held: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Take one unheld STOCK, or report that the three venues are covered.
+    """Take one unheld STOCK, or one resolved home listing that needs another screen.
 
     The fetch runs before the state file is reloaded, so a handoff that finished
     while this name was screening is still there when the screen is saved.
@@ -540,9 +1036,19 @@ def explore_one(
             }
         instruments = _instrument_rows(index)
     held_keys = held if held is not None else load_held_keys(root)
+    pick = pick_home_rescreen(state, instruments, library_root=root, held=held_keys)
+    rescreening = isinstance(pick.get("instrument"), dict)
     completed = {str(item).upper() for item in (state.get("completed") or [])}
-    chosen = next_unheld(instruments, held=held_keys, completed=completed)
-    if chosen is None:
+    chosen = (
+        pick.get("instrument")
+        if rescreening
+        else next_unheld(instruments, held=held_keys, completed=completed)
+    )
+    if not isinstance(chosen, dict):
+        if pick.get("checked") or pick.get("complete"):
+            fresh = _load_ready_state(root)
+            _apply_rescreen_progress(fresh, pick)
+            save_state(fresh, root)
         return {
             "action": "idle",
             "reason": "catalogue_covered",
@@ -551,7 +1057,12 @@ def explore_one(
         }
     walker = fetch or (lambda instrument: default_walk(instrument, library_root=root))
     record = _fetch_record(chosen, fetch=walker)
+    if rescreening:
+        record["rescreen"] = True
     fresh = _load_ready_state(root)
+    _apply_rescreen_progress(fresh, pick)
+    if rescreening:
+        _remove_completed(fresh, str(record.get("t212_ticker") or ""), pick.get("previous"))
     queued = apply_completion(
         fresh,
         record,
@@ -578,6 +1089,9 @@ def queue_handoff(state: dict[str, Any], record: dict[str, Any]) -> dict[str, An
     handoffs = [row for row in (state.get("handoffs") or []) if isinstance(row, dict)]
     for row in handoffs:
         if str(row.get("t212_ticker") or "").upper() == ticker.upper():
+            if record.get("rescreen"):
+                row["signal"] = signal
+                _copy_home_handoff_fields(row, record)
             record["handoff"] = {
                 "status": row.get("status") or "pending",
                 "signal": row.get("signal") or signal,
@@ -586,12 +1100,13 @@ def queue_handoff(state: dict[str, Any], record: dict[str, Any]) -> dict[str, An
             return row
     item = {
         "t212_ticker": ticker,
-        "yahoo": record.get("yahoo"),
+        "yahoo": record.get("quoted_yahoo") or record.get("yahoo"),
         "name": record.get("name"),
         "signal": signal,
         "status": "pending",
         "queued_at": record.get("at"),
     }
+    _copy_home_handoff_fields(item, record)
     handoffs.append(item)
     state["handoffs"] = handoffs
     record["handoff"] = {"status": "pending", "signal": signal, "t212_ticker": ticker}
@@ -720,6 +1235,8 @@ def apply_completion(
     ):
         runs.append(slim)
     state["runs"] = runs[-40:]
+    if record.get("rescreen"):
+        _drop_unfiled_handoff(state, ticker)
     queued = queue_handoff(state, record)
     state["last"] = record
     state["updated_at"] = record.get("at")
@@ -746,10 +1263,7 @@ def run_one_handoff(
     if pending is None:
         return {"action": "idle", "reason": "no_handoff", "pending": 0}
     ticker = str(pending.get("t212_ticker") or "")
-    instrument = {
-        "ticker": pending.get("t212_ticker"),
-        "shortName": pending.get("name"),
-    }
+    instrument = _handoff_instrument(pending)
     screen = {"signal": pending.get("signal"), "fits": True}
     started = time.perf_counter()
     update: dict[str, Any]
@@ -899,7 +1413,7 @@ def work_catalogue_buy_toward_parity(
     try:
         runner = ingest or default_full_ingest
         raw = runner(
-            {"ticker": token, "shortName": row.get("name")},
+            _handoff_instrument(row),
             {"signal": signal, "fits": True},
             root,
         )
@@ -1083,6 +1597,11 @@ def _merge_newer_epoch(winner: dict[str, Any], loser: dict[str, Any]) -> dict[st
         merged["cursor_reset_reason"] = reason
     if skipped is not None:
         merged["skipped_held"] = skipped
+    done = winner.get("home_rescreen_done")
+    if isinstance(done, list) and done:
+        merged["home_rescreen_done"] = [str(item).upper() for item in done if str(item).strip()]
+    if winner.get("home_rescreen_complete"):
+        merged["home_rescreen_complete"] = True
     return merged
 
 
@@ -1159,7 +1678,24 @@ def merge_states(base: dict[str, Any], incoming: dict[str, Any]) -> dict[str, An
         merged["cursor_reset_reason"] = reason
     if skipped is not None:
         merged["skipped_held"] = skipped
+    done = _union_rescreen_done(base, incoming)
+    if done:
+        merged["home_rescreen_done"] = done
+    if base.get("home_rescreen_complete") and incoming.get("home_rescreen_complete"):
+        merged["home_rescreen_complete"] = True
     return merged
+
+
+def _union_rescreen_done(base: dict[str, Any], incoming: dict[str, Any]) -> list[str]:
+    done: list[str] = []
+    seen: set[str] = set()
+    for source in (base, incoming):
+        for item in source.get("home_rescreen_done") or []:
+            token = str(item).upper()
+            if token and token not in seen:
+                seen.add(token)
+                done.append(token)
+    return done
 
 
 def _merge_totals(
@@ -1300,13 +1836,18 @@ def _rate_lines(state: dict[str, Any]) -> tuple[str, str]:
     return seconds_line, line
 
 
-def finding_summary(state: dict[str, Any] | None) -> str:
+def finding_summary(
+    state: dict[str, Any] | None,
+    *,
+    home_listings: dict[str, Any] | None = None,
+    ticker_case: dict[str, str] | None = None,
+) -> str:
     if not state:
         return (
             "Catalogue explorer has not started. Stream 1 screens one unheld "
-            "Trading 212 stock at a time, US then Xetra then LSE, and stops "
-            "while the job can still commit. Stream 2 ingests queued buys. "
-            "This check does not fetch."
+            "Trading 212 stock at a time, US then Xetra then LSE, then the "
+            "later venues, and stops while the job can still commit. "
+            "Stream 2 ingests queued buys. This check does not fetch."
         )
     completed = state.get("completed") or []
     screened = len(completed) if isinstance(completed, list) else 0
@@ -1342,4 +1883,40 @@ def finding_summary(state: dict[str, Any] | None) -> str:
         parts.append("Skips not recorded yet.")
     else:
         parts.append(f"Skips {int(skipped)}.")
+    parts.append(_venue_count_line(state, ticker_case=ticker_case))
+    parts.append(_home_listing_line(home_listings))
     return " ".join(parts)
+
+
+def _venue_count_line(
+    state: dict[str, Any],
+    *,
+    ticker_case: dict[str, str] | None = None,
+) -> str:
+    counts: dict[str, int] = {}
+    case = ticker_case or {}
+    for token in state.get("completed") or []:
+        original = case.get(str(token).upper()) or catalogue_ticker(str(token))
+        venue = t212_venue(original) or "other"
+        counts[venue] = counts.get(venue, 0) + 1
+    if not counts:
+        return "Screened per venue: none yet."
+    ordered = [f"{venue} {counts[venue]}" for venue in VENUE_ORDER if counts.get(venue)]
+    for venue in sorted(counts):
+        if venue not in VENUE_ORDER:
+            ordered.append(f"{venue} {counts[venue]}")
+    return "Screened per venue: " + ", ".join(ordered) + "."
+
+
+def _home_listing_line(home_listings: dict[str, Any] | None) -> str:
+    if not isinstance(home_listings, dict) or not home_listings.get("rows"):
+        return "Home listings not recorded yet."
+    from value_investor.catalogue_home_listing import BASIS_KEYS, cache_counts
+
+    counts = cache_counts(home_listings)
+    basis = counts.get("by_basis") if isinstance(counts.get("by_basis"), dict) else {}
+    bits = ", ".join(f"{key} {int(basis.get(key) or 0)}" for key in BASIS_KEYS)
+    return (
+        f"Home listings resolved {int(counts.get('resolved') or 0)} ({bits}). "
+        f"Unresolved {int(counts.get('unresolved') or 0)}."
+    )
