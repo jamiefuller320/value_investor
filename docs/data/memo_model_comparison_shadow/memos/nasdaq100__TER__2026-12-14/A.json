@@ -1,0 +1,106 @@
+{
+  "label": "A",
+  "slug": "nasdaq100__TER__2026-12-14",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "3d92abf0c337e01dcc44fe71c8651986559b9ab6d80ed4b37dcbc42909f0b253",
+    "files": 31,
+    "filing_bodies": 19,
+    "git_commit": "523b202eb0610e4a82d5c34cd235161bd015d9e5",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Filings confirm FY2025 OCF/FCF and ample dividend cover, but the screen’s 17% yield and weak FCF-yield pass are not filing-aligned; semi cyclicality and customer concentration temper the buy.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.62  \nRationale: Filings confirm FY2025 OCF/FCF and ample dividend cover, but the screen’s 17% yield and weak FCF-yield pass are not filing-aligned; semi cyclicality and customer concentration temper the buy.  \nRiskTags: cyclical, customer_concentration, competitive\n\n## SHADOW EVIDENCE\n\nEVIDENCE\n- [filings/bodies/48472f34dcacd0df.txt] \"Net cash provided by operating activities 281,638 282,557 674,415 672,176\" — FY2025 operating cash flow matches SEC XBRL and screen `cashflow_metrics`\n- [filings/bodies/48472f34dcacd0df.txt] \"Dividend payments (18,739 ) (19,487 ) (76,313 ) (76,423 )\" — FY2025 cash dividends paid (~$76.3m), supporting FCF dividend cover well above 1.0× on a filing basis\n- [filings/bodies/17fb649025608502.txt] \"declared a quarterly cash dividend of $ 0.13 per share to be paid on March 13, 2026\" — Routine dividend level; contrasts with screen “Yield 17.0%” (Yahoo-derived, not filing yield)\n- [filings/bodies/17fb649025608502.txt] \"In 2025, we had two customers who specified greater than 10 % of our consolidated revenues\" — Revenue concentration risk\n- [filings/bodies/17fb649025608502.txt] \"accounted for 19 % of consolidated revenues\" — Single direct customer concentration\n- [filings/bodies/17fb649025608502.txt] \"it may reduce or eliminate the cash dividend or share repurchase program in the f\" — Board discretion on payouts despite dividend-family screen pass\n- [filings/bodies/ccaccfc99ae9d5b5.txt] \"Record revenue in Memory and Integrated Systems Test driven by all things AI\" — Supports high Yahoo TTM earnings-growth inputs behind GARP/dividend-family passes\n- [filings/bodies/ccaccfc99ae9d5b5.txt] \"Accounts receivable, net 1,110,798 786,913\" — Working-capital build into Q3’26; aligns with screen earnings-quality / FCF-conversion weakness\n\n**Reconciliation note (screen vs filings):** `screening_snapshot` / `snapshots/20261030T073935Z.json` use filing-aligned FY2025 OCF $674.4m and FCF $450.4m (per `sec_companyfacts.json`, 10-K filed 2026-02-19), while Yahoo TTM FCF in the same snapshot is ~$799.9m (post–FY2025 run-rate). `adjusted_signal` remains **buy**, same as the raw screen; overlays flagged no dividend cut, and filing FCF cover does not contradict the dividend-family pass despite failed FCF Yield and the anomalous 17% yield display.",
+  "checks": {
+    "evidence_count": 9,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 0.889,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 1,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 2357,
+    "words": 302,
+    "evidence": [
+      {
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "line": "**Reconciliation note (screen vs filings):** `screening_snapshot` / `snapshots/20261030T073935Z.json` use filing-aligned FY2025 OCF $674.4m and FCF $450.4m (per `sec_companyfacts.json`, 10-K filed 2026-02-19), while Yahoo TTM FCF in the same snapshot is ~$799.9m (post–FY2025 run-rate). `adjusted_signal` remains **buy**, same as the raw screen; overlays flagged no dividend cut, and filing FCF cover does not contradict the dividend-family pass despite failed FCF Yield and the anomalous 17% yield display.",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/nasdaq100/TER/2026-12-14/composer-2.5.json"
+}

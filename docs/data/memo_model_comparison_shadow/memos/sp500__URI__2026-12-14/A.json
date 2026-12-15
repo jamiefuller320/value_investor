@@ -1,0 +1,103 @@
+{
+  "label": "A",
+  "slug": "sp500__URI__2026-12-14",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "cf3cd24661e4d733ca444e4e38494688a98b5469ef20c3a476efc3a3a981d132",
+    "files": 33,
+    "filing_bodies": 21,
+    "git_commit": "523b202eb0610e4a82d5c34cd235161bd015d9e5",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Filings align with screen OCF ($5.19bn FY2025) and revenue growth, but leverage, cyclical construction demand, and FY2024 filing FCF below dividends offset dividend/FCF-yield model passes.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "RESEARCH VERDICT\n\nVerdict: accumulate  \nRisk: medium  \nConfidence: 0.70  \nRationale: Filings align with screen OCF ($5.19bn FY2025) and revenue growth, but leverage, cyclical construction demand, and FY2024 filing FCF below dividends offset dividend/FCF-yield model passes.  \nRiskTags: cyclical, leverage, liquidity\n\nSHADOW EVIDENCE\n\nEVIDENCE\n- [filings/bodies/65d6a6cd66ee9843.txt] \"Total revenues (in millions) $16,099 $15,345 Equipment rental revenue percent of total revenues 86% 85%\" — FY2025 revenue growth versus prior year in the 10-K\n- [filings/bodies/65d6a6cd66ee9843.txt] \"our significant indebtedness, which totaled $14.2 billion at December 31, 2025 and requires a significant amount of cash for debt service\" — balance-sheet leverage and debt-service burden (FY2025)\n- [filings/bodies/65d6a6cd66ee9843.txt] \"the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry\" — demand cyclicality versus construction end-markets\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Total revenues 4,893 4,229 13,288 11,891\" — Q3 and nine-month 2026 revenue versus comparable 2025 periods (10-Q)\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"our significant indebtedness, which totaled $14.7 billion at September 30, 2026 and requires a significant amount of cash for debt service\" — indebtedness rising into Q3 2026\n- [filings/bodies/1d59bbb21ceac728.txt] \"offering $1.5 billion principal amount of Senior Notes due 2033 (the “Notes”) in a private offering\" — ongoing debt issuance/refinancing activity\n- [filings/bodies/73d73f8c6eb1cb4d.txt] \"$700,000,000 aggregate principal amount of 5.550% Senior Notes due 2029, $800,000,000 aggregate principal amount of 5.750% Senior Notes due 2031\" — further senior-notes fundraising (Oct 2026)\n\n**Screen vs filings (internal reconciliation):** `screening_snapshot.json` OCF **$5.19bn** matches SEC XBRL FY2025 operating cash flow. Annual FCF **$662m** (Yahoo, also in `financials_annual.json`) exceeds SEC-computed FY2024 FCF **$416m** (OCF **$4.546bn** minus capex **$4.130bn**); FY2025 XBRL carries dividends **$464m** but no tagged capex, so statutory OCF−capex for 2025 is not filed here. SEC FY2024 FCF/dividend cover is **&lt;1.0×** (**$416m** / **$434m**), while Yahoo FY2025 FCF **$662m** implies **~1.4×** cover—tension with dividend-family passes. TTM FCF **$892m** in the screen exceeds FY2025 **$662m** (Yahoo quarterly roll-up). Reported earnings growth (**25.5%**, Yahoo statutory in the wider screen bundle) is not clearly supported by FY filing revenue step-up alone (**$16.099bn** vs **$15.345bn**) or by Yahoo annual net income/EPS edging down FY2024→FY2025. `adjusted_signal` remains **buy** (no overlay downgrade in supplied snapshots).",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 0.875,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 1,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [
+      2029,
+      2031,
+      2033
+    ],
+    "chars": 2764,
+    "words": 352,
+    "evidence": [
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/1d59bbb21ceac728.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/73d73f8c6eb1cb4d.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "line": "**Screen vs filings (internal reconciliation):** `screening_snapshot.json` OCF **$5.19bn** matches SEC XBRL FY2025 operating cash flow. Annual FCF **$662m** (Yahoo, also in `financials_annual.json`) exceeds SEC-computed FY2024 FCF **$416m** (OCF **$4.546bn** minus capex **$4.130bn**); FY2025 XBRL carries dividends **$464m** but no tagged capex, so statutory OCF−capex for 2025 is not filed here. SEC FY2024 FCF/dividend cover is **&lt;1.0×** (**$416m** / **$434m**), while Yahoo FY2025 FCF **$662m** implies **~1.4×** cover—tension with dividend-family passes. TTM FCF **$892m** in the screen exceeds FY2025 **$662m** (Yahoo quarterly roll-up). Reported earnings growth (**25.5%**, Yahoo statutory in the wider screen bundle) is not clearly supported by FY filing revenue step-up alone (**$16.099bn** vs **$15.345bn**) or by Yahoo annual net income/EPS edging down FY2024→FY2025. `adjusted_signal` remains **buy** (no overlay downgrade in supplied snapshots).",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/sp500/URI/2026-12-14/composer-2.5.json"
+}
