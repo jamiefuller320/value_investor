@@ -3101,6 +3101,16 @@ def check_sector_headwind_gate(
     )
 
     store = Path(store_path) if store_path is not None else DEFAULT_STORE_PATH
+    label_root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    if persist and (label_root / "catalogue_explorer.json").is_file():
+        # A modest Yahoo batch, cached once per name. The gate then scores
+        # those labels. A fetch failure leaves the name insufficient_data.
+        try:
+            from value_investor.catalogue_profiles import refresh_catalogue_sector_labels
+
+            refresh_catalogue_sector_labels(label_root)
+        except Exception:  # noqa: BLE001 — the gate still scores; a miss stays insufficient_data
+            pass
     try:
         payload = refresh_sector_headwind_gate(
             latest_path=Path(latest_path) if latest_path is not None else DEFAULT_LATEST_PATH,

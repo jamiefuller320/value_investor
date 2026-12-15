@@ -72,12 +72,16 @@ def build_catalogue_rows(
     root = Path(library_root)
     state = load_catalogue_state(root)
     research_root = catalogue_research_root(root)
+    from value_investor.catalogue_profiles import apply_sector_labels, load_sector_labels
+
+    sector_labels = load_sector_labels()
     rows: list[dict[str, Any]] = []
     for handoff in iter_catalogue_buy_tier(state, library_root=root):
         identity = describe_handoff(handoff, library_root=root)
         ticker = str(identity["ticker"] or "")
         if not ticker:
             continue
+        apply_sector_labels([identity], sector_labels)
         snapshot = identity.get("snapshot") if isinstance(identity.get("snapshot"), dict) else {}
         screened = identity.get("screen_as_of")
         if isinstance(screened, datetime) and screened > moment:
@@ -107,6 +111,7 @@ def build_catalogue_rows(
                 "t212_ticker": identity.get("t212_ticker"),
                 "isin": identity.get("isin"),
                 "sector": identity.get("sector"),
+                "industry": identity.get("industry"),
                 "awaiting_home_listing": bool(identity.get("awaiting_home_listing")),
                 "screening_snapshot": str(sources / "screening_snapshot.json"),
             }

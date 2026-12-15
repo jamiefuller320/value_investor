@@ -897,15 +897,16 @@ def ensure_price_charts(
 
     from value_investor.technical_analysis import fetch_price_history
 
+    symbols = [str(report.get("yahoo") or report["ticker"]) for report in to_build]
     frames = fetch_price_history(
-        [str(report["ticker"]) for report in to_build],
+        symbols,
         period=CHART_LOOKBACK_PERIOD,
         market=market,
     )
     written: list[Path] = list(keep_paths)
     for report in to_build:
         ticker = str(report["ticker"])
-        frame = frames.get(ticker)
+        frame = frames.get(str(report.get("yahoo") or ticker))
         if frame is not None and last_session is not None and not frame.empty:
             frame = _through_session(frame, last_session)
         if frame is None or frame.empty or "Close" not in frame.columns:

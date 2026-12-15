@@ -1426,12 +1426,16 @@ def score_catalogue_sectors(
         ticker = str(member.get("ticker") or "").strip()
         if not ticker or ticker in names:
             continue
-        names[ticker] = assign_catalogue_sector(
+        assigned = assign_catalogue_sector(
             sector_label=str(member.get("sector") or ""),
             home_market=member.get("home_market"),
             region=member.get("home_region"),
             sectors=sectors,
         )
+        industry = str(member.get("industry") or "").strip()
+        if industry:
+            assigned["industry"] = industry
+        names[ticker] = assigned
     return names
 
 
@@ -1561,6 +1565,7 @@ def refresh_sector_headwind_gate(
 
     catalogue_names: dict[str, dict[str, Any]] = {}
     try:
+        from value_investor.catalogue_profiles import apply_sector_labels, load_sector_labels
         from value_investor.catalogue_universe import (
             describe_handoff,
             iter_catalogue_buy_tier,
@@ -1572,6 +1577,7 @@ def refresh_sector_headwind_gate(
             describe_handoff(row, library_root=Path(library_root))
             for row in iter_catalogue_buy_tier(catalogue_state, library_root=Path(library_root))
         ]
+        apply_sector_labels(catalogue_members, load_sector_labels())
         catalogue_names = score_catalogue_sectors(catalogue_members, sectors)
     except (OSError, ValueError, TypeError):
         catalogue_names = {}

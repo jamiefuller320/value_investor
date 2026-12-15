@@ -510,6 +510,7 @@ def _attach_catalogue_overlay(
     """
     from value_investor.catalogue_decision_input_inventory import DEFAULT_STORE_PATH
     from value_investor.catalogue_research_queue import (
+        annotate_overlay_verdicts,
         build_higher_tiers,
         load_overlay_policy,
         select_catalogue_overlay,
@@ -526,7 +527,26 @@ def _attach_catalogue_overlay(
             loaded = {}
         if isinstance(loaded, dict):
             inventory = loaded
-    rows = inventory.get("rows")
+
+    def _gate(path: str) -> dict[str, Any]:
+        file = Path(path)
+        if not file.is_file():
+            return {}
+        try:
+            loaded = read_json(file)
+        except (OSError, ValueError, TypeError):
+            return {}
+        return loaded if isinstance(loaded, dict) else {}
+
+    rows = list(inventory.get("rows") or [])
+    if rows:
+        decline_store = _gate("docs/data/operating_decline_gate.json")
+        sector_store = _gate("docs/data/sector_headwind_gate.json")
+        rows = annotate_overlay_verdicts(
+            rows,
+            decline_names=decline_store.get("catalogue_names") or {},
+            sector_names=sector_store.get("catalogue_names") or {},
+        )
     higher = build_higher_tiers(
         now=now,
         admitted_selected=admitted_selected,

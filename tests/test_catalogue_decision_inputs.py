@@ -10,6 +10,11 @@ from value_investor.catalogue_decision_input_inventory import (
     build_catalogue_rows,
     run_catalogue_decision_input_inventory,
 )
+from value_investor.catalogue_profiles import (
+    plan_catalogue_charts,
+    quote_yahoo,
+    refresh_catalogue_sector_labels,
+)
 from value_investor.catalogue_research_queue import (
     catalogue_overlay_sort_key,
     plan_research_overlay_day,
@@ -378,13 +383,34 @@ def test_overlay_queue_is_last_and_capped() -> None:
             "signal": "strong_buy",
             "key_filing_bodies": True,
             "overlay_bound": True,
+            "decline_verdict": "clear",
+            "sector_verdict": "sound",
             "fcf_basis_bound": True,
             "memo_present": True,
             "screen_row_present": True,
         },
+        {
+            "ticker": "DECL",
+            "signal": "strong_buy",
+            "key_filing_bodies": True,
+            "overlay_bound": False,
+            "decline_verdict": "declining",
+            "sector_verdict": "sound",
+        },
+        {
+            "ticker": "WIND",
+            "signal": "strong_buy",
+            "key_filing_bodies": True,
+            "overlay_bound": False,
+            "decline_verdict": "clear",
+            "sector_verdict": "headwind",
+        },
     ]
+    for row in rows:
+        row.setdefault("decline_verdict", "clear")
+        row.setdefault("sector_verdict", "sound")
     ranked = [row["ticker"] for row in rank_catalogue_overlay_rows(rows)]
-    assert ranked == ["D", "E", "C", "B", "A"]
+    assert ranked == ["D", "E", "C"]
     assert catalogue_overlay_sort_key(rows[3]) < catalogue_overlay_sort_key(rows[4])
     filled = plan_research_overlay_day(
         [{"name": "admitted_rememo", "picks": ["LIB"], "unfilled": False}],
@@ -437,7 +463,10 @@ def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
     sector["catalogue_names"] = {"PINS": {"sector_verdict": "sound", "sector_basis": "regional"}}
     (tmp_path / "sector.json").write_text(json.dumps(sector), encoding="utf-8")
     dates = [(date(2026, 11, 1) + timedelta(days=i)).isoformat() for i in range(45)]
-    (world.charts / "PINS.json").write_text(json.dumps({"dates": dates}), encoding="utf-8")
+    catalogue_charts = tmp_path / "catalogue_charts"
+    catalogue_charts.mkdir()
+    (catalogue_charts / "PINS.json").write_text(json.dumps({"dates": dates}), encoding="utf-8")
+    (world.charts / "PINS.json").write_text(json.dumps({"dates": dates[:5]}), encoding="utf-8")
     after = run_complete_names(
         store_path=tmp_path / "after.json",
         ftse_inventory_path=tmp_path / "ftse.json",
@@ -447,6 +476,7 @@ def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
         sector_path=tmp_path / "sector.json",
         strategy_book_path=tmp_path / "book.json",
         charts_dir=world.charts,
+        catalogue_charts_dir=catalogue_charts,
         workflows_dir=tmp_path / "workflows",
         archive_status_path=tmp_path / "archive_status.json",
         archive_run_path=tmp_path / "archive_run.json",
@@ -532,3 +562,125 @@ def test_v0_candidate_set_ignores_catalogue_verdicts(tmp_path: Path) -> None:
     mixed = tickers(with_catalogue_decline, with_catalogue_sector)
     assert [row[0] for row in bare] == ["AAA.L"]
     assert mixed == bare
+
+
+def test_home_listing_yahoo_is_preferred_when_the_store_has_one() -> None:
+    identity = {"t212_ticker": "AMCl_EQ", "yahoo": "AMC.L", "ticker": "AMC.L"}
+    assert quote_yahoo(identity, {}) == "AMC.L"
+    assert quote_yahoo(identity, {"AMCl_EQ": "AMCL.L"}) == "AMCL.L"
+
+
+def test_sector_label_cache_keeps_a_failure_as_missing(tmp_path: Path) -> None:
+    root = tmp_path / "library"
+    sources = _plant(root, "PINS")
+    _write_snapshot(sources)
+    sources_b = _plant(root, "NOPE")
+    _write_snapshot(sources_b)
+    pins = _handoff("PINS")
+    pins["t212_ticker"] = "PINSu_EQ"
+    nope = _handoff("NOPE")
+    nope["t212_ticker"] = "NOPEu_EQ"
+    (root / "catalogue_explorer.json").write_text(
+        json.dumps(_state([pins, nope])),
+        encoding="utf-8",
+    )
+    (root / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "rows": {
+                    "PINSu_EQ": {"resolved": True, "home_yahoo": "PINS.HOME"},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    cache = tmp_path / "labels.json"
+    calls: list[str] = []
+
+    def fetcher(yahoo: str) -> dict:
+        calls.append(yahoo)
+        if yahoo == "NOPE":
+            raise RuntimeError("yahoo down")
+        return {"sector": "Technology", "industry": "Software"}
+
+    first = refresh_catalogue_sector_labels(
+        root, cache_path=cache, cap=10, now=AS_OF, fetcher=fetcher
+    )
+    assert first["rows"]["PINS"]["sector"] == "Technology"
+    assert first["rows"]["PINS"]["yahoo"] == "PINS.HOME"
+    assert first["rows"]["PINS"]["ok"] is True
+    assert first["rows"]["NOPE"]["sector"] is None
+    assert first["rows"]["NOPE"]["ok"] is False
+    assert calls == ["NOPE", "PINS.HOME"]
+    calls = []
+
+    def again(yahoo: str) -> dict:
+        calls.append(yahoo)
+        return {"sector": "Energy", "industry": "Oil"}
+
+    second = refresh_catalogue_sector_labels(
+        root, cache_path=cache, cap=10, now=AS_OF, fetcher=again
+    )
+    assert calls == []
+    assert second["rows"]["PINS"]["sector"] == "Technology"
+    from value_investor.catalogue_profiles import apply_sector_labels
+    from value_investor.sector_headwind_gate import score_catalogue_sectors
+
+    members = [
+        {
+            "ticker": "PINS",
+            "sector": None,
+            "home_market": "sp500",
+            "home_region": "north_america",
+        }
+    ]
+    apply_sector_labels(members, second["rows"])
+    scored = score_catalogue_sectors(
+        members,
+        {
+            "sp500:Technology": {
+                "verdict": "insufficient_data",
+                "reasons": [{"code": "TOO_FEW_SECTOR_MEMBERS"}],
+            },
+            "region:north_america:Technology": {"verdict": "sound", "reasons": []},
+        },
+    )
+    assert scored["PINS"]["sector_verdict"] == "sound"
+    assert scored["PINS"]["sector_basis"] == "regional"
+    assert scored["PINS"]["industry"] == "Software"
+
+
+def test_catalogue_charts_wait_while_the_book_budget_is_short(tmp_path: Path) -> None:
+    root = tmp_path / "library"
+    _plant(root, "PINS")
+    _plant(root, "ZZZ")
+    (root / "catalogue_explorer.json").write_text(
+        json.dumps(_state([_handoff("PINS"), _handoff("ZZZ", signal="strong_buy")])),
+        encoding="utf-8",
+    )
+    charts = tmp_path / "charts"
+    inventory = [
+        {"ticker": "ZZZ", "key_filing_bodies": True},
+        {"ticker": "PINS", "key_filing_bodies": False},
+    ]
+    waiting = plan_catalogue_charts(
+        root,
+        chart_dir=charts,
+        cap=10,
+        p1_waiting=True,
+        now=AS_OF,
+        inventory_rows=inventory,
+    )
+    assert waiting["selected"] == []
+    assert waiting["yielded"] is True
+    assert waiting["backlog"] == 2
+    ready = plan_catalogue_charts(
+        root,
+        chart_dir=charts,
+        cap=1,
+        p1_waiting=False,
+        now=AS_OF,
+        inventory_rows=inventory,
+    )
+    assert [row["ticker"] for row in ready["selected"]] == ["ZZZ"]
+    assert ready["backlog"] == 2

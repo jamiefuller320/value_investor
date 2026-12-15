@@ -290,6 +290,45 @@ def run_close_refresh(
                 time.sleep(pause_seconds)
         plan["dry_run"] = False
     plan["fetched"] = fetched
+    from value_investor.catalogue_profiles import p1_charts_still_waiting, refresh_catalogue_charts
+
+    inventory_rows: list[dict[str, Any]] = []
+    inventory_path = paths.data / "catalogue_decision_input_inventory.json"
+    if inventory_path.is_file():
+        try:
+            loaded = read_json(inventory_path)
+        except (OSError, ValueError, TypeError):
+            loaded = {}
+        if isinstance(loaded, dict):
+            inventory_rows = [row for row in (loaded.get("rows") or []) if isinstance(row, dict)]
+    try:
+        catalogue_charts = refresh_catalogue_charts(
+            paths.library,
+            chart_dir=paths.data / "catalogue_charts",
+            p1_waiting=p1_charts_still_waiting(plan),
+            now=moment,
+            inventory_rows=inventory_rows,
+            fetch=bool(apply) and plan.get("skipped") != "weekend",
+        )
+    except Exception as exc:  # noqa: BLE001 — book closes stay committed if the catalogue batch fails
+        plan.setdefault("errors", []).append(f"catalogue_charts: {exc}")
+        catalogue_charts = {
+            "yielded": False,
+            "blocked_by": None,
+            "backlog": 0,
+            "daily_cap": 0,
+            "fetched": 0,
+            "selected": [],
+        }
+    plan["catalogue_charts"] = {
+        "yielded": catalogue_charts["yielded"],
+        "blocked_by": catalogue_charts["blocked_by"],
+        "backlog": catalogue_charts["backlog"],
+        "daily_cap": catalogue_charts["daily_cap"],
+        "fetched": catalogue_charts.get("fetched") or 0,
+        "selected": [row["ticker"] for row in catalogue_charts["selected"]],
+    }
+    plan["fetched"] = fetched + int(catalogue_charts.get("fetched") or 0)
     # Remember the buy-tier names that were behind so the post-refresh
     # measure does not need another screen read. The planner already counted
     # them; remeasure reads the chart dates again after a fetch.
@@ -355,6 +394,7 @@ def _public_plan(plan: dict[str, Any]) -> dict[str, Any]:
         "skipped": plan.get("skipped"),
         "budget": plan.get("budget"),
         "fetched": int(plan.get("fetched") or 0),
+        "catalogue_charts": plan.get("catalogue_charts"),
         "would_refresh": int(plan.get("would_refresh") or 0),
         "left_alone": int(plan.get("left_alone") or 0),
         "budget_take": int(plan.get("budget_take") or 0),

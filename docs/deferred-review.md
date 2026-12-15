@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T21:29:37+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T21:41:02+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -330,7 +330,6 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N298 | **Sibling-book comparison wiring before the first sibling starts** | Before the first sibling book scores, wire three observe-only checks and persist them from ops-monitor: a shared-name wiring check (a universe sibling's episodes on names the primary also holds must match the primary's episodes exactly; a mismatch is a warn finding), an overlap-date comparison board (median matched excess versus the primary only on dates both were running, standard error from resampling whole ISO entry weeks, shared-name episodes not counted twice), and an info finding when a sibling reaches its own thickness gate and clears the 2.5 standard-error overlap bar so a version review can be called early. Nothing promotes itself (F8). Not in the rule change, because no sibling exists yet. Build it when the first sibling registration is being sealed, before any score is read. Required before the first sibling starts; see docs/ops/strategy-sibling-books.md. | First sibling registration sealed. |
 | N299 | **German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)** | Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity. | Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired. |
 | N300 | **US OTC non-SEC filing source for catalogue buy tier** | Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers. | Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired. |
-| N301 | **Catalogue buy-tier price charts** | Catalogue complete-names still gaps price_chart for every in-scope buy-tier name. A chart refresh for that set would sit behind P1 and P2 and must not join the live chart path the strategy book reads at decision time. | The catalogue overlay tier has started and a chart refresh can run behind holdings, signal-day names, feeder books and v0. |
 
 ---
 

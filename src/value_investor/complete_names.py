@@ -51,6 +51,7 @@ DEFAULT_DECLINE_PATH = Path("docs/data/operating_decline_gate.json")
 DEFAULT_SECTOR_PATH = Path("docs/data/sector_headwind_gate.json")
 DEFAULT_STRATEGY_BOOK_PATH = Path("docs/data/strategy_book_observe.json")
 DEFAULT_CHARTS_DIR = Path("docs/data/charts")
+DEFAULT_CATALOGUE_CHARTS_DIR = Path("docs/data/catalogue_charts")
 DEFAULT_TASKS_PATH = Path("docs/data/engineering_tasks.json")
 DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
 DEFAULT_ARCHIVE_STATUS_PATH = Path("docs/data/universe_filing_archive_status.json")
@@ -1052,6 +1053,7 @@ def run_complete_names(
     sector_path: Path = DEFAULT_SECTOR_PATH,
     strategy_book_path: Path = DEFAULT_STRATEGY_BOOK_PATH,
     charts_dir: Path = DEFAULT_CHARTS_DIR,
+    catalogue_charts_dir: Path = DEFAULT_CATALOGUE_CHARTS_DIR,
     workflow_runs: dict[str, Any] | None = None,
     workflows_dir: Path = DEFAULT_WORKFLOWS_DIR,
     archive_status_path: Path = DEFAULT_ARCHIVE_STATUS_PATH,
@@ -1174,7 +1176,7 @@ def run_complete_names(
         _read(catalogue_inventory_path),
         decline,
         sector,
-        charts_dir=charts_dir,
+        charts_dir=catalogue_charts_dir,
         previous=previous.get("catalogue") or {},
         as_of=day,
     )

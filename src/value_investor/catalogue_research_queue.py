@@ -92,9 +92,53 @@ def catalogue_overlay_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
+def catalogue_overlay_eligible(row: dict[str, Any]) -> bool:
+    """An overlay is requested only for a name that could trade.
+
+    Key filing bodies are true, the decline verdict is ``clear``, and the
+    sector verdict is ``sound``. A declining name, a headwind, or
+    ``insufficient_data`` does not take a research slot.
+    """
+    if not isinstance(row, dict) or row.get("overlay_bound"):
+        return False
+    if not row.get("key_filing_bodies"):
+        return False
+    if str(row.get("decline_verdict") or "") != "clear":
+        return False
+    return str(row.get("sector_verdict") or "") == "sound"
+
+
+def annotate_overlay_verdicts(
+    rows: list[dict[str, Any]],
+    *,
+    decline_names: dict[str, Any],
+    sector_names: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Copy gate verdicts onto inventory rows. Does not change the gate stores."""
+    annotated: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        ticker = str(row.get("ticker") or "")
+        decline = decline_names.get(ticker) if isinstance(decline_names, dict) else None
+        sector = sector_names.get(ticker) if isinstance(sector_names, dict) else None
+        annotated.append(
+            {
+                **row,
+                "decline_verdict": (decline or {}).get("verdict")
+                if isinstance(decline, dict)
+                else None,
+                "sector_verdict": (
+                    (sector or {}).get("sector_verdict") if isinstance(sector, dict) else None
+                ),
+            }
+        )
+    return annotated
+
+
 def rank_catalogue_overlay_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Names that still need an overlay, in catalogue tier order."""
-    pending = [row for row in rows if isinstance(row, dict) and not row.get("overlay_bound")]
+    """Tradeable names that still need an overlay, in catalogue tier order."""
+    pending = [row for row in rows if catalogue_overlay_eligible(row)]
     return sorted(pending, key=catalogue_overlay_sort_key)
 
 
@@ -152,8 +196,18 @@ def overlay_evidence(
         },
         {
             "code": "key_filing_bodies",
-            "text": "Key-body-complete names are ordered before names that still lack bodies.",
+            "text": "An overlay is requested only when key filing bodies are true.",
             "value": bool(row.get("key_filing_bodies")),
+        },
+        {
+            "code": "decline_verdict",
+            "text": "An overlay is requested only when the decline verdict is clear.",
+            "value": row.get("decline_verdict"),
+        },
+        {
+            "code": "sector_verdict",
+            "text": "An overlay is requested only when the sector verdict is sound.",
+            "value": row.get("sector_verdict"),
         },
         {
             "code": "signal",
@@ -176,7 +230,7 @@ def overlay_evidence(
         )
     cited = [
         {"store": STORE, "field": name, "value": row.get(name)}
-        for name in (*BIND_FIELDS, "signal", "ticker")
+        for name in (*BIND_FIELDS, "signal", "ticker", "decline_verdict", "sector_verdict")
     ]
     snapshot = row.get("screening_snapshot")
     if snapshot:
