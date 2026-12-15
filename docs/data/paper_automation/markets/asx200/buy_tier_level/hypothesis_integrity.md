@@ -1,14 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:41:54.955422+00:00
+Track: `buy_tier_level` · updated 2026-12-15T00:48:00.978299+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **9** / 29 (31% count, 30% NAV)
+- Losers: **9** / 28 (32% count, 31% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 - Selection feedback:
-  - garp fails more often among losers (78% vs 35%)
+  - garp fails more often among losers (78% vs 32%)
 
 ## Holding reviews
 
@@ -104,12 +104,6 @@ Track: `buy_tier_level` · updated 2026-12-14T07:41:54.955422+00:00
 - cheapness family still passes
 - data_quality 0.95
 - conviction 41%
-
-### AMC.AX — weakening / watch_review (+0.3%)
-- left buy tier (hold)
-- conviction 32% below intact floor
-- research accumulate
-- cheapness family still passes
 
 ### CQR.AX — intact / hold_tolerate (+0.7%)
 - still strong_buy
