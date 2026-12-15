@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T20:06:48+00:00",
+  "updated_at": "2026-12-15T19:36:10+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18990,6 +18990,37 @@
     {
       "id": "N297",
       "category": "not_now",
+      "section": "research",
+      "title": "Catalogue-universe sibling book, after bind rows and a screen history",
+      "summary": "First sibling candidate under docs/ops/strategy-sibling-books.md. Universe is owner-strategy-book-v0's universe plus Trading 212 catalogue buy-tier names (buy or strong_buy handoffs in docs/data/library/catalogue_explorer.json) that meet F9-B. Same rules otherwise. Do not seal or start it yet. Two prerequisites: (a) catalogue names need dated screen rows, decline and sector verdicts, an FCF basis and a research overlay (today they have only filings); (b) catalogue names need a screen history, so a rolling re-screen is needed.",
+      "revisit_when": "The sibling-book rule in docs/ops/strategy-sibling-books.md has merged (owner sign-off) and catalogue names have dated screen rows, decline and sector verdicts, an FCF basis, a research overlay, and a screen history from a rolling re-screen.",
+      "tags": [
+        "strategy-version-review",
+        "sibling-book",
+        "catalogue"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-2b5a0dcf-e161-56a9-8103-9e626fbf7d2c",
+      "added_at": "2026-12-15T19:36:07+00:00"
+    },
+    {
+      "id": "N298",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Sibling-book comparison wiring before the first sibling starts",
+      "summary": "Before the first sibling book scores, wire three observe-only checks and persist them from ops-monitor: a shared-name wiring check (a universe sibling's episodes on names the primary also holds must match the primary's episodes exactly; a mismatch is a warn finding), an overlap-date comparison board (median matched excess versus the primary only on dates both were running, standard error from resampling whole ISO entry weeks, shared-name episodes not counted twice), and an info finding when a sibling reaches its own thickness gate and clears the 2.5 standard-error overlap bar so a version review can be called early. Nothing promotes itself (F8). Not in the rule change, because no sibling exists yet. Build it when the first sibling registration is being sealed, before any score is read. Required before the first sibling starts; see docs/ops/strategy-sibling-books.md.",
+      "revisit_when": "First sibling registration sealed.",
+      "tags": [
+        "strategy-version-review",
+        "sibling-book"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-2b5a0dcf-e161-56a9-8103-9e626fbf7d2c",
+      "added_at": "2026-12-15T19:36:10+00:00"
+    },
+    {
+      "id": "N299",
+      "category": "not_now",
       "section": "universe",
       "title": "German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)",
       "summary": "Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity.",
@@ -19005,7 +19036,7 @@
       "added_at": "2026-12-15T19:34:01+00:00"
     },
     {
-      "id": "N298",
+      "id": "N300",
       "category": "not_now",
       "section": "universe",
       "title": "US OTC non-SEC filing source for catalogue buy tier",
