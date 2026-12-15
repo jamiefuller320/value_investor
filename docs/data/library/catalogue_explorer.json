@@ -8970,28 +8970,10 @@
     "SMDS_US_EQ",
     "K7XD_EQ",
     "SMDSL1_EQ",
-    "SPIL_EQ"
+    "SPIL_EQ",
+    "FSRL_US_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WINKl_EQ",
-      "venue": "LSE",
-      "yahoo": "WINK.L",
-      "isin": "GB00B4TT7L53",
-      "name": "WINK",
-      "seconds": 0.948,
-      "outcome": "miss",
-      "at": "2026-12-02T06:55:36.009932+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.948
-      },
-      "screen_seconds": 0.948,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "WINVl_EQ",
       "venue": "LSE",
@@ -9732,6 +9714,25 @@
       },
       "screen_seconds": 0.747,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FSRL_US_EQ",
+      "venue": "US",
+      "yahoo": "FSRL",
+      "isin": "US33615Q1004",
+      "name": "FSRL",
+      "seconds": 0.855,
+      "outcome": "miss",
+      "at": "2026-12-15T05:16:16.340249+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.765
+      },
+      "screen_seconds": 0.765,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -107738,46 +107739,59 @@
       },
       "finished_at": "2026-12-14T14:51:38.969273+00:00",
       "filing_parity": false
+    },
+    {
+      "t212_ticker": "FSRL_US_EQ",
+      "yahoo": "FSRL",
+      "name": "FSRL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-15T05:16:16.340249+00:00"
     }
   ],
   "last": {
-    "t212_ticker": "SPIl_EQ",
-    "venue": "LSE",
-    "yahoo": "SPI.L",
-    "isin": "GB00BNLPYF73",
-    "name": "SPI",
-    "seconds": 0.747,
+    "t212_ticker": "FSRL_US_EQ",
+    "venue": "US",
+    "yahoo": "FSRL",
+    "isin": "US33615Q1004",
+    "name": "FSRL",
+    "seconds": 0.855,
     "outcome": "miss",
-    "at": "2026-12-07T18:01:29.028735+00:00",
+    "at": "2026-12-15T05:16:16.340249+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.747
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.765
     },
-    "screen_seconds": 0.747,
-    "signal": "avoid"
+    "screen_seconds": 0.765,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FSRL_US_EQ"
+    }
   },
-  "updated_at": "2026-12-15T05:16:00.685769+00:00",
+  "updated_at": "2026-12-15T05:16:16.340249+00:00",
   "totals": {
-    "screened": 8969,
+    "screened": 8970,
     "signals": {
-      "buy": 2292,
+      "buy": 2293,
       "avoid": 1903,
       "hold": 1702,
       "insufficient_data": 3030,
       "strong_buy": 42
     },
-    "signals_n": 8969,
-    "screen_seconds_sum": 136590.4050000009,
-    "screen_seconds_n": 8969,
+    "signals_n": 8970,
+    "screen_seconds_sum": 136591.17000000092,
+    "screen_seconds_n": 8970,
     "outcomes": {
-      "miss": 5148,
+      "miss": 5149,
       "saved": 3821
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
-  "skipped_held": 1638
+  "skipped_held": 1634
 }
