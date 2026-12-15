@@ -138,6 +138,8 @@ Segment lines (advertising, studios, UK retail and the same sort of prefix) are 
 
 Scope in v0: every FTSE 350 screen row (`market` = `ftse350`), plus every admitted library market name that has a `financials_annual.json` under its research sources (about 525 names across 21 markets). Library names without research sources are not scored. If a ticker appears in both, the FTSE row wins. Buy-tier means `buy` or `strong_buy`; the summary counts FTSE names only.
 
+Catalogue buy and strong_buy names that are not set aside and that have `financials_annual.json` under `docs/data/library/catalogue_explorer/research/` are scored with the same assessor. Their rows are `catalogue_names`, not `names`. A shared ticker does not replace the FTSE or library row. `insufficient_data` stays a Data shortfall. The dated gate history still keeps only `names`, so the strategy book does not read the catalogue verdicts.
+
 Only about 108 of 248 FTSE names have a filings index, so the profit-warning check is evaluated for those names only. That check matches headlines and summaries, not bodies. Third-party news items (index `source` starting `google_news`) are skipped because they often describe other companies. Expect low recall on warnings until a wider body scan is added. Interim revenue and interim EPS also read the half-year results bodies, through `half_year_comparisons` on the filing-interim extract. The older prose decline parser remains the fallback when that extract has no EPS pair.
 
 ## Point in time

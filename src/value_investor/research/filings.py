@@ -10023,7 +10023,8 @@ def backfill_filing_interim_financials(
     """Refresh ``filing_interim_financials.json`` for every filings index on disk.
 
     Covers FTSE research folders and, when ``library_root`` is set, each library
-    market's screen research tree. Unchanged extracts keep their ``extracted_at``.
+    market's screen research tree plus catalogue buy-tier research folders.
+    Unchanged extracts keep their ``extracted_at``.
     """
     indexes: list[Path] = []
     research_root = Path(research_root)
@@ -10035,6 +10036,9 @@ def backfill_filing_interim_financials(
             indexes.extend(
                 sorted(markets.glob("*/screen/research/*/sources/filings/filings_index.json"))
             )
+        catalogue = Path(library_root) / "catalogue_explorer" / "research"
+        if catalogue.is_dir():
+            indexes.extend(sorted(catalogue.glob("*/sources/filings/filings_index.json")))
     written = 0
     unchanged = 0
     for index_path in indexes:

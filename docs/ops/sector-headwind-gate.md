@@ -270,6 +270,34 @@ Regional rows are stored at `region:<region>:<sector>`. The frozen map is:
 This applies to FTSE sectors as well. A FTSE sector with fewer than four
 members, such as Agriculture/Commodities, can be scored across `uk`.
 
+### Catalogue names
+
+The Trading 212 venue (US, Xetra, LSE) is not a market. Each catalogue buy or strong_buy that is not set aside is mapped from its ISIN country, not from that venue. The map is `CATALOGUE_HOME_BY_ISIN` in `src/value_investor/catalogue_universe.py`.
+
+| ISIN country | Home market | Region when the market is too thin |
+|---|---|---|
+| US | sp500 | north_america |
+| CA | tsx60 | north_america |
+| GB, JE, GG, IM | ftse350 | uk |
+| IE | iseq20 | europe |
+| DE | dax | europe |
+| FR | cac40 | europe |
+| NL | aex | europe |
+| BE | bel20 | europe |
+| ES | ibex35 | europe |
+| IT | ftse_mib | europe |
+| PT | psi20 | europe |
+| AT | atx | europe |
+| CH | smi | europe |
+| SE | omxs30 | europe |
+| DK, FI, NO, LU, LI | none (region only) | europe |
+| AU | asx200 | asia_pacific |
+| HK | hang_seng | asia_pacific |
+| SG | sti | asia_pacific |
+| JP, CN, KR, IN, TW, NZ | none (region only) | asia_pacific |
+
+A country not in the table is unmapped. The name's sector label comes from its screening snapshot. It takes the home market's already scored sector verdict when that verdict is `sound` or `headwind`. When the home-market sector is `insufficient_data` only because of `TOO_FEW_SECTOR_MEMBERS`, or the home market was not scored, it takes the existing `region:<region>:<sector>` row. A regional `insufficient_data` stays `insufficient_data`. A missing sector label is `insufficient_data`. These rows are stored in `catalogue_names`. They are not added to `names` or `names_by_market`, so they do not change a live sector's members or verdict.
+
 A regional group mixes economies. `asia_pacific` is the loosest mix. The
 label `sector_basis=regional` is how the strategy book keeps those episodes
 separate from an own-market sector score.

@@ -2332,6 +2332,57 @@ def check_library_decision_input_inventory(
     ]
 
 
+def check_catalogue_decision_input_inventory(
+    *,
+    library_root: Path | None = None,
+    store_path: Path | None = None,
+    persist: bool = True,
+    as_of: datetime | None = None,
+) -> list[OpsFinding]:
+    """Observe-only F9-B binds for catalogue buy-tier names that are not set aside.
+
+    Writes ``docs/data/catalogue_decision_input_inventory.json``. Does not add
+    those names to the library inventory or to the strategy book.
+    """
+    from value_investor.catalogue_decision_input_inventory import (
+        DEFAULT_LIBRARY_ROOT,
+        DEFAULT_STORE_PATH,
+        FINDING_TITLE,
+        STORE_FAILED_TITLE,
+        ops_finding_from_catalogue_decision_input_inventory,
+        run_catalogue_decision_input_inventory,
+    )
+
+    path = Path(store_path) if store_path is not None else DEFAULT_STORE_PATH
+    try:
+        payload = run_catalogue_decision_input_inventory(
+            library_root=Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT,
+            store_path=path,
+            persist=persist,
+            as_of=as_of,
+        )
+    except (OSError, ValueError, TypeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    finding = ops_finding_from_catalogue_decision_input_inventory(payload)
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or FINDING_TITLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_p1_first_run_pin(
     *,
     latest_path: Path = DEFAULT_LATEST_PATH,
@@ -6135,6 +6186,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_buy_tier_flip_lag, latest_path=latest_path))
     findings.extend(_guarded_check(check_decision_input_inventory, latest_path=latest_path))
     findings.extend(_guarded_check(check_library_decision_input_inventory))
+    findings.extend(_guarded_check(check_catalogue_decision_input_inventory))
     findings.extend(_guarded_check(check_p1_first_run_pin, latest_path=latest_path))
     findings.extend(_guarded_check(check_universe_filing_archive_miss_rate))
     findings.extend(_guarded_check(check_universe_filing_archive_pack_bottleneck))

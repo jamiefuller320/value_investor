@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T19:36:10+00:00",
+  "updated_at": "2026-12-15T21:29:37+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19068,6 +19068,38 @@
       "status": "open",
       "source": "PR1596 ingest probe BSEM/ARXS",
       "added_at": "2026-12-15T20:06:48+00:00"
+    },
+    {
+      "id": "N301",
+      "category": "not_now",
+      "section": "research",
+      "title": "Catalogue buy-tier price charts",
+      "summary": "Catalogue complete-names still gaps price_chart for every in-scope buy-tier name. A chart refresh for that set would sit behind P1 and P2 and must not join the live chart path the strategy book reads at decision time.",
+      "revisit_when": "The catalogue overlay tier has started and a chart refresh can run behind holdings, signal-day names, feeder books and v0.",
+      "tags": [
+        "catalogue",
+        "complete-names",
+        "charts"
+      ],
+      "status": "open",
+      "source": "catalogue bind inventory",
+      "added_at": "2026-12-15T21:29:37+00:00"
+    },
+    {
+      "id": "L754",
+      "category": "later",
+      "section": "research",
+      "title": "Dated catalogue gate history before the sibling seal",
+      "summary": "Decline and sector catalogue rows live beside the live names maps. Dated gate history still keeps only the live keys so v0 cannot read catalogue verdicts. A catalogue history slice belongs with the sibling-book draft.",
+      "revisit_when": "The catalogue-universe sibling book (N297) is being drafted and still must not be sealed onto the live path.",
+      "tags": [
+        "catalogue",
+        "gates",
+        "sibling-book"
+      ],
+      "status": "open",
+      "source": "catalogue bind inventory",
+      "added_at": "2026-12-15T21:29:37+00:00"
     }
   ],
   "fragments": [

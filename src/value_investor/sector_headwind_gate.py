@@ -1329,6 +1329,112 @@ def _overall_summary(
     }
 
 
+def assign_catalogue_sector(
+    *,
+    sector_label: str | None,
+    home_market: str | None,
+    region: str | None,
+    sectors: dict[str, Any],
+) -> dict[str, Any]:
+    """Sector verdict for one catalogue name from sectors already scored.
+
+    The Trading 212 venue is not a market. The name takes its home market's
+    sector verdict when that verdict is decidable. A home-market sector that
+    failed only the member-count rule, or a home market that was not scored,
+    takes the existing regional row for that sector. ``insufficient_data`` is
+    kept as a Data shortfall. A missing sector label is the same shortfall.
+    This does not add the name to a live market's member list.
+    """
+    label = str(sector_label or "").strip()
+    market = str(home_market or "").strip() or None
+    home_region = str(region or "").strip() or None
+    if market and home_region is None:
+        home_region = REGION_BY_MARKET.get(market)
+
+    def insufficient(reason: str, *, basis: str, deciding: str | None) -> dict[str, Any]:
+        return {
+            "market": market or "catalogue",
+            "home_market": market,
+            "region": home_region,
+            "sector": label or None,
+            "sector_verdict": "insufficient_data",
+            "sector_basis": basis,
+            "own_market_verdict": None,
+            "earnings_fallback_used": False,
+            "deciding_sector_key": deciding,
+            "reason": reason,
+        }
+
+    if not label:
+        return insufficient("missing_sector", basis="own_market", deciding=None)
+
+    own_key = f"{market}:{label}" if market else None
+    own = sectors.get(own_key) if own_key else None
+    own = own if isinstance(own, dict) else None
+
+    def from_row(row: dict[str, Any], *, basis: str, key: str) -> dict[str, Any]:
+        verdict = str(row.get("verdict") or "insufficient_data")
+        if verdict not in VERDICTS:
+            verdict = "insufficient_data"
+        metrics = row.get("metrics") if isinstance(row.get("metrics"), dict) else {}
+        return {
+            "market": market or "catalogue",
+            "home_market": market,
+            "region": home_region if basis == "regional" else None,
+            "sector": label,
+            "sector_verdict": verdict,
+            "sector_basis": basis,
+            "own_market_verdict": str(own.get("verdict")) if own else None,
+            "earnings_fallback_used": bool(
+                row.get("earnings_fallback_used") or metrics.get("earnings_fallback_used")
+            ),
+            "deciding_sector_key": key,
+            "reason": None if verdict in {"sound", "headwind"} else "insufficient_data",
+        }
+
+    if own is not None and str(own.get("verdict") or "") in {"sound", "headwind"}:
+        return from_row(own, basis="own_market", key=own_key or "")
+    use_region = own is None or _is_member_count_failure(own)
+    if use_region and home_region:
+        regional_key = f"region:{home_region}:{label}"
+        regional = sectors.get(regional_key)
+        if isinstance(regional, dict):
+            assigned = from_row(regional, basis="regional", key=regional_key)
+            if own is not None:
+                assigned["own_market_verdict"] = str(own.get("verdict") or "")
+            if assigned["sector_verdict"] == "insufficient_data" and own is None:
+                assigned["reason"] = "regional_insufficient_data"
+            elif assigned["sector_verdict"] == "insufficient_data":
+                assigned["reason"] = "regional_insufficient_data"
+            return assigned
+        if own is None:
+            return insufficient("no_regional_sector", basis="regional", deciding=None)
+    if own is not None:
+        assigned = from_row(own, basis="own_market", key=own_key or "")
+        assigned["reason"] = "own_market_insufficient_data"
+        return assigned
+    return insufficient("home_market_unmapped", basis="own_market", deciding=None)
+
+
+def score_catalogue_sectors(
+    members: list[dict[str, Any]],
+    sectors: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """One verdict per catalogue ticker. Does not mutate ``sectors``."""
+    names: dict[str, dict[str, Any]] = {}
+    for member in members:
+        ticker = str(member.get("ticker") or "").strip()
+        if not ticker or ticker in names:
+            continue
+        names[ticker] = assign_catalogue_sector(
+            sector_label=str(member.get("sector") or ""),
+            home_market=member.get("home_market"),
+            region=member.get("home_region"),
+            sectors=sectors,
+        )
+    return names
+
+
 def refresh_sector_headwind_gate(
     *,
     latest_path: Path = DEFAULT_LATEST_PATH,
@@ -1453,6 +1559,23 @@ def refresh_sector_headwind_gate(
     )
     sectors.update(regional_sectors)
 
+    catalogue_names: dict[str, dict[str, Any]] = {}
+    try:
+        from value_investor.catalogue_universe import (
+            describe_handoff,
+            iter_catalogue_buy_tier,
+            load_catalogue_state,
+        )
+
+        catalogue_state = load_catalogue_state(Path(library_root))
+        catalogue_members = [
+            describe_handoff(row, library_root=Path(library_root))
+            for row in iter_catalogue_buy_tier(catalogue_state, library_root=Path(library_root))
+        ]
+        catalogue_names = score_catalogue_sectors(catalogue_members, sectors)
+    except (OSError, ValueError, TypeError):
+        catalogue_names = {}
+
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(UTC).isoformat(),
@@ -1476,6 +1599,14 @@ def refresh_sector_headwind_gate(
         "sectors": sectors,
         "names": ftse_names,
         "names_by_market": names_by_market,
+        "catalogue_names": catalogue_names,
+        "catalogue_sector_note": (
+            "Catalogue names are mapped by ISIN country to a home market in "
+            "REGIONAL_GROUPS, or to the region when that country has no single "
+            "market or the home-market sector failed only the member-count rule. "
+            "The Trading 212 venue is not a market. insufficient_data is not a pass. "
+            "These rows are not part of names or names_by_market."
+        ),
     }
     if persist:
         path = Path(store_path)
