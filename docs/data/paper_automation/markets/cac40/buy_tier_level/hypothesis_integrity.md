@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:44:18.573531+00:00
+Track: `buy_tier_level` · updated 2026-12-15T12:04:49.051822+00:00
 
 ## Portfolio loser feedback
 

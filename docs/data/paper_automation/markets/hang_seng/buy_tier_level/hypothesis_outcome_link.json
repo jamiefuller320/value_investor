@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-14T07:46:38.337933+00:00",
+  "generated_at": "2026-12-15T12:05:15.175850+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 25,
+    "closed_total": 26,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 10,
+    "open_with_thesis": 9,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 17,
-        "recovery_rate": 0.8235,
-        "sold_underwater_rate": 0.1765,
-        "mean_peak_unrealized_pct": 0.0299,
-        "mean_trough_unrealized_pct": -0.0137,
+        "closed_count": 18,
+        "recovery_rate": 0.8333,
+        "sold_underwater_rate": 0.1667,
+        "mean_peak_unrealized_pct": 0.0425,
+        "mean_trough_unrealized_pct": -0.0133,
         "outcome_labels": {
-          "recovered": 14,
+          "recovered": 15,
           "sold_underwater": 3
         }
       },
@@ -64,7 +64,7 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 25,
+    "hold_closed_with_thesis": 26,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
       "swap sell legs with thesis=0 (target >=5)"
@@ -860,7 +860,7 @@
       "ticker": "0291.HK",
       "name": "China Resources Beer (Holdings) Company Limited",
       "started_at": "2026-10-09T08:32:50.092339+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -919,9 +919,9 @@
       "peak_unrealized_pct": 0.2558,
       "trough_unrealized_pct": -0.0063,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-15T12:05:14.974207+00:00",
+      "linked_sell_trade_id": "be1f5401-884c-45ff-8384-ee2ab288cd7d"
     },
     {
       "episode_id": "buy_tier_level:0001.HK:2026-10-09T08:32:50.092339+01:00",
@@ -3975,6 +3975,13 @@
           "avg_sell_return": -0.0029,
           "avg_buy_return": -0.0536,
           "replacement_delta": -0.0507
+        },
+        {
+          "scored_at": "2026-12-15T12:05:14.974207+00:00",
+          "days_after": 28,
+          "avg_sell_return": -0.0048,
+          "avg_buy_return": -0.0154,
+          "replacement_delta": -0.0106
         }
       ],
       "sell_returns_since_rotation": {
@@ -4768,6 +4775,56 @@
       },
       "buy_returns_since_rotation": {
         "2359.HK": -0.0081
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-15T12:05:14.974207+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-15T12:05:14.974207+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0019,
+      "sells": [
+        {
+          "ticker": "0291.HK",
+          "price": 23.96,
+          "shares": 2.832078,
+          "gross": 67.86,
+          "cost": 0.13,
+          "avg_cost_at_exit": 19.3458,
+          "realized_pct": 0.2385,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.2385
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "2382.HK",
+          "price": 63.8,
+          "shares": 0.826877,
+          "gross": 52.75,
+          "cost": 0.1
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "0291.HK": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "2382.HK": 0.0
       },
       "verdict": null,
       "closed_at": null

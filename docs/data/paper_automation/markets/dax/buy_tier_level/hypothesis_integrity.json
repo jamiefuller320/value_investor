@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-14T07:44:42.222761+00:00",
-  "as_of": "2026-12-14T07:44:42.105614+00:00",
+  "updated_at": "2026-12-15T12:04:50.300854+00:00",
+  "as_of": "2026-12-15T12:04:50.271578+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -19,9 +19,9 @@
   "holding_count": 4,
   "underwater_count": 0,
   "thesis_status_counts": {
-    "intact": 2,
+    "intact": 1,
     "weakening": 2,
-    "broken": 0,
+    "broken": 1,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
@@ -43,17 +43,49 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.0,
-      "quality": 0.25,
-      "dividend": 0.0,
-      "garp": 0.75,
-      "risk": 0.0
+      "cheapness": 0.25,
+      "quality": 0.5,
+      "dividend": 0.25,
+      "garp": 1.0,
+      "risk": 0.25
     },
     "selection_feedback_flags": [],
     "balancing_hint": "maintain",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
+    {
+      "ticker": "MTX.DE",
+      "name": "MTX.DE",
+      "thesis_status": "broken",
+      "recommended_action": "exit_candidate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0,
+      "mark": 360.4,
+      "avg_cost": 360.4,
+      "signal": null,
+      "timing_signal": null,
+      "conviction_score": null,
+      "data_quality_score": null,
+      "passed_families": [],
+      "failed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "research_verdict": null,
+      "reasons": [
+        "cheapness lost and not in buy tier"
+      ],
+      "intact_reasons": [],
+      "weaken_reasons": [],
+      "broken_reasons": [
+        "cheapness lost and not in buy tier"
+      ]
+    },
     {
       "ticker": "FME.DE",
       "name": "Fresenius Medical Care AG",
@@ -174,46 +206,6 @@
         "research verdict caution",
         "conviction 32% below intact floor"
       ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "MTX.DE",
-      "name": "MTU Aero Engines AG",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 360.4,
-      "avg_cost": 360.4,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.6105,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 61%"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 61%"
-      ],
-      "weaken_reasons": [],
       "broken_reasons": []
     }
   ],

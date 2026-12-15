@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:44:42.222761+00:00
+Track: `buy_tier_level` · updated 2026-12-15T12:04:50.300854+00:00
 
 ## Portfolio loser feedback
 
@@ -9,6 +9,9 @@ Track: `buy_tier_level` · updated 2026-12-14T07:44:42.222761+00:00
 - Balancing hint: `maintain`
 
 ## Holding reviews
+
+### MTX.DE — broken / exit_candidate (+0.0%)
+- cheapness lost and not in buy tier
 
 ### FME.DE — weakening / watch_review (-4.5%)
 - research verdict caution
@@ -27,10 +30,3 @@ Track: `buy_tier_level` · updated 2026-12-14T07:44:42.222761+00:00
 - conviction 32% below intact floor
 - still buy
 - cheapness family still passes
-
-### MTX.DE — intact / hold_tolerate (+0.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 61%

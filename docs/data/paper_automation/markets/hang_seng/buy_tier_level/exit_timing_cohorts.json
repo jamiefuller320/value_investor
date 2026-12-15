@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-12-14T07:46:38.329002+00:00",
+  "updated_at": "2026-12-15T12:05:15.164578+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level:2331.HK:2026-10-04T08:10:10.745856+01:00",
@@ -839,7 +839,7 @@
       "ticker": "0291.HK",
       "name": "China Resources Beer (Holdings) Company Limited",
       "started_at": "2026-10-09T08:32:50.092339+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -898,9 +898,9 @@
       "peak_unrealized_pct": 0.2558,
       "trough_unrealized_pct": -0.0063,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-15T12:05:14.974207+00:00",
+      "linked_sell_trade_id": "be1f5401-884c-45ff-8384-ee2ab288cd7d"
     },
     {
       "episode_id": "buy_tier_level:0001.HK:2026-10-09T08:32:50.092339+01:00",
@@ -3954,6 +3954,13 @@
           "avg_sell_return": -0.0029,
           "avg_buy_return": -0.0536,
           "replacement_delta": -0.0507
+        },
+        {
+          "scored_at": "2026-12-15T12:05:14.974207+00:00",
+          "days_after": 28,
+          "avg_sell_return": -0.0048,
+          "avg_buy_return": -0.0154,
+          "replacement_delta": -0.0106
         }
       ],
       "sell_returns_since_rotation": {
@@ -4750,7 +4757,57 @@
       },
       "verdict": null,
       "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-15T12:05:14.974207+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-15T12:05:14.974207+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0019,
+      "sells": [
+        {
+          "ticker": "0291.HK",
+          "price": 23.96,
+          "shares": 2.832078,
+          "gross": 67.86,
+          "cost": 0.13,
+          "avg_cost_at_exit": 19.3458,
+          "realized_pct": 0.2385,
+          "thesis_status_at_start": "broken",
+          "recommended_action_at_start": "exit_candidate",
+          "thesis_reasons_at_start": [
+            "cheapness lost and not in buy tier"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.2385
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "2382.HK",
+          "price": 63.8,
+          "shares": 0.826877,
+          "gross": 52.75,
+          "cost": 0.1
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "0291.HK": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "2382.HK": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-12-14T07:46:38.204976+00:00"
+  "hypothesis_outcome_link_updated_at": "2026-12-15T12:05:14.974207+00:00"
 }

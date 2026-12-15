@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
+Track: `buy_tier_level` · updated 2026-12-15T12:05:09.337120+00:00
 
 ## Portfolio loser feedback
 
@@ -9,6 +9,9 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
+
+### ASY.L — broken / exit_candidate (+0.0%)
+- cheapness lost and not in buy tier
 
 ### PMI.L — weakening / watch_review (-14.6%)
 - research verdict caution
@@ -25,7 +28,7 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - conviction 51%
 
 ### CAM.L — weakening / watch_review (-9.5%)
-- research verdict neutral
+- research verdict caution
 - still buy
 - cheapness family still passes
 
@@ -61,13 +64,6 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - research verdict neutral
 - still buy
 - cheapness family still passes
-
-### ASY.L — intact / hold_tolerate (-3.2%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 55%
 
 ### POLR.L — intact / hold_tolerate (-2.8%)
 - still buy
@@ -112,10 +108,9 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 55%
+- conviction 62%
 
 ### CRW.L — weakening / watch_review (+4.2%)
-- research verdict caution
-- conviction 25% below intact floor
+- conviction 34% below intact floor
 - still buy
-- cheapness family still passes
+- research accumulate
