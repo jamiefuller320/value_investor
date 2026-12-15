@@ -7746,9 +7746,7 @@ def test_fetch_filings_sec_edgar_keeps_annual_amid_recent_6k_flood(monkeypatch):
             "recent": {
                 "form": recent_forms,
                 "filingDate": [filing_day] * len(recent_forms),
-                "accessionNumber": [
-                    f"0001193125-26-{i:06d}" for i in range(len(recent_forms))
-                ],
+                "accessionNumber": [f"0001193125-26-{i:06d}" for i in range(len(recent_forms))],
                 "primaryDocument": ["d6k.htm"] * (len(recent_forms) - 1) + ["d20f.htm"],
                 "primaryDocDescription": [""] * len(recent_forms),
             }
