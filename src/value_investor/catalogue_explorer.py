@@ -81,6 +81,94 @@ SET_ASIDE_REASONS = frozenset(
         "no_body_after_n_passes",
     }
 )
+# ISIN issuer country (first two chars) treated as home for a T212 listing venue.
+_CATALOGUE_VENUE_HOME_ISIN: dict[str, frozenset[str]] = {
+    "US": frozenset({"US"}),
+    "DE": frozenset({"DE"}),
+    "LSE": frozenset({"GB", "JE", "GG", "IM", "IE"}),
+}
+_CATALOGUE_INDEX: dict[str, Any] | None | bool = False
+
+
+def _catalogue_instrument_index(library_root: Path | None = None) -> dict[str, Any] | None:
+    global _CATALOGUE_INDEX
+    if _CATALOGUE_INDEX is False:
+        from value_investor.t212_coverage import load_catalogue_index
+
+        root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+        loaded = load_catalogue_index(root)
+        _CATALOGUE_INDEX = loaded if isinstance(loaded, dict) else None
+    return _CATALOGUE_INDEX if isinstance(_CATALOGUE_INDEX, dict) else None
+
+
+def reset_catalogue_instrument_index_cache() -> None:
+    """Test helper: force a reload of ``t212_coverage/catalogue/index.json``."""
+    global _CATALOGUE_INDEX
+    _CATALOGUE_INDEX = False
+
+
+def handoff_isin(row: dict[str, Any], library_root: Path | None = None) -> str | None:
+    explicit = str(row.get("isin") or "").strip().upper()
+    if explicit:
+        return explicit
+    token = str(row.get("t212_ticker") or "").strip()
+    if not token:
+        return None
+    index = _catalogue_instrument_index(library_root)
+    if not index:
+        return None
+    by_ticker = index.get("by_ticker") or {}
+    instrument = by_ticker.get(token)
+    if not isinstance(instrument, dict):
+        return None
+    isin = str(instrument.get("isin") or "").strip().upper()
+    return isin or None
+
+
+def handoff_isin_country(row: dict[str, Any], library_root: Path | None = None) -> str | None:
+    isin = handoff_isin(row, library_root)
+    if not isin or len(isin) < 2:
+        return None
+    return isin[:2].upper()
+
+
+def _us_adr_style_yahoo_symbol(yahoo: str) -> bool:
+    """Pink-sheet ADR tickers (…Y / …F) are second listings, not US-OTC no-source."""
+    token = str(yahoo or "").strip().upper()
+    return bool(re.match(r"^[A-Z]{4,5}[YF]$", token))
+
+
+def catalogue_is_home_listing_isin(
+    row: dict[str, Any], library_root: Path | None = None
+) -> bool | None:
+    """True when the catalogue ISIN is from the home country for this T212 venue."""
+    country = handoff_isin_country(row, library_root)
+    venue = _handoff_venue(row)
+    if not country or not venue:
+        return None
+    home = _CATALOGUE_VENUE_HOME_ISIN.get(venue)
+    if not home:
+        return None
+    return country in home
+
+
+def catalogue_is_second_listing(
+    row: dict[str, Any],
+    summary: dict[str, Any] | None = None,
+    *,
+    library_root: Path | None = None,
+) -> bool:
+    del summary
+    if row.get("awaiting_home_listing") is True or row.get("second_listing") is True:
+        return True
+    home = catalogue_is_home_listing_isin(row, library_root)
+    if home is False:
+        return True
+    if _handoff_venue(row) == "US" and _us_adr_style_yahoo_symbol(_handoff_yahoo(row)):
+        return True
+    return False
+
+
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 FetchFn = Callable[[dict[str, Any]], Any]
@@ -876,19 +964,16 @@ def _filing_hold(row: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def catalogue_awaiting_home_listing(
-    row: dict[str, Any], summary: dict[str, Any] | None = None
+    row: dict[str, Any],
+    summary: dict[str, Any] | None = None,
+    *,
+    library_root: Path | None = None,
 ) -> bool:
     """Second listings stay on the queue until home-listing lookup resolves them."""
-    if row.get("awaiting_home_listing") is True or row.get("second_listing") is True:
-        return True
     hold = _filing_hold(row)
     if hold and str(hold.get("reason") or "") == FILING_HOLD_AWAITING_HOME:
         return True
-    if _handoff_venue(row) == "US" and _summary_int(summary or {}, "total") <= 0:
-        yahoo = _handoff_yahoo(row)
-        if yahoo.endswith("Y") and re.match(r"^[A-Z]{4,6}Y$", yahoo):
-            return True
-    return False
+    return catalogue_is_second_listing(row, summary, library_root=library_root)
 
 
 def handoff_set_aside(row: dict[str, Any]) -> dict[str, Any] | None:
@@ -910,20 +995,28 @@ def classify_catalogue_set_aside_reason(
     summary: dict[str, Any] | None,
     *,
     no_improve_passes: int = 0,
+    library_root: Path | None = None,
 ) -> str | None:
     """Reason to park a name off the slot rotation, or None if it stays active."""
-    if catalogue_awaiting_home_listing(row, summary):
+    if catalogue_awaiting_home_listing(row, summary, library_root=library_root):
         return None
     if catalogue_key_bodies_parity(summary):
         return None
     total = _summary_int(summary or {}, "total")
     venue = _handoff_venue(row)
+    country = handoff_isin_country(row, library_root)
     if total <= 0 and _catalogue_ingest_attempted(row):
-        if venue == "US" and not catalogue_awaiting_home_listing(row, summary):
+        if catalogue_is_second_listing(row, summary, library_root=library_root):
+            return None
+        if (
+            venue == "US"
+            and country == "US"
+            and not _us_adr_style_yahoo_symbol(_handoff_yahoo(row))
+        ):
             return "no_filing_source_us_otc"
-        if venue == "DE" and not row.get("second_listing"):
+        if venue == "DE" and country == "DE":
             return "no_filing_source_de_domestic"
-        if venue == "LSE":
+        if venue == "LSE" and country in _CATALOGUE_VENUE_HOME_ISIN["LSE"]:
             return "no_filing_source_lse"
     if (
         no_improve_passes >= SET_ASIDE_NO_IMPROVE_PASSES
@@ -946,8 +1039,15 @@ def _revisit_trigger_for_set_aside(reason: str) -> str:
     return "catalogue_refresh"
 
 
-def apply_catalogue_filing_hold(row: dict[str, Any], summary: dict[str, Any] | None) -> None:
-    if catalogue_awaiting_home_listing(row, summary) and not catalogue_key_bodies_parity(summary):
+def apply_catalogue_filing_hold(
+    row: dict[str, Any],
+    summary: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+) -> None:
+    if catalogue_awaiting_home_listing(
+        row, summary, library_root=library_root
+    ) and not catalogue_key_bodies_parity(summary):
         if not _filing_hold(row):
             row["filing_hold"] = {
                 "reason": FILING_HOLD_AWAITING_HOME,
@@ -963,12 +1063,15 @@ def apply_catalogue_set_aside(
     summary: dict[str, Any] | None,
     *,
     no_improve_passes: int = 0,
+    library_root: Path | None = None,
 ) -> None:
     if catalogue_key_bodies_parity(summary):
         row.pop("set_aside", None)
         row.pop("ingest_no_improve_passes", None)
         return
-    reason = classify_catalogue_set_aside_reason(row, summary, no_improve_passes=no_improve_passes)
+    reason = classify_catalogue_set_aside_reason(
+        row, summary, no_improve_passes=no_improve_passes, library_root=library_root
+    )
     if reason is None:
         row.pop("set_aside", None)
         return
@@ -980,9 +1083,14 @@ def apply_catalogue_set_aside(
     }
 
 
-def refresh_catalogue_handoff_fields(row: dict[str, Any]) -> dict[str, bool]:
+def refresh_catalogue_handoff_fields(
+    row: dict[str, Any], *, library_root: Path | None = None
+) -> dict[str, bool]:
     summary = filings_summary_of(row)
     flags = catalogue_parity_fields(summary)
+    isin = handoff_isin(row, library_root)
+    if isin:
+        row["isin"] = isin
     row["filing_parity"] = flags["filing_parity"]
     row["all_bodies"] = flags["all_bodies"]
     passes = int(row.get("ingest_no_improve_passes") or 0)
@@ -991,9 +1099,25 @@ def refresh_catalogue_handoff_fields(row: dict[str, Any]) -> dict[str, bool]:
         row.pop("filing_hold", None)
         row.pop("ingest_no_improve_passes", None)
     else:
-        apply_catalogue_filing_hold(row, summary)
-        apply_catalogue_set_aside(row, summary, no_improve_passes=passes)
+        apply_catalogue_filing_hold(row, summary, library_root=library_root)
+        apply_catalogue_set_aside(row, summary, no_improve_passes=passes, library_root=library_root)
     return flags
+
+
+def catalogue_handoff_bucket(
+    row: dict[str, Any],
+    summary: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+) -> str:
+    """Mutually exclusive bucket precedence: complete → awaiting → set_aside → open."""
+    if catalogue_key_bodies_parity(summary):
+        return "at_parity"
+    if catalogue_awaiting_home_listing(row, summary, library_root=library_root):
+        return "awaiting_home_listing"
+    if catalogue_handoff_set_aside(row):
+        return "set_aside"
+    return "open_fillable"
 
 
 def update_catalogue_handoff_after_ingest(
@@ -1002,6 +1126,7 @@ def update_catalogue_handoff_after_ingest(
     before_summary: dict[str, Any],
     after_summary: dict[str, Any],
     improved: int,
+    library_root: Path | None = None,
 ) -> dict[str, bool]:
     before_bodies = _summary_int(before_summary, "with_body")
     after_bodies = _summary_int(after_summary, "with_body")
@@ -1012,10 +1137,14 @@ def update_catalogue_handoff_after_ingest(
     ingest = row.get("ingest")
     if isinstance(ingest, dict):
         ingest["filings_summary"] = dict(after_summary)
-    return refresh_catalogue_handoff_fields(row)
+    return refresh_catalogue_handoff_fields(row, library_root=library_root)
 
 
-def catalogue_parity_rollups(state: dict[str, Any] | None) -> dict[str, int]:
+def catalogue_parity_rollups(
+    state: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+) -> dict[str, int]:
     payload = state if isinstance(state, dict) else {}
     counts: dict[str, int] = {
         "buy_tier": 0,
@@ -1032,36 +1161,99 @@ def catalogue_parity_rollups(state: dict[str, Any] | None) -> dict[str, int]:
             continue
         counts["buy_tier"] += 1
         summary = filings_summary_of(row)
-        if catalogue_key_bodies_parity(summary):
-            counts["at_parity"] += 1
-            continue
-        if catalogue_awaiting_home_listing(row, summary):
-            counts["awaiting_home_listing"] += 1
-            counts["open_fillable"] += 1
-            continue
-        if catalogue_handoff_set_aside(row):
-            counts["set_aside"] += 1
+        bucket = catalogue_handoff_bucket(row, summary, library_root=library_root)
+        counts[bucket] += 1
+        if bucket == "set_aside":
             reason = str((handoff_set_aside(row) or {}).get("reason") or "unknown")
             by_reason[reason] = by_reason.get(reason, 0) + 1
-            continue
-        counts["open_fillable"] += 1
     for key, value in sorted(by_reason.items()):
         counts[f"set_aside_{key}"] = value
     return counts
 
 
-def migrate_catalogue_filing_parity_state(state: dict[str, Any]) -> dict[str, Any]:
+def _buy_tier_handoffs(state: dict[str, Any]) -> list[dict[str, Any]]:
+    return [
+        row
+        for row in (state.get("handoffs") or [])
+        if isinstance(row, dict) and str(row.get("signal") or "") in BUY_SIGNALS
+    ]
+
+
+def catalogue_parity_migration_metrics(
+    rows: list[dict[str, Any]],
+    *,
+    library_root: Path | None = None,
+) -> dict[str, Any]:
+    """Snapshot counts before rewriting handoff parity fields."""
+    stored_filing_parity_true = sum(1 for row in rows if row.get("filing_parity") is True)
+    strict_all_bodies = 0
+    key_bodies = 0
+    us_partial_not_strict: list[dict[str, Any]] = []
+    for row in rows:
+        summary = filings_summary_of(row)
+        if catalogue_all_bodies_parity(summary):
+            strict_all_bodies += 1
+        if catalogue_key_bodies_parity(summary):
+            key_bodies += 1
+        if _handoff_venue(row) != "US":
+            continue
+        total = _summary_int(summary, "total")
+        with_body = _summary_int(summary, "with_body")
+        if total > 0 and with_body < total and not catalogue_all_bodies_parity(summary):
+            us_partial_not_strict.append(row)
+    newly_key_from_us_partial = sum(
+        1
+        for row in us_partial_not_strict
+        if catalogue_key_bodies_parity(filings_summary_of(row))
+        and not catalogue_all_bodies_parity(filings_summary_of(row))
+    )
+    still_open_us_partial = sum(
+        1
+        for row in us_partial_not_strict
+        if not catalogue_key_bodies_parity(filings_summary_of(row))
+    )
+    missing_annual = sum(
+        1
+        for row in us_partial_not_strict
+        if not catalogue_key_bodies_parity(filings_summary_of(row))
+        and int(
+            ((filings_summary_of(row).get("period_coverage") or {}).get("annual") or {}).get(
+                "with_body"
+            )
+            or 0
+        )
+        < 1
+    )
+    return {
+        "stored_filing_parity_true": stored_filing_parity_true,
+        "strict_all_bodies_rule": strict_all_bodies,
+        "key_bodies_rule": key_bodies,
+        "us_listed_partial_not_strict": len(us_partial_not_strict),
+        "us_listed_partial_newly_key_complete": newly_key_from_us_partial,
+        "us_listed_partial_still_open": still_open_us_partial,
+        "us_listed_partial_still_open_missing_annual_body": missing_annual,
+    }
+
+
+def migrate_catalogue_filing_parity_state(
+    state: dict[str, Any],
+    *,
+    library_root: Path | None = None,
+) -> dict[str, Any]:
     """Recompute parity / set-aside fields on handoffs without re-ingesting."""
-    before = catalogue_parity_rollups(state)
-    for row in state.get("handoffs") or []:
-        if not isinstance(row, dict):
-            continue
-        if str(row.get("signal") or "") not in BUY_SIGNALS:
-            continue
-        refresh_catalogue_handoff_fields(row)
-    after = catalogue_parity_rollups(state)
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    rows = _buy_tier_handoffs(state)
+    before_metrics = catalogue_parity_migration_metrics(rows, library_root=root)
+    before_rollups = catalogue_parity_rollups(state, library_root=root)
+    for row in rows:
+        refresh_catalogue_handoff_fields(row, library_root=root)
+    after_rollups = catalogue_parity_rollups(state, library_root=root)
     state["catalogue_parity_migrated_at"] = datetime.now(UTC).isoformat()
-    return {"before": before, "after": after}
+    return {
+        "before": before_metrics,
+        "before_rollups": before_rollups,
+        "after": after_rollups,
+    }
 
 
 def migrate_catalogue_filing_parity(
@@ -1070,8 +1262,9 @@ def migrate_catalogue_filing_parity(
     persist: bool = True,
 ) -> dict[str, Any]:
     root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    reset_catalogue_instrument_index_cache()
     state = load_state(root)
-    report = migrate_catalogue_filing_parity_state(state)
+    report = migrate_catalogue_filing_parity_state(state, library_root=root)
     if persist:
         save_state(state, root)
     report["persisted"] = bool(persist)
@@ -1229,6 +1422,7 @@ def work_catalogue_buy_toward_parity(
         before_summary=before_summary,
         after_summary=summary,
         improved=max(0, after - before),
+        library_root=root,
     )
     parity = bool(flags["filing_parity"])
     current["finished_at"] = datetime.now(UTC).isoformat()

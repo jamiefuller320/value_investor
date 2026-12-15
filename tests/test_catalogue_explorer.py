@@ -797,6 +797,7 @@ def test_zero_source_us_otc_set_aside_not_second_listing():
     row = {
         "t212_ticker": "ABBB_US_EQ",
         "yahoo": "ABBB",
+        "isin": "US1234567890",
         "signal": "buy",
         "status": "done",
     }
@@ -813,7 +814,13 @@ def test_us_adr_zero_filings_await_home_not_set_aside():
         refresh_catalogue_handoff_fields,
     )
 
-    row = {"t212_ticker": "AACAY_US_EQ", "yahoo": "AACAY", "signal": "buy", "status": "done"}
+    row = {
+        "t212_ticker": "AACAY_US_EQ",
+        "yahoo": "AACAY",
+        "isin": "CA1234567890",
+        "signal": "buy",
+        "status": "done",
+    }
     summary = {"total": 0, "with_body": 0}
     assert catalogue_awaiting_home_listing(row, summary)
     assert classify_catalogue_set_aside_reason(row, summary) is None
@@ -826,11 +833,11 @@ def test_second_listing_flag_blocks_set_aside():
     from value_investor.catalogue_explorer import classify_catalogue_set_aside_reason
 
     row = {
-        "t212_ticker": "FOO_DE_EQ",
-        "yahoo": "FOO.DE",
+        "t212_ticker": "HUB_DE_EQ",
+        "yahoo": "HUBS",
+        "isin": "US1234567890",
         "signal": "buy",
         "status": "done",
-        "second_listing": True,
     }
     summary = {"total": 0, "with_body": 0}
     assert classify_catalogue_set_aside_reason(row, summary) is None
@@ -880,6 +887,58 @@ def test_no_improve_passes_set_aside_and_reopen_on_parity():
     assert "set_aside" not in row
 
 
+def test_parity_rollups_are_mutually_exclusive():
+    from value_investor.catalogue_explorer import catalogue_parity_rollups
+
+    rollups = catalogue_parity_rollups(
+        {
+            "handoffs": [
+                {
+                    "t212_ticker": "OK_US_EQ",
+                    "signal": "buy",
+                    "status": "done",
+                    "ingest": {
+                        "filings_summary": {
+                            "total": 2,
+                            "with_body": 2,
+                            "period_coverage": {
+                                "annual": {"total": 1, "with_body": 1},
+                                "interim": {"total": 1, "with_body": 1},
+                            },
+                        }
+                    },
+                },
+                {
+                    "t212_ticker": "ADR_US_EQ",
+                    "yahoo": "AACAY",
+                    "isin": "CA1234567890",
+                    "signal": "buy",
+                    "status": "done",
+                    "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+                },
+                {
+                    "t212_ticker": "ABBB_US_EQ",
+                    "yahoo": "ABBB",
+                    "isin": "US1234567890",
+                    "signal": "buy",
+                    "status": "done",
+                    "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+                    "set_aside": {"reason": "no_filing_source_us_otc"},
+                },
+                {"t212_ticker": "OPEN_US_EQ", "signal": "buy", "status": "pending"},
+            ]
+        }
+    )
+    assert rollups["buy_tier"] == 4
+    total = (
+        rollups["at_parity"]
+        + rollups["awaiting_home_listing"]
+        + rollups["set_aside"]
+        + rollups["open_fillable"]
+    )
+    assert total == rollups["buy_tier"]
+
+
 def test_finding_summary_includes_parity_rollups():
     text = finding_summary(
         {
@@ -903,6 +962,7 @@ def test_finding_summary_includes_parity_rollups():
                 {
                     "t212_ticker": "ADR_US_EQ",
                     "yahoo": "AACAY",
+                    "isin": "CA1234567890",
                     "signal": "strong_buy",
                     "status": "done",
                     "ingest": {"filings_summary": {"total": 0, "with_body": 0}},

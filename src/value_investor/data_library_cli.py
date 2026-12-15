@@ -2687,10 +2687,12 @@ def cmd_catalogue_parity_migrate(args: argparse.Namespace) -> int:
         after = payload.get("after") or {}
         print(
             "catalogue parity migrate "
-            f"before={before.get('at_parity')}/{before.get('buy_tier')} "
-            f"after={after.get('at_parity')}/{after.get('buy_tier')} "
-            f"set_aside={after.get('set_aside')} "
+            f"stored_filing_parity={before.get('stored_filing_parity_true')} "
+            f"key_bodies={before.get('key_bodies_rule')}→{after.get('at_parity')} "
             f"awaiting_home={after.get('awaiting_home_listing')} "
+            f"set_aside={after.get('set_aside')} "
+            f"open_fillable={after.get('open_fillable')} "
+            f"buy_tier={after.get('buy_tier')} "
             f"persisted={payload.get('persisted')}"
         )
     return 0
