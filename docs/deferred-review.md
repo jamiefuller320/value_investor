@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T20:08:26+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T20:17:13+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -511,6 +511,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L727 | **Catalogue walk other stock lines after US Xetra and LSE** | After the US, Xetra, and LSE stock lines on this walk, look at the other stock lines only where a filing source already exists. Leave ETFs and warrants off the walk. | The US, Xetra, and LSE catalogue cursor is exhausted |
 | L753 | **Home listing for NYSE and NASDAQ ADRs** | The explorer treats a five-letter US ticker ending in Y or F as a second listing even when the ISIN is American. A sponsored ADR on NYSE or NASDAQ with a US ISIN is still screened on the depositary line. | When most five-letter Y and F OTC names in the home-listing cache are resolved and plain US insufficient_data is still mostly foreign issuers. |
 | L754 | **OTC ADR ISINs missing from GLEIF** | An OTC ADR whose ISIN is not in GLEIF cannot be joined to a home listing. AACAY (US0003041052, AAC Technologies, home 2018.HK) stayed unresolved on 2026-12-15 because the ISIN had no LEI. A name-only match is not used. | When GLEIF lists that ADR ISIN, or a share-class identifier joins the ADR to the ordinary without a name guess. |
+| L755 | **Native-script LEI names fail the home-listing name check** | An OTC ADR whose GLEIF legal name is only Japanese or Korean (Omron, Panasonic, Samsung) fails the Latin token overlap even though the ISIN resolved to the issuer LEI, so the home listing stays unresolved. | When a legal name with no Latin tokens is treated as confirmed by the ISIN, and a unique common stock on that LEI's exchange is accepted. |
 
 ### Research & portfolio product
 

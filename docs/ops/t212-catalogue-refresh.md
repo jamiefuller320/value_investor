@@ -127,10 +127,19 @@ Filings follow the home issuer. When that ticker already has a library
 filings index, the handoff reuses it and does not copy bodies. Otherwise
 ingest runs under the home ticker.
 
-Names already screened as `insufficient_data`, and buy-tier handoffs with no
+Names already screened as `insufficient_data`, and buy-tier names with no
 filings, are re-screened once a home listing resolves. The cursor epoch is
-not bumped, so a scored row is kept. Ops-monitor's **Catalogue explorer**
-finding counts screens per venue and home listings by basis.
+not bumped, so a scored row is kept. No separate re-queue and no manual step.
+`ftse-library catalogue-explore --one` calls `explore_one`, which takes one
+resolved home listing before the next unheld name. The screen step in
+`library-ingest-sprint.yml` loops that command until the 220-minute job must
+stop for the commit, after the euro-depth wait (up to 40 minutes) and the
+seated hunt (70-minute budget). Weekday slots are 07:45, 10:45, 13:45 and
+16:45 UTC; Sunday is 13:45 and 16:45 UTC. Past screen bursts committed a name
+about every 10–15 seconds. A call that finds no resolved home listing in its
+next 50 candidates screens one new-venue name instead. Ops-monitor's
+**Catalogue explorer** finding counts screens per venue and home listings by
+basis.
 
 Manual drill-down:
 
