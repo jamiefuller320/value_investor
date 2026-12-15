@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T19:34:01+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T20:06:48+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -510,6 +510,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L724 | **Widen coverage into other stock groupings once this library stays maintainable** | Once the current cascade can be kept on maintenance, consider other Trading 212 stock groupings beyond these index slices. Do not seat that by taking a spare stream: both spare streams stay on admitted books that still have filing gaps, a missing sp400 library tree counts as sprint-complete, and seating sp400 would take a stream. Leave dispatch unchanged. Do not drop this interest. | The existing library (focus, maintenance, and both spare streams) is being maintained without a spare stream held by an admitted book that still has filing gaps, so a new grouping would not take a stream. |
 | L725 | **Join an issuer's own Trading 212 ADR without attaching a namesake** | Company-name matching requires a home-country ISIN, so a real ADR such as Ericsson or Ferrari stays off maintenance together with namesakes such as EQT Corp and Groupe SEB. Revisit when a join can accept the issuer's own foreign line and still refuse those two. | A committed join accepts an issuer's own ADR or foreign ISIN and still refuses EQT.ST against EQT Corp and SEB-A.ST against Groupe SEB. |
 | L727 | **Catalogue walk other stock lines after US Xetra and LSE** | After the US, Xetra, and LSE stock lines on this walk, look at the other stock lines only where a filing source already exists. Leave ETFs and warrants off the walk. | The US, Xetra, and LSE catalogue cursor is exhausted |
+| L753 | **Catalogue: pre-10-K US listings without SEC annual forms** | Names like BSEM/ARXS ingest 10-Q/8-K from SEC but have no 10-K/20-F in submissions; key-body parity stays false. Consider IR supplement, home-market filings, or a dedicated set-aside reason distinct from 6-K-heavy foreign issuers after SEC annual reservation fix. | Open fillable slice still shows annual-total-0 US names after parity migrate plus SEC annual fetch fix shipped |
 
 ### Research & portfolio product
 
