@@ -1423,6 +1423,45 @@ def test_restored_health_log_passes_ingest_checks():
     assert not corrupt
 
 
+_NEXT_OPS_SLOT = datetime(2026, 12, 15, 13, 15, tzinfo=UTC)
+
+
+def _write_ingest_health_log(directory: Path, entries: list[dict]) -> Path:
+    path = directory / "ingest_health_log.json"
+    path.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+    return path
+
+
+def _health_cutoff(run_at: str, deferred: int, *, completed: int = 5) -> dict:
+    return {
+        "run_at": run_at,
+        "runtime_cutoff": True,
+        "targets_deferred": deferred,
+        "targets_completed": completed,
+        "cutoff_reason": "per_ticker_budget",
+    }
+
+
+def _health_finished(run_at: str) -> dict:
+    return {
+        "run_at": run_at,
+        "runtime_cutoff": False,
+        "targets_deferred": 0,
+        "targets_completed": 1,
+    }
+
+
+def _runtime_cutoff_findings(findings: list[OpsFinding]) -> list[OpsFinding]:
+    return [row for row in findings if row.title == "Ingest loop hit runtime cutoff"]
+
+
+def _assert_cutoff_warning(finding: OpsFinding) -> None:
+    assert finding.title == "Ingest loop hit runtime cutoff"
+    assert finding.severity == "warn"
+    assert finding.category == "ingest"
+    assert finding.auto_fixable is False
+
+
 def test_check_ingest_health_log_warns_on_runtime_cutoff(tmp_path: Path):
     health = tmp_path / "ingest_health_log.json"
     health.write_text(
@@ -1442,10 +1481,93 @@ def test_check_ingest_health_log_warns_on_runtime_cutoff(tmp_path: Path):
         ),
         encoding="utf-8",
     )
-    findings = check_ingest_health_log(health)
-    cutoff = [row for row in findings if row.title == "Ingest loop hit runtime cutoff"]
+    findings = check_ingest_health_log(
+        health,
+        now=datetime(2026, 8, 11, 11, 0, tzinfo=UTC),
+    )
+    cutoff = _runtime_cutoff_findings(findings)
     assert len(cutoff) == 1
+    _assert_cutoff_warning(cutoff[0])
     assert "7 ticker" in cutoff[0].summary
+
+
+def test_runtime_cutoff_first_after_non_cutoff_is_suppressed(tmp_path: Path):
+    health = _write_ingest_health_log(
+        tmp_path,
+        [
+            _health_cutoff("2026-12-15T04:22:00+00:00", 4),
+            _health_finished("2026-12-15T08:24:00+00:00"),
+            _health_cutoff("2026-12-15T12:50:00+00:00", 7, completed=14),
+        ],
+    )
+    findings = check_ingest_health_log(health, now=_NEXT_OPS_SLOT)
+    assert _runtime_cutoff_findings(findings) == []
+
+
+def test_runtime_cutoff_deferred_count_fell_is_suppressed(tmp_path: Path):
+    """A follow-up that reduced the deferred set stays quiet at the next slot.
+
+    13:15 UTC is the slot after the 07:50 cutoff. The 09:00 chunk is already
+    older than three hours, and targets_deferred fell, so the finding stays off.
+    """
+    health = _write_ingest_health_log(
+        tmp_path,
+        [
+            _health_finished("2026-12-15T06:00:00+00:00"),
+            _health_cutoff("2026-12-15T07:50:00+00:00", 7, completed=14),
+            _health_cutoff("2026-12-15T09:00:00+00:00", 3, completed=4),
+        ],
+    )
+    findings = check_ingest_health_log(health, now=_NEXT_OPS_SLOT)
+    assert _runtime_cutoff_findings(findings) == []
+
+
+def test_runtime_cutoff_deferred_count_stuck_is_warned(tmp_path: Path):
+    for latest_deferred in (7, 8):
+        health = _write_ingest_health_log(
+            tmp_path,
+            [
+                _health_cutoff("2026-12-15T12:00:00+00:00", 7, completed=14),
+                _health_cutoff(
+                    "2026-12-15T12:40:00+00:00",
+                    latest_deferred,
+                    completed=0,
+                ),
+            ],
+        )
+        findings = check_ingest_health_log(health, now=_NEXT_OPS_SLOT)
+        cutoff = _runtime_cutoff_findings(findings)
+        assert len(cutoff) == 1
+        _assert_cutoff_warning(cutoff[0])
+        assert f"{latest_deferred} ticker" in cutoff[0].summary
+
+
+def test_runtime_cutoff_older_than_three_hours_without_followup_is_warned(tmp_path: Path):
+    health = _write_ingest_health_log(
+        tmp_path,
+        [
+            _health_finished("2026-12-15T06:00:00+00:00"),
+            _health_cutoff("2026-12-15T07:50:00+00:00", 7, completed=14),
+        ],
+    )
+    findings = check_ingest_health_log(health, now=_NEXT_OPS_SLOT)
+    cutoff = _runtime_cutoff_findings(findings)
+    assert len(cutoff) == 1
+    _assert_cutoff_warning(cutoff[0])
+    assert "7 ticker" in cutoff[0].summary
+    assert "3 hours" in cutoff[0].summary
+
+
+def test_runtime_cutoff_non_cutoff_latest_entry_is_not_warned(tmp_path: Path):
+    health = _write_ingest_health_log(
+        tmp_path,
+        [
+            _health_cutoff("2026-12-15T07:50:00+00:00", 7, completed=14),
+            _health_finished("2026-12-15T08:24:00+00:00"),
+        ],
+    )
+    findings = check_ingest_health_log(health, now=_NEXT_OPS_SLOT)
+    assert _runtime_cutoff_findings(findings) == []
 
 
 def test_ops_monitor_cli_accepts_run_json_after_subcommand():

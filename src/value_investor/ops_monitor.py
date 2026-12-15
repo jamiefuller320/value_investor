@@ -586,7 +586,67 @@ def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[O
     return findings
 
 
-def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFinding]:
+# One chained ingest chunk is about an hour. Ops-monitor slots are 02:30, 07:45,
+# and 13:15 UTC, so three hours is long enough for that chunk to write a row and
+# short enough that a cutoff with no follow-up is visible at the next slot.
+# A follow-up that already lowered targets_deferred stays quiet at that slot
+# even when the row itself is older than three hours (the slot gap is longer).
+_RUNTIME_CUTOFF_FOLLOWUP_GRACE = timedelta(hours=3)
+
+
+def _health_log_targets_deferred(entry: dict[str, Any]) -> int:
+    try:
+        return int(entry.get("targets_deferred") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _health_log_run_at(entry: dict[str, Any]) -> datetime | None:
+    parsed = _parse_github_time(str(entry.get("run_at") or ""))
+    if parsed is None:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+
+def _runtime_cutoff_stall_reason(entries: list[Any], *, now: datetime) -> str | None:
+    """Why the latest ingest row should warn, or None while recovery can still work.
+
+    Quiet when the latest row is a cutoff with deferred targets and a later row
+    reduced ``targets_deferred``, or when this is the first cutoff after a
+    non-cutoff and a chained chunk has not yet had three hours to write.
+    Warn when the previous cutoff left the deferred count the same or higher,
+    or when that first cutoff is older than three hours and no newer row exists.
+    """
+    if not entries or not isinstance(entries[-1], dict):
+        return None
+    latest = entries[-1]
+    deferred = _health_log_targets_deferred(latest)
+    if not latest.get("runtime_cutoff") or deferred <= 0:
+        return None
+
+    previous = entries[-2] if len(entries) >= 2 and isinstance(entries[-2], dict) else None
+    if previous is not None and previous.get("runtime_cutoff"):
+        previous_deferred = _health_log_targets_deferred(previous)
+        if deferred < previous_deferred:
+            return None
+        return f"previous cutoff deferred {previous_deferred}; this run still deferred {deferred}"
+
+    run_at = _health_log_run_at(latest)
+    if run_at is None:
+        return None
+    current = now.astimezone(UTC) if now.tzinfo is not None else now.replace(tzinfo=UTC)
+    if current - run_at > _RUNTIME_CUTOFF_FOLLOWUP_GRACE:
+        return "no newer health-log entry within 3 hours of this cutoff"
+    return None
+
+
+def check_ingest_health_log(
+    path: Path = DEFAULT_HEALTH_LOG_PATH,
+    *,
+    now: datetime | None = None,
+) -> list[OpsFinding]:
     findings: list[OpsFinding] = []
     if not path.exists():
         findings.append(
@@ -639,10 +699,14 @@ def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFin
                 auto_fixable=True,
             )
         )
-    latest = entries[-1] if entries else {}
-    if latest.get("runtime_cutoff") and int(latest.get("targets_deferred") or 0) > 0:
-        deferred = int(latest.get("targets_deferred") or 0)
-        completed = int(latest.get("targets_completed") or 0)
+    stall = _runtime_cutoff_stall_reason(entries, now=now or datetime.now(UTC))
+    if stall and entries and isinstance(entries[-1], dict):
+        latest = entries[-1]
+        deferred = _health_log_targets_deferred(latest)
+        try:
+            completed = int(latest.get("targets_completed") or 0)
+        except (TypeError, ValueError):
+            completed = 0
         reason = str(latest.get("cutoff_reason") or "runtime_cutoff")
         findings.append(
             OpsFinding(
@@ -651,7 +715,7 @@ def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFin
                 title="Ingest loop hit runtime cutoff",
                 summary=(
                     f"Last run deferred {deferred} ticker(s) after completing {completed} "
-                    f"({reason}) — backlog resume or chained chunk should drain remainder."
+                    f"({reason}) — {stall}."
                 ),
             )
         )
