@@ -431,12 +431,101 @@ def test_overlay_queue_is_last_and_capped() -> None:
     assert blocked["blocked_by"] == ["weekday_rememo"]
 
 
-def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
-    from tests.test_complete_names import World
+def _book_side(root: Path) -> Path:
+    """Book scoreboard inputs. Kept local so a CI shard can load this file alone."""
 
-    world = World(tmp_path)
+    def write(path: Path, payload: dict) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+    ftse_rows = [
+        {
+            "ticker": f"F{i}.L",
+            "signal": "buy",
+            "key_filing_bodies": True,
+            "fcf_basis_bound": True,
+            "overlay_bound": True,
+            "memo_recent": False,
+            "in_buy_tier": True,
+            "in_strategy_book": False,
+        }
+        for i in range(3)
+    ]
+    lib_rows = [
+        {
+            "ticker": f"L{i}",
+            "signal": "buy",
+            "market_id": "sp500",
+            "signal_as_of": "2026-11-30T07:00:00+00:00",
+            "key_filing_bodies": True,
+            "fcf_basis_bound": True,
+            "overlay_bound": i >= 4,
+            "memo_recent": False,
+            "fcf_basis_overlay": i % 2 == 0,
+        }
+        for i in range(6)
+    ]
+    write(root / "ftse.json", {"screen_run_at": "2026-11-30T07:00:00+00:00", "rows": ftse_rows})
+    write(root / "lib.json", {"rows": lib_rows})
+    tickers = [row["ticker"] for row in ftse_rows + lib_rows]
+    write(
+        root / "decline.json",
+        {
+            "names": {
+                ticker: {
+                    "verdict": "clear",
+                    "checks": {"interim_revenue": {"evaluable": ticker.startswith("F")}},
+                }
+                for ticker in tickers
+            }
+        },
+    )
+    write(
+        root / "sector.json",
+        {
+            "names_by_market": {
+                "ftse350": {
+                    row["ticker"]: {"sector_verdict": "sound", "sector_basis": "own_market"}
+                    for row in ftse_rows
+                },
+                "sp500": {
+                    row["ticker"]: {
+                        "sector_verdict": "headwind",
+                        "sector_basis": "regional",
+                        "earnings_fallback_used": True,
+                    }
+                    for row in lib_rows
+                },
+            }
+        },
+    )
+    charts = root / "charts"
+    dates = [(date(2026, 9, 1) + timedelta(days=i)).isoformat() for i in range(160)]
+    for ticker in tickers:
+        write(charts / f"{ticker}.json", {"dates": dates})
+    write(root / "book.json", {"episodes": [], "events": [], "counts": {}})
+    return charts
+
+
+def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
+    charts = _book_side(tmp_path)
     day = date(2026, 12, 15)
-    before = world.run(day)
+    before = run_complete_names(
+        store_path=tmp_path / "complete_names.json",
+        ftse_inventory_path=tmp_path / "ftse.json",
+        library_inventory_path=tmp_path / "lib.json",
+        decline_path=tmp_path / "decline.json",
+        sector_path=tmp_path / "sector.json",
+        strategy_book_path=tmp_path / "book.json",
+        charts_dir=charts,
+        workflows_dir=tmp_path / "workflows",
+        archive_status_path=tmp_path / "archive_status.json",
+        archive_run_path=tmp_path / "archive_run.json",
+        archive_miss_rate_path=tmp_path / "archive_miss.json",
+        archive_persistence_path=tmp_path / "archive_persistence.json",
+        as_of=day,
+        now=datetime(2026, 12, 15, 12, tzinfo=UTC),
+    )
     catalogue = tmp_path / "catalogue_inventory.json"
     catalogue.write_text(
         json.dumps(
@@ -466,7 +555,7 @@ def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
     catalogue_charts = tmp_path / "catalogue_charts"
     catalogue_charts.mkdir()
     (catalogue_charts / "PINS.json").write_text(json.dumps({"dates": dates}), encoding="utf-8")
-    (world.charts / "PINS.json").write_text(json.dumps({"dates": dates[:5]}), encoding="utf-8")
+    (charts / "PINS.json").write_text(json.dumps({"dates": dates[:5]}), encoding="utf-8")
     after = run_complete_names(
         store_path=tmp_path / "after.json",
         ftse_inventory_path=tmp_path / "ftse.json",
@@ -475,7 +564,7 @@ def test_scoreboard_catalogue_line_is_separate(tmp_path: Path) -> None:
         decline_path=tmp_path / "decline.json",
         sector_path=tmp_path / "sector.json",
         strategy_book_path=tmp_path / "book.json",
-        charts_dir=world.charts,
+        charts_dir=charts,
         catalogue_charts_dir=catalogue_charts,
         workflows_dir=tmp_path / "workflows",
         archive_status_path=tmp_path / "archive_status.json",
