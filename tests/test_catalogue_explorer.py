@@ -13,7 +13,6 @@ from value_investor.catalogue_explorer import (
     VENUE_ORDER,
     CatalogueStateUnreadable,
     catalogue_buy_tier_rows,
-    catalogue_filing_parity,
     complete_one,
     count_skipped_held,
     default_walk,
@@ -641,16 +640,41 @@ def test_buy_tier_rows_are_buy_and_strong_buy_short_of_parity():
                 "t212_ticker": "DONE_US_EQ",
                 "signal": "buy",
                 "status": "done",
-                "ingest": {"filings_summary": {"total": 4, "with_body": 4}},
+                "ingest": {
+                    "filings_summary": {
+                        "total": 4,
+                        "with_body": 4,
+                        "period_coverage": {
+                            "annual": {"total": 2, "with_body": 2},
+                            "interim": {"total": 2, "with_body": 2},
+                        },
+                    }
+                },
+            },
+            {
+                "t212_ticker": "ASIDE_US_EQ",
+                "signal": "buy",
+                "status": "done",
+                "set_aside": {"reason": "no_filing_source_us_otc"},
             },
             {"t212_ticker": "BBB_US_EQ", "signal": "strong_buy", "status": "done"},
             {"t212_ticker": "AAA_US_EQ", "signal": "buy", "status": "pending"},
         ]
     }
-    assert catalogue_filing_parity({"total": 4, "with_body": 4}) is True
-    assert catalogue_filing_parity({"total": 2, "with_body": 2}) is False
-    assert catalogue_filing_parity({"total": 4, "with_body": 1}) is False
-    assert catalogue_filing_parity({"total": 0, "with_body": 0}) is False
+    from value_investor.catalogue_explorer import (
+        catalogue_all_bodies_parity,
+        catalogue_key_bodies_parity,
+    )
+
+    assert catalogue_all_bodies_parity({"total": 4, "with_body": 4}) is True
+    assert catalogue_key_bodies_parity(
+        {
+            "total": 2,
+            "with_body": 2,
+            "period_coverage": {"annual": {"total": 1, "with_body": 1}},
+        }
+    )
+    assert not catalogue_key_bodies_parity({"total": 4, "with_body": 4})
     assert [row["t212_ticker"] for row in catalogue_buy_tier_rows(state)] == [
         "AAA_US_EQ",
         "BBB_US_EQ",
@@ -685,7 +709,18 @@ def test_buy_tier_work_stays_on_the_handoff_and_does_not_open_a_book(tmp_path: P
     def ingest(instrument: dict, screen: dict, root: Path) -> dict:
         del instrument, root
         assert screen["signal"] == "strong_buy"
-        return {"filings_summary": {"total": 4, "with_body": 2, "annual": 2, "interim": 2}}
+        return {
+            "filings_summary": {
+                "total": 4,
+                "with_body": 2,
+                "annual": 2,
+                "interim": 2,
+                "period_coverage": {
+                    "annual": {"total": 2, "with_body": 2},
+                    "interim": {"total": 2, "with_body": 0},
+                },
+            }
+        }
 
     first = work_catalogue_buy_toward_parity(tmp_path, "AAA_US_EQ", ingest=ingest)
     assert first["action"] == "ran"
@@ -700,7 +735,18 @@ def test_buy_tier_work_stays_on_the_handoff_and_does_not_open_a_book(tmp_path: P
 
     def deepen(instrument: dict, screen: dict, root: Path) -> dict:
         del instrument, screen, root
-        return {"filings_summary": {"total": 4, "with_body": 4, "annual": 2, "interim": 2}}
+        return {
+            "filings_summary": {
+                "total": 4,
+                "with_body": 4,
+                "annual": 2,
+                "interim": 2,
+                "period_coverage": {
+                    "annual": {"total": 2, "with_body": 2},
+                    "interim": {"total": 2, "with_body": 2},
+                },
+            }
+        }
 
     second = work_catalogue_buy_toward_parity(tmp_path, "AAA_US_EQ", ingest=deepen)
     assert second["filing_parity"] is True
@@ -711,3 +757,159 @@ def test_buy_tier_work_stays_on_the_handoff_and_does_not_open_a_book(tmp_path: P
         ingest=lambda *_args: (_ for _ in ()).throw(AssertionError("opened a hold")),
     )
     assert held["reason"] == "not_buy_tier"
+
+
+def test_foreign_issuer_partial_bodies_complete_on_key_annual_and_interim():
+    from value_investor.catalogue_explorer import (
+        catalogue_all_bodies_parity,
+        catalogue_key_bodies_parity,
+    )
+
+    summary = {
+        "total": 31,
+        "with_body": 16,
+        "period_coverage": {
+            "annual": {"total": 2, "with_body": 2},
+            "interim": {"total": 29, "with_body": 14},
+        },
+    }
+    assert catalogue_key_bodies_parity(summary)
+    assert not catalogue_all_bodies_parity(summary)
+
+
+def test_old_annual_only_stays_open_under_key_bodies_until_n295():
+    from value_investor.catalogue_explorer import catalogue_key_bodies_parity
+
+    summary = {
+        "total": 1,
+        "with_body": 1,
+        "period_coverage": {"annual": {"total": 1, "with_body": 1}},
+    }
+    assert catalogue_key_bodies_parity(summary)
+
+
+def test_zero_source_us_otc_set_aside_not_second_listing():
+    from value_investor.catalogue_explorer import (
+        classify_catalogue_set_aside_reason,
+        refresh_catalogue_handoff_fields,
+    )
+
+    row = {
+        "t212_ticker": "ABBB_US_EQ",
+        "yahoo": "ABBB",
+        "signal": "buy",
+        "status": "done",
+    }
+    summary = {"total": 0, "with_body": 0, "period_coverage": {}}
+    assert classify_catalogue_set_aside_reason(row, summary) == "no_filing_source_us_otc"
+    refresh_catalogue_handoff_fields(row)
+    assert row["set_aside"]["reason"] == "no_filing_source_us_otc"
+
+
+def test_us_adr_zero_filings_await_home_not_set_aside():
+    from value_investor.catalogue_explorer import (
+        catalogue_awaiting_home_listing,
+        classify_catalogue_set_aside_reason,
+        refresh_catalogue_handoff_fields,
+    )
+
+    row = {"t212_ticker": "AACAY_US_EQ", "yahoo": "AACAY", "signal": "buy", "status": "done"}
+    summary = {"total": 0, "with_body": 0}
+    assert catalogue_awaiting_home_listing(row, summary)
+    assert classify_catalogue_set_aside_reason(row, summary) is None
+    refresh_catalogue_handoff_fields(row)
+    assert row.get("set_aside") is None
+    assert row["filing_hold"]["reason"] == "awaiting_home_listing"
+
+
+def test_second_listing_flag_blocks_set_aside():
+    from value_investor.catalogue_explorer import classify_catalogue_set_aside_reason
+
+    row = {
+        "t212_ticker": "FOO_DE_EQ",
+        "yahoo": "FOO.DE",
+        "signal": "buy",
+        "status": "done",
+        "second_listing": True,
+    }
+    summary = {"total": 0, "with_body": 0}
+    assert classify_catalogue_set_aside_reason(row, summary) is None
+
+
+def test_no_improve_passes_set_aside_and_reopen_on_parity():
+    from value_investor.catalogue_explorer import (
+        SET_ASIDE_NO_IMPROVE_PASSES,
+        refresh_catalogue_handoff_fields,
+        update_catalogue_handoff_after_ingest,
+    )
+
+    stuck_summary = {
+        "total": 5,
+        "with_body": 2,
+        "period_coverage": {
+            "annual": {"total": 2, "with_body": 0},
+            "interim": {"total": 3, "with_body": 2},
+        },
+    }
+    row = {
+        "t212_ticker": "STUCK_US_EQ",
+        "yahoo": "STUCK",
+        "signal": "buy",
+        "status": "done",
+        "ingest_no_improve_passes": SET_ASIDE_NO_IMPROVE_PASSES,
+        "ingest": {"filings_summary": stuck_summary},
+    }
+    refresh_catalogue_handoff_fields(row)
+    assert row["set_aside"]["reason"] == "no_body_after_n_passes"
+
+    complete = {
+        "total": 5,
+        "with_body": 4,
+        "period_coverage": {
+            "annual": {"total": 2, "with_body": 2},
+            "interim": {"total": 3, "with_body": 2},
+        },
+    }
+    update_catalogue_handoff_after_ingest(
+        row,
+        before_summary=stuck_summary,
+        after_summary=complete,
+        improved=2,
+    )
+    assert row["filing_parity"] is True
+    assert "set_aside" not in row
+
+
+def test_finding_summary_includes_parity_rollups():
+    text = finding_summary(
+        {
+            "completed": [],
+            "handoffs": [
+                {
+                    "t212_ticker": "OK_US_EQ",
+                    "signal": "buy",
+                    "status": "done",
+                    "ingest": {
+                        "filings_summary": {
+                            "total": 2,
+                            "with_body": 2,
+                            "period_coverage": {
+                                "annual": {"total": 1, "with_body": 1},
+                                "interim": {"total": 1, "with_body": 1},
+                            },
+                        }
+                    },
+                },
+                {
+                    "t212_ticker": "ADR_US_EQ",
+                    "yahoo": "AACAY",
+                    "signal": "strong_buy",
+                    "status": "done",
+                    "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+                },
+            ],
+            "skipped_held": 0,
+        }
+    )
+    assert "Catalogue filing:" in text
+    assert "awaiting home listing" in text

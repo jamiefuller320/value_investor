@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-14T02:20:01+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T19:34:01+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -326,6 +326,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N294 | **Live SEC fill-only filing_aligned epoch for US names (after N292 ledger)** | Promote the N292 sealed fill-only arm (SEC OCF − capex only where Yahoo lacks the year's OCF or capex row) to the live US filing_aligned input as a named cold start, once its fill ledger shows SEC fills agree with Yahoo's later rows. REIT rows_missing fills need a capex-definition decision first. | sec_filing_aligned_twin.json fill_only.summary.ledger_agreed >= 15 with ledger_disagreed <= 3 _(machine-checked)_ |
 | N295 | **Key bodies should require the latest fiscal year** | key_bodies and buy-tier flip-lag are true when any annual row has a body. They do not compare period_end to the latest expected fiscal year. MELE.BR was ready on the English ESEF FY2024 package alone before the consolidated FY2025 annual was allowlisted. filings.xbrl.org still has no 20251231 package. A recency rule belongs with the key-bodies bind, separate from memo recency and from the index-write stamp bodies_at. The Belgian parent statutory PDF stays out of FCF and EPS. | When key_bodies or flip-lag is next changed, or when a buy-tier name's newest annual period_end is more than one fiscal year behind the decision date. |
 | N296 | **Stop dashboard commits reverting corrected Companies House numbers** | Email-report owns all of docs/data and commits with [skip ci]. A job that loaded companies_house_numbers.json before PR 1567 saved the old bindings back over the correction, because the file uses updated_at rather than generated_at and the overlay freshness check does not keep origin's numbers. The same path can revert the N293 restore. | The next chore: update dashboard data commit that changes docs/data/companies_house_numbers.json, or before the following email-report run after the N293 restore merges |
+| N297 | **German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)** | Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity. | Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired. |
+| N298 | **US OTC non-SEC filing source for catalogue buy tier** | Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers. | Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired. |
 
 ---
 
