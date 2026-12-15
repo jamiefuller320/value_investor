@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
+Track: `buy_tier_level` · updated 2026-12-15T19:53:12.246120+00:00
 
 ## Portfolio loser feedback
 
@@ -135,7 +135,7 @@ Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 54%
+- conviction 61%
 
 ### CEG — weakening / watch_review (-4.8%)
 - research verdict neutral
