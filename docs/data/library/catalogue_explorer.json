@@ -9519,35 +9519,10 @@
     "ALINVP_EQ",
     "ALKALP_EQ",
     "ALKEYP_EQ",
-    "ALKKOP_EQ"
+    "ALKKOP_EQ",
+    "ALLDLP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALCBIp_EQ",
-      "venue": "PA",
-      "yahoo": "ALCBI.PA",
-      "isin": "FR0014007LW0",
-      "name": "ALCBI",
-      "seconds": 7.047,
-      "outcome": "miss",
-      "at": "2026-12-16T11:21:36.254187+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.533
-      },
-      "quoted_yahoo": "ALCBI.PA",
-      "screen_yahoo": "ALCBI.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.533,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ALCJp_EQ",
       "venue": "PA",
@@ -10561,6 +10536,32 @@
       "home_resolved": false,
       "screen_seconds": 0.777,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ALLDLp_EQ",
+      "venue": "PA",
+      "yahoo": "ALLDL.PA",
+      "isin": "FR0000075442",
+      "name": "ALLDL",
+      "seconds": 46.584,
+      "outcome": "miss",
+      "at": "2026-12-16T15:31:50.082298+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.8,
+        "seconds": 0.683
+      },
+      "quoted_yahoo": "ALLDL.PA",
+      "screen_yahoo": "ALLDL.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.683,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125206,50 +125207,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:21:14.296995+00:00",
       "screen_yahoo": "ALHG.PA"
+    },
+    {
+      "t212_ticker": "ALLDLp_EQ",
+      "yahoo": "ALLDL.PA",
+      "name": "ALLDL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:31:50.082298+00:00",
+      "screen_yahoo": "ALLDL.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALKKOp_EQ",
+    "t212_ticker": "ALLDLp_EQ",
     "venue": "PA",
-    "yahoo": "ALKKO.PA",
-    "isin": "FR0013374667",
-    "name": "ALKKO",
-    "seconds": 42.11,
+    "yahoo": "ALLDL.PA",
+    "isin": "FR0000075442",
+    "name": "ALLDL",
+    "seconds": 46.584,
     "outcome": "miss",
-    "at": "2026-12-16T15:30:53.469189+00:00",
+    "at": "2026-12-16T15:31:50.082298+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.777
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.8,
+      "seconds": 0.683
     },
-    "quoted_yahoo": "ALKKO.PA",
-    "screen_yahoo": "ALKKO.PA",
+    "quoted_yahoo": "ALLDL.PA",
+    "screen_yahoo": "ALLDL.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.777,
-    "signal": "avoid"
+    "screen_seconds": 0.683,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALLDLp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:30:53.469189+00:00",
+  "updated_at": "2026-12-16T15:31:50.082298+00:00",
   "totals": {
-    "screened": 9518,
+    "screened": 9519,
     "signals": {
-      "buy": 2466,
+      "buy": 2467,
       "avoid": 2108,
       "hold": 1848,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9518,
-    "screen_seconds_sum": 137010.5380000007,
-    "screen_seconds_n": 9518,
+    "signals_n": 9519,
+    "screen_seconds_sum": 137011.2210000007,
+    "screen_seconds_n": 9519,
     "outcomes": {
-      "miss": 5695,
+      "miss": 5696,
       "saved": 3823
     }
   },
