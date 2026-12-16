@@ -9101,35 +9101,10 @@
     "DIV_CA_EQ",
     "DLCG_CA_EQ",
     "DML_CA_EQ",
-    "DND_CA_EQ"
+    "DND_CA_EQ",
+    "DNG_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CGY_CA_EQ",
-      "venue": "CA",
-      "yahoo": "CGY.TO",
-      "isin": "CA12989J1084",
-      "name": "CGY",
-      "seconds": 1.085,
-      "outcome": "miss",
-      "at": "2026-12-16T09:20:32.036001+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.866
-      },
-      "quoted_yahoo": "CGY.TO",
-      "screen_yahoo": "CGY.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.866,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CG_CA_EQ",
       "venue": "CA",
@@ -10143,6 +10118,32 @@
       "home_resolved": false,
       "screen_seconds": 0.574,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "DNG_CA_EQ",
+      "venue": "CA",
+      "yahoo": "DNG.TO",
+      "isin": "CA26780B1067",
+      "name": "DNG",
+      "seconds": 1.008,
+      "outcome": "miss",
+      "at": "2026-12-16T09:29:26.300384+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.618
+      },
+      "quoted_yahoo": "DNG.TO",
+      "screen_yahoo": "DNG.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.618,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117467,50 +117468,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:28:51.112063+00:00",
       "screen_yahoo": "DLCG.TO"
+    },
+    {
+      "t212_ticker": "DNG_CA_EQ",
+      "yahoo": "DNG.TO",
+      "name": "DNG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:29:26.300384+00:00",
+      "screen_yahoo": "DNG.TO"
     }
   ],
   "last": {
-    "t212_ticker": "DND_CA_EQ",
+    "t212_ticker": "DNG_CA_EQ",
     "venue": "CA",
-    "yahoo": "DND.TO",
-    "isin": "CA2674881040",
-    "name": "DND",
-    "seconds": 0.793,
+    "yahoo": "DNG.TO",
+    "isin": "CA26780B1067",
+    "name": "DNG",
+    "seconds": 1.008,
     "outcome": "miss",
-    "at": "2026-12-16T09:29:14.450583+00:00",
+    "at": "2026-12-16T09:29:26.300384+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.574
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.618
     },
-    "quoted_yahoo": "DND.TO",
-    "screen_yahoo": "DND.TO",
+    "quoted_yahoo": "DNG.TO",
+    "screen_yahoo": "DNG.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.574,
-    "signal": "avoid"
+    "screen_seconds": 0.618,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DNG_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:29:14.450583+00:00",
+  "updated_at": "2026-12-16T09:29:26.300384+00:00",
   "totals": {
-    "screened": 9100,
+    "screened": 9101,
     "signals": {
-      "buy": 2335,
+      "buy": 2336,
       "avoid": 1951,
       "hold": 1738,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9100,
-    "screen_seconds_sum": 136682.378000001,
-    "screen_seconds_n": 9100,
+    "signals_n": 9101,
+    "screen_seconds_sum": 136682.99600000097,
+    "screen_seconds_n": 9101,
     "outcomes": {
-      "miss": 5277,
+      "miss": 5278,
       "saved": 3823
     }
   },
