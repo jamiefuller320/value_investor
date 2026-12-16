@@ -9074,35 +9074,10 @@
     "CNE_CA_EQ",
     "CNL_CA_EQ",
     "COPR_CA_EQ",
-    "CORS_CA_EQ"
+    "CORS_CA_EQ",
+    "CPH_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BLDP_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BLDP.TO",
-      "isin": "CA0585861085",
-      "name": "BLDP",
-      "seconds": 0.803,
-      "outcome": "miss",
-      "at": "2026-12-16T09:14:48.670063+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.586
-      },
-      "quoted_yahoo": "BLDP.TO",
-      "screen_yahoo": "BLDP.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.586,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BNE_CA_EQ",
       "venue": "CA",
@@ -10116,6 +10091,32 @@
       "home_resolved": false,
       "screen_seconds": 0.48,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CPH_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CPH.TO",
+      "isin": "CA17253X1050",
+      "name": "CPH",
+      "seconds": 0.784,
+      "outcome": "miss",
+      "at": "2026-12-16T09:23:32.699316+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.564
+      },
+      "quoted_yahoo": "CPH.TO",
+      "screen_yahoo": "CPH.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.564,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117323,50 +117324,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:22:03.551739+00:00",
       "screen_yahoo": "CJ.TO"
+    },
+    {
+      "t212_ticker": "CPH_CA_EQ",
+      "yahoo": "CPH.TO",
+      "name": "CPH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:23:32.699316+00:00",
+      "screen_yahoo": "CPH.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CORS_CA_EQ",
+    "t212_ticker": "CPH_CA_EQ",
     "venue": "CA",
-    "yahoo": "CORS.TO",
-    "isin": "CA22087X1078",
-    "name": "CORS",
-    "seconds": 0.699,
+    "yahoo": "CPH.TO",
+    "isin": "CA17253X1050",
+    "name": "CPH",
+    "seconds": 0.784,
     "outcome": "miss",
-    "at": "2026-12-16T09:23:20.887973+00:00",
+    "at": "2026-12-16T09:23:32.699316+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.75,
-      "seconds": 0.48
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.564
     },
-    "quoted_yahoo": "CORS.TO",
-    "screen_yahoo": "CORS.TO",
+    "quoted_yahoo": "CPH.TO",
+    "screen_yahoo": "CPH.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.48,
-    "signal": "hold"
+    "screen_seconds": 0.564,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CPH_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:23:20.887973+00:00",
+  "updated_at": "2026-12-16T09:23:32.699316+00:00",
   "totals": {
-    "screened": 9073,
+    "screened": 9074,
     "signals": {
-      "buy": 2322,
+      "buy": 2323,
       "avoid": 1943,
       "hold": 1732,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9073,
-    "screen_seconds_sum": 136666.08800000095,
-    "screen_seconds_n": 9073,
+    "signals_n": 9074,
+    "screen_seconds_sum": 136666.65200000096,
+    "screen_seconds_n": 9074,
     "outcomes": {
-      "miss": 5250,
+      "miss": 5251,
       "saved": 3823
     }
   },
