@@ -9379,35 +9379,10 @@
     "S_CA_EQ",
     "TALA_CA_EQ",
     "TAL_CA_EQ",
-    "TA_CA_EQ"
+    "TA_CA_EQ",
+    "TBL_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "RM.TO",
-      "isin": "CA7800171091",
-      "name": "RM",
-      "seconds": 0.799,
-      "outcome": "miss",
-      "at": "2026-12-16T10:35:17.903901+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.582
-      },
-      "quoted_yahoo": "RM.TO",
-      "screen_yahoo": "RM.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.582,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "RSI_CA_EQ",
       "venue": "CA",
@@ -10421,6 +10396,32 @@
       "home_resolved": false,
       "screen_seconds": 0.522,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TBL_CA_EQ",
+      "venue": "CA",
+      "yahoo": "TBL.TO",
+      "isin": "CA87402A1084",
+      "name": "TBL",
+      "seconds": 0.877,
+      "outcome": "miss",
+      "at": "2026-12-16T10:45:26.111326+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.656
+      },
+      "quoted_yahoo": "TBL.TO",
+      "screen_yahoo": "TBL.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.656,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118537,50 +118538,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:44:52.601052+00:00",
       "screen_yahoo": "TAL.TO"
+    },
+    {
+      "t212_ticker": "TBL_CA_EQ",
+      "yahoo": "TBL.TO",
+      "name": "TBL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:45:26.111326+00:00",
+      "screen_yahoo": "TBL.TO"
     }
   ],
   "last": {
-    "t212_ticker": "TA_CA_EQ",
+    "t212_ticker": "TBL_CA_EQ",
     "venue": "CA",
-    "yahoo": "TA.TO",
-    "isin": "CA89346D1078",
-    "name": "TA",
-    "seconds": 0.75,
+    "yahoo": "TBL.TO",
+    "isin": "CA87402A1084",
+    "name": "TBL",
+    "seconds": 0.877,
     "outcome": "miss",
-    "at": "2026-12-16T10:45:12.644989+00:00",
+    "at": "2026-12-16T10:45:26.111326+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.522
+      "seconds": 0.656
     },
-    "quoted_yahoo": "TA.TO",
-    "screen_yahoo": "TA.TO",
+    "quoted_yahoo": "TBL.TO",
+    "screen_yahoo": "TBL.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.522,
-    "signal": "hold"
+    "screen_seconds": 0.656,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TBL_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:45:12.644989+00:00",
+  "updated_at": "2026-12-16T10:45:26.111326+00:00",
   "totals": {
-    "screened": 9378,
+    "screened": 9379,
     "signals": {
-      "buy": 2423,
+      "buy": 2424,
       "avoid": 2058,
       "hold": 1808,
       "insufficient_data": 3047,
       "strong_buy": 42
     },
-    "signals_n": 9378,
-    "screen_seconds_sum": 136900.0210000008,
-    "screen_seconds_n": 9378,
+    "signals_n": 9379,
+    "screen_seconds_sum": 136900.67700000078,
+    "screen_seconds_n": 9379,
     "outcomes": {
-      "miss": 5555,
+      "miss": 5556,
       "saved": 3823
     }
   },
