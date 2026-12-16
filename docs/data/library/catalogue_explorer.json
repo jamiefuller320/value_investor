@@ -9187,35 +9187,10 @@
     "GTE_CA_EQ",
     "GTWO_CA_EQ",
     "GUD_CA_EQ",
-    "GURU_CA_EQ"
+    "GURU_CA_EQ",
+    "GWO_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FOM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "FOM.TO",
-      "isin": "CA3449112018",
-      "name": "FOM",
-      "seconds": 3.729,
-      "outcome": "miss",
-      "at": "2026-12-16T09:39:29.160295+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.506
-      },
-      "quoted_yahoo": "FOM.TO",
-      "screen_yahoo": "FOM.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.506,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "FOOD_CA_EQ",
       "venue": "CA",
@@ -10229,6 +10204,32 @@
       "home_resolved": false,
       "screen_seconds": 0.784,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "GWO_CA_EQ",
+      "venue": "CA",
+      "yahoo": "GWO.TO",
+      "isin": "CA39138C1068",
+      "name": "GWO",
+      "seconds": 0.947,
+      "outcome": "miss",
+      "at": "2026-12-16T09:56:33.938669+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.727
+      },
+      "quoted_yahoo": "GWO.TO",
+      "screen_yahoo": "GWO.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.727,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117733,50 +117734,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:37:37.915231+00:00",
       "screen_yahoo": "FC.TO"
+    },
+    {
+      "t212_ticker": "GWO_CA_EQ",
+      "yahoo": "GWO.TO",
+      "name": "GWO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:56:33.938669+00:00",
+      "screen_yahoo": "GWO.TO"
     }
   ],
   "last": {
-    "t212_ticker": "GURU_CA_EQ",
+    "t212_ticker": "GWO_CA_EQ",
     "venue": "CA",
-    "yahoo": "GURU.TO",
-    "isin": "CA36260M1005",
-    "name": "GURU",
-    "seconds": 1.008,
+    "yahoo": "GWO.TO",
+    "isin": "CA39138C1068",
+    "name": "GWO",
+    "seconds": 0.947,
     "outcome": "miss",
-    "at": "2026-12-16T09:56:14.891284+00:00",
+    "at": "2026-12-16T09:56:33.938669+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.95,
-      "seconds": 0.784
+      "seconds": 0.727
     },
-    "quoted_yahoo": "GURU.TO",
-    "screen_yahoo": "GURU.TO",
+    "quoted_yahoo": "GWO.TO",
+    "screen_yahoo": "GWO.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.784,
-    "signal": "avoid"
+    "screen_seconds": 0.727,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GWO_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:56:14.891284+00:00",
+  "updated_at": "2026-12-16T09:56:33.938669+00:00",
   "totals": {
-    "screened": 9186,
+    "screened": 9187,
     "signals": {
-      "buy": 2355,
+      "buy": 2356,
       "avoid": 1999,
       "hold": 1752,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9186,
-    "screen_seconds_sum": 136754.7930000009,
-    "screen_seconds_n": 9186,
+    "signals_n": 9187,
+    "screen_seconds_sum": 136755.52000000092,
+    "screen_seconds_n": 9187,
     "outcomes": {
-      "miss": 5363,
+      "miss": 5364,
       "saved": 3823
     }
   },
