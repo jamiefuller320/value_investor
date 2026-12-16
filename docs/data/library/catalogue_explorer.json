@@ -9273,35 +9273,10 @@
     "MTL_CA_EQ",
     "MTY_CA_EQ",
     "MUX_CA_EQ",
-    "MXG_CA_EQ"
+    "MXG_CA_EQ",
+    "MX_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LGO_CA_EQ",
-      "venue": "CA",
-      "yahoo": "LGO.TO",
-      "isin": "CA5170971017",
-      "name": "LGO",
-      "seconds": 0.917,
-      "outcome": "miss",
-      "at": "2026-12-16T10:08:17.074244+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.698
-      },
-      "quoted_yahoo": "LGO.TO",
-      "screen_yahoo": "LGO.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.698,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "LIF_CA_EQ",
       "venue": "CA",
@@ -10315,6 +10290,32 @@
       "home_resolved": false,
       "screen_seconds": 0.617,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MX_CA_EQ",
+      "venue": "CA",
+      "yahoo": "MX.TO",
+      "isin": "CA59151K1084",
+      "name": "MX",
+      "seconds": 0.807,
+      "outcome": "miss",
+      "at": "2026-12-16T10:18:22.305881+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.59
+      },
+      "quoted_yahoo": "MX.TO",
+      "screen_yahoo": "MX.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.59,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118098,50 +118099,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:17:35.520422+00:00",
       "screen_yahoo": "MTY.TO"
+    },
+    {
+      "t212_ticker": "MX_CA_EQ",
+      "yahoo": "MX.TO",
+      "name": "MX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:18:22.305881+00:00",
+      "screen_yahoo": "MX.TO"
     }
   ],
   "last": {
-    "t212_ticker": "MXG_CA_EQ",
+    "t212_ticker": "MX_CA_EQ",
     "venue": "CA",
-    "yahoo": "MXG.TO",
-    "isin": "CA57773Y2096",
-    "name": "MXG",
-    "seconds": 0.835,
+    "yahoo": "MX.TO",
+    "isin": "CA59151K1084",
+    "name": "MX",
+    "seconds": 0.807,
     "outcome": "miss",
-    "at": "2026-12-16T10:18:03.297773+00:00",
+    "at": "2026-12-16T10:18:22.305881+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.617
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.59
     },
-    "quoted_yahoo": "MXG.TO",
-    "screen_yahoo": "MXG.TO",
+    "quoted_yahoo": "MX.TO",
+    "screen_yahoo": "MX.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.617,
-    "signal": "hold"
+    "screen_seconds": 0.59,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MX_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:18:03.297773+00:00",
+  "updated_at": "2026-12-16T10:18:22.305881+00:00",
   "totals": {
-    "screened": 9272,
+    "screened": 9273,
     "signals": {
-      "buy": 2386,
+      "buy": 2387,
       "avoid": 2025,
       "hold": 1777,
       "insufficient_data": 3042,
       "strong_buy": 42
     },
-    "signals_n": 9272,
-    "screen_seconds_sum": 136820.00300000084,
-    "screen_seconds_n": 9272,
+    "signals_n": 9273,
+    "screen_seconds_sum": 136820.59300000084,
+    "screen_seconds_n": 9273,
     "outcomes": {
-      "miss": 5449,
+      "miss": 5450,
       "saved": 3823
     }
   },
