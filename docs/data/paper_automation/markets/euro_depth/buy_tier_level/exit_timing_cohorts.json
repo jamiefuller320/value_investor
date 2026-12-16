@@ -52,7 +52,7 @@
       "learning_tracks_churn_health.json"
     ]
   },
-  "updated_at": "2026-12-15T08:48:18.605495+00:00",
+  "updated_at": "2026-12-16T08:48:04.028682+00:00",
   "hold_episodes": [
     {
       "episode_id": "buy_tier_level:SHELL.AS:2026-09-10T15:07:56.559544+02:00",
@@ -4048,7 +4048,7 @@
       "ticker": "SAN.PA",
       "name": "Sanofi",
       "started_at": "2026-11-12T08:38:38.742142+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak"
       ],
@@ -4098,9 +4098,9 @@
       "peak_unrealized_pct": 0.1728,
       "trough_unrealized_pct": -0.0134,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-16T09:48:03.386488+01:00",
+      "linked_sell_trade_id": "51027e30-3f0f-46d9-80d6-8adfdbc237a5"
     },
     {
       "episode_id": "buy_tier_level:SGO.PA:2026-11-13T08:35:05.830739+01:00",
@@ -6018,7 +6018,7 @@
       "rotation_id": "buy_tier_level:2026-09-23T09:26:01.355167+02:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-09-23T09:26:01.355167+02:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0019,
       "sells": [
         {
@@ -6075,6 +6075,13 @@
           "avg_sell_return": 0.1603,
           "avg_buy_return": 0.0051,
           "replacement_delta": -0.1552
+        },
+        {
+          "scored_at": "2026-12-16T09:48:03.386488+01:00",
+          "days_after": 84,
+          "avg_sell_return": 0.1149,
+          "avg_buy_return": -0.0347,
+          "replacement_delta": -0.1496
         }
       ],
       "sell_returns_since_rotation": {
@@ -6083,8 +6090,8 @@
       "buy_returns_since_rotation": {
         "MC.PA": -0.0347
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "exit_outperformed",
+      "closed_at": "2026-12-16T09:48:03.386488+01:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-09-29T09:20:15.137500+02:00",
@@ -9190,7 +9197,67 @@
       },
       "verdict": null,
       "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-16T09:48:03.386488+01:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-16T09:48:03.386488+01:00",
+      "status": "open",
+      "trade_cost_pct": 0.0019,
+      "sells": [
+        {
+          "ticker": "SAN.PA",
+          "price": 98.33,
+          "shares": 0.353451,
+          "gross": 34.75,
+          "cost": 0.06,
+          "avg_cost_at_exit": 85.95,
+          "realized_pct": 0.144,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.144
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "MIO.IR",
+          "price": 0.8,
+          "shares": 16.226507,
+          "gross": 12.98,
+          "cost": 0.02
+        },
+        {
+          "ticker": "COR.LS",
+          "price": 6.61,
+          "shares": 3.274626,
+          "gross": 21.65,
+          "cost": 0.04
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "SAN.PA": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "MIO.IR": 0.0,
+        "COR.LS": 0.0
+      },
+      "verdict": null,
+      "closed_at": null
     }
   ],
-  "hypothesis_outcome_link_updated_at": "2026-12-15T09:48:17.968733+01:00"
+  "hypothesis_outcome_link_updated_at": "2026-12-16T09:48:03.386488+01:00"
 }
