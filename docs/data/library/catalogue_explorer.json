@@ -9190,35 +9190,10 @@
     "GURU_CA_EQ",
     "GWO_CA_EQ",
     "HAI_CA_EQ",
-    "HBM_CA_EQ"
+    "HBM_CA_EQ",
+    "HFPCU_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FRU_CA_EQ",
-      "venue": "CA",
-      "yahoo": "FRU.TO",
-      "isin": "CA3565001086",
-      "name": "FRU",
-      "seconds": 1.211,
-      "outcome": "miss",
-      "at": "2026-12-16T09:40:03.652044+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.842
-      },
-      "quoted_yahoo": "FRU.TO",
-      "screen_yahoo": "FRU.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.842,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "FR_CA_EQ",
       "venue": "CA",
@@ -10232,6 +10207,32 @@
       "home_resolved": false,
       "screen_seconds": 0.538,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "HFPCU_CA_EQ",
+      "venue": "CA",
+      "yahoo": "HFPC-U.TO",
+      "isin": "CA42328X1042",
+      "name": "HFPC.U",
+      "seconds": 0.763,
+      "outcome": "miss",
+      "at": "2026-12-16T09:57:14.424715+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.545
+      },
+      "quoted_yahoo": "HFPC-U.TO",
+      "screen_yahoo": "HFPC-U.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.545,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117745,50 +117746,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:56:33.938669+00:00",
       "screen_yahoo": "GWO.TO"
+    },
+    {
+      "t212_ticker": "HFPCU_CA_EQ",
+      "yahoo": "HFPC-U.TO",
+      "name": "HFPC.U",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:57:14.424715+00:00",
+      "screen_yahoo": "HFPC-U.TO"
     }
   ],
   "last": {
-    "t212_ticker": "HBM_CA_EQ",
+    "t212_ticker": "HFPCU_CA_EQ",
     "venue": "CA",
-    "yahoo": "HBM.TO",
-    "isin": "CA4436281022",
-    "name": "HBM",
+    "yahoo": "HFPC-U.TO",
+    "isin": "CA42328X1042",
+    "name": "HFPC.U",
     "seconds": 0.763,
     "outcome": "miss",
-    "at": "2026-12-16T09:57:00.116567+00:00",
+    "at": "2026-12-16T09:57:14.424715+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.538
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.545
     },
-    "quoted_yahoo": "HBM.TO",
-    "screen_yahoo": "HBM.TO",
+    "quoted_yahoo": "HFPC-U.TO",
+    "screen_yahoo": "HFPC-U.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.538,
-    "signal": "hold"
+    "screen_seconds": 0.545,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "HFPCU_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:57:00.116567+00:00",
+  "updated_at": "2026-12-16T09:57:14.424715+00:00",
   "totals": {
-    "screened": 9189,
+    "screened": 9190,
     "signals": {
-      "buy": 2356,
+      "buy": 2357,
       "avoid": 1999,
       "hold": 1754,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9189,
-    "screen_seconds_sum": 136756.6270000009,
-    "screen_seconds_n": 9189,
+    "signals_n": 9190,
+    "screen_seconds_sum": 136757.17200000092,
+    "screen_seconds_n": 9190,
     "outcomes": {
-      "miss": 5366,
+      "miss": 5367,
       "saved": 3823
     }
   },
