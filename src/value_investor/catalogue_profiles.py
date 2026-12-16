@@ -65,10 +65,17 @@ def load_refresh_policy(path: Path = DEFAULT_REFRESH_POLICY) -> dict[str, int]:
     }
 
 
-def load_home_yahoo_by_t212(library_root: Path | None = None) -> dict[str, str]:
-    """Resolved home Yahoo symbols, keyed by Trading 212 ticker.
+def _listing_token(value: Any) -> str:
+    return str(value or "").strip()
 
-    An absent or unreadable store means no home listing has been resolved yet.
+
+def load_resolved_home_rows(library_root: Path | None = None) -> dict[str, dict[str, str]]:
+    """Resolved home-listing rows, keyed by the stored token and its upper form.
+
+    The home-listing worker stores ``t212_ticker.strip().upper()``. A row is
+    kept only when ``resolved`` is true. ``library_market`` is the held
+    library market of that home listing, when the worker recorded one.
+    An absent or unreadable store means nothing has been resolved yet.
     """
     root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
     path = root / HOME_LISTINGS_NAME
@@ -81,22 +88,69 @@ def load_home_yahoo_by_t212(library_root: Path | None = None) -> dict[str, str]:
     rows = payload.get("rows") if isinstance(payload, dict) else None
     if not isinstance(rows, dict):
         return {}
-    out: dict[str, str] = {}
+    out: dict[str, dict[str, str]] = {}
     for key, row in rows.items():
         if not isinstance(row, dict) or not row.get("resolved"):
             continue
+        entry: dict[str, str] = {}
         yahoo = str(row.get("home_yahoo") or "").strip()
+        market = str(row.get("library_market") or "").strip()
         if yahoo:
-            out[str(key)] = yahoo
+            entry["home_yahoo"] = yahoo
+        if market:
+            entry["library_market"] = market
+        token = _listing_token(key)
+        if not token or not entry:
+            continue
+        out[token] = entry
+        upper = token.upper()
+        if upper != token:
+            out[upper] = entry
     return out
+
+
+def load_home_yahoo_by_t212(library_root: Path | None = None) -> dict[str, str]:
+    """Resolved home Yahoo symbols, keyed by Trading 212 ticker.
+
+    An absent or unreadable store means no home listing has been resolved yet.
+    """
+    return {
+        key: row["home_yahoo"]
+        for key, row in load_resolved_home_rows(library_root).items()
+        if row.get("home_yahoo")
+    }
 
 
 def quote_yahoo(identity: dict[str, Any], home_by_t212: dict[str, str]) -> str:
     """Home Yahoo symbol when one is resolved, otherwise the quoted line."""
-    home = home_by_t212.get(str(identity.get("t212_ticker") or ""))
+    ticker = _listing_token(identity.get("t212_ticker"))
+    home = home_by_t212.get(ticker) or home_by_t212.get(ticker.upper())
     if home:
         return home
     return str(identity.get("yahoo") or identity.get("ticker") or "").strip()
+
+
+def apply_home_listing(identity: dict[str, Any], rows: dict[str, dict[str, str]]) -> None:
+    """Use a resolved home listing for the quote and, when useful, the sector market.
+
+    ``library_market`` replaces the ISIN-country market only when that market
+    is one the sector gate already scores. An unknown market is left alone.
+    """
+    ticker = _listing_token(identity.get("t212_ticker"))
+    row = rows.get(ticker) or rows.get(ticker.upper()) or {}
+    yahoo = str(row.get("home_yahoo") or "").strip()
+    if yahoo:
+        identity["quote_yahoo"] = yahoo
+    market = str(row.get("library_market") or "").strip()
+    if not market:
+        return
+    from value_investor.sector_headwind_gate import REGION_BY_MARKET
+
+    region = REGION_BY_MARKET.get(market)
+    if region is None:
+        return
+    identity["home_market"] = market
+    identity["home_region"] = region
 
 
 def catalogue_identities(library_root: Path) -> list[dict[str, Any]]:
@@ -108,7 +162,7 @@ def catalogue_identities(library_root: Path) -> list[dict[str, Any]]:
     """
     root = Path(library_root)
     state = load_catalogue_state(root)
-    home = load_home_yahoo_by_t212(root)
+    home_rows = load_resolved_home_rows(root)
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
     for handoff in iter_catalogue_buy_tier(state, library_root=root):
@@ -117,7 +171,9 @@ def catalogue_identities(library_root: Path) -> list[dict[str, Any]]:
         if not ticker or ticker in seen:
             continue
         seen.add(ticker)
-        identity["quote_yahoo"] = quote_yahoo(identity, home)
+        apply_home_listing(identity, home_rows)
+        if not identity.get("quote_yahoo"):
+            identity["quote_yahoo"] = quote_yahoo(identity, {})
         out.append(identity)
     return out
 

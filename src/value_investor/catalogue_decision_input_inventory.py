@@ -72,12 +72,19 @@ def build_catalogue_rows(
     root = Path(library_root)
     state = load_catalogue_state(root)
     research_root = catalogue_research_root(root)
-    from value_investor.catalogue_profiles import apply_sector_labels, load_sector_labels
+    from value_investor.catalogue_profiles import (
+        apply_home_listing,
+        apply_sector_labels,
+        load_resolved_home_rows,
+        load_sector_labels,
+    )
 
     sector_labels = load_sector_labels()
+    home_rows = load_resolved_home_rows(root)
     rows: list[dict[str, Any]] = []
     for handoff in iter_catalogue_buy_tier(state, library_root=root):
         identity = describe_handoff(handoff, library_root=root)
+        apply_home_listing(identity, home_rows)
         ticker = str(identity["ticker"] or "")
         if not ticker:
             continue

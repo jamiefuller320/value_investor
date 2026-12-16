@@ -11,6 +11,8 @@ from value_investor.catalogue_decision_input_inventory import (
     run_catalogue_decision_input_inventory,
 )
 from value_investor.catalogue_profiles import (
+    apply_home_listing,
+    load_resolved_home_rows,
     plan_catalogue_charts,
     quote_yahoo,
     refresh_catalogue_sector_labels,
@@ -657,6 +659,94 @@ def test_home_listing_yahoo_is_preferred_when_the_store_has_one() -> None:
     identity = {"t212_ticker": "AMCl_EQ", "yahoo": "AMC.L", "ticker": "AMC.L"}
     assert quote_yahoo(identity, {}) == "AMC.L"
     assert quote_yahoo(identity, {"AMCl_EQ": "AMCL.L"}) == "AMCL.L"
+    assert quote_yahoo(identity, {"AMCL_EQ": "AMCL.L"}) == "AMCL.L"
+
+
+def test_upper_home_listing_sets_quote_and_known_market(tmp_path: Path) -> None:
+    root = tmp_path / "library"
+    root.mkdir()
+    (root / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "rows": {
+                    "PINSU_EQ": {
+                        "resolved": True,
+                        "home_yahoo": "PINS.HOME",
+                        "library_market": "sp500",
+                    },
+                    "NOPES_EQ": {
+                        "resolved": True,
+                        "home_yahoo": "NOPE.X",
+                        "library_market": "not_a_market",
+                    },
+                    "SKIP_EQ": {
+                        "resolved": False,
+                        "home_yahoo": "SKIP",
+                        "library_market": "dax",
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    rows = load_resolved_home_rows(root)
+    pins = {
+        "t212_ticker": "PINSu_EQ",
+        "yahoo": "PINS",
+        "home_market": "dax",
+        "home_region": "europe",
+    }
+    apply_home_listing(pins, rows)
+    assert pins["quote_yahoo"] == "PINS.HOME"
+    assert pins["home_market"] == "sp500"
+    assert pins["home_region"] == "north_america"
+    nope = {"t212_ticker": "NOPEs_EQ", "home_market": "dax", "home_region": "europe"}
+    apply_home_listing(nope, rows)
+    assert nope["quote_yahoo"] == "NOPE.X"
+    assert nope["home_market"] == "dax"
+    assert nope["home_region"] == "europe"
+    skip = {"t212_ticker": "SKIP_EQ", "home_market": "dax", "home_region": "europe"}
+    apply_home_listing(skip, rows)
+    assert "quote_yahoo" not in skip
+    assert skip["home_market"] == "dax"
+
+
+def test_sector_score_uses_resolved_library_market(tmp_path: Path) -> None:
+    root = tmp_path / "library"
+    sources = _plant(root, "PINS")
+    _write_snapshot(sources)
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    (data / "latest.json").write_text(json.dumps({"reports": []}), encoding="utf-8")
+    handoff = _handoff("PINS", country="DE")
+    handoff["t212_ticker"] = "PINSu_EQ"
+    (root / "catalogue_explorer.json").write_text(
+        json.dumps(_state([handoff])),
+        encoding="utf-8",
+    )
+    (root / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "rows": {
+                    "PINSU_EQ": {
+                        "resolved": True,
+                        "home_yahoo": "PINS",
+                        "library_market": "sp500",
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    payload = refresh_sector_headwind_gate(
+        latest_path=data / "latest.json",
+        library_root=root,
+        market_status_path=data / "missing_status.json",
+        store_path=data / "sector_headwind_gate.json",
+        as_of=AS_OF,
+    )
+    assert payload["catalogue_names"]["PINS"]["home_market"] == "sp500"
+    assert payload["catalogue_names"]["PINS"]["region"] == "north_america"
 
 
 def test_sector_label_cache_keeps_a_failure_as_missing(tmp_path: Path) -> None:

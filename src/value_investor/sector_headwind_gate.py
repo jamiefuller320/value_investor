@@ -1565,7 +1565,12 @@ def refresh_sector_headwind_gate(
 
     catalogue_names: dict[str, dict[str, Any]] = {}
     try:
-        from value_investor.catalogue_profiles import apply_sector_labels, load_sector_labels
+        from value_investor.catalogue_profiles import (
+            apply_home_listing,
+            apply_sector_labels,
+            load_resolved_home_rows,
+            load_sector_labels,
+        )
         from value_investor.catalogue_universe import (
             describe_handoff,
             iter_catalogue_buy_tier,
@@ -1573,10 +1578,12 @@ def refresh_sector_headwind_gate(
         )
 
         catalogue_state = load_catalogue_state(Path(library_root))
-        catalogue_members = [
-            describe_handoff(row, library_root=Path(library_root))
-            for row in iter_catalogue_buy_tier(catalogue_state, library_root=Path(library_root))
-        ]
+        home_rows = load_resolved_home_rows(Path(library_root))
+        catalogue_members = []
+        for row in iter_catalogue_buy_tier(catalogue_state, library_root=Path(library_root)):
+            identity = describe_handoff(row, library_root=Path(library_root))
+            apply_home_listing(identity, home_rows)
+            catalogue_members.append(identity)
         apply_sector_labels(catalogue_members, load_sector_labels())
         catalogue_names = score_catalogue_sectors(catalogue_members, sectors)
     except (OSError, ValueError, TypeError):
