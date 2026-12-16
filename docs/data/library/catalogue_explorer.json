@@ -9561,35 +9561,10 @@
     "ALTMEP_EQ",
     "ALTOOP_EQ",
     "ALTPCP_EQ",
-    "ALTTUP_EQ"
+    "ALTTUP_EQ",
+    "ALTUVP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALLHBp_EQ",
-      "venue": "PA",
-      "yahoo": "ALLHB.PA",
-      "isin": "FR0007080254",
-      "name": "ALLHB",
-      "seconds": 53.516,
-      "outcome": "miss",
-      "at": "2026-12-16T15:33:09.744550+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.736
-      },
-      "quoted_yahoo": "ALLHB.PA",
-      "screen_yahoo": "ALLHB.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.736,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ALLIXp_EQ",
       "venue": "PA",
@@ -10603,6 +10578,32 @@
       "home_resolved": false,
       "screen_seconds": 4.333,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ALTUVp_EQ",
+      "venue": "PA",
+      "yahoo": "ALTUV.PA",
+      "isin": "FR0013345493",
+      "name": "ALTUV",
+      "seconds": 43.01,
+      "outcome": "miss",
+      "at": "2026-12-16T16:08:04.070794+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.688
+      },
+      "quoted_yahoo": "ALTUV.PA",
+      "screen_yahoo": "ALTUV.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.688,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125380,50 +125381,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:06:38.506708+00:00",
       "screen_yahoo": "ALTPC.PA"
+    },
+    {
+      "t212_ticker": "ALTUVp_EQ",
+      "yahoo": "ALTUV.PA",
+      "name": "ALTUV",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:08:04.070794+00:00",
+      "screen_yahoo": "ALTUV.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALTTUp_EQ",
+    "t212_ticker": "ALTUVp_EQ",
     "venue": "PA",
-    "yahoo": "ALTTU.PA",
-    "isin": "IT0005507857",
-    "name": "ALTTU",
-    "seconds": 20.368,
+    "yahoo": "ALTUV.PA",
+    "isin": "FR0013345493",
+    "name": "ALTUV",
+    "seconds": 43.01,
     "outcome": "miss",
-    "at": "2026-12-16T16:07:08.904786+00:00",
+    "at": "2026-12-16T16:08:04.070794+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.333
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.688
     },
-    "quoted_yahoo": "ALTTU.PA",
-    "screen_yahoo": "ALTTU.PA",
+    "quoted_yahoo": "ALTUV.PA",
+    "screen_yahoo": "ALTUV.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.333,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.688,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALTUVp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:07:08.904786+00:00",
+  "updated_at": "2026-12-16T16:08:04.070794+00:00",
   "totals": {
-    "screened": 9560,
+    "screened": 9561,
     "signals": {
-      "buy": 2480,
+      "buy": 2481,
       "avoid": 2117,
       "hold": 1864,
       "insufficient_data": 3057,
       "strong_buy": 42
     },
-    "signals_n": 9560,
-    "screen_seconds_sum": 137056.70700000066,
-    "screen_seconds_n": 9560,
+    "signals_n": 9561,
+    "screen_seconds_sum": 137057.39500000066,
+    "screen_seconds_n": 9561,
     "outcomes": {
-      "miss": 5737,
+      "miss": 5738,
       "saved": 3823
     }
   },
