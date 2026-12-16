@@ -9364,35 +9364,10 @@
     "SOBO_CA_EQ",
     "SOIL_CA_EQ",
     "SPB_CA_EQ",
-    "SSL_CA_EQ"
+    "SSL_CA_EQ",
+    "SSRM_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PXT_CA_EQ",
-      "venue": "CA",
-      "yahoo": "PXT.TO",
-      "isin": "CA69946Q1046",
-      "name": "PXT",
-      "seconds": 0.923,
-      "outcome": "miss",
-      "at": "2026-12-16T10:31:31.411329+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.698
-      },
-      "quoted_yahoo": "PXT.TO",
-      "screen_yahoo": "PXT.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.698,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "PYR_CA_EQ",
       "venue": "CA",
@@ -10406,6 +10381,32 @@
       "home_resolved": false,
       "screen_seconds": 3.541,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "SSRM_CA_EQ",
+      "venue": "CA",
+      "yahoo": "SSRM.TO",
+      "isin": "CA7847301032",
+      "name": "SSRM",
+      "seconds": 0.873,
+      "outcome": "miss",
+      "at": "2026-12-16T10:41:41.153330+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.653
+      },
+      "quoted_yahoo": "SSRM.TO",
+      "screen_yahoo": "SSRM.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.653,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118477,50 +118478,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:41:04.654598+00:00",
       "screen_yahoo": "SPB.TO"
+    },
+    {
+      "t212_ticker": "SSRM_CA_EQ",
+      "yahoo": "SSRM.TO",
+      "name": "SSRM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:41:41.153330+00:00",
+      "screen_yahoo": "SSRM.TO"
     }
   ],
   "last": {
-    "t212_ticker": "SSL_CA_EQ",
+    "t212_ticker": "SSRM_CA_EQ",
     "venue": "CA",
-    "yahoo": "SSL.TO",
-    "isin": "CA80013R2063",
-    "name": "SSL",
-    "seconds": 3.763,
+    "yahoo": "SSRM.TO",
+    "isin": "CA7847301032",
+    "name": "SSRM",
+    "seconds": 0.873,
     "outcome": "miss",
-    "at": "2026-12-16T10:41:22.110141+00:00",
+    "at": "2026-12-16T10:41:41.153330+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.541
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.653
     },
-    "quoted_yahoo": "SSL.TO",
-    "screen_yahoo": "SSL.TO",
+    "quoted_yahoo": "SSRM.TO",
+    "screen_yahoo": "SSRM.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.541,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.653,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SSRM_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:41:22.110141+00:00",
+  "updated_at": "2026-12-16T10:41:41.153330+00:00",
   "totals": {
-    "screened": 9363,
+    "screened": 9364,
     "signals": {
-      "buy": 2418,
+      "buy": 2419,
       "avoid": 2053,
       "hold": 1804,
       "insufficient_data": 3046,
       "strong_buy": 42
     },
-    "signals_n": 9363,
-    "screen_seconds_sum": 136888.02700000082,
-    "screen_seconds_n": 9363,
+    "signals_n": 9364,
+    "screen_seconds_sum": 136888.6800000008,
+    "screen_seconds_n": 9364,
     "outcomes": {
-      "miss": 5540,
+      "miss": 5541,
       "saved": 3823
     }
   },
