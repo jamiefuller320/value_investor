@@ -9809,35 +9809,10 @@
     "APPSE_EQ",
     "ARME_EQ",
     "ART1E_EQ",
-    "ATRYE_EQ"
+    "ATRYE_EQ",
+    "ATSIE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TLGOp_EQ",
-      "venue": "PA",
-      "yahoo": "TLGO.PA",
-      "isin": "ES0105065009",
-      "name": "TLGO",
-      "seconds": 30.688,
-      "outcome": "miss",
-      "at": "2026-12-16T20:48:31.399680+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.837
-      },
-      "quoted_yahoo": "TLGO.PA",
-      "screen_yahoo": "TLGO.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.837,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "TNGp_EQ",
       "venue": "PA",
@@ -10851,6 +10826,32 @@
       "home_resolved": false,
       "screen_seconds": 1.239,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ATSIe_EQ",
+      "venue": "MC",
+      "yahoo": "ATSI.MC",
+      "isin": "ES0105691002",
+      "name": "ATSI",
+      "seconds": 10.221,
+      "outcome": "miss",
+      "at": "2026-12-16T23:38:36.943178+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.041
+      },
+      "quoted_yahoo": "ATSI.MC",
+      "screen_yahoo": "ATSI.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.041,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131336,50 +131337,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T23:37:51.684981+00:00",
       "screen_yahoo": "ART.MC"
+    },
+    {
+      "t212_ticker": "ATSIe_EQ",
+      "yahoo": "ATSI.MC",
+      "name": "ATSI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T23:38:36.943178+00:00",
+      "screen_yahoo": "ATSI.MC"
     }
   ],
   "last": {
-    "t212_ticker": "ATRYe_EQ",
+    "t212_ticker": "ATSIe_EQ",
     "venue": "MC",
-    "yahoo": "ATRY.MC",
-    "isin": "ES0105148003",
-    "name": "ATRY",
-    "seconds": 15.953,
+    "yahoo": "ATSI.MC",
+    "isin": "ES0105691002",
+    "name": "ATSI",
+    "seconds": 10.221,
     "outcome": "miss",
-    "at": "2026-12-16T23:38:17.244422+00:00",
+    "at": "2026-12-16T23:38:36.943178+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.239
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.041
     },
-    "quoted_yahoo": "ATRY.MC",
-    "screen_yahoo": "ATRY.MC",
+    "quoted_yahoo": "ATSI.MC",
+    "screen_yahoo": "ATSI.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.239,
-    "signal": "avoid"
+    "screen_seconds": 1.041,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ATSIe_EQ"
+    }
   },
-  "updated_at": "2026-12-16T23:38:17.244422+00:00",
+  "updated_at": "2026-12-16T23:38:36.943178+00:00",
   "totals": {
-    "screened": 9808,
+    "screened": 9809,
     "signals": {
-      "buy": 2589,
+      "buy": 2590,
       "avoid": 2179,
       "hold": 1926,
       "insufficient_data": 3072,
       "strong_buy": 42
     },
-    "signals_n": 9808,
-    "screen_seconds_sum": 137316.77400000076,
-    "screen_seconds_n": 9808,
+    "signals_n": 9809,
+    "screen_seconds_sum": 137317.81500000076,
+    "screen_seconds_n": 9809,
     "outcomes": {
-      "miss": 5976,
+      "miss": 5977,
       "saved": 3832
     }
   },
