@@ -71,6 +71,7 @@ REGION_BY_MARKET: dict[str, str] = {
 
 FINDING_TITLE = "Sector headwind gate refreshed (observe)"
 COVERAGE_GAP_TITLE = "Sector headwind gate coverage gap"
+PRICE_CHART_COVERAGE_GAP_TITLE = "Sector headwind gate price chart coverage gap"
 FALLBACK_FINDING_TITLE = "Sector headwind gate fallback reliance (observe)"
 STORE_FAILED_TITLE = "Sector headwind gate refresh failed"
 
@@ -683,6 +684,61 @@ def _earnings_input_census(members: list[dict[str, Any]]) -> dict[str, Any]:
             1 for row in members if _finite_float(row.get("earnings_growth")) is not None
         ),
         "earnings_growth_used": False,
+    }
+
+
+def own_market_sectors_insufficient_on_price_only(
+    sectors: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Own-market sector rows that are ``insufficient_data`` only for chart inputs."""
+    rows: list[dict[str, Any]] = []
+    for key, sector_row in sectors.items():
+        if not isinstance(sector_row, dict):
+            continue
+        if sector_row.get("scope") == "regional" or str(key).startswith("region:"):
+            continue
+        if sector_row.get("verdict") != "insufficient_data":
+            continue
+        why = _insufficient_reasons(sector_row)
+        if not why or "too few members" in why or "earnings breadth" in why:
+            continue
+        if "chart coverage" not in why and "chart history" not in why:
+            continue
+        metrics = sector_row.get("metrics") if isinstance(sector_row.get("metrics"), dict) else {}
+        members = sector_row.get("members") if isinstance(sector_row.get("members"), list) else []
+        rows.append(
+            {
+                "sector_key": str(key),
+                "market": str(sector_row.get("market") or FTSE_MARKET),
+                "sector": str(sector_row.get("sector") or key),
+                "member_count": int(metrics.get("member_count") or len(members)),
+                "price_member_count": int(metrics.get("price_member_count") or 0),
+                "sector_return_126d_member_count": int(
+                    metrics.get("sector_return_126d_member_count") or 0
+                ),
+                "buy_tier_members": list(sector_row.get("buy_tier_members") or []),
+                "reasons": why,
+            }
+        )
+    rows.sort(key=lambda row: (str(row["market"]), str(row["sector"])))
+    return rows
+
+
+def summarize_price_chart_coverage_gaps(payload: dict[str, Any]) -> dict[str, Any]:
+    """Counts for ops-monitor price-coverage gaps on the gate store."""
+    sectors = payload.get("sectors") if isinstance(payload.get("sectors"), dict) else {}
+    gaps = own_market_sectors_insufficient_on_price_only(sectors)
+    buy_tier_blocked = sum(len(row.get("buy_tier_members") or []) for row in gaps)
+    missing_charts = 0
+    for row in gaps:
+        member_count = int(row.get("member_count") or 0)
+        price_member_count = int(row.get("price_member_count") or 0)
+        missing_charts += max(member_count - price_member_count, 0)
+    return {
+        "sector_rows": len(gaps),
+        "buy_tier_names": buy_tier_blocked,
+        "missing_member_charts": missing_charts,
+        "sectors": gaps,
     }
 
 
@@ -1567,6 +1623,34 @@ def ops_findings_from_sector_headwind_gate(payload: dict[str, Any]) -> list[dict
         and row.get("buy_tier_members")
         and str(row.get("market") or FTSE_MARKET) == FTSE_MARKET
     )
+    price_gaps = summarize_price_chart_coverage_gaps(payload)
+    if price_gaps["sector_rows"]:
+        sample = price_gaps["sectors"][:8]
+        named = ", ".join(
+            f"{row['market']}:{row['sector']} "
+            f"({row['price_member_count']}/{row['member_count']} charts)"
+            for row in sample
+        )
+        extra = max(0, price_gaps["sector_rows"] - len(sample))
+        if extra:
+            named += f", and {extra} more"
+        findings.append(
+            {
+                "severity": "warn",
+                "category": "research",
+                "title": PRICE_CHART_COVERAGE_GAP_TITLE,
+                "summary": (
+                    f"{price_gaps['sector_rows']} own-market sector rows lack 60% price "
+                    f"coverage or 126d trend history "
+                    f"({price_gaps['missing_member_charts']} member charts missing or too "
+                    f"short; {price_gaps['buy_tier_names']} buy-tier names blocked): "
+                    f"{named}. "
+                    "Data lane: weekday ``ftse-strategy-book-prices`` refills sector-pool "
+                    "charts incrementally; no gate threshold or book edits."
+                ),
+                "auto_fixable": False,
+            }
+        )
     mostly = _mostly_insufficient_library_markets(sectors)
     if gaps or mostly:
         parts: list[str] = []

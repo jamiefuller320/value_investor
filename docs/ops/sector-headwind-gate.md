@@ -313,6 +313,15 @@ per-name verdicts. It emits:
   buy-tier name is `insufficient_data`, and when a library market's buy-tier
   sectors are mostly `insufficient_data`. The finding names the FTSE sector
   and the library markets. It does not list every library sector.
+- **Sector headwind gate price chart coverage gap** when an own-market sector
+  row is `insufficient_data` only because price breadth or the 126d trend
+  lacks 60% member coverage (missing or too-short `docs/data/charts/{TICKER}.json`
+  files), with sector row counts and buy-tier names blocked. Chart refill is
+  the weekday ``ftse-strategy-book-prices`` job: buy-tier closes first, then an
+  incremental sector-pool pass over the same membership files this gate scores
+  (FTSE ``latest.json`` reports and each graduated ``latest_signals.csv``).
+  State: ``docs/data/sector_gate_chart_refill.json``. No gate thresholds or
+  book edits from the finding.
 - **Sector headwind gate refresh failed** if committed inputs cannot be read.
 - **Sector headwind gate fallback reliance (observe)** with buy-tier counts
   by `sector_basis` (own-market vs regional) and by `earnings_fallback_used`,

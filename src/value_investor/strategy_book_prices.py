@@ -25,6 +25,12 @@ from value_investor.price_charts import (
     chart_last_close_date,
     ensure_price_charts,
 )
+from value_investor.sector_gate_chart_members import (
+    SECTOR_GATE_CHART_REFILL_STATE,
+    chart_usable_for_sector_gate,
+    load_sector_gate_members_by_market,
+    sector_pool_reports,
+)
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_rules import (
     CLOSES_STATE_NAME,
@@ -35,6 +41,7 @@ from value_investor.strategy_book_rules import (
 )
 from value_investor.strategy_book_signals import (
     BUY_SIGNALS,
+    RepoPaths,
     history_dir_for,
     newest_screen_run,
     repo_paths,
@@ -143,6 +150,68 @@ def _extra_tickers(observe_path: Path) -> dict[str, set[str]]:
     return extra
 
 
+def _chart_due(
+    path: Path,
+    *,
+    completed: date,
+    closed_at: datetime | None,
+    gate_as_of: date,
+) -> tuple[bool, bool]:
+    """Whether a chart needs refresh: due, and whether the reason was a partial bar."""
+    payload = _chart_payload(path)
+    last = chart_last_close_date(payload) if payload is not None else None
+    partial = False
+    due = False
+    if last is None or last < completed:
+        due = True
+    elif closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
+        due = True
+        partial = True
+    elif not chart_usable_for_sector_gate(payload, gate_as_of):
+        due = True
+    return due, partial
+
+
+def _sector_gate_refill_cursor(paths: RepoPaths, market: str) -> int:
+    state_path = paths.data / SECTOR_GATE_CHART_REFILL_STATE
+    if not state_path.is_file():
+        return 0
+    try:
+        state = read_json(state_path)
+    except (OSError, ValueError, TypeError):
+        return 0
+    if not isinstance(state, dict):
+        return 0
+    markets = state.get("markets") if isinstance(state.get("markets"), dict) else {}
+    row = markets.get(market) if isinstance(markets.get(market), dict) else {}
+    return int(row.get("cursor") or 0)
+
+
+def _advance_sector_gate_refill_cursor(
+    paths: RepoPaths,
+    market: str,
+    *,
+    cursor: int,
+    pool_size: int,
+) -> None:
+    if pool_size <= 0:
+        return
+    state_path = paths.data / SECTOR_GATE_CHART_REFILL_STATE
+    state: dict[str, Any] = {}
+    if state_path.is_file():
+        try:
+            loaded = read_json(state_path)
+            if isinstance(loaded, dict):
+                state = loaded
+        except (OSError, ValueError, TypeError):
+            state = {}
+    markets = state.setdefault("markets", {})
+    if not isinstance(markets, dict):
+        markets = {}
+        state["markets"] = markets
+    markets[market] = {"cursor": cursor % pool_size, "pool_size": pool_size}
+
+
 def _report(ticker: str, row: dict[str, Any] | None) -> dict[str, Any]:
     source = row or {}
     return {
@@ -160,15 +229,24 @@ def plan_close_refresh(
 ) -> dict[str, Any]:
     """Which charts would refresh. Does not download or write.
 
-    A name is due when its last close is missing or earlier than that
-    market's latest completed session, or when its last bar is that session
-    but the chart was built before the session's close (an intraday bar
-    written by a mid-session job). Current charts are left alone.
+    Buy-tier and open-episode names are due when their last close is missing or
+    earlier than that market's latest completed session, when their last bar is
+    that session but the chart was built before the session's close, or when the
+    file is too short for the sector gate's 126d trend and SMA inputs.
+
+    Sector-pool members (every screened name the headwind gate scores) use the
+    same due rules. The per-run budget serves buy-tier due names first, then
+    sector-pool due names rotated through ``sector_gate_chart_refill.json``.
     """
     moment = _aware(now or datetime.now(UTC))
     paths = repo_paths(repo_root)
     markets = universe_markets(paths.market_status)
     extras = _extra_tickers(paths.observe)
+    sector_members_by_market, _sector_skipped = load_sector_gate_members_by_market(
+        latest_path=paths.data / "latest.json",
+        market_status_path=paths.market_status,
+        library_root=paths.library,
+    )
     remaining = max(int(budget), 0)
     planned: dict[str, Any] = {}
     errors: list[str] = []
@@ -184,42 +262,84 @@ def plan_close_refresh(
             if ticker not in rows:
                 wanted.append(ticker)
         closed_at = _completed_close(market, completed)
-        due: list[str] = []
+        buy_due: list[str] = []
         current: list[str] = []
         behind_session: list[str] = []
         partial: list[str] = []
         for ticker in wanted:
-            payload = _chart_payload(paths.charts / chart_filename(ticker))
+            chart_path = paths.charts / chart_filename(ticker)
+            due_ticker, partial_bar = _chart_due(
+                chart_path,
+                completed=completed,
+                closed_at=closed_at,
+                gate_as_of=completed,
+            )
+            payload = _chart_payload(chart_path)
             last = chart_last_close_date(payload) if payload is not None else None
-            if last is None or last < completed:
-                due.append(ticker)
-            elif closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
-                due.append(ticker)
-                partial.append(ticker)
+            if due_ticker:
+                buy_due.append(ticker)
+                if partial_bar:
+                    partial.append(ticker)
             else:
                 current.append(ticker)
             if ticker in rows and (last is None or last < prior):
                 behind_session.append(ticker)
-        take = due[:remaining]
-        remaining -= len(take)
+
+        pool_rows = sector_members_by_market.get(market) or []
+        buy_set = set(wanted)
+        sector_only = sorted(
+            {
+                str(row.get("ticker") or "").strip()
+                for row in pool_rows
+                if isinstance(row, dict) and str(row.get("ticker") or "").strip()
+            }
+            - buy_set
+        )
+        sector_due: list[str] = []
+        for ticker in sector_only:
+            due_ticker, partial_bar = _chart_due(
+                paths.charts / chart_filename(ticker),
+                completed=completed,
+                closed_at=closed_at,
+                gate_as_of=completed,
+            )
+            if due_ticker:
+                sector_due.append(ticker)
+                if partial_bar:
+                    partial.append(ticker)
+
+        cursor = _sector_gate_refill_cursor(paths, market) if sector_due else 0
+        rotated = sector_due[cursor:] + sector_due[:cursor] if sector_due else []
+
+        take_buy = buy_due[:remaining]
+        remaining -= len(take_buy)
+        take_sector = rotated[:remaining]
+        remaining -= len(take_sector)
+        take = [*take_buy, *take_sector]
+
+        report_lookup = sector_pool_reports(pool_rows, buy_reports=rows)
         buy_count = len(rows)
         share = (len(behind_session) / buy_count) if buy_count else 0.0
         planned[market] = {
             "closes_through": completed.isoformat(),
             "prior_session": prior.isoformat(),
             "buy_tier": buy_count,
-            "covered": len(wanted),
-            "would_refresh": len(due),
+            "sector_pool": len(sector_only),
+            "sector_pool_due": len(sector_due),
+            "sector_pool_take": len(take_sector),
+            "sector_pool_cursor": cursor,
+            "covered": len(wanted) + len(sector_only),
+            "would_refresh": len(buy_due) + len(sector_due),
             "partial_bar": len(partial),
             "closed_at": closed_at.isoformat() if closed_at is not None else None,
-            "left_alone": len(current),
+            "left_alone": len(current) + len(sector_only) - len(sector_due),
             "budget_take": len(take),
             "refresh_tickers": take,
             "more_than_one_session_behind": len(behind_session),
             "stale_share": round(share, 4),
             "stale": share > STALE_CLOSE_MAX_SHARE,
             "sample_tickers": behind_session[:SAMPLE_TICKERS],
-            "reports": {ticker: _report(ticker, rows.get(ticker)) for ticker in take},
+            "reports": {ticker: _report(ticker, report_lookup.get(ticker)) for ticker in take},
         }
     return {
         "generated_at": moment.isoformat(),
@@ -286,6 +406,16 @@ def run_close_refresh(
                 plan["errors"].append(f"{market}: {exc}")
                 continue
             fetched += len(take)
+            sector_take = int(row.get("sector_pool_take") or 0)
+            sector_due = int(row.get("sector_pool_due") or 0)
+            if sector_take > 0 and sector_due > 0:
+                cursor = int(row.get("sector_pool_cursor") or 0)
+                _advance_sector_gate_refill_cursor(
+                    paths,
+                    market,
+                    cursor=(cursor + sector_take) % sector_due,
+                    pool_size=sector_due,
+                )
             if pause_seconds > 0:
                 time.sleep(pause_seconds)
         plan["dry_run"] = False
