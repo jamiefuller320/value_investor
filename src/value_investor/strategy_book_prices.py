@@ -150,26 +150,36 @@ def _extra_tickers(observe_path: Path) -> dict[str, set[str]]:
     return extra
 
 
-def _chart_due(
+def _chart_due_for_session(
+    path: Path,
+    *,
+    completed: date,
+    closed_at: datetime | None,
+) -> tuple[bool, bool]:
+    """Buy-tier due rule: missing/stale close or an intraday partial bar only."""
+    payload = _chart_payload(path)
+    last = chart_last_close_date(payload) if payload is not None else None
+    partial = False
+    if last is None or last < completed:
+        return True, False
+    if closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
+        return True, True
+    return False, False
+
+
+def _chart_due_for_sector_pool(
     path: Path,
     *,
     completed: date,
     closed_at: datetime | None,
     gate_as_of: date,
-) -> tuple[bool, bool]:
-    """Whether a chart needs refresh: due, and whether the reason was a partial bar."""
+) -> bool:
+    """Sector-pool due rule: session rule plus missing 126d/SMA history for the gate."""
+    due, _partial = _chart_due_for_session(path, completed=completed, closed_at=closed_at)
+    if due:
+        return True
     payload = _chart_payload(path)
-    last = chart_last_close_date(payload) if payload is not None else None
-    partial = False
-    due = False
-    if last is None or last < completed:
-        due = True
-    elif closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
-        due = True
-        partial = True
-    elif not chart_usable_for_sector_gate(payload, gate_as_of):
-        due = True
-    return due, partial
+    return not chart_usable_for_sector_gate(payload, gate_as_of)
 
 
 def _sector_gate_refill_cursor(paths: RepoPaths, market: str) -> int:
@@ -268,11 +278,10 @@ def plan_close_refresh(
         partial: list[str] = []
         for ticker in wanted:
             chart_path = paths.charts / chart_filename(ticker)
-            due_ticker, partial_bar = _chart_due(
+            due_ticker, partial_bar = _chart_due_for_session(
                 chart_path,
                 completed=completed,
                 closed_at=closed_at,
-                gate_as_of=completed,
             )
             payload = _chart_payload(chart_path)
             last = chart_last_close_date(payload) if payload is not None else None
@@ -297,16 +306,13 @@ def plan_close_refresh(
         )
         sector_due: list[str] = []
         for ticker in sector_only:
-            due_ticker, partial_bar = _chart_due(
+            if _chart_due_for_sector_pool(
                 paths.charts / chart_filename(ticker),
                 completed=completed,
                 closed_at=closed_at,
                 gate_as_of=completed,
-            )
-            if due_ticker:
+            ):
                 sector_due.append(ticker)
-                if partial_bar:
-                    partial.append(ticker)
 
         cursor = _sector_gate_refill_cursor(paths, market) if sector_due else 0
         rotated = sector_due[cursor:] + sector_due[:cursor] if sector_due else []
