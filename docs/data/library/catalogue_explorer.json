@@ -9250,35 +9250,10 @@
     "MAL_CA_EQ",
     "MARI_CA_EQ",
     "MATR_CA_EQ",
-    "MAXQ_CA_EQ"
+    "MAXQ_CA_EQ",
+    "MCB_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IPCO_CA_EQ",
-      "venue": "CA",
-      "yahoo": "IPCO.TO",
-      "isin": "CA46016U1084",
-      "name": "IPCO",
-      "seconds": 0.848,
-      "outcome": "miss",
-      "at": "2026-12-16T10:02:17.545918+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.629
-      },
-      "quoted_yahoo": "IPCO.TO",
-      "screen_yahoo": "IPCO.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.629,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "IPO_CA_EQ",
       "venue": "CA",
@@ -10292,6 +10267,32 @@
       "home_resolved": false,
       "screen_seconds": 0.701,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "MCB_CA_EQ",
+      "venue": "CA",
+      "yahoo": "MCB.TO",
+      "isin": "CA57980Q1063",
+      "name": "MCB",
+      "seconds": 0.937,
+      "outcome": "miss",
+      "at": "2026-12-16T10:12:32.393564+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.706
+      },
+      "quoted_yahoo": "MCB.TO",
+      "screen_yahoo": "MCB.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.706,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117994,50 +117995,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:12:05.882155+00:00",
       "screen_yahoo": "MATR.TO"
+    },
+    {
+      "t212_ticker": "MCB_CA_EQ",
+      "yahoo": "MCB.TO",
+      "name": "MCB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:12:32.393564+00:00",
+      "screen_yahoo": "MCB.TO"
     }
   ],
   "last": {
-    "t212_ticker": "MAXQ_CA_EQ",
+    "t212_ticker": "MCB_CA_EQ",
     "venue": "CA",
-    "yahoo": "MAXQ.TO",
-    "isin": "CA57033N1006",
-    "name": "MAXQ",
-    "seconds": 0.92,
+    "yahoo": "MCB.TO",
+    "isin": "CA57980Q1063",
+    "name": "MCB",
+    "seconds": 0.937,
     "outcome": "miss",
-    "at": "2026-12-16T10:12:19.080085+00:00",
+    "at": "2026-12-16T10:12:32.393564+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.701
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.706
     },
-    "quoted_yahoo": "MAXQ.TO",
-    "screen_yahoo": "MAXQ.TO",
+    "quoted_yahoo": "MCB.TO",
+    "screen_yahoo": "MCB.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.701,
-    "signal": "avoid"
+    "screen_seconds": 0.706,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MCB_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:12:19.080085+00:00",
+  "updated_at": "2026-12-16T10:12:32.393564+00:00",
   "totals": {
-    "screened": 9249,
+    "screened": 9250,
     "signals": {
-      "buy": 2377,
+      "buy": 2378,
       "avoid": 2018,
       "hold": 1771,
       "insufficient_data": 3041,
       "strong_buy": 42
     },
-    "signals_n": 9249,
-    "screen_seconds_sum": 136803.2230000008,
-    "screen_seconds_n": 9249,
+    "signals_n": 9250,
+    "screen_seconds_sum": 136803.92900000082,
+    "screen_seconds_n": 9250,
     "outcomes": {
-      "miss": 5426,
+      "miss": 5427,
       "saved": 3823
     }
   },
