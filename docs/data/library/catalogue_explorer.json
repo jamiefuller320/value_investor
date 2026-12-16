@@ -9797,35 +9797,10 @@
     "480SE_EQ",
     "A3ME_EQ",
     "ADLE_EQ",
-    "ADXE_EQ"
+    "ADXE_EQ",
+    "ADZE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SOPp_EQ",
-      "venue": "PA",
-      "yahoo": "SOP.PA",
-      "isin": "FR0000050809",
-      "name": "SOP",
-      "seconds": 54.254,
-      "outcome": "miss",
-      "at": "2026-12-16T20:34:29.127648+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.824
-      },
-      "quoted_yahoo": "SOP.PA",
-      "screen_yahoo": "SOP.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.824,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SPIEp_EQ",
       "venue": "PA",
@@ -10839,6 +10814,32 @@
       "home_resolved": false,
       "screen_seconds": 1.017,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ADZe_EQ",
+      "venue": "MC",
+      "yahoo": "ADZ.MC",
+      "isin": "ES0106000013",
+      "name": "ADZ",
+      "seconds": 40.666,
+      "outcome": "miss",
+      "at": "2026-12-16T23:30:36.848185+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.022
+      },
+      "quoted_yahoo": "ADZ.MC",
+      "screen_yahoo": "ADZ.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.022,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131270,50 +131271,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T23:28:51.355807+00:00",
       "screen_yahoo": "A3M.MC"
+    },
+    {
+      "t212_ticker": "ADZe_EQ",
+      "yahoo": "ADZ.MC",
+      "name": "ADZ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T23:30:36.848185+00:00",
+      "screen_yahoo": "ADZ.MC"
     }
   ],
   "last": {
-    "t212_ticker": "ADXe_EQ",
+    "t212_ticker": "ADZe_EQ",
     "venue": "MC",
-    "yahoo": "ADX.MC",
-    "isin": "ES0136463017",
-    "name": "ADX",
-    "seconds": 23.075,
+    "yahoo": "ADZ.MC",
+    "isin": "ES0106000013",
+    "name": "ADZ",
+    "seconds": 40.666,
     "outcome": "miss",
-    "at": "2026-12-16T23:29:46.248696+00:00",
+    "at": "2026-12-16T23:30:36.848185+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.017
+      "seconds": 1.022
     },
-    "quoted_yahoo": "ADX.MC",
-    "screen_yahoo": "ADX.MC",
+    "quoted_yahoo": "ADZ.MC",
+    "screen_yahoo": "ADZ.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.017,
-    "signal": "hold"
+    "screen_seconds": 1.022,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ADZe_EQ"
+    }
   },
-  "updated_at": "2026-12-16T23:29:46.248696+00:00",
+  "updated_at": "2026-12-16T23:30:36.848185+00:00",
   "totals": {
-    "screened": 9796,
+    "screened": 9797,
     "signals": {
-      "buy": 2583,
+      "buy": 2584,
       "avoid": 2177,
       "hold": 1923,
       "insufficient_data": 3071,
       "strong_buy": 42
     },
-    "signals_n": 9796,
-    "screen_seconds_sum": 137300.96700000076,
-    "screen_seconds_n": 9796,
+    "signals_n": 9797,
+    "screen_seconds_sum": 137301.98900000076,
+    "screen_seconds_n": 9797,
     "outcomes": {
-      "miss": 5965,
+      "miss": 5966,
       "saved": 3831
     }
   },
