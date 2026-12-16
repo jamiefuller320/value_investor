@@ -9495,35 +9495,10 @@
     "ALDMSP_EQ",
     "ALDNEP_EQ",
     "ALDP_EQ",
-    "ALENOP_EQ"
+    "ALENOP_EQ",
+    "ALERSP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ABVXp_EQ",
-      "venue": "PA",
-      "yahoo": "ABVX.PA",
-      "isin": "FR0012333284",
-      "name": "ABVX",
-      "seconds": 12.713,
-      "outcome": "miss",
-      "at": "2026-12-16T11:05:55.690836+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.672
-      },
-      "quoted_yahoo": "ABVX.PA",
-      "screen_yahoo": "ABVX.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.672,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ABp_EQ",
       "venue": "PA",
@@ -10537,6 +10512,32 @@
       "home_resolved": false,
       "screen_seconds": 0.794,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALERSp_EQ",
+      "venue": "PA",
+      "yahoo": "ALERS.PA",
+      "isin": "FR0013240934",
+      "name": "ALERS",
+      "seconds": 39.5,
+      "outcome": "miss",
+      "at": "2026-12-16T15:08:51.703877+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.066
+      },
+      "quoted_yahoo": "ALERS.PA",
+      "screen_yahoo": "ALERS.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.066,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125104,50 +125105,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:04:53.245078+00:00",
       "screen_yahoo": "ALDEL.PA"
+    },
+    {
+      "t212_ticker": "ALERSp_EQ",
+      "yahoo": "ALERS.PA",
+      "name": "ALERS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:08:51.703877+00:00",
+      "screen_yahoo": "ALERS.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALENOp_EQ",
+    "t212_ticker": "ALERSp_EQ",
     "venue": "PA",
-    "yahoo": "ALENO.PA",
-    "isin": "FR0014004974",
-    "name": "ALENO",
-    "seconds": 12.362,
+    "yahoo": "ALERS.PA",
+    "isin": "FR0013240934",
+    "name": "ALERS",
+    "seconds": 39.5,
     "outcome": "miss",
-    "at": "2026-12-16T15:08:01.892853+00:00",
+    "at": "2026-12-16T15:08:51.703877+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.794
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.066
     },
-    "quoted_yahoo": "ALENO.PA",
-    "screen_yahoo": "ALENO.PA",
+    "quoted_yahoo": "ALERS.PA",
+    "screen_yahoo": "ALERS.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.794,
-    "signal": "hold"
+    "screen_seconds": 1.066,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALERSp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:08:02.217745+00:00",
+  "updated_at": "2026-12-16T15:08:51.703877+00:00",
   "totals": {
-    "screened": 9494,
+    "screened": 9495,
     "signals": {
-      "buy": 2458,
+      "buy": 2459,
       "avoid": 2097,
       "hold": 1843,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9494,
-    "screen_seconds_sum": 136989.5190000007,
-    "screen_seconds_n": 9494,
+    "signals_n": 9495,
+    "screen_seconds_sum": 136990.5850000007,
+    "screen_seconds_n": 9495,
     "outcomes": {
-      "miss": 5671,
+      "miss": 5672,
       "saved": 3823
     }
   },
