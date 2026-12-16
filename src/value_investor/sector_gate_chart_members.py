@@ -8,6 +8,7 @@ the gate reads for price breadth and the 126-day trend.
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -45,14 +46,22 @@ def load_sector_gate_members_by_market(
     members_by_market: dict[str, list[dict[str, Any]]] = {}
     skipped: list[dict[str, str]] = []
 
-    latest = _read_json(Path(latest_path))
-    reports = latest.get("reports")
-    if isinstance(reports, list):
-        ftse_rows = [row for row in reports if isinstance(row, dict) and row.get("ticker")]
-        if ftse_rows:
-            members_by_market[FTSE_MARKET] = ftse_rows
+    latest_file = Path(latest_path)
+    if latest_file.is_file():
+        try:
+            latest = _read_json(latest_file)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            skipped.append({"market": FTSE_MARKET, "reason": "unreadable_latest"})
+            latest = {}
+        reports = latest.get("reports")
+        if isinstance(reports, list):
+            ftse_rows = [row for row in reports if isinstance(row, dict) and row.get("ticker")]
+            if ftse_rows:
+                members_by_market[FTSE_MARKET] = ftse_rows
+        else:
+            skipped.append({"market": FTSE_MARKET, "reason": "missing_ftse_reports"})
     else:
-        skipped.append({"market": FTSE_MARKET, "reason": "missing_ftse_reports"})
+        skipped.append({"market": FTSE_MARKET, "reason": "missing_latest"})
 
     status_path = Path(market_status_path)
     if not status_path.is_file():
