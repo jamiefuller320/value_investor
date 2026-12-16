@@ -159,7 +159,6 @@ def _chart_due_for_session(
     """Buy-tier due rule: missing/stale close or an intraday partial bar only."""
     payload = _chart_payload(path)
     last = chart_last_close_date(payload) if payload is not None else None
-    partial = False
     if last is None or last < completed:
         return True, False
     if closed_at is not None and chart_has_partial_bar(payload, completed, closed_at):
