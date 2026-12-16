@@ -9754,35 +9754,10 @@
     "SESGP_EQ",
     "SESLP_EQ",
     "SFPIP_EQ",
-    "SIGHTP_EQ"
+    "SIGHTP_EQ",
+    "SKP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NKp_EQ",
-      "venue": "PA",
-      "yahoo": "NK.PA",
-      "isin": "FR0000120859",
-      "name": "NK",
-      "seconds": 54.758,
-      "outcome": "miss",
-      "at": "2026-12-16T19:54:43.786189+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.767
-      },
-      "quoted_yahoo": "NK.PA",
-      "screen_yahoo": "NK.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.767,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "NRGp_EQ",
       "venue": "PA",
@@ -10796,6 +10771,32 @@
       "home_resolved": false,
       "screen_seconds": 0.796,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SKp_EQ",
+      "venue": "PA",
+      "yahoo": "SK.PA",
+      "isin": "FR0000121709",
+      "name": "SK",
+      "seconds": 42.725,
+      "outcome": "miss",
+      "at": "2026-12-16T20:31:15.807185+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.958
+      },
+      "quoted_yahoo": "SK.PA",
+      "screen_yahoo": "SK.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.958,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -127547,50 +127548,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:28:57.762653+00:00",
       "screen_yahoo": "SFPI.PA"
+    },
+    {
+      "t212_ticker": "SKp_EQ",
+      "yahoo": "SK.PA",
+      "name": "SK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:31:15.807185+00:00",
+      "screen_yahoo": "SK.PA"
     }
   ],
   "last": {
-    "t212_ticker": "SIGHTp_EQ",
+    "t212_ticker": "SKp_EQ",
     "venue": "PA",
-    "yahoo": "SIGHT.PA",
-    "isin": "FR0013183985",
-    "name": "SIGHT",
-    "seconds": 52.012,
+    "yahoo": "SK.PA",
+    "isin": "FR0000121709",
+    "name": "SK",
+    "seconds": 42.725,
     "outcome": "miss",
-    "at": "2026-12-16T20:30:08.726188+00:00",
+    "at": "2026-12-16T20:31:15.807185+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.796
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.958
     },
-    "quoted_yahoo": "SIGHT.PA",
-    "screen_yahoo": "SIGHT.PA",
+    "quoted_yahoo": "SK.PA",
+    "screen_yahoo": "SK.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.796,
-    "signal": "hold"
+    "screen_seconds": 0.958,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SKp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:31:13.924293+00:00",
+  "updated_at": "2026-12-16T20:31:15.807185+00:00",
   "totals": {
-    "screened": 9753,
+    "screened": 9754,
     "signals": {
-      "buy": 2565,
+      "buy": 2566,
       "avoid": 2164,
       "hold": 1913,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9753,
-    "screen_seconds_sum": 137257.25800000076,
-    "screen_seconds_n": 9753,
+    "signals_n": 9754,
+    "screen_seconds_sum": 137258.21600000077,
+    "screen_seconds_n": 9754,
     "outcomes": {
-      "miss": 5924,
+      "miss": 5925,
       "saved": 3829
     }
   },
