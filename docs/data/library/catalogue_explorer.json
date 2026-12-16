@@ -8983,28 +8983,10 @@
     "ACOX_CA_EQ",
     "ACQ_CA_EQ",
     "ACT_CA_EQ",
-    "AC_CA_EQ"
+    "AC_CA_EQ",
+    "ADEN_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WVIAl_EQ",
-      "venue": "LSE",
-      "yahoo": "WVIA.L",
-      "isin": "GB00BP084X98",
-      "name": "WVIA",
-      "seconds": 0.888,
-      "outcome": "miss",
-      "at": "2026-12-02T06:58:05.244335+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.888
-      },
-      "screen_seconds": 0.888,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "WWHl_EQ",
       "venue": "LSE",
@@ -9816,6 +9798,32 @@
       "home_resolved": false,
       "screen_seconds": 0.677,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ADEN_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ADEN.TO",
+      "isin": "CA00686A1084",
+      "name": "ADEN",
+      "seconds": 0.912,
+      "outcome": "miss",
+      "at": "2026-12-16T09:03:54.959946+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.695
+      },
+      "quoted_yahoo": "ADEN.TO",
+      "screen_yahoo": "ADEN.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.695,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -116771,50 +116779,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:03:10.337745+00:00",
       "screen_yahoo": "ACQ.TO"
+    },
+    {
+      "t212_ticker": "ADEN_CA_EQ",
+      "yahoo": "ADEN.TO",
+      "name": "ADEN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:03:54.959946+00:00",
+      "screen_yahoo": "ADEN.TO"
     }
   ],
   "last": {
-    "t212_ticker": "AC_CA_EQ",
+    "t212_ticker": "ADEN_CA_EQ",
     "venue": "CA",
-    "yahoo": "AC.TO",
-    "isin": "CA0089118776",
-    "name": "AC",
-    "seconds": 0.899,
+    "yahoo": "ADEN.TO",
+    "isin": "CA00686A1084",
+    "name": "ADEN",
+    "seconds": 0.912,
     "outcome": "miss",
-    "at": "2026-12-16T09:03:37.055228+00:00",
+    "at": "2026-12-16T09:03:54.959946+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.677
+      "seconds": 0.695
     },
-    "quoted_yahoo": "AC.TO",
-    "screen_yahoo": "AC.TO",
+    "quoted_yahoo": "ADEN.TO",
+    "screen_yahoo": "ADEN.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.677,
-    "signal": "hold"
+    "screen_seconds": 0.695,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ADEN_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:03:37.055228+00:00",
+  "updated_at": "2026-12-16T09:03:54.959946+00:00",
   "totals": {
-    "screened": 8982,
+    "screened": 8983,
     "signals": {
-      "buy": 2294,
+      "buy": 2295,
       "avoid": 1908,
       "hold": 1706,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 8982,
-    "screen_seconds_sum": 136602.56000000093,
-    "screen_seconds_n": 8982,
+    "signals_n": 8983,
+    "screen_seconds_sum": 136603.25500000094,
+    "screen_seconds_n": 8983,
     "outcomes": {
-      "miss": 5159,
+      "miss": 5160,
       "saved": 3823
     }
   },
