@@ -8992,28 +8992,10 @@
     "AGMR_CA_EQ",
     "AGTF_CA_EQ",
     "AIF_CA_EQ",
-    "AIM_CA_EQ"
+    "AIM_CA_EQ",
+    "AI_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ZAMZl_EQ",
-      "venue": "LSE",
-      "yahoo": "ZAMZ.L",
-      "isin": "GB00BMWW8Q93",
-      "name": "DISP",
-      "seconds": 4.199,
-      "outcome": "miss",
-      "at": "2026-12-02T06:59:37.916927+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.199
-      },
-      "screen_seconds": 4.199,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ZAMl_EQ",
       "venue": "LSE",
@@ -9888,6 +9870,32 @@
       "home_resolved": false,
       "screen_seconds": 0.654,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "AI_CA_EQ",
+      "venue": "CA",
+      "yahoo": "AI.TO",
+      "isin": "CA04964G1000",
+      "name": "AI",
+      "seconds": 0.799,
+      "outcome": "miss",
+      "at": "2026-12-16T09:05:45.524636+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.75,
+        "seconds": 0.569
+      },
+      "quoted_yahoo": "AI.TO",
+      "screen_yahoo": "AI.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.569,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -116870,50 +116878,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:04:41.840320+00:00",
       "screen_yahoo": "AGI.TO"
+    },
+    {
+      "t212_ticker": "AI_CA_EQ",
+      "yahoo": "AI.TO",
+      "name": "AI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:05:45.524636+00:00",
+      "screen_yahoo": "AI.TO"
     }
   ],
   "last": {
-    "t212_ticker": "AIM_CA_EQ",
+    "t212_ticker": "AI_CA_EQ",
     "venue": "CA",
-    "yahoo": "AIM.TO",
-    "isin": "CA00900Q1037",
-    "name": "AIM",
-    "seconds": 0.875,
+    "yahoo": "AI.TO",
+    "isin": "CA04964G1000",
+    "name": "AI",
+    "seconds": 0.799,
     "outcome": "miss",
-    "at": "2026-12-16T09:05:34.212037+00:00",
+    "at": "2026-12-16T09:05:45.524636+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.654
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.75,
+      "seconds": 0.569
     },
-    "quoted_yahoo": "AIM.TO",
-    "screen_yahoo": "AIM.TO",
+    "quoted_yahoo": "AI.TO",
+    "screen_yahoo": "AI.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.654,
-    "signal": "hold"
+    "screen_seconds": 0.569,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AI_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:05:34.212037+00:00",
+  "updated_at": "2026-12-16T09:05:45.524636+00:00",
   "totals": {
-    "screened": 8991,
+    "screened": 8992,
     "signals": {
-      "buy": 2297,
+      "buy": 2298,
       "avoid": 1912,
       "hold": 1708,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 8991,
-    "screen_seconds_sum": 136608.21300000095,
-    "screen_seconds_n": 8991,
+    "signals_n": 8992,
+    "screen_seconds_sum": 136608.78200000094,
+    "screen_seconds_n": 8992,
     "outcomes": {
-      "miss": 5168,
+      "miss": 5169,
       "saved": 3823
     }
   },
