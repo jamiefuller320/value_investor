@@ -8986,28 +8986,10 @@
     "AC_CA_EQ",
     "ADEN_CA_EQ",
     "ADN_CA_EQ",
-    "AFN_CA_EQ"
+    "AFN_CA_EQ",
+    "AGFB_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "XLMl_EQ",
-      "venue": "LSE",
-      "yahoo": "XLM.L",
-      "isin": "JE00BH6XDL31",
-      "name": "XLM",
-      "seconds": 0.679,
-      "outcome": "miss",
-      "at": "2026-12-02T06:58:35.217517+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.7,
-        "seconds": 0.679
-      },
-      "screen_seconds": 0.679,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "XSGl_EQ",
       "venue": "LSE",
@@ -9840,6 +9822,32 @@
       "home_resolved": false,
       "screen_seconds": 0.524,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "AGFB_CA_EQ",
+      "venue": "CA",
+      "yahoo": "AGF-B.TO",
+      "isin": "CA0010921058",
+      "name": "AGF/B",
+      "seconds": 0.886,
+      "outcome": "miss",
+      "at": "2026-12-16T09:04:30.260897+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.666
+      },
+      "quoted_yahoo": "AGF-B.TO",
+      "screen_yahoo": "AGF-B.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.666,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -116804,50 +116812,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:03:54.959946+00:00",
       "screen_yahoo": "ADEN.TO"
+    },
+    {
+      "t212_ticker": "AGFB_CA_EQ",
+      "yahoo": "AGF-B.TO",
+      "name": "AGF/B",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:04:30.260897+00:00",
+      "screen_yahoo": "AGF-B.TO"
     }
   ],
   "last": {
-    "t212_ticker": "AFN_CA_EQ",
+    "t212_ticker": "AGFB_CA_EQ",
     "venue": "CA",
-    "yahoo": "AFN.TO",
-    "isin": "CA0011811068",
-    "name": "AFN",
-    "seconds": 0.741,
+    "yahoo": "AGF-B.TO",
+    "isin": "CA0010921058",
+    "name": "AGF/B",
+    "seconds": 0.886,
     "outcome": "miss",
-    "at": "2026-12-16T09:04:18.413140+00:00",
+    "at": "2026-12-16T09:04:30.260897+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.524
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.666
     },
-    "quoted_yahoo": "AFN.TO",
-    "screen_yahoo": "AFN.TO",
+    "quoted_yahoo": "AGF-B.TO",
+    "screen_yahoo": "AGF-B.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.524,
-    "signal": "avoid"
+    "screen_seconds": 0.666,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AGFB_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:04:18.413140+00:00",
+  "updated_at": "2026-12-16T09:04:30.260897+00:00",
   "totals": {
-    "screened": 8985,
+    "screened": 8986,
     "signals": {
-      "buy": 2295,
+      "buy": 2296,
       "avoid": 1909,
       "hold": 1707,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 8985,
-    "screen_seconds_sum": 136604.31800000093,
-    "screen_seconds_n": 8985,
+    "signals_n": 8986,
+    "screen_seconds_sum": 136604.98400000093,
+    "screen_seconds_n": 8986,
     "outcomes": {
-      "miss": 5162,
+      "miss": 5163,
       "saved": 3823
     }
   },
