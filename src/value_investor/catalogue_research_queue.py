@@ -25,7 +25,7 @@ DEFAULT_POLICY_PATH = Path("docs/data/catalogue_overlay_policy.json")
 DEFAULT_WEEKDAY_SUMMARY = Path("docs/data/weekday_memo_rememo_summary.json")
 DEFAULT_MEMO_JOB_SUMMARY = Path("docs/data/strategy_book_memo_job.json")
 DEFAULT_REGISTRATION = Path("docs/data/strategy_book_registration.json")
-DEFAULT_DAILY_CAP = 10
+DEFAULT_DAILY_CAP = 40
 DEFAULT_MEMO_USD = 0.4
 STORE = "docs/data/catalogue_decision_input_inventory.json"
 
