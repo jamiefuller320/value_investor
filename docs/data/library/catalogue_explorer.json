@@ -9027,35 +9027,10 @@
     "BB_CA_EQ",
     "BCT_CA_EQ",
     "BDGI_CA_EQ",
-    "BDI_CA_EQ"
+    "BDI_CA_EQ",
+    "BDT_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AGI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "AGI.TO",
-      "isin": "CA0115321089",
-      "name": "AGI",
-      "seconds": 0.999,
-      "outcome": "miss",
-      "at": "2026-12-16T09:04:41.840320+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.779
-      },
-      "quoted_yahoo": "AGI.TO",
-      "screen_yahoo": "AGI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.779,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "AGMR_CA_EQ",
       "venue": "CA",
@@ -10069,6 +10044,32 @@
       "home_resolved": false,
       "screen_seconds": 0.751,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BDT_CA_EQ",
+      "venue": "CA",
+      "yahoo": "BDT.TO",
+      "isin": "CA09076P1045",
+      "name": "BDT",
+      "seconds": 1.067,
+      "outcome": "miss",
+      "at": "2026-12-16T09:13:13.735001+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.705
+      },
+      "quoted_yahoo": "BDT.TO",
+      "screen_yahoo": "BDT.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.705,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117159,50 +117160,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:12:27.146842+00:00",
       "screen_yahoo": "BB.TO"
+    },
+    {
+      "t212_ticker": "BDT_CA_EQ",
+      "yahoo": "BDT.TO",
+      "name": "BDT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:13:13.735001+00:00",
+      "screen_yahoo": "BDT.TO"
     }
   ],
   "last": {
-    "t212_ticker": "BDI_CA_EQ",
+    "t212_ticker": "BDT_CA_EQ",
     "venue": "CA",
-    "yahoo": "BDI.TO",
-    "isin": "CA09202D2077",
-    "name": "BDI",
-    "seconds": 0.972,
+    "yahoo": "BDT.TO",
+    "isin": "CA09076P1045",
+    "name": "BDT",
+    "seconds": 1.067,
     "outcome": "miss",
-    "at": "2026-12-16T09:13:02.014762+00:00",
+    "at": "2026-12-16T09:13:13.735001+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.751
+      "seconds": 0.705
     },
-    "quoted_yahoo": "BDI.TO",
-    "screen_yahoo": "BDI.TO",
+    "quoted_yahoo": "BDT.TO",
+    "screen_yahoo": "BDT.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.751,
-    "signal": "hold"
+    "screen_seconds": 0.705,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BDT_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:13:02.014762+00:00",
+  "updated_at": "2026-12-16T09:13:13.735001+00:00",
   "totals": {
-    "screened": 9026,
+    "screened": 9027,
     "signals": {
-      "buy": 2309,
+      "buy": 2310,
       "avoid": 1924,
       "hold": 1719,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9026,
-    "screen_seconds_sum": 136630.28700000094,
-    "screen_seconds_n": 9026,
+    "signals_n": 9027,
+    "screen_seconds_sum": 136630.99200000093,
+    "screen_seconds_n": 9027,
     "outcomes": {
-      "miss": 5203,
+      "miss": 5204,
       "saved": 3823
     }
   },
