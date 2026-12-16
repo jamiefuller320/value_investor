@@ -9763,35 +9763,10 @@
     "SRPP_EQ",
     "STFP_EQ",
     "SWPP_EQ",
-    "SWP_EQ"
+    "SWP_EQ",
+    "TEPP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OSEp_EQ",
-      "venue": "PA",
-      "yahoo": "OSE.PA",
-      "isin": "FR0012127173",
-      "name": "OSE",
-      "seconds": 12.135,
-      "outcome": "miss",
-      "at": "2026-12-16T20:04:07.672705+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.75
-      },
-      "quoted_yahoo": "OSE.PA",
-      "screen_yahoo": "OSE.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.75,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "OVHp_EQ",
       "venue": "PA",
@@ -10805,6 +10780,32 @@
       "home_resolved": false,
       "screen_seconds": 0.799,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TEPp_EQ",
+      "venue": "PA",
+      "yahoo": "TEP.PA",
+      "isin": "FR0000051807",
+      "name": "TEP",
+      "seconds": 0.854,
+      "outcome": "saved",
+      "at": "2026-12-16T20:41:16.698919+00:00",
+      "rows": 4,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.853
+      },
+      "quoted_yahoo": "TEP.PA",
+      "screen_yahoo": "TEP.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.853,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -127817,51 +127818,90 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:39:54.741886+00:00",
       "screen_yahoo": "SWP.PA"
+    },
+    {
+      "t212_ticker": "TEPp_EQ",
+      "yahoo": "TEP.PA",
+      "name": "TEP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:41:16.698919+00:00",
+      "screen_yahoo": "TEP.PA"
     }
   ],
   "last": {
-    "t212_ticker": "SWp_EQ",
+    "t212_ticker": "TEPp_EQ",
     "venue": "PA",
-    "yahoo": "SW.PA",
-    "isin": "FR0000121220",
-    "name": "SW",
-    "seconds": 43.875,
-    "outcome": "miss",
-    "at": "2026-12-16T20:40:56.198912+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "TEP.PA",
+    "isin": "FR0000051807",
+    "name": "TEP",
+    "seconds": 0.854,
+    "outcome": "saved",
+    "at": "2026-12-16T20:41:16.698919+00:00",
+    "rows": 4,
+    "filings": [
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/9695004GI61FHFFNRG61/2024-12-31/ESEF/FR/0/9695004GI61FHFFNRG61-2024-12-31-1-FR/reports/9695004GI61FHFFNRG61-2024-12-31-1-FR.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/9695004GI61FHFFNRG61/2025-12-31/ESEF/FR/0/9695004GI61FHFFNRG61-2025-12-31-1-FR/reports/9695004GI61FHFFNRG61-2025-12-31-1-FR.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.investegate.co.uk/announcement/rns/telecom-plus--tep/final-results-for-the-year-ended-31-march-2026/9630703",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/BWR/2025/02/FCBWR161697_20250227.pdf",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.799
+      "seconds": 0.853
     },
-    "quoted_yahoo": "SW.PA",
-    "screen_yahoo": "SW.PA",
+    "quoted_yahoo": "TEP.PA",
+    "screen_yahoo": "TEP.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.799,
-    "signal": "hold"
+    "screen_seconds": 0.853,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TEPp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:41:02.286956+00:00",
+  "updated_at": "2026-12-16T20:41:16.698919+00:00",
   "totals": {
-    "screened": 9762,
+    "screened": 9763,
     "signals": {
-      "buy": 2570,
+      "buy": 2571,
       "avoid": 2166,
       "hold": 1915,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9762,
-    "screen_seconds_sum": 137264.9750000008,
-    "screen_seconds_n": 9762,
+    "signals_n": 9763,
+    "screen_seconds_sum": 137265.8280000008,
+    "screen_seconds_n": 9763,
     "outcomes": {
       "miss": 5932,
-      "saved": 3830
+      "saved": 3831
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
