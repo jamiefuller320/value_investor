@@ -9129,35 +9129,10 @@
     "ELVA_CA_EQ",
     "EMPA_CA_EQ",
     "ENGH_CA_EQ",
-    "EPRX_CA_EQ"
+    "EPRX_CA_EQ",
+    "EQB_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CXI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "CXI.TO",
-      "isin": "US23131B3078",
-      "name": "CXI",
-      "seconds": 1.203,
-      "outcome": "miss",
-      "at": "2026-12-16T09:26:48.638377+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.604
-      },
-      "quoted_yahoo": "CXI.TO",
-      "screen_yahoo": "CXI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.604,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "DBM_CA_EQ",
       "venue": "CA",
@@ -10171,6 +10146,32 @@
       "home_resolved": false,
       "screen_seconds": 0.733,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "EQB_CA_EQ",
+      "venue": "CA",
+      "yahoo": "EQB.TO",
+      "isin": "CA26886R1047",
+      "name": "EQB",
+      "seconds": 0.924,
+      "outcome": "miss",
+      "at": "2026-12-16T09:35:26.231066+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.699
+      },
+      "quoted_yahoo": "EQB.TO",
+      "screen_yahoo": "EQB.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.699,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117621,50 +117622,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:35:03.392266+00:00",
       "screen_yahoo": "ENGH.TO"
+    },
+    {
+      "t212_ticker": "EQB_CA_EQ",
+      "yahoo": "EQB.TO",
+      "name": "EQB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:35:26.231066+00:00",
+      "screen_yahoo": "EQB.TO"
     }
   ],
   "last": {
-    "t212_ticker": "EPRX_CA_EQ",
+    "t212_ticker": "EQB_CA_EQ",
     "venue": "CA",
-    "yahoo": "EPRX.TO",
-    "isin": "CA29842P1053",
-    "name": "EPRX",
-    "seconds": 0.953,
+    "yahoo": "EQB.TO",
+    "isin": "CA26886R1047",
+    "name": "EQB",
+    "seconds": 0.924,
     "outcome": "miss",
-    "at": "2026-12-16T09:35:14.756526+00:00",
+    "at": "2026-12-16T09:35:26.231066+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.733
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.699
     },
-    "quoted_yahoo": "EPRX.TO",
-    "screen_yahoo": "EPRX.TO",
+    "quoted_yahoo": "EQB.TO",
+    "screen_yahoo": "EQB.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.733,
-    "signal": "avoid"
+    "screen_seconds": 0.699,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EQB_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:35:14.756526+00:00",
+  "updated_at": "2026-12-16T09:35:26.231066+00:00",
   "totals": {
-    "screened": 9128,
+    "screened": 9129,
     "signals": {
-      "buy": 2349,
+      "buy": 2350,
       "avoid": 1958,
       "hold": 1745,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9128,
-    "screen_seconds_sum": 136699.4760000009,
-    "screen_seconds_n": 9128,
+    "signals_n": 9129,
+    "screen_seconds_sum": 136700.1750000009,
+    "screen_seconds_n": 9129,
     "outcomes": {
-      "miss": 5305,
+      "miss": 5306,
       "saved": 3823
     }
   },
