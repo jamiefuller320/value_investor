@@ -285,7 +285,9 @@ def resolve_yahoo_ticker_for_market(ticker: str, market: str | None = None) -> s
         return base if base.endswith(".AX") else f"{base.replace('.', '-')}.AX"
     if market_id in {"tsx60", "tsx", "canada"}:
         base = raw.upper()
-        return base if base.endswith(".TO") else f"{base.replace('.', '-')}.TO"
+        if base.endswith(".TO") or base.endswith(".V"):
+            return base
+        return f"{base.replace('.', '-')}.TO"
     if market_id in {"hang_seng", "hk", "hkex"}:
         from value_investor.data_library import _to_hk_yahoo
 
