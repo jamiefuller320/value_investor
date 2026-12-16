@@ -9524,35 +9524,10 @@
     "ALLGOP_EQ",
     "ALLHBP_EQ",
     "ALLIXP_EQ",
-    "ALLPLP_EQ"
+    "ALLPLP_EQ",
+    "ALMDGP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALCORp_EQ",
-      "venue": "PA",
-      "yahoo": "ALCOR.PA",
-      "isin": "FR0012788065",
-      "name": "ALCOR",
-      "seconds": 39.071,
-      "outcome": "miss",
-      "at": "2026-12-16T11:24:12.353064+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.629
-      },
-      "quoted_yahoo": "ALCOR.PA",
-      "screen_yahoo": "ALCOR.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.629,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ALCOXp_EQ",
       "venue": "PA",
@@ -10566,6 +10541,32 @@
       "home_resolved": false,
       "screen_seconds": 0.925,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALMDGp_EQ",
+      "venue": "PA",
+      "yahoo": "ALMDG.PA",
+      "isin": "FR0010353888",
+      "name": "ALMDG",
+      "seconds": 30.325,
+      "outcome": "miss",
+      "at": "2026-12-16T15:36:17.677775+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.895
+      },
+      "quoted_yahoo": "ALMDG.PA",
+      "screen_yahoo": "ALMDG.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.895,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125226,50 +125227,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:31:50.082298+00:00",
       "screen_yahoo": "ALLDL.PA"
+    },
+    {
+      "t212_ticker": "ALMDGp_EQ",
+      "yahoo": "ALMDG.PA",
+      "name": "ALMDG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:36:17.677775+00:00",
+      "screen_yahoo": "ALMDG.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALLPLp_EQ",
+    "t212_ticker": "ALMDGp_EQ",
     "venue": "PA",
-    "yahoo": "ALLPL.PA",
-    "isin": "FR001400F2Z1",
-    "name": "ALLPL",
-    "seconds": 47.263,
+    "yahoo": "ALMDG.PA",
+    "isin": "FR0010353888",
+    "name": "ALMDG",
+    "seconds": 30.325,
     "outcome": "miss",
-    "at": "2026-12-16T15:35:37.256039+00:00",
+    "at": "2026-12-16T15:36:17.677775+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.925
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.895
     },
-    "quoted_yahoo": "ALLPL.PA",
-    "screen_yahoo": "ALLPL.PA",
+    "quoted_yahoo": "ALMDG.PA",
+    "screen_yahoo": "ALMDG.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.925,
-    "signal": "hold"
+    "screen_seconds": 0.895,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALMDGp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:35:57.420161+00:00",
+  "updated_at": "2026-12-16T15:36:17.677775+00:00",
   "totals": {
-    "screened": 9523,
+    "screened": 9524,
     "signals": {
-      "buy": 2467,
+      "buy": 2468,
       "avoid": 2108,
       "hold": 1852,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9523,
-    "screen_seconds_sum": 137014.49000000066,
-    "screen_seconds_n": 9523,
+    "signals_n": 9524,
+    "screen_seconds_sum": 137015.38500000065,
+    "screen_seconds_n": 9524,
     "outcomes": {
-      "miss": 5700,
+      "miss": 5701,
       "saved": 3823
     }
   },
