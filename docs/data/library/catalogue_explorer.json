@@ -9114,35 +9114,10 @@
     "DTOL_CA_EQ",
     "DXT_CA_EQ",
     "ECO_CA_EQ",
-    "EDCU_CA_EQ"
+    "EDCU_CA_EQ",
+    "EDR_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CPH_CA_EQ",
-      "venue": "CA",
-      "yahoo": "CPH.TO",
-      "isin": "CA17253X1050",
-      "name": "CPH",
-      "seconds": 0.784,
-      "outcome": "miss",
-      "at": "2026-12-16T09:23:32.699316+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.564
-      },
-      "quoted_yahoo": "CPH.TO",
-      "screen_yahoo": "CPH.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.564,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "CPKR_CA_EQ",
       "venue": "CA",
@@ -10156,6 +10131,32 @@
       "home_resolved": false,
       "screen_seconds": 0.618,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "EDR_CA_EQ",
+      "venue": "CA",
+      "yahoo": "EDR.TO",
+      "isin": "CA29258Y1034",
+      "name": "EDR",
+      "seconds": 0.947,
+      "outcome": "miss",
+      "at": "2026-12-16T09:32:15.642054+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.73
+      },
+      "quoted_yahoo": "EDR.TO",
+      "screen_yahoo": "EDR.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.73,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117552,50 +117553,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:31:23.447045+00:00",
       "screen_yahoo": "DTOL.TO"
+    },
+    {
+      "t212_ticker": "EDR_CA_EQ",
+      "yahoo": "EDR.TO",
+      "name": "EDR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:32:15.642054+00:00",
+      "screen_yahoo": "EDR.TO"
     }
   ],
   "last": {
-    "t212_ticker": "EDCU_CA_EQ",
+    "t212_ticker": "EDR_CA_EQ",
     "venue": "CA",
-    "yahoo": "EDCU.TO",
-    "isin": "CA2798521076",
-    "name": "EDCU",
-    "seconds": 0.836,
+    "yahoo": "EDR.TO",
+    "isin": "CA29258Y1034",
+    "name": "EDR",
+    "seconds": 0.947,
     "outcome": "miss",
-    "at": "2026-12-16T09:32:04.240732+00:00",
+    "at": "2026-12-16T09:32:15.642054+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.618
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.73
     },
-    "quoted_yahoo": "EDCU.TO",
-    "screen_yahoo": "EDCU.TO",
+    "quoted_yahoo": "EDR.TO",
+    "screen_yahoo": "EDR.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.618,
-    "signal": "avoid"
+    "screen_seconds": 0.73,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EDR_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:32:04.240732+00:00",
+  "updated_at": "2026-12-16T09:32:15.642054+00:00",
   "totals": {
-    "screened": 9113,
+    "screened": 9114,
     "signals": {
-      "buy": 2343,
+      "buy": 2344,
       "avoid": 1953,
       "hold": 1741,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9113,
-    "screen_seconds_sum": 136690.2000000009,
-    "screen_seconds_n": 9113,
+    "signals_n": 9114,
+    "screen_seconds_sum": 136690.93000000092,
+    "screen_seconds_n": 9114,
     "outcomes": {
-      "miss": 5290,
+      "miss": 5291,
       "saved": 3823
     }
   },
