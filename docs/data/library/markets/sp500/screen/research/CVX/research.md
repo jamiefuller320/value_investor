@@ -1,6 +1,6 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 4 · Updated 2026-12-14T22:54:08.761271+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-16T23:05:34.519043+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.68
-Rationale: Unchanged Q2–Q3 filings and mixed sell-side revisions (Morgan Stanley target trims, Scotiabank Sector Perform) leave research neutral on the screen hold amid crude volatility.
+Confidence: 0.69
+Rationale: Iraq term sheets and Texas data-centre power approval add optionality, but unchanged filings and undisclosed terms plus oil-cycle volatility leave research neutral on the screen hold.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -28,3 +28,8 @@ CEO Mike Wirth is quoted saying near-term oil prices do not drive capital plans,
 No new SEC filings since the 12 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
 Morgan Stanley trimmed CVX price targets on Friday while keeping buy ratings; Scotiabank initiated at Sector Perform ($241); press notes an overnight rebound after the crude-led weekly drop.  
 Coverage recaps the 11 Dec ~5.5% sell-off, Guyana free-cash-flow commentary, and near-term oil/geopolitical volatility without new company disclosures.
+
+### 2026-12-16T23:05:34.519043+00:00
+No new SEC filings since the 14 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Press reports Iraq term sheets for West Qurna 2 and Nasiriyah (terms undisclosed) and Texas approval for a 2.7 GW Permian plant linked to a Microsoft data centre.  
+Macro pieces note restored Gulf output and continued crude volatility without new Chevron disclosures.

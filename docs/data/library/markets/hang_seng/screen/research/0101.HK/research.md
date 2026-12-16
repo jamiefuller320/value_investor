@@ -1,6 +1,6 @@
 # Hang Lung Properties Limited (0101.HK) — Research memo
 
-_Version 4 · Updated 2026-11-24T21:55:54.104572+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-16T22:58:37.899888+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Rationale: The buy screen still leans on unverified TTM cash flow; filed H1 2026 underlying EPS is down YoY with the interim dividend unchanged, so leverage and fair-value risks keep weakening the case.
+Rationale: Screen buy still rests on unverified TTM FCF; filed H1 2026 underlying EPS fell YoY with dividend unchanged, and leverage plus fair-value volatility keep weakening the case.
 RiskTags: cyclical, leverage, accounting, key_person, competitive
 
 ## Weekly updates
@@ -27,4 +27,9 @@ Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still u
 ### 2026-11-24T21:55:54.104572+00:00
 No Hang Lung-specific headlines in the evening news batch since the afternoon refresh.  
 HKEX filing pack unchanged: H1 2026 underlying EPS still down YoY; interim dividend held at HK$0.12.  
+Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still unverified.
+
+### 2026-12-16T22:58:37.899888+00:00
+One third-party piece (29 Nov) questioned valuation around Plaza 66 Pavilion; no new HKEX disclosures since H1 2026 interim.  
+Refreshed filing pack unchanged: underlying EPS HK$0.28 vs HK$0.33 prior H1; interim dividend HK$0.12; net debt to equity 31.6%.  
 Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still unverified.

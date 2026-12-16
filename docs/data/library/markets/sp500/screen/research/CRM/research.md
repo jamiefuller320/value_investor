@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 64 · Updated 2026-12-14T22:02:00.512304+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-16T22:06:43.696546+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and ServiceNow rivalry coverage still weaken the Strong Buy case.
+Confidence: 0.68
+Rationale: KeyBanc Underweight on IT-budget rivalry and lower assessed fair value weaken the Strong Buy overlay; filing FY26 FCF (~$14.4bn), screen cheapness and 3 Dec 10-Q leverage are unchanged.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -314,4 +314,9 @@ Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchan
 ### 2026-12-14T22:02:00.512304+00:00
 14 Dec headlines stack peer-group cheapness and dip-buy cases against ServiceNow coverage citing ~40% growth in large CRM deals as a renewal threat.  
 Snowflake-led AI-winner narratives contrast CRM’s reported YTD drawdown; sector AI-agent commentary is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-16T22:06:43.696546+00:00
+16 Dec headlines centre on KeyBanc cutting CRM to Underweight/Sell with a $145 target, citing AI budget pressure on enterprise software in 2027; Barron’s links the call to core SaaS spend risk.  
+Yahoo flags fair value reset toward ~$249 on soft guidance and M&A worries; 15 Dec Google Cloud partnership coverage is not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.

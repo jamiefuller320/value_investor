@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 27 · Updated 2026-12-14T22:15:30.264041+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-16T22:22:02.477878+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Routine 14 Dec TR-1 only; filing-backed FCF £486m and the buy screen are unchanged—research modestly confirms the buy case with regulatory, EPS-basis and governance watches.
+Rationale: No RNS since 14 Dec Janus TR-1; post-14 Dec news is quote pages only—filing-backed FCF £486m and the buy screen unchanged; research modestly confirms buy with regulatory, EPS-basis and governance watches.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -135,3 +135,8 @@ Buy screen unchanged (17 weeks, accumulate timing; filing-backed FCF £486m); EP
 14 Dec RNS: Janus Henderson TR-1 — voting-rights threshold crossed passively after the issuer’s total voting rights rose (10 Dec), linked to Underdog consideration shares; no trading statement or accounts.  
 14 Dec press echoes the holdings notice plus FTSE 250/dividend commentary and quote pages; FTSE index impact is not corroborated in the supplied filing bodies.  
 Buy screen unchanged (18 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-16T22:22:02.477878+00:00
+No new trading statements, accounts, or RNS since the 14 Dec refresh; the 16 Dec filing re-fetch adds nothing after the Janus Henderson TR-1 notice.  
+Post–14 Dec news is a Yahoo Finance UK quote page only; no corroborated new headlines.  
+Buy screen unchanged (18 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

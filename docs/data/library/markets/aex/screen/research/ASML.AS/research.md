@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 16 · Updated 2026-12-14T22:52:36.612977+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-16T23:01:54.061993+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.65
-Rationale: New export-control and MATCH Act coverage keeps research neutral on the buy screen; sourced cash flow and quarterly earnings in the library remain strong.
+Rationale: MATCH Act and Dutch lobbying plus analyst target cuts keep research neutral on the buy screen; library FCF and quarterly earnings remain strong and some banks retain Buy.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -87,4 +87,9 @@ Indexed FCF and quarterly earnings in sources remain strong; the quantitative **
 ### 2026-12-14T22:52:36.612977+00:00
 Since the 12 Dec refresh, the news batch adds steadier European chip/AI sentiment and Dutch coverage of share gains, plus renewed US export-control headlines (MATCH Act in the defence bill, Dutch–US friction on China chip sales).  
 No new company filings or revisions appear in the supplied pack; macro and screening inputs are unchanged.  
+Indexed FCF and quarterly earnings in sources remain strong; the quantitative **buy** screen signal is unchanged.
+
+### 2026-12-16T23:01:54.061993+00:00
+Since 14 Dec, coverage adds Dutch G20 lobbying against MATCH Act (~20% China sales), BofA/UBS target cuts with Buy kept, memory-led equipment demand, and China domestic lithography risk headlines.  
+No new company filings in the supplied pack; macro and screening inputs are unchanged.  
 Indexed FCF and quarterly earnings in sources remain strong; the quantitative **buy** screen signal is unchanged.

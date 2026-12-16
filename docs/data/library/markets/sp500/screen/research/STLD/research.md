@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 35 · Updated 2026-12-14T23:03:01.083124+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-16T23:19:23.697171+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: Research mildly weakens the hold case: the 14 December director 8-K is immaterial; on-file repurchase and nine-month cash flow still favour accumulation while unchanged FCF-yield tensions support waiting.
+Confidence: 0.70
+Rationale: Research mildly weakens the hold case: third-party Q4 margin/EPS headlines lack a matching SEC filing here; on-file repurchase and nine-month cash flow still favour accumulation while FCF-yield tensions support waiting.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -177,3 +177,8 @@ No new SEC filings after the 10 November 8-K ($3.0bn repurchase and Q4 2026 divi
 A 14 December 8-K appoints Paul Edgerley as an independent director through May 2027; the filing reports no Item 404(a) transactions and standard director compensation.  
 Other items since 11 December are third-party valuation, options and tariff commentary; none add new STLD fundamentals.  
 Latest interim remains the 30 September 10-Q; on-file $3.0bn repurchase, nine-month cash flow, and screen FCF-yield tensions are unchanged.
+
+### 2026-12-16T23:19:23.697171+00:00
+Third-party headlines cite Q4 2026 EPS of $5.51–$5.55 and wider steel margins; no matching disclosure appears in the supplied SEC filing index.  
+Other items are routine equity-compensation grants, options pages and a Cleveland-Cliffs peer note.  
+No new SEC filings after the 14 December director 8-K; latest interim remains the 30 September 10-Q.

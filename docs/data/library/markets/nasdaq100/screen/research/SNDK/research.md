@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 11 · Updated 2026-12-14T22:38:36.392016+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-16T22:44:56.499140+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.58
-Rationale: FY26 OCF/FCF still fit a strong buy, but zero quality families pass and mixed peak-cycle warnings offset reported $94b contract floors—research weakens the screen; no new SNDK filing.
+Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families pass and spot-NAND versus contract-floor debate leaves cyclical risk unresolved—research weakens the screen; no new SNDK filing.
 RiskTags: cyclical, competitive, governance, other
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Cyclical and competitive risks remain unresolved in the files.
 14 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 12 Dec verdict, news adds wider $94b supply-contract coverage, a reported memory-sector rebound, and mixed sell-side views (JPM/Susquehanna vs Bernstein/Seeking Alpha bears)—no SNDK filing or guidance.  
 Cyclical and competitive risks remain unresolved in the files.
+
+### 2026-12-16T22:44:56.499140+00:00
+16 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 14 Dec verdict, news adds a memory-peer rally (Micron–Apple deal; SNDK up with peers, not on the deal), echoed CEO demand and contract-floor commentary, and mixed cyclical views—no SNDK filing or guidance.  
+Spot NAND versus contracted pricing is still debated; cyclical and competitive risks are unresolved in the files.

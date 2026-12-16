@@ -1,6 +1,6 @@
 # Align Technology, Inc. (ALGN) — Research memo
 
-_Version 8 · Updated 2026-12-14T21:44:13.056624+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-16T21:43:58.196243+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -47,4 +47,9 @@ No material change.
 ### 2026-12-14T21:44:13.056624+00:00
 14 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM FCF on the Q3 2026 stack.  
 Since 12 Dec, the news batch is only a listed-options data headline—not material to the case.  
+No material change.
+
+### 2026-12-16T21:43:58.196243+00:00
+16 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM FCF on the Q3 2026 stack.  
+Since 14 Dec, news is forecasts, options charts and a third-party valuation headline—not material to the case.  
 No material change.

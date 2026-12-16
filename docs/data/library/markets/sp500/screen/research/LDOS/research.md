@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 50 · Updated 2026-12-14T22:45:00.789550+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-16T22:52:50.127491+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -247,5 +247,10 @@ The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes a
 
 ### 2026-12-14T22:45:00.789550+00:00
 This batch adds indexed Sea Dart bull-case commentary and a Booz Allen peer piece—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
+The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.
+
+### 2026-12-16T22:52:50.127491+00:00
+This batch adds indexed PrSM sensor test headlines, an ~$88.1m UK undersea acoustics award and GuruFocus valuation commentary—no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
 The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.

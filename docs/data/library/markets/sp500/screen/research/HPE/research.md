@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 49 · Updated 2026-12-14T22:55:40.229850+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-16T23:09:03.851309+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Audited FY2026 10-K adds disclosure but still highlights inventory volatility and supply constraints; post-Q4 margin and leverage worries continue to temper the strong buy screen.
+Rationale: FY2026 10-K remains the anchor; post-filing headlines highlight executive share sales and mixed valuation views, so research still weakens rather than confirms the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -243,3 +243,8 @@ Post-Q4 margin, inventory and leverage worries versus the strong buy screen are 
 The filing set now includes the FY2026 Form 10-K (period ended 31 October 2026), filed 14 December; prior refreshes had only the 23 November earnings 8-K beyond the Q3 10-Q.
 Since 11 December, headlines centre on reported CFO and EVP share sales, an automatic shelf registration, and a recap of security incidents described as immaterial; AI-networking and screener pieces are mixed.
 The 10-K still flags volatile inventory, component shortages, and backlog dynamics; post-Q4 margin and leverage concerns versus the strong buy screen are unchanged.
+
+### 2026-12-16T23:09:03.851309+00:00
+Since the 14 December refresh, headlines widen coverage of reported executive share sales (~$21.5m) and add an I-NET Morpheus cloud win; GuruFocus and Trefis pieces mix bullish momentum with DCF below the cited price.  
+Sector AI-server and memory-cost items cite peers only; commentary reiterates that management does not expect recent server-margin gains to persist.  
+No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.

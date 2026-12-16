@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 32 · Updated 2026-12-14T22:28:33.552012+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-16T22:33:41.620435+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.55
-Rationale: Filed nine-month OCF ~$122.7B supports the screen, but the 9 Dec 10-Q control weaknesses and probes plus Washington and AI risk-off press still weaken the strong buy case.
+Confidence: 0.54
+Rationale: Filed nine-month OCF of $122.7B supports the screen, but NY AG and board probes plus Huang testimony press deepen governance risk and still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -156,3 +156,8 @@ Regulatory, governance, accounting and litigation overhang is unchanged; quantit
 13–14 Dec press cites AI-led risk-off, NVDA weakness and reported lows, with Huang’s post-reinstatement rally fully reversed in coverage; analysts reportedly cut targets amid neocloud-funding and scrutiny themes.  
 Headlines flag Washington as the next catalyst, including press on a 17 Dec Senate session; commentary on the filed 10-Q and export controls dominates—not new company disclosures.  
 The 22:28 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K; nine-month operating cash flow remains $122.7B on that filing.
+
+### 2026-12-16T22:33:41.620435+00:00
+15–16 Dec press adds a reported NY attorney-general probe on Huang affairs and Megaspeed, board scrutiny over his reinstatement, and coverage of closed testimony revelations; shares bounced on China chip-cooperation readouts after fresh multi-month lows.  
+Press cites Anthropic chip-purchase talks and Commerce Secretary Lutnick’s 17 Dec Senate session; no new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q in the pack.  
+Nine-month operating cash flow remains $122.7B on that filing; governance and regulatory overhang deepens versus the 14 Dec refresh.

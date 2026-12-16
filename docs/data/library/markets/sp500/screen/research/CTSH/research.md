@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 52 · Updated 2026-12-14T22:03:08.643739+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-16T22:08:18.058171+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Refreshed Q3 revenue and FCF still support the screen, but unconfirmed Citi outsourcing-cut and AI-peer headlines mildly weaken the strong-buy case; no new EDGAR after 29 Oct 2026.
-RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
+Confidence: 0.72
+Rationale: Q3 revenue and FCF still support the screen; Rabobank and Gemini AI headlines aid the pivot narrative, but unconfirmed Citi outsourcing cuts and competitive AI risk still mildly weaken the strong-buy case.
+RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
 
@@ -258,3 +258,8 @@ Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green
 The 14 Dec batch since 12 Dec adds Form 144 officer sale intent, Yahoo relative-performance commentary, and an Accenture peer headline—not new fundamentals.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
 Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-16T22:08:18.058171+00:00
+The 16 Dec batch since 14 Dec adds a 15 Dec 8-K filing (amended and restated by-laws), Yahoo/Rabobank ten-year AI mortgage-utility headlines, and Google Cloud Gemini AI-agent launches; options pages and generic analyst round-ups are not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow of $925m versus $459m in Q2.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

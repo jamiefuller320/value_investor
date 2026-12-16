@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 20 · Updated 2026-12-14T22:13:45.632618+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-16T22:20:21.479360+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: No new filings since 25 Nov TR-1; last ops is 21 Oct Q3 RNS and news is thin. Screen buy fits quality/GARP, but FCF mismatch and cyclical, regulatory, liquidity and leverage risks keep research neutral on a full buy.
+Rationale: No RNS after 25 Nov TR-1; last ops remains 21 Oct Q3 RNS. 15 Dec Kalkine cash-conversion note is third-party only. Buy fits quality/GARP but FCF mismatch and cyclical, regulatory, liquidity and leverage risks stay neutral vs full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -99,4 +99,9 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 ### 2026-12-14T22:13:45.632618+00:00
 14 Dec news batch adds eight unrelated Google hits plus a 13 Dec Yahoo quality-screener listicle mentioning Hochschild—no company disclosure.  
 Filings pull (14 Dec) shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-16T22:20:21.479360+00:00
+16 Dec news batch adds five unrelated Google hits, 15 Dec Kalkine cash-conversion commentary, and a Yahoo quote page—no company disclosure.  
+16 Dec filings pull shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

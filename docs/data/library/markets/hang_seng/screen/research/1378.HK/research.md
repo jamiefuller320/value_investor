@@ -1,6 +1,6 @@
 # China Hongqiao Group Limited (1378.HK) — Research memo
 
-_Version 59 · Updated 2026-12-14T21:38:54.165558+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-16T21:38:38.622699+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filing-aligned ~RMB39.0bn OCF and HK165c proposed dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures since 12 Dec.
+Rationale: Filing-aligned ~RMB39.0bn OCF and HK165c proposed dividend still support the strong_buy screen; cyclical and leverage risks persist, with no new HKEX disclosures in sources as of 16 Dec.
 RiskTags: cyclical, leverage, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -294,4 +294,9 @@ Yahoo `quarterly_cashflow` is still empty; today’s Yahoo income refresh carrie
 ### 2026-12-14T21:38:54.165558+00:00
 Sources refreshed 14 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filing bodies).  
 Since the 12 Dec memo: one false-positive news hit (Esco Technologies); no Hongqiao-relevant items and no new HKEX results or trading updates in sources.  
+Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.
+
+### 2026-12-16T21:38:38.622699+00:00
+Sources refreshed 16 Dec 2026; filing-aligned FY2025 metrics are unchanged (~RMB39.0bn operating cash flow, HK165c proposed final dividend per filing bodies).  
+Since the 14 Dec memo: two false-positive news hits (Cisco “1,378 shares” stories); no Hongqiao-relevant items and no new HKEX results or trading updates in sources.  
 Yahoo `quarterly_cashflow` is still empty; screen TTM free cash flow remains unverified against filings.

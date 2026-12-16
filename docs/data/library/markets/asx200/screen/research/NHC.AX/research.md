@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 17 · Updated 2026-12-14T22:57:52.349838+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-16T23:12:10.505726+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -84,4 +84,9 @@ Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen
 ### 2026-12-14T22:57:52.349838+00:00
 Three incremental Simply Wall St/Yahoo pieces on valuation and the Malabar narrative; third-party commentary only, not new issuer filings in the supplied pack.  
 Filings and vendor financials re-fetched 14 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-16T23:12:10.505726+00:00
+Three incremental Kalkine pieces on hybrid securities terms and completion; third-party commentary only, not new issuer filings in the supplied pack.  
+Filings and vendor financials re-fetched 16 Dec; FY26 annual and H1 bodies unchanged—cyclical pressure and the November hybrid offer remain.  
 Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.

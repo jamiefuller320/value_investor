@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 51 · Updated 2026-12-14T22:45:37.432287+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-16T22:53:32.859997+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.71
-Rationale: Earnings-week editorials mix beat-preview and buyback bulls with target cuts and memory-glut pieces; no new filings—research still only partly aligns with strong buy before 17 Dec.
+Confidence: 0.72
+Rationale: Headlines cite a reported $8.5bn Apple US-memory deal and a pre-earnings rally, offset by BofA’s 2027 target reset and analyst PT trims—no new filings; research still only partly aligns with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -251,3 +251,8 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
 14 Dec coverage centres on 17 Dec Q1 results after a wave of analyst target cuts, offset by beat-preview and buyback-restart bulls and MU gaining on the session despite a wider tech selloff.  
 Headlines tie Oracle earnings week to AI-trade scrutiny; Seeking Alpha mixes memory-glut concern with strong-buy editorials—editorial only.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.
+
+### 2026-12-16T22:53:32.859997+00:00
+16 Dec coverage highlights a reported $8.5bn expanded Apple US 5G-modem memory deal and MU up roughly 6–8% ahead of 17 Dec Q1 results.  
+BofA’s 2027 target reset, analyst fair-value trims and durability-test pieces sit alongside beat-preview bulls; no new filings.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.

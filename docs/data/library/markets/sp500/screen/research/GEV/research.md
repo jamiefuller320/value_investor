@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 50 · Updated 2026-12-14T22:40:40.663194+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-16T22:48:26.815033+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.58
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; 14 Dec Citi Buy is commentary-only—oversupply, offshore wind and the FCF-basis gap still weaken the buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
+Confidence: 0.59
+Rationale: Press cites doubled dividend and $20bn buyback plus CEO-chair role; no new SEC filing in pack. Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn—core risks weaken the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration, governance
 
 ## Weekly updates
 
@@ -248,3 +248,8 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and F
 14 Dec batch centres on Citigroup’s upgrade to Buy (price target $988) and a ~4% share move, plus backlog/AI-power commentary; no new SEC filings in the pack.  
 22:40 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-16T22:48:26.815033+00:00
+16 Dec headlines cite a doubled quarterly dividend to $1, buyback authorisation raised to $20bn, and CEO Scott Strazik named board chair, alongside an AI-infrastructure sector rebound; no new SEC filings in the pack.  
+22:47 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and FCF-basis gaps remain unresolved; commentary also flags insider buying and overheated shares.

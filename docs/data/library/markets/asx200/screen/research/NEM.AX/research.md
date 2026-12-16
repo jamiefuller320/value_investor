@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 44 · Updated 2026-12-14T22:46:13.861629+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-16T22:54:13.996363+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: File-set FCF still supports the buy screen; December press cites a ~12% three-month fall and likely 2027 cost rises, with bullion/miner volatility mildly weakening near-term comfort.
+Rationale: File-set FCF still supports the buy screen; mid-December press balances liquidity and debt reduction against gold below US$3,800 and shares off August highs, mildly weakening near-term comfort.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -220,3 +220,8 @@ Filings index refreshed at 10:01 on 12 Dec with 20 items; no new company-specifi
 Since 12 Dec, five items: yfinance on NEM’s ~12% three-month decline, Q4 2026 as the strongest gold quarter and likely 2027 unit-cost rises; macro gold/miner leverage pieces are sector-wide.  
 Buy screen and zero model passes unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed 14 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-16T22:54:13.996363+00:00
+Since 14 Dec, two yfinance items cite strong liquidity, cash flows and debt reduction for growth and returns, and note shares up 6% over a year but 23% below August highs after gold fell below US$3,800 following the Fed’s 9 Dec hike.  
+Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed 16 Dec with 20 items; no new company-specific disclosure in the batch.

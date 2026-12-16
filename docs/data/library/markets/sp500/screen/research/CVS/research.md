@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 52 · Updated 2026-12-14T22:03:29.089392+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-16T22:10:10.587907+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 and annual filing profits and cash still support accumulate; post-12 Dec news is valuation commentary and PR only—split and MA risks keep research below the strong-buy screen.
+Rationale: Q3 profits and cash in filings still support accumulate; new headlines stress MA cost and split risks against undervaluation pieces—research weakens, not confirms, the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -257,4 +257,9 @@ No material change to the accumulate overlay versus the 11 Dec refresh.
 ### 2026-12-14T22:03:29.089392+00:00
 Since the 12 Dec refresh, headlines add dividend and undervaluation commentary, a Seeking Alpha valuation-versus-risks piece, Omnicare interim-CEO PR, and Aetna maternal-care initiatives (news only, not filings).  
 UnitedHealth Medicare Advantage commentary still frames sector pressure including CVS; retail-media and seasonal consumer items are operational noise.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.
+
+### 2026-12-16T22:10:10.587907+00:00
+Since the 14 Dec refresh, headlines add yfinance/Trefis Medicare medical-cost and “what could go wrong” risk framing, undervaluation pieces tied to Omnicare interim leadership, and peer Medicare audit/star-rating noise (news only, not filings).  
+MarketWatch relative underperformance and dividend-versus-split commentary rehash the Nov split reaction; drone delivery, MMR vaccines and store-opening items are operational PR.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.

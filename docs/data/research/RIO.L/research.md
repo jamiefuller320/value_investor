@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 23 · Updated 2026-12-14T22:37:07.675363+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-16T22:43:31.010421+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research is neutral on buy: secondary capital-release and copper narrative lacks RNS in sources; eight-week stable buy screen but ~0.73× statutory FCF dividend cover still caps conviction.
+Confidence: 0.74
+Rationale: Research modestly confirms buy via the 14 Dec year-end RNS on capital release and copper growth; ~0.73× statutory FCF dividend cover still weakens filing support for the screen.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -114,4 +114,9 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earn
 ### 2026-12-14T22:37:07.675363+00:00
 14 Dec secondary press reports ~$12bn portfolio capital release (above prior $5–10bn target), a $4bn copper push, and higher 2027 iron-ore/copper output; no RNS in `news_batch_20261214_223525.json`.  
 Buy screen unchanged: eight weeks at buy, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-16T22:43:31.010421+00:00
+15–16 Dec coverage is secondary broker reaction to the 14 Dec year-end investor update (UBS Buy, Deutsche Hold, RBC target raised with iron-ore caution); the confirming RNS is in filings (~$12bn capital release, $4bn copper push).  
+Buy screen unchanged: eight weeks at buy, stable trend, 13 model passes.  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.

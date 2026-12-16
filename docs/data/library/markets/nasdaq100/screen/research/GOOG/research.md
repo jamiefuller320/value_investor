@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 15 · Updated 2026-12-14T22:13:20.719782+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-16T22:19:40.378765+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: JPMorgan and Jefferies 2027 AI commentary modestly supports the buy screen, but unchanged TTM negative-FCF and no new Alphabet filings keep research only modestly aligned.
+Confidence: 0.59
+Rationale: Reuters-reported $1bn FTC school-search settlement bounds one AI-regulatory issue; sell-side 2027 themes modestly support the buy screen, but unchanged TTM negative-FCF keeps alignment cautious.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -82,4 +82,9 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K
 ### 2026-12-14T22:13:20.719782+00:00
 Since 12 Dec, JPMorgan names Alphabet among its top 2027 Magnificent Seven ideas; Jefferies highlights longer-term AI-agent positioning versus Meta despite early Gemini-vs-Muse tests.  
 Arnold Foundation’s reported 13F is concentrated in Alphabet; Seeking Alpha rating pieces and a sub-$283 technical headline are commentary only—not company filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+
+### 2026-12-16T22:19:40.378765+00:00
+Since 14 Dec, Reuters reports Google agreed to pay about $1bn and let schools opt out of AI mode in an FTC settlement (court documents filed 16 Dec).  
+Headlines also cite Wells Fargo comfort, NYT AI partnership expansion, and a reported 52-week low; BMO 2027 internet themes and chip/quantum commentary are sell-side noise, not new SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).

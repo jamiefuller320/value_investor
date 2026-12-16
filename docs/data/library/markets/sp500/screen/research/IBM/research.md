@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 51 · Updated 2026-12-14T22:14:13.180250+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-16T22:21:09.481375+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Stifel target uplift and repeated quantum/post-quantum press do not refresh filing-backed fundamentals, leaving research neutral on the screen buy case.
-RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
+Rationale: Export-control headlines and sceptical quantum commentary add noise but do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
+RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
 
@@ -252,4 +252,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-14T22:14:13.180250+00:00
 Since the 12 Dec run, headlines extend Quantum Day follow-on: Stifel reportedly lifts its target to $285 and cites durable quantum leadership, while pieces repeat the ~$30bn ambition and CEO “conservative” framing amid a cited ~11% monthly gain.  
 Coverage restates IBM–AWS transformation and marketplace themes, NVIDIA AI-quantum convergence read-through, and US quantum export controls as sector context; a Salesforce comparison adds no issuer fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-16T22:21:09.481375+00:00
+Since the 14 Dec run, headlines cite a reported ~2.9% decline as US quantum export controls take effect, alongside sceptical Seeking Alpha pieces on quantum monetisation and repeated ~$30bn Quantum Day framing.  
+Coverage also restates IBM–AWS AI-agent partnership themes and contrasts nearer-term order growth in another segment versus the long quantum revenue horizon; Traders Union flags a golden-cross path toward ~$280.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

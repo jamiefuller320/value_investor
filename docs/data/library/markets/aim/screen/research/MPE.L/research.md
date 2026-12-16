@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 51 · Updated 2026-12-14T22:26:46.960741+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-16T22:31:43.931742+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Empty news batch; 14 Dec buyback and routine CFO PDMR only; 27 Nov crop still supports strong_buy but cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
+Rationale: 16 Dec £5m buyback extension and steady purchases support the cash case; 27 Nov crop underpins strong_buy; cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -255,3 +255,8 @@ Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$14
 News batch since 12 Dec is empty; no new articles in the supplied sources.  
 Filings add 14 Dec buyback (VWAP ~1,834.24p on 11 Dec purchases) and routine CFO PDMR option exercise/sale; substantive set still ends at 27 Nov crop update.  
 Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged).
+
+### 2026-12-16T22:31:43.931742+00:00
+Filings add 15 Dec buyback (VWAP ~1,855.85p), 16 Dec £5m programme extension to 15 Mar 2027, and routine deferred-bonus PDMR options; substantive set still ends at 27 Nov crop update.  
+News batch since 14 Dec is empty; no new articles in the supplied sources.  
+Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged); accumulate overlay unchanged.

@@ -1,6 +1,6 @@
 # Jack Henry & Associates, Inc. (JKHY) — Research memo
 
-_Version 4 · Updated 2026-12-14T22:21:20.107234+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-16T22:25:39.665366+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
-Rationale: Q1 FY27 filings and ~$507m FCF still support the screen buy; post-12 Dec news is only a syndicated forecast headline with no new SEC fact; competitive, regulatory and litigation overhangs are unchanged.
+Confidence: 0.72
+Rationale: Q1 FY27 filings and ~$507m FCF still support the screen buy; Barclays equal-weight cut on community-bank cyber risks is uncorroborated in SEC extracts; competitive, regulatory and litigation overhangs persist.
 RiskTags: competitive, regulatory, litigation
 
 ## Weekly updates
@@ -26,3 +26,8 @@ No material change. The news batch since the 11 Dec verdict is empty; filings an
 No material change since 12 Dec: the news batch has one syndicated stock-forecast headline (13 Dec), with no new SEC or operational detail.  
 The screen remains **buy** on ~$507m FCF; the Q1 FY27 and FY26 10-K picture is unchanged.  
 The December investor-solicitation headline is still uncorroborated in SEC extracts.
+
+### 2026-12-16T22:25:39.665366+00:00
+Barclays cut JKHY to equal-weight and lowered its price target to $155 from $190 (15 Dec), citing community-bank cyber risks; press reports link a ~5.4% fall to broader bank-sector weakness.  
+No new SEC filings; the screen remains **buy** on ~$507m FCF and the Q1 FY27 picture is unchanged.  
+Other headlines are syndicated forecasts, valuation pieces and fund-letter mentions with no new operational detail.

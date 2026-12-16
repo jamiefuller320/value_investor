@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 64 · Updated 2026-12-14T21:39:20.800730+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-16T21:39:14.749708+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.46
-Rationale: Research weakens the strong buy: HKEX 9M equity-adjusted profit +15.8% y/y holds on the 14 Dec refresh, but Yahoo Q3 net loss, negative revenue and vendor omissions leave cheapness unconfirmed.
+Rationale: Research weakens the strong buy: HKEX 9M equity-adjusted profit +15.8% y/y holds on the 16 Dec refresh, but Yahoo Q3 net loss, negative revenue and vendor omissions leave cheapness unconfirmed.
 RiskTags: regulatory, cyclical, accounting, governance
 
 ## Weekly updates
@@ -320,3 +320,8 @@ Financials refresh still carries forward several annual income rows with vendor 
 News since 12 Dec adds two unrelated Google News hits only (HK corporate-governance awards roundup and an unrelated BSE piece); no discrete China Life developments in supplied sources.  
 Sources refreshed 14 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 net loss are unchanged.  
 Financials refresh still carries forward several annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-16T21:39:14.749708+00:00
+News batch since 14 Dec returned no articles; no discrete China Life developments in supplied sources.  
+Sources refreshed 16 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% year on year; Yahoo’s 30 Sep 2026 negative revenue and Q3 net loss are unchanged.  
+Financials refresh still carries forward annual income rows with vendor omissions; screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.

@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 58 · Updated 2026-12-14T21:43:57.670835+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-16T21:43:38.419486+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Post-selloff value commentary and FY26 cash flow in the 9 Dec 8-K weaken a pure hold stance, but slower ARR and FY2027 outlook in the 14 Dec batch keep growth risk live.
+Confidence: 0.66
+Rationale: Post–Q4 derivative news mixes a near-low upgrade and AI product launches with sell ratings and confidence concerns; no new filings, so research mildly weakens hold while ARR risk stays live.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -286,3 +286,8 @@ Quantitative screen signal remains **strong buy**; Q3 FY2026 10-Q is still the l
 Since the 12 Dec refresh, the 14 Dec batch adds mostly post–Q4 derivative coverage (value-buy versus hold/fold on slower ARR and FY2027 outlook, Michael Burry stake, AI commoditisation); options quotes and peer pieces dominate.  
 The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
 Quantitative screen signal is now **hold**.
+
+### 2026-12-16T21:43:38.419486+00:00
+Since the 14 Dec refresh, the 16 Dec batch adds mixed post–Q4 items: a near-52-week-low upgrade and AI shopping-agent/CX headlines versus new sell ratings and bearish Q4-confidence commentary; options noise dominates.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **hold**.

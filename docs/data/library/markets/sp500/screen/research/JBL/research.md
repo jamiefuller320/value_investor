@@ -1,15 +1,15 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 50 · Updated 2026-12-14T22:43:55.057747+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-16T22:51:37.175389+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: caution
+Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Pre-earnings previews mildly support AI demand, but leverage, negative tangible book and unresolved screen–filing EPS tension still weaken the buy case.
+Confidence: 0.74
+Rationale: Filed Q1 beat and raised FY27 outlook confirm AI-led demand and cash generation, but cyclical EMS exposure, customer concentration, leverage and negative tangible equity still cap conviction versus the screen buy.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -250,3 +250,8 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 Since the 12 Dec refresh, commentary-only Q1 earnings previews (Benzinga, Quiver, Simply Wall St) plus a bullish AI-infrastructure piece and a 14–18 Dec earnings-calendar mention; listed-options quote pages fill much of the batch.
 14 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
 Screen–filing earnings reconciliation remains unresolved; no new filing bodies in the supplied index.
+
+### 2026-12-16T22:51:37.175389+00:00
+Fiscal Q1 2027 on the 16 Dec 8-K: revenue $12.5bn, core diluted EPS $4.96; FY27 outlook raised to $50.4bn revenue, $22.25 core EPS and $1.8bn+ adjusted free cash flow.
+News since 14 Dec centres on the beat-and-raise and AI-infrastructure read-through; one piece trims fair value on sector multiple reset (~US$406 to ~US$389).
+The 16 Dec financial pull still carries TTM OCF ~$2.0bn and FCF ~$1.37bn; the Q1 balance sheet shows higher receivables and inventory, net debt near ~$2.0bn, and equity below goodwill and intangibles.

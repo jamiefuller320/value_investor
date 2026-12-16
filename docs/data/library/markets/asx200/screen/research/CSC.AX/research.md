@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 57 · Updated 2026-12-14T22:02:36.636899+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-16T22:07:22.640324+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.57
-Rationale: Syndicated Pinto Valley ops and pullback headlines add no corroborated filing news; low-end 2026 guidance and pending Cozamin close unchanged—research stays neutral on hold.
+Rationale: No new articles or indexed filings since 14 Dec; Q3 EBITDA, low-end 2026 guidance and pending Cozamin close unchanged—research remains neutral on hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, litigation, other
 
 ## Weekly updates
@@ -285,3 +285,8 @@ No material change to the hold case; primary interim financial disclosure gaps i
 Two new articles (13–14 Dec): Kalkine reports Pinto Valley back to normal operations after crusher repairs; TheBull notes a share pullback as the relief rally pauses.
 No indexed primary disclosure in the pack; Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing) are unchanged.
 No material change to the hold case; interim financial disclosure gaps in the pack persist.
+
+### 2026-12-16T22:07:22.640324+00:00
+No new articles in the 16 Dec incremental news batch since the 14 Dec refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.

@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 50 · Updated 2026-12-14T22:02:53.489757+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-16T22:07:47.613887+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: A cited ~$100bn campus-refresh opportunity and Splunk SecOps colour modestly support the buy screen; GuruFocus DCF overvaluation, rally headlines and no new SEC bodies cap conviction.
+Rationale: Campus-refresh, Morgan Stanley growth-beyond-AI and Agentic-AI colour modestly support buy; Zacks P/E overvaluation, ex-CEO cycle warnings and no new SEC bodies cap conviction.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -248,3 +248,8 @@ No new SEC filing bodies in the supplied sources.
 Since the 12 Dec pass, Yahoo cites a ~$100bn campus-network refresh opportunity from AI and security; headlines also note a ~3.7% 14 Dec session gain and GuruFocus DCF overvaluation.  
 Splunk SecOps and export-scandal cybersecurity colour are narrative only; Arista, Ciena and HPE are peer noise, with many options-quote items.  
 No new SEC filing bodies; **buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue per the snapshot.
+
+### 2026-12-16T22:07:47.613887+00:00
+Since the 14 Dec pass, Morgan Stanley cites growth beyond data centres; Yahoo covers a US$9m Agentic AI consortium and Richard Sutton as Chief AI Advisor, plus William Blair post-quantum beneficiary colour.  
+Headlines repeat comeback and cybersecurity-demand themes; Zacks frames ~20.8× P/E as overvalued and ex-CEO Chambers warns on AI failures and recession risk.  
+No new SEC filing bodies in supplied sources; **buy** screen unchanged at Q1 FY27 ~US$18.5bn revenue per the snapshot.

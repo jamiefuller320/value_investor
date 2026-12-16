@@ -1,6 +1,6 @@
 # Thai Beverage Public Company Limited (Y92.SI) — Research memo
 
-_Version 12 · Updated 2026-12-14T22:40:18.795225+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-16T22:47:11.474508+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Buy screen still fits on annual cash and yield, but unverified TTM FCF, leverage and governance gaps limit confirmation; one Sabeco-dividend headline is not Y92-specific.
+Rationale: Buy screen still fits on annual cash and yield, but unverified TTM FCF plus leverage and governance gaps limit confirmation; no new Y92-specific headlines in the 16 Dec batch.
 RiskTags: governance, leverage, cyclical, regulatory
 
 ## Weekly updates
@@ -68,3 +68,8 @@ Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM
 14 Dec headline cites large Feb-2027 Sabeco dividends to Thai investors; Y92’s stake is not detailed in the batch.  
 H2 FY2026 call themes, on-file extracts and Sep/Oct management items are unchanged.  
 Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF stays unverified.
+
+### 2026-12-16T22:47:11.474508+00:00
+No material Y92-specific change: the 16 Dec news batch since 14 Dec is one unrelated Tingyi (322) valuation headline only.  
+H2 FY2026 call themes, filing-pack gaps, Sabeco-dividend context and Sep/Oct management items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.

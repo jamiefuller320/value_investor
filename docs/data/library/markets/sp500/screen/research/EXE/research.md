@@ -1,6 +1,6 @@
 # Expand Energy Corporation (EXE) — Research memo
 
-_Version 6 · Updated 2026-12-14T22:54:32.080655+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-16T23:07:58.834043+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: On-file cash flow still partly supports the screen, but no new disclosures, the Nov CP backstop and on-file governance, cyclical and leverage themes keep research below strong buy.
+Confidence: 0.72
+Rationale: Dec 8-K adds independent ex-bp director from Jan 2027, but Truist PT trim and unchanged on-file Q3 margin/FCF, leverage and cyclical themes still leave research below strong buy.
 RiskTags: cyclical, governance, regulatory, leverage
 
 ## Weekly updates
@@ -38,3 +38,8 @@ On-file Q3 margin/FCF, interim leadership, derivatives and leverage themes are u
 No new SEC filings since the 20 Nov commercial-paper 8-K; the indexed set is unchanged.
 12–14 Dec news is mostly EXE options pages plus syndicated Simply Wall St and Seeking Alpha pieces; no new earnings or guidance in the batch.
 On-file Q3 margin/FCF, interim leadership, derivatives and leverage themes are unchanged.
+
+### 2026-12-16T23:07:58.834043+00:00
+16 Dec 8-K appoints William Lin (former bp gas and low-carbon EVP) as an independent director from 4 Jan 2027; board expands to 11.
+News includes a Truist price-target cut to $117, dividend commentary and options pages; no new earnings or guidance in the batch.
+On-file Q3 margin/FCF, derivatives and leverage themes are unchanged.

@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 10 · Updated 2026-12-14T23:02:27.186805+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-16T23:18:49.127500+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: 12–14 Dec adds AI-capex downgrade commentary and open-model regulation risk via the Nvidia ecosystem; DCBBS uptime is marketing only; deeply negative TTM FCF and no new controls filings weaken the screen buy.
+Rationale: 15–16 Dec Bloomberg-linked restricted Nvidia server rental headlines keep export/regulatory overhang live; TTM free cash flow still deeply negative; sector rally and product news do not weaken the screen-buy caution.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -58,3 +58,8 @@ No new filing evidence on controls, liquidity or cash conversion.
 12–14 Dec batch is mostly sector AI-capex slowdown and Dell peer pieces; Sacks commentary flags open-model regulation risk for Nvidia-linked builders including SMCI.  
 12 Dec DCBBS/SuperCloud uptime coverage is product marketing only; no new SMCI disclosure on controls, liquidity or cash conversion.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).
+
+### 2026-12-16T23:18:49.127500+00:00
+15–16 Dec coverage adds Bloomberg-linked Alibaba/restricted Nvidia H200 SMCI server rental headlines and a tech/Jabil-driven peer rally; commentary still cites thin margins and customer concentration.  
+16 Dec VAST all-flash DCBBS storage launch is product marketing only; no new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn).

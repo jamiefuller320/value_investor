@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 35 · Updated 2026-12-14T21:41:00.078885+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-16T21:41:17.503516+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Ongoing buyback supports the screen buy, but £210m AT1 redemption is unconfirmed in supplied filings and flows plus dividend cover remain undisclosed since October.
+Rationale: Ongoing buyback and a 15 Dec NED purchase mildly support the screen buy, but £210m AT1 redemption completion and flows or dividend cover remain unconfirmed in supplied filings.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -175,3 +175,8 @@ The £200m buyback continues and £210m AT1 redemption remains due 14 December; 
 No trading update or accounts since the 21 October 2026 Q3 AUMA and flows RNS; the 14 December filings index adds only a routine Transaction in Own Shares RNS under the £200m buyback and a third-party Form 8.3 (Vesuvius).  
 14 December press is syndicated Kalkine on the FTSE 100 index review only—no primary disclosure on flows, leverage or dividend cover.  
 The £210m AT1 redemption was scheduled for 14 December per the 2 December RNS, but completion is not confirmed in the supplied indexed filings as of this refresh.
+
+### 2026-12-16T21:41:17.503516+00:00
+No trading update or accounts since the 21 October 2026 Q3 AUMA and flows RNS; new items are a 16 December PDMR RNS (NED share purchase on 15 December) and routine third-party Form 8.3/holdings notices.  
+Press is PDMR coverage, syndicated Kalkine and a generic Yahoo quote page—no primary disclosure on flows, leverage or dividend cover.  
+£210m AT1 redemption due 14 December per the 2 December RNS is still not confirmed in supplied indexed filings; the £200m buyback continues.

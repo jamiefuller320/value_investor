@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 8 · Updated 2026-12-14T22:22:48.709321+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-16T22:26:58.501183+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Q2 filings and separation still support value; press-reported Contego close is mildly constructive but unfiled; China, competition, recall and leverage themes still modestly temper the buy screen.
+Confidence: 0.66
+Rationale: Filed Q2 growth and separation still support value; CEO press on higher M&A spend is mildly constructive but unfiled; peer comparison, recall, leverage and litigation themes still modestly temper the buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior Charlotte targets
 Press reports completion of the $380 million Contego Medical tuck-in; no new SEC disclosures since the 2 Dec FY27 Q2 10-Q.  
 Sell-side initiations and further China portfolio reassessment coverage; otherwise options listings and spin-off commentary only.  
 Latest filed evidence remains Q2 growth, MiniMed separation, and prior recall, leverage and litigation themes.
+
+### 2026-12-16T22:26:58.501183+00:00
+Press cites CEO Geoff Martha targeting higher acquisition and venture spending on revenue-stage technologies; not in new filings.  
+Peer comparison press favours DexCom over Medtronic on growth and valuation; otherwise options listings and unrelated ticker noise.  
+No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior China, Contego, recall, leverage and litigation themes unchanged.

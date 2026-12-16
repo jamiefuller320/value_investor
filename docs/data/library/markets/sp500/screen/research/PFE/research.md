@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 51 · Updated 2026-12-14T22:31:38.978855+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-16T22:55:17.379953+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.71
-Rationale: Research still weakens the buy case: ELREXFIO Phase 3 is press-only and filings still end at Q3; leverage, litigation, dividend cover and patent-cliff risks persist.
+Confidence: 0.74
+Rationale: Research weakens the buy case: 15 Dec 8-K 2027 guidance cites ~$5bn patent losses and a below-Street outlook; target cuts and dividend–patent-cliff risks persist in press and filings.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -251,3 +251,8 @@ No new SEC filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and di
 The 14 Dec batch adds press that MagnetisMM-5 ELREXFIO beat a daratumumab-based triplet in relapsed multiple myeloma; not corroborated in new SEC filings.  
 Commentary repeats HSBC’s Buy and US$35 target, a scheduled 2027 financial outlook discussion, and dividend–FCF or obesity-pipeline pieces; most items are options quote pages.  
 No new company filings since the 3 Nov Q3 packet; Japan/Canada LNP litigation and dividend–FCF themes are unchanged in the file set.
+
+### 2026-12-16T22:55:17.379953+00:00
+The 15 Dec 8-K and press set **2027 financial guidance** below Wall Street, citing about **US$5bn patent-expiry headwinds** and a **2028 trough** narrative; press also reports cuts versus prior Street views.  
+Goldman Sachs and Morgan Stanley cut price targets to **US$24**; UBS flags Ibrance/Xtandi margin pressure amid a sharp 15–16 Dec share reaction in press.  
+EU Talzenna–Xtandi label expansion and ELREXFIO Phase III commentary are positives but remain largely press-only; Japan/Canada LNP litigation is unchanged in filings.

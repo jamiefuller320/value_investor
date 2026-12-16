@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 50 · Updated 2026-12-14T22:46:40.049519+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-16T22:54:46.725389+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.65
-Rationale: Pre-Q2 commentary stresses China, Sportswear and margin headwinds plus frozen dividend; Dick's optimism does not offset—research still weakens the buy before 17 Dec results.
+Rationale: Eve-of-Q2 commentary adds estimate cuts and cited Moody's dividend strain versus Jefferies Buy reiteration; results are unknown—research still weakens the buy before 17 Dec after-close earnings.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -250,3 +250,8 @@ Q2 FY27 on 17 Dec remains outside the supplied sources.
 Since the 12 Dec refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
 Headlines add a Q2 preview wave (Sportswear weakness, China and margin headwinds, smaller-rival share loss), frozen $0.41 dividend context, and Dick’s wholesale optimism versus no-rush-to-buy scepticism.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT and franchise-reset themes are unchanged; Q2 FY27 remains outside the supplied sources.
+
+### 2026-12-16T22:54:46.725389+00:00
+Since the 14 Dec refresh, commentary only on the eve of after-close Q2 on 17 Dec; no new SEC filings in the supplied set.  
+Headlines add estimate-cut and Moody’s-versus-dividend previews, China and tax-loss/valuation debate, and Jefferies reiterating Buy with a cited $60 target.  
+Q2 FY27 outcomes remain outside the supplied file set as of 16 Dec.

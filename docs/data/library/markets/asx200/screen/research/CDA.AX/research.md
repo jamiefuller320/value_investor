@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 10 · Updated 2026-12-14T22:00:53.570796+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-16T22:04:45.962626+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: FY26 filing-aligned cash is unchanged; the Kalkine Minelab/dividend item is uncorroborated, and cyclicality plus screen FCF-yield/valuation fails mean research only partly supports Hold.
+Rationale: FY26 filing-aligned cash is unchanged; new Kalkine interim-guidance and Eventide headlines are uncorroborated, and cyclicality plus screen FCF-yield/valuation fails mean research only partly supports Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-
 Since the 12 Dec refresh, the news batch adds one Kalkine headline on higher fully franked dividends and Minelab sales above AUD 360m; no new filing text in that window.  
 Yahoo annuals re-fetched 14 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior snapshot still shows raw Buy with Hold overlay (P/E 56.8; FCF-yield/earnings-quality fail).
+
+### 2026-12-16T22:04:45.962626+00:00
+Since the 14 Dec refresh, the news batch adds two Kalkine headlines on lifted interim earnings guidance and Eventide-related communications guidance; no new filing text in that window.  
+Yahoo annuals re-fetched 16 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-yield concerns are unchanged.

@@ -1,6 +1,6 @@
 # Repsol, S.A. (REP.MC) — Research memo
 
-_Version 4 · Updated 2026-12-14T23:00:34.866911+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-16T23:16:26.998230+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.56
-Rationale: Filing-backed FY2025–H1 2026 cash supports payouts, but zero model passes plus cyclical leverage and Venezuela/regulatory exposure prevent research fully endorsing the strong-buy screen.
+Rationale: Routine news only; filing-backed cash still supports payouts but zero model passes and cyclical, leverage and regulatory risks keep research from fully endorsing the strong-buy screen.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -28,3 +28,8 @@ Vendor financials refreshed; H1 2026 filing FCF €1.3bn and 11.3% leverage narr
 No material change since the 11 Dec filing-backed refresh.  
 News batch since 11 Dec 23:01 UTC returned zero articles.  
 Screen remains **strong_buy** (~0.85) with zero quantitative models passing; H1 FCF and leverage narrative unchanged.
+
+### 2026-12-16T23:16:26.998230+00:00
+News since 14 Dec adds only a third-party income-stock list mention (REPYY) and a routine share-price piece (~−1.7% to €25.95); no new company filings in the batch.  
+H1 FCF and leverage narrative from the 11 Dec IR-backed refresh is unchanged.  
+Screen remains **strong_buy** (~0.85) with zero quantitative models passing.

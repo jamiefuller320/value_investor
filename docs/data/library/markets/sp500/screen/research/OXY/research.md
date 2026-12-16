@@ -1,6 +1,6 @@
 # Occidental Petroleum Corporation (OXY) — Research memo
 
-_Version 7 · Updated 2026-12-14T22:58:15.001259+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-16T23:12:24.325794+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: The 4 Dec 8-K upsizes note tenders toward ~$2bn, affirming deleveraging; falling oil and third-party target cuts add cyclical pressure, so research only partly confirms the buy screen.
+Confidence: 0.68
+Rationale: Deleveraging via the Dec tender 8-K still supports the case, but Truist’s target cut, weak share momentum and cyclical oil themes weaken confirmation of the buy screen.
 RiskTags: cyclical, leverage, regulatory, litigation, governance, accounting, other
 
 ## Weekly updates
@@ -39,3 +39,8 @@ Prior commodity-cyclicality themes are unchanged in this batch.
 ### 2026-12-14T22:58:15.001259+00:00
 4 Dec 8-K reports upsized senior-note tender early results (pools raised to ~$747m and ~$1.25bn) and a covenant-related supplemental indenture; Q3 10-Q remains the latest interim accounts.  
 December news cites oil at multi-month lows and OXY share falls with the sector; coverage repeats low P/E versus peers and analyst target cuts without new issuer figures.
+
+### 2026-12-16T23:12:24.325794+00:00
+16 Dec news: Truist keeps Hold and cuts price target to $62; commentary cites roughly a 15% share fall over the past month and Berkshire dividend-safety angles, without new issuer figures.  
+No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
+Third-party US–China crude tariff pieces flag possible sector upside for OXY; outcome is unknown and not disclosed by the company.

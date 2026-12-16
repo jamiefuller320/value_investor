@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 39 · Updated 2026-12-14T22:22:22.216353+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-16T22:26:36.754574+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: FY26 filings unchanged; commentary-only news and unreconciled FCF (filing £187m vs screen TTM £75.5m) keeps research neutral on conviction versus the buy screen, not a weaken.
+Rationale: No new trading RNS since 14 Dec; commentary and PDMR-only news leave unreconciled FCF (filing £187m vs screen TTM £75.5m), so research stays neutral versus the buy screen, not a weaken.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -194,4 +194,9 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 ### 2026-12-14T22:22:22.216353+00:00
 14 Dec pull: one Kalkine commentary on easing cost headwinds; no new RNS or trading update in supplied sources.  
 Buy screen and FCF basis-mismatch overlay unchanged; manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-16T22:26:36.754574+00:00
+16 Dec pull: Kalkine commentary on cautious London trading; 15 Dec director/PDMR shareholding RNS in the filings index (TipRanks resummary)—no new trading or results RNS.
+Buy screen and FCF basis-mismatch overlay unchanged; manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

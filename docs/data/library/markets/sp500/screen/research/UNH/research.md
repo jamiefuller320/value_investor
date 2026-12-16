@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 52 · Updated 2026-12-14T23:04:26.596653+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-16T23:20:44.597427+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Valuation and sell-side rebound pieces are sentiment only; unresolved CMS star-rating litigation, Medicare Advantage exits and Medicaid margin risk still weaken the strong-buy screen case.
+Confidence: 0.61
+Rationale: Research still weakens strong buy: 2027 revenue trails consensus and Medicare scrutiny persists despite DOJ dismissal and a lifted 2026 EPS floor; CMS star-rating suit unchanged in this pack.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -260,3 +260,8 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 12–14 Dec news adds Medicaid funding-gap margin risk, 228-county 2027 Medicare Advantage exits, and bargain/rebound pieces after recent weakness; Morgan Stanley cites upside against unchanged CMS audit and star-rating stress.
 CMS star-rating litigation and Goldman’s conviction-list exit are unchanged; screen strong_buy cash metrics are unchanged.
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-16T23:20:44.597427+00:00
+15–16 Dec news reports dismissal of the DOJ’s ~$2.1bn Medicare fraud case, alongside a 2027 outlook (>US$23.50 adj. EPS floor, >US$457bn revenue) that trails consensus and a raised 2026 EPS guide (US$20.75) with pharmacy/Optum reshaping.  
+Coverage links a share slide to the revenue shortfall, thin margins, and an ongoing Medicare probe; CMS star-rating litigation from 24 Nov is unchanged in this pack.  
+Screen strong_buy cash metrics are unchanged; no new interim SEC filing body is supplied here.

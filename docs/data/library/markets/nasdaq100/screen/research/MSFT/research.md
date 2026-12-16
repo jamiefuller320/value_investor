@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 29 · Updated 2026-12-14T22:27:12.271811+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-16T22:32:07.796903+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Azure/M365 outages and IIS-linked breach headlines weigh on sentiment without new disclosures; the September filing picture is unchanged, so research still modestly confirms the buy screen.
+Confidence: 0.67
+Rationale: JPMorgan focus-list addition and cited 80m weekly Copilot users mildly support the screen; security patches and Nadella capex scepticism add noise without new filings—research still modestly confirms buy.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -146,4 +146,9 @@ No new SEC filings or sourced interim financials; the September filing-based pic
 ### 2026-12-14T22:27:12.271811+00:00
 A global Azure disruption—from a cited storage bug, not a cyberattack—affected M365 in West Europe, third-party apps and airline operations; Microsoft reported recovery.  
 Headlines link patched flaws to an Etherscan breach and hacks at many US agencies; Monday tech weakness on AI and Fed fears added pressure.  
+No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.
+
+### 2026-12-16T22:32:07.796903+00:00
+JPMorgan adds MSFT to its Analyst Focus List with a cited $625 target; headlines flag ~80m weekly Copilot users and a second patched security flaw within a week.  
+Nadella’s essay questioning endless AI compute sits beside surveys expecting Big Tech capex cuts and pullback commentary; a 16 December US tech rally is macro, not fundamental.  
 No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.
