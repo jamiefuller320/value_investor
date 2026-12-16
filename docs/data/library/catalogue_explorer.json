@@ -9629,35 +9629,10 @@
     "EDENP_EQ",
     "EKIP_EQ",
     "ELECP_EQ",
-    "ELIORP_EQ"
+    "ELIORP_EQ",
+    "ELISP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BIMp_EQ",
-      "venue": "PA",
-      "yahoo": "BIM.PA",
-      "isin": "FR0013280286",
-      "name": "BIM",
-      "seconds": 46.707,
-      "outcome": "miss",
-      "at": "2026-12-16T16:27:58.020185+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.783
-      },
-      "quoted_yahoo": "BIM.PA",
-      "screen_yahoo": "BIM.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.783,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BLCp_EQ",
       "venue": "PA",
@@ -10671,6 +10646,32 @@
       "home_resolved": false,
       "screen_seconds": 1.224,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ELISp_EQ",
+      "venue": "PA",
+      "yahoo": "ELIS.PA",
+      "isin": "FR0012435121",
+      "name": "ELIS",
+      "seconds": 157.173,
+      "outcome": "saved",
+      "at": "2026-12-16T17:05:47.223551+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.738
+      },
+      "quoted_yahoo": "ELIS.PA",
+      "screen_yahoo": "ELIS.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.738,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125727,58 +125728,78 @@
       "status": "pending",
       "queued_at": "2026-12-16T17:01:16.952442+00:00",
       "screen_yahoo": "ELEC.PA"
+    },
+    {
+      "t212_ticker": "ELISp_EQ",
+      "yahoo": "ELIS.PA",
+      "name": "ELIS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:05:47.223551+00:00",
+      "screen_yahoo": "ELIS.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ELIORp_EQ",
+    "t212_ticker": "ELISp_EQ",
     "venue": "PA",
-    "yahoo": "ELIOR.PA",
-    "isin": "FR0011950732",
-    "name": "ELIOR",
-    "seconds": 89.828,
+    "yahoo": "ELIS.PA",
+    "isin": "FR0012435121",
+    "name": "ELIS",
+    "seconds": 157.173,
     "outcome": "saved",
-    "at": "2026-12-16T17:02:58.395701+00:00",
-    "rows": 1,
+    "at": "2026-12-16T17:05:47.223551+00:00",
+    "rows": 2,
     "filings": [
       {
         "title": null,
-        "date": "2025-09-30",
-        "url": "https://filings.xbrl.org/969500LYSYS0E800SQ95/2025-09-30/ESEF/FR/0/969500LYSYS0E800SQ95-2025-09-30-0-fr/reports/969500LYSYS0E800SQ95-2025-09-30-0-fr.xhtml",
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/969500UX71LCE8MAY492/2025-12-31/ESEF/FR/0/969500UX71LCE8MAY492-2025-12-31-1-fr/reports/969500UX71LCE8MAY492-2025-12-31-1-fr.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/969500UX71LCE8MAY492/2024-12-31/ESEF/FR/0/969500UX71LCE8MAY492-2024-12-31-0-fr/reports/969500UX71LCE8MAY492-2024-12-31-0-fr.xhtml",
         "has_body": true
       }
     ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.224
+      "seconds": 0.738
     },
-    "quoted_yahoo": "ELIOR.PA",
-    "screen_yahoo": "ELIOR.PA",
+    "quoted_yahoo": "ELIS.PA",
+    "screen_yahoo": "ELIS.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.224,
-    "signal": "hold"
+    "screen_seconds": 0.738,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ELISp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:02:58.395701+00:00",
+  "updated_at": "2026-12-16T17:05:47.223551+00:00",
   "totals": {
-    "screened": 9628,
+    "screened": 9629,
     "signals": {
-      "buy": 2511,
+      "buy": 2512,
       "avoid": 2131,
       "hold": 1885,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9628,
-    "screen_seconds_sum": 137121.9400000006,
-    "screen_seconds_n": 9628,
+    "signals_n": 9629,
+    "screen_seconds_sum": 137122.67800000063,
+    "screen_seconds_n": 9629,
     "outcomes": {
       "miss": 5803,
-      "saved": 3825
+      "saved": 3826
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
