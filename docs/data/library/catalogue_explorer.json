@@ -9135,35 +9135,10 @@
     "ERD_CA_EQ",
     "ERO_CA_EQ",
     "ESI_CA_EQ",
-    "ETG_CA_EQ"
+    "ETG_CA_EQ",
+    "ET_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "DFY_CA_EQ",
-      "venue": "CA",
-      "yahoo": "DFY.TO",
-      "isin": "CA24477T1003",
-      "name": "DFY",
-      "seconds": 0.839,
-      "outcome": "miss",
-      "at": "2026-12-16T09:28:03.417816+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.621
-      },
-      "quoted_yahoo": "DFY.TO",
-      "screen_yahoo": "DFY.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.621,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "DIIB_CA_EQ",
       "venue": "CA",
@@ -10177,6 +10152,32 @@
       "home_resolved": false,
       "screen_seconds": 0.49,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ET_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ET.TO",
+      "isin": "CA30041N1078",
+      "name": "ET",
+      "seconds": 0.837,
+      "outcome": "miss",
+      "at": "2026-12-16T09:36:40.755039+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.62
+      },
+      "quoted_yahoo": "ET.TO",
+      "screen_yahoo": "ET.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.62,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117654,50 +117655,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:35:49.261262+00:00",
       "screen_yahoo": "ERD.TO"
+    },
+    {
+      "t212_ticker": "ET_CA_EQ",
+      "yahoo": "ET.TO",
+      "name": "ET",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:36:40.755039+00:00",
+      "screen_yahoo": "ET.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ETG_CA_EQ",
+    "t212_ticker": "ET_CA_EQ",
     "venue": "CA",
-    "yahoo": "ETG.TO",
-    "isin": "CA29384J1030",
-    "name": "ETG",
-    "seconds": 0.706,
+    "yahoo": "ET.TO",
+    "isin": "CA30041N1078",
+    "name": "ET",
+    "seconds": 0.837,
     "outcome": "miss",
-    "at": "2026-12-16T09:36:29.529593+00:00",
+    "at": "2026-12-16T09:36:40.755039+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.49
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.62
     },
-    "quoted_yahoo": "ETG.TO",
-    "screen_yahoo": "ETG.TO",
+    "quoted_yahoo": "ET.TO",
+    "screen_yahoo": "ET.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.49,
-    "signal": "hold"
+    "screen_seconds": 0.62,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ET_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:36:29.529593+00:00",
+  "updated_at": "2026-12-16T09:36:40.755039+00:00",
   "totals": {
-    "screened": 9134,
+    "screened": 9135,
     "signals": {
-      "buy": 2352,
+      "buy": 2353,
       "avoid": 1959,
       "hold": 1747,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9134,
-    "screen_seconds_sum": 136703.2670000009,
-    "screen_seconds_n": 9134,
+    "signals_n": 9135,
+    "screen_seconds_sum": 136703.8870000009,
+    "screen_seconds_n": 9135,
     "outcomes": {
-      "miss": 5311,
+      "miss": 5312,
       "saved": 3823
     }
   },
