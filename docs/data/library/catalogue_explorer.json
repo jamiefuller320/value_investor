@@ -9293,35 +9293,10 @@
     "NVO_CA_EQ",
     "NWC_CA_EQ",
     "OBE_CA_EQ",
-    "OCG_CA_EQ"
+    "OCG_CA_EQ",
+    "OGC_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MDNA_CA_EQ",
-      "venue": "CA",
-      "yahoo": "MDNA.TO",
-      "isin": "CA58490H1073",
-      "name": "MDNA",
-      "seconds": 0.879,
-      "outcome": "miss",
-      "at": "2026-12-16T10:13:17.799115+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.659
-      },
-      "quoted_yahoo": "MDNA.TO",
-      "screen_yahoo": "MDNA.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.659,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "MDP_CA_EQ",
       "venue": "CA",
@@ -10335,6 +10310,32 @@
       "home_resolved": false,
       "screen_seconds": 0.6,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "OGC_CA_EQ",
+      "venue": "CA",
+      "yahoo": "OGC.TO",
+      "isin": "CA6752224007",
+      "name": "OGC",
+      "seconds": 0.747,
+      "outcome": "miss",
+      "at": "2026-12-16T10:23:48.318170+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.521
+      },
+      "quoted_yahoo": "OGC.TO",
+      "screen_yahoo": "OGC.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.521,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118154,50 +118155,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:22:59.527716+00:00",
       "screen_yahoo": "NWC.TO"
+    },
+    {
+      "t212_ticker": "OGC_CA_EQ",
+      "yahoo": "OGC.TO",
+      "name": "OGC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:23:48.318170+00:00",
+      "screen_yahoo": "OGC.TO"
     }
   ],
   "last": {
-    "t212_ticker": "OCG_CA_EQ",
+    "t212_ticker": "OGC_CA_EQ",
     "venue": "CA",
-    "yahoo": "OCG.TO",
-    "isin": "CA69002Q1054",
-    "name": "OCG",
-    "seconds": 0.827,
+    "yahoo": "OGC.TO",
+    "isin": "CA6752224007",
+    "name": "OGC",
+    "seconds": 0.747,
     "outcome": "miss",
-    "at": "2026-12-16T10:23:28.054847+00:00",
+    "at": "2026-12-16T10:23:48.318170+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.6
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.521
     },
-    "quoted_yahoo": "OCG.TO",
-    "screen_yahoo": "OCG.TO",
+    "quoted_yahoo": "OGC.TO",
+    "screen_yahoo": "OGC.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.6,
-    "signal": "avoid"
+    "screen_seconds": 0.521,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "OGC_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:23:28.054847+00:00",
+  "updated_at": "2026-12-16T10:23:48.318170+00:00",
   "totals": {
-    "screened": 9292,
+    "screened": 9293,
     "signals": {
-      "buy": 2390,
+      "buy": 2391,
       "avoid": 2035,
       "hold": 1781,
       "insufficient_data": 3044,
       "strong_buy": 42
     },
-    "signals_n": 9292,
-    "screen_seconds_sum": 136838.25200000082,
-    "screen_seconds_n": 9292,
+    "signals_n": 9293,
+    "screen_seconds_sum": 136838.77300000083,
+    "screen_seconds_n": 9293,
     "outcomes": {
-      "miss": 5469,
+      "miss": 5470,
       "saved": 3823
     }
   },
