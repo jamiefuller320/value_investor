@@ -9010,28 +9010,10 @@
     "ARE_CA_EQ",
     "ARG_CA_EQ",
     "ARIS_CA_EQ",
-    "ASM_CA_EQ"
+    "ASM_CA_EQ",
+    "ASTL_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NACB1_US_EQ",
-      "venue": "US",
-      "yahoo": "NACB1",
-      "isin": "US67115G2049",
-      "name": "NACB",
-      "seconds": 4.062,
-      "outcome": "miss",
-      "at": "2026-12-15T05:16:29.419530+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.982
-      },
-      "screen_seconds": 3.982,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "NTH_US_EQ",
       "venue": "US",
@@ -10032,6 +10014,32 @@
       "home_resolved": false,
       "screen_seconds": 0.631,
       "signal": "buy"
+    },
+    {
+      "t212_ticker": "ASTL_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ASTL.TO",
+      "isin": "CA0156581070",
+      "name": "ASTL",
+      "seconds": 0.759,
+      "outcome": "miss",
+      "at": "2026-12-16T09:09:41.295676+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.95,
+        "seconds": 0.54
+      },
+      "quoted_yahoo": "ASTL.TO",
+      "screen_yahoo": "ASTL.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.54,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -117062,52 +117070,47 @@
     }
   ],
   "last": {
-    "t212_ticker": "ASM_CA_EQ",
+    "t212_ticker": "ASTL_CA_EQ",
     "venue": "CA",
-    "yahoo": "ASM.TO",
-    "isin": "CA0539061030",
-    "name": "ASM",
-    "seconds": 0.885,
+    "yahoo": "ASTL.TO",
+    "isin": "CA0156581070",
+    "name": "ASTL",
+    "seconds": 0.759,
     "outcome": "miss",
-    "at": "2026-12-16T09:09:29.648663+00:00",
+    "at": "2026-12-16T09:09:41.295676+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "buy",
-      "fits": true,
-      "data_quality_score": 1.0,
-      "seconds": 0.631
+      "signal": "avoid",
+      "fits": false,
+      "data_quality_score": 0.95,
+      "seconds": 0.54
     },
-    "quoted_yahoo": "ASM.TO",
-    "screen_yahoo": "ASM.TO",
+    "quoted_yahoo": "ASTL.TO",
+    "screen_yahoo": "ASTL.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.631,
-    "signal": "buy",
-    "handoff": {
-      "status": "pending",
-      "signal": "buy",
-      "t212_ticker": "ASM_CA_EQ"
-    }
+    "screen_seconds": 0.54,
+    "signal": "avoid"
   },
-  "updated_at": "2026-12-16T09:09:29.648663+00:00",
+  "updated_at": "2026-12-16T09:09:41.295676+00:00",
   "totals": {
-    "screened": 9009,
+    "screened": 9010,
     "signals": {
       "buy": 2302,
-      "avoid": 1918,
+      "avoid": 1919,
       "hold": 1715,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9009,
-    "screen_seconds_sum": 136619.22500000097,
-    "screen_seconds_n": 9009,
+    "signals_n": 9010,
+    "screen_seconds_sum": 136619.76500000097,
+    "screen_seconds_n": 9010,
     "outcomes": {
-      "miss": 5186,
+      "miss": 5187,
       "saved": 3823
     }
   },
