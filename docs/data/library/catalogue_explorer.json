@@ -9275,35 +9275,10 @@
     "MUX_CA_EQ",
     "MXG_CA_EQ",
     "MX_CA_EQ",
-    "NANO_CA_EQ"
+    "NANO_CA_EQ",
+    "NA_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LIRC_CA_EQ",
-      "venue": "CA",
-      "yahoo": "LIRC.TO",
-      "isin": "CA53680W1059",
-      "name": "LIRC",
-      "seconds": 3.899,
-      "outcome": "miss",
-      "at": "2026-12-16T10:08:52.119919+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.674
-      },
-      "quoted_yahoo": "LIRC.TO",
-      "screen_yahoo": "LIRC.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.674,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "LMCU_CA_EQ",
       "venue": "CA",
@@ -10317,6 +10292,32 @@
       "home_resolved": false,
       "screen_seconds": 0.655,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "NA_CA_EQ",
+      "venue": "CA",
+      "yahoo": "NA.TO",
+      "isin": "CA6330671034",
+      "name": "NA",
+      "seconds": 0.862,
+      "outcome": "miss",
+      "at": "2026-12-16T10:18:48.725279+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.636
+      },
+      "quoted_yahoo": "NA.TO",
+      "screen_yahoo": "NA.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.636,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118109,50 +118110,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:18:22.305881+00:00",
       "screen_yahoo": "MX.TO"
+    },
+    {
+      "t212_ticker": "NA_CA_EQ",
+      "yahoo": "NA.TO",
+      "name": "NA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:18:48.725279+00:00",
+      "screen_yahoo": "NA.TO"
     }
   ],
   "last": {
-    "t212_ticker": "NANO_CA_EQ",
+    "t212_ticker": "NA_CA_EQ",
     "venue": "CA",
-    "yahoo": "NANO.TO",
-    "isin": "CA63010A1030",
-    "name": "NANO",
-    "seconds": 0.879,
+    "yahoo": "NA.TO",
+    "isin": "CA6330671034",
+    "name": "NA",
+    "seconds": 0.862,
     "outcome": "miss",
-    "at": "2026-12-16T10:18:35.542225+00:00",
+    "at": "2026-12-16T10:18:48.725279+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.655
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.636
     },
-    "quoted_yahoo": "NANO.TO",
-    "screen_yahoo": "NANO.TO",
+    "quoted_yahoo": "NA.TO",
+    "screen_yahoo": "NA.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.655,
-    "signal": "avoid"
+    "screen_seconds": 0.636,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NA_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:18:35.542225+00:00",
+  "updated_at": "2026-12-16T10:18:48.725279+00:00",
   "totals": {
-    "screened": 9274,
+    "screened": 9275,
     "signals": {
-      "buy": 2387,
+      "buy": 2388,
       "avoid": 2026,
       "hold": 1777,
       "insufficient_data": 3042,
       "strong_buy": 42
     },
-    "signals_n": 9274,
-    "screen_seconds_sum": 136821.24800000084,
-    "screen_seconds_n": 9274,
+    "signals_n": 9275,
+    "screen_seconds_sum": 136821.88400000083,
+    "screen_seconds_n": 9275,
     "outcomes": {
-      "miss": 5451,
+      "miss": 5452,
       "saved": 3823
     }
   },
