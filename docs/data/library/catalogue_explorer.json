@@ -9578,35 +9578,10 @@
     "ARAMIP_EQ",
     "ARGP_EQ",
     "ASYP_EQ",
-    "ATAP_EQ"
+    "ATAP_EQ",
+    "ATEMEP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALPGp_EQ",
-      "venue": "PA",
-      "yahoo": "ALPG.PA",
-      "isin": "FR001400WXE7",
-      "name": "ALPG",
-      "seconds": 31.936,
-      "outcome": "miss",
-      "at": "2026-12-16T15:48:56.483500+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 2.49
-      },
-      "quoted_yahoo": "ALPG.PA",
-      "screen_yahoo": "ALPG.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 2.49,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ALPHEp_EQ",
       "venue": "PA",
@@ -10620,6 +10595,32 @@
       "home_resolved": false,
       "screen_seconds": 0.802,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ATEMEp_EQ",
+      "venue": "PA",
+      "yahoo": "ATEME.PA",
+      "isin": "FR0011992700",
+      "name": "ATEME",
+      "seconds": 88.18,
+      "outcome": "saved",
+      "at": "2026-12-16T16:20:09.262287+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.981
+      },
+      "quoted_yahoo": "ATEME.PA",
+      "screen_yahoo": "ATEME.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.981,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125433,51 +125434,78 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:16:52.855465+00:00",
       "screen_yahoo": "ANTIN.PA"
+    },
+    {
+      "t212_ticker": "ATEMEp_EQ",
+      "yahoo": "ATEME.PA",
+      "name": "ATEME",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:20:09.262287+00:00",
+      "screen_yahoo": "ATEME.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ATAp_EQ",
+    "t212_ticker": "ATEMEp_EQ",
     "venue": "PA",
-    "yahoo": "ALATA.PA",
-    "isin": "FR00140173Y6",
-    "name": "ALATA",
-    "seconds": 25.488,
-    "outcome": "miss",
-    "at": "2026-12-16T16:18:31.636679+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "ATEME.PA",
+    "isin": "FR0011992700",
+    "name": "ATEME",
+    "seconds": 88.18,
+    "outcome": "saved",
+    "at": "2026-12-16T16:20:09.262287+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/969500I4RF06BPM4AN82/2025-12-31/ESEF/FR/0/ateme-2025-12-31-1-fr/reports/ateme-2025-12-31-fr.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/969500I4RF06BPM4AN82/2024-12-31/ESEF/FR/0/ateme-2024-12-31-fr/reports/ateme-2024-12-31-fr.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.802
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.981
     },
-    "quoted_yahoo": "ALATA.PA",
-    "screen_yahoo": "ALATA.PA",
+    "quoted_yahoo": "ATEME.PA",
+    "screen_yahoo": "ATEME.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.802,
-    "signal": "avoid"
+    "screen_seconds": 0.981,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ATEMEp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:18:31.636679+00:00",
+  "updated_at": "2026-12-16T16:20:09.262287+00:00",
   "totals": {
-    "screened": 9577,
+    "screened": 9578,
     "signals": {
-      "buy": 2484,
+      "buy": 2485,
       "avoid": 2123,
       "hold": 1870,
       "insufficient_data": 3058,
       "strong_buy": 42
     },
-    "signals_n": 9577,
-    "screen_seconds_sum": 137074.15500000067,
-    "screen_seconds_n": 9577,
+    "signals_n": 9578,
+    "screen_seconds_sum": 137075.13600000067,
+    "screen_seconds_n": 9578,
     "outcomes": {
       "miss": 5754,
-      "saved": 3823
+      "saved": 3824
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
