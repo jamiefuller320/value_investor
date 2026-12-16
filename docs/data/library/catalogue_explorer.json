@@ -9448,35 +9448,10 @@
     "WPRT_CA_EQ",
     "WRG_CA_EQ",
     "WRN_CA_EQ",
-    "WTE_CA_EQ"
+    "WTE_CA_EQ",
+    "XAU_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TSND_CA_EQ",
-      "venue": "CA",
-      "yahoo": "TSND.TO",
-      "isin": "CA88105E1088",
-      "name": "TSND",
-      "seconds": 0.957,
-      "outcome": "miss",
-      "at": "2026-12-16T10:52:45.205927+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.733
-      },
-      "quoted_yahoo": "TSND.TO",
-      "screen_yahoo": "TSND.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.733,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "TSU_CA_EQ",
       "venue": "CA",
@@ -10490,6 +10465,32 @@
       "home_resolved": false,
       "screen_seconds": 0.5,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "XAU_CA_EQ",
+      "venue": "CA",
+      "yahoo": "XAU.TO",
+      "isin": "VGG4001R1047",
+      "name": "XAU",
+      "seconds": 0.988,
+      "outcome": "miss",
+      "at": "2026-12-16T11:02:37.933586+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.543
+      },
+      "quoted_yahoo": "XAU.TO",
+      "screen_yahoo": "XAU.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.543,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118822,50 +118823,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T11:01:17.615343+00:00",
       "screen_yahoo": "WPK.TO"
+    },
+    {
+      "t212_ticker": "XAU_CA_EQ",
+      "yahoo": "XAU.TO",
+      "name": "XAU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T11:02:37.933586+00:00",
+      "screen_yahoo": "XAU.TO"
     }
   ],
   "last": {
-    "t212_ticker": "WTE_CA_EQ",
+    "t212_ticker": "XAU_CA_EQ",
     "venue": "CA",
-    "yahoo": "WTE.TO",
-    "isin": "CA96145A2002",
-    "name": "WTE",
-    "seconds": 0.722,
+    "yahoo": "XAU.TO",
+    "isin": "VGG4001R1047",
+    "name": "XAU",
+    "seconds": 0.988,
     "outcome": "miss",
-    "at": "2026-12-16T11:02:18.842748+00:00",
+    "at": "2026-12-16T11:02:37.933586+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.5
+      "seconds": 0.543
     },
-    "quoted_yahoo": "WTE.TO",
-    "screen_yahoo": "WTE.TO",
+    "quoted_yahoo": "XAU.TO",
+    "screen_yahoo": "XAU.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.5,
-    "signal": "hold"
+    "screen_seconds": 0.543,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "XAU_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T11:02:18.842748+00:00",
+  "updated_at": "2026-12-16T11:02:37.933586+00:00",
   "totals": {
-    "screened": 9447,
+    "screened": 9448,
     "signals": {
-      "buy": 2447,
+      "buy": 2448,
       "avoid": 2080,
       "hold": 1826,
       "insufficient_data": 3052,
       "strong_buy": 42
     },
-    "signals_n": 9447,
-    "screen_seconds_sum": 136951.0690000008,
-    "screen_seconds_n": 9447,
+    "signals_n": 9448,
+    "screen_seconds_sum": 136951.6120000008,
+    "screen_seconds_n": 9448,
     "outcomes": {
-      "miss": 5624,
+      "miss": 5625,
       "saved": 3823
     }
   },
