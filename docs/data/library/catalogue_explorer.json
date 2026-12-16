@@ -9327,35 +9327,10 @@
     "PTM_CA_EQ",
     "PXT_CA_EQ",
     "PYR_CA_EQ",
-    "PZA_CA_EQ"
+    "PZA_CA_EQ",
+    "QBRA_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NUMI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "NUMI.TO",
-      "isin": "CA67054W1032",
-      "name": "NUMI",
-      "seconds": 4.041,
-      "outcome": "miss",
-      "at": "2026-12-16T10:22:08.671529+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.818
-      },
-      "quoted_yahoo": "NUMI.TO",
-      "screen_yahoo": "NUMI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.818,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "NVA_CA_EQ",
       "venue": "CA",
@@ -10369,6 +10344,32 @@
       "home_resolved": false,
       "screen_seconds": 0.745,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "QBRA_CA_EQ",
+      "venue": "CA",
+      "yahoo": "QBR-A.TO",
+      "isin": "CA7481931094",
+      "name": "QBR/A",
+      "seconds": 0.95,
+      "outcome": "miss",
+      "at": "2026-12-16T10:32:19.383083+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.732
+      },
+      "quoted_yahoo": "QBR-A.TO",
+      "screen_yahoo": "QBR-A.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.732,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118314,50 +118315,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:31:31.411329+00:00",
       "screen_yahoo": "PXT.TO"
+    },
+    {
+      "t212_ticker": "QBRA_CA_EQ",
+      "yahoo": "QBR-A.TO",
+      "name": "QBR/A",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:32:19.383083+00:00",
+      "screen_yahoo": "QBR-A.TO"
     }
   ],
   "last": {
-    "t212_ticker": "PZA_CA_EQ",
+    "t212_ticker": "QBRA_CA_EQ",
     "venue": "CA",
-    "yahoo": "PZA.TO",
-    "isin": "CA72585V1031",
-    "name": "PZA",
-    "seconds": 0.973,
+    "yahoo": "QBR-A.TO",
+    "isin": "CA7481931094",
+    "name": "QBR/A",
+    "seconds": 0.95,
     "outcome": "miss",
-    "at": "2026-12-16T10:32:05.146730+00:00",
+    "at": "2026-12-16T10:32:19.383083+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.745
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.732
     },
-    "quoted_yahoo": "PZA.TO",
-    "screen_yahoo": "PZA.TO",
+    "quoted_yahoo": "QBR-A.TO",
+    "screen_yahoo": "QBR-A.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.745,
-    "signal": "hold"
+    "screen_seconds": 0.732,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "QBRA_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:32:05.146730+00:00",
+  "updated_at": "2026-12-16T10:32:19.383083+00:00",
   "totals": {
-    "screened": 9326,
+    "screened": 9327,
     "signals": {
-      "buy": 2404,
+      "buy": 2405,
       "avoid": 2044,
       "hold": 1792,
       "insufficient_data": 3044,
       "strong_buy": 42
     },
-    "signals_n": 9326,
-    "screen_seconds_sum": 136858.78700000083,
-    "screen_seconds_n": 9326,
+    "signals_n": 9327,
+    "screen_seconds_sum": 136859.51900000082,
+    "screen_seconds_n": 9327,
     "outcomes": {
-      "miss": 5503,
+      "miss": 5504,
       "saved": 3823
     }
   },
