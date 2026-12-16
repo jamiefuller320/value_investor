@@ -9348,35 +9348,10 @@
     "SBI_CA_EQ",
     "SCR_CA_EQ",
     "SDE_CA_EQ",
-    "SEA_CA_EQ"
+    "SEA_CA_EQ",
+    "SEC_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PEY_CA_EQ",
-      "venue": "CA",
-      "yahoo": "PEY.TO",
-      "isin": "CA7170461064",
-      "name": "PEY",
-      "seconds": 0.782,
-      "outcome": "miss",
-      "at": "2026-12-16T10:27:27.657639+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.553
-      },
-      "quoted_yahoo": "PEY.TO",
-      "screen_yahoo": "PEY.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.553,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "PHX_CA_EQ",
       "venue": "CA",
@@ -10390,6 +10365,32 @@
       "home_resolved": false,
       "screen_seconds": 0.716,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SEC_CA_EQ",
+      "venue": "CA",
+      "yahoo": "SEC.TO",
+      "isin": "CA81731L1094",
+      "name": "SEC",
+      "seconds": 0.918,
+      "outcome": "miss",
+      "at": "2026-12-16T10:37:36.015327+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.702
+      },
+      "quoted_yahoo": "SEC.TO",
+      "screen_yahoo": "SEC.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.702,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118398,50 +118399,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:36:36.694015+00:00",
       "screen_yahoo": "SBI.TO"
+    },
+    {
+      "t212_ticker": "SEC_CA_EQ",
+      "yahoo": "SEC.TO",
+      "name": "SEC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:37:36.015327+00:00",
+      "screen_yahoo": "SEC.TO"
     }
   ],
   "last": {
-    "t212_ticker": "SEA_CA_EQ",
+    "t212_ticker": "SEC_CA_EQ",
     "venue": "CA",
-    "yahoo": "SEA.TO",
-    "isin": "CA8119271028",
-    "name": "SEA",
-    "seconds": 0.937,
+    "yahoo": "SEC.TO",
+    "isin": "CA81731L1094",
+    "name": "SEC",
+    "seconds": 0.918,
     "outcome": "miss",
-    "at": "2026-12-16T10:37:22.694816+00:00",
+    "at": "2026-12-16T10:37:36.015327+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.716
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.702
     },
-    "quoted_yahoo": "SEA.TO",
-    "screen_yahoo": "SEA.TO",
+    "quoted_yahoo": "SEC.TO",
+    "screen_yahoo": "SEC.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.716,
-    "signal": "hold"
+    "screen_seconds": 0.702,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SEC_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:37:22.694816+00:00",
+  "updated_at": "2026-12-16T10:37:36.015327+00:00",
   "totals": {
-    "screened": 9347,
+    "screened": 9348,
     "signals": {
-      "buy": 2411,
+      "buy": 2412,
       "avoid": 2050,
       "hold": 1799,
       "insufficient_data": 3045,
       "strong_buy": 42
     },
-    "signals_n": 9347,
-    "screen_seconds_sum": 136875.4110000008,
-    "screen_seconds_n": 9347,
+    "signals_n": 9348,
+    "screen_seconds_sum": 136876.1130000008,
+    "screen_seconds_n": 9348,
     "outcomes": {
-      "miss": 5524,
+      "miss": 5525,
       "saved": 3823
     }
   },
