@@ -1,17 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-15T12:05:09.337120+00:00
+Track: `buy_tier_level` · updated 2026-12-16T14:18:39.592594+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 17 (35% count, 36% NAV)
+- Losers: **6** / 16 (38% count, 38% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
-
-### ASY.L — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
 
 ### PMI.L — weakening / watch_review (-14.6%)
 - research verdict caution
@@ -96,12 +93,11 @@ Track: `buy_tier_level` · updated 2026-12-15T12:05:09.337120+00:00
 - still buy
 - cheapness family still passes
 
-### KGH.L — intact / hold_tolerate (+2.2%)
+### KETL.L — weakening / watch_review (+0.0%)
+- research verdict neutral
+- conviction 22% below intact floor
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 58%
 
 ### YNGA.L — intact / hold_tolerate (+3.2%)
 - still buy
@@ -111,6 +107,7 @@ Track: `buy_tier_level` · updated 2026-12-15T12:05:09.337120+00:00
 - conviction 62%
 
 ### CRW.L — weakening / watch_review (+4.2%)
-- conviction 34% below intact floor
+- research verdict neutral
+- conviction 30% below intact floor
 - still buy
-- research accumulate
+- cheapness family still passes

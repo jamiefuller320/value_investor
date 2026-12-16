@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-15T12:05:15.169950+00:00
+Track: `buy_tier_level` · updated 2026-12-16T14:18:44.763554+00:00
 
 ## Portfolio loser feedback
 
@@ -45,12 +45,10 @@ Track: `buy_tier_level` · updated 2026-12-15T12:05:15.169950+00:00
 - still buy
 - cheapness family still passes
 
-### 2359.HK — intact / hold_tolerate (-0.8%)
+### 2359.HK — weakening / watch_review (-0.8%)
+- research verdict caution
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 53%
 
 ### 2382.HK — intact / hold_tolerate (+0.0%)
 - still buy
