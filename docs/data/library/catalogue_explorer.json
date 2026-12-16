@@ -9337,35 +9337,10 @@
     "RBY_CA_EQ",
     "RCH_CA_EQ",
     "RCIA_CA_EQ",
-    "REAL_CA_EQ"
+    "REAL_CA_EQ",
+    "RGSI_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ORE_CA_EQ",
-      "venue": "CA",
-      "yahoo": "ORE.TO",
-      "isin": "CA68616T1093",
-      "name": "ORE",
-      "seconds": 1.063,
-      "outcome": "miss",
-      "at": "2026-12-16T10:24:47.887917+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.839
-      },
-      "quoted_yahoo": "ORE.TO",
-      "screen_yahoo": "ORE.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.839,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "OR_CA_EQ",
       "venue": "CA",
@@ -10379,6 +10354,32 @@
       "home_resolved": false,
       "screen_seconds": 0.666,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "RGSI_CA_EQ",
+      "venue": "CA",
+      "yahoo": "RGSI.TO",
+      "isin": "CA7739151032",
+      "name": "RGSI",
+      "seconds": 0.919,
+      "outcome": "miss",
+      "at": "2026-12-16T10:34:45.941150+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.697
+      },
+      "quoted_yahoo": "RGSI.TO",
+      "screen_yahoo": "RGSI.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.697,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118360,50 +118361,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:34:05.153646+00:00",
       "screen_yahoo": "RCH.TO"
+    },
+    {
+      "t212_ticker": "RGSI_CA_EQ",
+      "yahoo": "RGSI.TO",
+      "name": "RGSI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:34:45.941150+00:00",
+      "screen_yahoo": "RGSI.TO"
     }
   ],
   "last": {
-    "t212_ticker": "REAL_CA_EQ",
+    "t212_ticker": "RGSI_CA_EQ",
     "venue": "CA",
-    "yahoo": "REAL.TO",
-    "isin": "CA75601Y1007",
-    "name": "REAL",
-    "seconds": 0.889,
+    "yahoo": "RGSI.TO",
+    "isin": "CA7739151032",
+    "name": "RGSI",
+    "seconds": 0.919,
     "outcome": "miss",
-    "at": "2026-12-16T10:34:32.429806+00:00",
+    "at": "2026-12-16T10:34:45.941150+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.666
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.697
     },
-    "quoted_yahoo": "REAL.TO",
-    "screen_yahoo": "REAL.TO",
+    "quoted_yahoo": "RGSI.TO",
+    "screen_yahoo": "RGSI.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.666,
-    "signal": "avoid"
+    "screen_seconds": 0.697,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RGSI_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:34:32.429806+00:00",
+  "updated_at": "2026-12-16T10:34:45.941150+00:00",
   "totals": {
-    "screened": 9336,
+    "screened": 9337,
     "signals": {
-      "buy": 2408,
+      "buy": 2409,
       "avoid": 2048,
       "hold": 1794,
       "insufficient_data": 3044,
       "strong_buy": 42
     },
-    "signals_n": 9336,
-    "screen_seconds_sum": 136865.26500000083,
-    "screen_seconds_n": 9336,
+    "signals_n": 9337,
+    "screen_seconds_sum": 136865.9620000008,
+    "screen_seconds_n": 9337,
     "outcomes": {
-      "miss": 5513,
+      "miss": 5514,
       "saved": 3823
     }
   },
