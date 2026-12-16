@@ -9362,35 +9362,10 @@
     "SLS_CA_EQ",
     "SLVR_CA_EQ",
     "SOBO_CA_EQ",
-    "SOIL_CA_EQ"
+    "SOIL_CA_EQ",
+    "SPB_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PSK_CA_EQ",
-      "venue": "CA",
-      "yahoo": "PSK.TO",
-      "isin": "CA7397211086",
-      "name": "PSK",
-      "seconds": 0.78,
-      "outcome": "miss",
-      "at": "2026-12-16T10:31:05.314245+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.553
-      },
-      "quoted_yahoo": "PSK.TO",
-      "screen_yahoo": "PSK.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.553,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PTM_CA_EQ",
       "venue": "CA",
@@ -10404,6 +10379,32 @@
       "home_resolved": false,
       "screen_seconds": 0.651,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SPB_CA_EQ",
+      "venue": "CA",
+      "yahoo": "SPB.TO",
+      "isin": "CA86828P1036",
+      "name": "SPB",
+      "seconds": 0.908,
+      "outcome": "miss",
+      "at": "2026-12-16T10:41:04.654598+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.682
+      },
+      "quoted_yahoo": "SPB.TO",
+      "screen_yahoo": "SPB.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.682,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118466,50 +118467,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:40:38.315545+00:00",
       "screen_yahoo": "SOBO.TO"
+    },
+    {
+      "t212_ticker": "SPB_CA_EQ",
+      "yahoo": "SPB.TO",
+      "name": "SPB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:41:04.654598+00:00",
+      "screen_yahoo": "SPB.TO"
     }
   ],
   "last": {
-    "t212_ticker": "SOIL_CA_EQ",
+    "t212_ticker": "SPB_CA_EQ",
     "venue": "CA",
-    "yahoo": "SOIL.TO",
-    "isin": "CA80412L8832",
-    "name": "SOIL",
-    "seconds": 0.87,
+    "yahoo": "SPB.TO",
+    "isin": "CA86828P1036",
+    "name": "SPB",
+    "seconds": 0.908,
     "outcome": "miss",
-    "at": "2026-12-16T10:40:51.444006+00:00",
+    "at": "2026-12-16T10:41:04.654598+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.651
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.682
     },
-    "quoted_yahoo": "SOIL.TO",
-    "screen_yahoo": "SOIL.TO",
+    "quoted_yahoo": "SPB.TO",
+    "screen_yahoo": "SPB.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.651,
-    "signal": "hold"
+    "screen_seconds": 0.682,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SPB_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:40:51.444006+00:00",
+  "updated_at": "2026-12-16T10:41:04.654598+00:00",
   "totals": {
-    "screened": 9361,
+    "screened": 9362,
     "signals": {
-      "buy": 2417,
+      "buy": 2418,
       "avoid": 2053,
       "hold": 1804,
       "insufficient_data": 3045,
       "strong_buy": 42
     },
-    "signals_n": 9361,
-    "screen_seconds_sum": 136883.80400000082,
-    "screen_seconds_n": 9361,
+    "signals_n": 9362,
+    "screen_seconds_sum": 136884.48600000082,
+    "screen_seconds_n": 9362,
     "outcomes": {
-      "miss": 5538,
+      "miss": 5539,
       "saved": 3823
     }
   },
