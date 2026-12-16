@@ -9662,35 +9662,10 @@
     "GTTP_EQ",
     "GUIP_EQ",
     "HCOP_EQ",
-    "HDFP_EQ"
+    "HDFP_EQ",
+    "I2POP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EAPIp_EQ",
-      "venue": "PA",
-      "yahoo": "EAPI.PA",
-      "isin": "FR0014008VX5",
-      "name": "EAPI",
-      "seconds": 51.033,
-      "outcome": "miss",
-      "at": "2026-12-16T16:56:56.193479+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.779
-      },
-      "quoted_yahoo": "EAPI.PA",
-      "screen_yahoo": "EAPI.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.779,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ECPp_EQ",
       "venue": "PA",
@@ -10704,6 +10679,32 @@
       "home_resolved": false,
       "screen_seconds": 0.936,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "I2POp_EQ",
+      "venue": "PA",
+      "yahoo": "DEEZR.PA",
+      "isin": "FR001400AYG6",
+      "name": "DEEZR",
+      "seconds": 26.594,
+      "outcome": "miss",
+      "at": "2026-12-16T18:55:50.417195+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.69
+      },
+      "quoted_yahoo": "DEEZR.PA",
+      "screen_yahoo": "DEEZR.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.69,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125907,50 +125908,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T18:51:17.451536+00:00",
       "screen_yahoo": "GTT.PA"
+    },
+    {
+      "t212_ticker": "I2POp_EQ",
+      "yahoo": "DEEZR.PA",
+      "name": "DEEZR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T18:55:50.417195+00:00",
+      "screen_yahoo": "DEEZR.PA"
     }
   ],
   "last": {
-    "t212_ticker": "HDFp_EQ",
+    "t212_ticker": "I2POp_EQ",
     "venue": "PA",
-    "yahoo": "HDF.PA",
-    "isin": "FR0014003VY4",
-    "name": "HDF",
-    "seconds": 64.267,
+    "yahoo": "DEEZR.PA",
+    "isin": "FR001400AYG6",
+    "name": "DEEZR",
+    "seconds": 26.594,
     "outcome": "miss",
-    "at": "2026-12-16T18:55:06.528212+00:00",
+    "at": "2026-12-16T18:55:50.417195+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.936
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.69
     },
-    "quoted_yahoo": "HDF.PA",
-    "screen_yahoo": "HDF.PA",
+    "quoted_yahoo": "DEEZR.PA",
+    "screen_yahoo": "DEEZR.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.936,
-    "signal": "avoid"
+    "screen_seconds": 0.69,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "I2POp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T18:55:06.528212+00:00",
+  "updated_at": "2026-12-16T18:55:50.417195+00:00",
   "totals": {
-    "screened": 9661,
+    "screened": 9662,
     "signals": {
-      "buy": 2524,
+      "buy": 2525,
       "avoid": 2146,
       "hold": 1888,
       "insufficient_data": 3061,
       "strong_buy": 42
     },
-    "signals_n": 9661,
-    "screen_seconds_sum": 137155.39000000068,
-    "screen_seconds_n": 9661,
+    "signals_n": 9662,
+    "screen_seconds_sum": 137156.0800000007,
+    "screen_seconds_n": 9662,
     "outcomes": {
-      "miss": 5834,
+      "miss": 5835,
       "saved": 3827
     }
   },
