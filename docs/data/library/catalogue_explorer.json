@@ -9473,35 +9473,10 @@
     "ALAMAP_EQ",
     "ALAONP_EQ",
     "ALATIP_EQ",
-    "ALAUDP_EQ"
+    "ALAUDP_EQ",
+    "ALBFRP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WCP_CA_EQ",
-      "venue": "CA",
-      "yahoo": "WCP.TO",
-      "isin": "CA96467A2002",
-      "name": "WCP",
-      "seconds": 0.736,
-      "outcome": "miss",
-      "at": "2026-12-16T10:58:49.964427+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.518
-      },
-      "quoted_yahoo": "WCP.TO",
-      "screen_yahoo": "WCP.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.518,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "WDO_CA_EQ",
       "venue": "CA",
@@ -10515,6 +10490,32 @@
       "home_resolved": false,
       "screen_seconds": 0.548,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALBFRp_EQ",
+      "venue": "PA",
+      "yahoo": "ALBFR.PA",
+      "isin": "FR0010202606",
+      "name": "ALBFR",
+      "seconds": 20.415,
+      "outcome": "miss",
+      "at": "2026-12-16T11:19:04.180738+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.866
+      },
+      "quoted_yahoo": "ALBFR.PA",
+      "screen_yahoo": "ALBFR.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.866,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118901,50 +118902,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T11:12:37.186814+00:00",
       "screen_yahoo": "AL2SI.PA"
+    },
+    {
+      "t212_ticker": "ALBFRp_EQ",
+      "yahoo": "ALBFR.PA",
+      "name": "ALBFR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T11:19:04.180738+00:00",
+      "screen_yahoo": "ALBFR.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALAUDp_EQ",
+    "t212_ticker": "ALBFRp_EQ",
     "venue": "PA",
-    "yahoo": "ALAUD.PA",
-    "isin": "FR00140059B5",
-    "name": "ALAUD",
-    "seconds": 36.747,
+    "yahoo": "ALBFR.PA",
+    "isin": "FR0010202606",
+    "name": "ALBFR",
+    "seconds": 20.415,
     "outcome": "miss",
-    "at": "2026-12-16T11:18:25.324216+00:00",
+    "at": "2026-12-16T11:19:04.180738+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.548
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.866
     },
-    "quoted_yahoo": "ALAUD.PA",
-    "screen_yahoo": "ALAUD.PA",
+    "quoted_yahoo": "ALBFR.PA",
+    "screen_yahoo": "ALBFR.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.548,
-    "signal": "hold"
+    "screen_seconds": 0.866,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALBFRp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T11:18:25.324216+00:00",
+  "updated_at": "2026-12-16T11:19:04.180738+00:00",
   "totals": {
-    "screened": 9472,
+    "screened": 9473,
     "signals": {
-      "buy": 2453,
+      "buy": 2454,
       "avoid": 2088,
       "hold": 1836,
       "insufficient_data": 3053,
       "strong_buy": 42
     },
-    "signals_n": 9472,
-    "screen_seconds_sum": 136969.9710000008,
-    "screen_seconds_n": 9472,
+    "signals_n": 9473,
+    "screen_seconds_sum": 136970.8370000008,
+    "screen_seconds_n": 9473,
     "outcomes": {
-      "miss": 5649,
+      "miss": 5650,
       "saved": 3823
     }
   },
