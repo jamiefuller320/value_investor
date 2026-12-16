@@ -9680,35 +9680,10 @@
     "LBIRDP_EQ",
     "LHYFEP_EQ",
     "LINP_EQ",
-    "LIP_EQ"
+    "LIP_EQ",
+    "LNAP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EXNp_EQ",
-      "venue": "PA",
-      "yahoo": "EXN.PA",
-      "isin": "FR0014005DA7",
-      "name": "EXN",
-      "seconds": 64.444,
-      "outcome": "miss",
-      "at": "2026-12-16T17:14:56.225969+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.855
-      },
-      "quoted_yahoo": "EXN.PA",
-      "screen_yahoo": "EXN.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.855,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "EXPLp_EQ",
       "venue": "PA",
@@ -10722,6 +10697,32 @@
       "home_resolved": false,
       "screen_seconds": 0.737,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "LNAp_EQ",
+      "venue": "PA",
+      "yahoo": "LNA.PA",
+      "isin": "FR0004170017",
+      "name": "LNA",
+      "seconds": 69.099,
+      "outcome": "miss",
+      "at": "2026-12-16T19:17:21.239296+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.841
+      },
+      "quoted_yahoo": "LNA.PA",
+      "screen_yahoo": "LNA.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.841,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126069,50 +126070,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T19:14:52.131748+00:00",
       "screen_yahoo": "LIN.PA"
+    },
+    {
+      "t212_ticker": "LNAp_EQ",
+      "yahoo": "LNA.PA",
+      "name": "LNA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T19:17:21.239296+00:00",
+      "screen_yahoo": "LNA.PA"
     }
   ],
   "last": {
-    "t212_ticker": "LIp_EQ",
+    "t212_ticker": "LNAp_EQ",
     "venue": "PA",
-    "yahoo": "LI.PA",
-    "isin": "FR0000121964",
-    "name": "LI",
-    "seconds": 43.057,
+    "yahoo": "LNA.PA",
+    "isin": "FR0004170017",
+    "name": "LNA",
+    "seconds": 69.099,
     "outcome": "miss",
-    "at": "2026-12-16T19:15:53.393103+00:00",
+    "at": "2026-12-16T19:17:21.239296+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.737
+      "seconds": 0.841
     },
-    "quoted_yahoo": "LI.PA",
-    "screen_yahoo": "LI.PA",
+    "quoted_yahoo": "LNA.PA",
+    "screen_yahoo": "LNA.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.737,
-    "signal": "hold"
+    "screen_seconds": 0.841,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LNAp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T19:16:56.904639+00:00",
+  "updated_at": "2026-12-16T19:17:21.239296+00:00",
   "totals": {
-    "screened": 9679,
+    "screened": 9680,
     "signals": {
-      "buy": 2532,
+      "buy": 2533,
       "avoid": 2150,
       "hold": 1894,
       "insufficient_data": 3061,
       "strong_buy": 42
     },
-    "signals_n": 9679,
-    "screen_seconds_sum": 137171.05800000072,
-    "screen_seconds_n": 9679,
+    "signals_n": 9680,
+    "screen_seconds_sum": 137171.8990000007,
+    "screen_seconds_n": 9680,
     "outcomes": {
-      "miss": 5852,
+      "miss": 5853,
       "saved": 3827
     }
   },
