@@ -9789,35 +9789,10 @@
     "VMXP_EQ",
     "VRAPP_EQ",
     "VRLAP_EQ",
-    "WAGAP_EQ"
+    "WAGAP_EQ",
+    "WAVEP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SEFERp_EQ",
-      "venue": "PA",
-      "yahoo": "ALFER.PA",
-      "isin": "FR0011950682",
-      "name": "ALFER",
-      "seconds": 77.214,
-      "outcome": "miss",
-      "at": "2026-12-16T20:24:49.889272+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.785
-      },
-      "quoted_yahoo": "ALFER.PA",
-      "screen_yahoo": "ALFER.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.785,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SESGp_EQ",
       "venue": "PA",
@@ -10831,6 +10806,32 @@
       "home_resolved": false,
       "screen_seconds": 0.868,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "WAVEp_EQ",
+      "venue": "PA",
+      "yahoo": "WAVE.PA",
+      "isin": "FR0013357621",
+      "name": "WAVE",
+      "seconds": 69.585,
+      "outcome": "miss",
+      "at": "2026-12-16T23:24:47.777003+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.2
+      },
+      "quoted_yahoo": "WAVE.PA",
+      "screen_yahoo": "WAVE.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.2,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131244,50 +131245,64 @@
       "isin": "FR0013506730",
       "filing_parity": true,
       "all_bodies": true
+    },
+    {
+      "t212_ticker": "WAVEp_EQ",
+      "yahoo": "WAVE.PA",
+      "name": "WAVE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T23:24:47.777003+00:00",
+      "screen_yahoo": "WAVE.PA"
     }
   ],
   "last": {
-    "t212_ticker": "WAGAp_EQ",
+    "t212_ticker": "WAVEp_EQ",
     "venue": "PA",
-    "yahoo": "WAGA.PA",
-    "isin": "FR0012532810",
-    "name": "WAGA",
-    "seconds": 69.606,
+    "yahoo": "WAVE.PA",
+    "isin": "FR0013357621",
+    "name": "WAVE",
+    "seconds": 69.585,
     "outcome": "miss",
-    "at": "2026-12-16T23:23:22.943770+00:00",
+    "at": "2026-12-16T23:24:47.777003+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.868
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.2
     },
-    "quoted_yahoo": "WAGA.PA",
-    "screen_yahoo": "WAGA.PA",
+    "quoted_yahoo": "WAVE.PA",
+    "screen_yahoo": "WAVE.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.868,
-    "signal": "avoid"
+    "screen_seconds": 1.2,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WAVEp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T23:23:22.943770+00:00",
+  "updated_at": "2026-12-16T23:24:47.777003+00:00",
   "totals": {
-    "screened": 9788,
+    "screened": 9789,
     "signals": {
-      "buy": 2581,
+      "buy": 2582,
       "avoid": 2173,
       "hold": 1921,
       "insufficient_data": 3071,
       "strong_buy": 42
     },
-    "signals_n": 9788,
-    "screen_seconds_sum": 137292.54400000078,
-    "screen_seconds_n": 9788,
+    "signals_n": 9789,
+    "screen_seconds_sum": 137293.7440000008,
+    "screen_seconds_n": 9789,
     "outcomes": {
-      "miss": 5957,
+      "miss": 5958,
       "saved": 3831
     }
   },
