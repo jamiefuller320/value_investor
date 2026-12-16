@@ -9244,35 +9244,10 @@
     "LSPD_CA_EQ",
     "LUC_CA_EQ",
     "LUG_CA_EQ",
-    "LUNR_CA_EQ"
+    "LUNR_CA_EQ",
+    "LUN_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IFP_CA_EQ",
-      "venue": "CA",
-      "yahoo": "IFP.TO",
-      "isin": "CA45868C1095",
-      "name": "IFP",
-      "seconds": 0.814,
-      "outcome": "miss",
-      "at": "2026-12-16T10:00:42.241364+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.594
-      },
-      "quoted_yahoo": "IFP.TO",
-      "screen_yahoo": "IFP.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.594,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "IGM_CA_EQ",
       "venue": "CA",
@@ -10286,6 +10261,32 @@
       "home_resolved": false,
       "screen_seconds": 0.525,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "LUN_CA_EQ",
+      "venue": "CA",
+      "yahoo": "LUN.TO",
+      "isin": "CA5503721063",
+      "name": "LUN",
+      "seconds": 0.706,
+      "outcome": "miss",
+      "at": "2026-12-16T10:11:03.879500+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.481
+      },
+      "quoted_yahoo": "LUN.TO",
+      "screen_yahoo": "LUN.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.481,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117961,50 +117962,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:10:31.541218+00:00",
       "screen_yahoo": "LUG.TO"
+    },
+    {
+      "t212_ticker": "LUN_CA_EQ",
+      "yahoo": "LUN.TO",
+      "name": "LUN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:11:03.879500+00:00",
+      "screen_yahoo": "LUN.TO"
     }
   ],
   "last": {
-    "t212_ticker": "LUNR_CA_EQ",
+    "t212_ticker": "LUN_CA_EQ",
     "venue": "CA",
-    "yahoo": "LUNR.TO",
-    "isin": "CA5504281067",
-    "name": "LUNR",
-    "seconds": 0.743,
+    "yahoo": "LUN.TO",
+    "isin": "CA5503721063",
+    "name": "LUN",
+    "seconds": 0.706,
     "outcome": "miss",
-    "at": "2026-12-16T10:10:45.062283+00:00",
+    "at": "2026-12-16T10:11:03.879500+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.5,
-      "seconds": 0.525
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.481
     },
-    "quoted_yahoo": "LUNR.TO",
-    "screen_yahoo": "LUNR.TO",
+    "quoted_yahoo": "LUN.TO",
+    "screen_yahoo": "LUN.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.525,
-    "signal": "hold"
+    "screen_seconds": 0.481,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LUN_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:10:45.062283+00:00",
+  "updated_at": "2026-12-16T10:11:03.879500+00:00",
   "totals": {
-    "screened": 9243,
+    "screened": 9244,
     "signals": {
-      "buy": 2374,
+      "buy": 2375,
       "avoid": 2015,
       "hold": 1771,
       "insufficient_data": 3041,
       "strong_buy": 42
     },
-    "signals_n": 9243,
-    "screen_seconds_sum": 136799.48800000083,
-    "screen_seconds_n": 9243,
+    "signals_n": 9244,
+    "screen_seconds_sum": 136799.96900000083,
+    "screen_seconds_n": 9244,
     "outcomes": {
-      "miss": 5420,
+      "miss": 5421,
       "saved": 3823
     }
   },
