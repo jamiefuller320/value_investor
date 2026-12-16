@@ -9453,35 +9453,10 @@
     "XTC_CA_EQ",
     "XTRA_CA_EQ",
     "X_CA_EQ",
-    "YGR_CA_EQ"
+    "YGR_CA_EQ",
+    "ABCAP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TWM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "TWM.TO",
-      "isin": "CA8864535056",
-      "name": "TWM",
-      "seconds": 0.812,
-      "outcome": "miss",
-      "at": "2026-12-16T10:53:56.688804+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.592
-      },
-      "quoted_yahoo": "TWM.TO",
-      "screen_yahoo": "TWM.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.592,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "TXG_CA_EQ",
       "venue": "CA",
@@ -10495,6 +10470,32 @@
       "home_resolved": false,
       "screen_seconds": 0.618,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ABCAp_EQ",
+      "venue": "PA",
+      "yahoo": "ABCA.PA",
+      "isin": "FR0004040608",
+      "name": "ABCA",
+      "seconds": 47.041,
+      "outcome": "miss",
+      "at": "2026-12-16T11:04:38.598209+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.554
+      },
+      "quoted_yahoo": "ABCA.PA",
+      "screen_yahoo": "ABCA.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.554,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118845,50 +118846,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T11:02:51.127944+00:00",
       "screen_yahoo": "XTC.TO"
+    },
+    {
+      "t212_ticker": "ABCAp_EQ",
+      "yahoo": "ABCA.PA",
+      "name": "ABCA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T11:04:38.598209+00:00",
+      "screen_yahoo": "ABCA.PA"
     }
   ],
   "last": {
-    "t212_ticker": "YGR_CA_EQ",
-    "venue": "CA",
-    "yahoo": "YGR.TO",
-    "isin": "CA98474P5013",
-    "name": "YGR",
-    "seconds": 0.838,
+    "t212_ticker": "ABCAp_EQ",
+    "venue": "PA",
+    "yahoo": "ABCA.PA",
+    "isin": "FR0004040608",
+    "name": "ABCA",
+    "seconds": 47.041,
     "outcome": "miss",
-    "at": "2026-12-16T11:03:39.388171+00:00",
+    "at": "2026-12-16T11:04:38.598209+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.618
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.554
     },
-    "quoted_yahoo": "YGR.TO",
-    "screen_yahoo": "YGR.TO",
+    "quoted_yahoo": "ABCA.PA",
+    "screen_yahoo": "ABCA.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.618,
-    "signal": "hold"
+    "screen_seconds": 0.554,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ABCAp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T11:03:39.388171+00:00",
+  "updated_at": "2026-12-16T11:04:38.598209+00:00",
   "totals": {
-    "screened": 9452,
+    "screened": 9453,
     "signals": {
-      "buy": 2449,
+      "buy": 2450,
       "avoid": 2081,
       "hold": 1828,
       "insufficient_data": 3052,
       "strong_buy": 42
     },
-    "signals_n": 9452,
-    "screen_seconds_sum": 136954.1830000008,
-    "screen_seconds_n": 9452,
+    "signals_n": 9453,
+    "screen_seconds_sum": 136954.7370000008,
+    "screen_seconds_n": 9453,
     "outcomes": {
-      "miss": 5629,
+      "miss": 5630,
       "saved": 3823
     }
   },
