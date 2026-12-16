@@ -9056,35 +9056,10 @@
     "CET_CA_EQ",
     "CEU_CA_EQ",
     "CFF_CA_EQ",
-    "CFP_CA_EQ"
+    "CFP_CA_EQ",
+    "CFW_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AVL_CA_EQ",
-      "venue": "CA",
-      "yahoo": "AVL.TO",
-      "isin": "CA05337L5027",
-      "name": "AVL",
-      "seconds": 0.821,
-      "outcome": "miss",
-      "at": "2026-12-16T09:10:55.426697+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.599
-      },
-      "quoted_yahoo": "AVL.TO",
-      "screen_yahoo": "AVL.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.599,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "AVNT_CA_EQ",
       "venue": "CA",
@@ -10098,6 +10073,32 @@
       "home_resolved": false,
       "screen_seconds": 0.567,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CFW_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CFW.TO",
+      "isin": "CA1295844056",
+      "name": "CFW",
+      "seconds": 0.838,
+      "outcome": "miss",
+      "at": "2026-12-16T09:19:27.433085+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.62
+      },
+      "quoted_yahoo": "CFW.TO",
+      "screen_yahoo": "CFW.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.62,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117251,50 +117252,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:18:36.244113+00:00",
       "screen_yahoo": "ACX.TO"
+    },
+    {
+      "t212_ticker": "CFW_CA_EQ",
+      "yahoo": "CFW.TO",
+      "name": "CFW",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:19:27.433085+00:00",
+      "screen_yahoo": "CFW.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CFP_CA_EQ",
+    "t212_ticker": "CFW_CA_EQ",
     "venue": "CA",
-    "yahoo": "CFP.TO",
-    "isin": "CA1375761048",
-    "name": "CFP",
-    "seconds": 0.784,
+    "yahoo": "CFW.TO",
+    "isin": "CA1295844056",
+    "name": "CFW",
+    "seconds": 0.838,
     "outcome": "miss",
-    "at": "2026-12-16T09:19:16.053179+00:00",
+    "at": "2026-12-16T09:19:27.433085+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.567
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.62
     },
-    "quoted_yahoo": "CFP.TO",
-    "screen_yahoo": "CFP.TO",
+    "quoted_yahoo": "CFW.TO",
+    "screen_yahoo": "CFW.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.567,
-    "signal": "avoid"
+    "screen_seconds": 0.62,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CFW_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:19:16.053179+00:00",
+  "updated_at": "2026-12-16T09:19:27.433085+00:00",
   "totals": {
-    "screened": 9055,
+    "screened": 9056,
     "signals": {
-      "buy": 2316,
+      "buy": 2317,
       "avoid": 1940,
       "hold": 1725,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9055,
-    "screen_seconds_sum": 136648.15800000093,
-    "screen_seconds_n": 9055,
+    "signals_n": 9056,
+    "screen_seconds_sum": 136648.77800000092,
+    "screen_seconds_n": 9056,
     "outcomes": {
-      "miss": 5232,
+      "miss": 5233,
       "saved": 3823
     }
   },
