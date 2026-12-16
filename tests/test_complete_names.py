@@ -379,6 +379,7 @@ def test_check_runs_after_its_input_checks() -> None:
     for upstream in (
         "check_decision_input_inventory",
         "check_library_decision_input_inventory",
+        "check_catalogue_decision_input_inventory",
         "check_operating_decline_gate",
         "check_sector_headwind_gate",
         "check_strategy_book_observe",

@@ -346,15 +346,51 @@ def run_admitted_rememo_pass(
 
     if not planned:
         summary["skipped"].append("no_targets")
+        _attach_catalogue_overlay(
+            summary,
+            library_root=library_root,
+            now=now,
+            dry_run=True,
+            api_key=api_key,
+            model=model,
+            memo_usd=memo_usd,
+            record_spend=record_spend,
+            admitted_selected=[],
+            admitted_rememoed=[],
+        )
         write_json(summary_path, summary)
         return summary
 
     if dry_run:
+        _attach_catalogue_overlay(
+            summary,
+            library_root=library_root,
+            now=now,
+            dry_run=True,
+            api_key=api_key,
+            model=model,
+            memo_usd=memo_usd,
+            record_spend=record_spend,
+            admitted_selected=list(summary["selected"]),
+            admitted_rememoed=[],
+        )
         write_json(summary_path, summary)
         return summary
 
     if not api_key:
         summary["errors"].append("CURSOR_API_KEY required for admitted rememo")
+        _attach_catalogue_overlay(
+            summary,
+            library_root=library_root,
+            now=now,
+            dry_run=False,
+            api_key=None,
+            model=model,
+            memo_usd=memo_usd,
+            record_spend=False,
+            admitted_selected=list(summary["selected"]),
+            admitted_rememoed=[],
+        )
         write_json(summary_path, summary)
         return summary
 
@@ -438,8 +474,148 @@ def run_admitted_rememo_pass(
     )
     write_admitted_rememo_backlog(follow, path=backlog_path)
     summary["backlog_after"] = follow.get("eligible_total")
+    _attach_catalogue_overlay(
+        summary,
+        library_root=library_root,
+        now=now,
+        dry_run=False,
+        api_key=api_key,
+        model=model,
+        memo_usd=memo_usd,
+        record_spend=record_spend,
+        admitted_selected=list(summary.get("selected") or []),
+        admitted_rememoed=list(summary.get("rememoed") or []),
+    )
     write_json(summary_path, summary)
     return summary
+
+
+def _attach_catalogue_overlay(
+    summary: dict[str, Any],
+    *,
+    library_root: Path,
+    now: datetime,
+    dry_run: bool,
+    api_key: str | None,
+    model: str,
+    memo_usd: float,
+    record_spend: bool,
+    admitted_selected: list[str],
+    admitted_rememoed: list[str],
+) -> None:
+    """Last tier of this rememo job. Yields when a higher tier's day is still open.
+
+    Model calls go through the existing research runner. A dry run records the
+    plan and the evidence trail and does not call a model.
+    """
+    from value_investor.catalogue_decision_input_inventory import DEFAULT_STORE_PATH
+    from value_investor.catalogue_research_queue import (
+        annotate_overlay_verdicts,
+        build_higher_tiers,
+        load_overlay_policy,
+        select_catalogue_overlay,
+    )
+    from value_investor.library_maintenance import _company_report_from_snapshot
+    from value_investor.research.store import ResearchStore
+
+    policy = load_overlay_policy()
+    inventory: dict[str, Any] = {}
+    if DEFAULT_STORE_PATH.is_file():
+        try:
+            loaded = read_json(DEFAULT_STORE_PATH)
+        except (OSError, ValueError, TypeError):
+            loaded = {}
+        if isinstance(loaded, dict):
+            inventory = loaded
+
+    def _gate(path: str) -> dict[str, Any]:
+        file = Path(path)
+        if not file.is_file():
+            return {}
+        try:
+            loaded = read_json(file)
+        except (OSError, ValueError, TypeError):
+            return {}
+        return loaded if isinstance(loaded, dict) else {}
+
+    rows = list(inventory.get("rows") or [])
+    if rows:
+        decline_store = _gate("docs/data/operating_decline_gate.json")
+        sector_store = _gate("docs/data/sector_headwind_gate.json")
+        rows = annotate_overlay_verdicts(
+            rows,
+            decline_names=decline_store.get("catalogue_names") or {},
+            sector_names=sector_store.get("catalogue_names") or {},
+        )
+    higher = build_higher_tiers(
+        now=now,
+        admitted_selected=admitted_selected,
+        admitted_rememoed=admitted_rememoed,
+        admitted_dry_run=dry_run,
+    )
+    plan = select_catalogue_overlay(
+        list(rows or []),
+        higher,
+        daily_cap=int(policy["daily_cap"]),
+    )
+    block: dict[str, Any] = {
+        "yielded": plan["yielded"],
+        "blocked_by": plan["blocked_by"],
+        "daily_cap": plan["daily_cap"],
+        "estimated_memo_usd": policy["estimated_memo_usd"],
+        "estimated_daily_usd_at_cap": policy["estimated_daily_usd_at_cap"],
+        "backlog": plan["catalogue_backlog"],
+        "selected": [str(row.get("ticker") or "") for row in plan["catalogue"]],
+        "evidence": plan["evidence"],
+        "rememoed": [],
+        "dry_run": bool(dry_run),
+        "influences_live": False,
+    }
+    summary["catalogue_overlay"] = block
+    if dry_run or plan["yielded"] or not plan["catalogue"]:
+        return
+    if not api_key:
+        block["skipped"] = "no_api_key"
+        return
+
+    store = ResearchStore(Path(library_root) / "catalogue_explorer")
+    rememoed: list[str] = []
+    errors: list[str] = []
+    for row in plan["catalogue"]:
+        ticker = str(row.get("ticker") or "")
+        snapshot = {
+            "ticker": ticker,
+            "name": row.get("name") or ticker,
+            "signal": row.get("signal") or "buy",
+            "sector": row.get("sector"),
+            "data_quality_score": 1.0,
+        }
+        try:
+            report = _company_report_from_snapshot(snapshot)
+            _doc, action = _process_ticker(
+                report=report,
+                store=store,
+                api_key=api_key,
+                model=model,
+                cwd=None,
+                force_initial=not store.exists(ticker),
+                run_at=now,
+                market="catalogue",
+                spend_pool=SPEND_POOL_WEEKLY_OPS,
+            )
+            rememoed.append(ticker)
+            block["rememoed"] = list(rememoed)
+            logger.info("Catalogue overlay %s → %s", ticker, action)
+        except Exception as exc:  # noqa: BLE001 — one name must not sink the rest
+            logger.exception("Catalogue overlay failed for %s", ticker)
+            errors.append(f"{ticker}: {exc}")
+    block["errors"] = errors
+    if record_spend and rememoed:
+        record_estimated_spend(
+            estimate_agent_spend_usd(len(rememoed), memo_usd=memo_usd),
+            pool=SPEND_POOL_WEEKLY_OPS,
+        )
+        block["recorded_usd"] = estimate_agent_spend_usd(len(rememoed), memo_usd=memo_usd)
 
 
 __all__ = [

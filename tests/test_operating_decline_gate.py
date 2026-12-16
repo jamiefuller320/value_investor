@@ -376,6 +376,7 @@ def test_refresh_writes_store_with_contract_shape(tmp_path):
         "latest_fiscal_year_counts": {"2025": 3},
         "fund_or_trust": 0,
         "buy_tier_fund_or_trust": 0,
+        "catalogue": {"names": 0, "clear": 0, "declining": 0, "insufficient_data": 0},
     }
     bad = payload["names"]["BAD.L"]
     assert set(bad) >= {"market", "sector", "signal", "verdict", "reasons", "checks"}

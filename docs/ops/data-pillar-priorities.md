@@ -38,6 +38,8 @@ library buy-tier names are scored in the separate observe store
 ([decision-input-inventory.md](decision-input-inventory.md#library-buy-tier-names)).
 That finding does not rememo or ingest, and it does not change the FTSE inventory.
 
+Catalogue buy-tier names (not set aside) sit **below the launch-queue head**, after holdings, signal-day names, feeder and control books, and v0's universe. Their binds are `docs/data/catalogue_decision_input_inventory.json`. Their complete-names counts are the `catalogue` block, not `today.scope`. Research overlays are the last tier of `ftse-library rememo`, capped at 40 names a weekday by `docs/data/catalogue_overlay_policy.json` (about $16 when the cap fills), and they yield when a higher tier still has a same-day slot. They are not added to v0.
+
 ### Sealed-strategy launch queue
 
 Each sealed observe/capital strategy is subject to a **launch queue** so new Data

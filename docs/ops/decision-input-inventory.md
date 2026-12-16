@@ -65,3 +65,15 @@ The 25% filing-versus-screen mismatch and the 50% basis-pair divergence are the 
 For each market and ticker: the four binds, the gap list, memo age and timestamp, the research verdict and adjusted signal, the screen-run file and time those two came from, and the filings totals. The summary has overall and per-market counts of names, names with all four binds, and each bind's gap count.
 
 `observe_only` is true and `influences_live` is false. The store is a snapshot, not a history. The FTSE file is a separate instrument and is not rewritten by this check.
+
+## Catalogue buy-tier names
+
+Trading 212 catalogue `buy` and `strong_buy` handoffs that are not set aside are scored in `docs/data/catalogue_decision_input_inventory.json`, not in the library file. Ops-monitor `check_catalogue_decision_input_inventory` writes it on the same pass as the library inventory. Each row is built by the library inventory's `_row_for_name`, so the four binds mean the same thing: key filing bodies from the filings index (the catalogue key-bodies rule), the library free-cash-flow divergence check against `screening_snapshot.json`, overlay when that snapshot or the memo has both a research verdict and `adjusted_signal`, and memo presence and age. The memo stays on demand. The screen time is the handoff `queued_at`.
+
+Set-aside names are omitted. Names awaiting a home listing stay in. Two handoffs that share one Yahoo symbol share one research folder; both stay in the inventory and are marked `shared_research_folder`. The strategy book does not read this file. Drill-down: `python -m value_investor.catalogue_decision_input_inventory`.
+
+A screen row older than 14 days is a complete-names gap, the same rule as the book. The date is the handoff `queued_at`. A snapshot with no sector label is `insufficient_data` on the sector gate until a later screen writes `sector`. That shortfall is not a pass.
+
+Research overlays for this set are the last tier of `ftse-library rememo`. A name is requested only when key filing bodies are true, the decline verdict is `clear`, and the sector verdict is `sound`. The weekday cap is `docs/data/catalogue_overlay_policy.json` (40 names, about $0.40 each, $16.00 on a weekday the cap fills). The measured tradeable backlog of 627 names is 16 weekdays at that cap. The tier still runs last, and only after the signal-day memo job (when spend is on), weekday rememo, and admitted rememo have filled their same-day slots. Order inside the cap: `strong_buy` before `buy`, then the most binds already true. The selection trail cites the key-body, decline, and sector inputs and does not authorize live LLM influence.
+
+A screen row older than 14 days is left to the rolling re-screen that follows home-listing resolution. This inventory does not refresh that date.
