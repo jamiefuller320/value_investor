@@ -9269,35 +9269,10 @@
     "MRE_CA_EQ",
     "MSA_CA_EQ",
     "MSCL_CA_EQ",
-    "MTEK_CA_EQ"
+    "MTEK_CA_EQ",
+    "MTL_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LASA_CA_EQ",
-      "venue": "CA",
-      "yahoo": "LAS-A.TO",
-      "isin": "CA5179071017",
-      "name": "LAS/A",
-      "seconds": 0.736,
-      "outcome": "miss",
-      "at": "2026-12-16T10:07:13.375059+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.52
-      },
-      "quoted_yahoo": "LAS-A.TO",
-      "screen_yahoo": "LAS-A.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.52,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "LCFS_CA_EQ",
       "venue": "CA",
@@ -10311,6 +10286,32 @@
       "home_resolved": false,
       "screen_seconds": 0.563,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "MTL_CA_EQ",
+      "venue": "CA",
+      "yahoo": "MTL.TO",
+      "isin": "CA6252841045",
+      "name": "MTL",
+      "seconds": 0.984,
+      "outcome": "miss",
+      "at": "2026-12-16T10:17:21.701207+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.684
+      },
+      "quoted_yahoo": "MTL.TO",
+      "screen_yahoo": "MTL.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.684,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118076,50 +118077,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:16:35.481183+00:00",
       "screen_yahoo": "MSA.TO"
+    },
+    {
+      "t212_ticker": "MTL_CA_EQ",
+      "yahoo": "MTL.TO",
+      "name": "MTL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:17:21.701207+00:00",
+      "screen_yahoo": "MTL.TO"
     }
   ],
   "last": {
-    "t212_ticker": "MTEK_CA_EQ",
+    "t212_ticker": "MTL_CA_EQ",
     "venue": "CA",
-    "yahoo": "MTEK.TO",
-    "isin": "CA59140H1091",
-    "name": "MTEK",
-    "seconds": 0.783,
+    "yahoo": "MTL.TO",
+    "isin": "CA6252841045",
+    "name": "MTL",
+    "seconds": 0.984,
     "outcome": "miss",
-    "at": "2026-12-16T10:17:02.078638+00:00",
+    "at": "2026-12-16T10:17:21.701207+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.563
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.684
     },
-    "quoted_yahoo": "MTEK.TO",
-    "screen_yahoo": "MTEK.TO",
+    "quoted_yahoo": "MTL.TO",
+    "screen_yahoo": "MTL.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.563,
-    "signal": "avoid"
+    "screen_seconds": 0.684,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MTL_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:17:02.078638+00:00",
+  "updated_at": "2026-12-16T10:17:21.701207+00:00",
   "totals": {
-    "screened": 9268,
+    "screened": 9269,
     "signals": {
-      "buy": 2384,
+      "buy": 2385,
       "avoid": 2025,
       "hold": 1775,
       "insufficient_data": 3042,
       "strong_buy": 42
     },
-    "signals_n": 9268,
-    "screen_seconds_sum": 136817.58100000085,
-    "screen_seconds_n": 9268,
+    "signals_n": 9269,
+    "screen_seconds_sum": 136818.26500000086,
+    "screen_seconds_n": 9269,
     "outcomes": {
-      "miss": 5445,
+      "miss": 5446,
       "saved": 3823
     }
   },
