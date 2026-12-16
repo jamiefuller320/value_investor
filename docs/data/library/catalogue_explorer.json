@@ -9051,35 +9051,10 @@
     "CAS_CA_EQ",
     "CCA_CA_EQ",
     "CDE_CA_EQ",
-    "CDR_CA_EQ"
+    "CDR_CA_EQ",
+    "CEMX_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ATRL_CA_EQ",
-      "venue": "CA",
-      "yahoo": "ATRL.TO",
-      "isin": "CA04764T1049",
-      "name": "ATRL",
-      "seconds": 0.904,
-      "outcome": "miss",
-      "at": "2026-12-16T09:09:52.530902+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.637
-      },
-      "quoted_yahoo": "ATRL.TO",
-      "screen_yahoo": "ATRL.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.637,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ATS_CA_EQ",
       "venue": "CA",
@@ -10093,6 +10068,32 @@
       "home_resolved": false,
       "screen_seconds": 0.701,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CEMX_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CEMX.TO",
+      "isin": "CA15120R1038",
+      "name": "CEMX",
+      "seconds": 1.017,
+      "outcome": "miss",
+      "at": "2026-12-16T09:18:24.744373+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.68
+      },
+      "quoted_yahoo": "CEMX.TO",
+      "screen_yahoo": "CEMX.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.68,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117228,50 +117229,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:18:01.618518+00:00",
       "screen_yahoo": "CDE.TO"
+    },
+    {
+      "t212_ticker": "CEMX_CA_EQ",
+      "yahoo": "CEMX.TO",
+      "name": "CEMX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:18:24.744373+00:00",
+      "screen_yahoo": "CEMX.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CDR_CA_EQ",
+    "t212_ticker": "CEMX_CA_EQ",
     "venue": "CA",
-    "yahoo": "CDR.TO",
-    "isin": "CA20676A1084",
-    "name": "CDR",
-    "seconds": 0.924,
+    "yahoo": "CEMX.TO",
+    "isin": "CA15120R1038",
+    "name": "CEMX",
+    "seconds": 1.017,
     "outcome": "miss",
-    "at": "2026-12-16T09:18:13.195061+00:00",
+    "at": "2026-12-16T09:18:24.744373+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.701
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.68
     },
-    "quoted_yahoo": "CDR.TO",
-    "screen_yahoo": "CDR.TO",
+    "quoted_yahoo": "CEMX.TO",
+    "screen_yahoo": "CEMX.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.701,
-    "signal": "avoid"
+    "screen_seconds": 0.68,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CEMX_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:18:13.195061+00:00",
+  "updated_at": "2026-12-16T09:18:24.744373+00:00",
   "totals": {
-    "screened": 9050,
+    "screened": 9051,
     "signals": {
-      "buy": 2314,
+      "buy": 2315,
       "avoid": 1938,
       "hold": 1724,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9050,
-    "screen_seconds_sum": 136645.14100000093,
-    "screen_seconds_n": 9050,
+    "signals_n": 9051,
+    "screen_seconds_sum": 136645.82100000093,
+    "screen_seconds_n": 9051,
     "outcomes": {
-      "miss": 5227,
+      "miss": 5228,
       "saved": 3823
     }
   },
