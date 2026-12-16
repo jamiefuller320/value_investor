@@ -9553,35 +9553,10 @@
     "ALSPTP_EQ",
     "ALSPWP_EQ",
     "ALSRSP_EQ",
-    "ALSTIP_EQ"
+    "ALSTIP_EQ",
+    "ALSTWP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALIKOp_EQ",
-      "venue": "PA",
-      "yahoo": "ALIKO.PA",
-      "isin": "FR00140048X2",
-      "name": "ALIKO",
-      "seconds": 20.963,
-      "outcome": "miss",
-      "at": "2026-12-16T15:26:36.013817+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.75,
-        "seconds": 0.778
-      },
-      "quoted_yahoo": "ALIKO.PA",
-      "screen_yahoo": "ALIKO.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.778,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ALINNp_EQ",
       "venue": "PA",
@@ -10595,6 +10570,32 @@
       "home_resolved": false,
       "screen_seconds": 0.915,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALSTWp_EQ",
+      "venue": "PA",
+      "yahoo": "ALSTW.PA",
+      "isin": "FR0010528059",
+      "name": "ALSTW",
+      "seconds": 61.526,
+      "outcome": "miss",
+      "at": "2026-12-16T16:02:16.557861+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.882
+      },
+      "quoted_yahoo": "ALSTW.PA",
+      "screen_yahoo": "ALSTW.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.882,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125345,50 +125346,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:57:35.620488+00:00",
       "screen_yahoo": "ALSOG.PA"
+    },
+    {
+      "t212_ticker": "ALSTWp_EQ",
+      "yahoo": "ALSTW.PA",
+      "name": "ALSTW",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:02:16.557861+00:00",
+      "screen_yahoo": "ALSTW.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALSTIp_EQ",
+    "t212_ticker": "ALSTWp_EQ",
     "venue": "PA",
-    "yahoo": "ALSTI.PA",
-    "isin": "FR001400MDW2",
-    "name": "ALSTI",
-    "seconds": 46.043,
+    "yahoo": "ALSTW.PA",
+    "isin": "FR0010528059",
+    "name": "ALSTW",
+    "seconds": 61.526,
     "outcome": "miss",
-    "at": "2026-12-16T16:01:05.634126+00:00",
+    "at": "2026-12-16T16:02:16.557861+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.915
+      "seconds": 0.882
     },
-    "quoted_yahoo": "ALSTI.PA",
-    "screen_yahoo": "ALSTI.PA",
+    "quoted_yahoo": "ALSTW.PA",
+    "screen_yahoo": "ALSTW.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.915,
-    "signal": "hold"
+    "screen_seconds": 0.882,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALSTWp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:01:05.634126+00:00",
+  "updated_at": "2026-12-16T16:02:16.557861+00:00",
   "totals": {
-    "screened": 9552,
+    "screened": 9553,
     "signals": {
-      "buy": 2477,
+      "buy": 2478,
       "avoid": 2116,
       "hold": 1861,
       "insufficient_data": 3056,
       "strong_buy": 42
     },
-    "signals_n": 9552,
-    "screen_seconds_sum": 137046.33600000065,
-    "screen_seconds_n": 9552,
+    "signals_n": 9553,
+    "screen_seconds_sum": 137047.21800000066,
+    "screen_seconds_n": 9553,
     "outcomes": {
-      "miss": 5729,
+      "miss": 5730,
       "saved": 3823
     }
   },
