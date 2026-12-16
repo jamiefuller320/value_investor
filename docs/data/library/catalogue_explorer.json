@@ -9782,35 +9782,10 @@
     "VETOP_EQ",
     "VILP_EQ",
     "VIRPP_EQ",
-    "VIVP_EQ"
+    "VIVP_EQ",
+    "VKP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "S30p_EQ",
-      "venue": "PA",
-      "yahoo": "S30.PA",
-      "isin": "FR0013379484",
-      "name": "S30",
-      "seconds": 13.987,
-      "outcome": "miss",
-      "at": "2026-12-16T20:18:48.507475+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.667
-      },
-      "quoted_yahoo": "S30.PA",
-      "screen_yahoo": "S30.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.667,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SAMSp_EQ",
       "venue": "PA",
@@ -10824,6 +10799,32 @@
       "home_resolved": false,
       "screen_seconds": 0.933,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VKp_EQ",
+      "venue": "PA",
+      "yahoo": "VK.PA",
+      "isin": "FR0013506730",
+      "name": "VK",
+      "seconds": 25.56,
+      "outcome": "miss",
+      "at": "2026-12-16T21:00:19.332673+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.734
+      },
+      "quoted_yahoo": "VK.PA",
+      "screen_yahoo": "VK.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.734,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -128468,50 +128469,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:59:22.747864+00:00",
       "screen_yahoo": "VIRP.PA"
+    },
+    {
+      "t212_ticker": "VKp_EQ",
+      "yahoo": "VK.PA",
+      "name": "VK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T21:00:19.332673+00:00",
+      "screen_yahoo": "VK.PA"
     }
   ],
   "last": {
-    "t212_ticker": "VIVp_EQ",
+    "t212_ticker": "VKp_EQ",
     "venue": "PA",
-    "yahoo": "VIV.PA",
-    "isin": "FR0000127771",
-    "name": "VIV",
-    "seconds": 2.544,
+    "yahoo": "VK.PA",
+    "isin": "FR0013506730",
+    "name": "VK",
+    "seconds": 25.56,
     "outcome": "miss",
-    "at": "2026-12-16T20:59:36.525193+00:00",
+    "at": "2026-12-16T21:00:19.332673+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.933
+      "seconds": 0.734
     },
-    "quoted_yahoo": "VIV.PA",
-    "screen_yahoo": "VIV.PA",
+    "quoted_yahoo": "VK.PA",
+    "screen_yahoo": "VK.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.933,
-    "signal": "hold"
+    "screen_seconds": 0.734,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VKp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:59:37.973855+00:00",
+  "updated_at": "2026-12-16T21:00:19.332673+00:00",
   "totals": {
-    "screened": 9781,
+    "screened": 9782,
     "signals": {
-      "buy": 2580,
+      "buy": 2581,
       "avoid": 2169,
       "hold": 1919,
       "insufficient_data": 3071,
       "strong_buy": 42
     },
-    "signals_n": 9781,
-    "screen_seconds_sum": 137286.6020000008,
-    "screen_seconds_n": 9781,
+    "signals_n": 9782,
+    "screen_seconds_sum": 137287.3360000008,
+    "screen_seconds_n": 9782,
     "outcomes": {
-      "miss": 5950,
+      "miss": 5951,
       "saved": 3831
     }
   },
