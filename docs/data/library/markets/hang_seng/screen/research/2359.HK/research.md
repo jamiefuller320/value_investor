@@ -1,13 +1,13 @@
 # WuXi AppTec Co., Ltd. (2359.HK) — Research memo
 
-_Version 1 · Updated 2026-12-15T06:23:39.748211+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-16T05:34:02.441587+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: high
-Confidence: 0.68
-Rationale: FY2025–H1 2026 filings back revenue, adjusted profit and FCF that comfortably cover declared dividends, but the screen’s ~61% yield and ~128% growth are not filing-aligned (IFRS EPS is inflated by one-offs; FY2025 FCF RMB10.9bn vs screen...
-RiskTags: regulatory, customer_concentration, cyclical, accounting, leverage
+Confidence: 0.60
+Rationale: FY2025 filings show CRDMO momentum and free cash flow above dividends paid, but screen yield and earnings growth look filing-misaligned (reported profit uplift vs adjusted +41%); heavy US revenue keeps trade/regulatory caveats live.
+RiskTags: regulatory, customer_concentration, cyclical, accounting

@@ -1,6 +1,6 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 1 · Updated 2026-12-15T06:21:56.664507+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-16T05:31:59.058819+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.68
-Rationale: H1 2026 regulated filings show earnings and free operating cash recovery, but FY2024 ESEF statutory loss, Battery Materials impairments and screen filing-aligned FCF (~€535m) vs Yahoo FY25 OCF−capex (~€386m; TTM unverified) only partly s...
-RiskTags: cyclical, leverage, competitive, accounting
+Confidence: 0.66
+Rationale: FY2024 ESEF shows a €1.5bn group loss and Battery Materials impairments; H1 2026 IR reports broad recovery and €295m FOCF, supporting cheapness—but screen P/E/FCF lean on rebound earnings and filing-aligned FCF above Yahoo, with the 2025...
+RiskTags: cyclical, leverage, competitive, accounting, pension
