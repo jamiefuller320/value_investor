@@ -9123,35 +9123,10 @@
     "EGLX_CA_EQ",
     "EIF_CA_EQ",
     "ELD_CA_EQ",
-    "ELE_CA_EQ"
+    "ELE_CA_EQ",
+    "ELF_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CTGO_CA_EQ",
-      "venue": "CA",
-      "yahoo": "CTGO.TO",
-      "isin": "US21077F1003",
-      "name": "CTGO",
-      "seconds": 1.217,
-      "outcome": "miss",
-      "at": "2026-12-16T09:25:30.703365+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.507
-      },
-      "quoted_yahoo": "CTGO.TO",
-      "screen_yahoo": "CTGO.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.507,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CUPU_CA_EQ",
       "venue": "CA",
@@ -10165,6 +10140,32 @@
       "home_resolved": false,
       "screen_seconds": 0.607,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ELF_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ELF.TO",
+      "isin": "CA2685751075",
+      "name": "ELF",
+      "seconds": 1.042,
+      "outcome": "miss",
+      "at": "2026-12-16T09:34:11.478562+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.736
+      },
+      "quoted_yahoo": "ELF.TO",
+      "screen_yahoo": "ELF.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.736,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117588,50 +117589,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:33:41.284135+00:00",
       "screen_yahoo": "ELD.TO"
+    },
+    {
+      "t212_ticker": "ELF_CA_EQ",
+      "yahoo": "ELF.TO",
+      "name": "ELF",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:34:11.478562+00:00",
+      "screen_yahoo": "ELF.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ELE_CA_EQ",
+    "t212_ticker": "ELF_CA_EQ",
     "venue": "CA",
-    "yahoo": "ELE.TO",
-    "isin": "CA28620K1066",
-    "name": "ELE",
-    "seconds": 0.823,
+    "yahoo": "ELF.TO",
+    "isin": "CA2685751075",
+    "name": "ELF",
+    "seconds": 1.042,
     "outcome": "miss",
-    "at": "2026-12-16T09:33:59.539613+00:00",
+    "at": "2026-12-16T09:34:11.478562+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.95,
-      "seconds": 0.607
+      "seconds": 0.736
     },
-    "quoted_yahoo": "ELE.TO",
-    "screen_yahoo": "ELE.TO",
+    "quoted_yahoo": "ELF.TO",
+    "screen_yahoo": "ELF.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.607,
-    "signal": "avoid"
+    "screen_seconds": 0.736,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ELF_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:33:59.539613+00:00",
+  "updated_at": "2026-12-16T09:34:11.478562+00:00",
   "totals": {
-    "screened": 9122,
+    "screened": 9123,
     "signals": {
-      "buy": 2346,
+      "buy": 2347,
       "avoid": 1956,
       "hold": 1744,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9122,
-    "screen_seconds_sum": 136695.7390000009,
-    "screen_seconds_n": 9122,
+    "signals_n": 9123,
+    "screen_seconds_sum": 136696.4750000009,
+    "screen_seconds_n": 9123,
     "outcomes": {
-      "miss": 5299,
+      "miss": 5300,
       "saved": 3823
     }
   },
