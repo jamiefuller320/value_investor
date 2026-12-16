@@ -9715,35 +9715,10 @@
     "NANOP_EQ",
     "NAVYAP_EQ",
     "NEXP_EQ",
-    "NKP_EQ"
+    "NKP_EQ",
+    "NRGP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LAESp_EQ",
-      "venue": "PA",
-      "yahoo": "LAES.PA",
-      "isin": "VGG794831062",
-      "name": "LAES",
-      "seconds": 33.324,
-      "outcome": "miss",
-      "at": "2026-12-16T19:11:35.026944+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 2.862
-      },
-      "quoted_yahoo": "LAES.PA",
-      "screen_yahoo": "LAES.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 2.862,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "LBIRDp_EQ",
       "venue": "PA",
@@ -10757,6 +10732,32 @@
       "home_resolved": false,
       "screen_seconds": 0.767,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "NRGp_EQ",
+      "venue": "PA",
+      "yahoo": "NRG.PA",
+      "isin": "FR0000121691",
+      "name": "NRG",
+      "seconds": 13.533,
+      "outcome": "miss",
+      "at": "2026-12-16T19:55:15.327558+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.799
+      },
+      "quoted_yahoo": "NRG.PA",
+      "screen_yahoo": "NRG.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.799,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126245,50 +126246,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T19:47:11.983761+00:00",
       "screen_yahoo": "MTU.PA"
+    },
+    {
+      "t212_ticker": "NRGp_EQ",
+      "yahoo": "NRG.PA",
+      "name": "NRG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T19:55:15.327558+00:00",
+      "screen_yahoo": "NRG.PA"
     }
   ],
   "last": {
-    "t212_ticker": "NKp_EQ",
+    "t212_ticker": "NRGp_EQ",
     "venue": "PA",
-    "yahoo": "NK.PA",
-    "isin": "FR0000120859",
-    "name": "NK",
-    "seconds": 54.758,
+    "yahoo": "NRG.PA",
+    "isin": "FR0000121691",
+    "name": "NRG",
+    "seconds": 13.533,
     "outcome": "miss",
-    "at": "2026-12-16T19:54:43.786189+00:00",
+    "at": "2026-12-16T19:55:15.327558+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.767
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.799
     },
-    "quoted_yahoo": "NK.PA",
-    "screen_yahoo": "NK.PA",
+    "quoted_yahoo": "NRG.PA",
+    "screen_yahoo": "NRG.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.767,
-    "signal": "hold"
+    "screen_seconds": 0.799,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NRGp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T19:55:08.722276+00:00",
+  "updated_at": "2026-12-16T19:55:15.327558+00:00",
   "totals": {
-    "screened": 9714,
+    "screened": 9715,
     "signals": {
-      "buy": 2543,
+      "buy": 2544,
       "avoid": 2158,
       "hold": 1904,
       "insufficient_data": 3067,
       "strong_buy": 42
     },
-    "signals_n": 9714,
-    "screen_seconds_sum": 137219.8010000007,
-    "screen_seconds_n": 9714,
+    "signals_n": 9715,
+    "screen_seconds_sum": 137220.6000000007,
+    "screen_seconds_n": 9715,
     "outcomes": {
-      "miss": 5886,
+      "miss": 5887,
       "saved": 3828
     }
   },
