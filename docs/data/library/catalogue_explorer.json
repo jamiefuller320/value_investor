@@ -9139,35 +9139,10 @@
     "ET_CA_EQ",
     "EXE_CA_EQ",
     "EXRO_CA_EQ",
-    "FAR_CA_EQ"
+    "FAR_CA_EQ",
+    "FC_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "DML_CA_EQ",
-      "venue": "CA",
-      "yahoo": "DML.TO",
-      "isin": "CA2483561072",
-      "name": "DML",
-      "seconds": 0.915,
-      "outcome": "miss",
-      "at": "2026-12-16T09:29:02.753480+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.692
-      },
-      "quoted_yahoo": "DML.TO",
-      "screen_yahoo": "DML.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.692,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "DND_CA_EQ",
       "venue": "CA",
@@ -10181,6 +10156,32 @@
       "home_resolved": false,
       "screen_seconds": 0.844,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "FC_CA_EQ",
+      "venue": "CA",
+      "yahoo": "FC.TO",
+      "isin": "CA3183231024",
+      "name": "FC",
+      "seconds": 0.777,
+      "outcome": "miss",
+      "at": "2026-12-16T09:37:37.915231+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.8,
+        "seconds": 0.484
+      },
+      "quoted_yahoo": "FC.TO",
+      "screen_yahoo": "FC.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.484,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117676,50 +117677,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:36:52.143249+00:00",
       "screen_yahoo": "EXE.TO"
+    },
+    {
+      "t212_ticker": "FC_CA_EQ",
+      "yahoo": "FC.TO",
+      "name": "FC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:37:37.915231+00:00",
+      "screen_yahoo": "FC.TO"
     }
   ],
   "last": {
-    "t212_ticker": "FAR_CA_EQ",
+    "t212_ticker": "FC_CA_EQ",
     "venue": "CA",
-    "yahoo": "FAR.TO",
-    "isin": "FR0010492199",
-    "name": "FAR",
-    "seconds": 1.301,
+    "yahoo": "FC.TO",
+    "isin": "CA3183231024",
+    "name": "FC",
+    "seconds": 0.777,
     "outcome": "miss",
-    "at": "2026-12-16T09:37:26.140245+00:00",
+    "at": "2026-12-16T09:37:37.915231+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.844
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.8,
+      "seconds": 0.484
     },
-    "quoted_yahoo": "FAR.TO",
-    "screen_yahoo": "FAR.TO",
+    "quoted_yahoo": "FC.TO",
+    "screen_yahoo": "FC.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.844,
-    "signal": "hold"
+    "screen_seconds": 0.484,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FC_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:37:26.140245+00:00",
+  "updated_at": "2026-12-16T09:37:37.915231+00:00",
   "totals": {
-    "screened": 9138,
+    "screened": 9139,
     "signals": {
-      "buy": 2354,
+      "buy": 2355,
       "avoid": 1959,
       "hold": 1748,
       "insufficient_data": 3035,
       "strong_buy": 42
     },
-    "signals_n": 9138,
-    "screen_seconds_sum": 136709.1260000009,
-    "screen_seconds_n": 9138,
+    "signals_n": 9139,
+    "screen_seconds_sum": 136709.6100000009,
+    "screen_seconds_n": 9139,
     "outcomes": {
-      "miss": 5315,
+      "miss": 5316,
       "saved": 3823
     }
   },
