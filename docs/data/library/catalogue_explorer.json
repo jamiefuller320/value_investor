@@ -9014,35 +9014,10 @@
     "ASTL_CA_EQ",
     "ATRL_CA_EQ",
     "ATS_CA_EQ",
-    "ATX_CA_EQ"
+    "ATX_CA_EQ",
+    "ATZ_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AAUC_CA_EQ",
-      "venue": "CA",
-      "yahoo": "AAUC.TO",
-      "isin": "CA01921D2041",
-      "name": "AAUC",
-      "seconds": 0.843,
-      "outcome": "miss",
-      "at": "2026-12-16T09:01:51.893612+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.622
-      },
-      "quoted_yahoo": "AAUC.TO",
-      "screen_yahoo": "AAUC.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.622,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "AAV_CA_EQ",
       "venue": "CA",
@@ -10056,6 +10031,32 @@
       "home_resolved": false,
       "screen_seconds": 0.561,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ATZ_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ATZ.TO",
+      "isin": "CA04045U1021",
+      "name": "ATZ",
+      "seconds": 0.695,
+      "outcome": "miss",
+      "at": "2026-12-16T09:10:32.940976+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.478
+      },
+      "quoted_yahoo": "ATZ.TO",
+      "screen_yahoo": "ATZ.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.478,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117092,50 +117093,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:10:03.663116+00:00",
       "screen_yahoo": "ATS.TO"
+    },
+    {
+      "t212_ticker": "ATZ_CA_EQ",
+      "yahoo": "ATZ.TO",
+      "name": "ATZ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:10:32.940976+00:00",
+      "screen_yahoo": "ATZ.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ATX_CA_EQ",
+    "t212_ticker": "ATZ_CA_EQ",
     "venue": "CA",
-    "yahoo": "ATX.TO",
-    "isin": "CA04681A1057",
-    "name": "ATX",
-    "seconds": 0.78,
+    "yahoo": "ATZ.TO",
+    "isin": "CA04045U1021",
+    "name": "ATZ",
+    "seconds": 0.695,
     "outcome": "miss",
-    "at": "2026-12-16T09:10:21.603514+00:00",
+    "at": "2026-12-16T09:10:32.940976+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.561
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.478
     },
-    "quoted_yahoo": "ATX.TO",
-    "screen_yahoo": "ATX.TO",
+    "quoted_yahoo": "ATZ.TO",
+    "screen_yahoo": "ATZ.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.561,
-    "signal": "hold"
+    "screen_seconds": 0.478,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ATZ_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:10:21.603514+00:00",
+  "updated_at": "2026-12-16T09:10:32.940976+00:00",
   "totals": {
-    "screened": 9013,
+    "screened": 9014,
     "signals": {
-      "buy": 2303,
+      "buy": 2304,
       "avoid": 1919,
       "hold": 1717,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9013,
-    "screen_seconds_sum": 136621.49300000095,
-    "screen_seconds_n": 9013,
+    "signals_n": 9014,
+    "screen_seconds_sum": 136621.97100000095,
+    "screen_seconds_n": 9014,
     "outcomes": {
-      "miss": 5190,
+      "miss": 5191,
       "saved": 3823
     }
   },
