@@ -9421,35 +9421,10 @@
     "URBA_CA_EQ",
     "URB_CA_EQ",
     "URE_CA_EQ",
-    "USA_CA_EQ"
+    "USA_CA_EQ",
+    "VBNK_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TCLA_CA_EQ",
-      "venue": "CA",
-      "yahoo": "TCL-A.TO",
-      "isin": "CA8935781044",
-      "name": "TCL/A",
-      "seconds": 0.878,
-      "outcome": "miss",
-      "at": "2026-12-16T10:45:52.479991+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.659
-      },
-      "quoted_yahoo": "TCL-A.TO",
-      "screen_yahoo": "TCL-A.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.659,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TCS_CA_EQ",
       "venue": "CA",
@@ -10463,6 +10438,32 @@
       "home_resolved": false,
       "screen_seconds": 0.607,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "VBNK_CA_EQ",
+      "venue": "CA",
+      "yahoo": "VRSA.TO",
+      "isin": "US92511X1063",
+      "name": "VRSA",
+      "seconds": 1.018,
+      "outcome": "miss",
+      "at": "2026-12-16T10:55:47.452640+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.572
+      },
+      "quoted_yahoo": "VRSA.TO",
+      "screen_yahoo": "VRSA.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.572,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118705,50 +118706,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:54:36.443102+00:00",
       "screen_yahoo": "UNI.TO"
+    },
+    {
+      "t212_ticker": "VBNK_CA_EQ",
+      "yahoo": "VRSA.TO",
+      "name": "VRSA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:55:47.452640+00:00",
+      "screen_yahoo": "VRSA.TO"
     }
   ],
   "last": {
-    "t212_ticker": "USA_CA_EQ",
+    "t212_ticker": "VBNK_CA_EQ",
     "venue": "CA",
-    "yahoo": "USA.TO",
-    "isin": "CA03062D8035",
-    "name": "USA",
-    "seconds": 0.827,
+    "yahoo": "VRSA.TO",
+    "isin": "US92511X1063",
+    "name": "VRSA",
+    "seconds": 1.018,
     "outcome": "miss",
-    "at": "2026-12-16T10:55:34.363582+00:00",
+    "at": "2026-12-16T10:55:47.452640+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.607
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.572
     },
-    "quoted_yahoo": "USA.TO",
-    "screen_yahoo": "USA.TO",
+    "quoted_yahoo": "VRSA.TO",
+    "screen_yahoo": "VRSA.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.607,
-    "signal": "avoid"
+    "screen_seconds": 0.572,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VBNK_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:55:34.363582+00:00",
+  "updated_at": "2026-12-16T10:55:47.452640+00:00",
   "totals": {
-    "screened": 9420,
+    "screened": 9421,
     "signals": {
-      "buy": 2437,
+      "buy": 2438,
       "avoid": 2071,
       "hold": 1821,
       "insufficient_data": 3049,
       "strong_buy": 42
     },
-    "signals_n": 9420,
-    "screen_seconds_sum": 136929.39100000076,
-    "screen_seconds_n": 9420,
+    "signals_n": 9421,
+    "screen_seconds_sum": 136929.96300000075,
+    "screen_seconds_n": 9421,
     "outcomes": {
-      "miss": 5597,
+      "miss": 5598,
       "saved": 3823
     }
   },
