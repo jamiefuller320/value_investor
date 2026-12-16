@@ -9354,35 +9354,10 @@
     "SGD_CA_EQ",
     "SGY_CA_EQ",
     "SHLE_CA_EQ",
-    "SIA_CA_EQ"
+    "SIA_CA_EQ",
+    "SII_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "POU_CA_EQ",
-      "venue": "CA",
-      "yahoo": "POU.TO",
-      "isin": "CA6993202069",
-      "name": "POU",
-      "seconds": 1.049,
-      "outcome": "miss",
-      "at": "2026-12-16T10:29:06.725874+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.687
-      },
-      "quoted_yahoo": "POU.TO",
-      "screen_yahoo": "POU.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.687,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "PPR_CA_EQ",
       "venue": "CA",
@@ -10396,6 +10371,32 @@
       "home_resolved": false,
       "screen_seconds": 0.57,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SII_CA_EQ",
+      "venue": "CA",
+      "yahoo": "SII.TO",
+      "isin": "CA8520662088",
+      "name": "SII",
+      "seconds": 0.817,
+      "outcome": "miss",
+      "at": "2026-12-16T10:39:03.141803+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.596
+      },
+      "quoted_yahoo": "SII.TO",
+      "screen_yahoo": "SII.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.596,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118422,50 +118423,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:38:16.963997+00:00",
       "screen_yahoo": "SGY.TO"
+    },
+    {
+      "t212_ticker": "SII_CA_EQ",
+      "yahoo": "SII.TO",
+      "name": "SII",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:39:03.141803+00:00",
+      "screen_yahoo": "SII.TO"
     }
   ],
   "last": {
-    "t212_ticker": "SIA_CA_EQ",
+    "t212_ticker": "SII_CA_EQ",
     "venue": "CA",
-    "yahoo": "SIA.TO",
-    "isin": "CA82621K1021",
-    "name": "SIA",
-    "seconds": 0.794,
+    "yahoo": "SII.TO",
+    "isin": "CA8520662088",
+    "name": "SII",
+    "seconds": 0.817,
     "outcome": "miss",
-    "at": "2026-12-16T10:38:49.841804+00:00",
+    "at": "2026-12-16T10:39:03.141803+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.57
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.596
     },
-    "quoted_yahoo": "SIA.TO",
-    "screen_yahoo": "SIA.TO",
+    "quoted_yahoo": "SII.TO",
+    "screen_yahoo": "SII.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.57,
-    "signal": "hold"
+    "screen_seconds": 0.596,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SII_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:38:49.841804+00:00",
+  "updated_at": "2026-12-16T10:39:03.141803+00:00",
   "totals": {
-    "screened": 9353,
+    "screened": 9354,
     "signals": {
-      "buy": 2413,
+      "buy": 2414,
       "avoid": 2051,
       "hold": 1802,
       "insufficient_data": 3045,
       "strong_buy": 42
     },
-    "signals_n": 9353,
-    "screen_seconds_sum": 136879.1490000008,
-    "screen_seconds_n": 9353,
+    "signals_n": 9354,
+    "screen_seconds_sum": 136879.74500000078,
+    "screen_seconds_n": 9354,
     "outcomes": {
-      "miss": 5530,
+      "miss": 5531,
       "saved": 3823
     }
   },
