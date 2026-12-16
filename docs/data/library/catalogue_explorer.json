@@ -9719,35 +9719,10 @@
     "NRGP_EQ",
     "NROP_EQ",
     "NTGP_EQ",
-    "NXIP_EQ"
+    "NXIP_EQ",
+    "ODETP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LIp_EQ",
-      "venue": "PA",
-      "yahoo": "LI.PA",
-      "isin": "FR0000121964",
-      "name": "LI",
-      "seconds": 43.057,
-      "outcome": "miss",
-      "at": "2026-12-16T19:15:53.393103+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.737
-      },
-      "quoted_yahoo": "LI.PA",
-      "screen_yahoo": "LI.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.737,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "LNAp_EQ",
       "venue": "PA",
@@ -10761,6 +10736,32 @@
       "home_resolved": false,
       "screen_seconds": 0.728,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ODETp_EQ",
+      "venue": "PA",
+      "yahoo": "ODET.PA",
+      "isin": "FR0000062234",
+      "name": "ODET",
+      "seconds": 52.17,
+      "outcome": "miss",
+      "at": "2026-12-16T19:59:03.125513+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.755
+      },
+      "quoted_yahoo": "ODET.PA",
+      "screen_yahoo": "ODET.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.755,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126276,50 +126277,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T19:56:55.189918+00:00",
       "screen_yahoo": "ALNTG.PA"
+    },
+    {
+      "t212_ticker": "ODETp_EQ",
+      "yahoo": "ODET.PA",
+      "name": "ODET",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T19:59:03.125513+00:00",
+      "screen_yahoo": "ODET.PA"
     }
   ],
   "last": {
-    "t212_ticker": "NXIp_EQ",
+    "t212_ticker": "ODETp_EQ",
     "venue": "PA",
-    "yahoo": "NXI.PA",
-    "isin": "FR0010112524",
-    "name": "NXI",
-    "seconds": 39.921,
+    "yahoo": "ODET.PA",
+    "isin": "FR0000062234",
+    "name": "ODET",
+    "seconds": 52.17,
     "outcome": "miss",
-    "at": "2026-12-16T19:57:53.590153+00:00",
+    "at": "2026-12-16T19:59:03.125513+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.728
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.755
     },
-    "quoted_yahoo": "NXI.PA",
-    "screen_yahoo": "NXI.PA",
+    "quoted_yahoo": "ODET.PA",
+    "screen_yahoo": "ODET.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.728,
-    "signal": "avoid"
+    "screen_seconds": 0.755,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ODETp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T19:59:00.885837+00:00",
+  "updated_at": "2026-12-16T19:59:03.125513+00:00",
   "totals": {
-    "screened": 9718,
+    "screened": 9719,
     "signals": {
-      "buy": 2546,
+      "buy": 2547,
       "avoid": 2159,
       "hold": 1904,
       "insufficient_data": 3067,
       "strong_buy": 42
     },
-    "signals_n": 9718,
-    "screen_seconds_sum": 137222.8880000007,
-    "screen_seconds_n": 9718,
+    "signals_n": 9719,
+    "screen_seconds_sum": 137223.6430000007,
+    "screen_seconds_n": 9719,
     "outcomes": {
-      "miss": 5890,
+      "miss": 5891,
       "saved": 3828
     }
   },
