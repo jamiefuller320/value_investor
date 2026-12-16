@@ -9066,35 +9066,10 @@
     "CG_CA_EQ",
     "CHLT_CA_EQ",
     "CHR_CA_EQ",
-    "CHW_CA_EQ"
+    "CHW_CA_EQ",
+    "CIGI_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BDI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BDI.TO",
-      "isin": "CA09202D2077",
-      "name": "BDI",
-      "seconds": 0.972,
-      "outcome": "miss",
-      "at": "2026-12-16T09:13:02.014762+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.751
-      },
-      "quoted_yahoo": "BDI.TO",
-      "screen_yahoo": "BDI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.751,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BDT_CA_EQ",
       "venue": "CA",
@@ -10108,6 +10083,32 @@
       "home_resolved": false,
       "screen_seconds": 3.65,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "CIGI_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CIGI.TO",
+      "isin": "CA1946931070",
+      "name": "CIGI",
+      "seconds": 0.943,
+      "outcome": "miss",
+      "at": "2026-12-16T09:21:44.677325+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.607
+      },
+      "quoted_yahoo": "CIGI.TO",
+      "screen_yahoo": "CIGI.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.607,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117297,50 +117298,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:21:12.470765+00:00",
       "screen_yahoo": "CHR.TO"
+    },
+    {
+      "t212_ticker": "CIGI_CA_EQ",
+      "yahoo": "CIGI.TO",
+      "name": "CIGI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:21:44.677325+00:00",
+      "screen_yahoo": "CIGI.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CHW_CA_EQ",
+    "t212_ticker": "CIGI_CA_EQ",
     "venue": "CA",
-    "yahoo": "CHW.TO",
-    "isin": "CA16550A1075",
-    "name": "CHW",
-    "seconds": 3.996,
+    "yahoo": "CIGI.TO",
+    "isin": "CA1946931070",
+    "name": "CIGI",
+    "seconds": 0.943,
     "outcome": "miss",
-    "at": "2026-12-16T09:21:27.253796+00:00",
+    "at": "2026-12-16T09:21:44.677325+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.65
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.607
     },
-    "quoted_yahoo": "CHW.TO",
-    "screen_yahoo": "CHW.TO",
+    "quoted_yahoo": "CIGI.TO",
+    "screen_yahoo": "CIGI.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.65,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.607,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CIGI_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:21:27.253796+00:00",
+  "updated_at": "2026-12-16T09:21:44.677325+00:00",
   "totals": {
-    "screened": 9065,
+    "screened": 9066,
     "signals": {
-      "buy": 2320,
+      "buy": 2321,
       "avoid": 1941,
       "hold": 1729,
       "insufficient_data": 3033,
       "strong_buy": 42
     },
-    "signals_n": 9065,
-    "screen_seconds_sum": 136658.32500000094,
-    "screen_seconds_n": 9065,
+    "signals_n": 9066,
+    "screen_seconds_sum": 136658.93200000093,
+    "screen_seconds_n": 9066,
     "outcomes": {
-      "miss": 5242,
+      "miss": 5243,
       "saved": 3823
     }
   },
