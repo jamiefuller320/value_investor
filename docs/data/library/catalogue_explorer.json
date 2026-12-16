@@ -9438,35 +9438,10 @@
     "WDO_CA_EQ",
     "WEED_CA_EQ",
     "WEF_CA_EQ",
-    "WELL_CA_EQ"
+    "WELL_CA_EQ",
+    "WFC_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TMQ_CA_EQ",
-      "venue": "CA",
-      "yahoo": "TMQ.TO",
-      "isin": "CA89621C1059",
-      "name": "TMQ",
-      "seconds": 0.827,
-      "outcome": "miss",
-      "at": "2026-12-16T10:50:11.964246+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.607
-      },
-      "quoted_yahoo": "TMQ.TO",
-      "screen_yahoo": "TMQ.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.607,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "TNZ_CA_EQ",
       "venue": "CA",
@@ -10480,6 +10455,32 @@
       "home_resolved": false,
       "screen_seconds": 0.595,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "WFC_CA_EQ",
+      "venue": "CA",
+      "yahoo": "WFC.TO",
+      "isin": "CA9319021007",
+      "name": "WFC",
+      "seconds": 2.112,
+      "outcome": "miss",
+      "at": "2026-12-16T11:00:02.354026+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.506
+      },
+      "quoted_yahoo": "WFC.TO",
+      "screen_yahoo": "WFC.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.506,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118785,50 +118786,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:59:03.078664+00:00",
       "screen_yahoo": "WDO.TO"
+    },
+    {
+      "t212_ticker": "WFC_CA_EQ",
+      "yahoo": "WFC.TO",
+      "name": "WFC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T11:00:02.354026+00:00",
+      "screen_yahoo": "WFC.TO"
     }
   ],
   "last": {
-    "t212_ticker": "WELL_CA_EQ",
+    "t212_ticker": "WFC_CA_EQ",
     "venue": "CA",
-    "yahoo": "WELL.TO",
-    "isin": "CA94947L1022",
-    "name": "WELL",
-    "seconds": 0.814,
+    "yahoo": "WFC.TO",
+    "isin": "CA9319021007",
+    "name": "WFC",
+    "seconds": 2.112,
     "outcome": "miss",
-    "at": "2026-12-16T10:59:47.571209+00:00",
+    "at": "2026-12-16T11:00:02.354026+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.595
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.506
     },
-    "quoted_yahoo": "WELL.TO",
-    "screen_yahoo": "WELL.TO",
+    "quoted_yahoo": "WFC.TO",
+    "screen_yahoo": "WFC.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.595,
-    "signal": "avoid"
+    "screen_seconds": 0.506,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WFC_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:59:47.571209+00:00",
+  "updated_at": "2026-12-16T11:00:02.354026+00:00",
   "totals": {
-    "screened": 9437,
+    "screened": 9438,
     "signals": {
-      "buy": 2444,
+      "buy": 2445,
       "avoid": 2076,
       "hold": 1823,
       "insufficient_data": 3052,
       "strong_buy": 42
     },
-    "signals_n": 9437,
-    "screen_seconds_sum": 136945.2170000008,
-    "screen_seconds_n": 9437,
+    "signals_n": 9438,
+    "screen_seconds_sum": 136945.72300000078,
+    "screen_seconds_n": 9438,
     "outcomes": {
-      "miss": 5614,
+      "miss": 5615,
       "saved": 3823
     }
   },
