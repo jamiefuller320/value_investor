@@ -9757,35 +9757,10 @@
     "SIGHTP_EQ",
     "SKP_EQ",
     "SMCPP_EQ",
-    "SOIP_EQ"
+    "SOIP_EQ",
+    "SOPP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NTGp_EQ",
-      "venue": "PA",
-      "yahoo": "ALNTG.PA",
-      "isin": "FR0004154060",
-      "name": "ALNTG",
-      "seconds": 30.802,
-      "outcome": "miss",
-      "at": "2026-12-16T19:56:55.189918+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.775
-      },
-      "quoted_yahoo": "ALNTG.PA",
-      "screen_yahoo": "ALNTG.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.775,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "NXIp_EQ",
       "venue": "PA",
@@ -10799,6 +10774,32 @@
       "home_resolved": false,
       "screen_seconds": 0.756,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "SOPp_EQ",
+      "venue": "PA",
+      "yahoo": "SOP.PA",
+      "isin": "FR0000050809",
+      "name": "SOP",
+      "seconds": 54.254,
+      "outcome": "miss",
+      "at": "2026-12-16T20:34:29.127648+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.824
+      },
+      "quoted_yahoo": "SOP.PA",
+      "screen_yahoo": "SOP.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.824,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -127640,50 +127641,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:32:40.874235+00:00",
       "screen_yahoo": "SMCP.PA"
+    },
+    {
+      "t212_ticker": "SOPp_EQ",
+      "yahoo": "SOP.PA",
+      "name": "SOP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:34:29.127648+00:00",
+      "screen_yahoo": "SOP.PA"
     }
   ],
   "last": {
-    "t212_ticker": "SOIp_EQ",
+    "t212_ticker": "SOPp_EQ",
     "venue": "PA",
-    "yahoo": "SOI.PA",
-    "isin": "FR0013227113",
-    "name": "SOI",
-    "seconds": 25.17,
+    "yahoo": "SOP.PA",
+    "isin": "FR0000050809",
+    "name": "SOP",
+    "seconds": 54.254,
     "outcome": "miss",
-    "at": "2026-12-16T20:33:23.295637+00:00",
+    "at": "2026-12-16T20:34:29.127648+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.756
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.824
     },
-    "quoted_yahoo": "SOI.PA",
-    "screen_yahoo": "SOI.PA",
+    "quoted_yahoo": "SOP.PA",
+    "screen_yahoo": "SOP.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.756,
-    "signal": "avoid"
+    "screen_seconds": 0.824,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SOPp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:34:01.024768+00:00",
+  "updated_at": "2026-12-16T20:34:29.127648+00:00",
   "totals": {
-    "screened": 9756,
+    "screened": 9757,
     "signals": {
-      "buy": 2567,
+      "buy": 2568,
       "avoid": 2165,
       "hold": 1913,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9756,
-    "screen_seconds_sum": 137259.86500000078,
-    "screen_seconds_n": 9756,
+    "signals_n": 9757,
+    "screen_seconds_sum": 137260.68900000077,
+    "screen_seconds_n": 9757,
     "outcomes": {
-      "miss": 5926,
+      "miss": 5927,
       "saved": 3830
     }
   },
