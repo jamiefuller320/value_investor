@@ -9205,35 +9205,10 @@
     "IAG_CA_EQ",
     "IAU_CA_EQ",
     "IE_CA_EQ",
-    "IFP_CA_EQ"
+    "IFP_CA_EQ",
+    "IGM_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GEI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "GEI.TO",
-      "isin": "CA3748252069",
-      "name": "GEI",
-      "seconds": 1.177,
-      "outcome": "miss",
-      "at": "2026-12-16T09:43:20.295224+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.96
-      },
-      "quoted_yahoo": "GEI.TO",
-      "screen_yahoo": "GEI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.96,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GENM_CA_EQ",
       "venue": "CA",
@@ -10247,6 +10222,32 @@
       "home_resolved": false,
       "screen_seconds": 0.594,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "IGM_CA_EQ",
+      "venue": "CA",
+      "yahoo": "IGM.TO",
+      "isin": "CA4495861060",
+      "name": "IGM",
+      "seconds": 0.786,
+      "outcome": "miss",
+      "at": "2026-12-16T10:01:02.111717+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.563
+      },
+      "quoted_yahoo": "IGM.TO",
+      "screen_yahoo": "IGM.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.563,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117805,50 +117806,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:00:00.217798+00:00",
       "screen_yahoo": "IAG.TO"
+    },
+    {
+      "t212_ticker": "IGM_CA_EQ",
+      "yahoo": "IGM.TO",
+      "name": "IGM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:01:02.111717+00:00",
+      "screen_yahoo": "IGM.TO"
     }
   ],
   "last": {
-    "t212_ticker": "IFP_CA_EQ",
+    "t212_ticker": "IGM_CA_EQ",
     "venue": "CA",
-    "yahoo": "IFP.TO",
-    "isin": "CA45868C1095",
-    "name": "IFP",
-    "seconds": 0.814,
+    "yahoo": "IGM.TO",
+    "isin": "CA4495861060",
+    "name": "IGM",
+    "seconds": 0.786,
     "outcome": "miss",
-    "at": "2026-12-16T10:00:42.241364+00:00",
+    "at": "2026-12-16T10:01:02.111717+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.594
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.563
     },
-    "quoted_yahoo": "IFP.TO",
-    "screen_yahoo": "IFP.TO",
+    "quoted_yahoo": "IGM.TO",
+    "screen_yahoo": "IGM.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.594,
-    "signal": "avoid"
+    "screen_seconds": 0.563,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "IGM_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:00:42.241364+00:00",
+  "updated_at": "2026-12-16T10:01:02.111717+00:00",
   "totals": {
-    "screened": 9204,
+    "screened": 9205,
     "signals": {
-      "buy": 2361,
+      "buy": 2362,
       "avoid": 2006,
       "hold": 1757,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9204,
-    "screen_seconds_sum": 136765.96200000087,
-    "screen_seconds_n": 9204,
+    "signals_n": 9205,
+    "screen_seconds_sum": 136766.52500000087,
+    "screen_seconds_n": 9205,
     "outcomes": {
-      "miss": 5381,
+      "miss": 5382,
       "saved": 3823
     }
   },
