@@ -9636,35 +9636,10 @@
     "EQSP_EQ",
     "ERAP_EQ",
     "ESP_EQ",
-    "ETLP_EQ"
+    "ETLP_EQ",
+    "EXACP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CAFp_EQ",
-      "venue": "PA",
-      "yahoo": "CAF.PA",
-      "isin": "FR0000045528",
-      "name": "CAF",
-      "seconds": 98.795,
-      "outcome": "miss",
-      "at": "2026-12-16T16:34:38.173728+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 0.829
-      },
-      "quoted_yahoo": "CAF.PA",
-      "screen_yahoo": "CAF.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.829,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "CARMp_EQ",
       "venue": "PA",
@@ -10678,6 +10653,32 @@
       "home_resolved": false,
       "screen_seconds": 0.717,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "EXACp_EQ",
+      "venue": "PA",
+      "yahoo": "ALEXA.PA",
+      "isin": "FR0000064164",
+      "name": "ALEXA",
+      "seconds": 56.768,
+      "outcome": "miss",
+      "at": "2026-12-16T17:11:40.815044+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.871
+      },
+      "quoted_yahoo": "ALEXA.PA",
+      "screen_yahoo": "ALEXA.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.871,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125752,50 +125753,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T17:08:02.978350+00:00",
       "screen_yahoo": "EQS.PA"
+    },
+    {
+      "t212_ticker": "EXACp_EQ",
+      "yahoo": "ALEXA.PA",
+      "name": "ALEXA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:11:40.815044+00:00",
+      "screen_yahoo": "ALEXA.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ETLp_EQ",
+    "t212_ticker": "EXACp_EQ",
     "venue": "PA",
-    "yahoo": "ETL.PA",
-    "isin": "FR0010221234",
-    "name": "ETL",
-    "seconds": 29.918,
+    "yahoo": "ALEXA.PA",
+    "isin": "FR0000064164",
+    "name": "ALEXA",
+    "seconds": 56.768,
     "outcome": "miss",
-    "at": "2026-12-16T17:10:34.630335+00:00",
+    "at": "2026-12-16T17:11:40.815044+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.717
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.871
     },
-    "quoted_yahoo": "ETL.PA",
-    "screen_yahoo": "ETL.PA",
+    "quoted_yahoo": "ALEXA.PA",
+    "screen_yahoo": "ALEXA.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.717,
-    "signal": "avoid"
+    "screen_seconds": 0.871,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EXACp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:10:34.630335+00:00",
+  "updated_at": "2026-12-16T17:11:40.815044+00:00",
   "totals": {
-    "screened": 9635,
+    "screened": 9636,
     "signals": {
-      "buy": 2513,
+      "buy": 2514,
       "avoid": 2135,
       "hold": 1885,
       "insufficient_data": 3060,
       "strong_buy": 42
     },
-    "signals_n": 9635,
-    "screen_seconds_sum": 137131.25500000062,
-    "screen_seconds_n": 9635,
+    "signals_n": 9636,
+    "screen_seconds_sum": 137132.12600000063,
+    "screen_seconds_n": 9636,
     "outcomes": {
-      "miss": 5809,
+      "miss": 5810,
       "saved": 3826
     }
   },
