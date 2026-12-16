@@ -9007,28 +9007,10 @@
     "APTX_CA_EQ",
     "AQN_CA_EQ",
     "ARA_CA_EQ",
-    "ARE_CA_EQ"
+    "ARE_CA_EQ",
+    "ARG_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SMDSl1_EQ",
-      "venue": "LSE",
-      "yahoo": "SMDS.L",
-      "isin": "GB00C0K49703",
-      "name": "SMDS",
-      "seconds": 2.395,
-      "outcome": "miss",
-      "at": "2026-12-07T18:01:20.675624+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.3,
-        "seconds": 2.395
-      },
-      "screen_seconds": 2.395,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SPIl_EQ",
       "venue": "LSE",
@@ -10008,6 +9990,32 @@
       "home_resolved": false,
       "screen_seconds": 0.559,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ARG_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ARG.TO",
+      "isin": "CA03074G1090",
+      "name": "ARG",
+      "seconds": 0.791,
+      "outcome": "miss",
+      "at": "2026-12-16T09:08:58.569178+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.571
+      },
+      "quoted_yahoo": "ARG.TO",
+      "screen_yahoo": "ARG.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.571,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117008,50 +117016,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:07:54.989270+00:00",
       "screen_yahoo": "APM.TO"
+    },
+    {
+      "t212_ticker": "ARG_CA_EQ",
+      "yahoo": "ARG.TO",
+      "name": "ARG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:08:58.569178+00:00",
+      "screen_yahoo": "ARG.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ARE_CA_EQ",
+    "t212_ticker": "ARG_CA_EQ",
     "venue": "CA",
-    "yahoo": "ARE.TO",
-    "isin": "CA00762V1094",
-    "name": "ARE",
-    "seconds": 0.777,
+    "yahoo": "ARG.TO",
+    "isin": "CA03074G1090",
+    "name": "ARG",
+    "seconds": 0.791,
     "outcome": "miss",
-    "at": "2026-12-16T09:08:47.010818+00:00",
+    "at": "2026-12-16T09:08:58.569178+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.95,
-      "seconds": 0.559
+      "seconds": 0.571
     },
-    "quoted_yahoo": "ARE.TO",
-    "screen_yahoo": "ARE.TO",
+    "quoted_yahoo": "ARG.TO",
+    "screen_yahoo": "ARG.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.559,
-    "signal": "avoid"
+    "screen_seconds": 0.571,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ARG_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:08:47.010818+00:00",
+  "updated_at": "2026-12-16T09:08:58.569178+00:00",
   "totals": {
-    "screened": 9006,
+    "screened": 9007,
     "signals": {
-      "buy": 2299,
+      "buy": 2300,
       "avoid": 1918,
       "hold": 1715,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9006,
-    "screen_seconds_sum": 136617.35300000096,
-    "screen_seconds_n": 9006,
+    "signals_n": 9007,
+    "screen_seconds_sum": 136617.92400000096,
+    "screen_seconds_n": 9007,
     "outcomes": {
-      "miss": 5183,
+      "miss": 5184,
       "saved": 3823
     }
   },
