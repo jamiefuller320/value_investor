@@ -9392,35 +9392,10 @@
     "TF_CA_EQ",
     "TGO_CA_EQ",
     "THNC_CA_EQ",
-    "TH_CA_EQ"
+    "TH_CA_EQ",
+    "TIH_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SHLE_CA_EQ",
-      "venue": "CA",
-      "yahoo": "SHLE.TO",
-      "isin": "CA83615X4075",
-      "name": "SHLE",
-      "seconds": 0.746,
-      "outcome": "miss",
-      "at": "2026-12-16T10:38:36.663026+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.525
-      },
-      "quoted_yahoo": "SHLE.TO",
-      "screen_yahoo": "SHLE.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.525,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SIA_CA_EQ",
       "venue": "CA",
@@ -10434,6 +10409,32 @@
       "home_resolved": false,
       "screen_seconds": 4.062,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "TIH_CA_EQ",
+      "venue": "CA",
+      "yahoo": "TIH.TO",
+      "isin": "CA8911021050",
+      "name": "TIH",
+      "seconds": 0.707,
+      "outcome": "miss",
+      "at": "2026-12-16T10:48:44.174811+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.489
+      },
+      "quoted_yahoo": "TIH.TO",
+      "screen_yahoo": "TIH.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.489,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118613,50 +118614,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:47:25.969469+00:00",
       "screen_yahoo": "TFPM.TO"
+    },
+    {
+      "t212_ticker": "TIH_CA_EQ",
+      "yahoo": "TIH.TO",
+      "name": "TIH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:48:44.174811+00:00",
+      "screen_yahoo": "TIH.TO"
     }
   ],
   "last": {
-    "t212_ticker": "TH_CA_EQ",
+    "t212_ticker": "TIH_CA_EQ",
     "venue": "CA",
-    "yahoo": "TH.TO",
-    "isin": "CA88338H7040",
-    "name": "TH",
-    "seconds": 4.281,
+    "yahoo": "TIH.TO",
+    "isin": "CA8911021050",
+    "name": "TIH",
+    "seconds": 0.707,
     "outcome": "miss",
-    "at": "2026-12-16T10:48:31.498518+00:00",
+    "at": "2026-12-16T10:48:44.174811+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.062
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.489
     },
-    "quoted_yahoo": "TH.TO",
-    "screen_yahoo": "TH.TO",
+    "quoted_yahoo": "TIH.TO",
+    "screen_yahoo": "TIH.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.062,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.489,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TIH_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:48:31.498518+00:00",
+  "updated_at": "2026-12-16T10:48:44.174811+00:00",
   "totals": {
-    "screened": 9391,
+    "screened": 9392,
     "signals": {
-      "buy": 2430,
+      "buy": 2431,
       "avoid": 2059,
       "hold": 1811,
       "insufficient_data": 3049,
       "strong_buy": 42
     },
-    "signals_n": 9391,
-    "screen_seconds_sum": 136911.90200000076,
-    "screen_seconds_n": 9391,
+    "signals_n": 9392,
+    "screen_seconds_sum": 136912.39100000076,
+    "screen_seconds_n": 9392,
     "outcomes": {
-      "miss": 5568,
+      "miss": 5569,
       "saved": 3823
     }
   },
