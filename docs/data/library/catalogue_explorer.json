@@ -9403,35 +9403,10 @@
     "TNZ_CA_EQ",
     "TOT_CA_EQ",
     "TOY_CA_EQ",
-    "TPXB_CA_EQ"
+    "TPXB_CA_EQ",
+    "TPZ_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SSL_CA_EQ",
-      "venue": "CA",
-      "yahoo": "SSL.TO",
-      "isin": "CA80013R2063",
-      "name": "SSL",
-      "seconds": 3.763,
-      "outcome": "miss",
-      "at": "2026-12-16T10:41:22.110141+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.541
-      },
-      "quoted_yahoo": "SSL.TO",
-      "screen_yahoo": "SSL.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.541,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SSRM_CA_EQ",
       "venue": "CA",
@@ -10445,6 +10420,32 @@
       "home_resolved": false,
       "screen_seconds": 0.462,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TPZ_CA_EQ",
+      "venue": "CA",
+      "yahoo": "TPZ.TO",
+      "isin": "CA89055A2039",
+      "name": "TPZ",
+      "seconds": 0.787,
+      "outcome": "miss",
+      "at": "2026-12-16T10:51:31.102052+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.565
+      },
+      "quoted_yahoo": "TPZ.TO",
+      "screen_yahoo": "TPZ.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.565,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118642,50 +118643,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:50:45.514538+00:00",
       "screen_yahoo": "TOT.TO"
+    },
+    {
+      "t212_ticker": "TPZ_CA_EQ",
+      "yahoo": "TPZ.TO",
+      "name": "TPZ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:51:31.102052+00:00",
+      "screen_yahoo": "TPZ.TO"
     }
   ],
   "last": {
-    "t212_ticker": "TPXB_CA_EQ",
+    "t212_ticker": "TPZ_CA_EQ",
     "venue": "CA",
-    "yahoo": "TPX-B.TO",
-    "isin": "CA6087112067",
-    "name": "TPX/B",
-    "seconds": 0.68,
+    "yahoo": "TPZ.TO",
+    "isin": "CA89055A2039",
+    "name": "TPZ",
+    "seconds": 0.787,
     "outcome": "miss",
-    "at": "2026-12-16T10:51:12.184728+00:00",
+    "at": "2026-12-16T10:51:31.102052+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.462
+      "seconds": 0.565
     },
-    "quoted_yahoo": "TPX-B.TO",
-    "screen_yahoo": "TPX-B.TO",
+    "quoted_yahoo": "TPZ.TO",
+    "screen_yahoo": "TPZ.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.462,
-    "signal": "hold"
+    "screen_seconds": 0.565,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TPZ_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:51:12.184728+00:00",
+  "updated_at": "2026-12-16T10:51:31.102052+00:00",
   "totals": {
-    "screened": 9402,
+    "screened": 9403,
     "signals": {
-      "buy": 2432,
+      "buy": 2433,
       "avoid": 2065,
       "hold": 1814,
       "insufficient_data": 3049,
       "strong_buy": 42
     },
-    "signals_n": 9402,
-    "screen_seconds_sum": 136918.16700000074,
-    "screen_seconds_n": 9402,
+    "signals_n": 9403,
+    "screen_seconds_sum": 136918.73200000075,
+    "screen_seconds_n": 9403,
     "outcomes": {
-      "miss": 5579,
+      "miss": 5580,
       "saved": 3823
     }
   },
