@@ -9367,35 +9367,10 @@
     "SSL_CA_EQ",
     "SSRM_CA_EQ",
     "STCK_CA_EQ",
-    "STC_CA_EQ"
+    "STC_CA_EQ",
+    "STGO_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "QBRA_CA_EQ",
-      "venue": "CA",
-      "yahoo": "QBR-A.TO",
-      "isin": "CA7481931094",
-      "name": "QBR/A",
-      "seconds": 0.95,
-      "outcome": "miss",
-      "at": "2026-12-16T10:32:19.383083+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.732
-      },
-      "quoted_yahoo": "QBR-A.TO",
-      "screen_yahoo": "QBR-A.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.732,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "QBRB_CA_EQ",
       "venue": "CA",
@@ -10409,6 +10384,32 @@
       "home_resolved": false,
       "screen_seconds": 0.603,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "STGO_CA_EQ",
+      "venue": "CA",
+      "yahoo": "STGO.TO",
+      "isin": "CA85913R2063",
+      "name": "STGO",
+      "seconds": 0.809,
+      "outcome": "miss",
+      "at": "2026-12-16T10:42:21.284914+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.585
+      },
+      "quoted_yahoo": "STGO.TO",
+      "screen_yahoo": "STGO.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.585,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118489,50 +118490,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:41:41.153330+00:00",
       "screen_yahoo": "SSRM.TO"
+    },
+    {
+      "t212_ticker": "STGO_CA_EQ",
+      "yahoo": "STGO.TO",
+      "name": "STGO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:42:21.284914+00:00",
+      "screen_yahoo": "STGO.TO"
     }
   ],
   "last": {
-    "t212_ticker": "STC_CA_EQ",
+    "t212_ticker": "STGO_CA_EQ",
     "venue": "CA",
-    "yahoo": "STC.TO",
-    "isin": "CA80100R4089",
-    "name": "STC",
-    "seconds": 0.967,
+    "yahoo": "STGO.TO",
+    "isin": "CA85913R2063",
+    "name": "STGO",
+    "seconds": 0.809,
     "outcome": "miss",
-    "at": "2026-12-16T10:42:07.745879+00:00",
+    "at": "2026-12-16T10:42:21.284914+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.603
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.585
     },
-    "quoted_yahoo": "STC.TO",
-    "screen_yahoo": "STC.TO",
+    "quoted_yahoo": "STGO.TO",
+    "screen_yahoo": "STGO.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.603,
-    "signal": "avoid"
+    "screen_seconds": 0.585,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "STGO_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:42:07.745879+00:00",
+  "updated_at": "2026-12-16T10:42:21.284914+00:00",
   "totals": {
-    "screened": 9366,
+    "screened": 9367,
     "signals": {
-      "buy": 2419,
+      "buy": 2420,
       "avoid": 2054,
       "hold": 1805,
       "insufficient_data": 3046,
       "strong_buy": 42
     },
-    "signals_n": 9366,
-    "screen_seconds_sum": 136889.90400000082,
-    "screen_seconds_n": 9366,
+    "signals_n": 9367,
+    "screen_seconds_sum": 136890.48900000082,
+    "screen_seconds_n": 9367,
     "outcomes": {
-      "miss": 5543,
+      "miss": 5544,
       "saved": 3823
     }
   },
