@@ -22,7 +22,7 @@ from value_investor.catalogue_research_queue import (
     plan_research_overlay_day,
     rank_catalogue_overlay_rows,
 )
-from value_investor.catalogue_universe import catalogue_home_market
+from value_investor.catalogue_universe import catalogue_home_market, iter_catalogue_buy_tier
 from value_investor.complete_names import run_complete_names
 from value_investor.decision_input_inventory import BIND_FIELDS
 from value_investor.operating_decline_gate import refresh_operating_decline_gate
@@ -863,3 +863,64 @@ def test_catalogue_charts_wait_while_the_book_budget_is_short(tmp_path: Path) ->
     )
     assert [row["ticker"] for row in ready["selected"]] == ["ZZZ"]
     assert ready["backlog"] == 2
+
+
+def test_left_tier_handoffs_drop_out_of_catalogue_inventory_scope() -> None:
+    state = _state(
+        [
+            {
+                "t212_ticker": "ACTIVE_US_EQ",
+                "yahoo": "ACTIVE",
+                "name": "Active",
+                "signal": "buy",
+                "status": "done",
+                "queued_at": SCREEN,
+            },
+            {
+                "t212_ticker": "LEFT_US_EQ",
+                "yahoo": "LEFT",
+                "name": "Left",
+                "signal": "hold",
+                "status": "left_tier",
+                "left_tier_at": "2026-12-16",
+                "queued_at": SCREEN,
+            },
+        ]
+    )
+    scoped = iter_catalogue_buy_tier(state)
+    assert [row["t212_ticker"] for row in scoped] == ["ACTIVE_US_EQ"]
+
+
+def test_left_tier_handoffs_omitted_from_bind_inventory_rows(tmp_path: Path) -> None:
+    root = tmp_path / "library"
+    root.mkdir()
+    (root / "catalogue_explorer.json").write_text(
+        json.dumps(
+            _state(
+                [
+                    {
+                        "t212_ticker": "ACTIVE_US_EQ",
+                        "yahoo": "ACTIVE",
+                        "name": "Active",
+                        "signal": "buy",
+                        "status": "done",
+                        "isin": "US0000000001",
+                        "queued_at": SCREEN,
+                    },
+                    {
+                        "t212_ticker": "LEFT_US_EQ",
+                        "yahoo": "LEFT",
+                        "name": "Left",
+                        "signal": "hold",
+                        "status": "left_tier",
+                        "left_tier_at": "2026-12-16",
+                        "isin": "US0000000002",
+                        "queued_at": SCREEN,
+                    },
+                ]
+            )
+        ),
+        encoding="utf-8",
+    )
+    rows = build_catalogue_rows(library_root=root, as_of=AS_OF)
+    assert [row["t212_ticker"] for row in rows] == ["ACTIVE_US_EQ"]

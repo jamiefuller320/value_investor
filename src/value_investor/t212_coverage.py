@@ -200,7 +200,11 @@ def _lower_venue_marker_keys() -> tuple[str, ...]:
 
 
 def _parse_lower_venue_ticker(t212_ticker: str) -> tuple[str, str, str] | None:
-    """Split ``AMCl1_EQ`` / ``ABBNsEQ`` into (base, venue_marker, trailing_digits)."""
+    """Split ``AMCl1_EQ`` / ``AAAPl_EQ`` into (base, venue_marker, trailing_digits).
+
+    Venue letters are always lowercase (``l`` London, ``p`` Paris). Uppercase
+    letters such as the ``P`` in ``AAAPl`` stay in the listing symbol (``AAAP``).
+    """
     text = (t212_ticker or "").strip()
     if not text:
         return None
@@ -211,14 +215,20 @@ def _parse_lower_venue_ticker(t212_ticker: str) -> tuple[str, str, str] | None:
         stem = text[: -len("EQ")]
     else:
         return None
-    markers = _lower_venue_marker_keys()
-    pattern = "|".join(re.escape(marker) for marker in markers)
-    match = re.match(rf"^(.+?)({pattern})(\d*)$", stem, flags=re.IGNORECASE)
-    if not match:
-        return None
-    base, marker, digits = match.group(1), match.group(2), match.group(3)
-    canonical = next(marker_key for marker_key in markers if marker_key.lower() == marker.lower())
-    return base, canonical, digits
+    trailing_digits = ""
+    while stem and stem[-1].isdigit():
+        trailing_digits = stem[-1] + trailing_digits
+        stem = stem[:-1]
+    for marker in _lower_venue_marker_keys():
+        if len(stem) < len(marker) + 1:
+            continue
+        if stem[-len(marker) :] != marker:
+            continue
+        base = stem[: -len(marker)]
+        if not base:
+            continue
+        return base, marker, trailing_digits
+    return None
 
 
 def t212_venue(t212_ticker: str) -> str | None:
