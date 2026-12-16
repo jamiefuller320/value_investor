@@ -9018,35 +9018,10 @@
     "ATZ_CA_EQ",
     "AVCN_CA_EQ",
     "AVL_CA_EQ",
-    "AVNT_CA_EQ"
+    "AVNT_CA_EQ",
+    "AW_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ACB_CA_EQ",
-      "venue": "CA",
-      "yahoo": "ACB.TO",
-      "isin": "CA05156X8504",
-      "name": "ACB",
-      "seconds": 1.006,
-      "outcome": "miss",
-      "at": "2026-12-16T09:02:45.688554+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.783
-      },
-      "quoted_yahoo": "ACB.TO",
-      "screen_yahoo": "ACB.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.783,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ACOX_CA_EQ",
       "venue": "CA",
@@ -10060,6 +10035,32 @@
       "home_resolved": false,
       "screen_seconds": 0.529,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "AW_CA_EQ",
+      "venue": "CA",
+      "yahoo": "AW.TO",
+      "isin": "CA0002251027",
+      "name": "AW",
+      "seconds": 1.018,
+      "outcome": "miss",
+      "at": "2026-12-16T09:11:23.888152+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.799
+      },
+      "quoted_yahoo": "AW.TO",
+      "screen_yahoo": "AW.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.799,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117105,50 +117106,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:10:32.940976+00:00",
       "screen_yahoo": "ATZ.TO"
+    },
+    {
+      "t212_ticker": "AW_CA_EQ",
+      "yahoo": "AW.TO",
+      "name": "AW",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:11:23.888152+00:00",
+      "screen_yahoo": "AW.TO"
     }
   ],
   "last": {
-    "t212_ticker": "AVNT_CA_EQ",
+    "t212_ticker": "AW_CA_EQ",
     "venue": "CA",
-    "yahoo": "AVNT.TO",
-    "isin": "CA05353D2023",
-    "name": "AVNT",
-    "seconds": 0.751,
+    "yahoo": "AW.TO",
+    "isin": "CA0002251027",
+    "name": "AW",
+    "seconds": 1.018,
     "outcome": "miss",
-    "at": "2026-12-16T09:11:06.605895+00:00",
+    "at": "2026-12-16T09:11:23.888152+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.529
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.799
     },
-    "quoted_yahoo": "AVNT.TO",
-    "screen_yahoo": "AVNT.TO",
+    "quoted_yahoo": "AW.TO",
+    "screen_yahoo": "AW.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.529,
-    "signal": "avoid"
+    "screen_seconds": 0.799,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AW_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:11:06.605895+00:00",
+  "updated_at": "2026-12-16T09:11:23.888152+00:00",
   "totals": {
-    "screened": 9017,
+    "screened": 9018,
     "signals": {
-      "buy": 2304,
+      "buy": 2305,
       "avoid": 1922,
       "hold": 1717,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9017,
-    "screen_seconds_sum": 136623.66200000094,
-    "screen_seconds_n": 9017,
+    "signals_n": 9018,
+    "screen_seconds_sum": 136624.46100000094,
+    "screen_seconds_n": 9018,
     "outcomes": {
-      "miss": 5194,
+      "miss": 5195,
       "saved": 3823
     }
   },
