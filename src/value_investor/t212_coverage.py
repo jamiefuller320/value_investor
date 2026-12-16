@@ -217,9 +217,7 @@ def _parse_lower_venue_ticker(t212_ticker: str) -> tuple[str, str, str] | None:
     if not match:
         return None
     base, marker, digits = match.group(1), match.group(2), match.group(3)
-    canonical = next(
-        marker_key for marker_key in markers if marker_key.lower() == marker.lower()
-    )
+    canonical = next(marker_key for marker_key in markers if marker_key.lower() == marker.lower())
     return base, canonical, digits
 
 

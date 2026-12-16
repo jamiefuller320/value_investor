@@ -1023,7 +1023,12 @@ def _screen_age_days(
     return max(0.0, (datetime.now(UTC) - stamp).total_seconds() / 86400.0)
 
 
-def _handoff_active_buy(row: dict[str, Any]) -> bool:
+def catalogue_handoff_in_parity_scope(row: dict[str, Any]) -> bool:
+    """Buy-tier handoff counted for #1596 parity rollups, ingest slots, and catalogue scope.
+
+    Excludes ``left_tier`` (re-screened to hold/avoid) and set-aside rows. The handoff
+    row is retained on file for history and replay.
+    """
     if str(row.get("signal") or "") not in BUY_SIGNALS:
         return False
     if str(row.get("status") or "") == "left_tier":
@@ -1031,6 +1036,10 @@ def _handoff_active_buy(row: dict[str, Any]) -> bool:
     if catalogue_handoff_set_aside(row):
         return False
     return True
+
+
+def _handoff_active_buy(row: dict[str, Any]) -> bool:
+    return catalogue_handoff_in_parity_scope(row)
 
 
 def _handoff_by_token(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
