@@ -9641,35 +9641,10 @@
     "EXAP_EQ",
     "EXENSP_EQ",
     "EXEP_EQ",
-    "EXNP_EQ"
+    "EXNP_EQ",
+    "EXPLP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CBSMp_EQ",
-      "venue": "PA",
-      "yahoo": "CBSM.PA",
-      "isin": "FR0006239109",
-      "name": "CBSM",
-      "seconds": 20.547,
-      "outcome": "miss",
-      "at": "2026-12-16T16:38:06.414245+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.65,
-        "seconds": 0.866
-      },
-      "quoted_yahoo": "CBSM.PA",
-      "screen_yahoo": "CBSM.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.866,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "CDAp_EQ",
       "venue": "PA",
@@ -10683,6 +10658,32 @@
       "home_resolved": false,
       "screen_seconds": 3.855,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "EXPLp_EQ",
+      "venue": "PA",
+      "yahoo": "EXPL.PA",
+      "isin": "FR0014003AQ4",
+      "name": "EXPL",
+      "seconds": 31.165,
+      "outcome": "miss",
+      "at": "2026-12-16T17:15:38.236628+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.792
+      },
+      "quoted_yahoo": "EXPL.PA",
+      "screen_yahoo": "EXPL.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.792,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125766,50 +125767,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T17:11:40.815044+00:00",
       "screen_yahoo": "ALEXA.PA"
+    },
+    {
+      "t212_ticker": "EXPLp_EQ",
+      "yahoo": "EXPL.PA",
+      "name": "EXPL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:15:38.236628+00:00",
+      "screen_yahoo": "EXPL.PA"
     }
   ],
   "last": {
-    "t212_ticker": "EXNp_EQ",
+    "t212_ticker": "EXPLp_EQ",
     "venue": "PA",
-    "yahoo": "EXN.PA",
-    "isin": "FR0014005DA7",
-    "name": "EXN",
-    "seconds": 64.444,
+    "yahoo": "EXPL.PA",
+    "isin": "FR0014003AQ4",
+    "name": "EXPL",
+    "seconds": 31.165,
     "outcome": "miss",
-    "at": "2026-12-16T17:14:56.225969+00:00",
+    "at": "2026-12-16T17:15:38.236628+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.855
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.792
     },
-    "quoted_yahoo": "EXN.PA",
-    "screen_yahoo": "EXN.PA",
+    "quoted_yahoo": "EXPL.PA",
+    "screen_yahoo": "EXPL.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.855,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.792,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EXPLp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:14:56.225969+00:00",
+  "updated_at": "2026-12-16T17:15:38.236628+00:00",
   "totals": {
-    "screened": 9640,
+    "screened": 9641,
     "signals": {
-      "buy": 2514,
+      "buy": 2515,
       "avoid": 2136,
       "hold": 1887,
       "insufficient_data": 3061,
       "strong_buy": 42
     },
-    "signals_n": 9640,
-    "screen_seconds_sum": 137138.29500000062,
-    "screen_seconds_n": 9640,
+    "signals_n": 9641,
+    "screen_seconds_sum": 137139.0870000006,
+    "screen_seconds_n": 9641,
     "outcomes": {
-      "miss": 5814,
+      "miss": 5815,
       "saved": 3826
     }
   },
