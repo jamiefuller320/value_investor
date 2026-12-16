@@ -9646,35 +9646,10 @@
     "FALGP_EQ",
     "FDEP_EQ",
     "FDJP_EQ",
-    "FGAP_EQ"
+    "FGAP_EQ",
+    "FIIP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CGMp_EQ",
-      "venue": "PA",
-      "yahoo": "ALCGM.PA",
-      "isin": "FR0000053506",
-      "name": "ALCGM",
-      "seconds": 36.183,
-      "outcome": "miss",
-      "at": "2026-12-16T16:41:47.482872+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.881
-      },
-      "quoted_yahoo": "ALCGM.PA",
-      "screen_yahoo": "ALCGM.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.881,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "CLARIp_EQ",
       "venue": "PA",
@@ -10688,6 +10663,32 @@
       "home_resolved": false,
       "screen_seconds": 0.668,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FIIp_EQ",
+      "venue": "PA",
+      "yahoo": "FII.PA",
+      "isin": "FR0000050353",
+      "name": "FII",
+      "seconds": 27.769,
+      "outcome": "miss",
+      "at": "2026-12-16T17:20:42.720190+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.853
+      },
+      "quoted_yahoo": "FII.PA",
+      "screen_yahoo": "FII.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.853,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125789,50 +125790,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T17:19:13.264344+00:00",
       "screen_yahoo": "FDJU.PA"
+    },
+    {
+      "t212_ticker": "FIIp_EQ",
+      "yahoo": "FII.PA",
+      "name": "FII",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:20:42.720190+00:00",
+      "screen_yahoo": "FII.PA"
     }
   ],
   "last": {
-    "t212_ticker": "FGAp_EQ",
+    "t212_ticker": "FIIp_EQ",
     "venue": "PA",
-    "yahoo": "FGA.PA",
-    "isin": "FR0011665280",
-    "name": "FGA",
-    "seconds": 41.395,
+    "yahoo": "FII.PA",
+    "isin": "FR0000050353",
+    "name": "FII",
+    "seconds": 27.769,
     "outcome": "miss",
-    "at": "2026-12-16T17:20:03.686582+00:00",
+    "at": "2026-12-16T17:20:42.720190+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.668
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.853
     },
-    "quoted_yahoo": "FGA.PA",
-    "screen_yahoo": "FGA.PA",
+    "quoted_yahoo": "FII.PA",
+    "screen_yahoo": "FII.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.668,
-    "signal": "avoid"
+    "screen_seconds": 0.853,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FIIp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:20:03.686582+00:00",
+  "updated_at": "2026-12-16T17:20:42.720190+00:00",
   "totals": {
-    "screened": 9645,
+    "screened": 9646,
     "signals": {
-      "buy": 2516,
+      "buy": 2517,
       "avoid": 2139,
       "hold": 1887,
       "insufficient_data": 3061,
       "strong_buy": 42
     },
-    "signals_n": 9645,
-    "screen_seconds_sum": 137142.20800000065,
-    "screen_seconds_n": 9645,
+    "signals_n": 9646,
+    "screen_seconds_sum": 137143.06100000066,
+    "screen_seconds_n": 9646,
     "outcomes": {
-      "miss": 5819,
+      "miss": 5820,
       "saved": 3826
     }
   },
