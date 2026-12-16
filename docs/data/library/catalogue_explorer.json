@@ -9222,35 +9222,10 @@
     "KEI_CA_EQ",
     "KEL_CA_EQ",
     "KEY_CA_EQ",
-    "KITS_CA_EQ"
+    "KITS_CA_EQ",
+    "KNT_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GSY_CA_EQ",
-      "venue": "CA",
-      "yahoo": "GSY.TO",
-      "isin": "CA3803551074",
-      "name": "GSY",
-      "seconds": 0.988,
-      "outcome": "miss",
-      "at": "2026-12-16T09:47:07.677619+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.755
-      },
-      "quoted_yahoo": "GSY.TO",
-      "screen_yahoo": "GSY.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.755,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GTE_CA_EQ",
       "venue": "CA",
@@ -10264,6 +10239,32 @@
       "home_resolved": false,
       "screen_seconds": 0.707,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "KNT_CA_EQ",
+      "venue": "CA",
+      "yahoo": "KNT.TO",
+      "isin": "CA4991131083",
+      "name": "KNT",
+      "seconds": 0.885,
+      "outcome": "miss",
+      "at": "2026-12-16T10:05:30.636770+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.663
+      },
+      "quoted_yahoo": "KNT.TO",
+      "screen_yahoo": "KNT.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.663,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117867,50 +117868,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:04:07.865552+00:00",
       "screen_yahoo": "KBL.TO"
+    },
+    {
+      "t212_ticker": "KNT_CA_EQ",
+      "yahoo": "KNT.TO",
+      "name": "KNT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:05:30.636770+00:00",
+      "screen_yahoo": "KNT.TO"
     }
   ],
   "last": {
-    "t212_ticker": "KITS_CA_EQ",
+    "t212_ticker": "KNT_CA_EQ",
     "venue": "CA",
-    "yahoo": "KITS.TO",
-    "isin": "CA49804N1042",
-    "name": "KITS",
-    "seconds": 0.925,
+    "yahoo": "KNT.TO",
+    "isin": "CA4991131083",
+    "name": "KNT",
+    "seconds": 0.885,
     "outcome": "miss",
-    "at": "2026-12-16T10:05:11.200784+00:00",
+    "at": "2026-12-16T10:05:30.636770+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.707
+      "seconds": 0.663
     },
-    "quoted_yahoo": "KITS.TO",
-    "screen_yahoo": "KITS.TO",
+    "quoted_yahoo": "KNT.TO",
+    "screen_yahoo": "KNT.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.707,
-    "signal": "hold"
+    "screen_seconds": 0.663,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KNT_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:05:11.200784+00:00",
+  "updated_at": "2026-12-16T10:05:30.636770+00:00",
   "totals": {
-    "screened": 9221,
+    "screened": 9222,
     "signals": {
-      "buy": 2366,
+      "buy": 2367,
       "avoid": 2010,
       "hold": 1765,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9221,
-    "screen_seconds_sum": 136776.55500000087,
-    "screen_seconds_n": 9221,
+    "signals_n": 9222,
+    "screen_seconds_sum": 136777.21800000087,
+    "screen_seconds_n": 9222,
     "outcomes": {
-      "miss": 5398,
+      "miss": 5399,
       "saved": 3823
     }
   },
