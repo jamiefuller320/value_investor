@@ -8980,28 +8980,10 @@
     "ABRA_CA_EQ",
     "ABXX_CA_EQ",
     "ACB_CA_EQ",
-    "ACOX_CA_EQ"
+    "ACOX_CA_EQ",
+    "ACQ_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WSPl_EQ",
-      "venue": "LSE",
-      "yahoo": "WSP.L",
-      "isin": "GB0009842898",
-      "name": "WSP",
-      "seconds": 0.798,
-      "outcome": "miss",
-      "at": "2026-12-02T06:57:32.384395+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.798
-      },
-      "screen_seconds": 0.798,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "WTEl_EQ",
       "venue": "LSE",
@@ -9792,6 +9774,32 @@
       "home_resolved": false,
       "screen_seconds": 0.708,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ACQ_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ACQ.TO",
+      "isin": "CA05277B2093",
+      "name": "ACQ",
+      "seconds": 0.75,
+      "outcome": "miss",
+      "at": "2026-12-16T09:03:10.337745+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.53
+      },
+      "quoted_yahoo": "ACQ.TO",
+      "screen_yahoo": "ACQ.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.53,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -116738,50 +116746,64 @@
         "revisit_trigger": "new_us_otc_filing_fetcher_or_catalogue_refresh",
         "passes_without_improvement": 0
       }
+    },
+    {
+      "t212_ticker": "ACQ_CA_EQ",
+      "yahoo": "ACQ.TO",
+      "name": "ACQ",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:03:10.337745+00:00",
+      "screen_yahoo": "ACQ.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ACOX_CA_EQ",
+    "t212_ticker": "ACQ_CA_EQ",
     "venue": "CA",
-    "yahoo": "ACO-X.TO",
-    "isin": "CA0467894006",
-    "name": "ACO/X",
-    "seconds": 0.928,
+    "yahoo": "ACQ.TO",
+    "isin": "CA05277B2093",
+    "name": "ACQ",
+    "seconds": 0.75,
     "outcome": "miss",
-    "at": "2026-12-16T09:02:59.080404+00:00",
+    "at": "2026-12-16T09:03:10.337745+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.708
+      "seconds": 0.53
     },
-    "quoted_yahoo": "ACO-X.TO",
-    "screen_yahoo": "ACO-X.TO",
+    "quoted_yahoo": "ACQ.TO",
+    "screen_yahoo": "ACQ.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.708,
-    "signal": "hold"
+    "screen_seconds": 0.53,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ACQ_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:02:59.080404+00:00",
+  "updated_at": "2026-12-16T09:03:10.337745+00:00",
   "totals": {
-    "screened": 8979,
+    "screened": 8980,
     "signals": {
-      "buy": 2293,
+      "buy": 2294,
       "avoid": 1907,
       "hold": 1705,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 8979,
-    "screen_seconds_sum": 136600.59300000092,
-    "screen_seconds_n": 8979,
+    "signals_n": 8980,
+    "screen_seconds_sum": 136601.12300000092,
+    "screen_seconds_n": 8980,
     "outcomes": {
-      "miss": 5156,
+      "miss": 5157,
       "saved": 3823
     }
   },
