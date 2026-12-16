@@ -9603,35 +9603,10 @@
     "CBDGP_EQ",
     "CBOTP_EQ",
     "CBSMP_EQ",
-    "CDAP_EQ"
+    "CDAP_EQ",
+    "CDIP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALVALp_EQ",
-      "venue": "PA",
-      "yahoo": "ALVAL.PA",
-      "isin": "FR0013254851",
-      "name": "ALVAL",
-      "seconds": 14.409,
-      "outcome": "miss",
-      "at": "2026-12-16T16:08:59.733545+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.669
-      },
-      "quoted_yahoo": "ALVAL.PA",
-      "screen_yahoo": "ALVAL.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.669,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ALVAPp_EQ",
       "venue": "PA",
@@ -10645,6 +10620,32 @@
       "home_resolved": false,
       "screen_seconds": 0.863,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CDIp_EQ",
+      "venue": "PA",
+      "yahoo": "CDI.PA",
+      "isin": "FR0000130403",
+      "name": "CDI",
+      "seconds": 33.627,
+      "outcome": "miss",
+      "at": "2026-12-16T16:40:22.529829+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.104
+      },
+      "quoted_yahoo": "CDI.PA",
+      "screen_yahoo": "CDI.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.104,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125575,50 +125576,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:35:44.791421+00:00",
       "screen_yahoo": "CARM.PA"
+    },
+    {
+      "t212_ticker": "CDIp_EQ",
+      "yahoo": "CDI.PA",
+      "name": "CDI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:40:22.529829+00:00",
+      "screen_yahoo": "CDI.PA"
     }
   ],
   "last": {
-    "t212_ticker": "CDAp_EQ",
+    "t212_ticker": "CDIp_EQ",
     "venue": "PA",
-    "yahoo": "CDA.PA",
-    "isin": "FR0000053324",
-    "name": "CDA",
-    "seconds": 80.937,
+    "yahoo": "CDI.PA",
+    "isin": "FR0000130403",
+    "name": "CDI",
+    "seconds": 33.627,
     "outcome": "miss",
-    "at": "2026-12-16T16:39:36.943395+00:00",
+    "at": "2026-12-16T16:40:22.529829+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.863
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.104
     },
-    "quoted_yahoo": "CDA.PA",
-    "screen_yahoo": "CDA.PA",
+    "quoted_yahoo": "CDI.PA",
+    "screen_yahoo": "CDI.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.863,
-    "signal": "hold"
+    "screen_seconds": 1.104,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CDIp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:39:36.943395+00:00",
+  "updated_at": "2026-12-16T16:40:22.529829+00:00",
   "totals": {
-    "screened": 9602,
+    "screened": 9603,
     "signals": {
-      "buy": 2497,
+      "buy": 2498,
       "avoid": 2127,
       "hold": 1877,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9602,
-    "screen_seconds_sum": 137098.05600000065,
-    "screen_seconds_n": 9602,
+    "signals_n": 9603,
+    "screen_seconds_sum": 137099.16000000064,
+    "screen_seconds_n": 9603,
     "outcomes": {
-      "miss": 5778,
+      "miss": 5779,
       "saved": 3824
     }
   },
