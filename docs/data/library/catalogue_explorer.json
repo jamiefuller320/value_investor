@@ -9482,35 +9482,10 @@
     "ALBPSP_EQ",
     "ALCBIP_EQ",
     "ALCJP_EQ",
-    "ALCLSP_EQ"
+    "ALCLSP_EQ",
+    "ALCOGP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "SNDY.TO",
-      "isin": "CA8669721026",
-      "name": "SNDY",
-      "seconds": 0.805,
-      "outcome": "miss",
-      "at": "2026-12-16T11:01:04.284643+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.583
-      },
-      "quoted_yahoo": "SNDY.TO",
-      "screen_yahoo": "SNDY.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.583,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "WPK_CA_EQ",
       "venue": "CA",
@@ -10524,6 +10499,32 @@
       "home_resolved": false,
       "screen_seconds": 0.761,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALCOGp_EQ",
+      "venue": "PA",
+      "yahoo": "ALCOG.PA",
+      "isin": "FR0011071570",
+      "name": "ALCOG",
+      "seconds": 13.309,
+      "outcome": "miss",
+      "at": "2026-12-16T11:22:45.397261+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.675
+      },
+      "quoted_yahoo": "ALCOG.PA",
+      "screen_yahoo": "ALCOG.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.675,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118919,50 +118920,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T11:19:04.180738+00:00",
       "screen_yahoo": "ALBFR.PA"
+    },
+    {
+      "t212_ticker": "ALCOGp_EQ",
+      "yahoo": "ALCOG.PA",
+      "name": "ALCOG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T11:22:45.397261+00:00",
+      "screen_yahoo": "ALCOG.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALCLSp_EQ",
+    "t212_ticker": "ALCOGp_EQ",
     "venue": "PA",
-    "yahoo": "ALCLS.PA",
-    "isin": "FR0010425595",
-    "name": "ALCLS",
-    "seconds": 10.513,
+    "yahoo": "ALCOG.PA",
+    "isin": "FR0011071570",
+    "name": "ALCOG",
+    "seconds": 13.309,
     "outcome": "miss",
-    "at": "2026-12-16T11:22:19.721033+00:00",
+    "at": "2026-12-16T11:22:45.397261+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.9,
-      "seconds": 0.761
+      "seconds": 0.675
     },
-    "quoted_yahoo": "ALCLS.PA",
-    "screen_yahoo": "ALCLS.PA",
+    "quoted_yahoo": "ALCOG.PA",
+    "screen_yahoo": "ALCOG.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.761,
-    "signal": "hold"
+    "screen_seconds": 0.675,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALCOGp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T11:22:19.721033+00:00",
+  "updated_at": "2026-12-16T11:22:45.397261+00:00",
   "totals": {
-    "screened": 9481,
+    "screened": 9482,
     "signals": {
-      "buy": 2454,
+      "buy": 2455,
       "avoid": 2093,
       "hold": 1839,
       "insufficient_data": 3053,
       "strong_buy": 42
     },
-    "signals_n": 9481,
-    "screen_seconds_sum": 136976.04000000076,
-    "screen_seconds_n": 9481,
+    "signals_n": 9482,
+    "screen_seconds_sum": 136976.71500000075,
+    "screen_seconds_n": 9482,
     "outcomes": {
-      "miss": 5658,
+      "miss": 5659,
       "saved": 3823
     }
   },
