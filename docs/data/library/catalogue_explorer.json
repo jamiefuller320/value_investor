@@ -9819,35 +9819,10 @@
     "CIRSAE_EQ",
     "CITYE_EQ",
     "CLRE_EQ",
-    "CMME_EQ"
+    "CMME_EQ",
+    "COME_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "VILp_EQ",
-      "venue": "PA",
-      "yahoo": "VIL.PA",
-      "isin": "FR0000050049",
-      "name": "VIL",
-      "seconds": 27.846,
-      "outcome": "miss",
-      "at": "2026-12-16T20:58:26.350001+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.9,
-        "seconds": 0.814
-      },
-      "quoted_yahoo": "VIL.PA",
-      "screen_yahoo": "VIL.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.814,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "VIRPp_EQ",
       "venue": "PA",
@@ -10861,6 +10836,32 @@
       "home_resolved": false,
       "screen_seconds": 1.335,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "COMe_EQ",
+      "venue": "MC",
+      "yahoo": "COM.MC",
+      "isin": "ES0112320009",
+      "name": "COM",
+      "seconds": 34.253,
+      "outcome": "miss",
+      "at": "2026-12-16T23:46:21.064664+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.889
+      },
+      "quoted_yahoo": "COM.MC",
+      "screen_yahoo": "COM.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.889,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131373,50 +131374,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T23:39:41.037470+00:00",
       "screen_yahoo": "CBAV.MC"
+    },
+    {
+      "t212_ticker": "COMe_EQ",
+      "yahoo": "COM.MC",
+      "name": "COM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T23:46:21.064664+00:00",
+      "screen_yahoo": "COM.MC"
     }
   ],
   "last": {
-    "t212_ticker": "CMMe_EQ",
+    "t212_ticker": "COMe_EQ",
     "venue": "MC",
-    "yahoo": "CMM.MC",
-    "isin": "ES0121071007",
-    "name": "CMM",
-    "seconds": 77.875,
+    "yahoo": "COM.MC",
+    "isin": "ES0112320009",
+    "name": "COM",
+    "seconds": 34.253,
     "outcome": "miss",
-    "at": "2026-12-16T23:45:32.669575+00:00",
+    "at": "2026-12-16T23:46:21.064664+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.7,
-      "seconds": 1.335
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.889
     },
-    "quoted_yahoo": "CMM.MC",
-    "screen_yahoo": "CMM.MC",
+    "quoted_yahoo": "COM.MC",
+    "screen_yahoo": "COM.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.335,
-    "signal": "hold"
+    "screen_seconds": 0.889,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "COMe_EQ"
+    }
   },
-  "updated_at": "2026-12-16T23:45:32.669575+00:00",
+  "updated_at": "2026-12-16T23:46:21.064664+00:00",
   "totals": {
-    "screened": 9818,
+    "screened": 9819,
     "signals": {
-      "buy": 2592,
+      "buy": 2593,
       "avoid": 2181,
       "hold": 1930,
       "insufficient_data": 3073,
       "strong_buy": 42
     },
-    "signals_n": 9818,
-    "screen_seconds_sum": 137332.6600000007,
-    "screen_seconds_n": 9818,
+    "signals_n": 9819,
+    "screen_seconds_sum": 137333.5490000007,
+    "screen_seconds_n": 9819,
     "outcomes": {
-      "miss": 5985,
+      "miss": 5986,
       "saved": 3833
     }
   },
