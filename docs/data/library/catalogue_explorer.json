@@ -9627,35 +9627,10 @@
     "ECPP_EQ",
     "ECP_EQ",
     "EDENP_EQ",
-    "EKIP_EQ"
+    "EKIP_EQ",
+    "ELECP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BENp_EQ",
-      "venue": "PA",
-      "yahoo": "BEN.PA",
-      "isin": "FR0000035164",
-      "name": "BEN",
-      "seconds": 62.985,
-      "outcome": "miss",
-      "at": "2026-12-16T16:26:47.439274+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.935
-      },
-      "quoted_yahoo": "BEN.PA",
-      "screen_yahoo": "BEN.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.935,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BIGp_EQ",
       "venue": "PA",
@@ -10669,6 +10644,32 @@
       "home_resolved": false,
       "screen_seconds": 0.937,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ELECp_EQ",
+      "venue": "PA",
+      "yahoo": "ELEC.PA",
+      "isin": "FR0000031023",
+      "name": "ELEC",
+      "seconds": 59.273,
+      "outcome": "miss",
+      "at": "2026-12-16T17:01:16.952442+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.872
+      },
+      "quoted_yahoo": "ELEC.PA",
+      "screen_yahoo": "ELEC.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.872,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125716,50 +125717,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:58:59.269402+00:00",
       "screen_yahoo": "EDEN.PA"
+    },
+    {
+      "t212_ticker": "ELECp_EQ",
+      "yahoo": "ELEC.PA",
+      "name": "ELEC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:01:16.952442+00:00",
+      "screen_yahoo": "ELEC.PA"
     }
   ],
   "last": {
-    "t212_ticker": "EKIp_EQ",
+    "t212_ticker": "ELECp_EQ",
     "venue": "PA",
-    "yahoo": "EKI.PA",
-    "isin": "FR0011466069",
-    "name": "EKI",
-    "seconds": 57.215,
+    "yahoo": "ELEC.PA",
+    "isin": "FR0000031023",
+    "name": "ELEC",
+    "seconds": 59.273,
     "outcome": "miss",
-    "at": "2026-12-16T17:00:05.955957+00:00",
+    "at": "2026-12-16T17:01:16.952442+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.937
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.872
     },
-    "quoted_yahoo": "EKI.PA",
-    "screen_yahoo": "EKI.PA",
+    "quoted_yahoo": "ELEC.PA",
+    "screen_yahoo": "ELEC.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.937,
-    "signal": "avoid"
+    "screen_seconds": 0.872,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ELECp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:00:05.955957+00:00",
+  "updated_at": "2026-12-16T17:01:16.952442+00:00",
   "totals": {
-    "screened": 9626,
+    "screened": 9627,
     "signals": {
-      "buy": 2510,
+      "buy": 2511,
       "avoid": 2131,
       "hold": 1884,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9626,
-    "screen_seconds_sum": 137119.84400000062,
-    "screen_seconds_n": 9626,
+    "signals_n": 9627,
+    "screen_seconds_sum": 137120.71600000063,
+    "screen_seconds_n": 9627,
     "outcomes": {
-      "miss": 5802,
+      "miss": 5803,
       "saved": 3824
     }
   },
