@@ -45,10 +45,13 @@ from value_investor.storage import read_json, write_json
 DEFAULT_STORE_PATH = Path("docs/data/complete_names.json")
 DEFAULT_FTSE_INVENTORY_PATH = Path("docs/data/decision_input_inventory.json")
 DEFAULT_LIBRARY_INVENTORY_PATH = Path("docs/data/library_decision_input_inventory.json")
+DEFAULT_CATALOGUE_INVENTORY_PATH = Path("docs/data/catalogue_decision_input_inventory.json")
+CATALOGUE_MARKET = "catalogue"
 DEFAULT_DECLINE_PATH = Path("docs/data/operating_decline_gate.json")
 DEFAULT_SECTOR_PATH = Path("docs/data/sector_headwind_gate.json")
 DEFAULT_STRATEGY_BOOK_PATH = Path("docs/data/strategy_book_observe.json")
 DEFAULT_CHARTS_DIR = Path("docs/data/charts")
+DEFAULT_CATALOGUE_CHARTS_DIR = Path("docs/data/catalogue_charts")
 DEFAULT_TASKS_PATH = Path("docs/data/engineering_tasks.json")
 DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
 DEFAULT_ARCHIVE_STATUS_PATH = Path("docs/data/universe_filing_archive_status.json")
@@ -955,15 +958,102 @@ def _speed(
     }
 
 
+def _catalogue_block(
+    inventory: dict[str, Any],
+    decline: dict[str, Any],
+    sector: dict[str, Any],
+    *,
+    charts_dir: Path,
+    previous: dict[str, Any],
+    as_of: date,
+) -> dict[str, Any]:
+    """Catalogue buy-tier completeness. Not merged into the book's today counts."""
+    entries: list[dict[str, Any]] = []
+    for row in inventory.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        ticker = str(row.get("ticker") or "").strip()
+        if not ticker:
+            continue
+        entries.append(
+            {
+                "market": CATALOGUE_MARKET,
+                "ticker": ticker,
+                "bind_row": row,
+                "screen_at": row.get("signal_as_of") or row.get("screen_run_at"),
+            }
+        )
+    scored = [
+        evaluate_name(
+            entry,
+            decline_names=decline.get("catalogue_names") or {},
+            sector_by_market={CATALOGUE_MARKET: sector.get("catalogue_names") or {}},
+            charts_dir=charts_dir,
+            as_of=as_of,
+        )
+        for entry in entries
+    ]
+    scope_keys = {row["key"] for row in scored}
+    complete_keys = {row["key"] for row in scored if row["complete"]}
+    gap_counts = {name: 0 for name in INPUTS}
+    for row in scored:
+        for gap in row["gaps"]:
+            gap_counts[gap] += 1
+    tracking = _update_tracking(
+        previous.get("tracking") or {},
+        as_of=as_of,
+        scope_keys=scope_keys,
+        complete_keys=complete_keys,
+    )
+    delta = tracking.pop("today_delta")
+    has_prior = delta["has_prior_day"]
+    newly = delta["newly_complete"] if has_prior else None
+    history = [
+        entry for entry in previous.get("history") or [] if entry.get("date") != as_of.isoformat()
+    ]
+    history.append(
+        {
+            "date": as_of.isoformat(),
+            "scope": len(scored),
+            "complete": len(complete_keys),
+            "newly_complete": len(newly) if newly is not None else None,
+            "gap_counts": gap_counts,
+        }
+    )
+    history = [
+        entry
+        for entry in history
+        if (_as_date(entry.get("date")) or date.min) >= as_of - timedelta(days=HISTORY_KEEP_DAYS)
+    ]
+    history.sort(key=lambda entry: str(entry.get("date")))
+    return {
+        "scope": len(scored),
+        "complete": len(complete_keys),
+        "complete_share": round(len(complete_keys) / len(scored), 4) if scored else None,
+        "newly_complete": len(newly) if newly is not None else None,
+        "newly_complete_names": newly,
+        "gap_counts": gap_counts,
+        "separate_from_book": True,
+        "history": history,
+        "tracking": tracking,
+        "note": (
+            "Trading 212 catalogue buy and strong_buy names that are not set aside. "
+            "Not included in today.scope or today.complete."
+        ),
+    }
+
+
 def run_complete_names(
     *,
     store_path: Path = DEFAULT_STORE_PATH,
     ftse_inventory_path: Path = DEFAULT_FTSE_INVENTORY_PATH,
     library_inventory_path: Path = DEFAULT_LIBRARY_INVENTORY_PATH,
+    catalogue_inventory_path: Path = DEFAULT_CATALOGUE_INVENTORY_PATH,
     decline_path: Path = DEFAULT_DECLINE_PATH,
     sector_path: Path = DEFAULT_SECTOR_PATH,
     strategy_book_path: Path = DEFAULT_STRATEGY_BOOK_PATH,
     charts_dir: Path = DEFAULT_CHARTS_DIR,
+    catalogue_charts_dir: Path = DEFAULT_CATALOGUE_CHARTS_DIR,
     workflow_runs: dict[str, Any] | None = None,
     workflows_dir: Path = DEFAULT_WORKFLOWS_DIR,
     archive_status_path: Path = DEFAULT_ARCHIVE_STATUS_PATH,
@@ -1082,6 +1172,15 @@ def run_complete_names(
             else None
         )
 
+    catalogue = _catalogue_block(
+        _read(catalogue_inventory_path),
+        decline,
+        sector,
+        charts_dir=catalogue_charts_dir,
+        previous=previous.get("catalogue") or {},
+        as_of=day,
+    )
+
     payload: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": now.isoformat(),
@@ -1132,6 +1231,7 @@ def run_complete_names(
             },
         },
         "memo_delivery": memo,
+        "catalogue": catalogue,
         "targets": targets,
         "history": history,
         "tracking": tracking,
@@ -1185,6 +1285,26 @@ def _cold_store_text(cold: dict[str, Any]) -> str:
     )
 
 
+def _catalogue_finding_text(catalogue: dict[str, Any]) -> str:
+    """One sentence on the separate catalogue line. It is not the book's scope."""
+    scope = int(catalogue.get("scope") or 0)
+    if scope <= 0:
+        return " Catalogue buy-tier line: no in-scope names (separate from the book)."
+    gaps = catalogue.get("gap_counts") or {}
+    top = sorted(
+        ((name, count) for name, count in gaps.items() if count),
+        key=lambda item: -item[1],
+    )[:3]
+    newly = catalogue.get("newly_complete")
+    newly_text = "first day" if newly is None else f"{newly} newly complete"
+    gap_text = ", ".join(f"{name}={count}" for name, count in top) or "none"
+    return (
+        f" Catalogue buy-tier, separate from the book: {catalogue.get('complete')} of "
+        f"{scope} complete ({_pct(catalogue.get('complete_share'))}); {newly_text}. "
+        f"Gaps: {gap_text}."
+    )
+
+
 def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, Any]]:
     """Summary info, a regression warn, and an owner-escalation warn. Never auto-fixable."""
     today = payload.get("today") or {}
@@ -1228,6 +1348,7 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
             if active.get("task_id")
             else ""
         )
+        + _catalogue_finding_text(payload.get("catalogue") or {})
         + " Observe-only; the improvement loop queues engineering in the apply pass. "
         "See docs/data/complete_names.json."
     )
