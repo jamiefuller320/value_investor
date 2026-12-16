@@ -9741,35 +9741,10 @@
     "RCOP_EQ",
     "RFP_EQ",
     "RJFP_EQ",
-    "RUIP_EQ"
+    "RUIP_EQ",
+    "RXLP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MLPHOp_EQ",
-      "venue": "PA",
-      "yahoo": "MLPHO.PA",
-      "isin": "BE0948608451",
-      "name": "MLPHO",
-      "seconds": 12.243,
-      "outcome": "miss",
-      "at": "2026-12-16T19:38:12.623968+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.55,
-        "seconds": 0.759
-      },
-      "quoted_yahoo": "MLPHO.PA",
-      "screen_yahoo": "MLPHO.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.759,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "MLPRXp_EQ",
       "venue": "PA",
@@ -10783,6 +10758,32 @@
       "home_resolved": false,
       "screen_seconds": 0.719,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "RXLp_EQ",
+      "venue": "PA",
+      "yahoo": "RXL.PA",
+      "isin": "FR0010451203",
+      "name": "RXL",
+      "seconds": 13.502,
+      "outcome": "miss",
+      "at": "2026-12-16T20:18:16.200063+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.746
+      },
+      "quoted_yahoo": "RXL.PA",
+      "screen_yahoo": "RXL.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.746,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126873,50 +126874,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:15:09.830589+00:00",
       "screen_yahoo": "RBT.PA"
+    },
+    {
+      "t212_ticker": "RXLp_EQ",
+      "yahoo": "RXL.PA",
+      "name": "RXL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:18:16.200063+00:00",
+      "screen_yahoo": "RXL.PA"
     }
   ],
   "last": {
-    "t212_ticker": "RUIp_EQ",
+    "t212_ticker": "RXLp_EQ",
     "venue": "PA",
-    "yahoo": "RUI.PA",
-    "isin": "FR0013269123",
-    "name": "RUI",
-    "seconds": 7.436,
+    "yahoo": "RXL.PA",
+    "isin": "FR0010451203",
+    "name": "RXL",
+    "seconds": 13.502,
     "outcome": "miss",
-    "at": "2026-12-16T20:17:50.690786+00:00",
+    "at": "2026-12-16T20:18:16.200063+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.719
+      "seconds": 0.746
     },
-    "quoted_yahoo": "RUI.PA",
-    "screen_yahoo": "RUI.PA",
+    "quoted_yahoo": "RXL.PA",
+    "screen_yahoo": "RXL.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.719,
-    "signal": "hold"
+    "screen_seconds": 0.746,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RXLp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:18:08.769502+00:00",
+  "updated_at": "2026-12-16T20:18:16.200063+00:00",
   "totals": {
-    "screened": 9740,
+    "screened": 9741,
     "signals": {
-      "buy": 2556,
+      "buy": 2557,
       "avoid": 2163,
       "hold": 1910,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9740,
-    "screen_seconds_sum": 137247.62800000075,
-    "screen_seconds_n": 9740,
+    "signals_n": 9741,
+    "screen_seconds_sum": 137248.37400000077,
+    "screen_seconds_n": 9741,
     "outcomes": {
-      "miss": 5911,
+      "miss": 5912,
       "saved": 3829
     }
   },
