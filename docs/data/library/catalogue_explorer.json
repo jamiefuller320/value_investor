@@ -9616,35 +9616,10 @@
     "COVHP_EQ",
     "COVP_EQ",
     "COP_EQ",
-    "CRIP_EQ"
+    "CRIP_EQ",
+    "CRSUP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ASYp_EQ",
-      "venue": "PA",
-      "yahoo": "ASY.PA",
-      "isin": "FR0000074148",
-      "name": "ASY",
-      "seconds": 22.947,
-      "outcome": "miss",
-      "at": "2026-12-16T16:17:55.089673+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.942
-      },
-      "quoted_yahoo": "ASY.PA",
-      "screen_yahoo": "ASY.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.942,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ATAp_EQ",
       "venue": "PA",
@@ -10658,6 +10633,32 @@
       "home_resolved": false,
       "screen_seconds": 0.984,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CRSUp_EQ",
+      "venue": "PA",
+      "yahoo": "CRSU.PA",
+      "isin": "FR0000045346",
+      "name": "CRSU",
+      "seconds": 50.92,
+      "outcome": "miss",
+      "at": "2026-12-16T16:51:12.291815+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.781
+      },
+      "quoted_yahoo": "CRSU.PA",
+      "screen_yahoo": "CRSU.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.781,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125651,50 +125652,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:46:48.018989+00:00",
       "screen_yahoo": "COH.PA"
+    },
+    {
+      "t212_ticker": "CRSUp_EQ",
+      "yahoo": "CRSU.PA",
+      "name": "CRSU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:51:12.291815+00:00",
+      "screen_yahoo": "CRSU.PA"
     }
   ],
   "last": {
-    "t212_ticker": "CRIp_EQ",
+    "t212_ticker": "CRSUp_EQ",
     "venue": "PA",
-    "yahoo": "BGO.PA",
-    "isin": "FR0000130692",
-    "name": "BGO",
-    "seconds": 75.481,
+    "yahoo": "CRSU.PA",
+    "isin": "FR0000045346",
+    "name": "CRSU",
+    "seconds": 50.92,
     "outcome": "miss",
-    "at": "2026-12-16T16:50:10.075177+00:00",
+    "at": "2026-12-16T16:51:12.291815+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.984
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.781
     },
-    "quoted_yahoo": "BGO.PA",
-    "screen_yahoo": "BGO.PA",
+    "quoted_yahoo": "CRSU.PA",
+    "screen_yahoo": "CRSU.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.984,
-    "signal": "avoid"
+    "screen_seconds": 0.781,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CRSUp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:50:10.075177+00:00",
+  "updated_at": "2026-12-16T16:51:12.291815+00:00",
   "totals": {
-    "screened": 9615,
+    "screened": 9616,
     "signals": {
-      "buy": 2504,
+      "buy": 2505,
       "avoid": 2129,
       "hold": 1881,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9615,
-    "screen_seconds_sum": 137110.49200000064,
-    "screen_seconds_n": 9615,
+    "signals_n": 9616,
+    "screen_seconds_sum": 137111.27300000063,
+    "screen_seconds_n": 9616,
     "outcomes": {
-      "miss": 5791,
+      "miss": 5792,
       "saved": 3824
     }
   },
