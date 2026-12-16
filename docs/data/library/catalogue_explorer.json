@@ -9307,35 +9307,10 @@
     "PCA_CA_EQ",
     "PDI_CA_EQ",
     "PD_CA_EQ",
-    "PEA_CA_EQ"
+    "PEA_CA_EQ",
+    "PET_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MSCL_CA_EQ",
-      "venue": "CA",
-      "yahoo": "MSCL.TO",
-      "isin": "CA80401L8033",
-      "name": "MSCL",
-      "seconds": 0.762,
-      "outcome": "miss",
-      "at": "2026-12-16T10:16:48.833750+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.542
-      },
-      "quoted_yahoo": "MSCL.TO",
-      "screen_yahoo": "MSCL.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.542,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "MTEK_CA_EQ",
       "venue": "CA",
@@ -10349,6 +10324,32 @@
       "home_resolved": false,
       "screen_seconds": 0.586,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PET_CA_EQ",
+      "venue": "CA",
+      "yahoo": "PET.TO",
+      "isin": "CA71584R1055",
+      "name": "PET",
+      "seconds": 0.862,
+      "outcome": "miss",
+      "at": "2026-12-16T10:27:14.413534+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.637
+      },
+      "quoted_yahoo": "PET.TO",
+      "screen_yahoo": "PET.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.637,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118240,50 +118241,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:25:29.043517+00:00",
       "screen_yahoo": "PAAS.TO"
+    },
+    {
+      "t212_ticker": "PET_CA_EQ",
+      "yahoo": "PET.TO",
+      "name": "PET",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:27:14.413534+00:00",
+      "screen_yahoo": "PET.TO"
     }
   ],
   "last": {
-    "t212_ticker": "PEA_CA_EQ",
+    "t212_ticker": "PET_CA_EQ",
     "venue": "CA",
-    "yahoo": "CVVY.TO",
-    "isin": "CA14966L1067",
-    "name": "CVVY",
-    "seconds": 0.807,
+    "yahoo": "PET.TO",
+    "isin": "CA71584R1055",
+    "name": "PET",
+    "seconds": 0.862,
     "outcome": "miss",
-    "at": "2026-12-16T10:27:00.849185+00:00",
+    "at": "2026-12-16T10:27:14.413534+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.586
+      "seconds": 0.637
     },
-    "quoted_yahoo": "CVVY.TO",
-    "screen_yahoo": "CVVY.TO",
+    "quoted_yahoo": "PET.TO",
+    "screen_yahoo": "PET.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.586,
-    "signal": "hold"
+    "screen_seconds": 0.637,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PET_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:27:00.849185+00:00",
+  "updated_at": "2026-12-16T10:27:14.413534+00:00",
   "totals": {
-    "screened": 9306,
+    "screened": 9307,
     "signals": {
-      "buy": 2398,
+      "buy": 2399,
       "avoid": 2036,
       "hold": 1786,
       "insufficient_data": 3044,
       "strong_buy": 42
     },
-    "signals_n": 9306,
-    "screen_seconds_sum": 136846.54800000082,
-    "screen_seconds_n": 9306,
+    "signals_n": 9307,
+    "screen_seconds_sum": 136847.1850000008,
+    "screen_seconds_n": 9307,
     "outcomes": {
-      "miss": 5483,
+      "miss": 5484,
       "saved": 3823
     }
   },
