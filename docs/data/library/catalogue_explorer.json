@@ -9657,35 +9657,10 @@
     "GETP_EQ",
     "GFCP_EQ",
     "GLOP_EQ",
-    "GNFTP_EQ"
+    "GNFTP_EQ",
+    "GRVOP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "DBGp_EQ",
-      "venue": "PA",
-      "yahoo": "DBG.PA",
-      "isin": "FR0000053381",
-      "name": "DBG",
-      "seconds": 20.934,
-      "outcome": "miss",
-      "at": "2026-12-16T16:51:44.176891+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.959
-      },
-      "quoted_yahoo": "DBG.PA",
-      "screen_yahoo": "DBG.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.959,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "DBVp_EQ",
       "venue": "PA",
@@ -10699,6 +10674,32 @@
       "home_resolved": false,
       "screen_seconds": 0.809,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "GRVOp_EQ",
+      "venue": "PA",
+      "yahoo": "GRVO.PA",
+      "isin": "FR0000065971",
+      "name": "GRVO",
+      "seconds": 48.008,
+      "outcome": "miss",
+      "at": "2026-12-16T18:49:40.261729+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.853
+      },
+      "quoted_yahoo": "GRVO.PA",
+      "screen_yahoo": "GRVO.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.853,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125884,50 +125885,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T18:47:46.520410+00:00",
       "screen_yahoo": "GLO.PA"
+    },
+    {
+      "t212_ticker": "GRVOp_EQ",
+      "yahoo": "GRVO.PA",
+      "name": "GRVO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T18:49:40.261729+00:00",
+      "screen_yahoo": "GRVO.PA"
     }
   ],
   "last": {
-    "t212_ticker": "GNFTp_EQ",
+    "t212_ticker": "GRVOp_EQ",
     "venue": "PA",
-    "yahoo": "GNFT.PA",
-    "isin": "FR0004163111",
-    "name": "GNFT",
-    "seconds": 36.374,
+    "yahoo": "GRVO.PA",
+    "isin": "FR0000065971",
+    "name": "GRVO",
+    "seconds": 48.008,
     "outcome": "miss",
-    "at": "2026-12-16T18:48:40.660498+00:00",
+    "at": "2026-12-16T18:49:40.261729+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.809
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.853
     },
-    "quoted_yahoo": "GNFT.PA",
-    "screen_yahoo": "GNFT.PA",
+    "quoted_yahoo": "GRVO.PA",
+    "screen_yahoo": "GRVO.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.809,
-    "signal": "avoid"
+    "screen_seconds": 0.853,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GRVOp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T18:48:40.660498+00:00",
+  "updated_at": "2026-12-16T18:49:40.261729+00:00",
   "totals": {
-    "screened": 9656,
+    "screened": 9657,
     "signals": {
-      "buy": 2522,
+      "buy": 2523,
       "avoid": 2144,
       "hold": 1887,
       "insufficient_data": 3061,
       "strong_buy": 42
     },
-    "signals_n": 9656,
-    "screen_seconds_sum": 137151.49700000067,
-    "screen_seconds_n": 9656,
+    "signals_n": 9657,
+    "screen_seconds_sum": 137152.35000000068,
+    "screen_seconds_n": 9657,
     "outcomes": {
-      "miss": 5829,
+      "miss": 5830,
       "saved": 3827
     }
   },
