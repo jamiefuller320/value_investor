@@ -9369,35 +9369,10 @@
     "STCK_CA_EQ",
     "STC_CA_EQ",
     "STGO_CA_EQ",
-    "STLC_CA_EQ"
+    "STLC_CA_EQ",
+    "STN_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "QRC_CA_EQ",
-      "venue": "CA",
-      "yahoo": "QRC.TO",
-      "isin": "KYG7315B1297",
-      "name": "QRC",
-      "seconds": 1.099,
-      "outcome": "miss",
-      "at": "2026-12-16T10:32:52.935246+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.647
-      },
-      "quoted_yahoo": "QRC.TO",
-      "screen_yahoo": "QRC.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.647,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "QTRH_CA_EQ",
       "venue": "CA",
@@ -10411,6 +10386,32 @@
       "home_resolved": false,
       "screen_seconds": 3.849,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "STN_CA_EQ",
+      "venue": "CA",
+      "yahoo": "STN.TO",
+      "isin": "CA85472N1096",
+      "name": "STN",
+      "seconds": 0.885,
+      "outcome": "miss",
+      "at": "2026-12-16T10:42:56.834795+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.651
+      },
+      "quoted_yahoo": "STN.TO",
+      "screen_yahoo": "STN.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.651,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118500,50 +118501,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:42:21.284914+00:00",
       "screen_yahoo": "STGO.TO"
+    },
+    {
+      "t212_ticker": "STN_CA_EQ",
+      "yahoo": "STN.TO",
+      "name": "STN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:42:56.834795+00:00",
+      "screen_yahoo": "STN.TO"
     }
   ],
   "last": {
-    "t212_ticker": "STLC_CA_EQ",
+    "t212_ticker": "STN_CA_EQ",
     "venue": "CA",
-    "yahoo": "STLC.TO",
-    "isin": "CA8585221051",
-    "name": "STLC",
-    "seconds": 4.073,
+    "yahoo": "STN.TO",
+    "isin": "CA85472N1096",
+    "name": "STN",
+    "seconds": 0.885,
     "outcome": "miss",
-    "at": "2026-12-16T10:42:37.694699+00:00",
+    "at": "2026-12-16T10:42:56.834795+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.849
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.651
     },
-    "quoted_yahoo": "STLC.TO",
-    "screen_yahoo": "STLC.TO",
+    "quoted_yahoo": "STN.TO",
+    "screen_yahoo": "STN.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.849,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.651,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "STN_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:42:37.694699+00:00",
+  "updated_at": "2026-12-16T10:42:56.834795+00:00",
   "totals": {
-    "screened": 9368,
+    "screened": 9369,
     "signals": {
-      "buy": 2420,
+      "buy": 2421,
       "avoid": 2054,
       "hold": 1805,
       "insufficient_data": 3047,
       "strong_buy": 42
     },
-    "signals_n": 9368,
-    "screen_seconds_sum": 136894.3380000008,
-    "screen_seconds_n": 9368,
+    "signals_n": 9369,
+    "screen_seconds_sum": 136894.98900000082,
+    "screen_seconds_n": 9369,
     "outcomes": {
-      "miss": 5545,
+      "miss": 5546,
       "saved": 3823
     }
   },
