@@ -90,6 +90,64 @@ Committed paths (only when changed):
 - `docs/data/library/t212_coverage/by_market/**`
 - `docs/data/library/t212_coverage/summary.json`
 
+## Catalogue explorer
+
+The buy-tier walk is separate from the Monday catalogue snapshot. Stream 1
+screens one unheld STOCK per call. Stream 2 ingests one buy handoff per call.
+Both already run, so the later venues and the home-listing re-screen do not
+add a cron:
+
+- `.github/workflows/library-ingest-sprint.yml` — `scripts/ingest_hunt_commit.sh --catalogue screen`
+- `.github/workflows/library-ingest-sprint-2.yml` — `--catalogue handoff`
+
+Venue order is US, Xetra (`d`), LSE (`l`), then CA (`.TO`, or `.V` when
+OpenFIGI shows only TSX Venture), PA (`.PA`), MC (`.MC`), SW (`.SW`), BE and
+BB (both Euronext Brussels, `.BR`; BB is the Trading 212 exchange code for
+Brussels), AT (`.VI`), AS (`.AS`), and PT (`.LS`). A name the library already
+holds is skipped. Milan (`m`) and Oslo (`o`) stay out of this walk.
+
+A quoted line that is not the issuer's primary listing is screened on the
+home Yahoo symbol. The Trading 212 instrument stays the tradable line, and
+both symbols are stored. Price and fundamentals come from the home symbol, so
+a valuation ratio is not an ADR price over another currency's figures. The
+lookup uses the catalogue ISIN, the ISIN country, GLEIF (ISIN to LEI, then
+that LEI's other ISINs), and the library identifier file plus per-market
+overlays. When that LEI's ISIN list has no single home share, one OpenFIGI
+common-stock search uses the legal name on the LEI's home exchange. Two
+different shares stay unresolved. A shared company name with a different ISIN,
+and an ADR ISIN that GLEIF does not list, stay unresolved. The same common-stock
+ticker on more than one of Helsinki, Stockholm and Copenhagen uses the Yahoo
+country infix (`NDA` on those boards is `NDA-FI.HE`, not `NDA.HE`).
+Resolutions, including misses, are cached in
+`docs/data/library/catalogue_home_listings.json` with basis `isin`, `lei`,
+`library_sibling`, or `manual`. A `manual` row is an optional locked cache
+edit, not a review cadence.
+
+Filings follow the home issuer. When that ticker already has a library
+filings index, the handoff reuses it and does not copy bodies. Otherwise
+ingest runs under the home ticker.
+
+Names already screened as `insufficient_data`, and buy-tier names with no
+filings, are re-screened once a home listing resolves. The cursor epoch is
+not bumped, so a scored row is kept. No separate re-queue and no manual step.
+`ftse-library catalogue-explore --one` calls `explore_one`, which takes one
+resolved home listing before the next unheld name. The screen step in
+`library-ingest-sprint.yml` loops that command until the 220-minute job must
+stop for the commit, after the euro-depth wait (up to 40 minutes) and the
+seated hunt (70-minute budget). Weekday slots are 07:45, 10:45, 13:45 and
+16:45 UTC; Sunday is 13:45 and 16:45 UTC. Past screen bursts committed a name
+about every 10–15 seconds. A call that finds no resolved home listing in its
+next 50 candidates screens one new-venue name instead. Ops-monitor's
+**Catalogue explorer** finding counts screens per venue and home listings by
+basis.
+
+Manual drill-down:
+
+```bash
+ftse-library catalogue-explore --one
+ftse-library catalogue-handoff --one
+```
+
 ## Local drill-down
 
 ```bash
