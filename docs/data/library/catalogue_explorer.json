@@ -9217,35 +9217,10 @@
     "IS_CA_EQ",
     "IVN_CA_EQ",
     "JAG_CA_EQ",
-    "JOY_CA_EQ"
+    "JOY_CA_EQ",
+    "KBL_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GOOS_CA_EQ",
-      "venue": "CA",
-      "yahoo": "GOOS.TO",
-      "isin": "CA1350861060",
-      "name": "GOOS",
-      "seconds": 1.005,
-      "outcome": "miss",
-      "at": "2026-12-16T09:46:01.069741+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.774
-      },
-      "quoted_yahoo": "GOOS.TO",
-      "screen_yahoo": "GOOS.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.774,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GRA_CA_EQ",
       "venue": "CA",
@@ -10259,6 +10234,32 @@
       "home_resolved": false,
       "screen_seconds": 0.578,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "KBL_CA_EQ",
+      "venue": "CA",
+      "yahoo": "KBL.TO",
+      "isin": "CA48243M1077",
+      "name": "KBL",
+      "seconds": 1.467,
+      "outcome": "miss",
+      "at": "2026-12-16T10:04:07.865552+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.974
+      },
+      "quoted_yahoo": "KBL.TO",
+      "screen_yahoo": "KBL.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.974,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117853,50 +117854,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:03:40.567480+00:00",
       "screen_yahoo": "JAG.TO"
+    },
+    {
+      "t212_ticker": "KBL_CA_EQ",
+      "yahoo": "KBL.TO",
+      "name": "KBL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:04:07.865552+00:00",
+      "screen_yahoo": "KBL.TO"
     }
   ],
   "last": {
-    "t212_ticker": "JOY_CA_EQ",
+    "t212_ticker": "KBL_CA_EQ",
     "venue": "CA",
-    "yahoo": "JOY.TO",
-    "isin": "CA48113W1023",
-    "name": "JOY",
-    "seconds": 0.808,
+    "yahoo": "KBL.TO",
+    "isin": "CA48243M1077",
+    "name": "KBL",
+    "seconds": 1.467,
     "outcome": "miss",
-    "at": "2026-12-16T10:03:53.830927+00:00",
+    "at": "2026-12-16T10:04:07.865552+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.578
+      "seconds": 0.974
     },
-    "quoted_yahoo": "JOY.TO",
-    "screen_yahoo": "JOY.TO",
+    "quoted_yahoo": "KBL.TO",
+    "screen_yahoo": "KBL.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.578,
-    "signal": "hold"
+    "screen_seconds": 0.974,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KBL_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:03:53.830927+00:00",
+  "updated_at": "2026-12-16T10:04:07.865552+00:00",
   "totals": {
-    "screened": 9216,
+    "screened": 9217,
     "signals": {
-      "buy": 2365,
+      "buy": 2366,
       "avoid": 2010,
       "hold": 1761,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9216,
-    "screen_seconds_sum": 136773.1320000009,
-    "screen_seconds_n": 9216,
+    "signals_n": 9217,
+    "screen_seconds_sum": 136774.10600000087,
+    "screen_seconds_n": 9217,
     "outcomes": {
-      "miss": 5393,
+      "miss": 5394,
       "saved": 3823
     }
   },
