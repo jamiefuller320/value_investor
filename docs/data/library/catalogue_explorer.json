@@ -9507,35 +9507,10 @@
     "ALHEXP_EQ",
     "ALHFP_EQ",
     "ALHGOP_EQ",
-    "ALHGRP_EQ"
+    "ALHGRP_EQ",
+    "ALHGP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALAGOp_EQ",
-      "venue": "PA",
-      "yahoo": "ALAGO.PA",
-      "isin": "FR0014004339",
-      "name": "ALAGO",
-      "seconds": 27.547,
-      "outcome": "miss",
-      "at": "2026-12-16T11:14:07.243776+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.563
-      },
-      "quoted_yahoo": "ALAGO.PA",
-      "screen_yahoo": "ALAGO.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.563,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ALAIRp_EQ",
       "venue": "PA",
@@ -10549,6 +10524,32 @@
       "home_resolved": false,
       "screen_seconds": 0.984,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ALHGp_EQ",
+      "venue": "PA",
+      "yahoo": "ALHG.PA",
+      "isin": "FR001400TL40",
+      "name": "ALHG",
+      "seconds": 55.354,
+      "outcome": "miss",
+      "at": "2026-12-16T15:21:14.296995+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.986
+      },
+      "quoted_yahoo": "ALHG.PA",
+      "screen_yahoo": "ALHG.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.986,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125179,50 +125180,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:19:13.928048+00:00",
       "screen_yahoo": "ALHGO.PA"
+    },
+    {
+      "t212_ticker": "ALHGp_EQ",
+      "yahoo": "ALHG.PA",
+      "name": "ALHG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:21:14.296995+00:00",
+      "screen_yahoo": "ALHG.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALHGRp_EQ",
+    "t212_ticker": "ALHGp_EQ",
     "venue": "PA",
-    "yahoo": "ALHGR.PA",
-    "isin": "FR0013451044",
-    "name": "ALHGR",
-    "seconds": 36.849,
+    "yahoo": "ALHG.PA",
+    "isin": "FR001400TL40",
+    "name": "ALHG",
+    "seconds": 55.354,
     "outcome": "miss",
-    "at": "2026-12-16T15:20:09.309459+00:00",
+    "at": "2026-12-16T15:21:14.296995+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.984
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.986
     },
-    "quoted_yahoo": "ALHGR.PA",
-    "screen_yahoo": "ALHGR.PA",
+    "quoted_yahoo": "ALHG.PA",
+    "screen_yahoo": "ALHG.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.984,
-    "signal": "avoid"
+    "screen_seconds": 0.986,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALHGp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:20:39.405951+00:00",
+  "updated_at": "2026-12-16T15:21:14.296995+00:00",
   "totals": {
-    "screened": 9506,
+    "screened": 9507,
     "signals": {
-      "buy": 2465,
+      "buy": 2466,
       "avoid": 2101,
       "hold": 1844,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9506,
-    "screen_seconds_sum": 137000.57200000068,
-    "screen_seconds_n": 9506,
+    "signals_n": 9507,
+    "screen_seconds_sum": 137001.5580000007,
+    "screen_seconds_n": 9507,
     "outcomes": {
-      "miss": 5683,
+      "miss": 5684,
       "saved": 3823
     }
   },
