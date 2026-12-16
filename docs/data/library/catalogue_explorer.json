@@ -9080,35 +9080,10 @@
     "CPX_CA_EQ",
     "CRDL_CA_EQ",
     "CRON_CA_EQ",
-    "CRRX_CA_EQ"
+    "CRRX_CA_EQ",
+    "CSWA_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BRC_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BRC.TO",
-      "isin": "CA09261Q1072",
-      "name": "BRC",
-      "seconds": 0.779,
-      "outcome": "miss",
-      "at": "2026-12-16T09:16:03.995568+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.558
-      },
-      "quoted_yahoo": "BRC.TO",
-      "screen_yahoo": "BRC.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.558,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BRE_CA_EQ",
       "venue": "CA",
@@ -10122,6 +10097,32 @@
       "home_resolved": false,
       "screen_seconds": 0.577,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CSWA_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CSW-A.TO",
+      "isin": "CA2183491083",
+      "name": "CSW/A",
+      "seconds": 0.895,
+      "outcome": "miss",
+      "at": "2026-12-16T09:24:49.208031+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.664
+      },
+      "quoted_yahoo": "CSW-A.TO",
+      "screen_yahoo": "CSW-A.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.664,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117356,50 +117357,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:24:25.763737+00:00",
       "screen_yahoo": "CRON.TO"
+    },
+    {
+      "t212_ticker": "CSWA_CA_EQ",
+      "yahoo": "CSW-A.TO",
+      "name": "CSW/A",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:24:49.208031+00:00",
+      "screen_yahoo": "CSW-A.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CRRX_CA_EQ",
+    "t212_ticker": "CSWA_CA_EQ",
     "venue": "CA",
-    "yahoo": "CRRX.TO",
-    "isin": "CA14173C1059",
-    "name": "CRRX",
-    "seconds": 0.805,
+    "yahoo": "CSW-A.TO",
+    "isin": "CA2183491083",
+    "name": "CSW/A",
+    "seconds": 0.895,
     "outcome": "miss",
-    "at": "2026-12-16T09:24:37.232218+00:00",
+    "at": "2026-12-16T09:24:49.208031+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.577
+      "seconds": 0.664
     },
-    "quoted_yahoo": "CRRX.TO",
-    "screen_yahoo": "CRRX.TO",
+    "quoted_yahoo": "CSW-A.TO",
+    "screen_yahoo": "CSW-A.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.577,
-    "signal": "hold"
+    "screen_seconds": 0.664,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CSWA_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:24:37.232218+00:00",
+  "updated_at": "2026-12-16T09:24:49.208031+00:00",
   "totals": {
-    "screened": 9079,
+    "screened": 9080,
     "signals": {
-      "buy": 2325,
+      "buy": 2326,
       "avoid": 1945,
       "hold": 1733,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9079,
-    "screen_seconds_sum": 136669.62700000097,
-    "screen_seconds_n": 9079,
+    "signals_n": 9080,
+    "screen_seconds_sum": 136670.29100000096,
+    "screen_seconds_n": 9080,
     "outcomes": {
-      "miss": 5256,
+      "miss": 5257,
       "saved": 3823
     }
   },
