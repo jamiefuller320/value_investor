@@ -9198,35 +9198,10 @@
     "HMMA_CA_EQ",
     "HMMC_CA_EQ",
     "HPSA_CA_EQ",
-    "HSLV_CA_EQ"
+    "HSLV_CA_EQ",
+    "HSTR_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FVL_CA_EQ",
-      "venue": "CA",
-      "yahoo": "FVL.TO",
-      "isin": "CA3564541082",
-      "name": "FVL",
-      "seconds": 1.096,
-      "outcome": "miss",
-      "at": "2026-12-16T09:41:50.075513+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.878
-      },
-      "quoted_yahoo": "FVL.TO",
-      "screen_yahoo": "FVL.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.878,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "FWZ_CA_EQ",
       "venue": "CA",
@@ -10240,6 +10215,32 @@
       "home_resolved": false,
       "screen_seconds": 0.663,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "HSTR_CA_EQ",
+      "venue": "CA",
+      "yahoo": "HSTR.TO",
+      "isin": "CA42328Y1025",
+      "name": "HSTR",
+      "seconds": 0.885,
+      "outcome": "miss",
+      "at": "2026-12-16T09:59:13.247205+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.521
+      },
+      "quoted_yahoo": "HSTR.TO",
+      "screen_yahoo": "HSTR.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.521,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117771,50 +117772,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:58:14.180807+00:00",
       "screen_yahoo": "HMM-A.TO"
+    },
+    {
+      "t212_ticker": "HSTR_CA_EQ",
+      "yahoo": "HSTR.TO",
+      "name": "HSTR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:59:13.247205+00:00",
+      "screen_yahoo": "HSTR.TO"
     }
   ],
   "last": {
-    "t212_ticker": "HSLV_CA_EQ",
+    "t212_ticker": "HSTR_CA_EQ",
     "venue": "CA",
-    "yahoo": "HSLV.TO",
-    "isin": "CA43087N2041",
-    "name": "HSLV",
-    "seconds": 0.886,
+    "yahoo": "HSTR.TO",
+    "isin": "CA42328Y1025",
+    "name": "HSTR",
+    "seconds": 0.885,
     "outcome": "miss",
-    "at": "2026-12-16T09:59:00.015737+00:00",
+    "at": "2026-12-16T09:59:13.247205+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.663
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.521
     },
-    "quoted_yahoo": "HSLV.TO",
-    "screen_yahoo": "HSLV.TO",
+    "quoted_yahoo": "HSTR.TO",
+    "screen_yahoo": "HSTR.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.663,
-    "signal": "hold"
+    "screen_seconds": 0.521,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "HSTR_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:59:00.015737+00:00",
+  "updated_at": "2026-12-16T09:59:13.247205+00:00",
   "totals": {
-    "screened": 9197,
+    "screened": 9198,
     "signals": {
-      "buy": 2358,
+      "buy": 2359,
       "avoid": 2002,
       "hold": 1757,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9197,
-    "screen_seconds_sum": 136761.50500000088,
-    "screen_seconds_n": 9197,
+    "signals_n": 9198,
+    "screen_seconds_sum": 136762.0260000009,
+    "screen_seconds_n": 9198,
     "outcomes": {
-      "miss": 5374,
+      "miss": 5375,
       "saved": 3823
     }
   },
