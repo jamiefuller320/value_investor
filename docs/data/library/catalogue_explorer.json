@@ -9726,35 +9726,10 @@
     "ORPP_EQ",
     "OSEP_EQ",
     "OVHP_EQ",
-    "PARROP_EQ"
+    "PARROP_EQ",
+    "PERRP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MBWSp_EQ",
-      "venue": "PA",
-      "yahoo": "MBWS.PA",
-      "isin": "FR0000060873",
-      "name": "MBWS",
-      "seconds": 37.1,
-      "outcome": "miss",
-      "at": "2026-12-16T19:24:59.116363+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.859
-      },
-      "quoted_yahoo": "MBWS.PA",
-      "screen_yahoo": "MBWS.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.859,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MCPHYp_EQ",
       "venue": "PA",
@@ -10768,6 +10743,32 @@
       "home_resolved": false,
       "screen_seconds": 0.964,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PERRp_EQ",
+      "venue": "PA",
+      "yahoo": "ALPER.PA",
+      "isin": "FR0000061459",
+      "name": "ALPER",
+      "seconds": 47.299,
+      "outcome": "miss",
+      "at": "2026-12-16T20:07:06.390992+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.726
+      },
+      "quoted_yahoo": "ALPER.PA",
+      "screen_yahoo": "ALPER.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.726,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126304,50 +126305,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T19:59:03.125513+00:00",
       "screen_yahoo": "ODET.PA"
+    },
+    {
+      "t212_ticker": "PERRp_EQ",
+      "yahoo": "ALPER.PA",
+      "name": "ALPER",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:07:06.390992+00:00",
+      "screen_yahoo": "ALPER.PA"
     }
   ],
   "last": {
-    "t212_ticker": "PARROp_EQ",
+    "t212_ticker": "PERRp_EQ",
     "venue": "PA",
-    "yahoo": "PARRO.PA",
-    "isin": "FR0004038263",
-    "name": "PARRO",
-    "seconds": 18.496,
+    "yahoo": "ALPER.PA",
+    "isin": "FR0000061459",
+    "name": "ALPER",
+    "seconds": 47.299,
     "outcome": "miss",
-    "at": "2026-12-16T20:06:07.292390+00:00",
+    "at": "2026-12-16T20:07:06.390992+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.964
+      "seconds": 0.726
     },
-    "quoted_yahoo": "PARRO.PA",
-    "screen_yahoo": "PARRO.PA",
+    "quoted_yahoo": "ALPER.PA",
+    "screen_yahoo": "ALPER.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.964,
-    "signal": "hold"
+    "screen_seconds": 0.726,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PERRp_EQ"
+    }
   },
   "updated_at": "2026-12-16T20:07:14.578709+00:00",
   "totals": {
-    "screened": 9725,
+    "screened": 9726,
     "signals": {
-      "buy": 2547,
+      "buy": 2548,
       "avoid": 2161,
       "hold": 1908,
       "insufficient_data": 3067,
       "strong_buy": 42
     },
-    "signals_n": 9725,
-    "screen_seconds_sum": 137228.72000000073,
-    "screen_seconds_n": 9725,
+    "signals_n": 9726,
+    "screen_seconds_sum": 137229.44600000072,
+    "screen_seconds_n": 9726,
     "outcomes": {
-      "miss": 5896,
+      "miss": 5897,
       "saved": 3829
     }
   },
