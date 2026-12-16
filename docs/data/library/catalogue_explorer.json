@@ -9023,35 +9023,10 @@
     "AYA_CA_EQ",
     "BBDA_CA_EQ",
     "BBDB_CA_EQ",
-    "BBUC_CA_EQ"
+    "BBUC_CA_EQ",
+    "BB_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ADEN_CA_EQ",
-      "venue": "CA",
-      "yahoo": "ADEN.TO",
-      "isin": "CA00686A1084",
-      "name": "ADEN",
-      "seconds": 0.912,
-      "outcome": "miss",
-      "at": "2026-12-16T09:03:54.959946+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.695
-      },
-      "quoted_yahoo": "ADEN.TO",
-      "screen_yahoo": "ADEN.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.695,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ADN_CA_EQ",
       "venue": "CA",
@@ -10065,6 +10040,32 @@
       "home_resolved": false,
       "screen_seconds": 0.617,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "BB_CA_EQ",
+      "venue": "CA",
+      "yahoo": "BB.TO",
+      "isin": "CA09228F1036",
+      "name": "BB",
+      "seconds": 0.793,
+      "outcome": "miss",
+      "at": "2026-12-16T09:12:27.146842+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.573
+      },
+      "quoted_yahoo": "BB.TO",
+      "screen_yahoo": "BB.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.573,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117146,50 +117147,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:11:58.613382+00:00",
       "screen_yahoo": "BBD-B.TO"
+    },
+    {
+      "t212_ticker": "BB_CA_EQ",
+      "yahoo": "BB.TO",
+      "name": "BB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:12:27.146842+00:00",
+      "screen_yahoo": "BB.TO"
     }
   ],
   "last": {
-    "t212_ticker": "BBUC_CA_EQ",
+    "t212_ticker": "BB_CA_EQ",
     "venue": "CA",
-    "yahoo": "BBUC.TO",
-    "isin": "CA1130061007",
-    "name": "BBUC",
-    "seconds": 0.838,
+    "yahoo": "BB.TO",
+    "isin": "CA09228F1036",
+    "name": "BB",
+    "seconds": 0.793,
     "outcome": "miss",
-    "at": "2026-12-16T09:12:10.065800+00:00",
+    "at": "2026-12-16T09:12:27.146842+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.617
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.573
     },
-    "quoted_yahoo": "BBUC.TO",
-    "screen_yahoo": "BBUC.TO",
+    "quoted_yahoo": "BB.TO",
+    "screen_yahoo": "BB.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.617,
-    "signal": "avoid"
+    "screen_seconds": 0.573,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BB_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:12:10.065800+00:00",
+  "updated_at": "2026-12-16T09:12:27.146842+00:00",
   "totals": {
-    "screened": 9022,
+    "screened": 9023,
     "signals": {
-      "buy": 2308,
+      "buy": 2309,
       "avoid": 1923,
       "hold": 1717,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9022,
-    "screen_seconds_sum": 136627.14200000095,
-    "screen_seconds_n": 9022,
+    "signals_n": 9023,
+    "screen_seconds_sum": 136627.71500000096,
+    "screen_seconds_n": 9023,
     "outcomes": {
-      "miss": 5199,
+      "miss": 5200,
       "saved": 3823
     }
   },
