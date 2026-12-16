@@ -9735,35 +9735,10 @@
     "PRECP_EQ",
     "PWGP_EQ",
     "QDTP_EQ",
-    "RALP_EQ"
+    "RALP_EQ",
+    "RBOP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MLAIRp_EQ",
-      "venue": "PA",
-      "yahoo": "ALAIR.PA",
-      "isin": "FR0014003V77",
-      "name": "ALAIR",
-      "seconds": 46.643,
-      "outcome": "miss",
-      "at": "2026-12-16T19:33:23.274491+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.867
-      },
-      "quoted_yahoo": "ALAIR.PA",
-      "screen_yahoo": "ALAIR.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.867,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "MLAPXp_EQ",
       "venue": "PA",
@@ -10777,6 +10752,32 @@
       "home_resolved": false,
       "screen_seconds": 4.675,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "RBOp_EQ",
+      "venue": "PA",
+      "yahoo": "RBO.PA",
+      "isin": "FR0013344173",
+      "name": "RBO",
+      "seconds": 25.958,
+      "outcome": "miss",
+      "at": "2026-12-16T20:14:08.954883+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.828
+      },
+      "quoted_yahoo": "RBO.PA",
+      "screen_yahoo": "RBO.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.828,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126631,50 +126632,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:12:34.433049+00:00",
       "screen_yahoo": "ALPWG.PA"
+    },
+    {
+      "t212_ticker": "RBOp_EQ",
+      "yahoo": "RBO.PA",
+      "name": "RBO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:14:08.954883+00:00",
+      "screen_yahoo": "RBO.PA"
     }
   ],
   "last": {
-    "t212_ticker": "RALp_EQ",
+    "t212_ticker": "RBOp_EQ",
     "venue": "PA",
-    "yahoo": "RAL.PA",
-    "isin": "FR0000060618",
-    "name": "RAL",
-    "seconds": 24.789,
+    "yahoo": "RBO.PA",
+    "isin": "FR0013344173",
+    "name": "RBO",
+    "seconds": 25.958,
     "outcome": "miss",
-    "at": "2026-12-16T20:13:31.579861+00:00",
+    "at": "2026-12-16T20:14:08.954883+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.675
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.828
     },
-    "quoted_yahoo": "RAL.PA",
-    "screen_yahoo": "RAL.PA",
+    "quoted_yahoo": "RBO.PA",
+    "screen_yahoo": "RBO.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.675,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.828,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RBOp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:13:46.930897+00:00",
+  "updated_at": "2026-12-16T20:14:08.954883+00:00",
   "totals": {
-    "screened": 9734,
+    "screened": 9735,
     "signals": {
-      "buy": 2554,
+      "buy": 2555,
       "avoid": 2162,
       "hold": 1908,
       "insufficient_data": 3068,
       "strong_buy": 42
     },
-    "signals_n": 9734,
-    "screen_seconds_sum": 137239.44400000072,
-    "screen_seconds_n": 9734,
+    "signals_n": 9735,
+    "screen_seconds_sum": 137240.27200000072,
+    "screen_seconds_n": 9735,
     "outcomes": {
-      "miss": 5905,
+      "miss": 5906,
       "saved": 3829
     }
   },
