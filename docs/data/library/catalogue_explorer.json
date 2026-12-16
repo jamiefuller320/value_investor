@@ -9611,35 +9611,10 @@
     "CLARIP_EQ",
     "CLAP_EQ",
     "CNDFP_EQ",
-    "COFAP_EQ"
+    "COFAP_EQ",
+    "COHP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AMUNp_EQ",
-      "venue": "PA",
-      "yahoo": "AMUN.PA",
-      "isin": "FR0004125920",
-      "name": "AMUN",
-      "seconds": 26.609,
-      "outcome": "miss",
-      "at": "2026-12-16T16:15:03.704412+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 1.006
-      },
-      "quoted_yahoo": "AMUN.PA",
-      "screen_yahoo": "AMUN.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.006,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "AMp_EQ",
       "venue": "PA",
@@ -10653,6 +10628,32 @@
       "home_resolved": false,
       "screen_seconds": 0.837,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "COHp_EQ",
+      "venue": "PA",
+      "yahoo": "COH.PA",
+      "isin": "FR0004031763",
+      "name": "COH",
+      "seconds": 9.37,
+      "outcome": "miss",
+      "at": "2026-12-16T16:46:48.018989+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.749
+      },
+      "quoted_yahoo": "COH.PA",
+      "screen_yahoo": "COH.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.749,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125637,50 +125638,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:44:53.873959+00:00",
       "screen_yahoo": "CNDF.PA"
+    },
+    {
+      "t212_ticker": "COHp_EQ",
+      "yahoo": "COH.PA",
+      "name": "COH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:46:48.018989+00:00",
+      "screen_yahoo": "COH.PA"
     }
   ],
   "last": {
-    "t212_ticker": "COFAp_EQ",
+    "t212_ticker": "COHp_EQ",
     "venue": "PA",
-    "yahoo": "COFA.PA",
-    "isin": "FR0010667147",
-    "name": "COFA",
-    "seconds": 75.724,
+    "yahoo": "COH.PA",
+    "isin": "FR0004031763",
+    "name": "COH",
+    "seconds": 9.37,
     "outcome": "miss",
-    "at": "2026-12-16T16:46:26.496938+00:00",
+    "at": "2026-12-16T16:46:48.018989+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.837
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.749
     },
-    "quoted_yahoo": "COFA.PA",
-    "screen_yahoo": "COFA.PA",
+    "quoted_yahoo": "COH.PA",
+    "screen_yahoo": "COH.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.837,
-    "signal": "hold"
+    "screen_seconds": 0.749,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "COHp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:46:26.496938+00:00",
+  "updated_at": "2026-12-16T16:46:48.018989+00:00",
   "totals": {
-    "screened": 9610,
+    "screened": 9611,
     "signals": {
-      "buy": 2503,
+      "buy": 2504,
       "avoid": 2127,
       "hold": 1879,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9610,
-    "screen_seconds_sum": 137105.89500000063,
-    "screen_seconds_n": 9610,
+    "signals_n": 9611,
+    "screen_seconds_sum": 137106.64400000064,
+    "screen_seconds_n": 9611,
     "outcomes": {
-      "miss": 5786,
+      "miss": 5787,
       "saved": 3824
     }
   },
