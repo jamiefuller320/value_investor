@@ -9777,35 +9777,10 @@
     "TVRBP_EQ",
     "UBIP_EQ",
     "VACP_EQ",
-    "VANTIP_EQ"
+    "VANTIP_EQ",
+    "VCTP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "RCOp_EQ",
-      "venue": "PA",
-      "yahoo": "RCO.PA",
-      "isin": "FR0000130395",
-      "name": "RCO",
-      "seconds": 25.274,
-      "outcome": "miss",
-      "at": "2026-12-16T20:15:53.625515+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.798
-      },
-      "quoted_yahoo": "RCO.PA",
-      "screen_yahoo": "RCO.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.798,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "RFp_EQ",
       "venue": "PA",
@@ -10819,6 +10794,32 @@
       "home_resolved": false,
       "screen_seconds": 2.739,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "VCTp_EQ",
+      "venue": "PA",
+      "yahoo": "VCT.PA",
+      "isin": "FR0000031775",
+      "name": "VCT",
+      "seconds": 32.035,
+      "outcome": "miss",
+      "at": "2026-12-16T20:57:07.336781+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.799
+      },
+      "quoted_yahoo": "VCT.PA",
+      "screen_yahoo": "VCT.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.799,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -128319,50 +128320,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:53:27.420302+00:00",
       "screen_yahoo": "TVRB.PA"
+    },
+    {
+      "t212_ticker": "VCTp_EQ",
+      "yahoo": "VCT.PA",
+      "name": "VCT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:57:07.336781+00:00",
+      "screen_yahoo": "VCT.PA"
     }
   ],
   "last": {
-    "t212_ticker": "VANTIp_EQ",
+    "t212_ticker": "VCTp_EQ",
     "venue": "PA",
-    "yahoo": "ALVAN.PA",
-    "isin": "FR0013505062",
-    "name": "ALVAN",
-    "seconds": 16.332,
+    "yahoo": "VCT.PA",
+    "isin": "FR0000031775",
+    "name": "VCT",
+    "seconds": 32.035,
     "outcome": "miss",
-    "at": "2026-12-16T20:56:24.497000+00:00",
+    "at": "2026-12-16T20:57:07.336781+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.2625,
-      "seconds": 2.739
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.799
     },
-    "quoted_yahoo": "ALVAN.PA",
-    "screen_yahoo": "ALVAN.PA",
+    "quoted_yahoo": "VCT.PA",
+    "screen_yahoo": "VCT.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 2.739,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.799,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VCTp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:56:30.564483+00:00",
+  "updated_at": "2026-12-16T20:57:07.336781+00:00",
   "totals": {
-    "screened": 9776,
+    "screened": 9777,
     "signals": {
-      "buy": 2576,
+      "buy": 2577,
       "avoid": 2169,
       "hold": 1918,
       "insufficient_data": 3071,
       "strong_buy": 42
     },
-    "signals_n": 9776,
-    "screen_seconds_sum": 137282.65500000078,
-    "screen_seconds_n": 9776,
+    "signals_n": 9777,
+    "screen_seconds_sum": 137283.45400000078,
+    "screen_seconds_n": 9777,
     "outcomes": {
-      "miss": 5945,
+      "miss": 5946,
       "saved": 3831
     }
   },
