@@ -9409,35 +9409,10 @@
     "TSAT_CA_EQ",
     "TSK_CA_EQ",
     "TSL_CA_EQ",
-    "TSND_CA_EQ"
+    "TSND_CA_EQ",
+    "TSU_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "STN_CA_EQ",
-      "venue": "CA",
-      "yahoo": "STN.TO",
-      "isin": "CA85472N1096",
-      "name": "STN",
-      "seconds": 0.885,
-      "outcome": "miss",
-      "at": "2026-12-16T10:42:56.834795+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.651
-      },
-      "quoted_yahoo": "STN.TO",
-      "screen_yahoo": "STN.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.651,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SVA_CA_EQ",
       "venue": "CA",
@@ -10451,6 +10426,32 @@
       "home_resolved": false,
       "screen_seconds": 0.733,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TSU_CA_EQ",
+      "venue": "CA",
+      "yahoo": "TSU.TO",
+      "isin": "CA89679A2092",
+      "name": "TSU",
+      "seconds": 0.874,
+      "outcome": "miss",
+      "at": "2026-12-16T10:52:58.182766+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.655
+      },
+      "quoted_yahoo": "TSU.TO",
+      "screen_yahoo": "TSU.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.655,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118657,50 +118658,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:51:31.102052+00:00",
       "screen_yahoo": "TPZ.TO"
+    },
+    {
+      "t212_ticker": "TSU_CA_EQ",
+      "yahoo": "TSU.TO",
+      "name": "TSU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:52:58.182766+00:00",
+      "screen_yahoo": "TSU.TO"
     }
   ],
   "last": {
-    "t212_ticker": "TSND_CA_EQ",
+    "t212_ticker": "TSU_CA_EQ",
     "venue": "CA",
-    "yahoo": "TSND.TO",
-    "isin": "CA88105E1088",
-    "name": "TSND",
-    "seconds": 0.957,
+    "yahoo": "TSU.TO",
+    "isin": "CA89679A2092",
+    "name": "TSU",
+    "seconds": 0.874,
     "outcome": "miss",
-    "at": "2026-12-16T10:52:45.205927+00:00",
+    "at": "2026-12-16T10:52:58.182766+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 0.95,
-      "seconds": 0.733
+      "seconds": 0.655
     },
-    "quoted_yahoo": "TSND.TO",
-    "screen_yahoo": "TSND.TO",
+    "quoted_yahoo": "TSU.TO",
+    "screen_yahoo": "TSU.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.733,
-    "signal": "avoid"
+    "screen_seconds": 0.655,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TSU_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:52:45.205927+00:00",
+  "updated_at": "2026-12-16T10:52:58.182766+00:00",
   "totals": {
-    "screened": 9408,
+    "screened": 9409,
     "signals": {
-      "buy": 2433,
+      "buy": 2434,
       "avoid": 2068,
       "hold": 1816,
       "insufficient_data": 3049,
       "strong_buy": 42
     },
-    "signals_n": 9408,
-    "screen_seconds_sum": 136922.13100000075,
-    "screen_seconds_n": 9408,
+    "signals_n": 9409,
+    "screen_seconds_sum": 136922.78600000075,
+    "screen_seconds_n": 9409,
     "outcomes": {
-      "miss": 5585,
+      "miss": 5586,
       "saved": 3823
     }
   },
