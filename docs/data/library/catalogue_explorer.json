@@ -9761,35 +9761,10 @@
     "SOPP_EQ",
     "SPIEP_EQ",
     "SRPP_EQ",
-    "STFP_EQ"
+    "STFP_EQ",
+    "SWPP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OREGEp_EQ",
-      "venue": "PA",
-      "yahoo": "OREGE.PA",
-      "isin": "FR0010609206",
-      "name": "OREGE",
-      "seconds": 36.652,
-      "outcome": "miss",
-      "at": "2026-12-16T20:01:06.907625+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.834
-      },
-      "quoted_yahoo": "OREGE.PA",
-      "screen_yahoo": "OREGE.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.834,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ORPp_EQ",
       "venue": "PA",
@@ -10803,6 +10778,32 @@
       "home_resolved": false,
       "screen_seconds": 0.852,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SWPp_EQ",
+      "venue": "PA",
+      "yahoo": "SWP.PA",
+      "isin": "FR0004180578",
+      "name": "SWP",
+      "seconds": 55.52,
+      "outcome": "miss",
+      "at": "2026-12-16T20:39:54.741886+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.852
+      },
+      "quoted_yahoo": "SWP.PA",
+      "screen_yahoo": "SWP.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.852,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -127770,50 +127771,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:35:41.527465+00:00",
       "screen_yahoo": "SPIE.PA"
+    },
+    {
+      "t212_ticker": "SWPp_EQ",
+      "yahoo": "SWP.PA",
+      "name": "SWP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:39:54.741886+00:00",
+      "screen_yahoo": "SWP.PA"
     }
   ],
   "last": {
-    "t212_ticker": "STFp_EQ",
+    "t212_ticker": "SWPp_EQ",
     "venue": "PA",
-    "yahoo": "STF.PA",
-    "isin": "FR0000064271",
-    "name": "STF",
-    "seconds": 80.936,
+    "yahoo": "SWP.PA",
+    "isin": "FR0004180578",
+    "name": "SWP",
+    "seconds": 55.52,
     "outcome": "miss",
-    "at": "2026-12-16T20:38:40.928757+00:00",
+    "at": "2026-12-16T20:39:54.741886+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
       "seconds": 0.852
     },
-    "quoted_yahoo": "STF.PA",
-    "screen_yahoo": "STF.PA",
+    "quoted_yahoo": "SWP.PA",
+    "screen_yahoo": "SWP.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
     "screen_seconds": 0.852,
-    "signal": "hold"
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SWPp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:39:09.969275+00:00",
+  "updated_at": "2026-12-16T20:39:54.741886+00:00",
   "totals": {
-    "screened": 9760,
+    "screened": 9761,
     "signals": {
-      "buy": 2569,
+      "buy": 2570,
       "avoid": 2166,
       "hold": 1914,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9760,
-    "screen_seconds_sum": 137263.32400000078,
-    "screen_seconds_n": 9760,
+    "signals_n": 9761,
+    "screen_seconds_sum": 137264.1760000008,
+    "screen_seconds_n": 9761,
     "outcomes": {
-      "miss": 5930,
+      "miss": 5931,
       "saved": 3830
     }
   },
