@@ -9619,35 +9619,10 @@
     "CRIP_EQ",
     "CRSUP_EQ",
     "DBGP_EQ",
-    "DBVP_EQ"
+    "DBVP_EQ",
+    "DECP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ATEp_EQ",
-      "venue": "PA",
-      "yahoo": "ATE.PA",
-      "isin": "FR0000071946",
-      "name": "ATE",
-      "seconds": 23.132,
-      "outcome": "miss",
-      "at": "2026-12-16T16:20:44.377376+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.923
-      },
-      "quoted_yahoo": "ATE.PA",
-      "screen_yahoo": "ATE.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.923,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ATOp_EQ",
       "venue": "PA",
@@ -10661,6 +10636,32 @@
       "home_resolved": false,
       "screen_seconds": 0.805,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "DECp_EQ",
+      "venue": "PA",
+      "yahoo": "DEC.PA",
+      "isin": "FR0000077919",
+      "name": "DEC",
+      "seconds": 58.055,
+      "outcome": "miss",
+      "at": "2026-12-16T16:54:21.141907+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.97
+      },
+      "quoted_yahoo": "DEC.PA",
+      "screen_yahoo": "DEC.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.97,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125663,50 +125664,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:51:12.291815+00:00",
       "screen_yahoo": "CRSU.PA"
+    },
+    {
+      "t212_ticker": "DECp_EQ",
+      "yahoo": "DEC.PA",
+      "name": "DEC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:54:21.141907+00:00",
+      "screen_yahoo": "DEC.PA"
     }
   ],
   "last": {
-    "t212_ticker": "DBVp_EQ",
+    "t212_ticker": "DECp_EQ",
     "venue": "PA",
-    "yahoo": "DBV.PA",
-    "isin": "FR0010417345",
-    "name": "DBV",
-    "seconds": 76.967,
+    "yahoo": "DEC.PA",
+    "isin": "FR0000077919",
+    "name": "DEC",
+    "seconds": 58.055,
     "outcome": "miss",
-    "at": "2026-12-16T16:53:10.896160+00:00",
+    "at": "2026-12-16T16:54:21.141907+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.805
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.97
     },
-    "quoted_yahoo": "DBV.PA",
-    "screen_yahoo": "DBV.PA",
+    "quoted_yahoo": "DEC.PA",
+    "screen_yahoo": "DEC.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.805,
-    "signal": "avoid"
+    "screen_seconds": 0.97,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DECp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:53:10.896160+00:00",
+  "updated_at": "2026-12-16T16:54:21.141907+00:00",
   "totals": {
-    "screened": 9618,
+    "screened": 9619,
     "signals": {
-      "buy": 2505,
+      "buy": 2506,
       "avoid": 2130,
       "hold": 1882,
       "insufficient_data": 3059,
       "strong_buy": 42
     },
-    "signals_n": 9618,
-    "screen_seconds_sum": 137113.03700000062,
-    "screen_seconds_n": 9618,
+    "signals_n": 9619,
+    "screen_seconds_sum": 137114.00700000062,
+    "screen_seconds_n": 9619,
     "outcomes": {
-      "miss": 5794,
+      "miss": 5795,
       "saved": 3824
     }
   },
