@@ -9012,28 +9012,10 @@
     "ARIS_CA_EQ",
     "ASM_CA_EQ",
     "ASTL_CA_EQ",
-    "ATRL_CA_EQ"
+    "ATRL_CA_EQ",
+    "ATS_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TLWR_US_EQ",
-      "venue": "US",
-      "yahoo": "TLWR",
-      "isin": "US8740931071",
-      "name": "TLWR",
-      "seconds": 1.166,
-      "outcome": "saved",
-      "at": "2026-12-15T05:16:54.931523+00:00",
-      "rows": 1,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.25,
-        "seconds": 0.905
-      },
-      "screen_seconds": 0.905,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "AAGIY_US_EQ",
       "venue": "US",
@@ -10048,6 +10030,32 @@
       "home_resolved": false,
       "screen_seconds": 0.637,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ATS_CA_EQ",
+      "venue": "CA",
+      "yahoo": "ATS.TO",
+      "isin": "CA00217Y1043",
+      "name": "ATS",
+      "seconds": 0.749,
+      "outcome": "miss",
+      "at": "2026-12-16T09:10:03.663116+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.53
+      },
+      "quoted_yahoo": "ATS.TO",
+      "screen_yahoo": "ATS.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.53,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117075,50 +117083,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:09:29.648663+00:00",
       "screen_yahoo": "ASM.TO"
+    },
+    {
+      "t212_ticker": "ATS_CA_EQ",
+      "yahoo": "ATS.TO",
+      "name": "ATS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:10:03.663116+00:00",
+      "screen_yahoo": "ATS.TO"
     }
   ],
   "last": {
-    "t212_ticker": "ATRL_CA_EQ",
+    "t212_ticker": "ATS_CA_EQ",
     "venue": "CA",
-    "yahoo": "ATRL.TO",
-    "isin": "CA04764T1049",
-    "name": "ATRL",
-    "seconds": 0.904,
+    "yahoo": "ATS.TO",
+    "isin": "CA00217Y1043",
+    "name": "ATS",
+    "seconds": 0.749,
     "outcome": "miss",
-    "at": "2026-12-16T09:09:52.530902+00:00",
+    "at": "2026-12-16T09:10:03.663116+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.637
+      "seconds": 0.53
     },
-    "quoted_yahoo": "ATRL.TO",
-    "screen_yahoo": "ATRL.TO",
+    "quoted_yahoo": "ATS.TO",
+    "screen_yahoo": "ATS.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.637,
-    "signal": "hold"
+    "screen_seconds": 0.53,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ATS_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:09:52.530902+00:00",
+  "updated_at": "2026-12-16T09:10:03.663116+00:00",
   "totals": {
-    "screened": 9011,
+    "screened": 9012,
     "signals": {
-      "buy": 2302,
+      "buy": 2303,
       "avoid": 1919,
       "hold": 1716,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9011,
-    "screen_seconds_sum": 136620.40200000096,
-    "screen_seconds_n": 9011,
+    "signals_n": 9012,
+    "screen_seconds_sum": 136620.93200000096,
+    "screen_seconds_n": 9012,
     "outcomes": {
-      "miss": 5188,
+      "miss": 5189,
       "saved": 3823
     }
   },
