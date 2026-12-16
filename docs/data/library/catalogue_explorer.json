@@ -9632,35 +9632,10 @@
     "ELIORP_EQ",
     "ELISP_EQ",
     "ENDP_EQ",
-    "EOP_EQ"
+    "EOP_EQ",
+    "EQSP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BOLp_EQ",
-      "venue": "PA",
-      "yahoo": "BOL.PA",
-      "isin": "FR0000039299",
-      "name": "BOL",
-      "seconds": 4.967,
-      "outcome": "miss",
-      "at": "2026-12-16T16:29:56.350809+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.683
-      },
-      "quoted_yahoo": "BOL.PA",
-      "screen_yahoo": "BOL.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.683,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BONp_EQ",
       "venue": "PA",
@@ -10674,6 +10649,32 @@
       "home_resolved": false,
       "screen_seconds": 0.829,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "EQSp_EQ",
+      "venue": "PA",
+      "yahoo": "EQS.PA",
+      "isin": "FR0012882389",
+      "name": "EQS",
+      "seconds": 58.705,
+      "outcome": "miss",
+      "at": "2026-12-16T17:08:02.978350+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.333
+      },
+      "quoted_yahoo": "EQS.PA",
+      "screen_yahoo": "EQS.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.333,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125739,50 +125740,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T17:05:47.223551+00:00",
       "screen_yahoo": "ELIS.PA"
+    },
+    {
+      "t212_ticker": "EQSp_EQ",
+      "yahoo": "EQS.PA",
+      "name": "EQS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T17:08:02.978350+00:00",
+      "screen_yahoo": "EQS.PA"
     }
   ],
   "last": {
-    "t212_ticker": "EOp_EQ",
+    "t212_ticker": "EQSp_EQ",
     "venue": "PA",
-    "yahoo": "FRVIA.PA",
-    "isin": "FR0000121147",
-    "name": "FRVIA",
-    "seconds": 28.055,
+    "yahoo": "EQS.PA",
+    "isin": "FR0012882389",
+    "name": "EQS",
+    "seconds": 58.705,
     "outcome": "miss",
-    "at": "2026-12-16T17:06:53.154454+00:00",
+    "at": "2026-12-16T17:08:02.978350+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.829
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.333
     },
-    "quoted_yahoo": "FRVIA.PA",
-    "screen_yahoo": "FRVIA.PA",
+    "quoted_yahoo": "EQS.PA",
+    "screen_yahoo": "EQS.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.829,
-    "signal": "avoid"
+    "screen_seconds": 1.333,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EQSp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T17:06:53.154454+00:00",
+  "updated_at": "2026-12-16T17:08:02.978350+00:00",
   "totals": {
-    "screened": 9631,
+    "screened": 9632,
     "signals": {
-      "buy": 2512,
+      "buy": 2513,
       "avoid": 2132,
       "hold": 1885,
       "insufficient_data": 3060,
       "strong_buy": 42
     },
-    "signals_n": 9631,
-    "screen_seconds_sum": 137127.6630000006,
-    "screen_seconds_n": 9631,
+    "signals_n": 9632,
+    "screen_seconds_sum": 137128.99600000062,
+    "screen_seconds_n": 9632,
     "outcomes": {
-      "miss": 5805,
+      "miss": 5806,
       "saved": 3826
     }
   },
