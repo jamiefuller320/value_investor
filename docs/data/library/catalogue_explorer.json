@@ -9324,35 +9324,10 @@
     "PSD_CA_EQ",
     "PSI_CA_EQ",
     "PSK_CA_EQ",
-    "PTM_CA_EQ"
+    "PTM_CA_EQ",
+    "PXT_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NPI_CA_EQ",
-      "venue": "CA",
-      "yahoo": "NPI.TO",
-      "isin": "CA6665111002",
-      "name": "NPI",
-      "seconds": 0.91,
-      "outcome": "miss",
-      "at": "2026-12-16T10:21:19.372224+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.685
-      },
-      "quoted_yahoo": "NPI.TO",
-      "screen_yahoo": "NPI.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.685,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "NPK_CA_EQ",
       "venue": "CA",
@@ -10366,6 +10341,32 @@
       "home_resolved": false,
       "screen_seconds": 0.58,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PXT_CA_EQ",
+      "venue": "CA",
+      "yahoo": "PXT.TO",
+      "isin": "CA69946Q1046",
+      "name": "PXT",
+      "seconds": 0.923,
+      "outcome": "miss",
+      "at": "2026-12-16T10:31:31.411329+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.698
+      },
+      "quoted_yahoo": "PXT.TO",
+      "screen_yahoo": "PXT.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.698,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118302,50 +118303,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:30:51.580956+00:00",
       "screen_yahoo": "PSI.TO"
+    },
+    {
+      "t212_ticker": "PXT_CA_EQ",
+      "yahoo": "PXT.TO",
+      "name": "PXT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:31:31.411329+00:00",
+      "screen_yahoo": "PXT.TO"
     }
   ],
   "last": {
-    "t212_ticker": "PTM_CA_EQ",
+    "t212_ticker": "PXT_CA_EQ",
     "venue": "CA",
-    "yahoo": "PTM.TO",
-    "isin": "CA72765Q8829",
-    "name": "PTM",
-    "seconds": 0.804,
+    "yahoo": "PXT.TO",
+    "isin": "CA69946Q1046",
+    "name": "PXT",
+    "seconds": 0.923,
     "outcome": "miss",
-    "at": "2026-12-16T10:31:18.336275+00:00",
+    "at": "2026-12-16T10:31:31.411329+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.58
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.698
     },
-    "quoted_yahoo": "PTM.TO",
-    "screen_yahoo": "PTM.TO",
+    "quoted_yahoo": "PXT.TO",
+    "screen_yahoo": "PXT.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.58,
-    "signal": "avoid"
+    "screen_seconds": 0.698,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PXT_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:31:18.336275+00:00",
+  "updated_at": "2026-12-16T10:31:31.411329+00:00",
   "totals": {
-    "screened": 9323,
+    "screened": 9324,
     "signals": {
-      "buy": 2403,
+      "buy": 2404,
       "avoid": 2044,
       "hold": 1790,
       "insufficient_data": 3044,
       "strong_buy": 42
     },
-    "signals_n": 9323,
-    "screen_seconds_sum": 136856.77600000083,
-    "screen_seconds_n": 9323,
+    "signals_n": 9324,
+    "screen_seconds_sum": 136857.47400000083,
+    "screen_seconds_n": 9324,
     "outcomes": {
-      "miss": 5500,
+      "miss": 5501,
       "saved": 3823
     }
   },
