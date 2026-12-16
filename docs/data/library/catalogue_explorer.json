@@ -9031,35 +9031,10 @@
     "BDT_CA_EQ",
     "BEPC_CA_EQ",
     "BGG_CA_EQ",
-    "BHC_CA_EQ"
+    "BHC_CA_EQ",
+    "BIR_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AIM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "AIM.TO",
-      "isin": "CA00900Q1037",
-      "name": "AIM",
-      "seconds": 0.875,
-      "outcome": "miss",
-      "at": "2026-12-16T09:05:34.212037+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.654
-      },
-      "quoted_yahoo": "AIM.TO",
-      "screen_yahoo": "AIM.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.654,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "AI_CA_EQ",
       "venue": "CA",
@@ -10073,6 +10048,32 @@
       "home_resolved": false,
       "screen_seconds": 0.777,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BIR_CA_EQ",
+      "venue": "CA",
+      "yahoo": "BIR.TO",
+      "isin": "CA0906971035",
+      "name": "BIR",
+      "seconds": 0.867,
+      "outcome": "miss",
+      "at": "2026-12-16T09:14:07.353798+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.65
+      },
+      "quoted_yahoo": "BIR.TO",
+      "screen_yahoo": "BIR.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.65,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117172,50 +117173,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:13:13.735001+00:00",
       "screen_yahoo": "BDT.TO"
+    },
+    {
+      "t212_ticker": "BIR_CA_EQ",
+      "yahoo": "BIR.TO",
+      "name": "BIR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:14:07.353798+00:00",
+      "screen_yahoo": "BIR.TO"
     }
   ],
   "last": {
-    "t212_ticker": "BHC_CA_EQ",
+    "t212_ticker": "BIR_CA_EQ",
     "venue": "CA",
-    "yahoo": "BHC.TO",
-    "isin": "CA0717341071",
-    "name": "BHC",
-    "seconds": 0.997,
+    "yahoo": "BIR.TO",
+    "isin": "CA0906971035",
+    "name": "BIR",
+    "seconds": 0.867,
     "outcome": "miss",
-    "at": "2026-12-16T09:13:55.901188+00:00",
+    "at": "2026-12-16T09:14:07.353798+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.777
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.65
     },
-    "quoted_yahoo": "BHC.TO",
-    "screen_yahoo": "BHC.TO",
+    "quoted_yahoo": "BIR.TO",
+    "screen_yahoo": "BIR.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.777,
-    "signal": "hold"
+    "screen_seconds": 0.65,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BIR_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:13:55.901188+00:00",
+  "updated_at": "2026-12-16T09:14:07.353798+00:00",
   "totals": {
-    "screened": 9030,
+    "screened": 9031,
     "signals": {
-      "buy": 2310,
+      "buy": 2311,
       "avoid": 1925,
       "hold": 1721,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9030,
-    "screen_seconds_sum": 136632.74600000092,
-    "screen_seconds_n": 9030,
+    "signals_n": 9031,
+    "screen_seconds_sum": 136633.3960000009,
+    "screen_seconds_n": 9031,
     "outcomes": {
-      "miss": 5207,
+      "miss": 5208,
       "saved": 3823
     }
   },
