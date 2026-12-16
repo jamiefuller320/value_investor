@@ -9343,35 +9343,10 @@
     "RM_CA_EQ",
     "RSI_CA_EQ",
     "RUA_CA_EQ",
-    "RUP_CA_EQ"
+    "RUP_CA_EQ",
+    "RUS_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PCA_CA_EQ",
-      "venue": "CA",
-      "yahoo": "PCA.TO",
-      "isin": "CA71910B3039",
-      "name": "PCA",
-      "seconds": 0.813,
-      "outcome": "miss",
-      "at": "2026-12-16T10:26:14.127254+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.596
-      },
-      "quoted_yahoo": "PCA.TO",
-      "screen_yahoo": "PCA.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.596,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PDI_CA_EQ",
       "venue": "CA",
@@ -10385,6 +10360,32 @@
       "home_resolved": false,
       "screen_seconds": 3.813,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "RUS_CA_EQ",
+      "venue": "CA",
+      "yahoo": "RUS.TO",
+      "isin": "CA7819036046",
+      "name": "RUS",
+      "seconds": 0.793,
+      "outcome": "miss",
+      "at": "2026-12-16T10:36:22.613428+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.575
+      },
+      "quoted_yahoo": "RUS.TO",
+      "screen_yahoo": "RUS.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.575,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118375,50 +118376,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:34:45.941150+00:00",
       "screen_yahoo": "RGSI.TO"
+    },
+    {
+      "t212_ticker": "RUS_CA_EQ",
+      "yahoo": "RUS.TO",
+      "name": "RUS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:36:22.613428+00:00",
+      "screen_yahoo": "RUS.TO"
     }
   ],
   "last": {
-    "t212_ticker": "RUP_CA_EQ",
+    "t212_ticker": "RUS_CA_EQ",
     "venue": "CA",
-    "yahoo": "RUP.TO",
-    "isin": "CA78165J1057",
-    "name": "RUP",
-    "seconds": 4.103,
+    "yahoo": "RUS.TO",
+    "isin": "CA7819036046",
+    "name": "RUS",
+    "seconds": 0.793,
     "outcome": "miss",
-    "at": "2026-12-16T10:36:01.426870+00:00",
+    "at": "2026-12-16T10:36:22.613428+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.813
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.575
     },
-    "quoted_yahoo": "RUP.TO",
-    "screen_yahoo": "RUP.TO",
+    "quoted_yahoo": "RUS.TO",
+    "screen_yahoo": "RUS.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.813,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.575,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RUS_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:36:01.426870+00:00",
+  "updated_at": "2026-12-16T10:36:22.613428+00:00",
   "totals": {
-    "screened": 9342,
+    "screened": 9343,
     "signals": {
-      "buy": 2409,
+      "buy": 2410,
       "avoid": 2050,
       "hold": 1796,
       "insufficient_data": 3045,
       "strong_buy": 42
     },
-    "signals_n": 9342,
-    "screen_seconds_sum": 136872.0380000008,
-    "screen_seconds_n": 9342,
+    "signals_n": 9343,
+    "screen_seconds_sum": 136872.6130000008,
+    "screen_seconds_n": 9343,
     "outcomes": {
-      "miss": 5519,
+      "miss": 5520,
       "saved": 3823
     }
   },
