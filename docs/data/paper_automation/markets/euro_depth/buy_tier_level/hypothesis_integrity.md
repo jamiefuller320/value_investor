@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
+Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
 
 ## Portfolio loser feedback
 
@@ -57,10 +57,13 @@ Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
 - data_quality 1.00
 - conviction 63%
 
-### OMV.VI — weakening / watch_review (-6.0%)
-- research verdict caution
+### OMV.VI — intact / hold_tolerate (-6.0%)
+- price drawdown alone does not invalidate value thesis
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 60%
 
 ### EVN.VI — intact / hold_tolerate (-5.1%)
 - price drawdown alone does not invalidate value thesis
@@ -89,11 +92,6 @@ Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
 - still buy
 - cheapness family still passes
 
-### MIO.IR — weakening / watch_review (-2.1%)
-- research verdict caution
-- still buy
-- cheapness family still passes
-
 ### ANDR.VI — intact / hold_tolerate (-1.5%)
 - still strong_buy
 - research accumulate
@@ -108,6 +106,11 @@ Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
 - data_quality 1.00
 - conviction 47%
 
+### MIO.IR — weakening / watch_review (-1.2%)
+- research verdict caution
+- still buy
+- cheapness family still passes
+
 ### MC.PA — intact / hold_tolerate (-1.1%)
 - still buy
 - research accumulate
@@ -121,6 +124,11 @@ Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 58%
+
+### COR.LS — weakening / watch_review (+0.0%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
 
 ### C5H.IR — intact / hold_tolerate (+0.2%)
 - still strong_buy
@@ -217,13 +225,6 @@ Track: `buy_tier_level` · updated 2026-12-15T08:48:18.612773+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 81%
-
-### SAN.PA — intact / hold_tolerate (+14.4%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 63%
 
 ### SGO.PA — intact / hold_tolerate (+15.1%)
 - still strong_buy
