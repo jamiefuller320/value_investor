@@ -9385,35 +9385,10 @@
     "TCLA_CA_EQ",
     "TCS_CA_EQ",
     "TCW_CA_EQ",
-    "TC_CA_EQ"
+    "TC_CA_EQ",
+    "TECKA_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SCR_CA_EQ",
-      "venue": "CA",
-      "yahoo": "SCR.TO",
-      "isin": "CA8629522076",
-      "name": "SCR",
-      "seconds": 0.864,
-      "outcome": "miss",
-      "at": "2026-12-16T10:36:50.093740+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.643
-      },
-      "quoted_yahoo": "SCR.TO",
-      "screen_yahoo": "SCR.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.643,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SDE_CA_EQ",
       "venue": "CA",
@@ -10427,6 +10402,32 @@
       "home_resolved": false,
       "screen_seconds": 0.661,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TECKA_CA_EQ",
+      "venue": "CA",
+      "yahoo": "TECK-A.TO",
+      "isin": "CA8787423034",
+      "name": "TECK/A",
+      "seconds": 0.947,
+      "outcome": "miss",
+      "at": "2026-12-16T10:46:52.187900+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.728
+      },
+      "quoted_yahoo": "TECK-A.TO",
+      "screen_yahoo": "TECK-A.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.728,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118579,50 +118580,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:46:25.305634+00:00",
       "screen_yahoo": "TCW.TO"
+    },
+    {
+      "t212_ticker": "TECKA_CA_EQ",
+      "yahoo": "TECK-A.TO",
+      "name": "TECK/A",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:46:52.187900+00:00",
+      "screen_yahoo": "TECK-A.TO"
     }
   ],
   "last": {
-    "t212_ticker": "TC_CA_EQ",
+    "t212_ticker": "TECKA_CA_EQ",
     "venue": "CA",
-    "yahoo": "TC.TO",
-    "isin": "US8986972060",
-    "name": "TC",
-    "seconds": 1.11,
+    "yahoo": "TECK-A.TO",
+    "isin": "CA8787423034",
+    "name": "TECK/A",
+    "seconds": 0.947,
     "outcome": "miss",
-    "at": "2026-12-16T10:46:38.707921+00:00",
+    "at": "2026-12-16T10:46:52.187900+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.661
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.728
     },
-    "quoted_yahoo": "TC.TO",
-    "screen_yahoo": "TC.TO",
+    "quoted_yahoo": "TECK-A.TO",
+    "screen_yahoo": "TECK-A.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.661,
-    "signal": "hold"
+    "screen_seconds": 0.728,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TECKA_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:46:38.707921+00:00",
+  "updated_at": "2026-12-16T10:46:52.187900+00:00",
   "totals": {
-    "screened": 9384,
+    "screened": 9385,
     "signals": {
-      "buy": 2427,
+      "buy": 2428,
       "avoid": 2058,
       "hold": 1809,
       "insufficient_data": 3048,
       "strong_buy": 42
     },
-    "signals_n": 9384,
-    "screen_seconds_sum": 136904.02800000078,
-    "screen_seconds_n": 9384,
+    "signals_n": 9385,
+    "screen_seconds_sum": 136904.75600000078,
+    "screen_seconds_n": 9385,
     "outcomes": {
-      "miss": 5561,
+      "miss": 5562,
       "saved": 3823
     }
   },
