@@ -9488,35 +9488,10 @@
     "ALCORP_EQ",
     "ALCOXP_EQ",
     "ALCRBP_EQ",
-    "ALCWEP_EQ"
+    "ALCWEP_EQ",
+    "ALDATP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "XAU_CA_EQ",
-      "venue": "CA",
-      "yahoo": "XAU.TO",
-      "isin": "VGG4001R1047",
-      "name": "XAU",
-      "seconds": 0.988,
-      "outcome": "miss",
-      "at": "2026-12-16T11:02:37.933586+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.543
-      },
-      "quoted_yahoo": "XAU.TO",
-      "screen_yahoo": "XAU.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.543,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "XTC_CA_EQ",
       "venue": "CA",
@@ -10530,6 +10505,32 @@
       "home_resolved": false,
       "screen_seconds": 0.81,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "ALDATp_EQ",
+      "venue": "PA",
+      "yahoo": "ALDAT.PA",
+      "isin": "FR0014018PW8",
+      "name": "ALDAT",
+      "seconds": 39.868,
+      "outcome": "miss",
+      "at": "2026-12-16T15:04:01.838975+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.748
+      },
+      "quoted_yahoo": "ALDAT.PA",
+      "screen_yahoo": "ALDAT.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.748,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125079,50 +125080,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T15:02:12.555008+00:00",
       "screen_yahoo": "ALCOX.PA"
+    },
+    {
+      "t212_ticker": "ALDATp_EQ",
+      "yahoo": "ALDAT.PA",
+      "name": "ALDAT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:04:01.838975+00:00",
+      "screen_yahoo": "ALDAT.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALCWEp_EQ",
+    "t212_ticker": "ALDATp_EQ",
     "venue": "PA",
-    "yahoo": "ALCWE.PA",
-    "isin": "FR001400AJ60",
-    "name": "ALCWE",
-    "seconds": 2.478,
+    "yahoo": "ALDAT.PA",
+    "isin": "FR0014018PW8",
+    "name": "ALDAT",
+    "seconds": 39.868,
     "outcome": "miss",
-    "at": "2026-12-16T15:03:07.422501+00:00",
+    "at": "2026-12-16T15:04:01.838975+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.81
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.748
     },
-    "quoted_yahoo": "ALCWE.PA",
-    "screen_yahoo": "ALCWE.PA",
+    "quoted_yahoo": "ALDAT.PA",
+    "screen_yahoo": "ALDAT.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.81,
-    "signal": "avoid"
+    "screen_seconds": 0.748,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALDATp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:03:38.724280+00:00",
+  "updated_at": "2026-12-16T15:04:01.838975+00:00",
   "totals": {
-    "screened": 9487,
+    "screened": 9488,
     "signals": {
-      "buy": 2456,
+      "buy": 2457,
       "avoid": 2096,
       "hold": 1839,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9487,
-    "screen_seconds_sum": 136983.53300000072,
-    "screen_seconds_n": 9487,
+    "signals_n": 9488,
+    "screen_seconds_sum": 136984.28100000072,
+    "screen_seconds_n": 9488,
     "outcomes": {
-      "miss": 5664,
+      "miss": 5665,
       "saved": 3823
     }
   },
