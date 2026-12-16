@@ -9699,35 +9699,10 @@
     "MLAIRP_EQ",
     "MLAPXP_EQ",
     "MLBMDP_EQ",
-    "MLCASP_EQ"
+    "MLCASP_EQ",
+    "MLHKP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GUIp_EQ",
-      "venue": "PA",
-      "yahoo": "GUI.PA",
-      "isin": "FR0000066722",
-      "name": "GUI",
-      "seconds": 64.21,
-      "outcome": "miss",
-      "at": "2026-12-16T18:52:39.398333+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.728
-      },
-      "quoted_yahoo": "GUI.PA",
-      "screen_yahoo": "GUI.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.728,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "HCOp_EQ",
       "venue": "PA",
@@ -10741,6 +10716,32 @@
       "home_resolved": false,
       "screen_seconds": 4.502,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MLHKp_EQ",
+      "venue": "PA",
+      "yahoo": "MLHK.PA",
+      "isin": "DE000A11Q133",
+      "name": "MLHK",
+      "seconds": 23.151,
+      "outcome": "miss",
+      "at": "2026-12-16T19:37:00.429792+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.732
+      },
+      "quoted_yahoo": "MLHK.PA",
+      "screen_yahoo": "MLHK.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.732,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -126169,50 +126170,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T19:30:06.956084+00:00",
       "screen_yahoo": "MERY.PA"
+    },
+    {
+      "t212_ticker": "MLHKp_EQ",
+      "yahoo": "MLHK.PA",
+      "name": "MLHK",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T19:37:00.429792+00:00",
+      "screen_yahoo": "MLHK.PA"
     }
   ],
   "last": {
-    "t212_ticker": "MLCASp_EQ",
+    "t212_ticker": "MLHKp_EQ",
     "venue": "PA",
-    "yahoo": "MLCAS.PA",
-    "isin": "FR0014003RM7",
-    "name": "MLCAS",
-    "seconds": 44.114,
+    "yahoo": "MLHK.PA",
+    "isin": "DE000A11Q133",
+    "name": "MLHK",
+    "seconds": 23.151,
     "outcome": "miss",
-    "at": "2026-12-16T19:36:19.783015+00:00",
+    "at": "2026-12-16T19:37:00.429792+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.502
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.732
     },
-    "quoted_yahoo": "MLCAS.PA",
-    "screen_yahoo": "MLCAS.PA",
+    "quoted_yahoo": "MLHK.PA",
+    "screen_yahoo": "MLHK.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.502,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.732,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MLHKp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T19:36:39.077014+00:00",
+  "updated_at": "2026-12-16T19:37:00.429792+00:00",
   "totals": {
-    "screened": 9698,
+    "screened": 9699,
     "signals": {
-      "buy": 2539,
+      "buy": 2540,
       "avoid": 2154,
       "hold": 1899,
       "insufficient_data": 3064,
       "strong_buy": 42
     },
-    "signals_n": 9698,
-    "screen_seconds_sum": 137197.2160000007,
-    "screen_seconds_n": 9698,
+    "signals_n": 9699,
+    "screen_seconds_sum": 137197.9480000007,
+    "screen_seconds_n": 9699,
     "outcomes": {
-      "miss": 5871,
+      "miss": 5872,
       "saved": 3827
     }
   },
