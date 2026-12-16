@@ -9752,35 +9752,10 @@
     "SDGP_EQ",
     "SEFERP_EQ",
     "SESGP_EQ",
-    "SESLP_EQ"
+    "SESLP_EQ",
+    "SFPIP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NAVYAp_EQ",
-      "venue": "PA",
-      "yahoo": "NAVYA.PA",
-      "isin": "FR0013018041",
-      "name": "NAVYA",
-      "seconds": 61.367,
-      "outcome": "miss",
-      "at": "2026-12-16T19:51:47.115548+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.041
-      },
-      "quoted_yahoo": "NAVYA.PA",
-      "screen_yahoo": "NAVYA.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.041,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "NEXp_EQ",
       "venue": "PA",
@@ -10794,6 +10769,32 @@
       "home_resolved": false,
       "screen_seconds": 0.654,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SFPIp_EQ",
+      "venue": "PA",
+      "yahoo": "SFPI.PA",
+      "isin": "FR0004155000",
+      "name": "SFPI",
+      "seconds": 57.11,
+      "outcome": "miss",
+      "at": "2026-12-16T20:28:57.762653+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.613
+      },
+      "quoted_yahoo": "SFPI.PA",
+      "screen_yahoo": "SFPI.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.613,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -127428,50 +127429,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:24:49.889272+00:00",
       "screen_yahoo": "ALFER.PA"
+    },
+    {
+      "t212_ticker": "SFPIp_EQ",
+      "yahoo": "SFPI.PA",
+      "name": "SFPI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:28:57.762653+00:00",
+      "screen_yahoo": "SFPI.PA"
     }
   ],
   "last": {
-    "t212_ticker": "SESLp_EQ",
+    "t212_ticker": "SFPIp_EQ",
     "venue": "PA",
-    "yahoo": "VU.PA",
-    "isin": "FR0010282822",
-    "name": "VU",
-    "seconds": 53.473,
+    "yahoo": "SFPI.PA",
+    "isin": "FR0004155000",
+    "name": "SFPI",
+    "seconds": 57.11,
     "outcome": "miss",
-    "at": "2026-12-16T20:27:41.647031+00:00",
+    "at": "2026-12-16T20:28:57.762653+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.654
+      "seconds": 0.613
     },
-    "quoted_yahoo": "VU.PA",
-    "screen_yahoo": "VU.PA",
+    "quoted_yahoo": "SFPI.PA",
+    "screen_yahoo": "SFPI.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.654,
-    "signal": "hold"
+    "screen_seconds": 0.613,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SFPIp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:28:25.710841+00:00",
+  "updated_at": "2026-12-16T20:28:57.762653+00:00",
   "totals": {
-    "screened": 9751,
+    "screened": 9752,
     "signals": {
-      "buy": 2564,
+      "buy": 2565,
       "avoid": 2164,
       "hold": 1912,
       "insufficient_data": 3069,
       "strong_buy": 42
     },
-    "signals_n": 9751,
-    "screen_seconds_sum": 137255.84900000074,
-    "screen_seconds_n": 9751,
+    "signals_n": 9752,
+    "screen_seconds_sum": 137256.46200000076,
+    "screen_seconds_n": 9752,
     "outcomes": {
-      "miss": 5922,
+      "miss": 5923,
       "saved": 3829
     }
   },
