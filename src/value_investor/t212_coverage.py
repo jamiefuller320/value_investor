@@ -193,7 +193,34 @@ HOME_ISIN_COUNTRIES: dict[str, frozenset[str]] = {
     ".LS": frozenset({"PT"}),
 }
 _UPPER_VENUE_RE = re.compile(r"_([A-Z]{2})_EQ$|_EQ_([A-Z]{2})$")
-_LOWER_VENUE_RE = re.compile(r"[A-Z0-9]([a-z]+)\d*_?EQ$")
+
+
+def _lower_venue_marker_keys() -> tuple[str, ...]:
+    return tuple(sorted(T212_LOWERCASE_VENUES.keys(), key=len, reverse=True))
+
+
+def _parse_lower_venue_ticker(t212_ticker: str) -> tuple[str, str, str] | None:
+    """Split ``AMCl1_EQ`` / ``ABBNsEQ`` into (base, venue_marker, trailing_digits)."""
+    text = (t212_ticker or "").strip()
+    if not text:
+        return None
+    upper = text.upper()
+    if upper.endswith("_EQ"):
+        stem = text[: -len("_EQ")]
+    elif upper.endswith("EQ") and len(text) > 2:
+        stem = text[: -len("EQ")]
+    else:
+        return None
+    markers = _lower_venue_marker_keys()
+    pattern = "|".join(re.escape(marker) for marker in markers)
+    match = re.match(rf"^(.+?)({pattern})(\d*)$", stem, flags=re.IGNORECASE)
+    if not match:
+        return None
+    base, marker, digits = match.group(1), match.group(2), match.group(3)
+    canonical = next(
+        marker_key for marker_key in markers if marker_key.lower() == marker.lower()
+    )
+    return base, canonical, digits
 
 
 def t212_venue(t212_ticker: str) -> str | None:
@@ -202,9 +229,10 @@ def t212_venue(t212_ticker: str) -> str | None:
     upper = _UPPER_VENUE_RE.search(text)
     if upper:
         return upper.group(1) or upper.group(2)
-    lower = _LOWER_VENUE_RE.search(text)
+    lower = _parse_lower_venue_ticker(text)
     if lower:
-        return T212_LOWERCASE_VENUES.get(lower.group(1))
+        _base, marker, _digits = lower
+        return T212_LOWERCASE_VENUES.get(marker.lower())
     return None
 
 
@@ -214,9 +242,12 @@ def t212_symbol(t212_ticker: str) -> str:
     upper = _UPPER_VENUE_RE.search(text)
     if upper:
         return text[: upper.start()].upper()
-    lower = _LOWER_VENUE_RE.search(text)
+    lower = _parse_lower_venue_ticker(text)
     if lower:
-        return text[: lower.start(1)].upper()
+        base, marker, digits = lower
+        if digits:
+            return f"{base}{marker.upper()}{digits}".upper()
+        return f"{base}{digits}".upper()
     return parse_t212_ticker(text)[0]
 
 

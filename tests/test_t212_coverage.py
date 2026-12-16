@@ -406,6 +406,9 @@ def test_venue_letter_is_not_part_of_the_symbol():
     assert t212_symbol("BNp_EQ") == "BN"
     assert t212_symbol("AAPL_US_EQ") == "AAPL"
     assert t212_symbol("BIRG1l_EQ") == "BIRG1"
+    assert t212_symbol("AMCl_EQ") == "AMC"
+    assert t212_symbol("AMCl1_EQ") == "AMCL1"
+    assert t212_symbol("RRd1_EQ") == "RRD1"
     index = build_catalogue_index(
         [{"ticker": "BNp_EQ", "shortName": "BN", "isin": "FR0000120644", "type": "STOCK"}]
     )
