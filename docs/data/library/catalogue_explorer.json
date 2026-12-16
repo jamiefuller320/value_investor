@@ -9078,35 +9078,10 @@
     "CPH_CA_EQ",
     "CPKR_CA_EQ",
     "CPX_CA_EQ",
-    "CRDL_CA_EQ"
+    "CRDL_CA_EQ",
+    "CRON_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BOS_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BOS.TO",
-      "isin": "CA00927V2003",
-      "name": "BOS",
-      "seconds": 0.951,
-      "outcome": "miss",
-      "at": "2026-12-16T09:15:40.523086+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.732
-      },
-      "quoted_yahoo": "BOS.TO",
-      "screen_yahoo": "BOS.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.732,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BRAG_CA_EQ",
       "venue": "CA",
@@ -10120,6 +10095,32 @@
       "home_resolved": false,
       "screen_seconds": 0.53,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CRON_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CRON.TO",
+      "isin": "CA22717L1013",
+      "name": "CRON",
+      "seconds": 0.998,
+      "outcome": "miss",
+      "at": "2026-12-16T09:24:25.763737+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.777
+      },
+      "quoted_yahoo": "CRON.TO",
+      "screen_yahoo": "CRON.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.777,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117345,50 +117346,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:23:44.284475+00:00",
       "screen_yahoo": "CPKR.TO"
+    },
+    {
+      "t212_ticker": "CRON_CA_EQ",
+      "yahoo": "CRON.TO",
+      "name": "CRON",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:24:25.763737+00:00",
+      "screen_yahoo": "CRON.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CRDL_CA_EQ",
+    "t212_ticker": "CRON_CA_EQ",
     "venue": "CA",
-    "yahoo": "CRDL.TO",
-    "isin": "CA14161Y2006",
-    "name": "CRDL",
-    "seconds": 0.751,
+    "yahoo": "CRON.TO",
+    "isin": "CA22717L1013",
+    "name": "CRON",
+    "seconds": 0.998,
     "outcome": "miss",
-    "at": "2026-12-16T09:24:14.031098+00:00",
+    "at": "2026-12-16T09:24:25.763737+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.53
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.777
     },
-    "quoted_yahoo": "CRDL.TO",
-    "screen_yahoo": "CRDL.TO",
+    "quoted_yahoo": "CRON.TO",
+    "screen_yahoo": "CRON.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.53,
-    "signal": "avoid"
+    "screen_seconds": 0.777,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CRON_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:24:14.031098+00:00",
+  "updated_at": "2026-12-16T09:24:25.763737+00:00",
   "totals": {
-    "screened": 9077,
+    "screened": 9078,
     "signals": {
-      "buy": 2324,
+      "buy": 2325,
       "avoid": 1945,
       "hold": 1732,
       "insufficient_data": 3034,
       "strong_buy": 42
     },
-    "signals_n": 9077,
-    "screen_seconds_sum": 136668.27300000098,
-    "screen_seconds_n": 9077,
+    "signals_n": 9078,
+    "screen_seconds_sum": 136669.05000000098,
+    "screen_seconds_n": 9078,
     "outcomes": {
-      "miss": 5254,
+      "miss": 5255,
       "saved": 3823
     }
   },
