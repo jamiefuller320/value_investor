@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-15T00:48:00.978299+00:00
+Track: `buy_tier_level` · updated 2026-12-16T00:48:06.423411+00:00
 
 ## Portfolio loser feedback
 
@@ -153,10 +153,12 @@ Track: `buy_tier_level` · updated 2026-12-15T00:48:00.978299+00:00
 - data_quality 0.95
 - conviction 37%
 
-### RDX.AX — weakening / watch_review (+5.2%)
-- research verdict caution
+### RDX.AX — intact / hold_tolerate (+5.2%)
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 0.95
+- conviction 51%
 
 ### BPT.AX — weakening / watch_review (+7.5%)
 - research verdict caution
