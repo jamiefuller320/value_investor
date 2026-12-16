@@ -9064,35 +9064,10 @@
     "CGX_CA_EQ",
     "CGY_CA_EQ",
     "CG_CA_EQ",
-    "CHLT_CA_EQ"
+    "CHLT_CA_EQ",
+    "CHR_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BCT_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BCT.TO",
-      "isin": "CA1079303071",
-      "name": "BCT",
-      "seconds": 0.795,
-      "outcome": "miss",
-      "at": "2026-12-16T09:12:38.380231+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.576
-      },
-      "quoted_yahoo": "BCT.TO",
-      "screen_yahoo": "BCT.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.576,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BDGI_CA_EQ",
       "venue": "CA",
@@ -10106,6 +10081,32 @@
       "home_resolved": false,
       "screen_seconds": 0.489,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CHR_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CHR.TO",
+      "isin": "CA17040T8885",
+      "name": "CHR",
+      "seconds": 0.909,
+      "outcome": "miss",
+      "at": "2026-12-16T09:21:12.470765+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.691
+      },
+      "quoted_yahoo": "CHR.TO",
+      "screen_yahoo": "CHR.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.691,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117286,50 +117287,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:20:43.866755+00:00",
       "screen_yahoo": "CG.TO"
+    },
+    {
+      "t212_ticker": "CHR_CA_EQ",
+      "yahoo": "CHR.TO",
+      "name": "CHR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:21:12.470765+00:00",
+      "screen_yahoo": "CHR.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CHLT_CA_EQ",
+    "t212_ticker": "CHR_CA_EQ",
     "venue": "CA",
-    "yahoo": "CHLT.TO",
-    "isin": "CA23204J1049",
-    "name": "CHLT",
-    "seconds": 0.708,
+    "yahoo": "CHR.TO",
+    "isin": "CA17040T8885",
+    "name": "CHR",
+    "seconds": 0.909,
     "outcome": "miss",
-    "at": "2026-12-16T09:21:01.089073+00:00",
+    "at": "2026-12-16T09:21:12.470765+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.489
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.691
     },
-    "quoted_yahoo": "CHLT.TO",
-    "screen_yahoo": "CHLT.TO",
+    "quoted_yahoo": "CHR.TO",
+    "screen_yahoo": "CHR.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.489,
-    "signal": "hold"
+    "screen_seconds": 0.691,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CHR_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:21:01.089073+00:00",
+  "updated_at": "2026-12-16T09:21:12.470765+00:00",
   "totals": {
-    "screened": 9063,
+    "screened": 9064,
     "signals": {
-      "buy": 2319,
+      "buy": 2320,
       "avoid": 1941,
       "hold": 1729,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9063,
-    "screen_seconds_sum": 136653.98400000096,
-    "screen_seconds_n": 9063,
+    "signals_n": 9064,
+    "screen_seconds_sum": 136654.67500000095,
+    "screen_seconds_n": 9064,
     "outcomes": {
-      "miss": 5240,
+      "miss": 5241,
       "saved": 3823
     }
   },
