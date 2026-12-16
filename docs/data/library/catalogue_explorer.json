@@ -9555,35 +9555,10 @@
     "ALSRSP_EQ",
     "ALSTIP_EQ",
     "ALSTWP_EQ",
-    "ALTAIP_EQ"
+    "ALTAIP_EQ",
+    "ALTAP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALINVp_EQ",
-      "venue": "PA",
-      "yahoo": "ALINV.PA",
-      "isin": "BE0974299316",
-      "name": "ALINV",
-      "seconds": 35.03,
-      "outcome": "miss",
-      "at": "2026-12-16T15:28:10.895588+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.812
-      },
-      "quoted_yahoo": "ALINV.PA",
-      "screen_yahoo": "ALINV.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.812,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ALKALp_EQ",
       "venue": "PA",
@@ -10597,6 +10572,32 @@
       "home_resolved": false,
       "screen_seconds": 0.703,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ALTAp_EQ",
+      "venue": "PA",
+      "yahoo": "ALTA.PA",
+      "isin": "FR0000033219",
+      "name": "ALTA",
+      "seconds": 39.099,
+      "outcome": "miss",
+      "at": "2026-12-16T16:03:38.846510+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.989
+      },
+      "quoted_yahoo": "ALTA.PA",
+      "screen_yahoo": "ALTA.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.989,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125356,50 +125357,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:02:16.557861+00:00",
       "screen_yahoo": "ALSTW.PA"
+    },
+    {
+      "t212_ticker": "ALTAp_EQ",
+      "yahoo": "ALTA.PA",
+      "name": "ALTA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:03:38.846510+00:00",
+      "screen_yahoo": "ALTA.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALTAIp_EQ",
+    "t212_ticker": "ALTAp_EQ",
     "venue": "PA",
-    "yahoo": "ALTAI.PA",
-    "isin": "FR0013230950",
-    "name": "ALTAI",
-    "seconds": 21.741,
+    "yahoo": "ALTA.PA",
+    "isin": "FR0000033219",
+    "name": "ALTA",
+    "seconds": 39.099,
     "outcome": "miss",
-    "at": "2026-12-16T16:02:49.805030+00:00",
+    "at": "2026-12-16T16:03:38.846510+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.703
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.989
     },
-    "quoted_yahoo": "ALTAI.PA",
-    "screen_yahoo": "ALTAI.PA",
+    "quoted_yahoo": "ALTA.PA",
+    "screen_yahoo": "ALTA.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.703,
-    "signal": "hold"
+    "screen_seconds": 0.989,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALTAp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:02:49.805030+00:00",
+  "updated_at": "2026-12-16T16:03:38.846510+00:00",
   "totals": {
-    "screened": 9554,
+    "screened": 9555,
     "signals": {
-      "buy": 2478,
+      "buy": 2479,
       "avoid": 2116,
       "hold": 1862,
       "insufficient_data": 3056,
       "strong_buy": 42
     },
-    "signals_n": 9554,
-    "screen_seconds_sum": 137047.92100000067,
-    "screen_seconds_n": 9554,
+    "signals_n": 9555,
+    "screen_seconds_sum": 137048.91000000067,
+    "screen_seconds_n": 9555,
     "outcomes": {
-      "miss": 5731,
+      "miss": 5732,
       "saved": 3823
     }
   },
