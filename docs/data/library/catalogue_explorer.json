@@ -9722,35 +9722,10 @@
     "NXIP_EQ",
     "ODETP_EQ",
     "OLGP_EQ",
-    "OREGEP_EQ"
+    "OREGEP_EQ",
+    "ORPP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LPEp_EQ",
-      "venue": "PA",
-      "yahoo": "LPE.PA",
-      "isin": "FR0006864484",
-      "name": "LPE",
-      "seconds": 73.307,
-      "outcome": "miss",
-      "at": "2026-12-16T19:20:31.430877+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.857
-      },
-      "quoted_yahoo": "LPE.PA",
-      "screen_yahoo": "LPE.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.857,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "LSSp_EQ",
       "venue": "PA",
@@ -10764,6 +10739,32 @@
       "home_resolved": false,
       "screen_seconds": 0.834,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ORPp_EQ",
+      "venue": "PA",
+      "yahoo": "EMEIS.PA",
+      "isin": "FR001400NLM4",
+      "name": "EMEIS",
+      "seconds": 137.441,
+      "outcome": "saved",
+      "at": "2026-12-16T20:03:36.244072+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.95,
+        "seconds": 0.777
+      },
+      "quoted_yahoo": "EMEIS.PA",
+      "screen_yahoo": "EMEIS.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.777,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -126291,48 +126292,61 @@
     }
   ],
   "last": {
-    "t212_ticker": "OREGEp_EQ",
+    "t212_ticker": "ORPp_EQ",
     "venue": "PA",
-    "yahoo": "OREGE.PA",
-    "isin": "FR0010609206",
-    "name": "OREGE",
-    "seconds": 36.652,
-    "outcome": "miss",
-    "at": "2026-12-16T20:01:06.907625+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "EMEIS.PA",
+    "isin": "FR001400NLM4",
+    "name": "EMEIS",
+    "seconds": 137.441,
+    "outcome": "saved",
+    "at": "2026-12-16T20:03:36.244072+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/969500LHIH3NT7PK1V89/2025-12-31/ESEF/FR/0/969500LHIH3NT7PK1V89-2025-12-31-1-fr/reports/969500LHIH3NT7PK1V89-2025-12-31-1-fr.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/969500LHIH3NT7PK1V89/2024-12-31/ESEF/FR/0/969500LHIH3NT7PK1V89-2024-12-31-0-FR/reports/969500LHIH3NT7PK1V89-2024-12-31-0-FR.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
+      "signal": "avoid",
       "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.834
+      "data_quality_score": 0.95,
+      "seconds": 0.777
     },
-    "quoted_yahoo": "OREGE.PA",
-    "screen_yahoo": "OREGE.PA",
+    "quoted_yahoo": "EMEIS.PA",
+    "screen_yahoo": "EMEIS.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.834,
-    "signal": "hold"
+    "screen_seconds": 0.777,
+    "signal": "avoid"
   },
-  "updated_at": "2026-12-16T20:03:10.883598+00:00",
+  "updated_at": "2026-12-16T20:03:36.244072+00:00",
   "totals": {
-    "screened": 9721,
+    "screened": 9722,
     "signals": {
       "buy": 2547,
-      "avoid": 2159,
+      "avoid": 2160,
       "hold": 1906,
       "insufficient_data": 3067,
       "strong_buy": 42
     },
-    "signals_n": 9721,
-    "screen_seconds_sum": 137225.39200000072,
-    "screen_seconds_n": 9721,
+    "signals_n": 9722,
+    "screen_seconds_sum": 137226.16900000072,
+    "screen_seconds_n": 9722,
     "outcomes": {
       "miss": 5893,
-      "saved": 3828
+      "saved": 3829
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
