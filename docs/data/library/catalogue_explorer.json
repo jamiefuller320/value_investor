@@ -9485,35 +9485,10 @@
     "ALCLSP_EQ",
     "ALCOGP_EQ",
     "ALCOIP_EQ",
-    "ALCORP_EQ"
+    "ALCORP_EQ",
+    "ALCOXP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WRG_CA_EQ",
-      "venue": "CA",
-      "yahoo": "WRG.TO",
-      "isin": "CA9581596009",
-      "name": "WRG",
-      "seconds": 0.917,
-      "outcome": "miss",
-      "at": "2026-12-16T11:01:51.275843+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.698
-      },
-      "quoted_yahoo": "WRG.TO",
-      "screen_yahoo": "WRG.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.698,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "WRN_CA_EQ",
       "venue": "CA",
@@ -10527,6 +10502,32 @@
       "home_resolved": false,
       "screen_seconds": 3.629,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ALCOXp_EQ",
+      "venue": "PA",
+      "yahoo": "ALCOX.PA",
+      "isin": "FR0013018124",
+      "name": "ALCOX",
+      "seconds": 28.412,
+      "outcome": "miss",
+      "at": "2026-12-16T15:02:12.555008+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.962
+      },
+      "quoted_yahoo": "ALCOX.PA",
+      "screen_yahoo": "ALCOX.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.962,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125067,50 +125068,64 @@
       "filing_parity": true,
       "all_bodies": true,
       "finished_at": "2026-12-16T12:31:37.950239+00:00"
+    },
+    {
+      "t212_ticker": "ALCOXp_EQ",
+      "yahoo": "ALCOX.PA",
+      "name": "ALCOX",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T15:02:12.555008+00:00",
+      "screen_yahoo": "ALCOX.PA"
     }
   ],
   "last": {
-    "t212_ticker": "ALCORp_EQ",
+    "t212_ticker": "ALCOXp_EQ",
     "venue": "PA",
-    "yahoo": "ALCOR.PA",
-    "isin": "FR0012788065",
-    "name": "ALCOR",
-    "seconds": 39.071,
+    "yahoo": "ALCOX.PA",
+    "isin": "FR0013018124",
+    "name": "ALCOX",
+    "seconds": 28.412,
     "outcome": "miss",
-    "at": "2026-12-16T11:24:12.353064+00:00",
+    "at": "2026-12-16T15:02:12.555008+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.629
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.962
     },
-    "quoted_yahoo": "ALCOR.PA",
-    "screen_yahoo": "ALCOR.PA",
+    "quoted_yahoo": "ALCOX.PA",
+    "screen_yahoo": "ALCOX.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.629,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.962,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ALCOXp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T15:01:50.835769+00:00",
+  "updated_at": "2026-12-16T15:02:12.555008+00:00",
   "totals": {
-    "screened": 9484,
+    "screened": 9485,
     "signals": {
-      "buy": 2455,
+      "buy": 2456,
       "avoid": 2094,
       "hold": 1839,
       "insufficient_data": 3054,
       "strong_buy": 42
     },
-    "signals_n": 9484,
-    "screen_seconds_sum": 136980.93700000073,
-    "screen_seconds_n": 9484,
+    "signals_n": 9485,
+    "screen_seconds_sum": 136981.89900000073,
+    "screen_seconds_n": 9485,
     "outcomes": {
-      "miss": 5661,
+      "miss": 5662,
       "saved": 3823
     }
   },
