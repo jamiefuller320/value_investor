@@ -9589,35 +9589,10 @@
     "BAINP_EQ",
     "BBP_EQ",
     "BENP_EQ",
-    "BIGP_EQ"
+    "BIGP_EQ",
+    "BIMP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALSPTp_EQ",
-      "venue": "PA",
-      "yahoo": "ALSPT.PA",
-      "isin": "FR00140043Y1",
-      "name": "ALSPT",
-      "seconds": 17.803,
-      "outcome": "miss",
-      "at": "2026-12-16T15:58:05.137853+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.722
-      },
-      "quoted_yahoo": "ALSPT.PA",
-      "screen_yahoo": "ALSPT.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.722,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ALSPWp_EQ",
       "venue": "PA",
@@ -10631,6 +10606,32 @@
       "home_resolved": false,
       "screen_seconds": 0.935,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "BIMp_EQ",
+      "venue": "PA",
+      "yahoo": "BIM.PA",
+      "isin": "FR0013280286",
+      "name": "BIM",
+      "seconds": 46.707,
+      "outcome": "miss",
+      "at": "2026-12-16T16:27:58.020185+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.783
+      },
+      "quoted_yahoo": "BIM.PA",
+      "screen_yahoo": "BIM.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.783,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -125489,50 +125490,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T16:25:32.885667+00:00",
       "screen_yahoo": "BB.PA"
+    },
+    {
+      "t212_ticker": "BIMp_EQ",
+      "yahoo": "BIM.PA",
+      "name": "BIM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T16:27:58.020185+00:00",
+      "screen_yahoo": "BIM.PA"
     }
   ],
   "last": {
-    "t212_ticker": "BIGp_EQ",
+    "t212_ticker": "BIMp_EQ",
     "venue": "PA",
-    "yahoo": "BIG.PA",
-    "isin": "FR0000074072",
-    "name": "BIG",
-    "seconds": 2.26,
+    "yahoo": "BIM.PA",
+    "isin": "FR0013280286",
+    "name": "BIM",
+    "seconds": 46.707,
     "outcome": "miss",
-    "at": "2026-12-16T16:27:01.468449+00:00",
+    "at": "2026-12-16T16:27:58.020185+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.935
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.783
     },
-    "quoted_yahoo": "BIG.PA",
-    "screen_yahoo": "BIG.PA",
+    "quoted_yahoo": "BIM.PA",
+    "screen_yahoo": "BIM.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.935,
-    "signal": "avoid"
+    "screen_seconds": 0.783,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BIMp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T16:27:01.468449+00:00",
+  "updated_at": "2026-12-16T16:27:58.020185+00:00",
   "totals": {
-    "screened": 9588,
+    "screened": 9589,
     "signals": {
-      "buy": 2489,
+      "buy": 2490,
       "avoid": 2126,
       "hold": 1873,
       "insufficient_data": 3058,
       "strong_buy": 42
     },
-    "signals_n": 9588,
-    "screen_seconds_sum": 137084.19900000066,
-    "screen_seconds_n": 9588,
+    "signals_n": 9589,
+    "screen_seconds_sum": 137084.98200000066,
+    "screen_seconds_n": 9589,
     "outcomes": {
-      "miss": 5764,
+      "miss": 5765,
       "saved": 3824
     }
   },
