@@ -9431,35 +9431,10 @@
     "VLE_CA_EQ",
     "VLN_CA_EQ",
     "VMD_CA_EQ",
-    "VMET_CA_EQ"
+    "VMET_CA_EQ",
+    "VNP_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TH_CA_EQ",
-      "venue": "CA",
-      "yahoo": "TH.TO",
-      "isin": "CA88338H7040",
-      "name": "TH",
-      "seconds": 4.281,
-      "outcome": "miss",
-      "at": "2026-12-16T10:48:31.498518+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.062
-      },
-      "quoted_yahoo": "TH.TO",
-      "screen_yahoo": "TH.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.062,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "TIH_CA_EQ",
       "venue": "CA",
@@ -10473,6 +10448,32 @@
       "home_resolved": false,
       "screen_seconds": 0.591,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VNP_CA_EQ",
+      "venue": "CA",
+      "yahoo": "VNP.TO",
+      "isin": "CA33833X1015",
+      "name": "VNP",
+      "seconds": 0.817,
+      "outcome": "miss",
+      "at": "2026-12-16T10:58:24.016046+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.6
+      },
+      "quoted_yahoo": "VNP.TO",
+      "screen_yahoo": "VNP.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.6,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -118742,50 +118743,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:57:23.101199+00:00",
       "screen_yahoo": "VLE.TO"
+    },
+    {
+      "t212_ticker": "VNP_CA_EQ",
+      "yahoo": "VNP.TO",
+      "name": "VNP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:58:24.016046+00:00",
+      "screen_yahoo": "VNP.TO"
     }
   ],
   "last": {
-    "t212_ticker": "VMET_CA_EQ",
+    "t212_ticker": "VNP_CA_EQ",
     "venue": "CA",
-    "yahoo": "VMET.TO",
-    "isin": "CA92528V2003",
-    "name": "VMET",
-    "seconds": 0.81,
+    "yahoo": "VNP.TO",
+    "isin": "CA33833X1015",
+    "name": "VNP",
+    "seconds": 0.817,
     "outcome": "miss",
-    "at": "2026-12-16T10:58:05.267134+00:00",
+    "at": "2026-12-16T10:58:24.016046+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.591
+      "seconds": 0.6
     },
-    "quoted_yahoo": "VMET.TO",
-    "screen_yahoo": "VMET.TO",
+    "quoted_yahoo": "VNP.TO",
+    "screen_yahoo": "VNP.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.591,
-    "signal": "hold"
+    "screen_seconds": 0.6,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VNP_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:58:05.267134+00:00",
+  "updated_at": "2026-12-16T10:58:24.016046+00:00",
   "totals": {
-    "screened": 9430,
+    "screened": 9431,
     "signals": {
-      "buy": 2440,
+      "buy": 2441,
       "avoid": 2073,
       "hold": 1823,
       "insufficient_data": 3052,
       "strong_buy": 42
     },
-    "signals_n": 9430,
-    "screen_seconds_sum": 136941.31700000077,
-    "screen_seconds_n": 9430,
+    "signals_n": 9431,
+    "screen_seconds_sum": 136941.91700000077,
+    "screen_seconds_n": 9431,
     "outcomes": {
-      "miss": 5607,
+      "miss": 5608,
       "saved": 3823
     }
   },
