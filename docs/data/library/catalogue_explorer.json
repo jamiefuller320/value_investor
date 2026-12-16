@@ -9229,35 +9229,10 @@
     "KXS_CA_EQ",
     "LABS_CA_EQ",
     "LAC_CA_EQ",
-    "LAM_CA_EQ"
+    "LAM_CA_EQ",
+    "LASA_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HBM_CA_EQ",
-      "venue": "CA",
-      "yahoo": "HBM.TO",
-      "isin": "CA4436281022",
-      "name": "HBM",
-      "seconds": 0.763,
-      "outcome": "miss",
-      "at": "2026-12-16T09:57:00.116567+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.538
-      },
-      "quoted_yahoo": "HBM.TO",
-      "screen_yahoo": "HBM.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.538,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "HFPCU_CA_EQ",
       "venue": "CA",
@@ -10271,6 +10246,32 @@
       "home_resolved": false,
       "screen_seconds": 0.624,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "LASA_CA_EQ",
+      "venue": "CA",
+      "yahoo": "LAS-A.TO",
+      "isin": "CA5179071017",
+      "name": "LAS/A",
+      "seconds": 0.736,
+      "outcome": "miss",
+      "at": "2026-12-16T10:07:13.375059+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.52
+      },
+      "quoted_yahoo": "LAS-A.TO",
+      "screen_yahoo": "LAS-A.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.52,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117901,50 +117902,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:06:46.634215+00:00",
       "screen_yahoo": "LAC.TO"
+    },
+    {
+      "t212_ticker": "LASA_CA_EQ",
+      "yahoo": "LAS-A.TO",
+      "name": "LAS/A",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:07:13.375059+00:00",
+      "screen_yahoo": "LAS-A.TO"
     }
   ],
   "last": {
-    "t212_ticker": "LAM_CA_EQ",
+    "t212_ticker": "LASA_CA_EQ",
     "venue": "CA",
-    "yahoo": "LAM.TO",
-    "isin": "CA51669T1012",
-    "name": "LAM",
-    "seconds": 0.839,
+    "yahoo": "LAS-A.TO",
+    "isin": "CA5179071017",
+    "name": "LAS/A",
+    "seconds": 0.736,
     "outcome": "miss",
-    "at": "2026-12-16T10:06:59.882535+00:00",
+    "at": "2026-12-16T10:07:13.375059+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.624
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.52
     },
-    "quoted_yahoo": "LAM.TO",
-    "screen_yahoo": "LAM.TO",
+    "quoted_yahoo": "LAS-A.TO",
+    "screen_yahoo": "LAS-A.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.624,
-    "signal": "avoid"
+    "screen_seconds": 0.52,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LASA_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:06:59.882535+00:00",
+  "updated_at": "2026-12-16T10:07:13.375059+00:00",
   "totals": {
-    "screened": 9228,
+    "screened": 9229,
     "signals": {
-      "buy": 2369,
+      "buy": 2370,
       "avoid": 2012,
       "hold": 1766,
       "insufficient_data": 3039,
       "strong_buy": 42
     },
-    "signals_n": 9228,
-    "screen_seconds_sum": 136783.94300000087,
-    "screen_seconds_n": 9228,
+    "signals_n": 9229,
+    "screen_seconds_sum": 136784.46300000086,
+    "screen_seconds_n": 9229,
     "outcomes": {
-      "miss": 5405,
+      "miss": 5406,
       "saved": 3823
     }
   },
