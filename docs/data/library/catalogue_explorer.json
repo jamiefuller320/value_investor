@@ -9772,35 +9772,10 @@
     "TKOP_EQ",
     "TLGOP_EQ",
     "TNGP_EQ",
-    "TRANP_EQ"
+    "TRANP_EQ",
+    "TRIP_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PWGp_EQ",
-      "venue": "PA",
-      "yahoo": "ALPWG.PA",
-      "isin": "FR0012613610",
-      "name": "ALPWG",
-      "seconds": 2.161,
-      "outcome": "miss",
-      "at": "2026-12-16T20:12:34.433049+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.774
-      },
-      "quoted_yahoo": "ALPWG.PA",
-      "screen_yahoo": "ALPWG.PA",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.774,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "QDTp_EQ",
       "venue": "PA",
@@ -10814,6 +10789,32 @@
       "home_resolved": false,
       "screen_seconds": 1.046,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TRIp_EQ",
+      "venue": "PA",
+      "yahoo": "TRI.PA",
+      "isin": "FR0005691656",
+      "name": "TRI",
+      "seconds": 74.63,
+      "outcome": "miss",
+      "at": "2026-12-16T20:52:42.955744+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.016
+      },
+      "quoted_yahoo": "TRI.PA",
+      "screen_yahoo": "TRI.PA",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.016,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -128151,50 +128152,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T20:45:59.535553+00:00",
       "screen_yahoo": "THEP.PA"
+    },
+    {
+      "t212_ticker": "TRIp_EQ",
+      "yahoo": "TRI.PA",
+      "name": "TRI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T20:52:42.955744+00:00",
+      "screen_yahoo": "TRI.PA"
     }
   ],
   "last": {
-    "t212_ticker": "TRANp_EQ",
+    "t212_ticker": "TRIp_EQ",
     "venue": "PA",
-    "yahoo": "ARVEN.PA",
-    "isin": "FR001400JWR8",
-    "name": "ARVEN",
-    "seconds": 46.743,
+    "yahoo": "TRI.PA",
+    "isin": "FR0005691656",
+    "name": "TRI",
+    "seconds": 74.63,
     "outcome": "miss",
-    "at": "2026-12-16T20:51:10.799584+00:00",
+    "at": "2026-12-16T20:52:42.955744+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.046
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.016
     },
-    "quoted_yahoo": "ARVEN.PA",
-    "screen_yahoo": "ARVEN.PA",
+    "quoted_yahoo": "TRI.PA",
+    "screen_yahoo": "TRI.PA",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.046,
-    "signal": "avoid"
+    "screen_seconds": 1.016,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TRIp_EQ"
+    }
   },
-  "updated_at": "2026-12-16T20:52:29.351629+00:00",
+  "updated_at": "2026-12-16T20:52:42.955744+00:00",
   "totals": {
-    "screened": 9771,
+    "screened": 9772,
     "signals": {
-      "buy": 2574,
+      "buy": 2575,
       "avoid": 2168,
       "hold": 1917,
       "insufficient_data": 3070,
       "strong_buy": 42
     },
-    "signals_n": 9771,
-    "screen_seconds_sum": 137276.51400000078,
-    "screen_seconds_n": 9771,
+    "signals_n": 9772,
+    "screen_seconds_sum": 137277.53000000078,
+    "screen_seconds_n": 9772,
     "outcomes": {
-      "miss": 5940,
+      "miss": 5941,
       "saved": 3831
     }
   },
