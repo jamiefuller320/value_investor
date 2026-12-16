@@ -9062,35 +9062,10 @@
     "CGG_CA_EQ",
     "CGO_CA_EQ",
     "CGX_CA_EQ",
-    "CGY_CA_EQ"
+    "CGY_CA_EQ",
+    "CG_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BBUC_CA_EQ",
-      "venue": "CA",
-      "yahoo": "BBUC.TO",
-      "isin": "CA1130061007",
-      "name": "BBUC",
-      "seconds": 0.838,
-      "outcome": "miss",
-      "at": "2026-12-16T09:12:10.065800+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.617
-      },
-      "quoted_yahoo": "BBUC.TO",
-      "screen_yahoo": "BBUC.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.617,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BB_CA_EQ",
       "venue": "CA",
@@ -10104,6 +10079,32 @@
       "home_resolved": false,
       "screen_seconds": 0.866,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CG_CA_EQ",
+      "venue": "CA",
+      "yahoo": "CG.TO",
+      "isin": "CA1520061021",
+      "name": "CG",
+      "seconds": 1.324,
+      "outcome": "miss",
+      "at": "2026-12-16T09:20:43.866755+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.102
+      },
+      "quoted_yahoo": "CG.TO",
+      "screen_yahoo": "CG.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.102,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117275,50 +117276,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:19:56.904309+00:00",
       "screen_yahoo": "CGG.TO"
+    },
+    {
+      "t212_ticker": "CG_CA_EQ",
+      "yahoo": "CG.TO",
+      "name": "CG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:20:43.866755+00:00",
+      "screen_yahoo": "CG.TO"
     }
   ],
   "last": {
-    "t212_ticker": "CGY_CA_EQ",
+    "t212_ticker": "CG_CA_EQ",
     "venue": "CA",
-    "yahoo": "CGY.TO",
-    "isin": "CA12989J1084",
-    "name": "CGY",
-    "seconds": 1.085,
+    "yahoo": "CG.TO",
+    "isin": "CA1520061021",
+    "name": "CG",
+    "seconds": 1.324,
     "outcome": "miss",
-    "at": "2026-12-16T09:20:32.036001+00:00",
+    "at": "2026-12-16T09:20:43.866755+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.866
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.102
     },
-    "quoted_yahoo": "CGY.TO",
-    "screen_yahoo": "CGY.TO",
+    "quoted_yahoo": "CG.TO",
+    "screen_yahoo": "CG.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.866,
-    "signal": "avoid"
+    "screen_seconds": 1.102,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CG_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:20:32.036001+00:00",
+  "updated_at": "2026-12-16T09:20:43.866755+00:00",
   "totals": {
-    "screened": 9061,
+    "screened": 9062,
     "signals": {
-      "buy": 2318,
+      "buy": 2319,
       "avoid": 1941,
       "hold": 1728,
       "insufficient_data": 3032,
       "strong_buy": 42
     },
-    "signals_n": 9061,
-    "screen_seconds_sum": 136652.39300000094,
-    "screen_seconds_n": 9061,
+    "signals_n": 9062,
+    "screen_seconds_sum": 136653.49500000096,
+    "screen_seconds_n": 9062,
     "outcomes": {
-      "miss": 5238,
+      "miss": 5239,
       "saved": 3823
     }
   },
