@@ -9225,35 +9225,10 @@
     "KITS_CA_EQ",
     "KNT_CA_EQ",
     "KPT_CA_EQ",
-    "KRR_CA_EQ"
+    "KRR_CA_EQ",
+    "KXS_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GUD_CA_EQ",
-      "venue": "CA",
-      "yahoo": "GUD.TO",
-      "isin": "CA4990531069",
-      "name": "GUD",
-      "seconds": 0.898,
-      "outcome": "miss",
-      "at": "2026-12-16T09:56:01.455041+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.68
-      },
-      "quoted_yahoo": "GUD.TO",
-      "screen_yahoo": "GUD.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.68,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "GURU_CA_EQ",
       "venue": "CA",
@@ -10267,6 +10242,32 @@
       "home_resolved": false,
       "screen_seconds": 3.615,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "KXS_CA_EQ",
+      "venue": "CA",
+      "yahoo": "KXS.TO",
+      "isin": "CA49448Q1090",
+      "name": "KXS",
+      "seconds": 0.751,
+      "outcome": "miss",
+      "at": "2026-12-16T10:06:14.163401+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.532
+      },
+      "quoted_yahoo": "KXS.TO",
+      "screen_yahoo": "KXS.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.532,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117879,50 +117880,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:05:30.636770+00:00",
       "screen_yahoo": "KNT.TO"
+    },
+    {
+      "t212_ticker": "KXS_CA_EQ",
+      "yahoo": "KXS.TO",
+      "name": "KXS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:06:14.163401+00:00",
+      "screen_yahoo": "KXS.TO"
     }
   ],
   "last": {
-    "t212_ticker": "KRR_CA_EQ",
+    "t212_ticker": "KXS_CA_EQ",
     "venue": "CA",
-    "yahoo": "KRR.TO",
-    "isin": "CA48575L2066",
-    "name": "KRR",
-    "seconds": 3.835,
+    "yahoo": "KXS.TO",
+    "isin": "CA49448Q1090",
+    "name": "KXS",
+    "seconds": 0.751,
     "outcome": "miss",
-    "at": "2026-12-16T10:06:00.707959+00:00",
+    "at": "2026-12-16T10:06:14.163401+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.615
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.532
     },
-    "quoted_yahoo": "KRR.TO",
-    "screen_yahoo": "KRR.TO",
+    "quoted_yahoo": "KXS.TO",
+    "screen_yahoo": "KXS.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.615,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.532,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KXS_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:06:00.707959+00:00",
+  "updated_at": "2026-12-16T10:06:14.163401+00:00",
   "totals": {
-    "screened": 9224,
+    "screened": 9225,
     "signals": {
-      "buy": 2367,
+      "buy": 2368,
       "avoid": 2010,
       "hold": 1766,
       "insufficient_data": 3039,
       "strong_buy": 42
     },
-    "signals_n": 9224,
-    "screen_seconds_sum": 136781.40900000086,
-    "screen_seconds_n": 9224,
+    "signals_n": 9225,
+    "screen_seconds_sum": 136781.94100000086,
+    "screen_seconds_n": 9225,
     "outcomes": {
-      "miss": 5401,
+      "miss": 5402,
       "saved": 3823
     }
   },
