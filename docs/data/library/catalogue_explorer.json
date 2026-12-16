@@ -9237,35 +9237,10 @@
     "LGO_CA_EQ",
     "LIF_CA_EQ",
     "LIRC_CA_EQ",
-    "LMCU_CA_EQ"
+    "LMCU_CA_EQ",
+    "LNF_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HSLV_CA_EQ",
-      "venue": "CA",
-      "yahoo": "HSLV.TO",
-      "isin": "CA43087N2041",
-      "name": "HSLV",
-      "seconds": 0.886,
-      "outcome": "miss",
-      "at": "2026-12-16T09:59:00.015737+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.663
-      },
-      "quoted_yahoo": "HSLV.TO",
-      "screen_yahoo": "HSLV.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.663,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "HSTR_CA_EQ",
       "venue": "CA",
@@ -10279,6 +10254,32 @@
       "home_resolved": false,
       "screen_seconds": 0.569,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "LNF_CA_EQ",
+      "venue": "CA",
+      "yahoo": "LNF.TO",
+      "isin": "CA5266821092",
+      "name": "LNF",
+      "seconds": 0.842,
+      "outcome": "miss",
+      "at": "2026-12-16T10:09:18.386128+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.618
+      },
+      "quoted_yahoo": "LNF.TO",
+      "screen_yahoo": "LNF.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.618,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117918,50 +117919,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T10:07:13.375059+00:00",
       "screen_yahoo": "LAS-A.TO"
+    },
+    {
+      "t212_ticker": "LNF_CA_EQ",
+      "yahoo": "LNF.TO",
+      "name": "LNF",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T10:09:18.386128+00:00",
+      "screen_yahoo": "LNF.TO"
     }
   ],
   "last": {
-    "t212_ticker": "LMCU_CA_EQ",
+    "t212_ticker": "LNF_CA_EQ",
     "venue": "CA",
-    "yahoo": "LMCU.TO",
-    "isin": "CA55025J1030",
-    "name": "LMCU",
-    "seconds": 0.789,
+    "yahoo": "LNF.TO",
+    "isin": "CA5266821092",
+    "name": "LNF",
+    "seconds": 0.842,
     "outcome": "miss",
-    "at": "2026-12-16T10:09:05.123790+00:00",
+    "at": "2026-12-16T10:09:18.386128+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.569
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.618
     },
-    "quoted_yahoo": "LMCU.TO",
-    "screen_yahoo": "LMCU.TO",
+    "quoted_yahoo": "LNF.TO",
+    "screen_yahoo": "LNF.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.569,
-    "signal": "hold"
+    "screen_seconds": 0.618,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LNF_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T10:09:05.123790+00:00",
+  "updated_at": "2026-12-16T10:09:18.386128+00:00",
   "totals": {
-    "screened": 9236,
+    "screened": 9237,
     "signals": {
-      "buy": 2370,
+      "buy": 2371,
       "avoid": 2014,
       "hold": 1769,
       "insufficient_data": 3041,
       "strong_buy": 42
     },
-    "signals_n": 9236,
-    "screen_seconds_sum": 136795.13100000084,
-    "screen_seconds_n": 9236,
+    "signals_n": 9237,
+    "screen_seconds_sum": 136795.74900000083,
+    "screen_seconds_n": 9237,
     "outcomes": {
-      "miss": 5413,
+      "miss": 5414,
       "saved": 3823
     }
   },
