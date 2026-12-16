@@ -64,7 +64,9 @@ def load_sector_gate_members_by_market(
         skipped.append({"market": "*", "reason": "market_status_unreadable"})
         return members_by_market, skipped
 
-    graduated, not_graduated = _graduated_library_markets(status if isinstance(status, dict) else {})
+    graduated, not_graduated = _graduated_library_markets(
+        status if isinstance(status, dict) else {}
+    )
     skipped.extend(not_graduated)
     root = Path(library_root)
     for market in dict.fromkeys(graduated):
