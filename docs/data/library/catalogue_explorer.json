@@ -9200,35 +9200,10 @@
     "HPSA_CA_EQ",
     "HSLV_CA_EQ",
     "HSTR_CA_EQ",
-    "HUT_CA_EQ"
+    "HUT_CA_EQ",
+    "HWO_CA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GASX_CA_EQ",
-      "venue": "CA",
-      "yahoo": "GASX.TO",
-      "isin": "CA62931J1021",
-      "name": "GASX",
-      "seconds": 1.091,
-      "outcome": "miss",
-      "at": "2026-12-16T09:42:13.339323+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.869
-      },
-      "quoted_yahoo": "GASX.TO",
-      "screen_yahoo": "GASX.TO",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.869,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "GAU_CA_EQ",
       "venue": "CA",
@@ -10242,6 +10217,32 @@
       "home_resolved": false,
       "screen_seconds": 0.743,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "HWO_CA_EQ",
+      "venue": "CA",
+      "yahoo": "HWO.TO",
+      "isin": "CA42964L1094",
+      "name": "HWO",
+      "seconds": 0.802,
+      "outcome": "miss",
+      "at": "2026-12-16T09:59:40.415987+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.584
+      },
+      "quoted_yahoo": "HWO.TO",
+      "screen_yahoo": "HWO.TO",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.584,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -117782,50 +117783,64 @@
       "status": "pending",
       "queued_at": "2026-12-16T09:59:13.247205+00:00",
       "screen_yahoo": "HSTR.TO"
+    },
+    {
+      "t212_ticker": "HWO_CA_EQ",
+      "yahoo": "HWO.TO",
+      "name": "HWO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-16T09:59:40.415987+00:00",
+      "screen_yahoo": "HWO.TO"
     }
   ],
   "last": {
-    "t212_ticker": "HUT_CA_EQ",
+    "t212_ticker": "HWO_CA_EQ",
     "venue": "CA",
-    "yahoo": "HUT.TO",
-    "isin": "US44812J1043",
-    "name": "HUT",
-    "seconds": 1.48,
+    "yahoo": "HWO.TO",
+    "isin": "CA42964L1094",
+    "name": "HWO",
+    "seconds": 0.802,
     "outcome": "miss",
-    "at": "2026-12-16T09:59:27.287852+00:00",
+    "at": "2026-12-16T09:59:40.415987+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.743
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.584
     },
-    "quoted_yahoo": "HUT.TO",
-    "screen_yahoo": "HUT.TO",
+    "quoted_yahoo": "HWO.TO",
+    "screen_yahoo": "HWO.TO",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.743,
-    "signal": "avoid"
+    "screen_seconds": 0.584,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "HWO_CA_EQ"
+    }
   },
-  "updated_at": "2026-12-16T09:59:27.287852+00:00",
+  "updated_at": "2026-12-16T09:59:40.415987+00:00",
   "totals": {
-    "screened": 9199,
+    "screened": 9200,
     "signals": {
-      "buy": 2359,
+      "buy": 2360,
       "avoid": 2003,
       "hold": 1757,
       "insufficient_data": 3038,
       "strong_buy": 42
     },
-    "signals_n": 9199,
-    "screen_seconds_sum": 136762.76900000087,
-    "screen_seconds_n": 9199,
+    "signals_n": 9200,
+    "screen_seconds_sum": 136763.35300000088,
+    "screen_seconds_n": 9200,
     "outcomes": {
-      "miss": 5376,
+      "miss": 5377,
       "saved": 3823
     }
   },
