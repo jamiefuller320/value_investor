@@ -9906,35 +9906,10 @@
     "VERE_EQ",
     "VIDE_EQ",
     "VISE_EQ",
-    "VOCE_EQ"
+    "VOCE_EQ",
+    "XBBARE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MTBe_EQ",
-      "venue": "MC",
-      "yahoo": "MTB.MC",
-      "isin": "ES0116494016",
-      "name": "MTB",
-      "seconds": 71.369,
-      "outcome": "miss",
-      "at": "2026-12-17T00:33:28.866823+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.352
-      },
-      "quoted_yahoo": "MTB.MC",
-      "screen_yahoo": "MTB.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.352,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MVCe_EQ",
       "venue": "MC",
@@ -10948,6 +10923,32 @@
       "home_resolved": false,
       "screen_seconds": 1.438,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "XBBARe_EQ",
+      "venue": "MC",
+      "yahoo": "XBBAR.MC",
+      "isin": "ARP125991090",
+      "name": "XBBAR",
+      "seconds": 13.275,
+      "outcome": "miss",
+      "at": "2026-12-17T02:25:27.898606+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 1.145
+      },
+      "quoted_yahoo": "XBBAR.MC",
+      "screen_yahoo": "XBBAR.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.145,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132227,50 +132228,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:24:44.759892+00:00",
       "screen_yahoo": "VIS.MC"
+    },
+    {
+      "t212_ticker": "XBBARe_EQ",
+      "yahoo": "XBBAR.MC",
+      "name": "XBBAR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:25:27.898606+00:00",
+      "screen_yahoo": "XBBAR.MC"
     }
   ],
   "last": {
-    "t212_ticker": "VOCe_EQ",
+    "t212_ticker": "XBBARe_EQ",
     "venue": "MC",
-    "yahoo": "VOC.MC",
-    "isin": "ES0114820113",
-    "name": "VOC",
-    "seconds": 5.704,
+    "yahoo": "XBBAR.MC",
+    "isin": "ARP125991090",
+    "name": "XBBAR",
+    "seconds": 13.275,
     "outcome": "miss",
-    "at": "2026-12-17T02:25:04.294060+00:00",
+    "at": "2026-12-17T02:25:27.898606+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.438
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 1.145
     },
-    "quoted_yahoo": "VOC.MC",
-    "screen_yahoo": "VOC.MC",
+    "quoted_yahoo": "XBBAR.MC",
+    "screen_yahoo": "XBBAR.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.438,
-    "signal": "avoid"
+    "screen_seconds": 1.145,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "XBBARe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:25:04.294060+00:00",
+  "updated_at": "2026-12-17T02:25:27.898606+00:00",
   "totals": {
-    "screened": 9905,
+    "screened": 9906,
     "signals": {
-      "buy": 2617,
+      "buy": 2618,
       "avoid": 2194,
       "hold": 1959,
       "insufficient_data": 3089,
       "strong_buy": 46
     },
-    "signals_n": 9905,
-    "screen_seconds_sum": 137484.65200000067,
-    "screen_seconds_n": 9905,
+    "signals_n": 9906,
+    "screen_seconds_sum": 137485.79700000066,
+    "screen_seconds_n": 9906,
     "outcomes": {
-      "miss": 6072,
+      "miss": 6073,
       "saved": 3833
     }
   },
