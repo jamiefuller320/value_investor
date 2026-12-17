@@ -10004,35 +10004,10 @@
     "SANNS_EQ",
     "SCHNS_EQ",
     "SCMNS_EQ",
-    "SENSS_EQ"
+    "SENSS_EQ",
+    "SFSNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GRKPs_EQ",
-      "venue": "SW",
-      "yahoo": "GRKP.SW",
-      "isin": "CH0001340204",
-      "name": "GRKP",
-      "seconds": 27.473,
-      "outcome": "miss",
-      "at": "2026-12-17T03:03:03.142729+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 0.883
-      },
-      "quoted_yahoo": "GRKP.SW",
-      "screen_yahoo": "GRKP.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.883,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "HELNs_EQ",
       "venue": "SW",
@@ -11046,6 +11021,32 @@
       "home_resolved": false,
       "screen_seconds": 1.202,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SFSNs_EQ",
+      "venue": "SW",
+      "yahoo": "SFSN.SW",
+      "isin": "CH0239229302",
+      "name": "SFSN",
+      "seconds": 16.893,
+      "outcome": "miss",
+      "at": "2026-12-17T03:35:20.899188+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.917
+      },
+      "quoted_yahoo": "SFSN.SW",
+      "screen_yahoo": "SFSN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.917,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132649,50 +132650,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:34:14.149958+00:00",
       "screen_yahoo": "SCHN.SW"
+    },
+    {
+      "t212_ticker": "SFSNs_EQ",
+      "yahoo": "SFSN.SW",
+      "name": "SFSN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:35:20.899188+00:00",
+      "screen_yahoo": "SFSN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "SENSs_EQ",
+    "t212_ticker": "SFSNs_EQ",
     "venue": "SW",
-    "yahoo": "SENS.SW",
-    "isin": "CH0406705126",
-    "name": "SENS",
-    "seconds": 15.31,
+    "yahoo": "SFSN.SW",
+    "isin": "CH0239229302",
+    "name": "SFSN",
+    "seconds": 16.893,
     "outcome": "miss",
-    "at": "2026-12-17T03:34:54.182212+00:00",
+    "at": "2026-12-17T03:35:20.899188+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.202
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.917
     },
-    "quoted_yahoo": "SENS.SW",
-    "screen_yahoo": "SENS.SW",
+    "quoted_yahoo": "SFSN.SW",
+    "screen_yahoo": "SFSN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.202,
-    "signal": "hold"
+    "screen_seconds": 0.917,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SFSNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:34:54.182212+00:00",
+  "updated_at": "2026-12-17T03:35:20.899188+00:00",
   "totals": {
-    "screened": 10003,
+    "screened": 10004,
     "signals": {
-      "buy": 2653,
+      "buy": 2654,
       "avoid": 2201,
       "hold": 2003,
       "insufficient_data": 3100,
       "strong_buy": 46
     },
-    "signals_n": 10003,
-    "screen_seconds_sum": 137628.6160000006,
-    "screen_seconds_n": 10003,
+    "signals_n": 10004,
+    "screen_seconds_sum": 137629.53300000058,
+    "screen_seconds_n": 10004,
     "outcomes": {
-      "miss": 6170,
+      "miss": 6171,
       "saved": 3833
     }
   },
