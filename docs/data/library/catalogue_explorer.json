@@ -9986,35 +9986,10 @@
     "MBTNS_EQ",
     "MCHNS_EQ",
     "MEDS_EQ",
-    "METNS_EQ"
+    "METNS_EQ",
+    "MIKNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CMBNs_EQ",
-      "venue": "SW",
-      "yahoo": "CMBN.SW",
-      "isin": "CH0225173167",
-      "name": "CMBN",
-      "seconds": 4.561,
-      "outcome": "miss",
-      "at": "2026-12-17T02:49:07.960646+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 1.057
-      },
-      "quoted_yahoo": "CMBN.SW",
-      "screen_yahoo": "CMBN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.057,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "COPNs_EQ",
       "venue": "SW",
@@ -11028,6 +11003,32 @@
       "home_resolved": false,
       "screen_seconds": 1.079,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "MIKNs_EQ",
+      "venue": "SW",
+      "yahoo": "MIKN.SW",
+      "isin": "CH0003390066",
+      "name": "MIKN",
+      "seconds": 50.036,
+      "outcome": "miss",
+      "at": "2026-12-17T03:20:42.956758+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.888
+      },
+      "quoted_yahoo": "MIKN.SW",
+      "screen_yahoo": "MIKN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.888,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132586,50 +132587,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:17:53.139040+00:00",
       "screen_yahoo": "MCHN.SW"
+    },
+    {
+      "t212_ticker": "MIKNs_EQ",
+      "yahoo": "MIKN.SW",
+      "name": "MIKN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:20:42.956758+00:00",
+      "screen_yahoo": "MIKN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "METNs_EQ",
+    "t212_ticker": "MIKNs_EQ",
     "venue": "SW",
-    "yahoo": "METN.SW",
-    "isin": "CH0039821084",
-    "name": "METN",
-    "seconds": 27.338,
+    "yahoo": "MIKN.SW",
+    "isin": "CH0003390066",
+    "name": "MIKN",
+    "seconds": 50.036,
     "outcome": "miss",
-    "at": "2026-12-17T03:19:43.518040+00:00",
+    "at": "2026-12-17T03:20:42.956758+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.079
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.888
     },
-    "quoted_yahoo": "METN.SW",
-    "screen_yahoo": "METN.SW",
+    "quoted_yahoo": "MIKN.SW",
+    "screen_yahoo": "MIKN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.079,
-    "signal": "avoid"
+    "screen_seconds": 0.888,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MIKNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:19:43.518040+00:00",
+  "updated_at": "2026-12-17T03:20:42.956758+00:00",
   "totals": {
-    "screened": 9985,
+    "screened": 9986,
     "signals": {
-      "buy": 2648,
+      "buy": 2649,
       "avoid": 2200,
       "hold": 1993,
       "insufficient_data": 3098,
       "strong_buy": 46
     },
-    "signals_n": 9985,
-    "screen_seconds_sum": 137600.8730000006,
-    "screen_seconds_n": 9985,
+    "signals_n": 9986,
+    "screen_seconds_sum": 137601.7610000006,
+    "screen_seconds_n": 9986,
     "outcomes": {
-      "miss": 6152,
+      "miss": 6153,
       "saved": 3833
     }
   },
