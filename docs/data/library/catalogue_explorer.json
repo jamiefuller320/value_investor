@@ -10116,35 +10116,10 @@
     "UNI_BE_EQ",
     "UPG_BE_EQ",
     "VGP_BE_EQ",
-    "WEB_BE_EQ"
+    "WEB_BE_EQ",
+    "WEHB_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "INTO_BE_EQ",
-      "venue": "BE",
-      "yahoo": "INTO.BR",
-      "isin": "BE0003746600",
-      "name": "INTO",
-      "seconds": 50.831,
-      "outcome": "miss",
-      "at": "2026-12-17T09:08:47.322154+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.833
-      },
-      "quoted_yahoo": "INTO.BR",
-      "screen_yahoo": "INTO.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.833,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "JEN_BE_EQ",
       "venue": "BE",
@@ -11158,6 +11133,32 @@
       "home_resolved": false,
       "screen_seconds": 0.599,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "WEHB_BE_EQ",
+      "venue": "BE",
+      "yahoo": "WEHB.BR",
+      "isin": "BE0003724383",
+      "name": "WEHB",
+      "seconds": 25.788,
+      "outcome": "miss",
+      "at": "2026-12-17T09:39:08.143262+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.767
+      },
+      "quoted_yahoo": "WEHB.BR",
+      "screen_yahoo": "WEHB.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.767,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133247,50 +133248,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:35:07.503911+00:00",
       "screen_yahoo": "TITC.BR"
+    },
+    {
+      "t212_ticker": "WEHB_BE_EQ",
+      "yahoo": "WEHB.BR",
+      "name": "WEHB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:39:08.143262+00:00",
+      "screen_yahoo": "WEHB.BR"
     }
   ],
   "last": {
-    "t212_ticker": "WEB_BE_EQ",
+    "t212_ticker": "WEHB_BE_EQ",
     "venue": "BE",
-    "yahoo": "WEB.BR",
-    "isin": "BE0003734481",
-    "name": "WEB",
-    "seconds": 37.898,
+    "yahoo": "WEHB.BR",
+    "isin": "BE0003724383",
+    "name": "WEHB",
+    "seconds": 25.788,
     "outcome": "miss",
-    "at": "2026-12-17T09:38:19.348859+00:00",
+    "at": "2026-12-17T09:39:08.143262+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.599
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.767
     },
-    "quoted_yahoo": "WEB.BR",
-    "screen_yahoo": "WEB.BR",
+    "quoted_yahoo": "WEHB.BR",
+    "screen_yahoo": "WEHB.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.599,
-    "signal": "hold"
+    "screen_seconds": 0.767,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "WEHB_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:38:19.348859+00:00",
+  "updated_at": "2026-12-17T09:39:08.143262+00:00",
   "totals": {
-    "screened": 10115,
+    "screened": 10116,
     "signals": {
-      "buy": 2695,
+      "buy": 2696,
       "avoid": 2217,
       "hold": 2048,
       "insufficient_data": 3107,
       "strong_buy": 48
     },
-    "signals_n": 10115,
-    "screen_seconds_sum": 137742.48500000066,
-    "screen_seconds_n": 10115,
+    "signals_n": 10116,
+    "screen_seconds_sum": 137743.25200000065,
+    "screen_seconds_n": 10116,
     "outcomes": {
-      "miss": 6275,
+      "miss": 6276,
       "saved": 3840
     }
   },
