@@ -10123,35 +10123,10 @@
     "AGR_AT_EQ",
     "AMAG_AT_EQ",
     "AMS2_AT_EQ",
-    "ATHOS_AT_EQ"
+    "ATHOS_AT_EQ",
+    "AVOL_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MIKO_BE_EQ",
-      "venue": "BE",
-      "yahoo": "MIKO.BR",
-      "isin": "BE0003731453",
-      "name": "MIKO",
-      "seconds": 36.932,
-      "outcome": "saved",
-      "at": "2026-12-17T09:13:22.693380+00:00",
-      "rows": 1,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.724
-      },
-      "quoted_yahoo": "MIKO.BR",
-      "screen_yahoo": "MIKO.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.724,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MLNEU_BE_EQ",
       "venue": "BE",
@@ -11165,6 +11140,32 @@
       "home_resolved": false,
       "screen_seconds": 3.653,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "AVOL_AT_EQ",
+      "venue": "AT",
+      "yahoo": "AVOL.VI",
+      "isin": "CH0023405456",
+      "name": "AVOL",
+      "seconds": 53.962,
+      "outcome": "miss",
+      "at": "2026-12-17T09:45:36.162098+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.546
+      },
+      "quoted_yahoo": "AVOL.VI",
+      "screen_yahoo": "AVOL.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.546,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133281,50 +133282,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:42:48.318917+00:00",
       "screen_yahoo": "AMAG.VI"
+    },
+    {
+      "t212_ticker": "AVOL_AT_EQ",
+      "yahoo": "AVOL.VI",
+      "name": "AVOL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:45:36.162098+00:00",
+      "screen_yahoo": "AVOL.VI"
     }
   ],
   "last": {
-    "t212_ticker": "ATHOS_AT_EQ",
+    "t212_ticker": "AVOL_AT_EQ",
     "venue": "AT",
-    "yahoo": "ATHOS.VI",
-    "isin": "AT0000616701",
-    "name": "ATHOS",
-    "seconds": 52.252,
+    "yahoo": "AVOL.VI",
+    "isin": "CH0023405456",
+    "name": "AVOL",
+    "seconds": 53.962,
     "outcome": "miss",
-    "at": "2026-12-17T09:44:24.799498+00:00",
+    "at": "2026-12-17T09:45:36.162098+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.653
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.546
     },
-    "quoted_yahoo": "ATHOS.VI",
-    "screen_yahoo": "ATHOS.VI",
+    "quoted_yahoo": "AVOL.VI",
+    "screen_yahoo": "AVOL.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.653,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.546,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AVOL_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:44:24.799498+00:00",
+  "updated_at": "2026-12-17T09:45:36.162098+00:00",
   "totals": {
-    "screened": 10122,
+    "screened": 10123,
     "signals": {
-      "buy": 2698,
+      "buy": 2699,
       "avoid": 2217,
       "hold": 2051,
       "insufficient_data": 3108,
       "strong_buy": 48
     },
-    "signals_n": 10122,
-    "screen_seconds_sum": 137749.89100000064,
-    "screen_seconds_n": 10122,
+    "signals_n": 10123,
+    "screen_seconds_sum": 137750.43700000065,
+    "screen_seconds_n": 10123,
     "outcomes": {
-      "miss": 6282,
+      "miss": 6283,
       "saved": 3840
     }
   },
