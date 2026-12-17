@@ -10252,35 +10252,10 @@
     "SBMOA_EQ",
     "SIFGA_EQ",
     "SLIGRA_EQ",
-    "SPR1A_EQ"
+    "SPR1A_EQ",
+    "SWIA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CTPNVa_EQ",
-      "venue": "AS",
-      "yahoo": "CTPNV.AS",
-      "isin": "NL00150006R6",
-      "name": "CTPNV",
-      "seconds": 57.534,
-      "outcome": "miss",
-      "at": "2026-12-17T11:01:33.118114+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 2.095
-      },
-      "quoted_yahoo": "CTPNV.AS",
-      "screen_yahoo": "CTPNV.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 2.095,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "CVCa_EQ",
       "venue": "AS",
@@ -11294,6 +11269,32 @@
       "home_resolved": false,
       "screen_seconds": 1.34,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "SWIa_EQ",
+      "venue": "AS",
+      "yahoo": "SWICH.AS",
+      "isin": "SGXPZ11CH7U7",
+      "name": "SWICH",
+      "seconds": 46.878,
+      "outcome": "miss",
+      "at": "2026-12-17T15:16:40.161716+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.435
+      },
+      "quoted_yahoo": "SWICH.AS",
+      "screen_yahoo": "SWICH.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.435,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135248,50 +135249,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:14:47.844953+00:00",
       "screen_yahoo": "SLIGR.AS"
+    },
+    {
+      "t212_ticker": "SWIa_EQ",
+      "yahoo": "SWICH.AS",
+      "name": "SWICH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:16:40.161716+00:00",
+      "screen_yahoo": "SWICH.AS"
     }
   ],
   "last": {
-    "t212_ticker": "SPR1a_EQ",
+    "t212_ticker": "SWIa_EQ",
     "venue": "AS",
-    "yahoo": "QEV.AS",
-    "isin": "NL0015000NM7",
-    "name": "QEV",
-    "seconds": 37.986,
+    "yahoo": "SWICH.AS",
+    "isin": "SGXPZ11CH7U7",
+    "name": "SWICH",
+    "seconds": 46.878,
     "outcome": "miss",
-    "at": "2026-12-17T15:15:37.502757+00:00",
+    "at": "2026-12-17T15:16:40.161716+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 1.34
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.435
     },
-    "quoted_yahoo": "QEV.AS",
-    "screen_yahoo": "QEV.AS",
+    "quoted_yahoo": "SWICH.AS",
+    "screen_yahoo": "SWICH.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.34,
-    "signal": "avoid"
+    "screen_seconds": 1.435,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SWIa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:15:38.254481+00:00",
+  "updated_at": "2026-12-17T15:16:40.161716+00:00",
   "totals": {
-    "screened": 10251,
+    "screened": 10252,
     "signals": {
-      "buy": 2740,
+      "buy": 2741,
       "avoid": 2244,
       "hold": 2093,
       "insufficient_data": 3124,
       "strong_buy": 50
     },
-    "signals_n": 10251,
-    "screen_seconds_sum": 137888.65900000065,
-    "screen_seconds_n": 10251,
+    "signals_n": 10252,
+    "screen_seconds_sum": 137890.09400000065,
+    "screen_seconds_n": 10252,
     "outcomes": {
-      "miss": 6403,
+      "miss": 6404,
       "saved": 3848
     }
   },
