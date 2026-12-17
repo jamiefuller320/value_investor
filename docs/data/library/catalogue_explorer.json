@@ -10006,35 +10006,10 @@
     "SCMNS_EQ",
     "SENSS_EQ",
     "SFSNS_EQ",
-    "SFZNS_EQ"
+    "SFZNS_EQ",
+    "SGKNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HUBNs_EQ",
-      "venue": "SW",
-      "yahoo": "HUBN.SW",
-      "isin": "CH0030380734",
-      "name": "HUBN",
-      "seconds": 3.413,
-      "outcome": "miss",
-      "at": "2026-12-17T03:04:07.206652+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.156
-      },
-      "quoted_yahoo": "HUBN.SW",
-      "screen_yahoo": "HUBN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.156,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "IDIAs_EQ",
       "venue": "SW",
@@ -11048,6 +11023,32 @@
       "home_resolved": false,
       "screen_seconds": 0.91,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SGKNs_EQ",
+      "venue": "SW",
+      "yahoo": "SGKN.SW",
+      "isin": "CH0011484067",
+      "name": "SGKN",
+      "seconds": 48.239,
+      "outcome": "miss",
+      "at": "2026-12-17T03:37:22.224078+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.977
+      },
+      "quoted_yahoo": "SGKN.SW",
+      "screen_yahoo": "SGKN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.977,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132660,50 +132661,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:35:20.899188+00:00",
       "screen_yahoo": "SFSN.SW"
+    },
+    {
+      "t212_ticker": "SGKNs_EQ",
+      "yahoo": "SGKN.SW",
+      "name": "SGKN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:37:22.224078+00:00",
+      "screen_yahoo": "SGKN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "SFZNs_EQ",
+    "t212_ticker": "SGKNs_EQ",
     "venue": "SW",
-    "yahoo": "SFZN.SW",
-    "isin": "CH1429326825",
-    "name": "SFZN",
-    "seconds": 47.013,
+    "yahoo": "SGKN.SW",
+    "isin": "CH0011484067",
+    "name": "SGKN",
+    "seconds": 48.239,
     "outcome": "miss",
-    "at": "2026-12-17T03:36:20.624863+00:00",
+    "at": "2026-12-17T03:37:22.224078+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.91
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.977
     },
-    "quoted_yahoo": "SFZN.SW",
-    "screen_yahoo": "SFZN.SW",
+    "quoted_yahoo": "SGKN.SW",
+    "screen_yahoo": "SGKN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.91,
-    "signal": "hold"
+    "screen_seconds": 0.977,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SGKNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:36:20.624863+00:00",
+  "updated_at": "2026-12-17T03:37:22.224078+00:00",
   "totals": {
-    "screened": 10005,
+    "screened": 10006,
     "signals": {
-      "buy": 2654,
+      "buy": 2655,
       "avoid": 2201,
       "hold": 2004,
       "insufficient_data": 3100,
       "strong_buy": 46
     },
-    "signals_n": 10005,
-    "screen_seconds_sum": 137630.44300000058,
-    "screen_seconds_n": 10005,
+    "signals_n": 10006,
+    "screen_seconds_sum": 137631.4200000006,
+    "screen_seconds_n": 10006,
     "outcomes": {
-      "miss": 6172,
+      "miss": 6173,
       "saved": 3833
     }
   },
