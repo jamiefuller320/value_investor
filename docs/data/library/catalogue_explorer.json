@@ -10201,35 +10201,10 @@
     "ALQA_EQ",
     "AMGA_EQ",
     "ARCADA_EQ",
-    "AVTXA_EQ"
+    "AVTXA_EQ",
+    "BAMNBA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ORAT_AT_EQ",
-      "venue": "AT",
-      "yahoo": "ORAT.VI",
-      "isin": "US6866881021",
-      "name": "ORAT",
-      "seconds": 49.265,
-      "outcome": "miss",
-      "at": "2026-12-17T10:19:12.004961+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.677
-      },
-      "quoted_yahoo": "ORAT.VI",
-      "screen_yahoo": "ORAT.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.677,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PAL_AT_EQ",
       "venue": "AT",
@@ -11243,6 +11218,32 @@
       "home_resolved": false,
       "screen_seconds": 0.522,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "BAMNBa_EQ",
+      "venue": "AS",
+      "yahoo": "BAMNB.AS",
+      "isin": "NL0000337319",
+      "name": "BAMNB",
+      "seconds": 38.377,
+      "outcome": "miss",
+      "at": "2026-12-17T10:48:31.317449+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.555
+      },
+      "quoted_yahoo": "BAMNB.AS",
+      "screen_yahoo": "BAMNB.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.555,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133584,50 +133585,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:46:57.709843+00:00",
       "screen_yahoo": "ARCAD.AS"
+    },
+    {
+      "t212_ticker": "BAMNBa_EQ",
+      "yahoo": "BAMNB.AS",
+      "name": "BAMNB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:48:31.317449+00:00",
+      "screen_yahoo": "BAMNB.AS"
     }
   ],
   "last": {
-    "t212_ticker": "AVTXa_EQ",
+    "t212_ticker": "BAMNBa_EQ",
     "venue": "AS",
-    "yahoo": "AVTX.AS",
-    "isin": "NL0015002IE0",
-    "name": "AVTX",
-    "seconds": 26.214,
+    "yahoo": "BAMNB.AS",
+    "isin": "NL0000337319",
+    "name": "BAMNB",
+    "seconds": 38.377,
     "outcome": "miss",
-    "at": "2026-12-17T10:47:42.138958+00:00",
+    "at": "2026-12-17T10:48:31.317449+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.522
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.555
     },
-    "quoted_yahoo": "AVTX.AS",
-    "screen_yahoo": "AVTX.AS",
+    "quoted_yahoo": "BAMNB.AS",
+    "screen_yahoo": "BAMNB.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.522,
-    "signal": "avoid"
+    "screen_seconds": 0.555,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BAMNBa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:47:42.138958+00:00",
+  "updated_at": "2026-12-17T10:48:31.317449+00:00",
   "totals": {
-    "screened": 10200,
+    "screened": 10201,
     "signals": {
-      "buy": 2722,
+      "buy": 2723,
       "avoid": 2233,
       "hold": 2076,
       "insufficient_data": 3120,
       "strong_buy": 49
     },
-    "signals_n": 10200,
-    "screen_seconds_sum": 137831.26700000063,
-    "screen_seconds_n": 10200,
+    "signals_n": 10201,
+    "screen_seconds_sum": 137831.82200000063,
+    "screen_seconds_n": 10201,
     "outcomes": {
-      "miss": 6358,
+      "miss": 6359,
       "saved": 3842
     }
   },
