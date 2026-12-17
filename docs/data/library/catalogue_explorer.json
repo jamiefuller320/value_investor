@@ -10164,35 +10164,10 @@
     "OBS_AT_EQ",
     "ORAT_AT_EQ",
     "PAL_AT_EQ",
-    "PMAG_AT_EQ"
+    "PMAG_AT_EQ",
+    "PYT_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BAER_AT_EQ",
-      "venue": "AT",
-      "yahoo": "BAER.VI",
-      "isin": "CH0102484968",
-      "name": "BAER",
-      "seconds": 38.785,
-      "outcome": "miss",
-      "at": "2026-12-17T09:46:33.177311+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 0.473
-      },
-      "quoted_yahoo": "BAER.VI",
-      "screen_yahoo": "BAER.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.473,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BAL_AT_EQ",
       "venue": "AT",
@@ -11206,6 +11181,32 @@
       "home_resolved": false,
       "screen_seconds": 0.599,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "PYT_AT_EQ",
+      "venue": "AT",
+      "yahoo": "PYT.VI",
+      "isin": "AT0000A00XX9",
+      "name": "PYT",
+      "seconds": 27.058,
+      "outcome": "miss",
+      "at": "2026-12-17T10:21:51.972982+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.756
+      },
+      "quoted_yahoo": "PYT.VI",
+      "screen_yahoo": "PYT.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.756,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133421,50 +133422,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:20:21.003254+00:00",
       "screen_yahoo": "PAL.VI"
+    },
+    {
+      "t212_ticker": "PYT_AT_EQ",
+      "yahoo": "PYT.VI",
+      "name": "PYT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:21:51.972982+00:00",
+      "screen_yahoo": "PYT.VI"
     }
   ],
   "last": {
-    "t212_ticker": "PMAG_AT_EQ",
+    "t212_ticker": "PYT_AT_EQ",
     "venue": "AT",
-    "yahoo": "BMAG.VI",
-    "isin": "AT0000KTMI02",
-    "name": "BMAG",
-    "seconds": 35.959,
+    "yahoo": "PYT.VI",
+    "isin": "AT0000A00XX9",
+    "name": "PYT",
+    "seconds": 27.058,
     "outcome": "miss",
-    "at": "2026-12-17T10:21:14.068609+00:00",
+    "at": "2026-12-17T10:21:51.972982+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.599
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.756
     },
-    "quoted_yahoo": "BMAG.VI",
-    "screen_yahoo": "BMAG.VI",
+    "quoted_yahoo": "PYT.VI",
+    "screen_yahoo": "PYT.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.599,
-    "signal": "avoid"
+    "screen_seconds": 0.756,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PYT_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:21:14.068609+00:00",
+  "updated_at": "2026-12-17T10:21:51.972982+00:00",
   "totals": {
-    "screened": 10163,
+    "screened": 10164,
     "signals": {
-      "buy": 2708,
+      "buy": 2709,
       "avoid": 2225,
       "hold": 2064,
       "insufficient_data": 3117,
       "strong_buy": 49
     },
-    "signals_n": 10163,
-    "screen_seconds_sum": 137799.05800000063,
-    "screen_seconds_n": 10163,
+    "signals_n": 10164,
+    "screen_seconds_sum": 137799.81400000062,
+    "screen_seconds_n": 10164,
     "outcomes": {
-      "miss": 6322,
+      "miss": 6323,
       "saved": 3841
     }
   },
