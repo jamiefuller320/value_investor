@@ -9958,35 +9958,10 @@
     "EMMNS_EQ",
     "EMSNS_EQ",
     "ENRSS_EQ",
-    "EVES_EQ"
+    "EVES_EQ",
+    "FHZNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ACLNs_EQ",
-      "venue": "SW",
-      "yahoo": "ACLN.SW",
-      "isin": "CH1169360919",
-      "name": "ACLN",
-      "seconds": 54.739,
-      "outcome": "miss",
-      "at": "2026-12-17T02:31:32.906969+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.059
-      },
-      "quoted_yahoo": "ACLN.SW",
-      "screen_yahoo": "ACLN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.059,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ADENs_EQ",
       "venue": "SW",
@@ -11000,6 +10975,32 @@
       "home_resolved": false,
       "screen_seconds": 0.89,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "FHZNs_EQ",
+      "venue": "SW",
+      "yahoo": "FHZN.SW",
+      "isin": "CH0319416936",
+      "name": "FHZN",
+      "seconds": 12.47,
+      "outcome": "miss",
+      "at": "2026-12-17T02:57:22.198411+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.111
+      },
+      "quoted_yahoo": "FHZN.SW",
+      "screen_yahoo": "FHZN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.111,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132477,50 +132478,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:54:29.626487+00:00",
       "screen_yahoo": "EMSN.SW"
+    },
+    {
+      "t212_ticker": "FHZNs_EQ",
+      "yahoo": "FHZN.SW",
+      "name": "FHZN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:57:22.198411+00:00",
+      "screen_yahoo": "FHZN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "EVEs_EQ",
+    "t212_ticker": "FHZNs_EQ",
     "venue": "SW",
-    "yahoo": "SPORT.SW",
-    "isin": "CH1262055788",
-    "name": "SPORT",
-    "seconds": 70.034,
+    "yahoo": "FHZN.SW",
+    "isin": "CH0319416936",
+    "name": "FHZN",
+    "seconds": 12.47,
     "outcome": "miss",
-    "at": "2026-12-17T02:56:56.156790+00:00",
+    "at": "2026-12-17T02:57:22.198411+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.2,
-      "seconds": 0.89
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.111
     },
-    "quoted_yahoo": "SPORT.SW",
-    "screen_yahoo": "SPORT.SW",
+    "quoted_yahoo": "FHZN.SW",
+    "screen_yahoo": "FHZN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.89,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.111,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FHZNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:56:56.156790+00:00",
+  "updated_at": "2026-12-17T02:57:22.198411+00:00",
   "totals": {
-    "screened": 9957,
+    "screened": 9958,
     "signals": {
-      "buy": 2639,
+      "buy": 2640,
       "avoid": 2198,
       "hold": 1977,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9957,
-    "screen_seconds_sum": 137567.01100000067,
-    "screen_seconds_n": 9957,
+    "signals_n": 9958,
+    "screen_seconds_sum": 137568.12200000067,
+    "screen_seconds_n": 9958,
     "outcomes": {
-      "miss": 6124,
+      "miss": 6125,
       "saved": 3833
     }
   },
