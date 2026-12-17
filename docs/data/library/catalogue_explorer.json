@@ -10034,35 +10034,10 @@
     "VLRTS_EQ",
     "VONNS_EQ",
     "VZNS_EQ",
-    "WARNS_EQ"
+    "WARNS_EQ",
+    "ZEHNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PPGNs_EQ",
-      "venue": "SW",
-      "yahoo": "PPGN.SW",
-      "isin": "CH1110760852",
-      "name": "PPGN",
-      "seconds": 24.891,
-      "outcome": "miss",
-      "at": "2026-12-17T03:27:39.450345+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.759
-      },
-      "quoted_yahoo": "PPGN.SW",
-      "screen_yahoo": "PPGN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.759,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "PSPNs_EQ",
       "venue": "SW",
@@ -11076,6 +11051,32 @@
       "home_resolved": false,
       "screen_seconds": 1.232,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "ZEHNs_EQ",
+      "venue": "SW",
+      "yahoo": "ZEHN.SW",
+      "isin": "CH0276534614",
+      "name": "ZEHN",
+      "seconds": 54.808,
+      "outcome": "miss",
+      "at": "2026-12-17T03:57:04.868102+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.264
+      },
+      "quoted_yahoo": "ZEHN.SW",
+      "screen_yahoo": "ZEHN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.264,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132832,50 +132833,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:55:19.616799+00:00",
       "screen_yahoo": "VZN.SW"
+    },
+    {
+      "t212_ticker": "ZEHNs_EQ",
+      "yahoo": "ZEHN.SW",
+      "name": "ZEHN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:57:04.868102+00:00",
+      "screen_yahoo": "ZEHN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "WARNs_EQ",
+    "t212_ticker": "ZEHNs_EQ",
     "venue": "SW",
-    "yahoo": "WARN.SW",
-    "isin": "CH0002619481",
-    "name": "WARN",
-    "seconds": 26.676,
+    "yahoo": "ZEHN.SW",
+    "isin": "CH0276534614",
+    "name": "ZEHN",
+    "seconds": 54.808,
     "outcome": "miss",
-    "at": "2026-12-17T03:56:00.905005+00:00",
+    "at": "2026-12-17T03:57:04.868102+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.232
+      "seconds": 1.264
     },
-    "quoted_yahoo": "WARN.SW",
-    "screen_yahoo": "WARN.SW",
+    "quoted_yahoo": "ZEHN.SW",
+    "screen_yahoo": "ZEHN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.232,
-    "signal": "hold"
+    "screen_seconds": 1.264,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ZEHNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:56:00.905005+00:00",
+  "updated_at": "2026-12-17T03:57:04.868102+00:00",
   "totals": {
-    "screened": 10033,
+    "screened": 10034,
     "signals": {
-      "buy": 2670,
+      "buy": 2671,
       "avoid": 2205,
       "hold": 2011,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10033,
-    "screen_seconds_sum": 137662.95900000064,
-    "screen_seconds_n": 10033,
+    "signals_n": 10034,
+    "screen_seconds_sum": 137664.22300000064,
+    "screen_seconds_n": 10034,
     "outcomes": {
-      "miss": 6200,
+      "miss": 6201,
       "saved": 3833
     }
   },
