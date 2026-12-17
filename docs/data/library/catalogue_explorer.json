@@ -9891,35 +9891,10 @@
     "RENE_EQ",
     "RIOE_EQ",
     "RLIAE_EQ",
-    "SAIE_EQ"
+    "SAIE_EQ",
+    "SNG2E_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "INCe_EQ",
-      "venue": "MC",
-      "yahoo": "INC.MC",
-      "isin": "ES0105083002",
-      "name": "INC",
-      "seconds": 28.734,
-      "outcome": "miss",
-      "at": "2026-12-17T00:19:38.343172+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.818
-      },
-      "quoted_yahoo": "INC.MC",
-      "screen_yahoo": "INC.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.818,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ISURe_EQ",
       "venue": "MC",
@@ -10933,6 +10908,32 @@
       "home_resolved": false,
       "screen_seconds": 0.985,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "SNG2e_EQ",
+      "venue": "MC",
+      "yahoo": "SNG.MC",
+      "isin": "ES0105611000",
+      "name": "SNG",
+      "seconds": 46.733,
+      "outcome": "miss",
+      "at": "2026-12-17T02:14:50.704592+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.942
+      },
+      "quoted_yahoo": "SNG.MC",
+      "screen_yahoo": "SNG.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.942,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132185,50 +132186,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:13:07.096056+00:00",
       "screen_yahoo": "RLIA.MC"
+    },
+    {
+      "t212_ticker": "SNG2e_EQ",
+      "yahoo": "SNG.MC",
+      "name": "SNG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:14:50.704592+00:00",
+      "screen_yahoo": "SNG.MC"
     }
   ],
   "last": {
-    "t212_ticker": "SAIe_EQ",
+    "t212_ticker": "SNG2e_EQ",
     "venue": "MC",
-    "yahoo": "SAI.MC",
-    "isin": "ES0105650008",
-    "name": "SAI",
-    "seconds": 32.213,
+    "yahoo": "SNG.MC",
+    "isin": "ES0105611000",
+    "name": "SNG",
+    "seconds": 46.733,
     "outcome": "miss",
-    "at": "2026-12-17T02:13:53.512842+00:00",
+    "at": "2026-12-17T02:14:50.704592+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.985
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.942
     },
-    "quoted_yahoo": "SAI.MC",
-    "screen_yahoo": "SAI.MC",
+    "quoted_yahoo": "SNG.MC",
+    "screen_yahoo": "SNG.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.985,
-    "signal": "avoid"
+    "screen_seconds": 0.942,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SNG2e_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:13:53.512842+00:00",
+  "updated_at": "2026-12-17T02:14:50.704592+00:00",
   "totals": {
-    "screened": 9890,
+    "screened": 9891,
     "signals": {
-      "buy": 2615,
+      "buy": 2616,
       "avoid": 2192,
       "hold": 1952,
       "insufficient_data": 3086,
       "strong_buy": 45
     },
-    "signals_n": 9890,
-    "screen_seconds_sum": 137459.3100000007,
-    "screen_seconds_n": 9890,
+    "signals_n": 9891,
+    "screen_seconds_sum": 137460.2520000007,
+    "screen_seconds_n": 9891,
     "outcomes": {
-      "miss": 6057,
+      "miss": 6058,
       "saved": 3833
     }
   },
