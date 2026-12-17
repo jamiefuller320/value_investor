@@ -9853,35 +9853,10 @@
     "IFFE_EQ",
     "IMCE_EQ",
     "INCE_EQ",
-    "ISURE_EQ"
+    "ISURE_EQ",
+    "IZERE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CDRe_EQ",
-      "venue": "MC",
-      "yahoo": "CDR.MC",
-      "isin": "ES0119256032",
-      "name": "CDR",
-      "seconds": 22.189,
-      "outcome": "miss",
-      "at": "2026-12-16T23:40:16.295863+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 5.186
-      },
-      "quoted_yahoo": "CDR.MC",
-      "screen_yahoo": "CDR.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 5.186,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "CIEe_EQ",
       "venue": "MC",
@@ -10895,6 +10870,32 @@
       "home_resolved": false,
       "screen_seconds": 1.04,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "IZERe_EQ",
+      "venue": "MC",
+      "yahoo": "IZER.MC",
+      "isin": "ES0105449005",
+      "name": "IZER",
+      "seconds": 50.674,
+      "outcome": "miss",
+      "at": "2026-12-17T00:21:44.374871+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.932
+      },
+      "quoted_yahoo": "IZER.MC",
+      "screen_yahoo": "IZER.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.932,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131521,50 +131522,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:18:55.533321+00:00",
       "screen_yahoo": "IMC.MC"
+    },
+    {
+      "t212_ticker": "IZERe_EQ",
+      "yahoo": "IZER.MC",
+      "name": "IZER",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:21:44.374871+00:00",
+      "screen_yahoo": "IZER.MC"
     }
   ],
   "last": {
-    "t212_ticker": "ISURe_EQ",
+    "t212_ticker": "IZERe_EQ",
     "venue": "MC",
-    "yahoo": "ISUR.MC",
-    "isin": "ES0154653911",
-    "name": "ISUR",
-    "seconds": 45.55,
+    "yahoo": "IZER.MC",
+    "isin": "ES0105449005",
+    "name": "IZER",
+    "seconds": 50.674,
     "outcome": "miss",
-    "at": "2026-12-17T00:20:33.903272+00:00",
+    "at": "2026-12-17T00:21:44.374871+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.04
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.932
     },
-    "quoted_yahoo": "ISUR.MC",
-    "screen_yahoo": "ISUR.MC",
+    "quoted_yahoo": "IZER.MC",
+    "screen_yahoo": "IZER.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.04,
-    "signal": "hold"
+    "screen_seconds": 0.932,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "IZERe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:21:31.936357+00:00",
+  "updated_at": "2026-12-17T00:21:44.374871+00:00",
   "totals": {
-    "screened": 9852,
+    "screened": 9853,
     "signals": {
-      "buy": 2602,
+      "buy": 2603,
       "avoid": 2186,
       "hold": 1942,
       "insufficient_data": 3078,
       "strong_buy": 44
     },
-    "signals_n": 9852,
-    "screen_seconds_sum": 137388.25100000066,
-    "screen_seconds_n": 9852,
+    "signals_n": 9853,
+    "screen_seconds_sum": 137389.18300000066,
+    "screen_seconds_n": 9853,
     "outcomes": {
-      "miss": 6019,
+      "miss": 6020,
       "saved": 3833
     }
   },
