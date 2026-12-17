@@ -10282,35 +10282,10 @@
     "TEXF_BB_EQ",
     "TINC_BB_EQ",
     "VAN_BB_EQ",
-    "VASTB_BB_EQ"
+    "VASTB_BB_EQ",
+    "VIO_BB_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "OCIa_EQ",
-      "venue": "AS",
-      "yahoo": "OCI.AS",
-      "isin": "NL0010558797",
-      "name": "OCI",
-      "seconds": 29.982,
-      "outcome": "saved",
-      "at": "2026-12-17T15:07:55.214969+00:00",
-      "rows": 2,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 1.248
-      },
-      "quoted_yahoo": "OCI.AS",
-      "screen_yahoo": "OCI.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.248,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ODYSYa_EQ",
       "venue": "AS",
@@ -11324,6 +11299,32 @@
       "home_resolved": false,
       "screen_seconds": 1.183,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VIO_BB_EQ",
+      "venue": "BB",
+      "yahoo": "VIO.BR",
+      "isin": "BE0974271034",
+      "name": "VIO",
+      "seconds": 62.29,
+      "outcome": "miss",
+      "at": "2026-12-17T15:47:23.156210+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "strong_buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.417
+      },
+      "quoted_yahoo": "VIO.BR",
+      "screen_yahoo": "VIO.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.417,
+      "signal": "strong_buy"
     }
   ],
   "handoffs": [
@@ -135395,50 +135396,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:44:57.995765+00:00",
       "screen_yahoo": "VAN.BR"
+    },
+    {
+      "t212_ticker": "VIO_BB_EQ",
+      "yahoo": "VIO.BR",
+      "name": "VIO",
+      "signal": "strong_buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:47:23.156210+00:00",
+      "screen_yahoo": "VIO.BR"
     }
   ],
   "last": {
-    "t212_ticker": "VASTB_BB_EQ",
+    "t212_ticker": "VIO_BB_EQ",
     "venue": "BB",
-    "yahoo": "VASTB.BR",
-    "isin": "BE0003754687",
-    "name": "VASTB",
-    "seconds": 51.906,
+    "yahoo": "VIO.BR",
+    "isin": "BE0974271034",
+    "name": "VIO",
+    "seconds": 62.29,
     "outcome": "miss",
-    "at": "2026-12-17T15:46:05.860165+00:00",
+    "at": "2026-12-17T15:47:23.156210+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.183
+      "signal": "strong_buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.417
     },
-    "quoted_yahoo": "VASTB.BR",
-    "screen_yahoo": "VASTB.BR",
+    "quoted_yahoo": "VIO.BR",
+    "screen_yahoo": "VIO.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.183,
-    "signal": "hold"
+    "screen_seconds": 1.417,
+    "signal": "strong_buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "strong_buy",
+      "t212_ticker": "VIO_BB_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:46:05.860165+00:00",
+  "updated_at": "2026-12-17T15:47:23.156210+00:00",
   "totals": {
-    "screened": 10281,
+    "screened": 10282,
     "signals": {
       "buy": 2752,
       "avoid": 2246,
       "hold": 2105,
       "insufficient_data": 3127,
-      "strong_buy": 51
+      "strong_buy": 52
     },
-    "signals_n": 10281,
-    "screen_seconds_sum": 137936.1630000007,
-    "screen_seconds_n": 10281,
+    "signals_n": 10282,
+    "screen_seconds_sum": 137937.5800000007,
+    "screen_seconds_n": 10282,
     "outcomes": {
-      "miss": 6432,
+      "miss": 6433,
       "saved": 3849
     }
   },
