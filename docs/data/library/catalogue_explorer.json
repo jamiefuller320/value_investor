@@ -10072,35 +10072,10 @@
     "GLOG_BE_EQ",
     "HOMI_BE_EQ",
     "HYL_BE_EQ",
-    "IBAB_BE_EQ"
+    "IBAB_BE_EQ",
+    "IEP_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "VZNs_EQ",
-      "venue": "SW",
-      "yahoo": "VZN.SW",
-      "isin": "CH0528751586",
-      "name": "VZN",
-      "seconds": 47.562,
-      "outcome": "miss",
-      "at": "2026-12-17T03:55:19.616799+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.334
-      },
-      "quoted_yahoo": "VZN.SW",
-      "screen_yahoo": "VZN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.334,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "WARNs_EQ",
       "venue": "SW",
@@ -11114,6 +11089,32 @@
       "home_resolved": false,
       "screen_seconds": 0.51,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "IEP_BE_EQ",
+      "venue": "BE",
+      "yahoo": "IEP.BR",
+      "isin": "BE0003748622",
+      "name": "IEP",
+      "seconds": 77.902,
+      "outcome": "saved",
+      "at": "2026-12-17T09:05:27.431333+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.588
+      },
+      "quoted_yahoo": "IEP.BR",
+      "screen_yahoo": "IEP.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.588,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133083,51 +133084,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:02:17.088309+00:00",
       "screen_yahoo": "HYSG.BR"
+    },
+    {
+      "t212_ticker": "IEP_BE_EQ",
+      "yahoo": "IEP.BR",
+      "name": "IEP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:05:27.431333+00:00",
+      "screen_yahoo": "IEP.BR"
     }
   ],
   "last": {
-    "t212_ticker": "IBAB_BE_EQ",
+    "t212_ticker": "IEP_BE_EQ",
     "venue": "BE",
-    "yahoo": "IBAB.BR",
-    "isin": "BE0003766806",
-    "name": "IBAB",
-    "seconds": 20.104,
-    "outcome": "miss",
-    "at": "2026-12-17T09:03:49.446111+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "IEP.BR",
+    "isin": "BE0003748622",
+    "name": "IEP",
+    "seconds": 77.902,
+    "outcome": "saved",
+    "at": "2026-12-17T09:05:27.431333+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/549300FLGHUKNZMHZN17/2025-12-31/ESEF/BE/0/549300FLGHUKNZMHZN17-2025-12-31-1-nl/reports/549300FLGHUKNZMHZN17-2025-12-31-1-nl.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/549300FLGHUKNZMHZN17/2024-12-31/ESEF/BE/0/549300FLGHUKNZMHZN17-2024-12-31-0-nl/reports/549300FLGHUKNZMHZN17-2024-12-31-0-nl.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.51
+      "seconds": 0.588
     },
-    "quoted_yahoo": "IBAB.BR",
-    "screen_yahoo": "IBAB.BR",
+    "quoted_yahoo": "IEP.BR",
+    "screen_yahoo": "IEP.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.51,
-    "signal": "hold"
+    "screen_seconds": 0.588,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "IEP_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:05:12.013114+00:00",
+  "updated_at": "2026-12-17T09:05:27.431333+00:00",
   "totals": {
-    "screened": 10071,
+    "screened": 10072,
     "signals": {
-      "buy": 2684,
+      "buy": 2685,
       "avoid": 2212,
       "hold": 2026,
       "insufficient_data": 3102,
       "strong_buy": 47
     },
-    "signals_n": 10071,
-    "screen_seconds_sum": 137706.10600000064,
-    "screen_seconds_n": 10071,
+    "signals_n": 10072,
+    "screen_seconds_sum": 137706.69400000063,
+    "screen_seconds_n": 10072,
     "outcomes": {
       "miss": 6236,
-      "saved": 3835
+      "saved": 3836
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
