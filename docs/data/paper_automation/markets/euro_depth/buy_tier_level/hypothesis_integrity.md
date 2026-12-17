@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
+Track: `buy_tier_level` · updated 2026-12-17T08:48:38.230012+00:00
 
 ## Portfolio loser feedback
 
@@ -26,10 +26,13 @@ Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
 - cheapness family still passes
 - data_quality 1.00
 
-### UMI.BR — weakening / watch_review (-16.6%)
-- research verdict caution
+### UMI.BR — intact / watch_review (-16.6%)
+- deep drawdown (-16.6%) — re-check facts; thesis still intact
+- price drawdown alone does not invalidate value thesis
 - still strong_buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
 
 ### MELE.BR — weakening / watch_review (-13.2%)
 - research verdict caution
@@ -57,13 +60,10 @@ Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
 - data_quality 1.00
 - conviction 63%
 
-### OMV.VI — intact / hold_tolerate (-6.0%)
-- price drawdown alone does not invalidate value thesis
+### OMV.VI — weakening / watch_review (-6.0%)
+- research verdict caution
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 60%
 
 ### EVN.VI — intact / hold_tolerate (-5.1%)
 - price drawdown alone does not invalidate value thesis
