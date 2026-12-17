@@ -10226,35 +10226,10 @@
     "FLEA_EQ",
     "FLOWA_EQ",
     "FURA_EQ",
-    "GIGAA_EQ"
+    "GIGAA_EQ",
+    "GLPGA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "WPB_AT_EQ",
-      "venue": "AT",
-      "yahoo": "WPB.VI",
-      "isin": "AT0000741301",
-      "name": "WPB",
-      "seconds": 38.46,
-      "outcome": "miss",
-      "at": "2026-12-17T10:35:49.780047+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.65,
-        "seconds": 0.574
-      },
-      "quoted_yahoo": "WPB.VI",
-      "screen_yahoo": "WPB.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.574,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "WXF_AT_EQ",
       "venue": "AT",
@@ -11268,6 +11243,32 @@
       "home_resolved": false,
       "screen_seconds": 3.74,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "GLPGa_EQ",
+      "venue": "AS",
+      "yahoo": "LKFT.AS",
+      "isin": "BE0003818359",
+      "name": "LKFT",
+      "seconds": 29.156,
+      "outcome": "miss",
+      "at": "2026-12-17T11:12:59.949998+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.517
+      },
+      "quoted_yahoo": "LKFT.AS",
+      "screen_yahoo": "LKFT.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.517,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133672,50 +133673,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T11:10:02.281516+00:00",
       "screen_yahoo": "BNJ.AS"
+    },
+    {
+      "t212_ticker": "GLPGa_EQ",
+      "yahoo": "LKFT.AS",
+      "name": "LKFT",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T11:12:59.949998+00:00",
+      "screen_yahoo": "LKFT.AS"
     }
   ],
   "last": {
-    "t212_ticker": "GIGAa_EQ",
+    "t212_ticker": "GLPGa_EQ",
     "venue": "AS",
-    "yahoo": "GIGA.AS",
-    "isin": "ES0105093001",
-    "name": "GIGA",
-    "seconds": 34.268,
+    "yahoo": "LKFT.AS",
+    "isin": "BE0003818359",
+    "name": "LKFT",
+    "seconds": 29.156,
     "outcome": "miss",
-    "at": "2026-12-17T11:12:18.890321+00:00",
+    "at": "2026-12-17T11:12:59.949998+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.74
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.517
     },
-    "quoted_yahoo": "GIGA.AS",
-    "screen_yahoo": "GIGA.AS",
+    "quoted_yahoo": "LKFT.AS",
+    "screen_yahoo": "LKFT.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.74,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.517,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GLPGa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T11:12:18.890321+00:00",
+  "updated_at": "2026-12-17T11:12:59.949998+00:00",
   "totals": {
-    "screened": 10225,
+    "screened": 10226,
     "signals": {
-      "buy": 2729,
+      "buy": 2730,
       "avoid": 2238,
       "hold": 2086,
       "insufficient_data": 3123,
       "strong_buy": 49
     },
-    "signals_n": 10225,
-    "screen_seconds_sum": 137859.13000000064,
-    "screen_seconds_n": 10225,
+    "signals_n": 10226,
+    "screen_seconds_sum": 137859.64700000064,
+    "screen_seconds_n": 10226,
     "outcomes": {
-      "miss": 6381,
+      "miss": 6382,
       "saved": 3844
     }
   },
