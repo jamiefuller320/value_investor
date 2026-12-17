@@ -9860,35 +9860,10 @@
     "LGTE_EQ",
     "LLNE_EQ",
     "LLYCE_EQ",
-    "MAKSE_EQ"
+    "MAKSE_EQ",
+    "MCME_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "COXe_EQ",
-      "venue": "MC",
-      "yahoo": "COXE.MC",
-      "isin": "MX01CO0U0028",
-      "name": "COXE",
-      "seconds": 32.401,
-      "outcome": "miss",
-      "at": "2026-12-16T23:47:03.308338+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.95,
-        "seconds": 1.266
-      },
-      "quoted_yahoo": "COXE.MC",
-      "screen_yahoo": "COXE.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.266,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "DIGISe_EQ",
       "venue": "MC",
@@ -10902,6 +10877,32 @@
       "home_resolved": false,
       "screen_seconds": 4.502,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MCMe_EQ",
+      "venue": "MC",
+      "yahoo": "MCM.MC",
+      "isin": "ES0164180012",
+      "name": "MCM",
+      "seconds": 20.793,
+      "outcome": "miss",
+      "at": "2026-12-17T00:27:24.122178+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.976
+      },
+      "quoted_yahoo": "MCM.MC",
+      "screen_yahoo": "MCM.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.976,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131546,50 +131547,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:26:14.197332+00:00",
       "screen_yahoo": "LLYC.MC"
+    },
+    {
+      "t212_ticker": "MCMe_EQ",
+      "yahoo": "MCM.MC",
+      "name": "MCM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:27:24.122178+00:00",
+      "screen_yahoo": "MCM.MC"
     }
   ],
   "last": {
-    "t212_ticker": "MAKSe_EQ",
+    "t212_ticker": "MCMe_EQ",
     "venue": "MC",
-    "yahoo": "ALMKS.MC",
-    "isin": "ES0105463006",
-    "name": "ALMKS",
-    "seconds": 13.361,
+    "yahoo": "MCM.MC",
+    "isin": "ES0164180012",
+    "name": "MCM",
+    "seconds": 20.793,
     "outcome": "miss",
-    "at": "2026-12-17T00:26:43.823247+00:00",
+    "at": "2026-12-17T00:27:24.122178+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.502
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.976
     },
-    "quoted_yahoo": "ALMKS.MC",
-    "screen_yahoo": "ALMKS.MC",
+    "quoted_yahoo": "MCM.MC",
+    "screen_yahoo": "MCM.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.502,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.976,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MCMe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:26:52.188668+00:00",
+  "updated_at": "2026-12-17T00:27:24.122178+00:00",
   "totals": {
-    "screened": 9859,
+    "screened": 9860,
     "signals": {
-      "buy": 2604,
+      "buy": 2605,
       "avoid": 2187,
       "hold": 1943,
       "insufficient_data": 3081,
       "strong_buy": 44
     },
-    "signals_n": 9859,
-    "screen_seconds_sum": 137406.32500000068,
-    "screen_seconds_n": 9859,
+    "signals_n": 9860,
+    "screen_seconds_sum": 137407.30100000068,
+    "screen_seconds_n": 9860,
     "outcomes": {
-      "miss": 6026,
+      "miss": 6027,
       "saved": 3833
     }
   },
