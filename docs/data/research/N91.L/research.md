@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 13 · Updated 2026-12-16T22:32:52.575864+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-17T02:36:35.430752+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -71,5 +71,10 @@ No material change.
 
 ### 2026-12-16T22:32:52.575864+00:00
 No new RNS, filings or news in `news_batch_20261216_223209.json` since the 14 Dec refresh.  
+H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
+No material change.
+
+### 2026-12-17T02:36:35.430752+00:00
+No new RNS, filings or news in `news_batch_20261217_023532.json` since the 16 Dec refresh.  
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
 No material change.

@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 53 · Updated 2026-12-16T21:59:41.662101+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-17T02:41:46.897627+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; 16 Dec headlines rehash the 14 Dec Expro SSPS sale only—no new filings—so pro-forma BKR earnings remain unverified.
+Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; the 17 Dec news batch is empty and there are no filings after the 14 Dec SSPS 8-K, so pro-forma BKR earnings remain unverified.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -265,3 +265,8 @@ Pro-forma post-divestiture BKR earnings and transaction close remain unverified 
 16 Dec batch adds Expro counterparty-reaction, TradingView SSPS rehash, GuruFocus pullback, and generic Yahoo options quotes—not new SEC filing bodies since the 14 Dec 8-K.  
 Strong-buy screen unchanged with Q3 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 Pro-forma post-SSPS BKR earnings and transaction close remain unverified in supplied primary filings.
+
+### 2026-12-17T02:41:46.897627+00:00
+No BKR articles in the 17 Dec news batch since the 16 Dec refresh.
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.
+No new SEC filing bodies since the 14 Dec 8-K; pro-forma post-SSPS BKR earnings and transaction close remain unverified in supplied primary filings.

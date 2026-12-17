@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-17T00:45:24.576135+00:00",
+  "compiled_at": "2026-12-17T02:51:18.654273+00:00",
   "run_at": null,
-  "task_count": 359,
+  "task_count": 360,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -14508,6 +14508,98 @@
       "merged_at": "2026-09-23T14:03:28.833948+00:00"
     },
     {
+      "id": "eng-20261217-01",
+      "area": "coverage",
+      "title": "Data pillar: raise complete names - research overlay not bound (round 1)",
+      "summary": "Data pillar improvement (completeness): research overlay not bound on 54 names (7 days ago: 51). Existing automation has not reduced it. No research verdict or no adjusted_signal. Where a memo verdict exists but the screen run has no row for the name, fix the join so the overlay is applied. Examples: aex:SHELL.AS, asx200:ALK.AX, asx200:IMD.AX, asx200:SMR.AX, atx:ANDR.VI, atx:EVN.VI, atx:VOE.VI, bel20:APAM.AS. The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+      "priority": "high",
+      "priority_score": 60.0,
+      "source": "complete_names",
+      "evidence": {
+        "target_id": "research_overlay",
+        "kind": "completeness",
+        "count": 54,
+        "count_7d_ago": 51,
+        "round": 1,
+        "examples": [
+          "aex:SHELL.AS",
+          "asx200:ALK.AX",
+          "asx200:IMD.AX",
+          "asx200:SMR.AX",
+          "atx:ANDR.VI",
+          "atx:EVN.VI",
+          "atx:VOE.VI",
+          "bel20:APAM.AS",
+          "cac40:TTE.PA",
+          "dax:BAS.DE",
+          "dax:BNR.DE",
+          "dax:DTE.DE",
+          "dax:DTG.DE",
+          "euro_stoxx50:BAS.DE",
+          "ftse_mib:FCT.MI"
+        ],
+        "by_market": {
+          "hang_seng": 9,
+          "tsx60": 9,
+          "ftse_smallcap": 6,
+          "sp500": 6,
+          "dax": 4,
+          "us_adr_asia": 4,
+          "asx200": 3,
+          "atx": 3,
+          "sti": 3,
+          "ftse_mib": 2,
+          "aex": 1,
+          "bel20": 1,
+          "cac40": 1,
+          "euro_stoxx50": 1,
+          "nasdaq100": 1
+        },
+        "ingest_schedule": {
+          "runs_7d": 293,
+          "runner_hours_7d": 356.4,
+          "lost_7d": 60,
+          "late_scheduled_starts_7d": 112,
+          "runner_hours_per_newly_complete_7d": 10.8
+        },
+        "store": "docs/data/complete_names.json",
+        "doc": "docs/PROJECT_OBJECTIVE.md#data-pillar",
+        "runbook": "docs/ops/complete-names-scoreboard.md",
+        "as_of": "2026-12-17"
+      },
+      "acceptance_criteria": [
+        "Identify the root cause for the example names and fix it within allowed_paths",
+        "Add a regression test on a constructed fixture that fails before the fix",
+        "The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+        "The report states the expected change in the target count; the scoreboard measures it 7 days after the task closes",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/library_decision_input_inventory.py",
+        "src/value_investor/decision_input_inventory.py",
+        "tests/test_library_decision_input_inventory.py",
+        "tests/test_decision_input_inventory.py",
+        "docs/ops/decision-input-inventory.md",
+        "src/value_investor/library_screen.py",
+        "src/value_investor/library_ladder.py",
+        "src/value_investor/data_library.py",
+        "tests/test_library_screen.py",
+        "tests/test_data_library.py",
+        "src/value_investor/research/overlay_refresh.py",
+        "tests/test_overlay_refresh.py",
+        "tests/test_research_overlay.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261104-04",
       "area": "ops",
       "title": "Workflow overdue: CI main nightly",
@@ -23556,7 +23648,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-16T23:35:33.237617+00:00",
+    "evaluated_at": "2026-12-17T02:51:18.167856+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -23620,7 +23712,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 0,
-    "evaluated_at": "2026-12-17T02:21:56.736127+00:00",
+    "evaluated_at": "2026-12-17T02:51:17.522450+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {

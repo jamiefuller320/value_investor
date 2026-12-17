@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 9 · Updated 2026-12-16T22:35:07.973915+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-17T02:46:11.882989+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Filings still end at Q3 10-Q; Wells Fargo PT headlines and Bernstein margin recap add no new figures, while nine-month Service results still support the screen buy signal.
+Rationale: No news since 16 Dec; filings still end at the 29 Oct Q3 10-Q. Nine-month Service strength supports the screen buy; unresolved Q4 service-margin pressure is not disproved.
 RiskTags: cyclical, competitive, leverage, pension, litigation, regulatory
 
 ## Weekly updates
@@ -52,4 +52,9 @@ Q3 Service strength versus early-December Q4 service-margin commentary is unchan
 ### 2026-12-16T22:35:07.973915+00:00
 16 Dec batch: GuruFocus headline on Wells Fargo cutting OTIS price target to $74; Form 25-NSE notice headlines (no filing body in pack); otherwise options pages and a Dec 10 sell-off recap.  
 16 Dec filing refresh unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-17T02:46:11.882989+00:00
+No company news in the 17 Dec batch since the 16 Dec structured refresh.  
+17 Dec filing refresh unchanged; latest interim remains the 29 Oct Q3 10-Q.  
 Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.

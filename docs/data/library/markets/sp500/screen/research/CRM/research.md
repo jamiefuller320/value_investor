@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 65 · Updated 2026-12-16T22:06:43.696546+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-17T02:44:50.224236+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: KeyBanc Underweight on IT-budget rivalry and lower assessed fair value weaken the Strong Buy overlay; filing FY26 FCF (~$14.4bn), screen cheapness and 3 Dec 10-Q leverage are unchanged.
+Rationale: Seeking Alpha Strong Buy commentary partly offsets KeyBanc Underweight, but soft guidance, 10-Q leverage and filing-backed FY26 FCF leave research tempering the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -320,3 +320,8 @@ No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) a
 16 Dec headlines centre on KeyBanc cutting CRM to Underweight/Sell with a $145 target, citing AI budget pressure on enterprise software in 2027; Barron’s links the call to core SaaS spend risk.  
 Yahoo flags fair value reset toward ~$249 on soft guidance and M&A worries; 15 Dec Google Cloud partnership coverage is not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-17T02:44:50.224236+00:00
+Since 16 Dec, Seeking Alpha (17 Dec) upgrades to Strong Buy citing Slack and AI at roughly 10x P/E; Meta AI-limit and options-chart headlines are not issuer disclosures.  
+KeyBanc Underweight and post-earnings soft cRPO/Q4 guidance remain the dominant narrative; no new primary filings since the 3 Dec 10-Q.  
+Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.

@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 33 · Updated 2026-12-16T22:33:41.620435+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-17T02:42:47.541092+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.54
-Rationale: Filed nine-month OCF of $122.7B supports the screen, but NY AG and board probes plus Huang testimony press deepen governance risk and still weaken the strong buy case.
+Rationale: Filed nine-month OCF of $122.7B supports the screen, but overnight press is commentary-only and prior NY AG, board and 10-Q control themes still weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -161,3 +161,8 @@ The 22:28 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K; nin
 15–16 Dec press adds a reported NY attorney-general probe on Huang affairs and Megaspeed, board scrutiny over his reinstatement, and coverage of closed testimony revelations; shares bounced on China chip-cooperation readouts after fresh multi-month lows.  
 Press cites Anthropic chip-purchase talks and Commerce Secretary Lutnick’s 17 Dec Senate session; no new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q in the pack.  
 Nine-month operating cash flow remains $122.7B on that filing; governance and regulatory overhang deepens versus the 14 Dec refresh.
+
+### 2026-12-17T02:42:47.541092+00:00
+Since 16 Dec, the batch is mostly Yahoo options pages and third-party commentary on the filed 10-Q and historical drawdowns—not new company or regulatory disclosures.  
+No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.  
+Governance and regulatory overhang from the 16 Dec refresh is unchanged; the 17 Dec Senate session outcome is unknown in this pack.

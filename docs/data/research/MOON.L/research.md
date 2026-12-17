@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 4 · Updated 2026-12-16T22:29:44.115888+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-17T02:39:22.003161+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: H1 FY27 profit and LTM FCF (£76.3m) affirm FY27 cash guidance, but softer orders, Experiences and selective spending partly weaken the screen buy on growth.
+Rationale: No new disclosure since 8 Dec H1; profit and LTM FCF still affirm FY27 cash guidance, but softer orders and Experiences partly weaken the screen buy on growth.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -28,3 +28,8 @@ Screen remains hold (11w, stable); FCF basis mismatch and weak liquidity unchang
 8 Dec RNS: H1 revenue +4.4%, adjusted EPS +23.9%, LTM FCF £76.3m; H2 revenue growth similar to H1 with Experiences below prior year; FY27 profit and cash still on track.  
 Second £32.5m buyback from 3 Nov; interim dividend 1.56p; net leverage 1.29x at 31 Oct.  
 Screen is now **buy** (2w, stable); filing and news highlight softer orders and selective UK spending.
+
+### 2026-12-17T02:39:22.003161+00:00
+No material change: the 17 Dec news batch adds no articles since the 16 Dec refresh.  
+No new RNS or trading updates since the 8 Dec H1 results already captured in the memo.  
+Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

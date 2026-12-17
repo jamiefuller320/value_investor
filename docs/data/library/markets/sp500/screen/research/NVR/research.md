@@ -1,6 +1,6 @@
 # NVR, Inc. (NVR) — Research memo
 
-_Version 3 · Updated 2026-12-16T22:34:00.063095+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-17T02:45:40.235887+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.74
-Rationale: No filings after Q3; secondary news highlights peer lag and cautious views, but unchanged disclosures leave margin and volume trends weakening the buy case.
+Rationale: No new issuer disclosures or news in this pull; on-file Q3 volume and earnings declines still weaken the quantitative buy case despite strong cash and buybacks.
 RiskTags: cyclical, regulatory, competitive, leverage
 
 ## Weekly updates
@@ -23,3 +23,7 @@ Quantitative buy screen unchanged; filing set still shows ~$1.1bn cash and ongoi
 No new SEC filings since the 4 Nov Q3 10-Q; the filing set is unchanged.  
 News since 14 Dec is secondary only—peer underperformance, cautious analyst tone, and a reported ~5% share move on 15 Dec.  
 Q3 margin, orders and earnings trends in file still dominate; screen signal buy unchanged.
+
+### 2026-12-17T02:45:40.235887+00:00
+No material change since 16 Dec: the news batch since the last verdict is empty and filings re-fetched 17 Dec add nothing after the 4 Nov Q3 10-Q.  
+Q3 margin, order and nine-month earnings trends on file still dominate; the screen **buy** signal is unchanged.

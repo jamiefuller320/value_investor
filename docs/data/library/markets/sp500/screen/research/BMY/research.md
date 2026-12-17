@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 3 · Updated 2026-12-16T22:00:08.733848+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-17T02:43:47.809007+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: Research still weakens the strong-buy screen after the milvexian miss; supplied SEC cash-flow is unchanged, while dividend support in headlines is not filing-verified in this batch.
+Rationale: Research still weakens the strong-buy screen after the milvexian miss; overnight press is valuation commentary only and supplied FY2025 SEC cash flow is unchanged.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -23,3 +23,7 @@ A third-party investor investigation notice appeared on 14 Dec after the trial n
 After 14 Dec, news still centres on the milvexian LIBREXIA Stroke primary-endpoint miss and share reaction, with no further trial details in this batch.
 16 Dec press cites an 18th straight dividend increase and renewed Eliquis exclusivity or 2027 sales-cliff debate; no new issuer SEC filings appear since 14 Dec.
 Filing-backed annual operating and free cash flow in supplied sources are unchanged.
+
+### 2026-12-17T02:43:47.809007+00:00
+Since 16 Dec, one headline asks whether BMY is fully priced after mixed pipeline news; no new issuer SEC filings appear in this pull.  
+FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn; the milvexian LIBREXIA Stroke miss still dominates the narrative without fresh trial detail.
