@@ -9969,35 +9969,10 @@
     "HELNS_EQ",
     "HUBNS_EQ",
     "IDIAS_EQ",
-    "INFRACS_EQ"
+    "INFRACS_EQ",
+    "INRNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BAERs_EQ",
-      "venue": "SW",
-      "yahoo": "BAER.SW",
-      "isin": "CH0102484968",
-      "name": "BAER",
-      "seconds": 59.49,
-      "outcome": "miss",
-      "at": "2026-12-17T02:40:11.931633+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 1.226
-      },
-      "quoted_yahoo": "BAER.SW",
-      "screen_yahoo": "BAER.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.226,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "BANBs_EQ",
       "venue": "SW",
@@ -11011,6 +10986,32 @@
       "home_resolved": false,
       "screen_seconds": 0.923,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "INRNs_EQ",
+      "venue": "SW",
+      "yahoo": "INRN.SW",
+      "isin": "CH0006372897",
+      "name": "INRN",
+      "seconds": 23.329,
+      "outcome": "miss",
+      "at": "2026-12-17T03:06:28.544283+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.993
+      },
+      "quoted_yahoo": "INRN.SW",
+      "screen_yahoo": "INRN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.993,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132524,50 +132525,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:03:03.142729+00:00",
       "screen_yahoo": "GRKP.SW"
+    },
+    {
+      "t212_ticker": "INRNs_EQ",
+      "yahoo": "INRN.SW",
+      "name": "INRN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:06:28.544283+00:00",
+      "screen_yahoo": "INRN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "INFRACs_EQ",
+    "t212_ticker": "INRNs_EQ",
     "venue": "SW",
-    "yahoo": "INFRAC.SW",
-    "isin": "CH0019867685",
-    "name": "INFRAC",
-    "seconds": 45.789,
+    "yahoo": "INRN.SW",
+    "isin": "CH0006372897",
+    "name": "INRN",
+    "seconds": 23.329,
     "outcome": "miss",
-    "at": "2026-12-17T03:05:55.870291+00:00",
+    "at": "2026-12-17T03:06:28.544283+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.923
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.993
     },
-    "quoted_yahoo": "INFRAC.SW",
-    "screen_yahoo": "INFRAC.SW",
+    "quoted_yahoo": "INRN.SW",
+    "screen_yahoo": "INRN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.923,
-    "signal": "hold"
+    "screen_seconds": 0.993,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "INRNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:05:55.870291+00:00",
+  "updated_at": "2026-12-17T03:06:28.544283+00:00",
   "totals": {
-    "screened": 9968,
+    "screened": 9969,
     "signals": {
-      "buy": 2643,
+      "buy": 2644,
       "avoid": 2199,
       "hold": 1983,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9968,
-    "screen_seconds_sum": 137578.99400000068,
-    "screen_seconds_n": 9968,
+    "signals_n": 9969,
+    "screen_seconds_sum": 137579.98700000066,
+    "screen_seconds_n": 9969,
     "outcomes": {
-      "miss": 6135,
+      "miss": 6136,
       "saved": 3833
     }
   },
