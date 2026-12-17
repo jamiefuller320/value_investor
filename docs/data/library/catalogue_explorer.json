@@ -10048,35 +10048,10 @@
     "BOTHE_BE_EQ",
     "BPOST_BE_EQ",
     "BREB_BE_EQ",
-    "BTLS_BE_EQ"
+    "BTLS_BE_EQ",
+    "CAMB_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SIGNs_EQ",
-      "venue": "SW",
-      "yahoo": "SIGN.SW",
-      "isin": "CH0435377954",
-      "name": "SIGN",
-      "seconds": 47.231,
-      "outcome": "miss",
-      "at": "2026-12-17T03:38:56.683847+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.026
-      },
-      "quoted_yahoo": "SIGN.SW",
-      "screen_yahoo": "SIGN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.026,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SMGs_EQ",
       "venue": "SW",
@@ -11090,6 +11065,32 @@
       "home_resolved": false,
       "screen_seconds": 1.173,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CAMB_BE_EQ",
+      "venue": "BE",
+      "yahoo": "CAMB.BR",
+      "isin": "BE0003825420",
+      "name": "CAMB",
+      "seconds": 57.202,
+      "outcome": "miss",
+      "at": "2026-12-17T04:08:50.065822+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.869
+      },
+      "quoted_yahoo": "CAMB.BR",
+      "screen_yahoo": "CAMB.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.869,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132873,50 +132874,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T04:02:26.786577+00:00",
       "screen_yahoo": "BEKB.BR"
+    },
+    {
+      "t212_ticker": "CAMB_BE_EQ",
+      "yahoo": "CAMB.BR",
+      "name": "CAMB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:08:50.065822+00:00",
+      "screen_yahoo": "CAMB.BR"
     }
   ],
   "last": {
-    "t212_ticker": "BTLS_BE_EQ",
+    "t212_ticker": "CAMB_BE_EQ",
     "venue": "BE",
-    "yahoo": "BTLS.BR",
-    "isin": "BE0974386188",
-    "name": "BTLS",
-    "seconds": 42.076,
+    "yahoo": "CAMB.BR",
+    "isin": "BE0003825420",
+    "name": "CAMB",
+    "seconds": 57.202,
     "outcome": "miss",
-    "at": "2026-12-17T04:07:39.093906+00:00",
+    "at": "2026-12-17T04:08:50.065822+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.173
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.869
     },
-    "quoted_yahoo": "BTLS.BR",
-    "screen_yahoo": "BTLS.BR",
+    "quoted_yahoo": "CAMB.BR",
+    "screen_yahoo": "CAMB.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.173,
-    "signal": "avoid"
+    "screen_seconds": 0.869,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CAMB_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:07:39.093906+00:00",
+  "updated_at": "2026-12-17T04:08:50.065822+00:00",
   "totals": {
-    "screened": 10047,
+    "screened": 10048,
     "signals": {
-      "buy": 2673,
+      "buy": 2674,
       "avoid": 2210,
       "hold": 2017,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10047,
-    "screen_seconds_sum": 137679.51700000066,
-    "screen_seconds_n": 10047,
+    "signals_n": 10048,
+    "screen_seconds_sum": 137680.38600000067,
+    "screen_seconds_n": 10048,
     "outcomes": {
-      "miss": 6213,
+      "miss": 6214,
       "saved": 3834
     }
   },
