@@ -9988,35 +9988,10 @@
     "MEDS_EQ",
     "METNS_EQ",
     "MIKNS_EQ",
-    "MOZNS_EQ"
+    "MOZNS_EQ",
+    "NEAGS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "COTNs_EQ",
-      "venue": "SW",
-      "yahoo": "COTN.SW",
-      "isin": "CH0360826991",
-      "name": "COTN",
-      "seconds": 25.035,
-      "outcome": "miss",
-      "at": "2026-12-17T02:50:29.303331+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.916
-      },
-      "quoted_yahoo": "COTN.SW",
-      "screen_yahoo": "COTN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.916,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "DAEs_EQ",
       "venue": "SW",
@@ -11030,6 +11005,32 @@
       "home_resolved": false,
       "screen_seconds": 1.25,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "NEAGs_EQ",
+      "venue": "SW",
+      "yahoo": "NEAG.SW",
+      "isin": "CH0039651184",
+      "name": "NEAG",
+      "seconds": 27.04,
+      "outcome": "miss",
+      "at": "2026-12-17T03:22:27.853278+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.131
+      },
+      "quoted_yahoo": "NEAG.SW",
+      "screen_yahoo": "NEAG.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.131,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132597,50 +132598,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:20:42.956758+00:00",
       "screen_yahoo": "MIKN.SW"
+    },
+    {
+      "t212_ticker": "NEAGs_EQ",
+      "yahoo": "NEAG.SW",
+      "name": "NEAG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:22:27.853278+00:00",
+      "screen_yahoo": "NEAG.SW"
     }
   ],
   "last": {
-    "t212_ticker": "MOZNs_EQ",
+    "t212_ticker": "NEAGs_EQ",
     "venue": "SW",
-    "yahoo": "MOZN.SW",
-    "isin": "CH0276837694",
-    "name": "MOZN",
-    "seconds": 49.862,
+    "yahoo": "NEAG.SW",
+    "isin": "CH0039651184",
+    "name": "NEAG",
+    "seconds": 27.04,
     "outcome": "miss",
-    "at": "2026-12-17T03:21:47.188104+00:00",
+    "at": "2026-12-17T03:22:27.853278+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.25
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.131
     },
-    "quoted_yahoo": "MOZN.SW",
-    "screen_yahoo": "MOZN.SW",
+    "quoted_yahoo": "NEAG.SW",
+    "screen_yahoo": "NEAG.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.25,
-    "signal": "hold"
+    "screen_seconds": 1.131,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NEAGs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:21:47.188104+00:00",
+  "updated_at": "2026-12-17T03:22:27.853278+00:00",
   "totals": {
-    "screened": 9987,
+    "screened": 9988,
     "signals": {
-      "buy": 2649,
+      "buy": 2650,
       "avoid": 2200,
       "hold": 1994,
       "insufficient_data": 3098,
       "strong_buy": 46
     },
-    "signals_n": 9987,
-    "screen_seconds_sum": 137603.0110000006,
-    "screen_seconds_n": 9987,
+    "signals_n": 9988,
+    "screen_seconds_sum": 137604.1420000006,
+    "screen_seconds_n": 9988,
     "outcomes": {
-      "miss": 6154,
+      "miss": 6155,
       "saved": 3833
     }
   },
