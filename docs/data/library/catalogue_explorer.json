@@ -10107,35 +10107,10 @@
     "SEQUA_BE_EQ",
     "SHUR_BE_EQ",
     "SIP_BE_EQ",
-    "SOFT_BE_EQ"
+    "SOFT_BE_EQ",
+    "SPA_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GIMB_BE_EQ",
-      "venue": "BE",
-      "yahoo": "GIMB.BR",
-      "isin": "BE0003699130",
-      "name": "GIMB",
-      "seconds": 2.144,
-      "outcome": "miss",
-      "at": "2026-12-17T09:01:50.376852+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "strong_buy",
-        "fits": true,
-        "data_quality_score": 0.75,
-        "seconds": 0.72
-      },
-      "quoted_yahoo": "GIMB.BR",
-      "screen_yahoo": "GIMB.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.72,
-      "signal": "strong_buy"
-    },
     {
       "t212_ticker": "GLOG_BE_EQ",
       "venue": "BE",
@@ -11149,6 +11124,32 @@
       "home_resolved": false,
       "screen_seconds": 0.576,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SPA_BE_EQ",
+      "venue": "BE",
+      "yahoo": "SPA.BR",
+      "isin": "BE0003798155",
+      "name": "SPA",
+      "seconds": 63.868,
+      "outcome": "miss",
+      "at": "2026-12-17T09:33:04.284430+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.68
+      },
+      "quoted_yahoo": "SPA.BR",
+      "screen_yahoo": "SPA.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.68,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133214,50 +133215,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:30:37.024371+00:00",
       "screen_yahoo": "SIP.BR"
+    },
+    {
+      "t212_ticker": "SPA_BE_EQ",
+      "yahoo": "SPA.BR",
+      "name": "SPA",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:33:04.284430+00:00",
+      "screen_yahoo": "SPA.BR"
     }
   ],
   "last": {
-    "t212_ticker": "SOFT_BE_EQ",
+    "t212_ticker": "SPA_BE_EQ",
     "venue": "BE",
-    "yahoo": "SOFT.BR",
-    "isin": "BE0003773877",
-    "name": "SOFT",
-    "seconds": 48.529,
+    "yahoo": "SPA.BR",
+    "isin": "BE0003798155",
+    "name": "SPA",
+    "seconds": 63.868,
     "outcome": "miss",
-    "at": "2026-12-17T09:31:42.571414+00:00",
+    "at": "2026-12-17T09:33:04.284430+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.576
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.68
     },
-    "quoted_yahoo": "SOFT.BR",
-    "screen_yahoo": "SOFT.BR",
+    "quoted_yahoo": "SPA.BR",
+    "screen_yahoo": "SPA.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.576,
-    "signal": "hold"
+    "screen_seconds": 0.68,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SPA_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:32:53.838823+00:00",
+  "updated_at": "2026-12-17T09:33:04.284430+00:00",
   "totals": {
-    "screened": 10106,
+    "screened": 10107,
     "signals": {
-      "buy": 2694,
+      "buy": 2695,
       "avoid": 2216,
       "hold": 2043,
       "insufficient_data": 3106,
       "strong_buy": 47
     },
-    "signals_n": 10106,
-    "screen_seconds_sum": 137733.67400000067,
-    "screen_seconds_n": 10106,
+    "signals_n": 10107,
+    "screen_seconds_sum": 137734.35400000066,
+    "screen_seconds_n": 10107,
     "outcomes": {
-      "miss": 6267,
+      "miss": 6268,
       "saved": 3839
     }
   },
