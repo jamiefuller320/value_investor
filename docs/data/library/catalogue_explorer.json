@@ -10045,35 +10045,10 @@
     "BAR_BE_EQ",
     "BEKB_BE_EQ",
     "BNB_BE_EQ",
-    "BOTHE_BE_EQ"
+    "BOTHE_BE_EQ",
+    "BPOST_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SFZNs_EQ",
-      "venue": "SW",
-      "yahoo": "SFZN.SW",
-      "isin": "CH1429326825",
-      "name": "SFZN",
-      "seconds": 47.013,
-      "outcome": "miss",
-      "at": "2026-12-17T03:36:20.624863+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.91
-      },
-      "quoted_yahoo": "SFZN.SW",
-      "screen_yahoo": "SFZN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.91,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SGKNs_EQ",
       "venue": "SW",
@@ -11087,6 +11062,32 @@
       "home_resolved": false,
       "screen_seconds": 1.019,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BPOST_BE_EQ",
+      "venue": "BE",
+      "yahoo": "BPOST.BR",
+      "isin": "BE0974268972",
+      "name": "BPOST",
+      "seconds": 61.859,
+      "outcome": "saved",
+      "at": "2026-12-17T04:05:47.994703+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.95,
+        "seconds": 1.039
+      },
+      "quoted_yahoo": "BPOST.BR",
+      "screen_yahoo": "BPOST.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.039,
+      "signal": "avoid"
     }
   ],
   "handoffs": [
@@ -132873,48 +132874,61 @@
     }
   ],
   "last": {
-    "t212_ticker": "BOTHE_BE_EQ",
+    "t212_ticker": "BPOST_BE_EQ",
     "venue": "BE",
-    "yahoo": "BIOS.BR",
-    "isin": "BE0974280126",
-    "name": "BIOS",
-    "seconds": 39.572,
-    "outcome": "miss",
-    "at": "2026-12-17T04:04:36.597014+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "BPOST.BR",
+    "isin": "BE0974268972",
+    "name": "BPOST",
+    "seconds": 61.859,
+    "outcome": "saved",
+    "at": "2026-12-17T04:05:47.994703+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2023-12-31",
+        "url": "https://filings.xbrl.org/5493008AAX0BESN9WN06/2023-12-31/ESEF/BE/2/5493008AAX0BESN9WN06-2023-12-31-en/reports/5493008AAX0BESN9WN06-2023-12-31-en.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2022-12-31",
+        "url": "https://filings.xbrl.org/5493008AAX0BESN9WN06/2022-12-31/ESEF/BE/2/5493008AAX0BESN9WN06-2022-12-31-en/reports/5493008AAX0BESN9WN06-2022-12-31-en.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
+      "signal": "avoid",
       "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.019
+      "data_quality_score": 0.95,
+      "seconds": 1.039
     },
-    "quoted_yahoo": "BIOS.BR",
-    "screen_yahoo": "BIOS.BR",
+    "quoted_yahoo": "BPOST.BR",
+    "screen_yahoo": "BPOST.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.019,
-    "signal": "hold"
+    "screen_seconds": 1.039,
+    "signal": "avoid"
   },
-  "updated_at": "2026-12-17T04:04:36.597014+00:00",
+  "updated_at": "2026-12-17T04:05:47.994703+00:00",
   "totals": {
-    "screened": 10044,
+    "screened": 10045,
     "signals": {
       "buy": 2673,
-      "avoid": 2208,
+      "avoid": 2209,
       "hold": 2016,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10044,
-    "screen_seconds_sum": 137676.39600000065,
-    "screen_seconds_n": 10044,
+    "signals_n": 10045,
+    "screen_seconds_sum": 137677.43500000064,
+    "screen_seconds_n": 10045,
     "outcomes": {
       "miss": 6211,
-      "saved": 3833
+      "saved": 3834
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
