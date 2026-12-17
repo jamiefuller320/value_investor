@@ -9983,35 +9983,10 @@
     "LISNS_EQ",
     "LLBNS_EQ",
     "LMNS_EQ",
-    "MBTNS_EQ"
+    "MBTNS_EQ",
+    "MCHNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CFTs_EQ",
-      "venue": "SW",
-      "yahoo": "CFT.SW",
-      "isin": "CH0014345117",
-      "name": "CFT",
-      "seconds": 5.75,
-      "outcome": "miss",
-      "at": "2026-12-17T02:47:36.829442+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.9,
-        "seconds": 0.852
-      },
-      "quoted_yahoo": "CFT.SW",
-      "screen_yahoo": "CFT.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.852,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "CICNs_EQ",
       "venue": "SW",
@@ -11025,6 +11000,32 @@
       "home_resolved": false,
       "screen_seconds": 4.724,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "MCHNs_EQ",
+      "venue": "SW",
+      "yahoo": "MCHN.SW",
+      "isin": "CH0039542854",
+      "name": "MCHN",
+      "seconds": 5.622,
+      "outcome": "miss",
+      "at": "2026-12-17T03:17:53.139040+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.934
+      },
+      "quoted_yahoo": "MCHN.SW",
+      "screen_yahoo": "MCHN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.934,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132574,50 +132575,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:16:14.371131+00:00",
       "screen_yahoo": "LLBN.SW"
+    },
+    {
+      "t212_ticker": "MCHNs_EQ",
+      "yahoo": "MCHN.SW",
+      "name": "MCHN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:17:53.139040+00:00",
+      "screen_yahoo": "MCHN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "MBTNs_EQ",
+    "t212_ticker": "MCHNs_EQ",
     "venue": "SW",
-    "yahoo": "MBTN.SW",
-    "isin": "CH1357065999",
-    "name": "MBTN",
-    "seconds": 37.674,
+    "yahoo": "MCHN.SW",
+    "isin": "CH0039542854",
+    "name": "MCHN",
+    "seconds": 5.622,
     "outcome": "miss",
-    "at": "2026-12-17T03:17:38.307911+00:00",
+    "at": "2026-12-17T03:17:53.139040+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.724
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.934
     },
-    "quoted_yahoo": "MBTN.SW",
-    "screen_yahoo": "MBTN.SW",
+    "quoted_yahoo": "MCHN.SW",
+    "screen_yahoo": "MCHN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.724,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.934,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MCHNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:17:38.307911+00:00",
+  "updated_at": "2026-12-17T03:17:53.139040+00:00",
   "totals": {
-    "screened": 9982,
+    "screened": 9983,
     "signals": {
-      "buy": 2647,
+      "buy": 2648,
       "avoid": 2199,
       "hold": 1992,
       "insufficient_data": 3098,
       "strong_buy": 46
     },
-    "signals_n": 9982,
-    "screen_seconds_sum": 137597.8160000006,
-    "screen_seconds_n": 9982,
+    "signals_n": 9983,
+    "screen_seconds_sum": 137598.7500000006,
+    "screen_seconds_n": 9983,
     "outcomes": {
-      "miss": 6149,
+      "miss": 6150,
       "saved": 3833
     }
   },
