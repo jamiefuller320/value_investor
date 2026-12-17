@@ -9936,35 +9936,10 @@
     "BBNS_EQ",
     "BCHNS_EQ",
     "BCVNS_EQ",
-    "BEANS_EQ"
+    "BEANS_EQ",
+    "BEKNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TREe_EQ",
-      "venue": "MC",
-      "yahoo": "TRE.MC",
-      "isin": "ES0178165017",
-      "name": "TRE",
-      "seconds": 66.617,
-      "outcome": "miss",
-      "at": "2026-12-17T02:19:14.183096+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.832
-      },
-      "quoted_yahoo": "TRE.MC",
-      "screen_yahoo": "TRE.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.832,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "TRGe_EQ",
       "venue": "MC",
@@ -10978,6 +10953,32 @@
       "home_resolved": false,
       "screen_seconds": 1.069,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BEKNs_EQ",
+      "venue": "SW",
+      "yahoo": "BEKN.SW",
+      "isin": "CH0009691608",
+      "name": "BEKN",
+      "seconds": 15.791,
+      "outcome": "miss",
+      "at": "2026-12-17T02:43:54.728744+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.65,
+        "seconds": 1.086
+      },
+      "quoted_yahoo": "BEKN.SW",
+      "screen_yahoo": "BEKN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.086,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132356,50 +132357,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:42:32.431251+00:00",
       "screen_yahoo": "BCVN.SW"
+    },
+    {
+      "t212_ticker": "BEKNs_EQ",
+      "yahoo": "BEKN.SW",
+      "name": "BEKN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:43:54.728744+00:00",
+      "screen_yahoo": "BEKN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "BEANs_EQ",
+    "t212_ticker": "BEKNs_EQ",
     "venue": "SW",
-    "yahoo": "BEAN.SW",
-    "isin": "CH1101098163",
-    "name": "BEAN",
-    "seconds": 42.969,
+    "yahoo": "BEKN.SW",
+    "isin": "CH0009691608",
+    "name": "BEKN",
+    "seconds": 15.791,
     "outcome": "miss",
-    "at": "2026-12-17T02:43:24.757498+00:00",
+    "at": "2026-12-17T02:43:54.728744+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.069
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.65,
+      "seconds": 1.086
     },
-    "quoted_yahoo": "BEAN.SW",
-    "screen_yahoo": "BEAN.SW",
+    "quoted_yahoo": "BEKN.SW",
+    "screen_yahoo": "BEKN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.069,
-    "signal": "hold"
+    "screen_seconds": 1.086,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BEKNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:43:24.757498+00:00",
+  "updated_at": "2026-12-17T02:43:54.728744+00:00",
   "totals": {
-    "screened": 9935,
+    "screened": 9936,
     "signals": {
-      "buy": 2628,
+      "buy": 2629,
       "avoid": 2196,
       "hold": 1971,
       "insufficient_data": 3094,
       "strong_buy": 46
     },
-    "signals_n": 9935,
-    "screen_seconds_sum": 137535.55900000062,
-    "screen_seconds_n": 9935,
+    "signals_n": 9936,
+    "screen_seconds_sum": 137536.64500000063,
+    "screen_seconds_n": 9936,
     "outcomes": {
-      "miss": 6102,
+      "miss": 6103,
       "saved": 3833
     }
   },
