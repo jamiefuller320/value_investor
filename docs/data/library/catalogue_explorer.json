@@ -10065,35 +10065,10 @@
     "EURN_BE_EQ",
     "EVS_BE_EQ",
     "EXM_BE_EQ",
-    "FAGR_BE_EQ"
+    "FAGR_BE_EQ",
+    "FLOB_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UHRs_EQ",
-      "venue": "SW",
-      "yahoo": "UHR.SW",
-      "isin": "CH0012255151",
-      "name": "UHR",
-      "seconds": 25.255,
-      "outcome": "miss",
-      "at": "2026-12-17T03:51:23.466438+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.627
-      },
-      "quoted_yahoo": "UHR.SW",
-      "screen_yahoo": "UHR.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.627,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "VACNs_EQ",
       "venue": "SW",
@@ -11107,6 +11082,32 @@
       "home_resolved": false,
       "screen_seconds": 1.269,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "FLOB_BE_EQ",
+      "venue": "BE",
+      "yahoo": "FLOB.BR",
+      "isin": "BE0974502347",
+      "name": "FLOB",
+      "seconds": 10.708,
+      "outcome": "miss",
+      "at": "2026-12-17T04:21:29.167544+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.018
+      },
+      "quoted_yahoo": "FLOB.BR",
+      "screen_yahoo": "FLOB.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.018,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132971,50 +132972,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T04:20:16.801976+00:00",
       "screen_yahoo": "EXM.BR"
+    },
+    {
+      "t212_ticker": "FLOB_BE_EQ",
+      "yahoo": "FLOB.BR",
+      "name": "FLOB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:21:29.167544+00:00",
+      "screen_yahoo": "FLOB.BR"
     }
   ],
   "last": {
-    "t212_ticker": "FAGR_BE_EQ",
+    "t212_ticker": "FLOB_BE_EQ",
     "venue": "BE",
-    "yahoo": "FAGR.BR",
-    "isin": "BE0003874915",
-    "name": "FAGR",
-    "seconds": 38.503,
+    "yahoo": "FLOB.BR",
+    "isin": "BE0974502347",
+    "name": "FLOB",
+    "seconds": 10.708,
     "outcome": "miss",
-    "at": "2026-12-17T04:21:09.259953+00:00",
+    "at": "2026-12-17T04:21:29.167544+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.269
+      "seconds": 1.018
     },
-    "quoted_yahoo": "FAGR.BR",
-    "screen_yahoo": "FAGR.BR",
+    "quoted_yahoo": "FLOB.BR",
+    "screen_yahoo": "FLOB.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.269,
-    "signal": "hold"
+    "screen_seconds": 1.018,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FLOB_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:21:09.259953+00:00",
+  "updated_at": "2026-12-17T04:21:29.167544+00:00",
   "totals": {
-    "screened": 10064,
+    "screened": 10065,
     "signals": {
-      "buy": 2682,
+      "buy": 2683,
       "avoid": 2211,
       "hold": 2023,
       "insufficient_data": 3102,
       "strong_buy": 46
     },
-    "signals_n": 10064,
-    "screen_seconds_sum": 137700.26000000062,
-    "screen_seconds_n": 10064,
+    "signals_n": 10065,
+    "screen_seconds_sum": 137701.27800000063,
+    "screen_seconds_n": 10065,
     "outcomes": {
-      "miss": 6229,
+      "miss": 6230,
       "saved": 3835
     }
   },
