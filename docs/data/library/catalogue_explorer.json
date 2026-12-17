@@ -10029,35 +10029,10 @@
     "UHRS_EQ",
     "VACNS_EQ",
     "VBSNS_EQ",
-    "VETNS_EQ"
+    "VETNS_EQ",
+    "VILNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NWRNs_EQ",
-      "venue": "SW",
-      "yahoo": "NWRN.SW",
-      "isin": "IT0004147952",
-      "name": "NWRN",
-      "seconds": 26.625,
-      "outcome": "miss",
-      "at": "2026-12-17T03:23:03.858867+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.873
-      },
-      "quoted_yahoo": "NWRN.SW",
-      "screen_yahoo": "NWRN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.873,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "OBSNs_EQ",
       "venue": "SW",
@@ -11071,6 +11046,32 @@
       "home_resolved": false,
       "screen_seconds": 1.136,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "VILNs_EQ",
+      "venue": "SW",
+      "yahoo": "VILN.SW",
+      "isin": "CH0002609656",
+      "name": "VILN",
+      "seconds": 27.737,
+      "outcome": "miss",
+      "at": "2026-12-17T03:53:38.955648+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.083
+      },
+      "quoted_yahoo": "VILN.SW",
+      "screen_yahoo": "VILN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.083,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132791,50 +132792,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:52:07.089537+00:00",
       "screen_yahoo": "VBSN.SW"
+    },
+    {
+      "t212_ticker": "VILNs_EQ",
+      "yahoo": "VILN.SW",
+      "name": "VILN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:53:38.955648+00:00",
+      "screen_yahoo": "VILN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "VETNs_EQ",
+    "t212_ticker": "VILNs_EQ",
     "venue": "SW",
-    "yahoo": "VETN.SW",
-    "isin": "CH0530235594",
-    "name": "VETN",
-    "seconds": 41.419,
+    "yahoo": "VILN.SW",
+    "isin": "CH0002609656",
+    "name": "VILN",
+    "seconds": 27.737,
     "outcome": "miss",
-    "at": "2026-12-17T03:53:01.618459+00:00",
+    "at": "2026-12-17T03:53:38.955648+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.136
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.083
     },
-    "quoted_yahoo": "VETN.SW",
-    "screen_yahoo": "VETN.SW",
+    "quoted_yahoo": "VILN.SW",
+    "screen_yahoo": "VILN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.136,
-    "signal": "avoid"
+    "screen_seconds": 1.083,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VILNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:53:01.618459+00:00",
+  "updated_at": "2026-12-17T03:53:38.955648+00:00",
   "totals": {
-    "screened": 10028,
+    "screened": 10029,
     "signals": {
-      "buy": 2666,
+      "buy": 2667,
       "avoid": 2205,
       "hold": 2010,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10028,
-    "screen_seconds_sum": 137656.91600000064,
-    "screen_seconds_n": 10028,
+    "signals_n": 10029,
+    "screen_seconds_sum": 137657.99900000065,
+    "screen_seconds_n": 10029,
     "outcomes": {
-      "miss": 6195,
+      "miss": 6196,
       "saved": 3833
     }
   },
