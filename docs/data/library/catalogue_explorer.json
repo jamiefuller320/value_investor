@@ -9885,35 +9885,10 @@
     "PROE_EQ",
     "PRSE_EQ",
     "PSGE_EQ",
-    "PVAE_EQ"
+    "PVAE_EQ",
+    "R4E_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HBXe_EQ",
-      "venue": "MC",
-      "yahoo": "HBX.MC",
-      "isin": "GB00BNXJB679",
-      "name": "HBX",
-      "seconds": 28.225,
-      "outcome": "miss",
-      "at": "2026-12-17T00:12:54.431373+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.019
-      },
-      "quoted_yahoo": "HBX.MC",
-      "screen_yahoo": "HBX.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.019,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "HLZe_EQ",
       "venue": "MC",
@@ -10927,6 +10902,32 @@
       "home_resolved": false,
       "screen_seconds": 0.908,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "R4e_EQ",
+      "venue": "MC",
+      "yahoo": "R4.MC",
+      "isin": "ES0173358039",
+      "name": "R4",
+      "seconds": 44.059,
+      "outcome": "miss",
+      "at": "2026-12-17T02:09:31.077968+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.75,
+        "seconds": 0.826
+      },
+      "quoted_yahoo": "R4.MC",
+      "screen_yahoo": "R4.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.826,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132152,50 +132153,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:07:46.674308+00:00",
       "screen_yahoo": "PSG.MC"
+    },
+    {
+      "t212_ticker": "R4e_EQ",
+      "yahoo": "R4.MC",
+      "name": "R4",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:09:31.077968+00:00",
+      "screen_yahoo": "R4.MC"
     }
   ],
   "last": {
-    "t212_ticker": "PVAe_EQ",
+    "t212_ticker": "R4e_EQ",
     "venue": "MC",
-    "yahoo": "PVA.MC",
-    "isin": "ES0169350016",
-    "name": "PVA",
-    "seconds": 37.355,
+    "yahoo": "R4.MC",
+    "isin": "ES0173358039",
+    "name": "R4",
+    "seconds": 44.059,
     "outcome": "miss",
-    "at": "2026-12-17T02:08:33.565604+00:00",
+    "at": "2026-12-17T02:09:31.077968+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.8,
-      "seconds": 0.908
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.75,
+      "seconds": 0.826
     },
-    "quoted_yahoo": "PVA.MC",
-    "screen_yahoo": "PVA.MC",
+    "quoted_yahoo": "R4.MC",
+    "screen_yahoo": "R4.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.908,
-    "signal": "avoid"
+    "screen_seconds": 0.826,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "R4e_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:08:33.565604+00:00",
+  "updated_at": "2026-12-17T02:09:31.077968+00:00",
   "totals": {
-    "screened": 9884,
+    "screened": 9885,
     "signals": {
-      "buy": 2613,
+      "buy": 2614,
       "avoid": 2190,
       "hold": 1951,
       "insufficient_data": 3086,
       "strong_buy": 44
     },
-    "signals_n": 9884,
-    "screen_seconds_sum": 137453.0210000007,
-    "screen_seconds_n": 9884,
+    "signals_n": 9885,
+    "screen_seconds_sum": 137453.8470000007,
+    "screen_seconds_n": 9885,
     "outcomes": {
-      "miss": 6051,
+      "miss": 6052,
       "saved": 3833
     }
   },
