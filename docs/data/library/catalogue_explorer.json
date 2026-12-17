@@ -9955,35 +9955,10 @@
     "DKSHS_EQ",
     "DOKAS_EQ",
     "DUFNS_EQ",
-    "EMMNS_EQ"
+    "EMMNS_EQ",
+    "EMSNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "YSILe_EQ",
-      "venue": "MC",
-      "yahoo": "YSIL.MC",
-      "isin": "ES0105569000",
-      "name": "YSIL",
-      "seconds": 5.892,
-      "outcome": "miss",
-      "at": "2026-12-17T02:29:01.836686+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.819
-      },
-      "quoted_yahoo": "YSIL.MC",
-      "screen_yahoo": "YSIL.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.819,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "YUVSe_EQ",
       "venue": "MC",
@@ -10997,6 +10972,32 @@
       "home_resolved": false,
       "screen_seconds": 1.178,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "EMSNs_EQ",
+      "venue": "SW",
+      "yahoo": "EMSN.SW",
+      "isin": "CH0016440353",
+      "name": "EMSN",
+      "seconds": 12.658,
+      "outcome": "miss",
+      "at": "2026-12-17T02:54:29.626487+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.315
+      },
+      "quoted_yahoo": "EMSN.SW",
+      "screen_yahoo": "EMSN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.315,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132465,50 +132466,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:53:33.247484+00:00",
       "screen_yahoo": "AVOL.SW"
+    },
+    {
+      "t212_ticker": "EMSNs_EQ",
+      "yahoo": "EMSN.SW",
+      "name": "EMSN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:54:29.626487+00:00",
+      "screen_yahoo": "EMSN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "EMMNs_EQ",
+    "t212_ticker": "EMSNs_EQ",
     "venue": "SW",
-    "yahoo": "EMMN.SW",
-    "isin": "CH0012829898",
-    "name": "EMMN",
-    "seconds": 20.009,
+    "yahoo": "EMSN.SW",
+    "isin": "CH0016440353",
+    "name": "EMSN",
+    "seconds": 12.658,
     "outcome": "miss",
-    "at": "2026-12-17T02:54:03.287416+00:00",
+    "at": "2026-12-17T02:54:29.626487+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.178
+      "seconds": 1.315
     },
-    "quoted_yahoo": "EMMN.SW",
-    "screen_yahoo": "EMMN.SW",
+    "quoted_yahoo": "EMSN.SW",
+    "screen_yahoo": "EMSN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.178,
-    "signal": "hold"
+    "screen_seconds": 1.315,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EMSNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:54:03.287416+00:00",
+  "updated_at": "2026-12-17T02:54:29.626487+00:00",
   "totals": {
-    "screened": 9954,
+    "screened": 9955,
     "signals": {
-      "buy": 2638,
+      "buy": 2639,
       "avoid": 2198,
       "hold": 1977,
       "insufficient_data": 3095,
       "strong_buy": 46
     },
-    "signals_n": 9954,
-    "screen_seconds_sum": 137559.87900000066,
-    "screen_seconds_n": 9954,
+    "signals_n": 9955,
+    "screen_seconds_sum": 137561.19400000066,
+    "screen_seconds_n": 9955,
     "outcomes": {
-      "miss": 6121,
+      "miss": 6122,
       "saved": 3833
     }
   },
