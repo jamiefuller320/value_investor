@@ -10276,35 +10276,10 @@
     "ABO_BB_EQ",
     "ACCB_BB_EQ",
     "ALIVP_BB_EQ",
-    "ENRGY_BB_EQ"
+    "ENRGY_BB_EQ",
+    "MTLS_BB_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NAIa_EQ",
-      "venue": "AS",
-      "yahoo": "NAI.AS",
-      "isin": "NL0015000CG2",
-      "name": "NAI",
-      "seconds": 37.866,
-      "outcome": "miss",
-      "at": "2026-12-17T15:01:30.041378+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.117
-      },
-      "quoted_yahoo": "NAI.AS",
-      "screen_yahoo": "NAI.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.117,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "NEDAPa_EQ",
       "venue": "AS",
@@ -11318,6 +11293,32 @@
       "home_resolved": false,
       "screen_seconds": 1.394,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MTLS_BB_EQ",
+      "venue": "BB",
+      "yahoo": "MTLS.BR",
+      "isin": "BE0974501331",
+      "name": "MTLS",
+      "seconds": 23.371,
+      "outcome": "miss",
+      "at": "2026-12-17T15:40:24.981140+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.456
+      },
+      "quoted_yahoo": "MTLS.BR",
+      "screen_yahoo": "MTLS.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.456,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135353,50 +135354,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:37:06.644556+00:00",
       "screen_yahoo": "ABO.BR"
+    },
+    {
+      "t212_ticker": "MTLS_BB_EQ",
+      "yahoo": "MTLS.BR",
+      "name": "MTLS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:40:24.981140+00:00",
+      "screen_yahoo": "MTLS.BR"
     }
   ],
   "last": {
-    "t212_ticker": "ENRGY_BB_EQ",
+    "t212_ticker": "MTLS_BB_EQ",
     "venue": "BB",
-    "yahoo": "ENRGY.BR",
-    "isin": "BE0974499312",
-    "name": "ENRGY",
-    "seconds": 56.895,
+    "yahoo": "MTLS.BR",
+    "isin": "BE0974501331",
+    "name": "MTLS",
+    "seconds": 23.371,
     "outcome": "miss",
-    "at": "2026-12-17T15:39:45.630281+00:00",
+    "at": "2026-12-17T15:40:24.981140+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.394
+      "seconds": 1.456
     },
-    "quoted_yahoo": "ENRGY.BR",
-    "screen_yahoo": "ENRGY.BR",
+    "quoted_yahoo": "MTLS.BR",
+    "screen_yahoo": "MTLS.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.394,
-    "signal": "hold"
+    "screen_seconds": 1.456,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MTLS_BB_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:39:45.630281+00:00",
+  "updated_at": "2026-12-17T15:40:24.981140+00:00",
   "totals": {
-    "screened": 10275,
+    "screened": 10276,
     "signals": {
-      "buy": 2749,
+      "buy": 2750,
       "avoid": 2246,
       "hold": 2103,
       "insufficient_data": 3127,
       "strong_buy": 50
     },
-    "signals_n": 10275,
-    "screen_seconds_sum": 137927.9650000007,
-    "screen_seconds_n": 10275,
+    "signals_n": 10276,
+    "screen_seconds_sum": 137929.4210000007,
+    "screen_seconds_n": 10276,
     "outcomes": {
-      "miss": 6427,
+      "miss": 6428,
       "saved": 3848
     }
   },
