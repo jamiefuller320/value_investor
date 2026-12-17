@@ -9946,35 +9946,10 @@
     "CALNS_EQ",
     "CFTS_EQ",
     "CICNS_EQ",
-    "CLNS_EQ"
+    "CLNS_EQ",
+    "CMBNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "XBBARe_EQ",
-      "venue": "MC",
-      "yahoo": "XBBAR.MC",
-      "isin": "ARP125991090",
-      "name": "XBBAR",
-      "seconds": 13.275,
-      "outcome": "miss",
-      "at": "2026-12-17T02:25:27.898606+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.7,
-        "seconds": 1.145
-      },
-      "quoted_yahoo": "XBBAR.MC",
-      "screen_yahoo": "XBBAR.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.145,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "XBBDCe_EQ",
       "venue": "MC",
@@ -10988,6 +10963,32 @@
       "home_resolved": false,
       "screen_seconds": 0.963,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "CMBNs_EQ",
+      "venue": "SW",
+      "yahoo": "CMBN.SW",
+      "isin": "CH0225173167",
+      "name": "CMBN",
+      "seconds": 4.561,
+      "outcome": "miss",
+      "at": "2026-12-17T02:49:07.960646+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 1.057
+      },
+      "quoted_yahoo": "CMBN.SW",
+      "screen_yahoo": "CMBN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.057,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132411,50 +132412,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:47:36.829442+00:00",
       "screen_yahoo": "CFT.SW"
+    },
+    {
+      "t212_ticker": "CMBNs_EQ",
+      "yahoo": "CMBN.SW",
+      "name": "CMBN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:49:07.960646+00:00",
+      "screen_yahoo": "CMBN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "CLNs_EQ",
+    "t212_ticker": "CMBNs_EQ",
     "venue": "SW",
-    "yahoo": "CLN.SW",
-    "isin": "CH0012142631",
-    "name": "CLN",
-    "seconds": 17.674,
+    "yahoo": "CMBN.SW",
+    "isin": "CH0225173167",
+    "name": "CMBN",
+    "seconds": 4.561,
     "outcome": "miss",
-    "at": "2026-12-17T02:48:54.144018+00:00",
+    "at": "2026-12-17T02:49:07.960646+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.963
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 1.057
     },
-    "quoted_yahoo": "CLN.SW",
-    "screen_yahoo": "CLN.SW",
+    "quoted_yahoo": "CMBN.SW",
+    "screen_yahoo": "CMBN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.963,
-    "signal": "avoid"
+    "screen_seconds": 1.057,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CMBNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:48:54.144018+00:00",
+  "updated_at": "2026-12-17T02:49:07.960646+00:00",
   "totals": {
-    "screened": 9945,
+    "screened": 9946,
     "signals": {
-      "buy": 2633,
+      "buy": 2634,
       "avoid": 2197,
       "hold": 1975,
       "insufficient_data": 3094,
       "strong_buy": 46
     },
-    "signals_n": 9945,
-    "screen_seconds_sum": 137545.51000000065,
-    "screen_seconds_n": 9945,
+    "signals_n": 9946,
+    "screen_seconds_sum": 137546.56700000065,
+    "screen_seconds_n": 9946,
     "outcomes": {
-      "miss": 6112,
+      "miss": 6113,
       "saved": 3833
     }
   },
