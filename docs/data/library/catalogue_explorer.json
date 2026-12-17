@@ -10279,35 +10279,10 @@
     "ENRGY_BB_EQ",
     "MTLS_BB_EQ",
     "OBEL_BB_EQ",
-    "TEXF_BB_EQ"
+    "TEXF_BB_EQ",
+    "TINC_BB_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "NRPa_EQ",
-      "venue": "AS",
-      "yahoo": "NRP.AS",
-      "isin": "NL0015000RT3",
-      "name": "NRP",
-      "seconds": 82.403,
-      "outcome": "miss",
-      "at": "2026-12-17T15:05:51.389356+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.013
-      },
-      "quoted_yahoo": "NRP.AS",
-      "screen_yahoo": "NRP.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.013,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "NSIa_EQ",
       "venue": "AS",
@@ -11321,6 +11296,32 @@
       "home_resolved": false,
       "screen_seconds": 1.424,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TINC_BB_EQ",
+      "venue": "BB",
+      "yahoo": "TINC.BR",
+      "isin": "BE0974282148",
+      "name": "TINC",
+      "seconds": 108.413,
+      "outcome": "saved",
+      "at": "2026-12-17T15:43:55.366674+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.85,
+        "seconds": 1.505
+      },
+      "quoted_yahoo": "TINC.BR",
+      "screen_yahoo": "TINC.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.505,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135374,51 +135375,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:41:01.613946+00:00",
       "screen_yahoo": "OBEL.BR"
+    },
+    {
+      "t212_ticker": "TINC_BB_EQ",
+      "yahoo": "TINC.BR",
+      "name": "TINC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:43:55.366674+00:00",
+      "screen_yahoo": "TINC.BR"
     }
   ],
   "last": {
-    "t212_ticker": "TEXF_BB_EQ",
+    "t212_ticker": "TINC_BB_EQ",
     "venue": "BB",
-    "yahoo": "TEXF.BR",
-    "isin": "BE0974263924",
-    "name": "TEXF",
-    "seconds": 37.282,
-    "outcome": "miss",
-    "at": "2026-12-17T15:41:55.589439+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "TINC.BR",
+    "isin": "BE0974282148",
+    "name": "TINC",
+    "seconds": 108.413,
+    "outcome": "saved",
+    "at": "2026-12-17T15:43:55.366674+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/5493008FE9JCTSEEPD19/2025-12-31/ESEF/BE/1/5493008FE9JCTSEEPD19-2025-12-31-1-en/reports/5493008FE9JCTSEEPD19-2025-12-31-1-en.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/5493008FE9JCTSEEPD19/2024-12-31/ESEF/BE/1/5493008FE9JCTSEEPD19-2024-12-31-0-en/reports/5493008FE9JCTSEEPD19-2024-12-31-0-en.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.424
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.85,
+      "seconds": 1.505
     },
-    "quoted_yahoo": "TEXF.BR",
-    "screen_yahoo": "TEXF.BR",
+    "quoted_yahoo": "TINC.BR",
+    "screen_yahoo": "TINC.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.424,
-    "signal": "hold"
+    "screen_seconds": 1.505,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TINC_BB_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:41:55.589439+00:00",
+  "updated_at": "2026-12-17T15:43:55.366674+00:00",
   "totals": {
-    "screened": 10278,
+    "screened": 10279,
     "signals": {
-      "buy": 2751,
+      "buy": 2752,
       "avoid": 2246,
       "hold": 2104,
       "insufficient_data": 3127,
       "strong_buy": 50
     },
-    "signals_n": 10278,
-    "screen_seconds_sum": 137932.2830000007,
-    "screen_seconds_n": 10278,
+    "signals_n": 10279,
+    "screen_seconds_sum": 137933.7880000007,
+    "screen_seconds_n": 10279,
     "outcomes": {
       "miss": 6430,
-      "saved": 3848
+      "saved": 3849
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
