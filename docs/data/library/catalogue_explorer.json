@@ -10170,35 +10170,10 @@
     "RLI_AT_EQ",
     "ROR1_AT_EQ",
     "ROS_AT_EQ",
-    "SEDG_AT_EQ"
+    "SEDG_AT_EQ",
+    "SEM_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BIOG_AT_EQ",
-      "venue": "AT",
-      "yahoo": "BIOG.VI",
-      "isin": "AT0000A3VAD4",
-      "name": "BIOG",
-      "seconds": 56.811,
-      "outcome": "miss",
-      "at": "2026-12-17T09:52:21.076517+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.75,
-        "seconds": 0.546
-      },
-      "quoted_yahoo": "BIOG.VI",
-      "screen_yahoo": "BIOG.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.546,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BKUS_AT_EQ",
       "venue": "AT",
@@ -11212,6 +11187,32 @@
       "home_resolved": false,
       "screen_seconds": 0.659,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "SEM_AT_EQ",
+      "venue": "AT",
+      "yahoo": "SEM.VI",
+      "isin": "AT0000785555",
+      "name": "SEM",
+      "seconds": 2.405,
+      "outcome": "miss",
+      "at": "2026-12-17T10:24:25.895002+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.554
+      },
+      "quoted_yahoo": "SEM.VI",
+      "screen_yahoo": "SEM.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.554,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133436,50 +133437,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:21:51.972982+00:00",
       "screen_yahoo": "PYT.VI"
+    },
+    {
+      "t212_ticker": "SEM_AT_EQ",
+      "yahoo": "SEM.VI",
+      "name": "SEM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:24:25.895002+00:00",
+      "screen_yahoo": "SEM.VI"
     }
   ],
   "last": {
-    "t212_ticker": "SEDG_AT_EQ",
+    "t212_ticker": "SEM_AT_EQ",
     "venue": "AT",
-    "yahoo": "SEDG.VI",
-    "isin": "US83417M1045",
-    "name": "SEDG",
-    "seconds": 13.639,
+    "yahoo": "SEM.VI",
+    "isin": "AT0000785555",
+    "name": "SEM",
+    "seconds": 2.405,
     "outcome": "miss",
-    "at": "2026-12-17T10:24:12.200748+00:00",
+    "at": "2026-12-17T10:24:25.895002+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.659
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.554
     },
-    "quoted_yahoo": "SEDG.VI",
-    "screen_yahoo": "SEDG.VI",
+    "quoted_yahoo": "SEM.VI",
+    "screen_yahoo": "SEM.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.659,
-    "signal": "avoid"
+    "screen_seconds": 0.554,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SEM_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:24:12.200748+00:00",
+  "updated_at": "2026-12-17T10:24:25.895002+00:00",
   "totals": {
-    "screened": 10169,
+    "screened": 10170,
     "signals": {
-      "buy": 2709,
+      "buy": 2710,
       "avoid": 2227,
       "hold": 2066,
       "insufficient_data": 3118,
       "strong_buy": 49
     },
-    "signals_n": 10169,
-    "screen_seconds_sum": 137805.83700000064,
-    "screen_seconds_n": 10169,
+    "signals_n": 10170,
+    "screen_seconds_sum": 137806.39100000064,
+    "screen_seconds_n": 10170,
     "outcomes": {
-      "miss": 6328,
+      "miss": 6329,
       "saved": 3841
     }
   },
