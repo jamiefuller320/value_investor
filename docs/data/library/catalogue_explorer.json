@@ -10266,35 +10266,10 @@
     "GLINT_PT_EQ",
     "INA_PT_EQ",
     "IPR_PT_EQ",
-    "MAR_PT_EQ"
+    "MAR_PT_EQ",
+    "RAM_PT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GLPGa_EQ",
-      "venue": "AS",
-      "yahoo": "LKFT.AS",
-      "isin": "BE0003818359",
-      "name": "LKFT",
-      "seconds": 29.156,
-      "outcome": "miss",
-      "at": "2026-12-17T11:12:59.949998+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.517
-      },
-      "quoted_yahoo": "LKFT.AS",
-      "screen_yahoo": "LKFT.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.517,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "HAL1a_EQ",
       "venue": "AS",
@@ -11308,6 +11283,32 @@
       "home_resolved": false,
       "screen_seconds": 1.28,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "RAM_PT_EQ",
+      "venue": "PT",
+      "yahoo": "RAM.LS",
+      "isin": "PTFRV0AE0004",
+      "name": "RAM",
+      "seconds": 55.532,
+      "outcome": "miss",
+      "at": "2026-12-17T15:30:01.520940+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 1.246
+      },
+      "quoted_yahoo": "RAM.LS",
+      "screen_yahoo": "RAM.LS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.246,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135316,50 +135317,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:23:33.652973+00:00",
       "screen_yahoo": "WHA.AS"
+    },
+    {
+      "t212_ticker": "RAM_PT_EQ",
+      "yahoo": "RAM.LS",
+      "name": "RAM",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:30:01.520940+00:00",
+      "screen_yahoo": "RAM.LS"
     }
   ],
   "last": {
-    "t212_ticker": "MAR_PT_EQ",
+    "t212_ticker": "RAM_PT_EQ",
     "venue": "PT",
-    "yahoo": "MAR.LS",
-    "isin": "PTMFR0AM0003",
-    "name": "MAR",
-    "seconds": 75.296,
+    "yahoo": "RAM.LS",
+    "isin": "PTFRV0AE0004",
+    "name": "RAM",
+    "seconds": 55.532,
     "outcome": "miss",
-    "at": "2026-12-17T15:28:50.128787+00:00",
+    "at": "2026-12-17T15:30:01.520940+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 1.28
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 1.246
     },
-    "quoted_yahoo": "MAR.LS",
-    "screen_yahoo": "MAR.LS",
+    "quoted_yahoo": "RAM.LS",
+    "screen_yahoo": "RAM.LS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.28,
-    "signal": "avoid"
+    "screen_seconds": 1.246,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "RAM_PT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:29:55.042258+00:00",
+  "updated_at": "2026-12-17T15:30:01.520940+00:00",
   "totals": {
-    "screened": 10265,
+    "screened": 10266,
     "signals": {
-      "buy": 2746,
+      "buy": 2747,
       "avoid": 2245,
       "hold": 2099,
       "insufficient_data": 3125,
       "strong_buy": 50
     },
-    "signals_n": 10265,
-    "screen_seconds_sum": 137908.45400000067,
-    "screen_seconds_n": 10265,
+    "signals_n": 10266,
+    "screen_seconds_sum": 137909.70000000068,
+    "screen_seconds_n": 10266,
     "outcomes": {
-      "miss": 6417,
+      "miss": 6418,
       "saved": 3848
     }
   },
