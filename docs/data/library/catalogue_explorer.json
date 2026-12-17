@@ -10211,35 +10211,10 @@
     "CMCOMA_EQ",
     "COLTA_EQ",
     "CRBNA_EQ",
-    "CSGA_EQ"
+    "CSGA_EQ",
+    "CTACA1_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SIGN_AT_EQ",
-      "venue": "AT",
-      "yahoo": "SIGN.VI",
-      "isin": "CH0435377954",
-      "name": "SIGN",
-      "seconds": 45.927,
-      "outcome": "miss",
-      "at": "2026-12-17T10:25:30.039057+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.597
-      },
-      "quoted_yahoo": "SIGN.VI",
-      "screen_yahoo": "SIGN.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.597,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "SMGC_AT_EQ",
       "venue": "AT",
@@ -11253,6 +11228,32 @@
       "home_resolved": false,
       "screen_seconds": 0.706,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "CTACa1_EQ",
+      "venue": "AS",
+      "yahoo": "CTAC.AS",
+      "isin": "NL0000345577",
+      "name": "CTAC",
+      "seconds": 68.457,
+      "outcome": "saved",
+      "at": "2026-12-17T11:00:15.214164+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.53
+      },
+      "quoted_yahoo": "CTAC.AS",
+      "screen_yahoo": "CTAC.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.53,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133621,51 +133622,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:57:00.751522+00:00",
       "screen_yahoo": "CRBN.AS"
+    },
+    {
+      "t212_ticker": "CTACa1_EQ",
+      "yahoo": "CTAC.AS",
+      "name": "CTAC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T11:00:15.214164+00:00",
+      "screen_yahoo": "CTAC.AS"
     }
   ],
   "last": {
-    "t212_ticker": "CSGa_EQ",
+    "t212_ticker": "CTACa1_EQ",
     "venue": "AS",
-    "yahoo": "CSG.AS",
-    "isin": "NL0015073TS8",
-    "name": "CSG",
-    "seconds": 97.147,
-    "outcome": "miss",
-    "at": "2026-12-17T10:58:48.826807+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "CTAC.AS",
+    "isin": "NL0000345577",
+    "name": "CTAC",
+    "seconds": 68.457,
+    "outcome": "saved",
+    "at": "2026-12-17T11:00:15.214164+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/724500BGF3XIKX9EST18/2025-12-31/ESEF/NL/0/724500BGF3XIKX9EST18-2025-12-31-1-nl/reports/724500BGF3XIKX9EST18-2025-12-31-1-nl.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/724500BGF3XIKX9EST18/2024-12-31/ESEF/NL/0/724500BGF3XIKX9EST18-2024-12-31-0-nl/reports/724500BGF3XIKX9EST18-2024-12-31-0-nl.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.706
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.53
     },
-    "quoted_yahoo": "CSG.AS",
-    "screen_yahoo": "CSG.AS",
+    "quoted_yahoo": "CTAC.AS",
+    "screen_yahoo": "CTAC.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.706,
-    "signal": "hold"
+    "screen_seconds": 0.53,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "CTACa1_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:58:48.826807+00:00",
+  "updated_at": "2026-12-17T11:00:15.214164+00:00",
   "totals": {
-    "screened": 10210,
+    "screened": 10211,
     "signals": {
-      "buy": 2725,
+      "buy": 2726,
       "avoid": 2234,
       "hold": 2080,
       "insufficient_data": 3122,
       "strong_buy": 49
     },
-    "signals_n": 10210,
-    "screen_seconds_sum": 137845.30800000066,
-    "screen_seconds_n": 10210,
+    "signals_n": 10211,
+    "screen_seconds_sum": 137845.83800000066,
+    "screen_seconds_n": 10211,
     "outcomes": {
       "miss": 6367,
-      "saved": 3843
+      "saved": 3844
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
