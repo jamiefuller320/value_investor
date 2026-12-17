@@ -10098,35 +10098,10 @@
     "OXUR_BE_EQ",
     "PAY_BE_EQ",
     "PROX_BE_EQ",
-    "QFG_BE_EQ"
+    "QFG_BE_EQ",
+    "QRF_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "DIEG_BE_EQ",
-      "venue": "BE",
-      "yahoo": "DIEG.BR",
-      "isin": "BE0003698124",
-      "name": "DIEG",
-      "seconds": 39.157,
-      "outcome": "miss",
-      "at": "2026-12-17T04:16:39.578687+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.2,
-        "seconds": 0.862
-      },
-      "quoted_yahoo": "DIEG.BR",
-      "screen_yahoo": "DIEG.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.862,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "ECONB_BE_EQ",
       "venue": "BE",
@@ -11140,6 +11115,32 @@
       "home_resolved": false,
       "screen_seconds": 0.549,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "QRF_BE_EQ",
+      "venue": "BE",
+      "yahoo": "QRF.BR",
+      "isin": "BE0974272040",
+      "name": "QRF",
+      "seconds": 86.011,
+      "outcome": "saved",
+      "at": "2026-12-17T09:25:57.064002+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.639
+      },
+      "quoted_yahoo": "QRF.BR",
+      "screen_yahoo": "QRF.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.639,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133178,51 +133179,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:16:01.579450+00:00",
       "screen_yahoo": "MOUR.BR"
+    },
+    {
+      "t212_ticker": "QRF_BE_EQ",
+      "yahoo": "QRF.BR",
+      "name": "QRF",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:25:57.064002+00:00",
+      "screen_yahoo": "QRF.BR"
     }
   ],
   "last": {
-    "t212_ticker": "QFG_BE_EQ",
+    "t212_ticker": "QRF_BE_EQ",
     "venue": "BE",
-    "yahoo": "QFG.BR",
-    "isin": "BE0003730448",
-    "name": "QFG",
-    "seconds": 25.162,
-    "outcome": "miss",
-    "at": "2026-12-17T09:24:06.818219+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "QRF.BR",
+    "isin": "BE0974272040",
+    "name": "QRF",
+    "seconds": 86.011,
+    "outcome": "saved",
+    "at": "2026-12-17T09:25:57.064002+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/549300WR4XOEI43K6S68/2025-12-31/ESEF/BE/0/549300WR4XOEI43K6S68-2025-12-31-0-nl/reports/549300WR4XOEI43K6S68-2025-12-31-0-nl.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/549300WR4XOEI43K6S68/2024-12-31/ESEF/BE/0/549300WR4XOEI43K6S68-2024-12-31-0-nl/reports/549300WR4XOEI43K6S68-2024-12-31-0-nl.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.4,
-      "seconds": 0.549
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.639
     },
-    "quoted_yahoo": "QFG.BR",
-    "screen_yahoo": "QFG.BR",
+    "quoted_yahoo": "QRF.BR",
+    "screen_yahoo": "QRF.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.549,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.639,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "QRF_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:25:51.342799+00:00",
+  "updated_at": "2026-12-17T09:25:57.064002+00:00",
   "totals": {
-    "screened": 10097,
+    "screened": 10098,
     "signals": {
-      "buy": 2691,
+      "buy": 2692,
       "avoid": 2216,
       "hold": 2038,
       "insufficient_data": 3105,
       "strong_buy": 47
     },
-    "signals_n": 10097,
-    "screen_seconds_sum": 137724.95900000067,
-    "screen_seconds_n": 10097,
+    "signals_n": 10098,
+    "screen_seconds_sum": 137725.59800000067,
+    "screen_seconds_n": 10098,
     "outcomes": {
       "miss": 6259,
-      "saved": 3838
+      "saved": 3839
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
