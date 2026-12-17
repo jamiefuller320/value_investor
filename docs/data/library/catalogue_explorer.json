@@ -10182,35 +10182,10 @@
     "TKA_AT_EQ",
     "TRIP_AT_EQ",
     "UAC_AT_EQ",
-    "UBS_AT_EQ"
+    "UBS_AT_EQ",
+    "UHR_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FLU_AT_EQ",
-      "venue": "AT",
-      "yahoo": "FLU.VI",
-      "isin": "AT00000VIE62",
-      "name": "FLU",
-      "seconds": 19.958,
-      "outcome": "miss",
-      "at": "2026-12-17T10:02:58.579929+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.676
-      },
-      "quoted_yahoo": "FLU.VI",
-      "screen_yahoo": "FLU.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.676,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "GAGV_AT_EQ",
       "venue": "AT",
@@ -11224,6 +11199,32 @@
       "home_resolved": false,
       "screen_seconds": 0.512,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "UHR_AT_EQ",
+      "venue": "AT",
+      "yahoo": "UHR.VI",
+      "isin": "CH0012255151",
+      "name": "UHR",
+      "seconds": 43.724,
+      "outcome": "miss",
+      "at": "2026-12-17T10:33:17.244502+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.621
+      },
+      "quoted_yahoo": "UHR.VI",
+      "screen_yahoo": "UHR.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.621,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133502,50 +133503,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:30:11.506491+00:00",
       "screen_yahoo": "TKA.VI"
+    },
+    {
+      "t212_ticker": "UHR_AT_EQ",
+      "yahoo": "UHR.VI",
+      "name": "UHR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:33:17.244502+00:00",
+      "screen_yahoo": "UHR.VI"
     }
   ],
   "last": {
-    "t212_ticker": "UBS_AT_EQ",
+    "t212_ticker": "UHR_AT_EQ",
     "venue": "AT",
-    "yahoo": "UBS.VI",
-    "isin": "AT0000815402",
-    "name": "UBS",
-    "seconds": 42.293,
+    "yahoo": "UHR.VI",
+    "isin": "CH0012255151",
+    "name": "UHR",
+    "seconds": 43.724,
     "outcome": "miss",
-    "at": "2026-12-17T10:32:15.583782+00:00",
+    "at": "2026-12-17T10:33:17.244502+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.512
+      "seconds": 0.621
     },
-    "quoted_yahoo": "UBS.VI",
-    "screen_yahoo": "UBS.VI",
+    "quoted_yahoo": "UHR.VI",
+    "screen_yahoo": "UHR.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.512,
-    "signal": "hold"
+    "screen_seconds": 0.621,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "UHR_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:32:15.583782+00:00",
+  "updated_at": "2026-12-17T10:33:17.244502+00:00",
   "totals": {
-    "screened": 10181,
+    "screened": 10182,
     "signals": {
-      "buy": 2715,
+      "buy": 2716,
       "avoid": 2231,
       "hold": 2068,
       "insufficient_data": 3118,
       "strong_buy": 49
     },
-    "signals_n": 10181,
-    "screen_seconds_sum": 137812.85400000063,
-    "screen_seconds_n": 10181,
+    "signals_n": 10182,
+    "screen_seconds_sum": 137813.47500000065,
+    "screen_seconds_n": 10182,
     "outcomes": {
-      "miss": 6340,
+      "miss": 6341,
       "saved": 3841
     }
   },
