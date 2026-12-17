@@ -10119,35 +10119,10 @@
     "WEB_BE_EQ",
     "WEHB_BE_EQ",
     "ACAG_AT_EQ",
-    "ADKO_AT_EQ"
+    "ADKO_AT_EQ",
+    "AGR_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "KEYW_BE_EQ",
-      "venue": "BE",
-      "yahoo": "MONNI.BR",
-      "isin": "BE0974503352",
-      "name": "MONNI",
-      "seconds": 15.987,
-      "outcome": "saved",
-      "at": "2026-12-17T09:10:09.899513+00:00",
-      "rows": 1,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.9,
-        "seconds": 0.547
-      },
-      "quoted_yahoo": "MONNI.BR",
-      "screen_yahoo": "MONNI.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.547,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "KIN_BE_EQ",
       "venue": "BE",
@@ -11161,6 +11136,32 @@
       "home_resolved": false,
       "screen_seconds": 0.527,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "AGR_AT_EQ",
+      "venue": "AT",
+      "yahoo": "AGR.VI",
+      "isin": "AT000AGRANA3",
+      "name": "AGR",
+      "seconds": 13.694,
+      "outcome": "miss",
+      "at": "2026-12-17T09:41:20.645371+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.535
+      },
+      "quoted_yahoo": "AGR.VI",
+      "screen_yahoo": "AGR.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.535,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133259,50 +133260,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:39:08.143262+00:00",
       "screen_yahoo": "WEHB.BR"
+    },
+    {
+      "t212_ticker": "AGR_AT_EQ",
+      "yahoo": "AGR.VI",
+      "name": "AGR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:41:20.645371+00:00",
+      "screen_yahoo": "AGR.VI"
     }
   ],
   "last": {
-    "t212_ticker": "ADKO_AT_EQ",
+    "t212_ticker": "AGR_AT_EQ",
     "venue": "AT",
-    "yahoo": "ADKO.VI",
-    "isin": "AT000ADDIKO0",
-    "name": "ADKO",
-    "seconds": 29.6,
+    "yahoo": "AGR.VI",
+    "isin": "AT000AGRANA3",
+    "name": "AGR",
+    "seconds": 13.694,
     "outcome": "miss",
-    "at": "2026-12-17T09:40:56.011944+00:00",
+    "at": "2026-12-17T09:41:20.645371+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.65,
-      "seconds": 0.527
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.535
     },
-    "quoted_yahoo": "ADKO.VI",
-    "screen_yahoo": "ADKO.VI",
+    "quoted_yahoo": "AGR.VI",
+    "screen_yahoo": "AGR.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.527,
-    "signal": "hold"
+    "screen_seconds": 0.535,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "AGR_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:40:56.011944+00:00",
+  "updated_at": "2026-12-17T09:41:20.645371+00:00",
   "totals": {
-    "screened": 10118,
+    "screened": 10119,
     "signals": {
-      "buy": 2696,
+      "buy": 2697,
       "avoid": 2217,
       "hold": 2050,
       "insufficient_data": 3107,
       "strong_buy": 48
     },
-    "signals_n": 10118,
-    "screen_seconds_sum": 137744.33300000065,
-    "screen_seconds_n": 10118,
+    "signals_n": 10119,
+    "screen_seconds_sum": 137744.86800000066,
+    "screen_seconds_n": 10119,
     "outcomes": {
-      "miss": 6278,
+      "miss": 6279,
       "saved": 3840
     }
   },
