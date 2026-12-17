@@ -10084,35 +10084,10 @@
     "KIN_BE_EQ",
     "LEAS_BE_EQ",
     "MCC_BE_EQ",
-    "MIKO_BE_EQ"
+    "MIKO_BE_EQ",
+    "MLNEU_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BOTHE_BE_EQ",
-      "venue": "BE",
-      "yahoo": "BIOS.BR",
-      "isin": "BE0974280126",
-      "name": "BIOS",
-      "seconds": 39.572,
-      "outcome": "miss",
-      "at": "2026-12-17T04:04:36.597014+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 1.019
-      },
-      "quoted_yahoo": "BIOS.BR",
-      "screen_yahoo": "BIOS.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.019,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BPOST_BE_EQ",
       "venue": "BE",
@@ -11126,6 +11101,32 @@
       "home_resolved": false,
       "screen_seconds": 0.724,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MLNEU_BE_EQ",
+      "venue": "BE",
+      "yahoo": "MLNEU.BR",
+      "isin": "BE0003680916",
+      "name": "MLNEU",
+      "seconds": 33.381,
+      "outcome": "miss",
+      "at": "2026-12-17T09:14:20.263069+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.509
+      },
+      "quoted_yahoo": "MLNEU.BR",
+      "screen_yahoo": "MLNEU.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.509,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133146,57 +133147,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:11:12.120422+00:00",
       "screen_yahoo": "KIN.BR"
+    },
+    {
+      "t212_ticker": "MLNEU_BE_EQ",
+      "yahoo": "MLNEU.BR",
+      "name": "MLNEU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:14:20.263069+00:00",
+      "screen_yahoo": "MLNEU.BR"
     }
   ],
   "last": {
-    "t212_ticker": "MIKO_BE_EQ",
+    "t212_ticker": "MLNEU_BE_EQ",
     "venue": "BE",
-    "yahoo": "MIKO.BR",
-    "isin": "BE0003731453",
-    "name": "MIKO",
-    "seconds": 36.932,
-    "outcome": "saved",
-    "at": "2026-12-17T09:13:22.693380+00:00",
-    "rows": 1,
-    "filings": [
-      {
-        "title": null,
-        "date": "2024-12-31",
-        "url": "https://filings.xbrl.org/549300D8P364LFKJWN88/2024-12-31/ESEF/BE/0/549300D8P364LFKJWN88-2024-12-31-nl/reports/549300D8P364LFKJWN88-2024-12-31-nl.xhtml",
-        "has_body": true
-      }
-    ],
+    "yahoo": "MLNEU.BR",
+    "isin": "BE0003680916",
+    "name": "MLNEU",
+    "seconds": 33.381,
+    "outcome": "miss",
+    "at": "2026-12-17T09:14:20.263069+00:00",
+    "rows": 0,
+    "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.724
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.509
     },
-    "quoted_yahoo": "MIKO.BR",
-    "screen_yahoo": "MIKO.BR",
+    "quoted_yahoo": "MLNEU.BR",
+    "screen_yahoo": "MLNEU.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.724,
-    "signal": "hold"
+    "screen_seconds": 0.509,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MLNEU_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:14:13.709247+00:00",
+  "updated_at": "2026-12-17T09:14:20.263069+00:00",
   "totals": {
-    "screened": 10083,
+    "screened": 10084,
     "signals": {
-      "buy": 2689,
+      "buy": 2690,
       "avoid": 2212,
       "hold": 2031,
       "insufficient_data": 3104,
       "strong_buy": 47
     },
-    "signals_n": 10083,
-    "screen_seconds_sum": 137717.00300000067,
-    "screen_seconds_n": 10083,
+    "signals_n": 10084,
+    "screen_seconds_sum": 137717.51200000066,
+    "screen_seconds_n": 10084,
     "outcomes": {
-      "miss": 6245,
+      "miss": 6246,
       "saved": 3838
     }
   },
