@@ -10053,35 +10053,10 @@
     "CAND_BE_EQ",
     "CENER_BE_EQ",
     "CFEB_BE_EQ",
-    "COBH_BE_EQ"
+    "COBH_BE_EQ",
+    "COLR_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SQNs_EQ",
-      "venue": "SW",
-      "yahoo": "SQN.SW",
-      "isin": "CH1548235246",
-      "name": "SQN",
-      "seconds": 45.865,
-      "outcome": "miss",
-      "at": "2026-12-17T03:43:07.399907+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.8,
-        "seconds": 0.807
-      },
-      "quoted_yahoo": "SQN.SW",
-      "screen_yahoo": "SQN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.807,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SRAILs_EQ",
       "venue": "SW",
@@ -11095,6 +11070,32 @@
       "home_resolved": false,
       "screen_seconds": 1.396,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "COLR_BE_EQ",
+      "venue": "BE",
+      "yahoo": "COLR.BR",
+      "isin": "BE0974256852",
+      "name": "COLR",
+      "seconds": 22.935,
+      "outcome": "miss",
+      "at": "2026-12-17T04:12:31.073578+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.541
+      },
+      "quoted_yahoo": "COLR.BR",
+      "screen_yahoo": "COLR.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.541,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132896,50 +132897,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T04:11:23.387609+00:00",
       "screen_yahoo": "CFEB.BR"
+    },
+    {
+      "t212_ticker": "COLR_BE_EQ",
+      "yahoo": "COLR.BR",
+      "name": "COLR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:12:31.073578+00:00",
+      "screen_yahoo": "COLR.BR"
     }
   ],
   "last": {
-    "t212_ticker": "COBH_BE_EQ",
+    "t212_ticker": "COLR_BE_EQ",
     "venue": "BE",
-    "yahoo": "COBH.BR",
-    "isin": "BE0003519270",
-    "name": "COBH",
-    "seconds": 22.354,
+    "yahoo": "COLR.BR",
+    "isin": "BE0974256852",
+    "name": "COLR",
+    "seconds": 22.935,
     "outcome": "miss",
-    "at": "2026-12-17T04:11:54.802155+00:00",
+    "at": "2026-12-17T04:12:31.073578+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.7,
-      "seconds": 1.396
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.541
     },
-    "quoted_yahoo": "COBH.BR",
-    "screen_yahoo": "COBH.BR",
+    "quoted_yahoo": "COLR.BR",
+    "screen_yahoo": "COLR.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.396,
-    "signal": "hold"
+    "screen_seconds": 1.541,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "COLR_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:11:54.802155+00:00",
+  "updated_at": "2026-12-17T04:12:31.073578+00:00",
   "totals": {
-    "screened": 10052,
+    "screened": 10053,
     "signals": {
-      "buy": 2675,
+      "buy": 2676,
       "avoid": 2210,
       "hold": 2020,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10052,
-    "screen_seconds_sum": 137685.64800000066,
-    "screen_seconds_n": 10052,
+    "signals_n": 10053,
+    "screen_seconds_sum": 137687.18900000065,
+    "screen_seconds_n": 10053,
     "outcomes": {
-      "miss": 6218,
+      "miss": 6219,
       "saved": 3834
     }
   },
