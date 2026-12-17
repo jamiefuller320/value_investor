@@ -1,19 +1,13 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 2 · Updated 2026-12-16T22:40:56.296056+00:00 · Mode: structured_verdict_update_
+_Version 1 · Updated 2026-12-17T01:26:29.261683+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
 Verdict: accumulate
-Risk: medium
-Confidence: 0.62
-Rationale: FY26 OCF/FCF still imply dividend cover above 1× versus the screen, but zero models pass and thin verified ecosystem cash flow leave Tencent concentration and holding-structure risks open.
-RiskTags: customer_concentration, governance, accounting, leverage
-
-## Weekly updates
-
-### 2026-12-16T22:40:56.296056+00:00
-No material change: no news articles since the prior verdict refresh (2026-12-16T05:17Z).
-Screen cashflow inputs unchanged (FY26 OCF $1.61bn, FCF $1.40bn); Yahoo quarterly cashflow still empty, so TTM FCF remains unverified.
+Risk: high
+Confidence: 0.58
+Rationale: FY26 filings show ~US$1.6bn operating cash and ~US$1.4bn IFRS FCF (matching Yahoo annual, not verified TTM); H1 FY27 ex-Tencent dividend FCF was only US$59m, so the screen buy stands but conviction stays muted.
+RiskTags: governance, customer_concentration, leverage, accounting, regulatory, competitive
