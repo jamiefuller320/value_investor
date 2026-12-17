@@ -9871,35 +9871,10 @@
     "MVCE_EQ",
     "NBIE_EQ",
     "NEAE_EQ",
-    "NHHE_EQ"
+    "NHHE_EQ",
+    "NTH1E_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ENCe_EQ",
-      "venue": "MC",
-      "yahoo": "ENC.MC",
-      "isin": "ES0130625512",
-      "name": "ENC",
-      "seconds": 26.184,
-      "outcome": "miss",
-      "at": "2026-12-16T23:58:20.533599+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.001
-      },
-      "quoted_yahoo": "ENC.MC",
-      "screen_yahoo": "ENC.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.001,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "ENERe_EQ",
       "venue": "MC",
@@ -10913,6 +10888,32 @@
       "home_resolved": false,
       "screen_seconds": 5.451,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "NTH1e_EQ",
+      "venue": "MC",
+      "yahoo": "NTH.MC",
+      "isin": "ES0105043006",
+      "name": "NTH",
+      "seconds": 39.688,
+      "outcome": "miss",
+      "at": "2026-12-17T00:39:11.331038+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.242
+      },
+      "quoted_yahoo": "NTH.MC",
+      "screen_yahoo": "NTH.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.242,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131584,50 +131585,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:37:06.234533+00:00",
       "screen_yahoo": "NEA.MC"
+    },
+    {
+      "t212_ticker": "NTH1e_EQ",
+      "yahoo": "NTH.MC",
+      "name": "NTH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:39:11.331038+00:00",
+      "screen_yahoo": "NTH.MC"
     }
   ],
   "last": {
-    "t212_ticker": "NHHe_EQ",
+    "t212_ticker": "NTH1e_EQ",
     "venue": "MC",
-    "yahoo": "NHH.MC",
-    "isin": "ES0161560018",
-    "name": "NHH",
-    "seconds": 56.091,
+    "yahoo": "NTH.MC",
+    "isin": "ES0105043006",
+    "name": "NTH",
+    "seconds": 39.688,
     "outcome": "miss",
-    "at": "2026-12-17T00:38:16.597439+00:00",
+    "at": "2026-12-17T00:39:11.331038+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 5.451
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.242
     },
-    "quoted_yahoo": "NHH.MC",
-    "screen_yahoo": "NHH.MC",
+    "quoted_yahoo": "NTH.MC",
+    "screen_yahoo": "NTH.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 5.451,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.242,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NTH1e_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:38:16.597439+00:00",
+  "updated_at": "2026-12-17T00:39:11.331038+00:00",
   "totals": {
-    "screened": 9870,
+    "screened": 9871,
     "signals": {
-      "buy": 2607,
+      "buy": 2608,
       "avoid": 2187,
       "hold": 1947,
       "insufficient_data": 3085,
       "strong_buy": 44
     },
-    "signals_n": 9870,
-    "screen_seconds_sum": 137434.2560000007,
-    "screen_seconds_n": 9870,
+    "signals_n": 9871,
+    "screen_seconds_sum": 137435.4980000007,
+    "screen_seconds_n": 9871,
     "outcomes": {
-      "miss": 6037,
+      "miss": 6038,
       "saved": 3833
     }
   },
