@@ -10105,35 +10105,10 @@
     "ROU_BE_EQ",
     "SCHD_BE_EQ",
     "SEQUA_BE_EQ",
-    "SHUR_BE_EQ"
+    "SHUR_BE_EQ",
+    "SIP_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "FLOB_BE_EQ",
-      "venue": "BE",
-      "yahoo": "FLOB.BR",
-      "isin": "BE0974502347",
-      "name": "FLOB",
-      "seconds": 10.708,
-      "outcome": "miss",
-      "at": "2026-12-17T04:21:29.167544+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.018
-      },
-      "quoted_yahoo": "FLOB.BR",
-      "screen_yahoo": "FLOB.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.018,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "FLUX_BE_EQ",
       "venue": "BE",
@@ -11147,6 +11122,32 @@
       "home_resolved": false,
       "screen_seconds": 0.569,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SIP_BE_EQ",
+      "venue": "BE",
+      "yahoo": "SIP.BR",
+      "isin": "BE0003898187",
+      "name": "SIP",
+      "seconds": 31.5,
+      "outcome": "miss",
+      "at": "2026-12-17T09:30:37.024371+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.697
+      },
+      "quoted_yahoo": "SIP.BR",
+      "screen_yahoo": "SIP.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.697,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133203,50 +133204,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:27:51.074876+00:00",
       "screen_yahoo": "ROU.BR"
+    },
+    {
+      "t212_ticker": "SIP_BE_EQ",
+      "yahoo": "SIP.BR",
+      "name": "SIP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:30:37.024371+00:00",
+      "screen_yahoo": "SIP.BR"
     }
   ],
   "last": {
-    "t212_ticker": "SHUR_BE_EQ",
+    "t212_ticker": "SIP_BE_EQ",
     "venue": "BE",
-    "yahoo": "SHUR.BR",
-    "isin": "GG00BQZCBZ44",
-    "name": "SHUR",
-    "seconds": 31.82,
+    "yahoo": "SIP.BR",
+    "isin": "BE0003898187",
+    "name": "SIP",
+    "seconds": 31.5,
     "outcome": "miss",
-    "at": "2026-12-17T09:29:47.712972+00:00",
+    "at": "2026-12-17T09:30:37.024371+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.569
+      "seconds": 0.697
     },
-    "quoted_yahoo": "SHUR.BR",
-    "screen_yahoo": "SHUR.BR",
+    "quoted_yahoo": "SIP.BR",
+    "screen_yahoo": "SIP.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.569,
-    "signal": "hold"
+    "screen_seconds": 0.697,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SIP_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:30:32.928600+00:00",
+  "updated_at": "2026-12-17T09:30:37.024371+00:00",
   "totals": {
-    "screened": 10104,
+    "screened": 10105,
     "signals": {
-      "buy": 2693,
+      "buy": 2694,
       "avoid": 2216,
       "hold": 2042,
       "insufficient_data": 3106,
       "strong_buy": 47
     },
-    "signals_n": 10104,
-    "screen_seconds_sum": 137732.40100000068,
-    "screen_seconds_n": 10104,
+    "signals_n": 10105,
+    "screen_seconds_sum": 137733.09800000067,
+    "screen_seconds_n": 10105,
     "outcomes": {
-      "miss": 6265,
+      "miss": 6266,
       "saved": 3839
     }
   },
