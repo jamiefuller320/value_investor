@@ -10015,35 +10015,10 @@
     "SOONS_EQ",
     "SPSNS_EQ",
     "SQNS_EQ",
-    "SRAILS_EQ"
+    "SRAILS_EQ",
+    "STGNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LANDs_EQ",
-      "venue": "SW",
-      "yahoo": "LAND.SW",
-      "isin": "CH0371153492",
-      "name": "LAND",
-      "seconds": 44.992,
-      "outcome": "miss",
-      "at": "2026-12-17T03:11:33.153367+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.884
-      },
-      "quoted_yahoo": "LAND.SW",
-      "screen_yahoo": "LAND.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.884,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "LECNs_EQ",
       "venue": "SW",
@@ -11057,6 +11032,32 @@
       "home_resolved": false,
       "screen_seconds": 1.27,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "STGNs_EQ",
+      "venue": "SW",
+      "yahoo": "STGN.SW",
+      "isin": "CH0002361068",
+      "name": "STGN",
+      "seconds": 13.439,
+      "outcome": "miss",
+      "at": "2026-12-17T03:44:19.641710+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.896
+      },
+      "quoted_yahoo": "STGN.SW",
+      "screen_yahoo": "STGN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.896,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132705,50 +132706,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:41:16.011492+00:00",
       "screen_yahoo": "SOON.SW"
+    },
+    {
+      "t212_ticker": "STGNs_EQ",
+      "yahoo": "STGN.SW",
+      "name": "STGN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:44:19.641710+00:00",
+      "screen_yahoo": "STGN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "SRAILs_EQ",
+    "t212_ticker": "STGNs_EQ",
     "venue": "SW",
-    "yahoo": "SRAIL.SW",
-    "isin": "CH0002178181",
-    "name": "SRAIL",
-    "seconds": 35.67,
+    "yahoo": "STGN.SW",
+    "isin": "CH0002361068",
+    "name": "STGN",
+    "seconds": 13.439,
     "outcome": "miss",
-    "at": "2026-12-17T03:43:56.865583+00:00",
+    "at": "2026-12-17T03:44:19.641710+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.27
+      "seconds": 0.896
     },
-    "quoted_yahoo": "SRAIL.SW",
-    "screen_yahoo": "SRAIL.SW",
+    "quoted_yahoo": "STGN.SW",
+    "screen_yahoo": "STGN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.27,
-    "signal": "hold"
+    "screen_seconds": 0.896,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "STGNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:43:56.865583+00:00",
+  "updated_at": "2026-12-17T03:44:19.641710+00:00",
   "totals": {
-    "screened": 10014,
+    "screened": 10015,
     "signals": {
-      "buy": 2658,
+      "buy": 2659,
       "avoid": 2202,
       "hold": 2008,
       "insufficient_data": 3100,
       "strong_buy": 46
     },
-    "signals_n": 10014,
-    "screen_seconds_sum": 137639.26500000063,
-    "screen_seconds_n": 10014,
+    "signals_n": 10015,
+    "screen_seconds_sum": 137640.16100000063,
+    "screen_seconds_n": 10015,
     "outcomes": {
-      "miss": 6181,
+      "miss": 6182,
       "saved": 3833
     }
   },
