@@ -10142,35 +10142,10 @@
     "COPN_AT_EQ",
     "ETS_AT_EQ",
     "FACC_AT_EQ",
-    "FKA_AT_EQ"
+    "FKA_AT_EQ",
+    "FLU_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SCHD_BE_EQ",
-      "venue": "BE",
-      "yahoo": "SCHD.BR",
-      "isin": "BE0012378593",
-      "name": "SCHD",
-      "seconds": 29.288,
-      "outcome": "miss",
-      "at": "2026-12-17T09:28:31.216093+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.651
-      },
-      "quoted_yahoo": "SCHD.BR",
-      "screen_yahoo": "SCHD.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.651,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "SEQUA_BE_EQ",
       "venue": "BE",
@@ -11184,6 +11159,32 @@
       "home_resolved": false,
       "screen_seconds": 0.667,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "FLU_AT_EQ",
+      "venue": "AT",
+      "yahoo": "FLU.VI",
+      "isin": "AT00000VIE62",
+      "name": "FLU",
+      "seconds": 19.958,
+      "outcome": "miss",
+      "at": "2026-12-17T10:02:58.579929+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.676
+      },
+      "quoted_yahoo": "FLU.VI",
+      "screen_yahoo": "FLU.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.676,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133345,50 +133346,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:01:12.596011+00:00",
       "screen_yahoo": "FACC.VI"
+    },
+    {
+      "t212_ticker": "FLU_AT_EQ",
+      "yahoo": "FLU.VI",
+      "name": "FLU",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:02:58.579929+00:00",
+      "screen_yahoo": "FLU.VI"
     }
   ],
   "last": {
-    "t212_ticker": "FKA_AT_EQ",
+    "t212_ticker": "FLU_AT_EQ",
     "venue": "AT",
-    "yahoo": "FKA.VI",
-    "isin": "AT0000762406",
-    "name": "FKA",
-    "seconds": 49.674,
+    "yahoo": "FLU.VI",
+    "isin": "AT00000VIE62",
+    "name": "FLU",
+    "seconds": 19.958,
     "outcome": "miss",
-    "at": "2026-12-17T10:02:20.073779+00:00",
+    "at": "2026-12-17T10:02:58.579929+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.667
+      "seconds": 0.676
     },
-    "quoted_yahoo": "FKA.VI",
-    "screen_yahoo": "FKA.VI",
+    "quoted_yahoo": "FLU.VI",
+    "screen_yahoo": "FLU.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.667,
-    "signal": "hold"
+    "screen_seconds": 0.676,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FLU_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:02:20.073779+00:00",
+  "updated_at": "2026-12-17T10:02:58.579929+00:00",
   "totals": {
-    "screened": 10141,
+    "screened": 10142,
     "signals": {
-      "buy": 2703,
+      "buy": 2704,
       "avoid": 2221,
       "hold": 2056,
       "insufficient_data": 3113,
       "strong_buy": 48
     },
-    "signals_n": 10141,
-    "screen_seconds_sum": 137776.5380000006,
-    "screen_seconds_n": 10141,
+    "signals_n": 10142,
+    "screen_seconds_sum": 137777.21400000062,
+    "screen_seconds_n": 10142,
     "outcomes": {
-      "miss": 6300,
+      "miss": 6301,
       "saved": 3841
     }
   },
