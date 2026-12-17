@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-16T14:18:21.624036+00:00
+Track: `buy_tier_level` · updated 2026-12-17T14:18:35.460469+00:00
 
 ## Portfolio loser feedback
 
@@ -13,7 +13,7 @@ Track: `buy_tier_level` · updated 2026-12-16T14:18:21.624036+00:00
 ## Holding reviews
 
 ### CA.PA — weakening / watch_review (-7.2%)
-- research verdict neutral
+- research verdict caution
 - still strong_buy
 - cheapness family still passes
 

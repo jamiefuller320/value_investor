@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-16T14:18:19.944911+00:00
+Track: `buy_tier_level` · updated 2026-12-17T14:18:33.494877+00:00
 
 ## Portfolio loser feedback
 
@@ -22,9 +22,10 @@ Track: `buy_tier_level` · updated 2026-12-16T14:18:19.944911+00:00
 - conviction 83%
 
 ### TRI.L — weakening / watch_review (-5.8%)
-- conviction 30% below intact floor
+- research verdict neutral
+- conviction 25% below intact floor
 - still buy
-- research accumulate
+- cheapness family still passes
 
 ### CARD.L — intact / hold_tolerate (-4.3%)
 - still strong_buy

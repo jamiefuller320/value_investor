@@ -1,12 +1,12 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-16T14:18:48.282668+00:00
+Track: `buy_tier_level` · updated 2026-12-17T14:19:04.618202+00:00
 
 ## Portfolio loser feedback
 
 - Losers: **2** / 4 (50% count, 50% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
-- Balancing hint: `hold_intact_review_selection`
+- Balancing hint: `trim_weakening_losers`
 - Selection feedback:
   - quality fails more often among losers (50% vs 0%)
 
@@ -20,13 +20,10 @@ Track: `buy_tier_level` · updated 2026-12-16T14:18:48.282668+00:00
 - data_quality 1.00
 - conviction 55%
 
-### OMV.VI — intact / hold_tolerate (-7.6%)
-- price drawdown alone does not invalidate value thesis
+### OMV.VI — weakening / watch_review (-7.6%)
+- research verdict caution
 - still strong_buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 71%
 
 ### ANDR.VI — intact / hold_tolerate (-0.9%)
 - still buy
