@@ -10114,35 +10114,10 @@
     "TITC_BE_EQ",
     "TUB_BE_EQ",
     "UNI_BE_EQ",
-    "UPG_BE_EQ"
+    "UPG_BE_EQ",
+    "VGP_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "IMMO_BE_EQ",
-      "venue": "BE",
-      "yahoo": "IMMO.BR",
-      "isin": "BE0003599108",
-      "name": "IMMO",
-      "seconds": 47.723,
-      "outcome": "miss",
-      "at": "2026-12-17T09:07:18.026477+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.551
-      },
-      "quoted_yahoo": "IMMO.BR",
-      "screen_yahoo": "IMMO.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.551,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "INCLU_BE_EQ",
       "venue": "BE",
@@ -11156,6 +11131,32 @@
       "home_resolved": false,
       "screen_seconds": 0.507,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "VGP_BE_EQ",
+      "venue": "BE",
+      "yahoo": "VGP.BR",
+      "isin": "BE0003878957",
+      "name": "VGP",
+      "seconds": 32.488,
+      "outcome": "saved",
+      "at": "2026-12-17T09:37:23.083876+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "hold",
+        "fits": false,
+        "data_quality_score": 1.0,
+        "seconds": 0.732
+      },
+      "quoted_yahoo": "VGP.BR",
+      "screen_yahoo": "VGP.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.732,
+      "signal": "hold"
     }
   ],
   "handoffs": [
@@ -133248,48 +133249,61 @@
     }
   ],
   "last": {
-    "t212_ticker": "UPG_BE_EQ",
+    "t212_ticker": "VGP_BE_EQ",
     "venue": "BE",
-    "yahoo": "BANQ.BR",
-    "isin": "BE0974371032",
-    "name": "BANQ",
-    "seconds": 13.695,
-    "outcome": "miss",
-    "at": "2026-12-17T09:36:39.401776+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "VGP.BR",
+    "isin": "BE0003878957",
+    "name": "VGP",
+    "seconds": 32.488,
+    "outcome": "saved",
+    "at": "2026-12-17T09:37:23.083876+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2021-12-31",
+        "url": "https://filings.xbrl.org/315700NENYPIXFR94T49/2021-12-31/ESEF/BE/0/315700NENYPIXFR94T49-2021-12-31-nl/reports/315700NENYPIXFR94T49-2021-12-31-nl.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2020-12-31",
+        "url": "https://filings.xbrl.org/315700NENYPIXFR94T49/2020-12-31/ESEF/BE/0/315700NENYPIXFR94T49-2020-12-31/reports/315700NENYPIXFR94T49-2020-12-31.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "avoid",
+      "signal": "hold",
       "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.507
+      "data_quality_score": 1.0,
+      "seconds": 0.732
     },
-    "quoted_yahoo": "BANQ.BR",
-    "screen_yahoo": "BANQ.BR",
+    "quoted_yahoo": "VGP.BR",
+    "screen_yahoo": "VGP.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.507,
-    "signal": "avoid"
+    "screen_seconds": 0.732,
+    "signal": "hold"
   },
-  "updated_at": "2026-12-17T09:36:39.401776+00:00",
+  "updated_at": "2026-12-17T09:37:23.083876+00:00",
   "totals": {
-    "screened": 10113,
+    "screened": 10114,
     "signals": {
       "buy": 2695,
       "avoid": 2217,
-      "hold": 2046,
+      "hold": 2047,
       "insufficient_data": 3107,
       "strong_buy": 48
     },
-    "signals_n": 10113,
-    "screen_seconds_sum": 137741.15400000068,
-    "screen_seconds_n": 10113,
+    "signals_n": 10114,
+    "screen_seconds_sum": 137741.88600000067,
+    "screen_seconds_n": 10114,
     "outcomes": {
       "miss": 6274,
-      "saved": 3839
+      "saved": 3840
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
