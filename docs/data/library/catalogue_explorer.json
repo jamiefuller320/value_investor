@@ -10237,35 +10237,10 @@
     "LIGHTA_EQ",
     "MICCA_EQ",
     "MTRKA_EQ",
-    "NAIA_EQ"
+    "NAIA_EQ",
+    "NEDAPA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALQa_EQ",
-      "venue": "AS",
-      "yahoo": "ALQ.AS",
-      "isin": "ES0105366001",
-      "name": "ALQ",
-      "seconds": 42.622,
-      "outcome": "miss",
-      "at": "2026-12-17T10:43:46.479594+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.958
-      },
-      "quoted_yahoo": "ALQ.AS",
-      "screen_yahoo": "ALQ.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.958,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "AMGa_EQ",
       "venue": "AS",
@@ -11279,6 +11254,32 @@
       "home_resolved": false,
       "screen_seconds": 1.117,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "NEDAPa_EQ",
+      "venue": "AS",
+      "yahoo": "NEDAP.AS",
+      "isin": "NL0000371243",
+      "name": "NEDAP",
+      "seconds": 109.612,
+      "outcome": "saved",
+      "at": "2026-12-17T15:03:31.418021+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.179
+      },
+      "quoted_yahoo": "NEDAP.AS",
+      "screen_yahoo": "NEDAP.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.179,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135197,51 +135198,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T11:22:16.854682+00:00",
       "screen_yahoo": "LIGHT.AS"
+    },
+    {
+      "t212_ticker": "NEDAPa_EQ",
+      "yahoo": "NEDAP.AS",
+      "name": "NEDAP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:03:31.418021+00:00",
+      "screen_yahoo": "NEDAP.AS"
     }
   ],
   "last": {
-    "t212_ticker": "NAIa_EQ",
+    "t212_ticker": "NEDAPa_EQ",
     "venue": "AS",
-    "yahoo": "NAI.AS",
-    "isin": "NL0015000CG2",
-    "name": "NAI",
-    "seconds": 37.866,
-    "outcome": "miss",
-    "at": "2026-12-17T15:01:30.041378+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "NEDAP.AS",
+    "isin": "NL0000371243",
+    "name": "NEDAP",
+    "seconds": 109.612,
+    "outcome": "saved",
+    "at": "2026-12-17T15:03:31.418021+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/724500X4WAS3V33MVX37/2025-12-31/ESEF/NL/0/724500X4WAS3V33MVX37-2025-12-31-1-en/reports/7724500X4WAS3V33MVX37-2025-12-31-1-en.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/724500X4WAS3V33MVX37/2024-12-31/ESEF/NL/0/Nedap-2024-12-31-0-en/reports/Nedap-2024-12-31-0-en.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.117
+      "seconds": 1.179
     },
-    "quoted_yahoo": "NAI.AS",
-    "screen_yahoo": "NAI.AS",
+    "quoted_yahoo": "NEDAP.AS",
+    "screen_yahoo": "NEDAP.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.117,
-    "signal": "hold"
+    "screen_seconds": 1.179,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "NEDAPa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:03:07.382638+00:00",
+  "updated_at": "2026-12-17T15:03:31.418021+00:00",
   "totals": {
-    "screened": 10236,
+    "screened": 10237,
     "signals": {
-      "buy": 2736,
+      "buy": 2737,
       "avoid": 2239,
       "hold": 2088,
       "insufficient_data": 3123,
       "strong_buy": 50
     },
-    "signals_n": 10236,
-    "screen_seconds_sum": 137866.22400000066,
-    "screen_seconds_n": 10236,
+    "signals_n": 10237,
+    "screen_seconds_sum": 137867.40300000066,
+    "screen_seconds_n": 10237,
     "outcomes": {
       "miss": 6391,
-      "saved": 3845
+      "saved": 3846
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
