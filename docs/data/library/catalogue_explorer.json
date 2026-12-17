@@ -10272,35 +10272,10 @@
     "SLBEN_PT_EQ",
     "SNC_PT_EQ",
     "TDSA_PT_EQ",
-    "VAF_PT_EQ"
+    "VAF_PT_EQ",
+    "ABO_BB_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "KENDRa_EQ",
-      "venue": "AS",
-      "yahoo": "KENDR.AS",
-      "isin": "NL0000852531",
-      "name": "KENDR",
-      "seconds": 34.596,
-      "outcome": "miss",
-      "at": "2026-12-17T11:20:50.519378+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "strong_buy",
-        "fits": true,
-        "data_quality_score": 0.95,
-        "seconds": 0.556
-      },
-      "quoted_yahoo": "KENDR.AS",
-      "screen_yahoo": "KENDR.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.556,
-      "signal": "strong_buy"
-    },
     {
       "t212_ticker": "LIGHTa_EQ",
       "venue": "AS",
@@ -11314,6 +11289,32 @@
       "home_resolved": false,
       "screen_seconds": 4.761,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ABO_BB_EQ",
+      "venue": "BB",
+      "yahoo": "ABO.BR",
+      "isin": "BE0974278104",
+      "name": "ABO",
+      "seconds": 79.597,
+      "outcome": "miss",
+      "at": "2026-12-17T15:37:06.644556+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.325
+      },
+      "quoted_yahoo": "ABO.BR",
+      "screen_yahoo": "ABO.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.325,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -135340,50 +135341,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T15:33:11.828139+00:00",
       "screen_yahoo": "SNC.LS"
+    },
+    {
+      "t212_ticker": "ABO_BB_EQ",
+      "yahoo": "ABO.BR",
+      "name": "ABO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T15:37:06.644556+00:00",
+      "screen_yahoo": "ABO.BR"
     }
   ],
   "last": {
-    "t212_ticker": "VAF_PT_EQ",
-    "venue": "PT",
-    "yahoo": "VAF.LS",
-    "isin": "PTVAA0AM0019",
-    "name": "VAF",
-    "seconds": 49.112,
+    "t212_ticker": "ABO_BB_EQ",
+    "venue": "BB",
+    "yahoo": "ABO.BR",
+    "isin": "BE0974278104",
+    "name": "ABO",
+    "seconds": 79.597,
     "outcome": "miss",
-    "at": "2026-12-17T15:35:31.222080+00:00",
+    "at": "2026-12-17T15:37:06.644556+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.761
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.325
     },
-    "quoted_yahoo": "VAF.LS",
-    "screen_yahoo": "VAF.LS",
+    "quoted_yahoo": "ABO.BR",
+    "screen_yahoo": "ABO.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.761,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.325,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ABO_BB_EQ"
+    }
   },
-  "updated_at": "2026-12-17T15:36:22.725910+00:00",
+  "updated_at": "2026-12-17T15:37:06.644556+00:00",
   "totals": {
-    "screened": 10271,
+    "screened": 10272,
     "signals": {
-      "buy": 2748,
+      "buy": 2749,
       "avoid": 2245,
       "hold": 2102,
       "insufficient_data": 3126,
       "strong_buy": 50
     },
-    "signals_n": 10271,
-    "screen_seconds_sum": 137919.58600000068,
-    "screen_seconds_n": 10271,
+    "signals_n": 10272,
+    "screen_seconds_sum": 137920.9110000007,
+    "screen_seconds_n": 10272,
     "outcomes": {
-      "miss": 6423,
+      "miss": 6424,
       "saved": 3848
     }
   },
