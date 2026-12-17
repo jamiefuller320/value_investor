@@ -10189,35 +10189,10 @@
     "WOL_AT_EQ",
     "WPB_AT_EQ",
     "WXF_AT_EQ",
-    "XRAY_AT_EQ"
+    "XRAY_AT_EQ",
+    "YELP_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "JJSE_AT_EQ",
-      "venue": "AT",
-      "yahoo": "MER.VI",
-      "isin": "DE000A30U9U8",
-      "name": "MER",
-      "seconds": 40.029,
-      "outcome": "miss",
-      "at": "2026-12-17T10:09:03.591857+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.25,
-        "seconds": 0.589
-      },
-      "quoted_yahoo": "MER.VI",
-      "screen_yahoo": "MER.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.589,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "JKS_AT_EQ",
       "venue": "AT",
@@ -11231,6 +11206,32 @@
       "home_resolved": false,
       "screen_seconds": 0.694,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "YELP_AT_EQ",
+      "venue": "AT",
+      "yahoo": "YELP.VI",
+      "isin": "US9858171054",
+      "name": "YELP",
+      "seconds": 3.115,
+      "outcome": "miss",
+      "at": "2026-12-17T10:37:07.105386+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.583
+      },
+      "quoted_yahoo": "YELP.VI",
+      "screen_yahoo": "YELP.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.583,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133527,50 +133528,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:33:41.735862+00:00",
       "screen_yahoo": "VACN.VI"
+    },
+    {
+      "t212_ticker": "YELP_AT_EQ",
+      "yahoo": "YELP.VI",
+      "name": "YELP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:37:07.105386+00:00",
+      "screen_yahoo": "YELP.VI"
     }
   ],
   "last": {
-    "t212_ticker": "XRAY_AT_EQ",
+    "t212_ticker": "YELP_AT_EQ",
     "venue": "AT",
-    "yahoo": "XRAY.VI",
-    "isin": "US24906P1093",
-    "name": "XRAY",
-    "seconds": 7.711,
+    "yahoo": "YELP.VI",
+    "isin": "US9858171054",
+    "name": "YELP",
+    "seconds": 3.115,
     "outcome": "miss",
-    "at": "2026-12-17T10:36:52.508209+00:00",
+    "at": "2026-12-17T10:37:07.105386+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.694
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.583
     },
-    "quoted_yahoo": "XRAY.VI",
-    "screen_yahoo": "XRAY.VI",
+    "quoted_yahoo": "YELP.VI",
+    "screen_yahoo": "YELP.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.694,
-    "signal": "avoid"
+    "screen_seconds": 0.583,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "YELP_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:36:52.508209+00:00",
+  "updated_at": "2026-12-17T10:37:07.105386+00:00",
   "totals": {
-    "screened": 10188,
+    "screened": 10189,
     "signals": {
-      "buy": 2717,
+      "buy": 2718,
       "avoid": 2232,
       "hold": 2071,
       "insufficient_data": 3119,
       "strong_buy": 49
     },
-    "signals_n": 10188,
-    "screen_seconds_sum": 137820.37400000062,
-    "screen_seconds_n": 10188,
+    "signals_n": 10189,
+    "screen_seconds_sum": 137820.95700000064,
+    "screen_seconds_n": 10189,
     "outcomes": {
-      "miss": 6347,
+      "miss": 6348,
       "saved": 3841
     }
   },
