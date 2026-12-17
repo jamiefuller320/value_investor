@@ -10087,35 +10087,10 @@
     "MIKO_BE_EQ",
     "MLNEU_BE_EQ",
     "MLTV_BE_EQ",
-    "MOP_BE_EQ"
+    "MOP_BE_EQ",
+    "MOUR_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BTLS_BE_EQ",
-      "venue": "BE",
-      "yahoo": "BTLS.BR",
-      "isin": "BE0974386188",
-      "name": "BTLS",
-      "seconds": 42.076,
-      "outcome": "miss",
-      "at": "2026-12-17T04:07:39.093906+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.173
-      },
-      "quoted_yahoo": "BTLS.BR",
-      "screen_yahoo": "BTLS.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.173,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "CAMB_BE_EQ",
       "venue": "BE",
@@ -11129,6 +11104,32 @@
       "home_resolved": false,
       "screen_seconds": 0.54,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MOUR_BE_EQ",
+      "venue": "BE",
+      "yahoo": "MOUR.BR",
+      "isin": "BE0003602134",
+      "name": "MOUR",
+      "seconds": 1.903,
+      "outcome": "miss",
+      "at": "2026-12-17T09:16:01.579450+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.492
+      },
+      "quoted_yahoo": "MOUR.BR",
+      "screen_yahoo": "MOUR.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.492,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133158,50 +133159,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:14:20.263069+00:00",
       "screen_yahoo": "MLNEU.BR"
+    },
+    {
+      "t212_ticker": "MOUR_BE_EQ",
+      "yahoo": "MOUR.BR",
+      "name": "MOUR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:16:01.579450+00:00",
+      "screen_yahoo": "MOUR.BR"
     }
   ],
   "last": {
-    "t212_ticker": "MOP_BE_EQ",
+    "t212_ticker": "MOUR_BE_EQ",
     "venue": "BE",
-    "yahoo": "MOP.BR",
-    "isin": "NL0000488153",
-    "name": "MOP",
-    "seconds": 35.466,
+    "yahoo": "MOUR.BR",
+    "isin": "BE0003602134",
+    "name": "MOUR",
+    "seconds": 1.903,
     "outcome": "miss",
-    "at": "2026-12-17T09:15:41.354816+00:00",
+    "at": "2026-12-17T09:16:01.579450+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.54
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.492
     },
-    "quoted_yahoo": "MOP.BR",
-    "screen_yahoo": "MOP.BR",
+    "quoted_yahoo": "MOUR.BR",
+    "screen_yahoo": "MOUR.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.54,
-    "signal": "hold"
+    "screen_seconds": 0.492,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MOUR_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:15:48.857745+00:00",
+  "updated_at": "2026-12-17T09:16:01.579450+00:00",
   "totals": {
-    "screened": 10086,
+    "screened": 10087,
     "signals": {
-      "buy": 2690,
+      "buy": 2691,
       "avoid": 2213,
       "hold": 2032,
       "insufficient_data": 3104,
       "strong_buy": 47
     },
-    "signals_n": 10086,
-    "screen_seconds_sum": 137718.76500000065,
-    "screen_seconds_n": 10086,
+    "signals_n": 10087,
+    "screen_seconds_sum": 137719.25700000065,
+    "screen_seconds_n": 10087,
     "outcomes": {
-      "miss": 6248,
+      "miss": 6249,
       "saved": 3838
     }
   },
