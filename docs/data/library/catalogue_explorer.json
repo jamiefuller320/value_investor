@@ -10110,35 +10110,10 @@
     "SOFT_BE_EQ",
     "SPA_BE_EQ",
     "TERB_BE_EQ",
-    "TESB_BE_EQ"
+    "TESB_BE_EQ",
+    "TITC_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "HYL_BE_EQ",
-      "venue": "BE",
-      "yahoo": "HYL.BR",
-      "isin": "BE0974363955",
-      "name": "HYL",
-      "seconds": 18.008,
-      "outcome": "miss",
-      "at": "2026-12-17T09:03:12.180824+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.714
-      },
-      "quoted_yahoo": "HYL.BR",
-      "screen_yahoo": "HYL.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.714,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "IBAB_BE_EQ",
       "venue": "BE",
@@ -11152,6 +11127,32 @@
       "home_resolved": false,
       "screen_seconds": 0.633,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TITC_BE_EQ",
+      "venue": "BE",
+      "yahoo": "TITC.BR",
+      "isin": "BE0974338700",
+      "name": "TITC",
+      "seconds": 22.74,
+      "outcome": "miss",
+      "at": "2026-12-17T09:35:07.503911+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "strong_buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.812
+      },
+      "quoted_yahoo": "TITC.BR",
+      "screen_yahoo": "TITC.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.812,
+      "signal": "strong_buy"
     }
   ],
   "handoffs": [
@@ -133232,50 +133233,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:33:04.284430+00:00",
       "screen_yahoo": "SPA.BR"
+    },
+    {
+      "t212_ticker": "TITC_BE_EQ",
+      "yahoo": "TITC.BR",
+      "name": "TITC",
+      "signal": "strong_buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:35:07.503911+00:00",
+      "screen_yahoo": "TITC.BR"
     }
   ],
   "last": {
-    "t212_ticker": "TESB_BE_EQ",
+    "t212_ticker": "TITC_BE_EQ",
     "venue": "BE",
-    "yahoo": "TESB.BR",
-    "isin": "BE0003555639",
-    "name": "TESB",
-    "seconds": 43.393,
+    "yahoo": "TITC.BR",
+    "isin": "BE0974338700",
+    "name": "TITC",
+    "seconds": 22.74,
     "outcome": "miss",
-    "at": "2026-12-17T09:34:27.030697+00:00",
+    "at": "2026-12-17T09:35:07.503911+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "strong_buy",
+      "fits": true,
       "data_quality_score": 0.95,
-      "seconds": 0.633
+      "seconds": 0.812
     },
-    "quoted_yahoo": "TESB.BR",
-    "screen_yahoo": "TESB.BR",
+    "quoted_yahoo": "TITC.BR",
+    "screen_yahoo": "TITC.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.633,
-    "signal": "hold"
+    "screen_seconds": 0.812,
+    "signal": "strong_buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "strong_buy",
+      "t212_ticker": "TITC_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:35:02.601698+00:00",
+  "updated_at": "2026-12-17T09:35:07.503911+00:00",
   "totals": {
-    "screened": 10109,
+    "screened": 10110,
     "signals": {
       "buy": 2695,
       "avoid": 2216,
       "hold": 2044,
       "insufficient_data": 3107,
-      "strong_buy": 47
+      "strong_buy": 48
     },
-    "signals_n": 10109,
-    "screen_seconds_sum": 137738.82700000066,
-    "screen_seconds_n": 10109,
+    "signals_n": 10110,
+    "screen_seconds_sum": 137739.63900000066,
+    "screen_seconds_n": 10110,
     "outcomes": {
-      "miss": 6270,
+      "miss": 6271,
       "saved": 3839
     }
   },
