@@ -9960,35 +9960,10 @@
     "ENRSS_EQ",
     "EVES_EQ",
     "FHZNS_EQ",
-    "FINS_EQ"
+    "FINS_EQ",
+    "FORNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ADVNs_EQ",
-      "venue": "SW",
-      "yahoo": "ADVN.SW",
-      "isin": "CH0008967926",
-      "name": "ADVN",
-      "seconds": 35.985,
-      "outcome": "miss",
-      "at": "2026-12-17T02:33:13.980197+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.184
-      },
-      "quoted_yahoo": "ADVN.SW",
-      "screen_yahoo": "ADVN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.184,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "AEROs_EQ",
       "venue": "SW",
@@ -11002,6 +10977,32 @@
       "home_resolved": false,
       "screen_seconds": 1.067,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FORNs_EQ",
+      "venue": "SW",
+      "yahoo": "FORN.SW",
+      "isin": "CH0003541510",
+      "name": "FORN",
+      "seconds": 15.658,
+      "outcome": "miss",
+      "at": "2026-12-17T02:59:11.142365+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.166
+      },
+      "quoted_yahoo": "FORN.SW",
+      "screen_yahoo": "FORN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.166,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132488,50 +132489,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:57:22.198411+00:00",
       "screen_yahoo": "FHZN.SW"
+    },
+    {
+      "t212_ticker": "FORNs_EQ",
+      "yahoo": "FORN.SW",
+      "name": "FORN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:59:11.142365+00:00",
+      "screen_yahoo": "FORN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "FINs_EQ",
+    "t212_ticker": "FORNs_EQ",
     "venue": "SW",
-    "yahoo": "GF.SW",
-    "isin": "CH1169151003",
-    "name": "GF",
-    "seconds": 69.659,
+    "yahoo": "FORN.SW",
+    "isin": "CH0003541510",
+    "name": "FORN",
+    "seconds": 15.658,
     "outcome": "miss",
-    "at": "2026-12-17T02:58:41.634452+00:00",
+    "at": "2026-12-17T02:59:11.142365+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.067
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.166
     },
-    "quoted_yahoo": "GF.SW",
-    "screen_yahoo": "GF.SW",
+    "quoted_yahoo": "FORN.SW",
+    "screen_yahoo": "FORN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.067,
-    "signal": "avoid"
+    "screen_seconds": 1.166,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FORNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:58:41.634452+00:00",
+  "updated_at": "2026-12-17T02:59:11.142365+00:00",
   "totals": {
-    "screened": 9959,
+    "screened": 9960,
     "signals": {
-      "buy": 2640,
+      "buy": 2641,
       "avoid": 2199,
       "hold": 1977,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9959,
-    "screen_seconds_sum": 137569.18900000068,
-    "screen_seconds_n": 9959,
+    "signals_n": 9960,
+    "screen_seconds_sum": 137570.35500000068,
+    "screen_seconds_n": 9960,
     "outcomes": {
-      "miss": 6126,
+      "miss": 6127,
       "saved": 3833
     }
   },
