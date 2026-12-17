@@ -10152,35 +10152,10 @@
     "IIA_AT_EQ",
     "JJSE_AT_EQ",
     "JKS_AT_EQ",
-    "KTCG_AT_EQ"
+    "KTCG_AT_EQ",
+    "LTH_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UNI_BE_EQ",
-      "venue": "BE",
-      "yahoo": "FLSP.BR",
-      "isin": "BE0003847648",
-      "name": "FLSP",
-      "seconds": 11.971,
-      "outcome": "miss",
-      "at": "2026-12-17T09:36:14.697489+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.52
-      },
-      "quoted_yahoo": "FLSP.BR",
-      "screen_yahoo": "FLSP.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.52,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "UPG_BE_EQ",
       "venue": "BE",
@@ -11194,6 +11169,32 @@
       "home_resolved": false,
       "screen_seconds": 0.592,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "LTH_AT_EQ",
+      "venue": "AT",
+      "yahoo": "LTH.VI",
+      "isin": "AT0000723606",
+      "name": "LTH",
+      "seconds": 22.088,
+      "outcome": "miss",
+      "at": "2026-12-17T10:11:10.598909+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.624
+      },
+      "quoted_yahoo": "LTH.VI",
+      "screen_yahoo": "LTH.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.624,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133373,50 +133374,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:04:04.181543+00:00",
       "screen_yahoo": "GAGV.VI"
+    },
+    {
+      "t212_ticker": "LTH_AT_EQ",
+      "yahoo": "LTH.VI",
+      "name": "LTH",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:11:10.598909+00:00",
+      "screen_yahoo": "LTH.VI"
     }
   ],
   "last": {
-    "t212_ticker": "KTCG_AT_EQ",
+    "t212_ticker": "LTH_AT_EQ",
     "venue": "AT",
-    "yahoo": "KTCG.VI",
-    "isin": "AT000KAPSCH9",
-    "name": "KTCG",
-    "seconds": 13.94,
+    "yahoo": "LTH.VI",
+    "isin": "AT0000723606",
+    "name": "LTH",
+    "seconds": 22.088,
     "outcome": "miss",
-    "at": "2026-12-17T10:10:37.789212+00:00",
+    "at": "2026-12-17T10:11:10.598909+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.592
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.624
     },
-    "quoted_yahoo": "KTCG.VI",
-    "screen_yahoo": "KTCG.VI",
+    "quoted_yahoo": "LTH.VI",
+    "screen_yahoo": "LTH.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.592,
-    "signal": "avoid"
+    "screen_seconds": 0.624,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LTH_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:10:37.789212+00:00",
+  "updated_at": "2026-12-17T10:11:10.598909+00:00",
   "totals": {
-    "screened": 10151,
+    "screened": 10152,
     "signals": {
-      "buy": 2705,
+      "buy": 2706,
       "avoid": 2224,
       "hold": 2059,
       "insufficient_data": 3115,
       "strong_buy": 48
     },
-    "signals_n": 10151,
-    "screen_seconds_sum": 137785.65400000062,
-    "screen_seconds_n": 10151,
+    "signals_n": 10152,
+    "screen_seconds_sum": 137786.27800000063,
+    "screen_seconds_n": 10152,
     "outcomes": {
-      "miss": 6310,
+      "miss": 6311,
       "saved": 3841
     }
   },
