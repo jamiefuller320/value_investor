@@ -10162,35 +10162,10 @@
     "MMK_AT_EQ",
     "NVAX_AT_EQ",
     "OBS_AT_EQ",
-    "ORAT_AT_EQ"
+    "ORAT_AT_EQ",
+    "PAL_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ATHOS_AT_EQ",
-      "venue": "AT",
-      "yahoo": "ATHOS.VI",
-      "isin": "AT0000616701",
-      "name": "ATHOS",
-      "seconds": 52.252,
-      "outcome": "miss",
-      "at": "2026-12-17T09:44:24.799498+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 3.653
-      },
-      "quoted_yahoo": "ATHOS.VI",
-      "screen_yahoo": "ATHOS.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 3.653,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "AVOL_AT_EQ",
       "venue": "AT",
@@ -11204,6 +11179,32 @@
       "home_resolved": false,
       "screen_seconds": 0.677,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PAL_AT_EQ",
+      "venue": "AT",
+      "yahoo": "PAL.VI",
+      "isin": "AT0000758305",
+      "name": "PAL",
+      "seconds": 52.039,
+      "outcome": "miss",
+      "at": "2026-12-17T10:20:21.003254+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "strong_buy",
+        "fits": true,
+        "data_quality_score": 0.95,
+        "seconds": 0.76
+      },
+      "quoted_yahoo": "PAL.VI",
+      "screen_yahoo": "PAL.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.76,
+      "signal": "strong_buy"
     }
   ],
   "handoffs": [
@@ -133410,50 +133411,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:18:04.363251+00:00",
       "screen_yahoo": "OBS.VI"
+    },
+    {
+      "t212_ticker": "PAL_AT_EQ",
+      "yahoo": "PAL.VI",
+      "name": "PAL",
+      "signal": "strong_buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:20:21.003254+00:00",
+      "screen_yahoo": "PAL.VI"
     }
   ],
   "last": {
-    "t212_ticker": "ORAT_AT_EQ",
+    "t212_ticker": "PAL_AT_EQ",
     "venue": "AT",
-    "yahoo": "ORAT.VI",
-    "isin": "US6866881021",
-    "name": "ORAT",
-    "seconds": 49.265,
+    "yahoo": "PAL.VI",
+    "isin": "AT0000758305",
+    "name": "PAL",
+    "seconds": 52.039,
     "outcome": "miss",
-    "at": "2026-12-17T10:19:12.004961+00:00",
+    "at": "2026-12-17T10:20:21.003254+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.677
+      "signal": "strong_buy",
+      "fits": true,
+      "data_quality_score": 0.95,
+      "seconds": 0.76
     },
-    "quoted_yahoo": "ORAT.VI",
-    "screen_yahoo": "ORAT.VI",
+    "quoted_yahoo": "PAL.VI",
+    "screen_yahoo": "PAL.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.677,
-    "signal": "hold"
+    "screen_seconds": 0.76,
+    "signal": "strong_buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "strong_buy",
+      "t212_ticker": "PAL_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:19:12.004961+00:00",
+  "updated_at": "2026-12-17T10:20:21.003254+00:00",
   "totals": {
-    "screened": 10161,
+    "screened": 10162,
     "signals": {
       "buy": 2708,
       "avoid": 2224,
       "hold": 2064,
       "insufficient_data": 3117,
-      "strong_buy": 48
+      "strong_buy": 49
     },
-    "signals_n": 10161,
-    "screen_seconds_sum": 137797.69900000063,
-    "screen_seconds_n": 10161,
+    "signals_n": 10162,
+    "screen_seconds_sum": 137798.45900000064,
+    "screen_seconds_n": 10162,
     "outcomes": {
-      "miss": 6320,
+      "miss": 6321,
       "saved": 3841
     }
   },
