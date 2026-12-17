@@ -10062,35 +10062,10 @@
     "DIEG_BE_EQ",
     "ECONB_BE_EQ",
     "EKOP_BE_EQ",
-    "EURN_BE_EQ"
+    "EURN_BE_EQ",
+    "EVS_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "THAGs_EQ",
-      "venue": "SW",
-      "yahoo": "THAG.SW",
-      "isin": "CH0010819867",
-      "name": "THAG",
-      "seconds": 33.635,
-      "outcome": "miss",
-      "at": "2026-12-17T03:49:27.770062+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.326
-      },
-      "quoted_yahoo": "THAG.SW",
-      "screen_yahoo": "THAG.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.326,
-      "signal": "insufficient_data"
-    },
     {
       "t212_ticker": "TIBNs_EQ",
       "venue": "SW",
@@ -11104,6 +11079,32 @@
       "home_resolved": false,
       "screen_seconds": 1.118,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "EVS_BE_EQ",
+      "venue": "BE",
+      "yahoo": "EVS.BR",
+      "isin": "BE0003820371",
+      "name": "EVS",
+      "seconds": 43.976,
+      "outcome": "saved",
+      "at": "2026-12-17T04:19:24.505234+00:00",
+      "rows": 1,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.281
+      },
+      "quoted_yahoo": "EVS.BR",
+      "screen_yahoo": "EVS.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.281,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132950,51 +132951,72 @@
       "status": "pending",
       "queued_at": "2026-12-17T04:17:17.844885+00:00",
       "screen_yahoo": "ECONB.BR"
+    },
+    {
+      "t212_ticker": "EVS_BE_EQ",
+      "yahoo": "EVS.BR",
+      "name": "EVS",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:19:24.505234+00:00",
+      "screen_yahoo": "EVS.BR"
     }
   ],
   "last": {
-    "t212_ticker": "EURN_BE_EQ",
+    "t212_ticker": "EVS_BE_EQ",
     "venue": "BE",
-    "yahoo": "CMBT.BR",
-    "isin": "BE0003816338",
-    "name": "CMBT",
-    "seconds": 8.842,
-    "outcome": "miss",
-    "at": "2026-12-17T04:18:28.084975+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "EVS.BR",
+    "isin": "BE0003820371",
+    "name": "EVS",
+    "seconds": 43.976,
+    "outcome": "saved",
+    "at": "2026-12-17T04:19:24.505234+00:00",
+    "rows": 1,
+    "filings": [
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/549300J0AJACIPKLTD62/2024-12-31/ESEF/BE/1/549300J0AJACIPKLTD62-2024-12-31-0-en/reports/549300J0AJACIPKLTD62-2024-12-31-0-en.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.118
+      "seconds": 1.281
     },
-    "quoted_yahoo": "CMBT.BR",
-    "screen_yahoo": "CMBT.BR",
+    "quoted_yahoo": "EVS.BR",
+    "screen_yahoo": "EVS.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.118,
-    "signal": "hold"
+    "screen_seconds": 1.281,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "EVS_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:18:28.084975+00:00",
+  "updated_at": "2026-12-17T04:19:24.505234+00:00",
   "totals": {
-    "screened": 10061,
+    "screened": 10062,
     "signals": {
-      "buy": 2680,
+      "buy": 2681,
       "avoid": 2211,
       "hold": 2022,
       "insufficient_data": 3102,
       "strong_buy": 46
     },
-    "signals_n": 10061,
-    "screen_seconds_sum": 137696.06300000063,
-    "screen_seconds_n": 10061,
+    "signals_n": 10062,
+    "screen_seconds_sum": 137697.34400000062,
+    "screen_seconds_n": 10062,
     "outcomes": {
       "miss": 6227,
-      "saved": 3834
+      "saved": 3835
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
