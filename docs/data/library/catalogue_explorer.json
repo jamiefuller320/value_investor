@@ -9883,35 +9883,10 @@
     "PHME_EQ",
     "PRME_EQ",
     "PROE_EQ",
-    "PRSE_EQ"
+    "PRSE_EQ",
+    "PSGE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GRIe_EQ",
-      "venue": "MC",
-      "yahoo": "GRI.MC",
-      "isin": "ES0143328005",
-      "name": "GRI",
-      "seconds": 40.924,
-      "outcome": "miss",
-      "at": "2026-12-17T00:11:20.829899+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.211
-      },
-      "quoted_yahoo": "GRI.MC",
-      "screen_yahoo": "GRI.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.211,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "GSJe_EQ",
       "venue": "MC",
@@ -10925,6 +10900,32 @@
       "home_resolved": false,
       "screen_seconds": 1.332,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "PSGe_EQ",
+      "venue": "MC",
+      "yahoo": "PSG.MC",
+      "isin": "ES0175438003",
+      "name": "PSG",
+      "seconds": 37.383,
+      "outcome": "miss",
+      "at": "2026-12-17T02:07:46.674308+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.19
+      },
+      "quoted_yahoo": "PSG.MC",
+      "screen_yahoo": "PSG.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.19,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132141,50 +132142,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:04:41.929398+00:00",
       "screen_yahoo": "PRM.MC"
+    },
+    {
+      "t212_ticker": "PSGe_EQ",
+      "yahoo": "PSG.MC",
+      "name": "PSG",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:07:46.674308+00:00",
+      "screen_yahoo": "PSG.MC"
     }
   ],
   "last": {
-    "t212_ticker": "PRSe_EQ",
+    "t212_ticker": "PSGe_EQ",
     "venue": "MC",
-    "yahoo": "PRS.MC",
-    "isin": "ES01717430J3",
-    "name": "PRS",
-    "seconds": 71.956,
+    "yahoo": "PSG.MC",
+    "isin": "ES0175438003",
+    "name": "PSG",
+    "seconds": 37.383,
     "outcome": "miss",
-    "at": "2026-12-17T02:06:54.786888+00:00",
+    "at": "2026-12-17T02:07:46.674308+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.332
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.19
     },
-    "quoted_yahoo": "PRS.MC",
-    "screen_yahoo": "PRS.MC",
+    "quoted_yahoo": "PSG.MC",
+    "screen_yahoo": "PSG.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.332,
-    "signal": "hold"
+    "screen_seconds": 1.19,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "PSGe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:06:54.786888+00:00",
+  "updated_at": "2026-12-17T02:07:46.674308+00:00",
   "totals": {
-    "screened": 9882,
+    "screened": 9883,
     "signals": {
-      "buy": 2612,
+      "buy": 2613,
       "avoid": 2189,
       "hold": 1951,
       "insufficient_data": 3086,
       "strong_buy": 44
     },
-    "signals_n": 9882,
-    "screen_seconds_sum": 137450.9230000007,
-    "screen_seconds_n": 9882,
+    "signals_n": 9883,
+    "screen_seconds_sum": 137452.1130000007,
+    "screen_seconds_n": 9883,
     "outcomes": {
-      "miss": 6049,
+      "miss": 6050,
       "saved": 3833
     }
   },
