@@ -10041,35 +10041,10 @@
     "ASIT_BE_EQ",
     "ATEB_BE_EQ",
     "BALTA_BE_EQ",
-    "BANI_BE_EQ"
+    "BANI_BE_EQ",
+    "BAR_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SCHNs_EQ",
-      "venue": "SW",
-      "yahoo": "SCHN.SW",
-      "isin": "CH0024638212",
-      "name": "SCHN",
-      "seconds": 52.753,
-      "outcome": "miss",
-      "at": "2026-12-17T03:34:14.149958+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.9,
-        "seconds": 1.209
-      },
-      "quoted_yahoo": "SCHN.SW",
-      "screen_yahoo": "SCHN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.209,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "SCMNs_EQ",
       "venue": "SW",
@@ -11083,6 +11058,32 @@
       "home_resolved": false,
       "screen_seconds": 0.94,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BAR_BE_EQ",
+      "venue": "BE",
+      "yahoo": "BAR.BR",
+      "isin": "BE0974362940",
+      "name": "BAR",
+      "seconds": 11.133,
+      "outcome": "miss",
+      "at": "2026-12-17T04:01:19.258529+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.368
+      },
+      "quoted_yahoo": "BAR.BR",
+      "screen_yahoo": "BAR.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.368,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132848,50 +132849,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:57:04.868102+00:00",
       "screen_yahoo": "ZEHN.SW"
+    },
+    {
+      "t212_ticker": "BAR_BE_EQ",
+      "yahoo": "BAR.BR",
+      "name": "BAR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:01:19.258529+00:00",
+      "screen_yahoo": "BAR.BR"
     }
   ],
   "last": {
-    "t212_ticker": "BANI_BE_EQ",
+    "t212_ticker": "BAR_BE_EQ",
     "venue": "BE",
-    "yahoo": "BANI.BR",
-    "isin": "BE0003870871",
-    "name": "BANI",
-    "seconds": 12.147,
+    "yahoo": "BAR.BR",
+    "isin": "BE0974362940",
+    "name": "BAR",
+    "seconds": 11.133,
     "outcome": "miss",
-    "at": "2026-12-17T04:00:58.604026+00:00",
+    "at": "2026-12-17T04:01:19.258529+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.94
+      "seconds": 1.368
     },
-    "quoted_yahoo": "BANI.BR",
-    "screen_yahoo": "BANI.BR",
+    "quoted_yahoo": "BAR.BR",
+    "screen_yahoo": "BAR.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.94,
-    "signal": "hold"
+    "screen_seconds": 1.368,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BAR_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:00:58.604026+00:00",
+  "updated_at": "2026-12-17T04:01:19.258529+00:00",
   "totals": {
-    "screened": 10040,
+    "screened": 10041,
     "signals": {
-      "buy": 2671,
+      "buy": 2672,
       "avoid": 2208,
       "hold": 2014,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10040,
-    "screen_seconds_sum": 137671.48600000064,
-    "screen_seconds_n": 10040,
+    "signals_n": 10041,
+    "screen_seconds_sum": 137672.85400000063,
+    "screen_seconds_n": 10041,
     "outcomes": {
-      "miss": 6207,
+      "miss": 6208,
       "saved": 3833
     }
   },
