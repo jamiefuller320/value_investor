@@ -9971,35 +9971,10 @@
     "IDIAS_EQ",
     "INFRACS_EQ",
     "INRNS_EQ",
-    "ISNS_EQ"
+    "ISNS_EQ",
+    "JFNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BARNs_EQ",
-      "venue": "SW",
-      "yahoo": "BARN.SW",
-      "isin": "CH0009002962",
-      "name": "BARN",
-      "seconds": 19.497,
-      "outcome": "miss",
-      "at": "2026-12-17T02:41:07.688314+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.934
-      },
-      "quoted_yahoo": "BARN.SW",
-      "screen_yahoo": "BARN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.934,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BBNs_EQ",
       "venue": "SW",
@@ -11013,6 +10988,32 @@
       "home_resolved": false,
       "screen_seconds": 0.97,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "JFNs_EQ",
+      "venue": "SW",
+      "yahoo": "JFN.SW",
+      "isin": "CH0017875789",
+      "name": "JFN",
+      "seconds": 44.403,
+      "outcome": "miss",
+      "at": "2026-12-17T03:08:10.479207+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.792
+      },
+      "quoted_yahoo": "JFN.SW",
+      "screen_yahoo": "JFN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.792,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132535,50 +132536,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:06:28.544283+00:00",
       "screen_yahoo": "INRN.SW"
+    },
+    {
+      "t212_ticker": "JFNs_EQ",
+      "yahoo": "JFN.SW",
+      "name": "JFN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:08:10.479207+00:00",
+      "screen_yahoo": "JFN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "ISNs_EQ",
+    "t212_ticker": "JFNs_EQ",
     "venue": "SW",
-    "yahoo": "ISN.SW",
-    "isin": "CH1338987303",
-    "name": "ISN",
-    "seconds": 34.271,
+    "yahoo": "JFN.SW",
+    "isin": "CH0017875789",
+    "name": "JFN",
+    "seconds": 44.403,
     "outcome": "miss",
-    "at": "2026-12-17T03:07:16.490328+00:00",
+    "at": "2026-12-17T03:08:10.479207+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.97
+      "seconds": 0.792
     },
-    "quoted_yahoo": "ISN.SW",
-    "screen_yahoo": "ISN.SW",
+    "quoted_yahoo": "JFN.SW",
+    "screen_yahoo": "JFN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.97,
-    "signal": "hold"
+    "screen_seconds": 0.792,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "JFNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:07:16.490328+00:00",
+  "updated_at": "2026-12-17T03:08:10.479207+00:00",
   "totals": {
-    "screened": 9970,
+    "screened": 9971,
     "signals": {
-      "buy": 2644,
+      "buy": 2645,
       "avoid": 2199,
       "hold": 1984,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9970,
-    "screen_seconds_sum": 137580.95700000066,
-    "screen_seconds_n": 9970,
+    "signals_n": 9971,
+    "screen_seconds_sum": 137581.74900000065,
+    "screen_seconds_n": 9971,
     "outcomes": {
-      "miss": 6137,
+      "miss": 6138,
       "saved": 3833
     }
   },
