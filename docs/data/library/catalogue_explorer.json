@@ -9858,35 +9858,10 @@
     "KOME_EQ",
     "LDAE_EQ",
     "LGTE_EQ",
-    "LLNE_EQ"
+    "LLNE_EQ",
+    "LLYCE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "CMMe_EQ",
-      "venue": "MC",
-      "yahoo": "CMM.MC",
-      "isin": "ES0121071007",
-      "name": "CMM",
-      "seconds": 77.875,
-      "outcome": "miss",
-      "at": "2026-12-16T23:45:32.669575+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.7,
-        "seconds": 1.335
-      },
-      "quoted_yahoo": "CMM.MC",
-      "screen_yahoo": "CMM.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.335,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "COMe_EQ",
       "venue": "MC",
@@ -10900,6 +10875,32 @@
       "home_resolved": false,
       "screen_seconds": 4.433,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "LLYCe_EQ",
+      "venue": "MC",
+      "yahoo": "LLYC.MC",
+      "isin": "ES0105591004",
+      "name": "LLYC",
+      "seconds": 34.277,
+      "outcome": "miss",
+      "at": "2026-12-17T00:26:14.197332+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.097
+      },
+      "quoted_yahoo": "LLYC.MC",
+      "screen_yahoo": "LLYC.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.097,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131535,50 +131536,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:21:44.374871+00:00",
       "screen_yahoo": "IZER.MC"
+    },
+    {
+      "t212_ticker": "LLYCe_EQ",
+      "yahoo": "LLYC.MC",
+      "name": "LLYC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:26:14.197332+00:00",
+      "screen_yahoo": "LLYC.MC"
     }
   ],
   "last": {
-    "t212_ticker": "LLNe_EQ",
+    "t212_ticker": "LLYCe_EQ",
     "venue": "MC",
-    "yahoo": "ALLLN.MC",
-    "isin": "ES0105089009",
-    "name": "ALLLN",
-    "seconds": 61.488,
+    "yahoo": "LLYC.MC",
+    "isin": "ES0105591004",
+    "name": "LLYC",
+    "seconds": 34.277,
     "outcome": "miss",
-    "at": "2026-12-17T00:25:20.303577+00:00",
+    "at": "2026-12-17T00:26:14.197332+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.433
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.097
     },
-    "quoted_yahoo": "ALLLN.MC",
-    "screen_yahoo": "ALLLN.MC",
+    "quoted_yahoo": "LLYC.MC",
+    "screen_yahoo": "LLYC.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 4.433,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.097,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "LLYCe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:26:09.647834+00:00",
+  "updated_at": "2026-12-17T00:26:14.197332+00:00",
   "totals": {
-    "screened": 9857,
+    "screened": 9858,
     "signals": {
-      "buy": 2603,
+      "buy": 2604,
       "avoid": 2187,
       "hold": 1943,
       "insufficient_data": 3080,
       "strong_buy": 44
     },
-    "signals_n": 9857,
-    "screen_seconds_sum": 137400.72600000066,
-    "screen_seconds_n": 9857,
+    "signals_n": 9858,
+    "screen_seconds_sum": 137401.82300000067,
+    "screen_seconds_n": 9858,
     "outcomes": {
-      "miss": 6024,
+      "miss": 6025,
       "saved": 3833
     }
   },
