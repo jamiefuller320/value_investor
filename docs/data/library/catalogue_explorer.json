@@ -10172,35 +10172,10 @@
     "ROS_AT_EQ",
     "SEDG_AT_EQ",
     "SEM_AT_EQ",
-    "SIGN_AT_EQ"
+    "SIGN_AT_EQ",
+    "SMGC_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BMRN_AT_EQ",
-      "venue": "AT",
-      "yahoo": "BMRN.VI",
-      "isin": "US09061G1013",
-      "name": "BMRN",
-      "seconds": 38.215,
-      "outcome": "miss",
-      "at": "2026-12-17T09:53:52.923489+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.694
-      },
-      "quoted_yahoo": "BMRN.VI",
-      "screen_yahoo": "BMRN.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.694,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BTUV_AT_EQ",
       "venue": "AT",
@@ -11214,6 +11189,32 @@
       "home_resolved": false,
       "screen_seconds": 0.597,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "SMGC_AT_EQ",
+      "venue": "AT",
+      "yahoo": "SMGC.VI",
+      "isin": "CH1484953687",
+      "name": "SMGC",
+      "seconds": 32.872,
+      "outcome": "miss",
+      "at": "2026-12-17T10:26:20.073102+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.51
+      },
+      "quoted_yahoo": "SMGC.VI",
+      "screen_yahoo": "SMGC.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.51,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133447,50 +133448,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:24:25.895002+00:00",
       "screen_yahoo": "SEM.VI"
+    },
+    {
+      "t212_ticker": "SMGC_AT_EQ",
+      "yahoo": "SMGC.VI",
+      "name": "SMGC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:26:20.073102+00:00",
+      "screen_yahoo": "SMGC.VI"
     }
   ],
   "last": {
-    "t212_ticker": "SIGN_AT_EQ",
+    "t212_ticker": "SMGC_AT_EQ",
     "venue": "AT",
-    "yahoo": "SIGN.VI",
-    "isin": "CH0435377954",
-    "name": "SIGN",
-    "seconds": 45.927,
+    "yahoo": "SMGC.VI",
+    "isin": "CH1484953687",
+    "name": "SMGC",
+    "seconds": 32.872,
     "outcome": "miss",
-    "at": "2026-12-17T10:25:30.039057+00:00",
+    "at": "2026-12-17T10:26:20.073102+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.597
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.51
     },
-    "quoted_yahoo": "SIGN.VI",
-    "screen_yahoo": "SIGN.VI",
+    "quoted_yahoo": "SMGC.VI",
+    "screen_yahoo": "SMGC.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.597,
-    "signal": "avoid"
+    "screen_seconds": 0.51,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SMGC_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:25:30.039057+00:00",
+  "updated_at": "2026-12-17T10:26:20.073102+00:00",
   "totals": {
-    "screened": 10171,
+    "screened": 10172,
     "signals": {
-      "buy": 2710,
+      "buy": 2711,
       "avoid": 2228,
       "hold": 2066,
       "insufficient_data": 3118,
       "strong_buy": 49
     },
-    "signals_n": 10171,
-    "screen_seconds_sum": 137806.98800000065,
-    "screen_seconds_n": 10171,
+    "signals_n": 10172,
+    "screen_seconds_sum": 137807.49800000066,
+    "screen_seconds_n": 10172,
     "outcomes": {
-      "miss": 6330,
+      "miss": 6331,
       "saved": 3841
     }
   },
