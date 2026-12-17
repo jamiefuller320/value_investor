@@ -10204,35 +10204,10 @@
     "AVTXA_EQ",
     "BAMNBA_EQ",
     "BFITA_EQ",
-    "BOLSA_EQ"
+    "BOLSA_EQ",
+    "BRNLA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "PYT_AT_EQ",
-      "venue": "AT",
-      "yahoo": "PYT.VI",
-      "isin": "AT0000A00XX9",
-      "name": "PYT",
-      "seconds": 27.058,
-      "outcome": "miss",
-      "at": "2026-12-17T10:21:51.972982+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.756
-      },
-      "quoted_yahoo": "PYT.VI",
-      "screen_yahoo": "PYT.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.756,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "RAT_AT_EQ",
       "venue": "AT",
@@ -11246,6 +11221,32 @@
       "home_resolved": false,
       "screen_seconds": 3.66,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "BRNLa_EQ",
+      "venue": "AS",
+      "yahoo": "BRNL.AS",
+      "isin": "NL0010776944",
+      "name": "BRNL",
+      "seconds": 28.027,
+      "outcome": "miss",
+      "at": "2026-12-17T10:51:10.024993+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.497
+      },
+      "quoted_yahoo": "BRNL.AS",
+      "screen_yahoo": "BRNL.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.497,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133596,50 +133597,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T10:48:31.317449+00:00",
       "screen_yahoo": "BAMNB.AS"
+    },
+    {
+      "t212_ticker": "BRNLa_EQ",
+      "yahoo": "BRNL.AS",
+      "name": "BRNL",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:51:10.024993+00:00",
+      "screen_yahoo": "BRNL.AS"
     }
   ],
   "last": {
-    "t212_ticker": "BOLSa_EQ",
+    "t212_ticker": "BRNLa_EQ",
     "venue": "AS",
-    "yahoo": "BOLS.AS",
-    "isin": "NL0010998878",
-    "name": "BOLS",
-    "seconds": 70.074,
+    "yahoo": "BRNL.AS",
+    "isin": "NL0010776944",
+    "name": "BRNL",
+    "seconds": 28.027,
     "outcome": "miss",
-    "at": "2026-12-17T10:50:24.217659+00:00",
+    "at": "2026-12-17T10:51:10.024993+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.66
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.497
     },
-    "quoted_yahoo": "BOLS.AS",
-    "screen_yahoo": "BOLS.AS",
+    "quoted_yahoo": "BRNL.AS",
+    "screen_yahoo": "BRNL.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.66,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.497,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BRNLa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T10:50:24.217659+00:00",
+  "updated_at": "2026-12-17T10:51:10.024993+00:00",
   "totals": {
-    "screened": 10203,
+    "screened": 10204,
     "signals": {
-      "buy": 2723,
+      "buy": 2724,
       "avoid": 2233,
       "hold": 2077,
       "insufficient_data": 3121,
       "strong_buy": 49
     },
-    "signals_n": 10203,
-    "screen_seconds_sum": 137836.05700000064,
-    "screen_seconds_n": 10203,
+    "signals_n": 10204,
+    "screen_seconds_sum": 137836.55400000064,
+    "screen_seconds_n": 10204,
     "outcomes": {
-      "miss": 6361,
+      "miss": 6362,
       "saved": 3842
     }
   },
