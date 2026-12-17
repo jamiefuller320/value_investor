@@ -9843,35 +9843,10 @@
     "GALQE_EQ",
     "GESTE_EQ",
     "GGRE_EQ",
-    "GREE_EQ"
+    "GREE_EQ",
+    "GRIE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AMENe_EQ",
-      "venue": "MC",
-      "yahoo": "AMEN.MC",
-      "isin": "ES0105588000",
-      "name": "AMEN",
-      "seconds": 21.049,
-      "outcome": "miss",
-      "at": "2026-12-16T23:35:31.240016+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.889
-      },
-      "quoted_yahoo": "AMEN.MC",
-      "screen_yahoo": "AMEN.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.889,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "AMPe_EQ",
       "venue": "MC",
@@ -10885,6 +10860,32 @@
       "home_resolved": false,
       "screen_seconds": 0.831,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "GRIe_EQ",
+      "venue": "MC",
+      "yahoo": "GRI.MC",
+      "isin": "ES0143328005",
+      "name": "GRI",
+      "seconds": 40.924,
+      "outcome": "miss",
+      "at": "2026-12-17T00:11:20.829899+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.211
+      },
+      "quoted_yahoo": "GRI.MC",
+      "screen_yahoo": "GRI.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.211,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131469,50 +131470,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:08:29.547453+00:00",
       "screen_yahoo": "GEST.MC"
+    },
+    {
+      "t212_ticker": "GRIe_EQ",
+      "yahoo": "GRI.MC",
+      "name": "GRI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:11:20.829899+00:00",
+      "screen_yahoo": "GRI.MC"
     }
   ],
   "last": {
-    "t212_ticker": "GREe_EQ",
+    "t212_ticker": "GRIe_EQ",
     "venue": "MC",
-    "yahoo": "GRE.MC",
-    "isin": "ES0105079000",
-    "name": "GRE",
-    "seconds": 30.653,
+    "yahoo": "GRI.MC",
+    "isin": "ES0143328005",
+    "name": "GRI",
+    "seconds": 40.924,
     "outcome": "miss",
-    "at": "2026-12-17T00:10:23.578304+00:00",
+    "at": "2026-12-17T00:11:20.829899+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.831
+      "seconds": 1.211
     },
-    "quoted_yahoo": "GRE.MC",
-    "screen_yahoo": "GRE.MC",
+    "quoted_yahoo": "GRI.MC",
+    "screen_yahoo": "GRI.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.831,
-    "signal": "hold"
+    "screen_seconds": 1.211,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GRIe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:11:11.096807+00:00",
+  "updated_at": "2026-12-17T00:11:20.829899+00:00",
   "totals": {
-    "screened": 9842,
+    "screened": 9843,
     "signals": {
-      "buy": 2599,
+      "buy": 2600,
       "avoid": 2185,
       "hold": 1938,
       "insufficient_data": 3077,
       "strong_buy": 43
     },
-    "signals_n": 9842,
-    "screen_seconds_sum": 137373.94300000067,
-    "screen_seconds_n": 9842,
+    "signals_n": 9843,
+    "screen_seconds_sum": 137375.15400000068,
+    "screen_seconds_n": 9843,
     "outcomes": {
-      "miss": 6009,
+      "miss": 6010,
       "saved": 3833
     }
   },
