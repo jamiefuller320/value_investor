@@ -9964,35 +9964,10 @@
     "FORNS_EQ",
     "GALES_EQ",
     "GAVS_EQ",
-    "GMIS_EQ"
+    "GMIS_EQ",
+    "GRKPS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "AMSs_EQ",
-      "venue": "SW",
-      "yahoo": "AMS.SW",
-      "isin": "AT0000A3EPA4",
-      "name": "AMS",
-      "seconds": 50.377,
-      "outcome": "miss",
-      "at": "2026-12-17T02:35:39.799126+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.038
-      },
-      "quoted_yahoo": "AMS.SW",
-      "screen_yahoo": "AMS.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.038,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "APGs_EQ",
       "venue": "SW",
@@ -11006,6 +10981,32 @@
       "home_resolved": false,
       "screen_seconds": 1.134,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "GRKPs_EQ",
+      "venue": "SW",
+      "yahoo": "GRKP.SW",
+      "isin": "CH0001340204",
+      "name": "GRKP",
+      "seconds": 27.473,
+      "outcome": "miss",
+      "at": "2026-12-17T03:03:03.142729+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.883
+      },
+      "quoted_yahoo": "GRKP.SW",
+      "screen_yahoo": "GRKP.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.883,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132510,50 +132511,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:01:10.311847+00:00",
       "screen_yahoo": "GAV.SW"
+    },
+    {
+      "t212_ticker": "GRKPs_EQ",
+      "yahoo": "GRKP.SW",
+      "name": "GRKP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:03:03.142729+00:00",
+      "screen_yahoo": "GRKP.SW"
     }
   ],
   "last": {
-    "t212_ticker": "GMIs_EQ",
+    "t212_ticker": "GRKPs_EQ",
     "venue": "SW",
-    "yahoo": "GMI.SW",
-    "isin": "CH0012949464",
-    "name": "GMI",
-    "seconds": 46.895,
+    "yahoo": "GRKP.SW",
+    "isin": "CH0001340204",
+    "name": "GRKP",
+    "seconds": 27.473,
     "outcome": "miss",
-    "at": "2026-12-17T03:02:10.892796+00:00",
+    "at": "2026-12-17T03:03:03.142729+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.134
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.883
     },
-    "quoted_yahoo": "GMI.SW",
-    "screen_yahoo": "GMI.SW",
+    "quoted_yahoo": "GRKP.SW",
+    "screen_yahoo": "GRKP.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.134,
-    "signal": "hold"
+    "screen_seconds": 0.883,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GRKPs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:02:10.892796+00:00",
+  "updated_at": "2026-12-17T03:03:03.142729+00:00",
   "totals": {
-    "screened": 9963,
+    "screened": 9964,
     "signals": {
-      "buy": 2642,
+      "buy": 2643,
       "avoid": 2199,
       "hold": 1979,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9963,
-    "screen_seconds_sum": 137573.89600000068,
-    "screen_seconds_n": 9963,
+    "signals_n": 9964,
+    "screen_seconds_sum": 137574.77900000068,
+    "screen_seconds_n": 9964,
     "outcomes": {
-      "miss": 6130,
+      "miss": 6131,
       "saved": 3833
     }
   },
