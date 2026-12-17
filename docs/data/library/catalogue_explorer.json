@@ -10220,35 +10220,10 @@
     "EFIC1A_EQ",
     "ENVIA_EQ",
     "ERCA_EQ",
-    "FASTA_EQ"
+    "FASTA_EQ",
+    "FERGRA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "UAC_AT_EQ",
-      "venue": "AT",
-      "yahoo": "UAC.VI",
-      "isin": "US9043112062",
-      "name": "UAC",
-      "seconds": 25.587,
-      "outcome": "miss",
-      "at": "2026-12-17T10:31:14.911177+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.588
-      },
-      "quoted_yahoo": "UAC.VI",
-      "screen_yahoo": "UAC.VI",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.588,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "UBS_AT_EQ",
       "venue": "AT",
@@ -11262,6 +11237,32 @@
       "home_resolved": false,
       "screen_seconds": 0.498,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "FERGRa_EQ",
+      "venue": "AS",
+      "yahoo": "FERGR.AS",
+      "isin": "GB00BN0VZ646",
+      "name": "FERGR",
+      "seconds": 43.12,
+      "outcome": "miss",
+      "at": "2026-12-17T11:08:07.521465+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.601
+      },
+      "quoted_yahoo": "FERGR.AS",
+      "screen_yahoo": "FERGR.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.601,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133639,50 +133640,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T11:00:15.214164+00:00",
       "screen_yahoo": "CTAC.AS"
+    },
+    {
+      "t212_ticker": "FERGRa_EQ",
+      "yahoo": "FERGR.AS",
+      "name": "FERGR",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T11:08:07.521465+00:00",
+      "screen_yahoo": "FERGR.AS"
     }
   ],
   "last": {
-    "t212_ticker": "FASTa_EQ",
+    "t212_ticker": "FERGRa_EQ",
     "venue": "AS",
-    "yahoo": "FAST.AS",
-    "isin": "NL0013654809",
-    "name": "FAST",
-    "seconds": 72.698,
+    "yahoo": "FERGR.AS",
+    "isin": "GB00BN0VZ646",
+    "name": "FERGR",
+    "seconds": 43.12,
     "outcome": "miss",
-    "at": "2026-12-17T11:07:06.519915+00:00",
+    "at": "2026-12-17T11:08:07.521465+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.498
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.601
     },
-    "quoted_yahoo": "FAST.AS",
-    "screen_yahoo": "FAST.AS",
+    "quoted_yahoo": "FERGR.AS",
+    "screen_yahoo": "FERGR.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.498,
-    "signal": "avoid"
+    "screen_seconds": 0.601,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FERGRa_EQ"
+    }
   },
-  "updated_at": "2026-12-17T11:07:06.519915+00:00",
+  "updated_at": "2026-12-17T11:08:07.521465+00:00",
   "totals": {
-    "screened": 10219,
+    "screened": 10220,
     "signals": {
-      "buy": 2726,
+      "buy": 2727,
       "avoid": 2237,
       "hold": 2085,
       "insufficient_data": 3122,
       "strong_buy": 49
     },
-    "signals_n": 10219,
-    "screen_seconds_sum": 137852.11400000064,
-    "screen_seconds_n": 10219,
+    "signals_n": 10220,
+    "screen_seconds_sum": 137852.71500000064,
+    "screen_seconds_n": 10220,
     "outcomes": {
-      "miss": 6375,
+      "miss": 6376,
       "saved": 3844
     }
   },
