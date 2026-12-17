@@ -10077,35 +10077,10 @@
     "IMMOU_BE_EQ",
     "IMMO_BE_EQ",
     "INCLU_BE_EQ",
-    "INTO_BE_EQ"
+    "INTO_BE_EQ",
+    "JEN_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ASIT_BE_EQ",
-      "venue": "BE",
-      "yahoo": "ALEMS.BR",
-      "isin": "BE0974497290",
-      "name": "ALEMS",
-      "seconds": 47.896,
-      "outcome": "miss",
-      "at": "2026-12-17T03:59:32.268515+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.235
-      },
-      "quoted_yahoo": "ALEMS.BR",
-      "screen_yahoo": "ALEMS.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.235,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ATEB_BE_EQ",
       "venue": "BE",
@@ -11119,6 +11094,32 @@
       "home_resolved": false,
       "screen_seconds": 3.833,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "JEN_BE_EQ",
+      "venue": "BE",
+      "yahoo": "JEN.BR",
+      "isin": "BE0003858751",
+      "name": "JEN",
+      "seconds": 7.512,
+      "outcome": "miss",
+      "at": "2026-12-17T09:09:18.542186+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.749
+      },
+      "quoted_yahoo": "JEN.BR",
+      "screen_yahoo": "JEN.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.749,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133106,50 +133107,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:07:18.026477+00:00",
       "screen_yahoo": "IMMO.BR"
+    },
+    {
+      "t212_ticker": "JEN_BE_EQ",
+      "yahoo": "JEN.BR",
+      "name": "JEN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:09:18.542186+00:00",
+      "screen_yahoo": "JEN.BR"
     }
   ],
   "last": {
-    "t212_ticker": "INTO_BE_EQ",
+    "t212_ticker": "JEN_BE_EQ",
     "venue": "BE",
-    "yahoo": "INTO.BR",
-    "isin": "BE0003746600",
-    "name": "INTO",
-    "seconds": 50.831,
+    "yahoo": "JEN.BR",
+    "isin": "BE0003858751",
+    "name": "JEN",
+    "seconds": 7.512,
     "outcome": "miss",
-    "at": "2026-12-17T09:08:47.322154+00:00",
+    "at": "2026-12-17T09:09:18.542186+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 3.833
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.749
     },
-    "quoted_yahoo": "INTO.BR",
-    "screen_yahoo": "INTO.BR",
+    "quoted_yahoo": "JEN.BR",
+    "screen_yahoo": "JEN.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 3.833,
-    "signal": "insufficient_data"
+    "screen_seconds": 0.749,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "JEN_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:09:15.649471+00:00",
+  "updated_at": "2026-12-17T09:09:18.542186+00:00",
   "totals": {
-    "screened": 10076,
+    "screened": 10077,
     "signals": {
-      "buy": 2686,
+      "buy": 2687,
       "avoid": 2212,
       "hold": 2028,
       "insufficient_data": 3103,
       "strong_buy": 47
     },
-    "signals_n": 10076,
-    "screen_seconds_sum": 137712.22800000067,
-    "screen_seconds_n": 10076,
+    "signals_n": 10077,
+    "screen_seconds_sum": 137712.97700000068,
+    "screen_seconds_n": 10077,
     "outcomes": {
-      "miss": 6240,
+      "miss": 6241,
       "saved": 3836
     }
   },
