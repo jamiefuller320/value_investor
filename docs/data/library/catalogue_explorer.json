@@ -9939,35 +9939,10 @@
     "BEANS_EQ",
     "BEKNS_EQ",
     "BIONS_EQ",
-    "BKWS_EQ"
+    "BKWS_EQ",
+    "BSKPS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "TUBe_EQ",
-      "venue": "MC",
-      "yahoo": "TUB.MC",
-      "isin": "ES0132945017",
-      "name": "TUB",
-      "seconds": 44.924,
-      "outcome": "miss",
-      "at": "2026-12-17T02:21:52.609130+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.998
-      },
-      "quoted_yahoo": "TUB.MC",
-      "screen_yahoo": "TUB.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.998,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "UBSe_EQ",
       "venue": "MC",
@@ -10981,6 +10956,32 @@
       "home_resolved": false,
       "screen_seconds": 1.005,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BSKPs_EQ",
+      "venue": "SW",
+      "yahoo": "BSKP.SW",
+      "isin": "CH0009236461",
+      "name": "BSKP",
+      "seconds": 26.637,
+      "outcome": "miss",
+      "at": "2026-12-17T02:45:36.628910+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.65,
+        "seconds": 1.143
+      },
+      "quoted_yahoo": "BSKP.SW",
+      "screen_yahoo": "BSKP.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.143,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132368,50 +132369,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:43:54.728744+00:00",
       "screen_yahoo": "BEKN.SW"
+    },
+    {
+      "t212_ticker": "BSKPs_EQ",
+      "yahoo": "BSKP.SW",
+      "name": "BSKP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:45:36.628910+00:00",
+      "screen_yahoo": "BSKP.SW"
     }
   ],
   "last": {
-    "t212_ticker": "BKWs_EQ",
+    "t212_ticker": "BSKPs_EQ",
     "venue": "SW",
-    "yahoo": "BKW.SW",
-    "isin": "CH0130293662",
-    "name": "BKW",
-    "seconds": 18.623,
+    "yahoo": "BSKP.SW",
+    "isin": "CH0009236461",
+    "name": "BSKP",
+    "seconds": 26.637,
     "outcome": "miss",
-    "at": "2026-12-17T02:45:00.525789+00:00",
+    "at": "2026-12-17T02:45:36.628910+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.005
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.65,
+      "seconds": 1.143
     },
-    "quoted_yahoo": "BKW.SW",
-    "screen_yahoo": "BKW.SW",
+    "quoted_yahoo": "BSKP.SW",
+    "screen_yahoo": "BSKP.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.005,
-    "signal": "hold"
+    "screen_seconds": 1.143,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BSKPs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:45:00.525789+00:00",
+  "updated_at": "2026-12-17T02:45:36.628910+00:00",
   "totals": {
-    "screened": 9938,
+    "screened": 9939,
     "signals": {
-      "buy": 2629,
+      "buy": 2630,
       "avoid": 2196,
       "hold": 1973,
       "insufficient_data": 3094,
       "strong_buy": 46
     },
-    "signals_n": 9938,
-    "screen_seconds_sum": 137538.70100000064,
-    "screen_seconds_n": 9938,
+    "signals_n": 9939,
+    "screen_seconds_sum": 137539.84400000065,
+    "screen_seconds_n": 9939,
     "outcomes": {
-      "miss": 6105,
+      "miss": 6106,
       "saved": 3833
     }
   },
