@@ -9949,35 +9949,10 @@
     "CLNS_EQ",
     "CMBNS_EQ",
     "COPNS_EQ",
-    "COTNS_EQ"
+    "COTNS_EQ",
+    "DAES_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "XUSIOe_EQ",
-      "venue": "MC",
-      "yahoo": "XUSIO.MC",
-      "isin": "BRUSIMACNOR3",
-      "name": "XUSIO",
-      "seconds": 2.514,
-      "outcome": "miss",
-      "at": "2026-12-17T02:26:56.996415+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.264
-      },
-      "quoted_yahoo": "XUSIO.MC",
-      "screen_yahoo": "XUSIO.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.264,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "XVALOe_EQ",
       "venue": "MC",
@@ -10991,6 +10966,32 @@
       "home_resolved": false,
       "screen_seconds": 0.916,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "DAEs_EQ",
+      "venue": "SW",
+      "yahoo": "DAE.SW",
+      "isin": "CH0030486770",
+      "name": "DAE",
+      "seconds": 2.932,
+      "outcome": "miss",
+      "at": "2026-12-17T02:50:41.622362+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.073
+      },
+      "quoted_yahoo": "DAE.SW",
+      "screen_yahoo": "DAE.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.073,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132423,50 +132424,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:49:07.960646+00:00",
       "screen_yahoo": "CMBN.SW"
+    },
+    {
+      "t212_ticker": "DAEs_EQ",
+      "yahoo": "DAE.SW",
+      "name": "DAE",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:50:41.622362+00:00",
+      "screen_yahoo": "DAE.SW"
     }
   ],
   "last": {
-    "t212_ticker": "COTNs_EQ",
+    "t212_ticker": "DAEs_EQ",
     "venue": "SW",
-    "yahoo": "COTN.SW",
-    "isin": "CH0360826991",
-    "name": "COTN",
-    "seconds": 25.035,
+    "yahoo": "DAE.SW",
+    "isin": "CH0030486770",
+    "name": "DAE",
+    "seconds": 2.932,
     "outcome": "miss",
-    "at": "2026-12-17T02:50:29.303331+00:00",
+    "at": "2026-12-17T02:50:41.622362+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.916
+      "seconds": 1.073
     },
-    "quoted_yahoo": "COTN.SW",
-    "screen_yahoo": "COTN.SW",
+    "quoted_yahoo": "DAE.SW",
+    "screen_yahoo": "DAE.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.916,
-    "signal": "hold"
+    "screen_seconds": 1.073,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DAEs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:50:29.303331+00:00",
+  "updated_at": "2026-12-17T02:50:41.622362+00:00",
   "totals": {
-    "screened": 9948,
+    "screened": 9949,
     "signals": {
-      "buy": 2634,
+      "buy": 2635,
       "avoid": 2198,
       "hold": 1976,
       "insufficient_data": 3094,
       "strong_buy": 46
     },
-    "signals_n": 9948,
-    "screen_seconds_sum": 137548.69900000063,
-    "screen_seconds_n": 9948,
+    "signals_n": 9949,
+    "screen_seconds_sum": 137549.77200000064,
+    "screen_seconds_n": 9949,
     "outcomes": {
-      "miss": 6115,
+      "miss": 6116,
       "saved": 3833
     }
   },
