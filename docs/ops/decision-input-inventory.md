@@ -30,7 +30,7 @@ The finding **Library decision-input binds (observe)** is an info summary of the
 
 Buy-tier membership is `signal` of `buy` or `strong_buy`.
 
-- When `screen/latest_summary.json` has a `run_at` on or before the as-of time, membership and the screen `free_cashflow` come from `screen/latest_signals.csv`. That file has no `adjusted_signal`, `research_verdict`, or `fcf_basis_overlay`.
+- When `screen/latest_summary.json` has a `run_at` on or before the as-of time, membership and the screen `free_cashflow` come from `screen/latest_signals.csv`. Screen-lite now enriches that CSV (and each dated `history/run_*.json.gz`) with memo `research_verdict` and `adjusted_signal` at publish time. When a buy-tier name is on the CSV but missing from the newest history run, the inventory still binds overlay by joining the point-in-time memo verdict with the live screen signal (`compute_adjusted_signal`).
 - Otherwise membership comes from the newest `screen/history/run_*.json.gz` on or before the as-of time. A later run is ignored.
 - `adjusted_signal` and `research_verdict` always come from that history run. If the run has an adjusted signal but no verdict, the verdict may fall back to `research.json` when that memo's timestamp is on or before the as-of time. A memo rewritten after the as-of time does not supply the verdict.
 - The research folder is `docs/data/library/markets/<market>/screen/research/<TICKER>/`. Filing bodies and memo times use the same helpers as the FTSE inventory (`_index_meta`, `_research_doc_times`). An index or memo with no timestamp, or a timestamp after the as-of time, does not count.
