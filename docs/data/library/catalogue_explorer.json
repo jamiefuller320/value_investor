@@ -10140,35 +10140,10 @@
     "CLEN_AT_EQ",
     "CLN_AT_EQ",
     "COPN_AT_EQ",
-    "ETS_AT_EQ"
+    "ETS_AT_EQ",
+    "FACC_AT_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "REC_BE_EQ",
-      "venue": "BE",
-      "yahoo": "RECT.BR",
-      "isin": "BE0003656676",
-      "name": "RECT",
-      "seconds": 8.957,
-      "outcome": "miss",
-      "at": "2026-12-17T09:27:11.591751+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.682
-      },
-      "quoted_yahoo": "RECT.BR",
-      "screen_yahoo": "RECT.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.682,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ROU_BE_EQ",
       "venue": "BE",
@@ -11182,6 +11157,32 @@
       "home_resolved": false,
       "screen_seconds": 0.705,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "FACC_AT_EQ",
+      "venue": "AT",
+      "yahoo": "FACC.VI",
+      "isin": "AT00000FACC2",
+      "name": "FACC",
+      "seconds": 96.137,
+      "outcome": "saved",
+      "at": "2026-12-17T10:01:12.596011+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.517
+      },
+      "quoted_yahoo": "FACC.VI",
+      "screen_yahoo": "FACC.VI",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.517,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133334,51 +133335,78 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:54:47.798760+00:00",
       "screen_yahoo": "BTS.VI"
+    },
+    {
+      "t212_ticker": "FACC_AT_EQ",
+      "yahoo": "FACC.VI",
+      "name": "FACC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T10:01:12.596011+00:00",
+      "screen_yahoo": "FACC.VI"
     }
   ],
   "last": {
-    "t212_ticker": "ETS_AT_EQ",
+    "t212_ticker": "FACC_AT_EQ",
     "venue": "AT",
-    "yahoo": "ETS.VI",
-    "isin": "AT000000ETS9",
-    "name": "ETS",
-    "seconds": 53.887,
-    "outcome": "miss",
-    "at": "2026-12-17T09:59:19.027149+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "FACC.VI",
+    "isin": "AT00000FACC2",
+    "name": "FACC",
+    "seconds": 96.137,
+    "outcome": "saved",
+    "at": "2026-12-17T10:01:12.596011+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/52990021YEMY298JY727/2025-12-31/ESEF/AT/0/faccag-2025-12-31-1-en/reports/faccag-2025-12-31-1-en.xhtml",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/52990021YEMY298JY727/2024-12-31/ESEF/AT/0/faccag-2024-12-31-en/reports/faccag-2024-12-31-0-en.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.705
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.517
     },
-    "quoted_yahoo": "ETS.VI",
-    "screen_yahoo": "ETS.VI",
+    "quoted_yahoo": "FACC.VI",
+    "screen_yahoo": "FACC.VI",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.705,
-    "signal": "hold"
+    "screen_seconds": 0.517,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "FACC_AT_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:59:19.027149+00:00",
+  "updated_at": "2026-12-17T10:01:12.596011+00:00",
   "totals": {
-    "screened": 10139,
+    "screened": 10140,
     "signals": {
-      "buy": 2702,
+      "buy": 2703,
       "avoid": 2221,
       "hold": 2055,
       "insufficient_data": 3113,
       "strong_buy": 48
     },
-    "signals_n": 10139,
-    "screen_seconds_sum": 137775.35400000063,
-    "screen_seconds_n": 10139,
+    "signals_n": 10140,
+    "screen_seconds_sum": 137775.87100000062,
+    "screen_seconds_n": 10140,
     "outcomes": {
       "miss": 6299,
-      "saved": 3840
+      "saved": 3841
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
