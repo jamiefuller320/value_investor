@@ -9903,35 +9903,10 @@
     "TUBE_EQ",
     "UBSE_EQ",
     "USIE_EQ",
-    "VERE_EQ"
+    "VERE_EQ",
+    "VIDE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MELe_EQ",
-      "venue": "MC",
-      "yahoo": "MEL.MC",
-      "isin": "ES0176252718",
-      "name": "MEL",
-      "seconds": 20.228,
-      "outcome": "miss",
-      "at": "2026-12-17T00:30:23.428427+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.9,
-        "seconds": 0.99
-      },
-      "quoted_yahoo": "MEL.MC",
-      "screen_yahoo": "MEL.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.99,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MIOe_EQ",
       "venue": "MC",
@@ -10945,6 +10920,32 @@
       "home_resolved": false,
       "screen_seconds": 1.019,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "VIDe_EQ",
+      "venue": "MC",
+      "yahoo": "VID.MC",
+      "isin": "ES0183746314",
+      "name": "VID",
+      "seconds": 17.073,
+      "outcome": "miss",
+      "at": "2026-12-17T02:24:14.380176+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.001
+      },
+      "quoted_yahoo": "VID.MC",
+      "screen_yahoo": "VID.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.001,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132206,50 +132207,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:14:50.704592+00:00",
       "screen_yahoo": "SNG.MC"
+    },
+    {
+      "t212_ticker": "VIDe_EQ",
+      "yahoo": "VID.MC",
+      "name": "VID",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:24:14.380176+00:00",
+      "screen_yahoo": "VID.MC"
     }
   ],
   "last": {
-    "t212_ticker": "VERe_EQ",
+    "t212_ticker": "VIDe_EQ",
     "venue": "MC",
-    "yahoo": "SQRL.MC",
-    "isin": "ES0183304080",
-    "name": "SQRL",
-    "seconds": 27.904,
+    "yahoo": "VID.MC",
+    "isin": "ES0183746314",
+    "name": "VID",
+    "seconds": 17.073,
     "outcome": "miss",
-    "at": "2026-12-17T02:23:42.696914+00:00",
+    "at": "2026-12-17T02:24:14.380176+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.019
+      "seconds": 1.001
     },
-    "quoted_yahoo": "SQRL.MC",
-    "screen_yahoo": "SQRL.MC",
+    "quoted_yahoo": "VID.MC",
+    "screen_yahoo": "VID.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.019,
-    "signal": "hold"
+    "screen_seconds": 1.001,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "VIDe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:23:42.696914+00:00",
+  "updated_at": "2026-12-17T02:24:14.380176+00:00",
   "totals": {
-    "screened": 9902,
+    "screened": 9903,
     "signals": {
-      "buy": 2616,
+      "buy": 2617,
       "avoid": 2193,
       "hold": 1959,
       "insufficient_data": 3089,
       "strong_buy": 45
     },
-    "signals_n": 9902,
-    "screen_seconds_sum": 137481.10500000068,
-    "screen_seconds_n": 9902,
+    "signals_n": 9903,
+    "screen_seconds_sum": 137482.10600000067,
+    "screen_seconds_n": 9903,
     "outcomes": {
-      "miss": 6069,
+      "miss": 6070,
       "saved": 3833
     }
   },
