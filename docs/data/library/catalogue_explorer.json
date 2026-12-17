@@ -10059,35 +10059,10 @@
     "CPINV_BE_EQ",
     "DECB_BE_EQ",
     "DEME_BE_EQ",
-    "DIEG_BE_EQ"
+    "DIEG_BE_EQ",
+    "ECONB_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SWONs_EQ",
-      "venue": "SW",
-      "yahoo": "SWON.SW",
-      "isin": "CH0496451508",
-      "name": "SWON",
-      "seconds": 45.708,
-      "outcome": "miss",
-      "at": "2026-12-17T03:47:23.048910+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.031
-      },
-      "quoted_yahoo": "SWON.SW",
-      "screen_yahoo": "SWON.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.031,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "TECNs_EQ",
       "venue": "SW",
@@ -11101,6 +11076,32 @@
       "home_resolved": false,
       "screen_seconds": 0.862,
       "signal": "insufficient_data"
+    },
+    {
+      "t212_ticker": "ECONB_BE_EQ",
+      "venue": "BE",
+      "yahoo": "ECONB.BR",
+      "isin": "BE0974313455",
+      "name": "ECONB",
+      "seconds": 29.269,
+      "outcome": "miss",
+      "at": "2026-12-17T04:17:17.844885+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.028
+      },
+      "quoted_yahoo": "ECONB.BR",
+      "screen_yahoo": "ECONB.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.028,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132938,50 +132939,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T04:15:46.227034+00:00",
       "screen_yahoo": "DEME.BR"
+    },
+    {
+      "t212_ticker": "ECONB_BE_EQ",
+      "yahoo": "ECONB.BR",
+      "name": "ECONB",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T04:17:17.844885+00:00",
+      "screen_yahoo": "ECONB.BR"
     }
   ],
   "last": {
-    "t212_ticker": "DIEG_BE_EQ",
+    "t212_ticker": "ECONB_BE_EQ",
     "venue": "BE",
-    "yahoo": "DIEG.BR",
-    "isin": "BE0003698124",
-    "name": "DIEG",
-    "seconds": 39.157,
+    "yahoo": "ECONB.BR",
+    "isin": "BE0974313455",
+    "name": "ECONB",
+    "seconds": 29.269,
     "outcome": "miss",
-    "at": "2026-12-17T04:16:39.578687+00:00",
+    "at": "2026-12-17T04:17:17.844885+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.2,
-      "seconds": 0.862
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 1.028
     },
-    "quoted_yahoo": "DIEG.BR",
-    "screen_yahoo": "DIEG.BR",
+    "quoted_yahoo": "ECONB.BR",
+    "screen_yahoo": "ECONB.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.862,
-    "signal": "insufficient_data"
+    "screen_seconds": 1.028,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ECONB_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T04:16:39.578687+00:00",
+  "updated_at": "2026-12-17T04:17:17.844885+00:00",
   "totals": {
-    "screened": 10058,
+    "screened": 10059,
     "signals": {
-      "buy": 2679,
+      "buy": 2680,
       "avoid": 2210,
       "hold": 2021,
       "insufficient_data": 3102,
       "strong_buy": 46
     },
-    "signals_n": 10058,
-    "screen_seconds_sum": 137692.79700000066,
-    "screen_seconds_n": 10058,
+    "signals_n": 10059,
+    "screen_seconds_sum": 137693.82500000065,
+    "screen_seconds_n": 10059,
     "outcomes": {
-      "miss": 6224,
+      "miss": 6225,
       "saved": 3834
     }
   },
