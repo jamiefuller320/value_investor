@@ -10024,35 +10024,10 @@
     "TECNS_EQ",
     "TEMNS_EQ",
     "THAGS_EQ",
-    "TIBNS_EQ"
+    "TIBNS_EQ",
+    "TKBPS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "MEDs_EQ",
-      "venue": "SW",
-      "yahoo": "MED.SW",
-      "isin": "CH0386200239",
-      "name": "MED",
-      "seconds": 57.133,
-      "outcome": "miss",
-      "at": "2026-12-17T03:19:03.273689+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.044
-      },
-      "quoted_yahoo": "MED.SW",
-      "screen_yahoo": "MED.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.044,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "METNs_EQ",
       "venue": "SW",
@@ -11066,6 +11041,32 @@
       "home_resolved": false,
       "screen_seconds": 1.114,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "TKBPs_EQ",
+      "venue": "SW",
+      "yahoo": "TKBP.SW",
+      "isin": "CH0231351104",
+      "name": "TKBP",
+      "seconds": 15.436,
+      "outcome": "miss",
+      "at": "2026-12-17T03:50:45.493535+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.923
+      },
+      "quoted_yahoo": "TKBP.SW",
+      "screen_yahoo": "TKBP.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.923,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132750,50 +132751,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:48:45.161913+00:00",
       "screen_yahoo": "TEMN.SW"
+    },
+    {
+      "t212_ticker": "TKBPs_EQ",
+      "yahoo": "TKBP.SW",
+      "name": "TKBP",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:50:45.493535+00:00",
+      "screen_yahoo": "TKBP.SW"
     }
   ],
   "last": {
-    "t212_ticker": "TIBNs_EQ",
+    "t212_ticker": "TKBPs_EQ",
     "venue": "SW",
-    "yahoo": "TIBN.SW",
-    "isin": "CH0527044959",
-    "name": "TIBN",
-    "seconds": 40.476,
+    "yahoo": "TKBP.SW",
+    "isin": "CH0231351104",
+    "name": "TKBP",
+    "seconds": 15.436,
     "outcome": "miss",
-    "at": "2026-12-17T03:50:20.926997+00:00",
+    "at": "2026-12-17T03:50:45.493535+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 1.114
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.923
     },
-    "quoted_yahoo": "TIBN.SW",
-    "screen_yahoo": "TIBN.SW",
+    "quoted_yahoo": "TKBP.SW",
+    "screen_yahoo": "TKBP.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.114,
-    "signal": "hold"
+    "screen_seconds": 0.923,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TKBPs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:50:20.926997+00:00",
+  "updated_at": "2026-12-17T03:50:45.493535+00:00",
   "totals": {
-    "screened": 10023,
+    "screened": 10024,
     "signals": {
-      "buy": 2662,
+      "buy": 2663,
       "avoid": 2204,
       "hold": 2010,
       "insufficient_data": 3101,
       "strong_buy": 46
     },
-    "signals_n": 10023,
-    "screen_seconds_sum": 137651.41500000062,
-    "screen_seconds_n": 10023,
+    "signals_n": 10024,
+    "screen_seconds_sum": 137652.33800000063,
+    "screen_seconds_n": 10024,
     "outcomes": {
-      "miss": 6190,
+      "miss": 6191,
       "saved": 3833
     }
   },
