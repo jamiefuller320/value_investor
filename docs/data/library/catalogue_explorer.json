@@ -9932,35 +9932,10 @@
     "AUTONS_EQ",
     "BAERS_EQ",
     "BANBS_EQ",
-    "BARNS_EQ"
+    "BARNS_EQ",
+    "BBNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "SOLe_EQ",
-      "venue": "MC",
-      "yahoo": "SOL.MC",
-      "isin": "ES0105513008",
-      "name": "SOL",
-      "seconds": 50.979,
-      "outcome": "miss",
-      "at": "2026-12-17T02:15:57.351466+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 0.85,
-        "seconds": 0.916
-      },
-      "quoted_yahoo": "SOL.MC",
-      "screen_yahoo": "SOL.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.916,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "SPHe_EQ",
       "venue": "MC",
@@ -10974,6 +10949,32 @@
       "home_resolved": false,
       "screen_seconds": 0.934,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "BBNs_EQ",
+      "venue": "SW",
+      "yahoo": "BBN.SW",
+      "isin": "CH0028422100",
+      "name": "BBN",
+      "seconds": 31.714,
+      "outcome": "miss",
+      "at": "2026-12-17T02:41:48.776694+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.023
+      },
+      "quoted_yahoo": "BBN.SW",
+      "screen_yahoo": "BBN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.023,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132325,50 +132326,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:40:11.931633+00:00",
       "screen_yahoo": "BAER.SW"
+    },
+    {
+      "t212_ticker": "BBNs_EQ",
+      "yahoo": "BBN.SW",
+      "name": "BBN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T02:41:48.776694+00:00",
+      "screen_yahoo": "BBN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "BARNs_EQ",
+    "t212_ticker": "BBNs_EQ",
     "venue": "SW",
-    "yahoo": "BARN.SW",
-    "isin": "CH0009002962",
-    "name": "BARN",
-    "seconds": 19.497,
+    "yahoo": "BBN.SW",
+    "isin": "CH0028422100",
+    "name": "BBN",
+    "seconds": 31.714,
     "outcome": "miss",
-    "at": "2026-12-17T02:41:07.688314+00:00",
+    "at": "2026-12-17T02:41:48.776694+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 1.0,
-      "seconds": 0.934
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.023
     },
-    "quoted_yahoo": "BARN.SW",
-    "screen_yahoo": "BARN.SW",
+    "quoted_yahoo": "BBN.SW",
+    "screen_yahoo": "BBN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.934,
-    "signal": "hold"
+    "screen_seconds": 1.023,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BBNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:41:07.688314+00:00",
+  "updated_at": "2026-12-17T02:41:48.776694+00:00",
   "totals": {
-    "screened": 9931,
+    "screened": 9932,
     "signals": {
-      "buy": 2625,
+      "buy": 2626,
       "avoid": 2196,
       "hold": 1970,
       "insufficient_data": 3094,
       "strong_buy": 46
     },
-    "signals_n": 9931,
-    "screen_seconds_sum": 137531.04000000065,
-    "screen_seconds_n": 9931,
+    "signals_n": 9932,
+    "screen_seconds_sum": 137532.06300000063,
+    "screen_seconds_n": 9932,
     "outcomes": {
-      "miss": 6098,
+      "miss": 6099,
       "saved": 3833
     }
   },
