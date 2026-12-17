@@ -10001,35 +10001,10 @@
     "RLFS_EQ",
     "ROSES_EQ",
     "RSGNS_EQ",
-    "SANNS_EQ"
+    "SANNS_EQ",
+    "SCHNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "GALEs_EQ",
-      "venue": "SW",
-      "yahoo": "GALE.SW",
-      "isin": "CH0360674466",
-      "name": "GALE",
-      "seconds": 33.248,
-      "outcome": "miss",
-      "at": "2026-12-17T02:59:54.030686+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.252
-      },
-      "quoted_yahoo": "GALE.SW",
-      "screen_yahoo": "GALE.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.252,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "GAVs_EQ",
       "venue": "SW",
@@ -11043,6 +11018,32 @@
       "home_resolved": false,
       "screen_seconds": 1.128,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "SCHNs_EQ",
+      "venue": "SW",
+      "yahoo": "SCHN.SW",
+      "isin": "CH0024638212",
+      "name": "SCHN",
+      "seconds": 52.753,
+      "outcome": "miss",
+      "at": "2026-12-17T03:34:14.149958+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 1.209
+      },
+      "quoted_yahoo": "SCHN.SW",
+      "screen_yahoo": "SCHN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.209,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132637,50 +132638,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:32:36.166461+00:00",
       "screen_yahoo": "RSGN.SW"
+    },
+    {
+      "t212_ticker": "SCHNs_EQ",
+      "yahoo": "SCHN.SW",
+      "name": "SCHN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:34:14.149958+00:00",
+      "screen_yahoo": "SCHN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "SANNs_EQ",
+    "t212_ticker": "SCHNs_EQ",
     "venue": "SW",
-    "yahoo": "SANN.SW",
-    "isin": "CH1276028821",
-    "name": "SANN",
-    "seconds": 23.009,
+    "yahoo": "SCHN.SW",
+    "isin": "CH0024638212",
+    "name": "SCHN",
+    "seconds": 52.753,
     "outcome": "miss",
-    "at": "2026-12-17T03:33:12.188771+00:00",
+    "at": "2026-12-17T03:34:14.149958+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 1.128
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 1.209
     },
-    "quoted_yahoo": "SANN.SW",
-    "screen_yahoo": "SANN.SW",
+    "quoted_yahoo": "SCHN.SW",
+    "screen_yahoo": "SCHN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.128,
-    "signal": "hold"
+    "screen_seconds": 1.209,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "SCHNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:33:12.188771+00:00",
+  "updated_at": "2026-12-17T03:34:14.149958+00:00",
   "totals": {
-    "screened": 10000,
+    "screened": 10001,
     "signals": {
-      "buy": 2652,
+      "buy": 2653,
       "avoid": 2201,
       "hold": 2001,
       "insufficient_data": 3100,
       "strong_buy": 46
     },
-    "signals_n": 10000,
-    "screen_seconds_sum": 137624.8770000006,
-    "screen_seconds_n": 10000,
+    "signals_n": 10001,
+    "screen_seconds_sum": 137626.0860000006,
+    "screen_seconds_n": 10001,
     "outcomes": {
-      "miss": 6167,
+      "miss": 6168,
       "saved": 3833
     }
   },
