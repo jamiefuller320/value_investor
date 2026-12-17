@@ -10021,35 +10021,10 @@
     "SUNNS_EQ",
     "SUNS_EQ",
     "SWONS_EQ",
-    "TECNS_EQ"
+    "TECNS_EQ",
+    "TEMNS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "LMNs_EQ",
-      "venue": "SW",
-      "yahoo": "LMN.SW",
-      "isin": "NL0010733960",
-      "name": "LMN",
-      "seconds": 23.012,
-      "outcome": "miss",
-      "at": "2026-12-17T03:16:46.577825+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.218
-      },
-      "quoted_yahoo": "LMN.SW",
-      "screen_yahoo": "LMN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.218,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "MBTNs_EQ",
       "venue": "SW",
@@ -11063,6 +11038,32 @@
       "home_resolved": false,
       "screen_seconds": 0.903,
       "signal": "avoid"
+    },
+    {
+      "t212_ticker": "TEMNs_EQ",
+      "venue": "SW",
+      "yahoo": "TEMN.SW",
+      "isin": "CH0012453913",
+      "name": "TEMN",
+      "seconds": 45.488,
+      "outcome": "miss",
+      "at": "2026-12-17T03:48:45.161913+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.817
+      },
+      "quoted_yahoo": "TEMN.SW",
+      "screen_yahoo": "TEMN.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.817,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132738,50 +132739,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T03:47:23.048910+00:00",
       "screen_yahoo": "SWON.SW"
+    },
+    {
+      "t212_ticker": "TEMNs_EQ",
+      "yahoo": "TEMN.SW",
+      "name": "TEMN",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:48:45.161913+00:00",
+      "screen_yahoo": "TEMN.SW"
     }
   ],
   "last": {
-    "t212_ticker": "TECNs_EQ",
+    "t212_ticker": "TEMNs_EQ",
     "venue": "SW",
-    "yahoo": "TECN.SW",
-    "isin": "CH0012100191",
-    "name": "TECN",
-    "seconds": 14.507,
+    "yahoo": "TEMN.SW",
+    "isin": "CH0012453913",
+    "name": "TEMN",
+    "seconds": 45.488,
     "outcome": "miss",
-    "at": "2026-12-17T03:47:46.792619+00:00",
+    "at": "2026-12-17T03:48:45.161913+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.903
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.817
     },
-    "quoted_yahoo": "TECN.SW",
-    "screen_yahoo": "TECN.SW",
+    "quoted_yahoo": "TEMN.SW",
+    "screen_yahoo": "TEMN.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.903,
-    "signal": "avoid"
+    "screen_seconds": 0.817,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "TEMNs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T03:47:46.792619+00:00",
+  "updated_at": "2026-12-17T03:48:45.161913+00:00",
   "totals": {
-    "screened": 10020,
+    "screened": 10021,
     "signals": {
-      "buy": 2661,
+      "buy": 2662,
       "avoid": 2204,
       "hold": 2009,
       "insufficient_data": 3100,
       "strong_buy": 46
     },
-    "signals_n": 10020,
-    "screen_seconds_sum": 137645.1580000006,
-    "screen_seconds_n": 10020,
+    "signals_n": 10021,
+    "screen_seconds_sum": 137645.97500000062,
+    "screen_seconds_n": 10021,
     "outcomes": {
-      "miss": 6187,
+      "miss": 6188,
       "saved": 3833
     }
   },
