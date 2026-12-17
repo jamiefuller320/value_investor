@@ -10074,35 +10074,10 @@
     "HYL_BE_EQ",
     "IBAB_BE_EQ",
     "IEP_BE_EQ",
-    "IMMOU_BE_EQ"
+    "IMMOU_BE_EQ",
+    "IMMO_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ZEHNs_EQ",
-      "venue": "SW",
-      "yahoo": "ZEHN.SW",
-      "isin": "CH0276534614",
-      "name": "ZEHN",
-      "seconds": 54.808,
-      "outcome": "miss",
-      "at": "2026-12-17T03:57:04.868102+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 1.264
-      },
-      "quoted_yahoo": "ZEHN.SW",
-      "screen_yahoo": "ZEHN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.264,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "ZUBNs_EQ",
       "venue": "SW",
@@ -11116,6 +11091,32 @@
       "home_resolved": false,
       "screen_seconds": 0.537,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "IMMO_BE_EQ",
+      "venue": "BE",
+      "yahoo": "IMMO.BR",
+      "isin": "BE0003599108",
+      "name": "IMMO",
+      "seconds": 47.723,
+      "outcome": "miss",
+      "at": "2026-12-17T09:07:18.026477+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.551
+      },
+      "quoted_yahoo": "IMMO.BR",
+      "screen_yahoo": "IMMO.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.551,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133094,50 +133095,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:05:27.431333+00:00",
       "screen_yahoo": "IEP.BR"
+    },
+    {
+      "t212_ticker": "IMMO_BE_EQ",
+      "yahoo": "IMMO.BR",
+      "name": "IMMO",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:07:18.026477+00:00",
+      "screen_yahoo": "IMMO.BR"
     }
   ],
   "last": {
-    "t212_ticker": "IMMOU_BE_EQ",
+    "t212_ticker": "IMMO_BE_EQ",
     "venue": "BE",
-    "yahoo": "IMMOU.BR",
-    "isin": "BE0003893139",
-    "name": "IMMOU",
-    "seconds": 32.644,
+    "yahoo": "IMMO.BR",
+    "isin": "BE0003599108",
+    "name": "IMMO",
+    "seconds": 47.723,
     "outcome": "miss",
-    "at": "2026-12-17T09:06:18.860751+00:00",
+    "at": "2026-12-17T09:07:18.026477+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.537
+      "seconds": 0.551
     },
-    "quoted_yahoo": "IMMOU.BR",
-    "screen_yahoo": "IMMOU.BR",
+    "quoted_yahoo": "IMMO.BR",
+    "screen_yahoo": "IMMO.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.537,
-    "signal": "hold"
+    "screen_seconds": 0.551,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "IMMO_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:06:53.424152+00:00",
+  "updated_at": "2026-12-17T09:07:18.026477+00:00",
   "totals": {
-    "screened": 10073,
+    "screened": 10074,
     "signals": {
-      "buy": 2685,
+      "buy": 2686,
       "avoid": 2212,
       "hold": 2027,
       "insufficient_data": 3102,
       "strong_buy": 47
     },
-    "signals_n": 10073,
-    "screen_seconds_sum": 137707.23100000064,
-    "screen_seconds_n": 10073,
+    "signals_n": 10074,
+    "screen_seconds_sum": 137707.78200000065,
+    "screen_seconds_n": 10074,
     "outcomes": {
-      "miss": 6237,
+      "miss": 6238,
       "saved": 3836
     }
   },
