@@ -10242,35 +10242,10 @@
     "NEDSEA1_EQ",
     "NRPA_EQ",
     "NSIA_EQ",
-    "NXFILA_EQ"
+    "NXFILA_EQ",
+    "OCIA_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BFITa_EQ",
-      "venue": "AS",
-      "yahoo": "BFIT.AS",
-      "isin": "NL0011872650",
-      "name": "BFIT",
-      "seconds": 13.678,
-      "outcome": "miss",
-      "at": "2026-12-17T10:49:02.507041+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.575
-      },
-      "quoted_yahoo": "BFIT.AS",
-      "screen_yahoo": "BFIT.AS",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.575,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "BOLSa_EQ",
       "venue": "AS",
@@ -11283,6 +11258,32 @@
       "library_ticker": null,
       "home_resolved": false,
       "screen_seconds": 1.347,
+      "signal": "avoid"
+    },
+    {
+      "t212_ticker": "OCIa_EQ",
+      "venue": "AS",
+      "yahoo": "OCI.AS",
+      "isin": "NL0010558797",
+      "name": "OCI",
+      "seconds": 29.982,
+      "outcome": "saved",
+      "at": "2026-12-17T15:07:55.214969+00:00",
+      "rows": 2,
+      "screen": {
+        "signal": "avoid",
+        "fits": false,
+        "data_quality_score": 0.85,
+        "seconds": 1.248
+      },
+      "quoted_yahoo": "OCI.AS",
+      "screen_yahoo": "OCI.AS",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.248,
       "signal": "avoid"
     }
   ],
@@ -135214,48 +135215,61 @@
     }
   ],
   "last": {
-    "t212_ticker": "NXFILa_EQ",
+    "t212_ticker": "OCIa_EQ",
     "venue": "AS",
-    "yahoo": "NXFIL.AS",
-    "isin": "NL0015000D50",
-    "name": "NXFIL",
-    "seconds": 12.865,
-    "outcome": "miss",
-    "at": "2026-12-17T15:07:10.067244+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "OCI.AS",
+    "isin": "NL0010558797",
+    "name": "OCI",
+    "seconds": 29.982,
+    "outcome": "saved",
+    "at": "2026-12-17T15:07:55.214969+00:00",
+    "rows": 2,
+    "filings": [
+      {
+        "title": null,
+        "date": "2025-12-31",
+        "url": "https://filings.xbrl.org/549300NCMRGIBJYUOE57/2025-12-31/ESEF/NL/0/549300NCMRGIBJYUOE57-2025-12-31-1-en/reports/549300NCMRGIBJYUOE57-2025-12-31-1-en.html",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/549300NCMRGIBJYUOE57/2024-12-31/ESEF/NL/0/549300NCMRGIBJYUOE57-2024-12-31-en/reports/549300NCMRGIBJYUOE57-2024-12-31-en.html",
+        "has_body": true
+      }
+    ],
     "screen": {
       "signal": "avoid",
       "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 1.347
+      "data_quality_score": 0.85,
+      "seconds": 1.248
     },
-    "quoted_yahoo": "NXFIL.AS",
-    "screen_yahoo": "NXFIL.AS",
+    "quoted_yahoo": "OCI.AS",
+    "screen_yahoo": "OCI.AS",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.347,
+    "screen_seconds": 1.248,
     "signal": "avoid"
   },
-  "updated_at": "2026-12-17T15:07:40.475472+00:00",
+  "updated_at": "2026-12-17T15:07:55.214969+00:00",
   "totals": {
-    "screened": 10241,
+    "screened": 10242,
     "signals": {
       "buy": 2737,
-      "avoid": 2240,
+      "avoid": 2241,
       "hold": 2091,
       "insufficient_data": 3123,
       "strong_buy": 50
     },
-    "signals_n": 10241,
-    "screen_seconds_sum": 137872.20900000067,
-    "screen_seconds_n": 10241,
+    "signals_n": 10242,
+    "screen_seconds_sum": 137873.45700000066,
+    "screen_seconds_n": 10242,
     "outcomes": {
       "miss": 6394,
-      "saved": 3847
+      "saved": 3848
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
