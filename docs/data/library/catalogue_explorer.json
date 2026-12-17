@@ -10079,35 +10079,10 @@
     "INCLU_BE_EQ",
     "INTO_BE_EQ",
     "JEN_BE_EQ",
-    "KBCA_BE_EQ"
+    "KBCA_BE_EQ",
+    "KEYW_BE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "BALTA_BE_EQ",
-      "venue": "BE",
-      "yahoo": "BELYS.BR",
-      "isin": "BE0974314461",
-      "name": "BELYS",
-      "seconds": 27.118,
-      "outcome": "miss",
-      "at": "2026-12-17T04:00:33.323707+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 1.163
-      },
-      "quoted_yahoo": "BELYS.BR",
-      "screen_yahoo": "BELYS.BR",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.163,
-      "signal": "avoid"
-    },
     {
       "t212_ticker": "BANI_BE_EQ",
       "venue": "BE",
@@ -11121,6 +11096,32 @@
       "home_resolved": false,
       "screen_seconds": 0.724,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "KEYW_BE_EQ",
+      "venue": "BE",
+      "yahoo": "MONNI.BR",
+      "isin": "BE0974503352",
+      "name": "MONNI",
+      "seconds": 15.987,
+      "outcome": "saved",
+      "at": "2026-12-17T09:10:09.899513+00:00",
+      "rows": 1,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.9,
+        "seconds": 0.547
+      },
+      "quoted_yahoo": "MONNI.BR",
+      "screen_yahoo": "MONNI.BR",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 0.547,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -133117,51 +133118,72 @@
       "status": "pending",
       "queued_at": "2026-12-17T09:09:18.542186+00:00",
       "screen_yahoo": "JEN.BR"
+    },
+    {
+      "t212_ticker": "KEYW_BE_EQ",
+      "yahoo": "MONNI.BR",
+      "name": "MONNI",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T09:10:09.899513+00:00",
+      "screen_yahoo": "MONNI.BR"
     }
   ],
   "last": {
-    "t212_ticker": "KBCA_BE_EQ",
+    "t212_ticker": "KEYW_BE_EQ",
     "venue": "BE",
-    "yahoo": "KBCA.BR",
-    "isin": "BE0003867844",
-    "name": "KBCA",
-    "seconds": 6.613,
-    "outcome": "miss",
-    "at": "2026-12-17T09:09:42.696795+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "MONNI.BR",
+    "isin": "BE0974503352",
+    "name": "MONNI",
+    "seconds": 15.987,
+    "outcome": "saved",
+    "at": "2026-12-17T09:10:09.899513+00:00",
+    "rows": 1,
+    "filings": [
+      {
+        "title": null,
+        "date": "2024-12-31",
+        "url": "https://filings.xbrl.org/549300UIMEEE5TIBYV82/2024-12-31/ESEF/BE/0/549300UIMEEE5TIBYV82-2024-12-31-0-nl/reports/549300UIMEEE5TIBYV82-2024-12-31-0-nl.xhtml",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.724
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.9,
+      "seconds": 0.547
     },
-    "quoted_yahoo": "KBCA.BR",
-    "screen_yahoo": "KBCA.BR",
+    "quoted_yahoo": "MONNI.BR",
+    "screen_yahoo": "MONNI.BR",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 0.724,
-    "signal": "hold"
+    "screen_seconds": 0.547,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KEYW_BE_EQ"
+    }
   },
-  "updated_at": "2026-12-17T09:10:05.709648+00:00",
+  "updated_at": "2026-12-17T09:10:09.899513+00:00",
   "totals": {
-    "screened": 10078,
+    "screened": 10079,
     "signals": {
-      "buy": 2687,
+      "buy": 2688,
       "avoid": 2212,
       "hold": 2029,
       "insufficient_data": 3103,
       "strong_buy": 47
     },
-    "signals_n": 10078,
-    "screen_seconds_sum": 137713.70100000067,
-    "screen_seconds_n": 10078,
+    "signals_n": 10079,
+    "screen_seconds_sum": 137714.24800000066,
+    "screen_seconds_n": 10079,
     "outcomes": {
       "miss": 6242,
-      "saved": 3836
+      "saved": 3837
     }
   },
   "cursor_reset_reason": "Rescreen US, Xetra, and LSE. Prior rows were scored on the wrong Yahoo symbol.",
