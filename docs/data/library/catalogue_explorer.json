@@ -9867,35 +9867,10 @@
     "MELE_EQ",
     "MIOE_EQ",
     "MONI1E_EQ",
-    "MTBE_EQ"
+    "MTBE_EQ",
+    "MVCE_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "EDRe_EQ",
-      "venue": "MC",
-      "yahoo": "EDR.MC",
-      "isin": "LU1048328220",
-      "name": "EDR",
-      "seconds": 73.591,
-      "outcome": "miss",
-      "at": "2026-12-16T23:54:00.412548+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 1.0,
-        "seconds": 0.922
-      },
-      "quoted_yahoo": "EDR.MC",
-      "screen_yahoo": "EDR.MC",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.922,
-      "signal": "buy"
-    },
     {
       "t212_ticker": "EEPe_EQ",
       "venue": "MC",
@@ -10909,6 +10884,32 @@
       "home_resolved": false,
       "screen_seconds": 1.352,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "MVCe_EQ",
+      "venue": "MC",
+      "yahoo": "MVC.MC",
+      "isin": "ES0105122024",
+      "name": "MVC",
+      "seconds": 30.157,
+      "outcome": "miss",
+      "at": "2026-12-17T00:34:13.975328+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.252
+      },
+      "quoted_yahoo": "MVC.MC",
+      "screen_yahoo": "MVC.MC",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.252,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -131562,50 +131563,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T00:27:24.122178+00:00",
       "screen_yahoo": "MCM.MC"
+    },
+    {
+      "t212_ticker": "MVCe_EQ",
+      "yahoo": "MVC.MC",
+      "name": "MVC",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T00:34:13.975328+00:00",
+      "screen_yahoo": "MVC.MC"
     }
   ],
   "last": {
-    "t212_ticker": "MTBe_EQ",
+    "t212_ticker": "MVCe_EQ",
     "venue": "MC",
-    "yahoo": "MTB.MC",
-    "isin": "ES0116494016",
-    "name": "MTB",
-    "seconds": 71.369,
+    "yahoo": "MVC.MC",
+    "isin": "ES0105122024",
+    "name": "MVC",
+    "seconds": 30.157,
     "outcome": "miss",
-    "at": "2026-12-17T00:33:28.866823+00:00",
+    "at": "2026-12-17T00:34:13.975328+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.352
+      "seconds": 1.252
     },
-    "quoted_yahoo": "MTB.MC",
-    "screen_yahoo": "MTB.MC",
+    "quoted_yahoo": "MVC.MC",
+    "screen_yahoo": "MVC.MC",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.352,
-    "signal": "hold"
+    "screen_seconds": 1.252,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "MVCe_EQ"
+    }
   },
-  "updated_at": "2026-12-17T00:34:02.850663+00:00",
+  "updated_at": "2026-12-17T00:34:13.975328+00:00",
   "totals": {
-    "screened": 9866,
+    "screened": 9867,
     "signals": {
-      "buy": 2605,
+      "buy": 2606,
       "avoid": 2187,
       "hold": 1946,
       "insufficient_data": 3084,
       "strong_buy": 44
     },
-    "signals_n": 9866,
-    "screen_seconds_sum": 137425.7830000007,
-    "screen_seconds_n": 9866,
+    "signals_n": 9867,
+    "screen_seconds_sum": 137427.0350000007,
+    "screen_seconds_n": 9867,
     "outcomes": {
-      "miss": 6033,
+      "miss": 6034,
       "saved": 3833
     }
   },
