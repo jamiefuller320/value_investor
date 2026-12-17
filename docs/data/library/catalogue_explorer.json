@@ -9962,35 +9962,10 @@
     "FHZNS_EQ",
     "FINS_EQ",
     "FORNS_EQ",
-    "GALES_EQ"
+    "GALES_EQ",
+    "GAVS_EQ"
   ],
   "runs": [
-    {
-      "t212_ticker": "ALLNs_EQ",
-      "venue": "SW",
-      "yahoo": "ALLN.SW",
-      "isin": "CH0008837566",
-      "name": "ALLN",
-      "seconds": 8.874,
-      "outcome": "miss",
-      "at": "2026-12-17T02:33:58.280341+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 1.368
-      },
-      "quoted_yahoo": "ALLN.SW",
-      "screen_yahoo": "ALLN.SW",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 1.368,
-      "signal": "hold"
-    },
     {
       "t212_ticker": "ALSNs_EQ",
       "venue": "SW",
@@ -11004,6 +10979,32 @@
       "home_resolved": false,
       "screen_seconds": 1.252,
       "signal": "hold"
+    },
+    {
+      "t212_ticker": "GAVs_EQ",
+      "venue": "SW",
+      "yahoo": "GAV.SW",
+      "isin": "CH1278877563",
+      "name": "GAV",
+      "seconds": 62.008,
+      "outcome": "miss",
+      "at": "2026-12-17T03:01:10.311847+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 1.155
+      },
+      "quoted_yahoo": "GAV.SW",
+      "screen_yahoo": "GAV.SW",
+      "home_yahoo": null,
+      "home_basis": null,
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": false,
+      "screen_seconds": 1.155,
+      "signal": "buy"
     }
   ],
   "handoffs": [
@@ -132499,50 +132500,64 @@
       "status": "pending",
       "queued_at": "2026-12-17T02:59:11.142365+00:00",
       "screen_yahoo": "FORN.SW"
+    },
+    {
+      "t212_ticker": "GAVs_EQ",
+      "yahoo": "GAV.SW",
+      "name": "GAV",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-17T03:01:10.311847+00:00",
+      "screen_yahoo": "GAV.SW"
     }
   ],
   "last": {
-    "t212_ticker": "GALEs_EQ",
+    "t212_ticker": "GAVs_EQ",
     "venue": "SW",
-    "yahoo": "GALE.SW",
-    "isin": "CH0360674466",
-    "name": "GALE",
-    "seconds": 33.248,
+    "yahoo": "GAV.SW",
+    "isin": "CH1278877563",
+    "name": "GAV",
+    "seconds": 62.008,
     "outcome": "miss",
-    "at": "2026-12-17T02:59:54.030686+00:00",
+    "at": "2026-12-17T03:01:10.311847+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 1.252
+      "seconds": 1.155
     },
-    "quoted_yahoo": "GALE.SW",
-    "screen_yahoo": "GALE.SW",
+    "quoted_yahoo": "GAV.SW",
+    "screen_yahoo": "GAV.SW",
     "home_yahoo": null,
     "home_basis": null,
     "library_market": null,
     "library_ticker": null,
     "home_resolved": false,
-    "screen_seconds": 1.252,
-    "signal": "hold"
+    "screen_seconds": 1.155,
+    "signal": "buy",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "GAVs_EQ"
+    }
   },
-  "updated_at": "2026-12-17T02:59:54.030686+00:00",
+  "updated_at": "2026-12-17T03:01:10.311847+00:00",
   "totals": {
-    "screened": 9961,
+    "screened": 9962,
     "signals": {
-      "buy": 2641,
+      "buy": 2642,
       "avoid": 2199,
       "hold": 1978,
       "insufficient_data": 3097,
       "strong_buy": 46
     },
-    "signals_n": 9961,
-    "screen_seconds_sum": 137571.6070000007,
-    "screen_seconds_n": 9961,
+    "signals_n": 9962,
+    "screen_seconds_sum": 137572.7620000007,
+    "screen_seconds_n": 9962,
     "outcomes": {
-      "miss": 6128,
+      "miss": 6129,
       "saved": 3833
     }
   },
