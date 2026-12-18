@@ -1,13 +1,20 @@
 # The a2 Milk Company Limited (A2M.AX) — Research memo
 
-_Version 1 · Updated 2026-12-17T01:21:37.807862+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-18T02:19:17.818747+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: FY26 filings show double-digit revenue and underlying NPAT growth plus a strong cash balance, but reported EPS fell, China-label recovery is gradual, and Yahoo FY26 FCF (~$60m) undermines the screen’s filing-aligned FCF yield versus heav...
-RiskTags: competitive, customer_concentration, regulatory
+Rationale: Screen buy leans on unreconciled filing-aligned FCF versus FY26 OCF−CapEx ~$60m; $784m cash and growth help, but China concentration and $453m distributions weaken cash-flow confirmation of the dividend pass.
+RiskTags: competitive, customer_concentration, regulatory, litigation, other
+
+## Weekly updates
+
+### 2026-12-18T02:19:17.818747+00:00
+No material change: no news since the 18 Dec structured verdict refresh.  
+Screen still buy (6/22); filing-aligned FCF ~$340m vs Yahoo FY26 FCF ~$60m remains unreconciled.  
+Sources unchanged: annual meeting filings and FY26 Yahoo cash flow as of 18 Dec.

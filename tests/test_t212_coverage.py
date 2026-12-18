@@ -406,6 +406,12 @@ def test_venue_letter_is_not_part_of_the_symbol():
     assert t212_symbol("BNp_EQ") == "BN"
     assert t212_symbol("AAPL_US_EQ") == "AAPL"
     assert t212_symbol("BIRG1l_EQ") == "BIRG1"
+    assert t212_symbol("AMCl_EQ") == "AMC"
+    assert t212_symbol("AMCl1_EQ") == "AMCL1"
+    assert t212_symbol("RRd1_EQ") == "RRD1"
+    assert t212_symbol("AAAPl_EQ") == "AAAP"
+    assert t212_symbol("AAAl_EQ") == "AAA"
+    assert t212_symbol("BVXPl_EQ") == "BVXP"
     index = build_catalogue_index(
         [{"ticker": "BNp_EQ", "shortName": "BN", "isin": "FR0000120644", "type": "STOCK"}]
     )
@@ -1020,3 +1026,26 @@ def test_cross_listing_name_matches_without_a_local_venue():
     assert match_catalogue("XYX.AX", index=index, policy=policy, name="Block, Inc.")["isin"] == (
         "US8522341036"
     )
+
+
+def test_trading212_catalogue_index_has_no_shared_yahoo_folders():
+    """Every STOCK maps to a distinct Yahoo folder, or same ISIN when duplicated."""
+    from value_investor.catalogue_explorer import _instrument_rows, t212_yahoo_folder_collisions
+    from value_investor.data_library import DEFAULT_LIBRARY_ROOT
+    from value_investor.t212_coverage import load_catalogue_index
+
+    index = load_catalogue_index(DEFAULT_LIBRARY_ROOT)
+    assert isinstance(index, dict)
+    instruments = _instrument_rows(index)
+    collisions = t212_yahoo_folder_collisions(instruments)
+    by_ticker = index.get("by_ticker") if isinstance(index.get("by_ticker"), dict) else {}
+    for folder, tickers in collisions.items():
+        isins: set[str] = set()
+        for token in tickers:
+            row = by_ticker.get(token) if isinstance(by_ticker, dict) else None
+            if isinstance(row, dict):
+                isin = str(row.get("isin") or "").strip().upper()
+                if isin:
+                    isins.add(isin)
+        assert len(isins) <= 1, f"{folder} shared by {tickers} with ISINs {isins}"
+    assert collisions == {}, f"unexpected Yahoo folder collisions: {collisions}"

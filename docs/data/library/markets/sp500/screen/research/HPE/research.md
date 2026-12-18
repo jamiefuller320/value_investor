@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 50 · Updated 2026-12-16T23:09:03.851309+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-18T02:28:30.626843+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: FY2026 10-K remains the anchor; post-filing headlines highlight executive share sales and mixed valuation views, so research still weakens rather than confirms the strong buy screen.
+Rationale: FY2026 10-K remains the anchor; 17 December bounce and AI-peer sentiment are commentary-only, so research still weakens rather than confirms the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -247,4 +247,9 @@ The 10-K still flags volatile inventory, component shortages, and backlog dynami
 ### 2026-12-16T23:09:03.851309+00:00
 Since the 14 December refresh, headlines widen coverage of reported executive share sales (~$21.5m) and add an I-NET Morpheus cloud win; GuruFocus and Trefis pieces mix bullish momentum with DCF below the cited price.  
 Sector AI-server and memory-cost items cite peers only; commentary reiterates that management does not expect recent server-margin gains to persist.  
+No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-18T02:28:30.626843+00:00
+Since the 16 December refresh, headlines cite a ~6% session bounce and sector AI-infrastructure gains tied to reported hyperscaler chip-funding talks; GuruFocus momentum scoring is mixed commentary.
+Evening items are mostly retainer-share issuances, award vesting conversions, a reported CEO share acquisition, and a Form 144 proposed sale—none alter audited fundamentals.
 No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.

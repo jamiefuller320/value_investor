@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 66 · Updated 2026-12-17T02:44:50.224236+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-18T01:31:42.486029+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Seeking Alpha Strong Buy commentary partly offsets KeyBanc Underweight, but soft guidance, 10-Q leverage and filing-backed FY26 FCF leave research tempering the Strong Buy screen.
+Rationale: Seeking Alpha Strong Buy partly offsets KeyBanc and a Morgan Stanley $185 target cut, but soft post-earnings guidance and 10-Q leverage leave research tempering the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -325,3 +325,8 @@ No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) a
 Since 16 Dec, Seeking Alpha (17 Dec) upgrades to Strong Buy citing Slack and AI at roughly 10x P/E; Meta AI-limit and options-chart headlines are not issuer disclosures.  
 KeyBanc Underweight and post-earnings soft cRPO/Q4 guidance remain the dominant narrative; no new primary filings since the 3 Dec 10-Q.  
 Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-18T01:31:42.486029+00:00
+17 Dec headlines add Morgan Stanley cutting its price target to $185, plus follow-on KeyBanc sell and SaaS-apocalypse exit commentary; Simply Wall St revisits pre-drop investor errors.
+Seeking Alpha Strong Buy (prior refresh) still partly offsets the bearish analyst stack; no new primary filings since the 3 Dec 10-Q.
+Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.

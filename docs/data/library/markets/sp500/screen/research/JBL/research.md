@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 51 · Updated 2026-12-16T22:51:37.175389+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:11:56.058564+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Filed Q1 beat and raised FY27 outlook confirm AI-led demand and cash generation, but cyclical EMS exposure, customer concentration, leverage and negative tangible equity still cap conviction versus the screen buy.
+Confidence: 0.75
+Rationale: The filed Q1 beat-and-raise still supports the screen buy on AI-led cash generation, but post-rally analyst caution and EMS cyclicality, leverage and customer concentration keep conviction below a full buy overlay.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -255,3 +255,8 @@ Screen–filing earnings reconciliation remains unresolved; no new filing bodies
 Fiscal Q1 2027 on the 16 Dec 8-K: revenue $12.5bn, core diluted EPS $4.96; FY27 outlook raised to $50.4bn revenue, $22.25 core EPS and $1.8bn+ adjusted free cash flow.
 News since 14 Dec centres on the beat-and-raise and AI-infrastructure read-through; one piece trims fair value on sector multiple reset (~US$406 to ~US$389).
 The 16 Dec financial pull still carries TTM OCF ~$2.0bn and FCF ~$1.37bn; the Q1 balance sheet shows higher receivables and inventory, net debt near ~$2.0bn, and equity below goodwill and intangibles.
+
+### 2026-12-18T02:11:56.058564+00:00
+Since the 16 Dec refresh, commentary-only follow-through covers the post-Q1 share rally, FY27 AI revenue near ~$27.6bn and a broader hyperscaler mix, plus Baird’s Neutral downgrade after the move and mixed price-target notes.  
+18 Dec financial and filing pulls are unchanged from the Q1 8-K (TTM OCF ~$2.0bn, FCF ~$1.37bn; leverage and negative tangible book); no new SEC bodies in the supplied index.  
+Screen–filing earnings reconciliation remains unresolved.

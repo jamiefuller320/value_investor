@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 10 · Updated 2026-12-16T21:59:02.635023+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T01:24:55.072183+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: Cheapness screen holds, but H1 decline, cut FY27 guidance and weaker reservations weaken the buy case versus cyclical, regulatory and litigation overhangs.
+Rationale: Screen cheapness persists, but H1 profit decline, cut FY27 guidance and weaker reservations still weaken the buy case versus cyclical, regulatory and litigation overhangs; nothing new here.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -58,3 +58,8 @@ June housebuilder litigation and the April land-buy pause remain unchanged overh
 Since 14 Dec, Kalkine (14 Dec) flags shareholder-return rethink after the earnings warning; no new RNS or filings in this batch.
 A Simply Wall St headline is for NASE:BKG, not Berkeley; it adds no UK disclosure.
 June housebuilder litigation and the April land-buy pause remain unchanged overhangs in supplied sources.
+
+### 2026-12-18T01:24:55.072183+00:00
+Since 16 Dec, the only item in this batch is a Yahoo Finance page for Bkg Property Group Se (BKC.DE), not Berkeley Group Holdings plc; it adds no UK disclosure.  
+No new trading statement, results RNS or filings in supplied sources.  
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs.

@@ -1,13 +1,20 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 1 · Updated 2026-12-17T01:41:06.402290+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-18T02:06:45.893259+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: medium
-Confidence: 0.68
-Rationale: H1 2026 filings back a recovery, but FY2024 IFRS loss, Battery impairments and the €0.80→€0.50 dividend cut leave screen FCF/yield and P/E 8.2 partly reliant on post-2024 earnings, not fully filing-aligned.
-RiskTags: cyclical, competitive, leverage, accounting
+Confidence: 0.63
+Rationale: Research moderates strong buy: H1 2026 supports recovery, but FY24 ESEF loss, cyclical PGM exposure, leverage/pension, and screen FCF ~€535m vs filing-aligned ~€386m leave cheapness-quality metrics unresolved.
+RiskTags: cyclical, leverage, competitive, pension
+
+## Weekly updates
+
+### 2026-12-18T02:06:45.893259+00:00
+No issuer news since the prior memo refresh; the 18 Dec news batch is empty.
+Screen remains strong buy (70 weeks, stable); vendor financials and snapshots unchanged on this run.
+H1 2026 IR release (allowlist PDF) still shows strong adj. EBITDA/FOCF; no new interim filing indexed.

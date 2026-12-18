@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 34 · Updated 2026-12-17T02:42:47.541092+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-18T01:56:14.748589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.54
-Rationale: Filed nine-month OCF of $122.7B supports the screen, but overnight press is commentary-only and prior NY AG, board and 10-Q control themes still weaken the strong buy case.
+Confidence: 0.55
+Rationale: Nine-month OCF of $122.7B on the filed 10-Q supports the screen, but 17 Dec Senate testimony adds expanded export probes, penalty rhetoric and a DOJ-investigation call on Huang that weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -166,3 +166,8 @@ Nine-month operating cash flow remains $122.7B on that filing; governance and re
 Since 16 Dec, the batch is mostly Yahoo options pages and third-party commentary on the filed 10-Q and historical drawdowns—not new company or regulatory disclosures.  
 No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.  
 Governance and regulatory overhang from the 16 Dec refresh is unchanged; the 17 Dec Senate session outcome is unknown in this pack.
+
+### 2026-12-18T01:56:14.748589+00:00
+17 Dec Commerce Secretary Lutnick told the Senate Banking Committee direct Nvidia-to-China chip flows were unlikely, lifting shares sharply while bipartisan senators vowed to widen the AI chip-export probe.  
+Press cites Sen. Banks calling for a Justice Department investigation of CEO Jensen Huang and Lutnick saying chip makers must face tough smuggling penalties.  
+No new SEC filing bodies in the pack; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.

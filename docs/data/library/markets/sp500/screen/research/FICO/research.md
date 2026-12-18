@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 23 · Updated 2026-12-16T22:12:48.994671+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-18T01:37:50.385200+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: On-file FY2026 10-K and cash flow still support the screen buy; the 16 Dec batch adds rebound headlines and Form 144 only—CRA, leverage and regulatory risks are unchanged.
+Rationale: On-file FY2026 10-K and cash flow still support the screen buy; the 18 Dec batch adds a GuruFocus decline headline and mostly option pages—CRA, leverage and regulatory risks are unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -112,4 +112,9 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 ### 2026-12-16T22:12:48.994671+00:00
 The 22:12 UTC batch adds GuruFocus and Seeking Alpha headlines on a cited ~7–8% rebound after recent selling, TD Cowen linking a possible Pulte UN role to FICO, and a Form 144 officer sale proposal for 3,700 shares; mostly Yahoo option and forecast pages otherwise.  
 On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run beyond the Form 144 notice.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-18T01:37:50.385200+00:00
+The 01:37 UTC batch adds one GuruFocus headline on a cited ~3.8% fall and undervaluation debate, plus a Yahoo mortgage-policy piece; mostly Yahoo option and forecast pages otherwise.  
+On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

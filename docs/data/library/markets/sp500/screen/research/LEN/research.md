@@ -1,6 +1,6 @@
 # Lennar Corporation (LEN) — Research memo
 
-_Version 3 · Updated 2026-12-16T23:10:12.080851+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-18T02:29:54.052068+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.68
-Rationale: Q4 FY2026 8-K shows sharply lower earnings and revenue YoY; press reports a large consensus miss, soft near-term outlook, and deteriorating housing conditions, weakening the screen’s strong-buy case.
+Confidence: 0.70
+Rationale: The 16 Dec 8-K plus call follow-through on misses, ~11% Q1 margin guide, impairments and softer FY27 deliveries weakens the screen’s strong-buy case; valuation debate in press does not offset.
 RiskTags: cyclical, leverage, competitive, litigation
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Press items flag securities class-action shareholder notices; merits and company
 Q4 FY2026 results are in the 16 Dec 8-K: revenue about $7.65bn, GAAP EPS $0.06, and FY deliveries of 77,670 homes.  
 Press reports a steep earnings and revenue miss versus consensus, softer Q1 and 2027 outlook, and CEO commentary that the housing market continued to materially deteriorate.  
 Securities class-action deadline reminders (11 Jan 2027) continue in the news flow.
+
+### 2026-12-18T02:29:54.052068+00:00
+Post–16 Dec coverage adds earnings-call colour: press cites orders down about 20%, Q1 gross margin guided near 11%, roughly $163m impairments, and FY27 deliveries near 70,000 homes.  
+CFO commentary flags adjustable-rate mortgage exposure; management is reviewing costs and programmes across operations.  
+No new SEC filings since the 16 Dec 8-K; securities class-action notices persist in the news batch.

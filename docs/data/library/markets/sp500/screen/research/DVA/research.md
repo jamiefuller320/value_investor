@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 57 · Updated 2026-12-16T22:12:28.331173+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-18T01:37:20.045813+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation, plus bullish third-party pieces that stress debt, weaken full strong buy alignment.
+Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation, plus bullish third-party undervalued pieces, weaken full strong-buy alignment.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -282,4 +282,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-16T22:12:28.331173+00:00
 Since the 14 December refresh, two Seeking Alpha headlines cite valuation appeal after a sharp share fall but stress high debt; a 15 December piece notes DVA underperformed the broader market.  
 The batch is otherwise option quotes and generic forecasts; no new filings.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-18T01:37:20.045813+00:00
+No material change since the 16 December refresh.  
+The 18 December batch adds one GuruFocus headline on a 4.8% rise and undervalued scoring; the rest are Yahoo option quote pages; no new filings.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.

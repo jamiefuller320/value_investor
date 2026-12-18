@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 19 · Updated 2026-12-16T22:09:41.814533+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-18T01:34:54.830876+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research stays neutral on the strong-buy screen: filing-backed fundamentals unchanged since the 10 Sep trading update; the 16 Dec index still has no interims, only a 14 Dec holdings RNS ahead of 17 Dec.
-RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, other
+Confidence: 0.76
+Rationale: 17 Dec H1 filing backs stronger profits, cash and unchanged full-year outlook, largely confirming the screen; moderated post-period sales and cyclical supply risks keep the overlay at accumulate.
+RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, litigation, other
 
 ## Weekly updates
 
@@ -103,3 +103,8 @@ News since 10 Dec is a Yahoo quote page and cash-flow valuation commentary only�
 Strong buy screen holds (19 weeks at signal; trend stable).  
 Filings index refreshed 16 Dec: only a 14 Dec Holding(s) in Company RNS since 13 Dec; interim results are still not listed ahead of the 17 Dec date flagged in October.  
 News is Kalkine profit-guidance commentary and a holdings headline—nothing filing-grade; fundamentals unchanged since the 10 Sep trading update.
+
+### 2026-12-18T01:34:54.830876+00:00
+17 Dec unaudited H1 RNS: group revenue +6%, adjusted PBT +55% to £34m, free cash flow +4% to £87m and period-end net cash £152m; full-year profit outlook unchanged and comfortable with £202m adjusted PBT consensus; 1.0p interim dividend declared.  
+Sales growth has moderated slightly since 31 October (gaming-console shortage, weaker laptop demand); management says profit impact has been limited, with margins offsetting.  
+Press on 17 Dec flags a sharp share-price fall on the update; filings index now includes the “Higher profits and stronger cash flow” RNS (still classified other, not interim).

@@ -1,6 +1,6 @@
 # Occidental Petroleum Corporation (OXY) — Research memo
 
-_Version 8 · Updated 2026-12-16T23:12:24.325794+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-18T02:32:45.216227+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Deleveraging via the Dec tender 8-K still supports the case, but Truist’s target cut, weak share momentum and cyclical oil themes weaken confirmation of the buy screen.
+Rationale: Tender-led deleveraging still supports the buy screen, but no new filings and thin, cyclical third-party news only partly confirm the quantitative signal.
 RiskTags: cyclical, leverage, regulatory, litigation, governance, accounting, other
 
 ## Weekly updates
@@ -44,3 +44,8 @@ December news cites oil at multi-month lows and OXY share falls with the sector;
 16 Dec news: Truist keeps Hold and cuts price target to $62; commentary cites roughly a 15% share fall over the past month and Berkshire dividend-safety angles, without new issuer figures.  
 No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
 Third-party US–China crude tariff pieces flag possible sector upside for OXY; outcome is unknown and not disclosed by the company.
+
+### 2026-12-18T02:32:45.216227+00:00
+18 Dec news batch is mostly listed-option chart pages; one third-party piece on hedge-fund energy buying cites sector supply themes only, with no new OXY figures.  
+No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
+Deleveraging, cyclical-oil, and Truist target-cut themes are unchanged versus the 16 Dec pass.

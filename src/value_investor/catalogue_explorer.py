@@ -37,6 +37,8 @@ resolves. Rows that already scored on a usable line stay on the cursor.
 
 from __future__ import annotations
 
+import gzip
+import json
 import re
 import time
 from collections.abc import Callable
@@ -114,6 +116,13 @@ _SUFFIX_QUOTE_MARKET = {
 # listing to walk again. A hit is screened instead of a new name. A miss still
 # leaves room for the next venue.
 HOME_RESCREEN_INSPECT_BUDGET = 50
+# Rolling re-screen of completed catalogue names (oldest first, tiered). The
+# daily budget is shared across slot commits on a UTC day and must not crowd
+# out first-time venue walks or home-listing resolves.
+ROLLING_RESCREEN_DAILY_BUDGET = 500
+ROLLING_RESCREEN_FRESH_DAYS = 14
+ROLLING_RESCREEN_INSUFFICIENT_MIN_DAYS = 7
+ROLLING_RESCREEN_INSPECT_BUDGET = 80
 # Bump when a saved cursor must be walked again. Epoch 1 was the London-symbol
 # screen. Epoch 2 rescreens US, Xetra, and LSE with the venue market.
 CURSOR_EPOCH = 2
@@ -864,7 +873,7 @@ def _copy_home_handoff_fields(item: dict[str, Any], record: dict[str, Any]) -> N
 
 
 def _drop_unfiled_handoff(state: dict[str, Any], ticker: str) -> None:
-    """Drop a buy queued on the quoted line once a rescreen is no longer a buy."""
+    """Home rescreen only: drop an un-ingested buy queued on the wrong quoted line."""
     token = ticker.upper()
     kept: list[dict[str, Any]] = []
     for row in state.get("handoffs") or []:
@@ -962,6 +971,380 @@ def _needs_home_rescreen(artifact: dict[str, Any] | None, handoff: dict[str, Any
         except (TypeError, ValueError):
             rows = 0
     return rows == 0
+
+
+def _utc_today() -> str:
+    return datetime.now(UTC).date().isoformat()
+
+
+def _rolling_day_state(state: dict[str, Any]) -> tuple[str, int, int, int]:
+    today = _utc_today()
+    day = str(state.get("rolling_rescreen_day") or "")
+    if day != today:
+        return today, 0, 0, 0
+    return (
+        today,
+        int(state.get("rolling_rescreen_count") or 0),
+        int(state.get("rolling_rescreen_entered_tier") or 0),
+        int(state.get("rolling_rescreen_left_tier") or 0),
+    )
+
+
+def rolling_rescreen_budget_remaining(state: dict[str, Any]) -> int:
+    _today, count, _entered, _left = _rolling_day_state(state)
+    return max(0, ROLLING_RESCREEN_DAILY_BUDGET - count)
+
+
+def _parse_screen_timestamp(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        parsed = datetime.fromisoformat(text)
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+
+def _screen_age_days(
+    artifact: dict[str, Any] | None, handoff: dict[str, Any] | None
+) -> float | None:
+    stamp = None
+    if isinstance(artifact, dict):
+        stamp = _parse_screen_timestamp(artifact.get("at"))
+    if stamp is None and isinstance(handoff, dict):
+        stamp = _parse_screen_timestamp(handoff.get("queued_at") or handoff.get("finished_at"))
+    if stamp is None:
+        return None
+    return max(0.0, (datetime.now(UTC) - stamp).total_seconds() / 86400.0)
+
+
+def catalogue_handoff_in_parity_scope(row: dict[str, Any]) -> bool:
+    """Buy-tier handoff counted for #1596 parity rollups, ingest slots, and catalogue scope.
+
+    Excludes ``left_tier`` (re-screened to hold/avoid) and set-aside rows. The handoff
+    row is retained on file for history and replay.
+    """
+    if str(row.get("signal") or "") not in BUY_SIGNALS:
+        return False
+    if str(row.get("status") or "") == "left_tier":
+        return False
+    if catalogue_handoff_set_aside(row):
+        return False
+    return True
+
+
+def _handoff_active_buy(row: dict[str, Any]) -> bool:
+    return catalogue_handoff_in_parity_scope(row)
+
+
+def _handoff_by_token(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for row in state.get("handoffs") or []:
+        if not isinstance(row, dict):
+            continue
+        token = str(row.get("t212_ticker") or "").strip().upper()
+        if token:
+            out[token] = row
+    return out
+
+
+def _rolling_tier_for(
+    artifact: dict[str, Any] | None,
+    handoff: dict[str, Any] | None,
+    *,
+    age_days: float | None,
+) -> str | None:
+    signal = str((artifact or {}).get("signal") or "")
+    if isinstance(handoff, dict) and _handoff_active_buy(handoff):
+        if age_days is None or age_days >= float(ROLLING_RESCREEN_FRESH_DAYS):
+            return "buy_tier"
+        return None
+    if signal in BUY_SIGNALS and isinstance(handoff, dict) and not _handoff_active_buy(handoff):
+        return None
+    if signal == "insufficient_data":
+        if age_days is not None and age_days < float(ROLLING_RESCREEN_INSUFFICIENT_MIN_DAYS):
+            return None
+        return "insufficient_data"
+    if signal and signal not in BUY_SIGNALS:
+        return "hold_avoid"
+    if signal == "" and age_days is not None:
+        return "hold_avoid"
+    return None
+
+
+def pick_rolling_rescreen(
+    state: dict[str, Any],
+    instruments: list[dict[str, Any]],
+    *,
+    library_root: Path,
+    held: set[str],
+) -> dict[str, Any]:
+    """Oldest completed catalogue name in tier (a) → (b) → (c) for another screen."""
+    empty: dict[str, Any] = {
+        "instrument": None,
+        "checked": 0,
+        "tier": None,
+        "previous": None,
+    }
+    if rolling_rescreen_budget_remaining(state) <= 0:
+        empty["reason"] = "rolling_budget_spent"
+        return empty
+    by_ticker: dict[str, dict[str, Any]] = {}
+    for row in instruments:
+        if not isinstance(row, dict):
+            continue
+        token = str(row.get("ticker") or "").strip().upper()
+        if token:
+            by_ticker[token] = row
+    handoffs = _handoff_by_token(state)
+    tier_rank = {"buy_tier": 0, "hold_avoid": 1, "insufficient_data": 2}
+    candidates: list[tuple[tuple[int, float], str, dict[str, Any], dict[str, Any] | None]] = []
+    checked = 0
+    for token in _completed_tokens(state):
+        if checked >= ROLLING_RESCREEN_INSPECT_BUDGET:
+            break
+        checked += 1
+        row = by_ticker.get(token)
+        if isinstance(row, dict):
+            original = str(row.get("ticker") or "").strip()
+        else:
+            original = catalogue_ticker(token)
+        instrument = (
+            row
+            if isinstance(row, dict)
+            else {
+                "ticker": original,
+                "type": "STOCK",
+                "shortName": None,
+                "name": None,
+            }
+        )
+        if _held(instrument, held):
+            continue
+        artifact = _read_name_artifact(library_root, original)
+        handoff = handoffs.get(token)
+        age = _screen_age_days(artifact, handoff)
+        tier = _rolling_tier_for(artifact, handoff, age_days=age)
+        if tier is None:
+            continue
+        sort_age = -(age if age is not None else 9999.0)
+        candidates.append(((tier_rank[tier], sort_age), token, instrument, artifact))
+    if not candidates:
+        empty["checked"] = checked
+        empty["reason"] = "rolling_none_due"
+        return empty
+    candidates.sort(key=lambda item: item[0])
+    _sort, token, instrument, artifact = candidates[0]
+    tier = _rolling_tier_for(
+        artifact, handoffs.get(token), age_days=_screen_age_days(artifact, handoffs.get(token))
+    )
+    return {
+        "instrument": instrument,
+        "checked": checked,
+        "tier": tier,
+        "previous": artifact,
+        "t212_ticker": token,
+    }
+
+
+def _history_metrics(record: dict[str, Any]) -> dict[str, Any]:
+    screen = record.get("screen") if isinstance(record.get("screen"), dict) else {}
+    row: dict[str, Any] = {
+        "signal": _row_signal(record),
+        "data_quality_score": screen.get("data_quality_score"),
+    }
+    for key in ("fcf_yield", "ev_ebitda", "roic_proxy", "earnings_yield_pe"):
+        value = screen.get(key)
+        if value is not None:
+            row[key] = value
+    return row
+
+
+def append_screen_history(library_root: Path, record: dict[str, Any]) -> Path | None:
+    ticker = str(record.get("t212_ticker") or "").strip()
+    stamp = _parse_screen_timestamp(record.get("at"))
+    if not ticker or stamp is None:
+        return None
+    day = stamp.date().isoformat()
+    payload = {
+        "t212_ticker": ticker,
+        "date": day,
+        "at": record.get("at"),
+        "signal": _row_signal(record),
+        "yahoo": record.get("quoted_yahoo") or record.get("yahoo"),
+        "metrics": _history_metrics(record),
+    }
+    folder = Path(library_root) / "catalogue_explorer" / "history"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{day}.jsonl.gz"
+    line = json.dumps(payload, separators=(",", ":"), sort_keys=True)
+    with gzip.open(path, "at", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    return path
+
+
+def _record_rolling_rescreen(state: dict[str, Any]) -> None:
+    today, count, _entered_n, _left_n = _rolling_day_state(state)
+    state["rolling_rescreen_day"] = today
+    state["rolling_rescreen_count"] = count + 1
+
+
+def _record_tier_day_counters(
+    state: dict[str, Any], *, entered: bool = False, left: bool = False
+) -> None:
+    today, _count, entered_n, left_n = _rolling_day_state(state)
+    state["rolling_rescreen_day"] = today
+    if entered:
+        state["rolling_rescreen_entered_tier"] = entered_n + 1
+    if left:
+        state["rolling_rescreen_left_tier"] = left_n + 1
+
+
+def _apply_tier_transition(state: dict[str, Any], record: dict[str, Any]) -> None:
+    ticker = str(record.get("t212_ticker") or "").strip()
+    if not ticker:
+        return
+    token = ticker.upper()
+    signal = _row_signal(record) or ""
+    handoffs = [row for row in (state.get("handoffs") or []) if isinstance(row, dict)]
+    row = next(
+        (item for item in handoffs if str(item.get("t212_ticker") or "").upper() == token),
+        None,
+    )
+    if signal in BUY_SIGNALS:
+        if row is None:
+            queued = queue_handoff(state, record)
+            if queued is not None:
+                record["entered_tier"] = True
+                _record_tier_day_counters(state, entered=True)
+            return
+        if str(row.get("status") or "") == "left_tier":
+            row["status"] = (
+                "pending" if not _summary_int(filings_summary_of(row), "total") else "done"
+            )
+            row.pop("left_tier_at", None)
+            row["signal"] = signal
+            _copy_home_handoff_fields(row, record)
+            record["entered_tier"] = True
+            _record_tier_day_counters(state, entered=True)
+            return
+        if str(row.get("signal") or "") != signal:
+            row["signal"] = signal
+            _copy_home_handoff_fields(row, record)
+        return
+    if row is None or str(row.get("signal") or "") not in BUY_SIGNALS:
+        return
+    row["status"] = "left_tier"
+    row["left_tier_at"] = str(record.get("at") or datetime.now(UTC).isoformat())[:10]
+    row["signal"] = signal or row.get("signal")
+    record["left_tier"] = True
+    _record_tier_day_counters(state, left=True)
+
+
+def buy_tier_screen_freshness(
+    state: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+) -> dict[str, Any]:
+    """Share of active buy-tier handoffs (not set aside) screened within 14 days."""
+    payload = state if isinstance(state, dict) else {}
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    handoffs = _handoff_by_token(payload)
+    active = 0
+    fresh = 0
+    oldest_days: float | None = None
+    for row in handoffs.values():
+        if not _handoff_active_buy(row):
+            continue
+        active += 1
+        token = str(row.get("t212_ticker") or "").upper()
+        original = catalogue_ticker(token)
+        age = _screen_age_days(_read_name_artifact(root, original), row)
+        if age is not None and age < float(ROLLING_RESCREEN_FRESH_DAYS):
+            fresh += 1
+        if age is not None and (oldest_days is None or age > oldest_days):
+            oldest_days = age
+    share = (fresh / active) if active else None
+    stale = active - fresh
+    budget = rolling_rescreen_budget_remaining(payload)
+    days_to_fresh = None
+    if stale > 0 and budget > 0:
+        days_to_fresh = max(1, int((stale + budget - 1) // budget))
+    return {
+        "active_buy_tier": active,
+        "fresh_within_14d": fresh,
+        "stale_buy_tier": stale,
+        "fresh_share": share,
+        "oldest_buy_tier_screen_days": oldest_days,
+        "rolling_budget_remaining": budget,
+        "days_until_buy_tier_fresh_at_budget": days_to_fresh,
+    }
+
+
+def t212_yahoo_folder_collisions(
+    instruments: list[dict[str, Any]] | None = None,
+    *,
+    library_root: Path | None = None,
+) -> dict[str, list[str]]:
+    """Yahoo quote folders (``AMC.L``) referenced by more than one T212 ticker."""
+    if instruments is None:
+        from value_investor.t212_coverage import load_catalogue_index
+
+        root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+        index = load_catalogue_index(root)
+        instruments = _instrument_rows(index) if isinstance(index, dict) else []
+    buckets: dict[str, list[str]] = {}
+    for row in instruments or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("type") or "").upper() != "STOCK":
+            continue
+        ticker = str(row.get("ticker") or "").strip()
+        if not ticker:
+            continue
+        yahoo = yahoo_ticker(ticker, row.get("shortName") or row.get("name"))
+        if not yahoo:
+            continue
+        buckets.setdefault(yahoo.upper(), []).append(ticker)
+    return {key: sorted(values) for key, values in buckets.items() if len(values) > 1}
+
+
+def project_rolling_rescreen_slot(
+    state: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+    mean_screen_seconds: float | None = None,
+    slot_seconds: float = 12900.0,
+) -> dict[str, Any]:
+    """Rough screens per slot and days until buy-tier rows are under 14 days old."""
+    payload = state if isinstance(state, dict) else {}
+    fresh = buy_tier_screen_freshness(payload, library_root=library_root)
+    seconds = mean_screen_seconds
+    if seconds is None:
+        totals = payload.get("totals") if isinstance(payload.get("totals"), dict) else {}
+        timed = int(totals.get("screen_seconds_n") or 0)
+        if timed:
+            seconds = float(totals.get("screen_seconds_sum") or 0.0) / timed
+        else:
+            seconds = 45.0
+    per_slot = max(1, int(slot_seconds // max(seconds, 1.0)))
+    rolling_per_day = min(ROLLING_RESCREEN_DAILY_BUDGET, per_slot)
+    stale = int(fresh.get("stale_buy_tier") or 0)
+    days = None
+    if stale > 0 and rolling_per_day > 0:
+        days = max(1, int((stale + rolling_per_day - 1) // rolling_per_day))
+    return {
+        **fresh,
+        "mean_screen_seconds": round(seconds, 3),
+        "projected_screens_per_slot": per_slot,
+        "projected_rolling_per_day": rolling_per_day,
+        "projected_days_until_buy_tier_fresh": days,
+    }
 
 
 def pick_home_rescreen(
@@ -1109,6 +1492,75 @@ def _subtract_row_from_totals(state: dict[str, Any], record: dict[str, Any]) -> 
             totals["outcomes"] = outcomes
 
 
+def run_rolling_rescreen_smoke(
+    library_root: Path | None = None,
+    *,
+    limit: int = 20,
+    persist: bool = False,
+) -> dict[str, Any]:
+    """Run bounded rolling re-screens against the live catalogue index."""
+    import copy
+
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    from value_investor.t212_coverage import load_catalogue_index
+
+    index = load_catalogue_index(root)
+    if not isinstance(index, dict):
+        return {"ran": 0, "reason": "no_catalogue", "persist": persist}
+    instruments = _instrument_rows(index)
+    held = load_held_keys(root)
+    if persist:
+        state = _load_ready_state(root)
+    else:
+        state = copy.deepcopy(load_state(root))
+        state["rolling_rescreen_day"] = _utc_today()
+        state["rolling_rescreen_count"] = 0
+
+    def mock_fetch(instrument: dict[str, Any]) -> dict[str, Any]:
+        return default_walk(
+            instrument,
+            library_root=root,
+            screen=lambda _row: {"signal": "hold", "fits": False, "seconds": 0.01},
+        )
+
+    results: list[dict[str, Any]] = []
+    tiers: dict[str, int] = {}
+    for _ in range(max(0, int(limit))):
+        if rolling_rescreen_budget_remaining(state) <= 0:
+            break
+        pick = pick_rolling_rescreen(state, instruments, library_root=root, held=held)
+        instrument = pick.get("instrument")
+        if not isinstance(instrument, dict):
+            break
+        record = _fetch_record(instrument, fetch=mock_fetch)
+        record["rescreen"] = True
+        record["rescreen_kind"] = "rolling"
+        record["rolling_tier"] = pick.get("tier")
+        apply_completion(state, record, library_root=root)
+        if persist:
+            write_name_artifact(root, record)
+        tier = str(pick.get("tier") or "unknown")
+        tiers[tier] = tiers.get(tier, 0) + 1
+        results.append(
+            {
+                "t212_ticker": record.get("t212_ticker"),
+                "tier": tier,
+                "signal": _row_signal(record),
+                "seconds": record.get("seconds"),
+            }
+        )
+    if persist:
+        save_state(state, root)
+    projection = project_rolling_rescreen_slot(state, library_root=root)
+    return {
+        "ran": len(results),
+        "results": results,
+        "tiers": tiers,
+        "persist": persist,
+        "projection": projection,
+    }
+
+
 def explore_one(
     library_root: Path | None = None,
     *,
@@ -1135,37 +1587,56 @@ def explore_one(
             }
         instruments = _instrument_rows(index)
     held_keys = held if held is not None else load_held_keys(root)
-    pick = pick_home_rescreen(state, instruments, library_root=root, held=held_keys)
-    rescreening = isinstance(pick.get("instrument"), dict)
+    pick_home = pick_home_rescreen(state, instruments, library_root=root, held=held_keys)
+    rescreen_kind = "home" if isinstance(pick_home.get("instrument"), dict) else None
     completed = {str(item).upper() for item in (state.get("completed") or [])}
-    chosen = (
-        pick.get("instrument")
-        if rescreening
-        else next_unheld(instruments, held=held_keys, completed=completed)
-    )
+    pick_roll: dict[str, Any] | None = None
+    if rescreen_kind is None:
+        chosen_first = next_unheld(instruments, held=held_keys, completed=completed)
+        if isinstance(chosen_first, dict):
+            chosen = chosen_first
+            rescreen_kind = "first"
+        elif rolling_rescreen_budget_remaining(state) > 0:
+            pick_roll = pick_rolling_rescreen(state, instruments, library_root=root, held=held_keys)
+            if isinstance(pick_roll.get("instrument"), dict):
+                chosen = pick_roll["instrument"]
+                rescreen_kind = "rolling"
+            else:
+                chosen = None
+        else:
+            chosen = None
+    else:
+        chosen = pick_home.get("instrument")
     if not isinstance(chosen, dict):
-        if pick.get("checked") or pick.get("complete"):
+        if pick_home.get("checked") or pick_home.get("complete"):
             fresh = _load_ready_state(root)
-            _apply_rescreen_progress(fresh, pick)
+            _apply_rescreen_progress(fresh, pick_home)
             save_state(fresh, root)
+        reason = "catalogue_covered"
+        if pick_roll and pick_roll.get("reason") == "rolling_budget_spent":
+            reason = "rolling_budget_spent"
         return {
             "action": "idle",
-            "reason": "catalogue_covered",
+            "reason": reason,
             "completed": len(completed),
             "venues": list(VENUE_ORDER),
         }
     walker = fetch or (lambda instrument: default_walk(instrument, library_root=root))
     record = _fetch_record(chosen, fetch=walker)
-    if rescreening:
+    if rescreen_kind in {"home", "rolling"}:
         record["rescreen"] = True
+        record["rescreen_kind"] = rescreen_kind
+        if rescreen_kind == "rolling":
+            record["rolling_tier"] = pick_roll.get("tier") if pick_roll else None
     fresh = _load_ready_state(root)
-    _apply_rescreen_progress(fresh, pick)
-    if rescreening:
-        _remove_completed(fresh, str(record.get("t212_ticker") or ""), pick.get("previous"))
+    _apply_rescreen_progress(fresh, pick_home)
+    if rescreen_kind == "home":
+        _remove_completed(fresh, str(record.get("t212_ticker") or ""), pick_home.get("previous"))
     queued = apply_completion(
         fresh,
         record,
         skipped_held=count_skipped_held(instruments, held_keys),
+        library_root=root,
     )
     save_state(fresh, root)
     write_name_artifact(root, record)
@@ -1308,11 +1779,22 @@ def _backfill_totals_from_runs(state: dict[str, Any]) -> None:
     state["totals"]["screened"] = len(completed)
 
 
+def _update_totals_on_rescreen(
+    state: dict[str, Any],
+    previous: dict[str, Any] | None,
+    record: dict[str, Any],
+) -> None:
+    if isinstance(previous, dict):
+        _subtract_row_from_totals(state, previous)
+    _add_row_to_totals(state, record)
+
+
 def apply_completion(
     state: dict[str, Any],
     record: dict[str, Any],
     *,
     skipped_held: int | None = None,
+    library_root: Path | None = None,
 ) -> dict[str, Any] | None:
     """Merge one screen onto ``state``. Does not drop a handoff it did not queue."""
     _backfill_totals_from_runs(state)
@@ -1334,9 +1816,21 @@ def apply_completion(
     ):
         runs.append(slim)
     state["runs"] = runs[-40:]
-    if record.get("rescreen"):
+    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    rescreen_kind = str(record.get("rescreen_kind") or "")
+    queued: dict[str, Any] | None
+    if rescreen_kind == "rolling":
+        previous = _read_name_artifact(root, ticker) or _row_for(state, token)
+        _apply_tier_transition(state, record)
+        queued = _handoff_by_token(state).get(token)
+        _update_totals_on_rescreen(state, previous, record)
+        _record_rolling_rescreen(state)
+        append_screen_history(root, record)
+    elif rescreen_kind == "home" and record.get("rescreen"):
         _drop_unfiled_handoff(state, ticker)
-    queued = queue_handoff(state, record)
+        queued = queue_handoff(state, record)
+    else:
+        queued = queue_handoff(state, record)
     state["last"] = record
     state["updated_at"] = record.get("at")
     state["schema_version"] = 1
@@ -1673,6 +2167,8 @@ def catalogue_parity_rollups(
             continue
         if str(row.get("signal") or "") not in BUY_SIGNALS:
             continue
+        if str(row.get("status") or "") == "left_tier":
+            continue
         counts["buy_tier"] += 1
         summary = filings_summary_of(row)
         bucket = catalogue_handoff_bucket(row, summary, library_root=library_root)
@@ -1850,6 +2346,8 @@ def catalogue_buy_tier_rows(state: dict[str, Any] | None) -> list[dict[str, Any]
             continue
         signal = str(row.get("signal") or "")
         if signal not in BUY_SIGNALS:
+            continue
+        if str(row.get("status") or "") == "left_tier":
             continue
         summary = filings_summary_of(row)
         if catalogue_filing_parity(summary):
@@ -2364,6 +2862,7 @@ def finding_summary(
     *,
     home_listings: dict[str, Any] | None = None,
     ticker_case: dict[str, str] | None = None,
+    library_root: Path | None = None,
 ) -> str:
     if not state:
         return (
@@ -2422,6 +2921,24 @@ def finding_summary(
                 if key.startswith("set_aside_") and value:
                     parity_bits.append(f"{key.removeprefix('set_aside_')} {value}")
         parts.append("Catalogue filing: " + ", ".join(parity_bits) + ".")
+    _today, rescreened, entered_tier, left_tier = _rolling_day_state(state)
+    budget_left = rolling_rescreen_budget_remaining(state)
+    parts.append(
+        f"Rolling re-screen today {rescreened}/{ROLLING_RESCREEN_DAILY_BUDGET} "
+        f"(remaining {budget_left}), entered tier {entered_tier}, left tier {left_tier}."
+    )
+    fresh = buy_tier_screen_freshness(state, library_root=library_root)
+    if fresh.get("active_buy_tier"):
+        share = fresh.get("fresh_share")
+        share_text = f"{round(100 * share, 1)}%" if isinstance(share, float) else "n/a"
+        oldest = fresh.get("oldest_buy_tier_screen_days")
+        oldest_text = f"{round(oldest, 1)}" if isinstance(oldest, float) else "n/a"
+        parts.append(
+            "Buy-tier screen age: "
+            f"{fresh.get('fresh_within_14d', 0)}/{fresh.get('active_buy_tier', 0)} "
+            f"fresher than {ROLLING_RESCREEN_FRESH_DAYS}d ({share_text}), "
+            f"oldest active buy-tier screen {oldest_text}d."
+        )
     return " ".join(parts)
 
 

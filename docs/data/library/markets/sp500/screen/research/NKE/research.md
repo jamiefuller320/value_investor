@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 51 · Updated 2026-12-16T22:54:46.725389+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:15:00.306099+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.65
-Rationale: Eve-of-Q2 commentary adds estimate cuts and cited Moody's dividend strain versus Jefferies Buy reiteration; results are unknown—research still weakens the buy before 17 Dec after-close earnings.
+Confidence: 0.72
+Rationale: Q2 filing confirms an 11% revenue drop, Greater China −32%, and unchanged FY27 decline guidance—estimate misses and slow turnaround execution weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -255,3 +255,8 @@ Aug-2026 10-Q pressure and prior Belgian duty/VAT and franchise-reset themes are
 Since the 14 Dec refresh, commentary only on the eve of after-close Q2 on 17 Dec; no new SEC filings in the supplied set.  
 Headlines add estimate-cut and Moody’s-versus-dividend previews, China and tax-loss/valuation debate, and Jefferies reiterating Buy with a cited $60 target.  
 Q2 FY27 outcomes remain outside the supplied file set as of 16 Dec.
+
+### 2026-12-18T02:15:00.306099+00:00
+17 Dec Q2 FY27 is in the file set: 8-K/Ex.99.1 reports $11.0bn revenue (−11%), Greater China −32% constant currency, diluted EPS $0.37, and reaffirmed FY27 decline guidance; Pace targets ~$2.5bn annualised savings.
+Commentary cites revenue/earnings shortfalls versus expectations, after-hours share weakness, Moody's A3 cut with negative outlook, and CFO remarks that Nike is not where it wants to be.
+No new interim 10-Q since the Aug-2026 quarter; Belgian duty/VAT and prior reset themes are unchanged in sources.

@@ -1,6 +1,6 @@
 # Phillips 66 (PSX) — Research memo
 
-_Version 4 · Updated 2026-12-16T23:14:24.832425+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-18T02:34:24.456461+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: RBC highlights midstream and chemical recovery and sector pieces cite tighter 2027 utilisation; no new SEC filings, so the prior FCF/EPS screen gap and cyclical risks are unchanged.
+Confidence: 0.68
+Rationale: Commentary cites easing crude and supportive gasoline for refining margins and Russell Top 200 inclusion; no SEC filings since 28 Oct Q3, so prior cyclical and balance-sheet risks stand.
 RiskTags: cyclical, leverage, litigation, regulatory
 
 ## Weekly updates
@@ -27,4 +27,9 @@ No new SEC filings since the 28 Oct Q3 10-Q; prior leverage, litigation and regu
 ### 2026-12-16T23:14:24.832425+00:00
 RBC reiterates medium-term growth from midstream and chemical recovery; further commentary expands on Western Gateway capex within the disclosed 2027 budget.  
 Barron's notes US refineries may slow in 2027 (a potential margin tailwind); a valuation piece argues earnings support the share price.  
+No new SEC filings since the 28 Oct Q3 10-Q; leverage, litigation and regulatory risks are unchanged.
+
+### 2026-12-18T02:34:24.456461+00:00
+Further pieces flag refining margin upside as crude costs ease and revisit Russell Top 200 index inclusion (already in play for December).  
+Energy-sector flows commentary lists PSX among names drawing pre-2027 hedge-fund interest; mostly duplicate margin and index themes.  
 No new SEC filings since the 28 Oct Q3 10-Q; leverage, litigation and regulatory risks are unchanged.

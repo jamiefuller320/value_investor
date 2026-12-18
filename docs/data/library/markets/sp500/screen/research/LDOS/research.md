@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 51 · Updated 2026-12-16T22:52:50.127491+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:13:13.138892+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -253,4 +253,9 @@ The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes a
 ### 2026-12-16T22:52:50.127491+00:00
 This batch adds indexed PrSM sensor test headlines, an ~$88.1m UK undersea acoustics award and GuruFocus valuation commentary—no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, TTM FCF ~$1.96bn) are unchanged.  
+The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.
+
+### 2026-12-18T02:13:13.138892+00:00
+This batch adds indexed headlines on Michael Sion as chief strategy officer, Army ALPS Mobile/Sea Dart deliveries, UK undersea testing and PrSM valuation commentary—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.

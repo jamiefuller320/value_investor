@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 52 · Updated 2026-12-16T22:53:32.859997+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T02:13:57.030369+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.72
-Rationale: Headlines cite a reported $8.5bn Apple US-memory deal and a pre-earnings rally, offset by BofA’s 2027 target reset and analyst PT trims—no new filings; research still only partly aligns with strong buy.
+Confidence: 0.73
+Rationale: Q1 beat and ~$36bn buyback headlines confirm momentum, but after-hours drop on outlook/near-term demand and Wells downgrade—no new filings; research only partly aligns with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -256,3 +256,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 16 Dec coverage highlights a reported $8.5bn expanded Apple US 5G-modem memory deal and MU up roughly 6–8% ahead of 17 Dec Q1 results.  
 BofA’s 2027 target reset, analyst fair-value trims and durability-test pieces sit alongside beat-preview bulls; no new filings.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-18T02:13:57.030369+00:00
+17 Dec Q1 headlines report a beat with record ~$63.6bn revenue, ~$36bn buyback and $25bn New York capex; shares fell ~5–8% after hours on outlook and near-term demand worries.  
+Wells Fargo cut to Equal Weight ($860) before release; coverage mixes monster-quarter bulls with cyclical-downturn scepticism.  
+No new filings in batch; screen remains strong buy; filing-based risks unchanged.

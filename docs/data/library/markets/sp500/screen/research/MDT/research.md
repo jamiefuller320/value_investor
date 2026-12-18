@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 9 · Updated 2026-12-16T22:26:58.501183+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-18T01:50:35.451685+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Filed Q2 growth and separation still support value; CEO press on higher M&A spend is mildly constructive but unfiled; peer comparison, recall, leverage and litigation themes still modestly temper the buy screen.
+Confidence: 0.67
+Rationale: Filed Q2 growth and separation still anchor value; press on Spectrumedics IVL and Contego completion mildly supports the buy screen; recall, leverage, litigation and competition themes still temper conviction.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -53,3 +53,8 @@ Latest filed evidence remains Q2 growth, MiniMed separation, and prior recall, l
 Press cites CEO Geoff Martha targeting higher acquisition and venture spending on revenue-stage technologies; not in new filings.  
 Peer comparison press favours DexCom over Medtronic on growth and valuation; otherwise options listings and unrelated ticker noise.  
 No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior China, Contego, recall, leverage and litigation themes unchanged.
+
+### 2026-12-18T01:50:35.451685+00:00
+Press reports up to $80m Spectrumedics IVL investment with distribution rights and a future acquisition option; not in new filings.  
+Further Contego completion coverage and a cardiovascular president option exercise/sale; otherwise options listings and market-cap rank noise.  
+No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior Q2 growth, separation, recall, leverage and litigation themes unchanged.

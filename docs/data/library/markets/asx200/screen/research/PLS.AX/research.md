@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 51 · Updated 2026-12-16T22:56:06.026160+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:16:09.431152+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.62
-Rationale: Mid-Dec press adds broker targets and third-party output commentary only; no new ASX filings, zero screen families pass and empty Yahoo cashflow—research still weakens the buy.
+Rationale: Since 16 Dec only a mini-short warrant headline; no new ASX operating filings, zero screen families pass and empty Yahoo cashflow—research still weakens the buy.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -250,4 +250,9 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is u
 ### 2026-12-16T22:56:06.026160+00:00
 Five headlines since 14 Dec (broker return targets, cited FY26 Pilgangoora output, share-bounce commentary, mini-short warrant page); no verified operating disclosure in the pack.  
 Filing index re-fetched 16 Dec (31 items) is unchanged; latest operating materials remain the 28 Oct FY27 Sep-quarter activities presentation.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.
+
+### 2026-12-18T02:16:09.431152+00:00
+One incremental Citiwarrants PLS mini-short headline since the 16 Dec refresh; no verified operating disclosure in the pack.  
+Filing index re-fetched 18 Dec (32 items) adds no post-AGM operating filings; latest materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty, so TTM FCF is unverified.

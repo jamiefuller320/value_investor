@@ -1,6 +1,6 @@
 # Globe Life Inc. (GL) — Research memo
 
-_Version 4 · Updated 2026-12-16T23:08:40.857933+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-18T02:28:06.494986+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Roughly $1.33bn TTM free cash flow still fits the strong-buy screen, but a planned CEO succession does not clear litigation or governance overhangs enough to fully endorse the signal.
+Rationale: About $1.33bn TTM free cash flow still supports the strong-buy screen, but unresolved litigation and governance overhangs keep research from fully endorsing the signal.
 RiskTags: litigation, regulatory, governance, key_person
 
 ## Weekly updates
@@ -28,3 +28,8 @@ Litigation, regulatory and governance overhangs described in the FY2025 10-K app
 16 Dec 8-K: Co-CEO Frank M. Svoboda to retire at the April 2027 AGM; J. Matthew Darden named sole Chairman and CEO thereafter.  
 Screen remains strong_buy on about $1.33bn TTM free cash flow; no fresh earnings or analyst actions in this batch.  
 Litigation and regulatory risks from prior filings look unchanged; governance now includes a disclosed leadership transition.
+
+### 2026-12-18T02:28:06.494986+00:00
+No new SEC filings since the 16 Dec leadership 8-K; this batch is mostly irrelevant ticker noise and third-party republication of the succession story.  
+Screen remains strong_buy on roughly $1.33bn TTM free cash flow, with no fresh earnings or analyst actions here.  
+Litigation, regulatory and governance risks from prior filings look unchanged.

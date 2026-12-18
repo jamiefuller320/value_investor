@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -1301,3 +1302,128 @@ def test_finding_summary_includes_parity_rollups():
     )
     assert "Catalogue filing:" in text
     assert "awaiting home listing" in text
+
+
+def test_rolling_rescreen_prefers_stale_buy_tier_over_hold(tmp_path: Path):
+    from value_investor.catalogue_explorer import (
+        ROLLING_RESCREEN_FRESH_DAYS,
+        pick_rolling_rescreen,
+    )
+
+    old = (datetime.now(UTC) - timedelta(days=ROLLING_RESCREEN_FRESH_DAYS + 2)).isoformat()
+    names = tmp_path / "catalogue_explorer" / "names"
+    names.mkdir(parents=True)
+    (names / "STALE_US_EQ.json").write_text(
+        json.dumps({"t212_ticker": "STALE_US_EQ", "at": old, "signal": "buy"}),
+        encoding="utf-8",
+    )
+    (names / "HOLDY_US_EQ.json").write_text(
+        json.dumps({"t212_ticker": "HOLDY_US_EQ", "at": old, "signal": "hold"}),
+        encoding="utf-8",
+    )
+    state = {
+        "completed": ["STALE_US_EQ", "HOLDY_US_EQ"],
+        "handoffs": [
+            {
+                "t212_ticker": "STALE_US_EQ",
+                "signal": "buy",
+                "status": "done",
+                "queued_at": old,
+            }
+        ],
+        "rolling_rescreen_day": datetime.now(UTC).date().isoformat(),
+        "rolling_rescreen_count": 0,
+    }
+    instruments = [
+        {"ticker": "STALE_US_EQ", "type": "STOCK", "isin": "US1"},
+        {"ticker": "HOLDY_US_EQ", "type": "STOCK", "isin": "US2"},
+    ]
+    pick = pick_rolling_rescreen(state, instruments, library_root=tmp_path, held=set())
+    assert pick.get("tier") == "buy_tier"
+    assert pick.get("t212_ticker") == "STALE_US_EQ"
+
+
+def test_rolling_rescreen_left_tier_on_signal_drop(tmp_path: Path):
+    from value_investor.catalogue_explorer import apply_completion
+
+    state = {
+        "completed": ["AAA_US_EQ"],
+        "handoffs": [
+            {
+                "t212_ticker": "AAA_US_EQ",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+            }
+        ],
+        "runs": [],
+        "totals": _empty_totals_for_test(),
+    }
+    record = {
+        "t212_ticker": "AAA_US_EQ",
+        "at": datetime.now(UTC).isoformat(),
+        "outcome": "miss",
+        "screen": {"signal": "hold", "fits": False, "seconds": 0.1},
+        "screen_seconds": 0.1,
+        "signal": "hold",
+        "rescreen": True,
+        "rescreen_kind": "rolling",
+    }
+    apply_completion(state, record, library_root=tmp_path)
+    handoff = state["handoffs"][0]
+    assert handoff["status"] == "left_tier"
+    assert handoff.get("left_tier_at")
+    assert not catalogue_buy_tier_rows(state)
+
+
+def test_append_screen_history_writes_jsonl_gz(tmp_path: Path):
+    from value_investor.catalogue_explorer import append_screen_history
+
+    record = {
+        "t212_ticker": "AAA_US_EQ",
+        "at": "2026-12-16T12:00:00+00:00",
+        "signal": "hold",
+        "screen": {"signal": "hold", "data_quality_score": 0.5},
+    }
+    path = append_screen_history(tmp_path, record)
+    assert path is not None
+    assert path.name == "2026-12-16.jsonl.gz"
+    import gzip
+
+    lines = gzip.open(path, "rt", encoding="utf-8").read().strip().splitlines()
+    assert json.loads(lines[0])["t212_ticker"] == "AAA_US_EQ"
+
+
+def test_amc_london_tickers_do_not_collide_yahoo():
+    from value_investor.catalogue_explorer import t212_yahoo_folder_collisions, yahoo_ticker
+
+    instruments = [
+        {
+            "ticker": "AMCl_EQ",
+            "type": "STOCK",
+            "isin": "VGG042401262",
+            "shortName": "Crism",
+        },
+        {
+            "ticker": "AMCl1_EQ",
+            "type": "STOCK",
+            "isin": "NL0015074C60",
+            "shortName": "Airtel Mobile",
+        },
+    ]
+    assert yahoo_ticker("AMCl_EQ", "Crism") == "AMC.L"
+    assert yahoo_ticker("AMCl1_EQ", "Airtel Mobile") == "AMCL1.L"
+    collisions = t212_yahoo_folder_collisions(instruments)
+    assert "AMC.L" not in collisions
+    assert "AMCL1.L" not in collisions
+
+
+def _empty_totals_for_test() -> dict:
+    return {
+        "screened": 1,
+        "signals": {"buy": 1},
+        "signals_n": 1,
+        "screen_seconds_sum": 1.0,
+        "screen_seconds_n": 1,
+        "outcomes": {"miss": 1},
+    }

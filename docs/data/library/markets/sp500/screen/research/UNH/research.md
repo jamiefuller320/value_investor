@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 53 · Updated 2026-12-16T23:20:44.597427+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T02:39:33.454617+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.61
-Rationale: Research still weakens strong buy: 2027 revenue trails consensus and Medicare scrutiny persists despite DOJ dismissal and a lifted 2026 EPS floor; CMS star-rating suit unchanged in this pack.
+Rationale: Research still weakens strong buy: post-investor-day revenue vs consensus and pharmacy scrutiny persist despite DOJ dismissal and bullish targets; CMS star-rating suit unchanged in this pack.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -265,3 +265,8 @@ No new interim SEC filing body in this pack; firm-specific CMS payment impact re
 15–16 Dec news reports dismissal of the DOJ’s ~$2.1bn Medicare fraud case, alongside a 2027 outlook (>US$23.50 adj. EPS floor, >US$457bn revenue) that trails consensus and a raised 2026 EPS guide (US$20.75) with pharmacy/Optum reshaping.  
 Coverage links a share slide to the revenue shortfall, thin margins, and an ongoing Medicare probe; CMS star-rating litigation from 24 Nov is unchanged in this pack.  
 Screen strong_buy cash metrics are unchanged; no new interim SEC filing body is supplied here.
+
+### 2026-12-18T02:39:33.454617+00:00
+17 Dec news adds mixed sell-side targets after investor day, pharmacy reshaping and AI return pledges, plus routine dividend-equivalent insider filings; valuation and rebound pieces sit alongside a ~17% monthly slide headline.  
+DOJ Medicare overpayment dismissal and 2027 revenue below consensus from 15–16 Dec are reiterated, not new filing-backed detail here.  
+CMS star-rating litigation is unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body in this pack.

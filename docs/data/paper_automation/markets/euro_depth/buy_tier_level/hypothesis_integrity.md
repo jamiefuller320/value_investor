@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
+Track: `buy_tier_level` · updated 2026-12-18T08:48:26.821310+00:00
 
 ## Portfolio loser feedback
 
@@ -57,13 +57,10 @@ Track: `buy_tier_level` · updated 2026-12-16T08:48:04.037850+00:00
 - data_quality 1.00
 - conviction 63%
 
-### OMV.VI — intact / hold_tolerate (-6.0%)
-- price drawdown alone does not invalidate value thesis
+### OMV.VI — weakening / watch_review (-6.0%)
+- research verdict caution
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 60%
 
 ### EVN.VI — intact / hold_tolerate (-5.1%)
 - price drawdown alone does not invalidate value thesis

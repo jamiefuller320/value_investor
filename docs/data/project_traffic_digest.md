@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-17T02:51:22.230200+00:00`
+Generated: `2026-12-18T07:55:30.484693+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,8 +25,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged. _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2026-12-16T06:34:16.149690+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=blocked; headline=Orphan pr_open state (2 pr_open, 0 open) — recover-queue should reconcile or mark merged. _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=warn at 2026-12-18T02:33:21.198581+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
@@ -50,6 +50,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - Email subject: `FTSE Ops Monitor — WARN`
 - Findings: 27 (open=27, resolved=0)
 - [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Price-only excess misstates track performance — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
@@ -57,7 +58,6 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)

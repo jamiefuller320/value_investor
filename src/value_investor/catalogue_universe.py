@@ -20,9 +20,8 @@ from typing import Any
 from value_investor.buy_tier_flip_lag import _parse_dt
 from value_investor.catalogue_explorer import (
     _SAFE,
-    BUY_SIGNALS,
     catalogue_awaiting_home_listing,
-    catalogue_handoff_set_aside,
+    catalogue_handoff_in_parity_scope,
     handoff_isin_country,
     state_path,
 )
@@ -134,19 +133,17 @@ def iter_catalogue_buy_tier(
     *,
     library_root: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Buy and strong_buy handoffs that are not set aside.
+    """Buy and strong_buy handoffs in catalogue parity / inventory scope.
 
-    Names awaiting a home listing stay in scope. Set-aside names do not.
+    Excludes set-aside and ``left_tier`` (re-screened off buy). Names awaiting
+    a home listing stay in scope when still buy-tier.
     """
     payload = state if isinstance(state, dict) else {}
     out: list[dict[str, Any]] = []
     for row in payload.get("handoffs") or []:
         if not isinstance(row, dict):
             continue
-        signal = str(row.get("signal") or "").strip()
-        if signal not in BUY_SIGNALS:
-            continue
-        if catalogue_handoff_set_aside(row):
+        if not catalogue_handoff_in_parity_scope(row):
             continue
         out.append(row)
     out.sort(

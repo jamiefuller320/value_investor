@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 16 · Updated 2026-12-16T22:19:40.378765+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-18T01:43:00.505700+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.59
-Rationale: Reuters-reported $1bn FTC school-search settlement bounds one AI-regulatory issue; sell-side 2027 themes modestly support the buy screen, but unchanged TTM negative-FCF keeps alignment cautious.
+Confidence: 0.58
+Rationale: FTC/DOJ reverse-acquihire review rules name Google atop the settled school-search issue; Gemini–search transition headlines and unchanged TTM negative-FCF leave the buy screen only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -87,4 +87,9 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC
 ### 2026-12-16T22:19:40.378765+00:00
 Since 14 Dec, Reuters reports Google agreed to pay about $1bn and let schools opt out of AI mode in an FTC settlement (court documents filed 16 Dec).  
 Headlines also cite Wells Fargo comfort, NYT AI partnership expansion, and a reported 52-week low; BMO 2027 internet themes and chip/quantum commentary are sell-side noise, not new SEC disclosures.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+
+### 2026-12-18T01:43:00.505700+00:00
+Since 16 Dec, FTC/DOJ joint guidance requires antitrust review of certain reverse acquihire deals, naming Google among major tech firms.  
+Headlines add a reported rebound from a 52-week low, Gemini-agent versus search commentary, and mixed negative-FCF opinion pieces—not new company filings.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
