@@ -76,7 +76,9 @@ def test_pack_run_budget_reached_exits_success(tmp_path: Path) -> None:
     cold = tmp_path / "cold"
     screen = library / "markets" / "sp500" / "screen"
     screen.mkdir(parents=True)
-    (screen / "latest_universe.csv").write_text("ticker,name\nAAA,Alpha\nBBB,Beta\n", encoding="utf-8")
+    (screen / "latest_universe.csv").write_text(
+        "ticker,name\nAAA,Alpha\nBBB,Beta\n", encoding="utf-8"
+    )
     status.write_text(json.dumps({"admitted_markets": ["sp500"]}), encoding="utf-8")
     policy.write_text("{}", encoding="utf-8")
 

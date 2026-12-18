@@ -67,7 +67,9 @@ def wall_clock_deadline(
     return start + budget
 
 
-def wall_clock_budget_exhausted(deadline_monotonic: float | None, *, now: float | None = None) -> bool:
+def wall_clock_budget_exhausted(
+    deadline_monotonic: float | None, *, now: float | None = None
+) -> bool:
     return deadline_reached(deadline_monotonic, now=now)
 
 
