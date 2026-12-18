@@ -42,6 +42,12 @@ from value_investor.universe_filing_archive_pack_order import (
     summarize_plan_by_week,
 )
 from value_investor.universe_filing_archive_stage import resolve_apply_caps
+from value_investor.universe_filing_archive_wall_clock import (
+    BUDGET_REACHED_LOG_LINE,
+    BUDGET_REACHED_OUTCOME,
+    resolve_archive_pack_wall_clock_seconds,
+    wall_clock_deadline,
+)
 from value_investor.universe_filing_archive_writer import (
     DEFAULT_LIBRARY_ROOT,
     assemble_archive_pack_units,
@@ -630,6 +636,9 @@ def _finalize_and_persist(
         "unit_status_counts": unit_status_counts(unit_rows),
         "capacity_isolation": isolation,
         "assemble_caps": assemble.get("caps") or {},
+        "wall_clock_budget_seconds": assemble.get("wall_clock_budget_seconds"),
+        "wall_clock_budget_reached": bool(assemble.get("wall_clock_budget_reached")),
+        "budget_message": assemble.get("budget_message"),
         "bottleneck_review_path": str(bottleneck_path),
         "week_summary": summarize_plan_by_week(plan)[:4] if plan.get("units") else [],
         "note": (
@@ -688,6 +697,8 @@ def _finalize_and_persist(
     stages.append(bn_row)
     review["stages"] = list(stages)
     review["throughput"]["total_elapsed_ms"] = sum(int(s.get("elapsed_ms") or 0) for s in stages)
+    if outcome == BUDGET_REACHED_OUTCOME:
+        review["budget_message"] = BUDGET_REACHED_LOG_LINE
     pack_run["outcome"] = outcome
     status_payload: dict[str, Any] | None = None
     if persist:
@@ -742,6 +753,8 @@ def run_universe_filing_archive_pack(
     force_allow_for_test: bool = False,
     discover_fn: Any | None = None,
     body_fetch_fn: Any | None = None,
+    wall_clock_budget_seconds: float | None = None,
+    wall_clock_started_monotonic: float | None = None,
 ) -> dict[str, Any]:
     """Execute one gated archive pack pass (dry by default) + bottleneck review.
 
@@ -778,6 +791,16 @@ def run_universe_filing_archive_pack(
         int(max_bodies_per_ticker)
         if max_bodies_per_ticker is not None
         else int(resolved_caps["max_bodies_per_ticker"])
+    )
+
+    resolved_wall_budget = (
+        float(wall_clock_budget_seconds)
+        if wall_clock_budget_seconds is not None
+        else resolve_archive_pack_wall_clock_seconds()
+    )
+    pack_deadline = wall_clock_deadline(
+        resolved_wall_budget,
+        now=wall_clock_started_monotonic,
     )
 
     run_id = f"uap-{clock.strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
@@ -929,6 +952,7 @@ def run_universe_filing_archive_pack(
                 max_tickers_per_unit=effective_max_tickers,
                 max_bodies_per_ticker=effective_max_bodies,
                 max_http_fetches=effective_max_http_fetches,
+                wall_clock_deadline=pack_deadline,
                 discover_fn=discover_fn,
                 body_fetch_fn=body_fetch_fn,
             )
@@ -950,6 +974,8 @@ def run_universe_filing_archive_pack(
                     isolation_ok=bool(
                         (assemble.get("capacity_isolation") or {}).get("isolation_ok")
                     ),
+                    wall_clock_budget_reached=bool(assemble.get("wall_clock_budget_reached")),
+                    wall_clock_budget_seconds=resolved_wall_budget,
                     note=str(assemble.get("note") or "Thin quiet cold-store assemble"),
                 )
             )
@@ -957,14 +983,19 @@ def run_universe_filing_archive_pack(
         stages.append(assemble_timer.fail(exc))
         errors.append(f"assemble: {exc}")
 
-    if errors and not dry_run and int(assemble.get("units_completed") or 0) == 0:
+    budget_reached = bool(assemble.get("wall_clock_budget_reached"))
+    assemble["wall_clock_budget_seconds"] = resolved_wall_budget
+    if budget_reached:
+        outcome = BUDGET_REACHED_OUTCOME
+        assemble["budget_message"] = BUDGET_REACHED_LOG_LINE
+    elif errors and not dry_run and int(assemble.get("units_completed") or 0) == 0:
         outcome = "error"
     elif dry_run:
         outcome = "error" if errors else "dry_complete"
     else:
         outcome = "apply_complete"
 
-    return _finalize_and_persist(
+    result = _finalize_and_persist(
         run_id=run_id,
         clock=clock,
         outcome=outcome,
@@ -984,6 +1015,9 @@ def run_universe_filing_archive_pack(
         resolved_caps=resolved_caps,
         status_path=resolved_status_path,
     )
+    if budget_reached:
+        result["budget_message"] = BUDGET_REACHED_LOG_LINE
+    return result
 
 
 __all__ = [

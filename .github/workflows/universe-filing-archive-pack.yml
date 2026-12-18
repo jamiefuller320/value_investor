@@ -75,6 +75,10 @@ jobs:
         # Leaves the persist step time to upload packs written before a kill.
         timeout-minutes: 24
         env:
+          # Stop the pack before GitHub kills the step; persist still uploads packs.
+          ARCHIVE_PACK_WALL_CLOCK_SECONDS: "1260"
+          ARCHIVE_HTTP_CONNECT_TIMEOUT_SECONDS: "15"
+          ARCHIVE_HTTP_READ_TIMEOUT_SECONDS: "45"
           EVENT_NAME: ${{ github.event_name }}
           ALLOW_OUTSIDE_QUIET: ${{ github.event.inputs.allow_outside_quiet || 'false' }}
           APPLY_INPUT: ${{ github.event.inputs.apply }}
