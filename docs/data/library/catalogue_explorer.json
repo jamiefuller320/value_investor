@@ -10289,35 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "AAL_US_EQ",
-      "venue": "US",
-      "yahoo": "AAL",
-      "isin": "US02376R1023",
-      "name": "AAL",
-      "seconds": 2.846,
-      "outcome": "saved",
-      "at": "2026-12-18T18:00:04.139916+00:00",
-      "rows": 19,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.5,
-        "seconds": 0.835
-      },
-      "quoted_yahoo": "AAL",
-      "screen_yahoo": "AAL",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.835,
-      "signal": "avoid",
-      "rescreen": true,
-      "rescreen_kind": "rolling",
-      "rolling_tier": "hold_avoid"
-    },
-    {
       "t212_ticker": "AAOI_US_EQ",
       "venue": "US",
       "yahoo": "AAOI",
@@ -11418,6 +11389,34 @@
       "home_resolved": true,
       "screen_seconds": 0.78,
       "signal": "hold",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "BRDCY_US_EQ",
+      "venue": "US",
+      "yahoo": "BRDCY",
+      "isin": "US1084412055",
+      "name": "BRDCY",
+      "seconds": 0.923,
+      "outcome": "miss",
+      "at": "2026-12-18T19:33:53.485949+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.871
+      },
+      "quoted_yahoo": "BRDCY",
+      "screen_yahoo": "5108.T",
+      "home_yahoo": "5108.T",
+      "home_basis": "lei",
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": true,
+      "screen_seconds": 0.871,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -22407,6 +22406,9 @@
       "signal": "buy",
       "status": "done",
       "queued_at": "2026-11-23T14:09:11.283460+00:00",
+      "home_yahoo": "5108.T",
+      "screen_yahoo": "5108.T",
+      "home_basis": "lei",
       "ingest": {
         "seconds": 1.466,
         "financial_years": 4,
@@ -140514,35 +140516,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "BRCN_US_EQ",
+    "t212_ticker": "BRDCY_US_EQ",
     "venue": "US",
-    "yahoo": "BRCN",
-    "isin": "CA1208313009",
-    "name": "BRCNF",
-    "seconds": 0.83,
+    "yahoo": "BRDCY",
+    "isin": "US1084412055",
+    "name": "BRDCY",
+    "seconds": 0.923,
     "outcome": "miss",
-    "at": "2026-12-18T19:33:29.762450+00:00",
+    "at": "2026-12-18T19:33:53.485949+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.78
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.871
     },
-    "quoted_yahoo": "BRCN",
-    "screen_yahoo": "BU.TO",
-    "home_yahoo": "BU.TO",
-    "home_basis": "isin",
+    "quoted_yahoo": "BRDCY",
+    "screen_yahoo": "5108.T",
+    "home_yahoo": "5108.T",
+    "home_basis": "lei",
     "library_market": null,
     "library_ticker": null,
     "home_resolved": true,
-    "screen_seconds": 0.78,
-    "signal": "hold",
+    "screen_seconds": 0.871,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "BRDCY_US_EQ"
+    }
   },
-  "updated_at": "2026-12-18T19:33:39.329249+00:00",
+  "updated_at": "2026-12-18T19:33:53.485949+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -140787,7 +140794,8 @@
     "BQ_US_EQ",
     "BRAG_US_EQ",
     "BRAI_US_EQ",
-    "BRCN_US_EQ"
+    "BRCN_US_EQ",
+    "BRDCY_US_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T19:33:29.787243+00:00"
+  "home_rescreen_progress_at": "2026-12-18T19:33:53.510653+00:00"
 }
