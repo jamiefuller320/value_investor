@@ -2160,7 +2160,7 @@ def check_catalogue_explorer(
 
         home_listings = load_home_listings(cache_path.parent)
     ticker_case = explorer.ticker_case_map(path.parent)
-    return [
+    findings = [
         OpsFinding(
             severity="info",
             category="ingest",
@@ -2174,6 +2174,18 @@ def check_catalogue_explorer(
             auto_fixable=False,
         )
     ]
+    stall = explorer.home_rescreen_stall_summary(state, home_listings)
+    if stall:
+        findings.append(
+            OpsFinding(
+                severity="warn",
+                category="ingest",
+                title=explorer.HOME_RESCREEN_STALL_TITLE,
+                summary=stall,
+                auto_fixable=False,
+            )
+        )
+    return findings
 
 
 def check_decision_input_inventory(
@@ -6342,6 +6354,22 @@ def check_scheduled_push_race(
     ]
 
 
+def check_data_self_heal() -> list[OpsFinding]:
+    """Loop health. Warns when a signature needs a human. Never auto-fixes itself."""
+    from value_investor.data_self_heal import health_findings
+
+    return [
+        OpsFinding(
+            severity=row["severity"],
+            category=row["category"],
+            title=row["title"],
+            summary=row["summary"],
+            auto_fixable=False,
+        )
+        for row in health_findings()
+    ]
+
+
 def collect_ops_findings(
     *,
     tasks_path: Path = COMMITTED_TASKS_PATH,
@@ -6424,6 +6452,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_lifecycle_maturity_trajectory))
     findings.extend(_guarded_check(check_ui_state_reconciliation))
     findings.extend(_guarded_check(check_gha_failure_triage))
+    findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
     findings.extend(_guarded_check(check_missing_ir_allowlist_stall))

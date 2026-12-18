@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T17:36:52+00:00",
+  "updated_at": "2026-12-18T17:27:19+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19169,7 +19169,37 @@
       "added_at": "2026-12-15T21:29:37+00:00"
     },
     {
+      "id": "L758",
+      "category": "later",
+      "section": "ops",
+      "title": "Scan full logs for data-workflow warnings",
+      "summary": "Data self-heal treats a failed step inside a green run as a warning via the jobs API. A full-log or annotation scan of every successful data run was left out because it downloads every log.",
+      "revisit_when": "A data workflow keeps shipping continue-on-error warnings that the jobs API does not mark as a failed step.",
+      "tags": [
+        "data-self-heal",
+        "warnings"
+      ],
+      "status": "open",
+      "source": "cursor/data-self-heal-4e92",
+      "added_at": "2026-12-18T17:27:19+00:00"
+    },
+    {
       "id": "N303",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Let data self-heal edit contended push and archive-pack files",
+      "summary": "Push races are rerun. The loop does not edit gha_commit_artifacts.sh, the ingest push scripts, or universe-filing-archive-pack.yml while the main-push and archive-pack workers are in flight.",
+      "revisit_when": "The main push contention and archive-pack nightly timeout changes have merged to main.",
+      "tags": [
+        "data-self-heal",
+        "coordination"
+      ],
+      "status": "open",
+      "source": "cursor/data-self-heal-4e92",
+      "added_at": "2026-12-18T17:27:19+00:00"
+    },
+    {
+      "id": "N304",
       "category": "not_now",
       "section": "ops",
       "title": "Batch engineering-queue monitor commits",

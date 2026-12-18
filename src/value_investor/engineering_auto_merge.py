@@ -273,8 +273,16 @@ def evaluate_auto_merge(
     hunter_task = is_parked_source_hunter_task(task)
     ci_fix_eligible = task_eligible_for_auto_merge(task)
     narrow_candidate = task_is_narrow_candidate(task)
+    data_heal = str(getattr(task, "source", "") or "") == "data_self_heal"
 
-    if not hunter_task and not ci_fix_eligible and not narrow_candidate:
+    if data_heal and not task.auto_merge:
+        return AutoMergeDecision(
+            False,
+            "data self-heal task is a supervised draft",
+            task_id=task_id,
+            merge_class="supervised",
+        )
+    if not hunter_task and not ci_fix_eligible and not narrow_candidate and not data_heal:
         return AutoMergeDecision(
             False,
             "task is not eligible for auto-merge (auto_merge=false or scope too broad)",
@@ -304,6 +312,26 @@ def evaluate_auto_merge(
             f"path guard failed: {'; '.join(guard.violations[:3])}",
             task_id=task_id,
             pr_number=pr_number,
+        )
+
+    if data_heal:
+        from value_investor.data_self_heal import data_self_heal_merge_allowed
+
+        allowed_diff, lane_reason = data_self_heal_merge_allowed(changed)
+        if not allowed_diff:
+            return AutoMergeDecision(
+                False,
+                lane_reason,
+                task_id=task_id,
+                pr_number=pr_number,
+                merge_class="supervised",
+            )
+        return AutoMergeDecision(
+            True,
+            "CI green and diff stays inside the data-lane allowlist",
+            task_id=task_id,
+            pr_number=pr_number,
+            merge_class="data_self_heal",
         )
 
     if hunter_task:

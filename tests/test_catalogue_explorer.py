@@ -1418,6 +1418,158 @@ def test_amc_london_tickers_do_not_collide_yahoo():
     assert "AMCL1.L" not in collisions
 
 
+def test_lookup_retry_moves_on_and_stays_cached(monkeypatch, tmp_path: Path):
+    from value_investor.catalogue_explorer import pick_home_rescreen, save_state
+    from value_investor.catalogue_home_listing import _LookupFailed
+
+    save_state(
+        {
+            "schema_version": 1,
+            "cursor_epoch": CURSOR_EPOCH,
+            "completed": ["FAILY_US_EQ", "AAGIY_US_EQ"],
+            "runs": [],
+            "handoffs": [],
+            "totals": {
+                "screened": 2,
+                "signals": {"insufficient_data": 2},
+                "signals_n": 2,
+                "screen_seconds_sum": 2.0,
+                "screen_seconds_n": 2,
+                "outcomes": {"miss": 2},
+            },
+        },
+        tmp_path,
+    )
+    names = tmp_path / "catalogue_explorer" / "names"
+    names.mkdir(parents=True)
+    for token, isin in (("FAILY_US_EQ", "US0000000001"), ("AAGIY_US_EQ", "US0013172053")):
+        (names / f"{token}.json").write_text(
+            json.dumps(
+                {
+                    "t212_ticker": token,
+                    "signal": "insufficient_data",
+                    "screen_seconds": 1.0,
+                    "outcome": "miss",
+                    "rows": 0,
+                    "isin": isin,
+                }
+            ),
+            encoding="utf-8",
+        )
+    (tmp_path / "catalogue_home_listings.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "rows": {
+                    "AAGIY_US_EQ": {
+                        "t212_ticker": "AAGIY_US_EQ",
+                        "second_listing": True,
+                        "resolved": True,
+                        "basis": "lei",
+                        "home_yahoo": "1299.HK",
+                        "quoted_yahoo": "AAGIY",
+                        "isin": "US0013172053",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    calls: list[str] = []
+
+    def fail_get(url: str) -> bytes:
+        calls.append(url)
+        raise _LookupFailed("HTTP 429")
+
+    monkeypatch.setattr("value_investor.catalogue_home_listing._default_get", fail_get)
+    monkeypatch.setattr("value_investor.fetch.fetch_company_metrics", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        "value_investor.catalogue_explorer.screen_metrics_row",
+        lambda _row: {"signal": "insufficient_data", "fits": False},
+    )
+    monkeypatch.setattr("value_investor.catalogue_explorer.default_fetch", lambda _row: [])
+    instruments = [
+        {
+            "ticker": "FAILY_US_EQ",
+            "type": "STOCK",
+            "isin": "US0000000001",
+            "shortName": "FAILY",
+            "name": "Failure",
+        },
+        {
+            "ticker": "AAGIY_US_EQ",
+            "type": "STOCK",
+            "isin": "US0013172053",
+            "shortName": "AAGIY",
+            "name": "AIA",
+        },
+    ]
+    payload = explore_one(tmp_path, instruments=instruments, held=set())
+    assert payload["t212_ticker"] == "AAGIY_US_EQ"
+    assert calls
+    cache = json.loads((tmp_path / "catalogue_home_listings.json").read_text(encoding="utf-8"))
+    waiting = cache["rows"]["FAILY_US_EQ"]
+    assert waiting["retry"] is True
+    assert waiting["retry_count"] == 1
+    assert waiting["next_try_at"]
+    assert waiting["last_error"] == "HTTP 429"
+    saved = json.loads((tmp_path / "catalogue_explorer.json").read_text(encoding="utf-8"))
+    assert "FAILY_US_EQ" not in saved.get("home_rescreen_done", [])
+    assert "AAGIY_US_EQ" in saved["home_rescreen_done"]
+    assert saved.get("home_rescreen_complete") is not True
+    assert saved.get("home_rescreen_progress_at")
+    seen = len(calls)
+    again = pick_home_rescreen(saved, instruments, library_root=tmp_path, held=set())
+    assert again["instrument"] is None
+    assert again["complete"] is False
+    assert len(calls) == seen
+
+
+def test_home_rescreen_stall_warns_after_a_day(tmp_path: Path):
+    from value_investor.catalogue_explorer import home_rescreen_stall_summary
+
+    now = datetime(2026, 12, 18, tzinfo=UTC)
+    state = {
+        "completed": ["FAILY_US_EQ"],
+        "home_rescreen_done": ["AACAY_US_EQ"],
+        "home_rescreen_progress_at": (now - timedelta(hours=25)).isoformat(),
+        "last": {"t212_ticker": "AACAY_US_EQ", "venue": "US", "seconds": 1, "outcome": "saved"},
+    }
+    assert "25h" in (home_rescreen_stall_summary(state, now=now) or "")
+    fresh = dict(state)
+    fresh["home_rescreen_progress_at"] = (now - timedelta(hours=2)).isoformat()
+    assert home_rescreen_stall_summary(fresh, now=now) is None
+    retry_only = {"completed": ["FAILY_US_EQ"]}
+    waiting = {
+        "rows": {
+            "FAILY_US_EQ": {
+                "retry": True,
+                "resolved": False,
+                "second_listing": True,
+                "at": (now - timedelta(hours=48)).isoformat(),
+            }
+        }
+    }
+    assert home_rescreen_stall_summary(retry_only, waiting, now=now) is None
+    settled = {
+        "rows": {
+            "AACAY_US_EQ": {
+                "resolved": False,
+                "second_listing": True,
+                "at": (now - timedelta(hours=30)).isoformat(),
+            }
+        }
+    }
+    assert "30h" in (home_rescreen_stall_summary(retry_only, settled, now=now) or "")
+    path = tmp_path / "catalogue_explorer.json"
+    path.write_text(json.dumps(state), encoding="utf-8")
+    found = check_catalogue_explorer(state_path=path)
+    warn = next(row for row in found if row.title == "Catalogue home re-screen stalled")
+    assert warn.severity == "warn"
+    assert warn.auto_fixable is False
+    assert found[0].title == "Catalogue explorer"
+
+
 def _empty_totals_for_test() -> dict:
     return {
         "screened": 1,

@@ -29,6 +29,7 @@ from value_investor.universe_filing_archive_stage import (
     QUIET_NIGHTS_REQUIRED,
     caps_for_stage,
 )
+from value_investor.universe_filing_archive_wall_clock import BUDGET_REACHED_LOG_LINE
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -140,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(format_bottleneck_review_summary(review))
         pack_run = result.get("pack_run") or {}
+        if pack_run.get("outcome") == "budget_reached" or result.get("budget_message"):
+            print(BUDGET_REACHED_LOG_LINE)
         print(f"Pack run path: {args.pack_run_path}")
         print(f"Bottleneck review path: {args.bottleneck_path}")
         print(f"Run id: {pack_run.get('run_id')}")

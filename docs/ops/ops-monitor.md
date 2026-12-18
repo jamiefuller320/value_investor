@@ -40,6 +40,12 @@ lane change and readiness gate (see N152 / P1 pin rules).
 
 **Shipped above the bar:**
 
+- **Data self-heal** (owner 2026-12-18) — `data-self-heal.yml` on every data-side
+  workflow completion that failed, timed out, or succeeded with a failed step,
+  plus an hourly finding sweep. Activity log `docs/data/self_heal_log.json`.
+  `check_data_self_heal` is warn-only for the loop's own health
+  (`auto_fixable=false`). See [data-self-heal.md](data-self-heal.md).
+
 - **L703 outcome-scored memo model shadow** — `composer-2.5` and `grok-4.6` write shadow memos on real strategy-book signals. Each block or pass is scored against the 63-session outcome, with the memo-free shadow's 10- and 20-session marks. Daily `check_strategy_book_memo_model_shadow` reads the store (`auto_fixable=false`). The weekday forward job requests the memos. `inconclusive_keep` leaves `composer-2.5` in place. See [strategy-book-memo-model-shadow.md](strategy-book-memo-model-shadow.md).
 
 - **Agent token usage** — every Cursor SDK agent run appends real token counts
@@ -225,9 +231,14 @@ lane change and readiness gate (see N152 / P1 pin rules).
   Strict all-bodies parity stays on each handoff as `all_bodies` for
   observability. Stream 1 screens one unheld stock at a time, US then Xetra
   then LSE, then CA, PA, MC, SW, BE, AT, AS, PT, and BB (Euronext Brussels,
-  Yahoo `.BR`). A name already screened `insufficient_data`, or a buy with
+  Yahoo `.BR`).   A name already screened `insufficient_data`, or a buy with
   no filings, is re-screened once when a home listing resolves, without
-  clearing the rest of the cursor. Stream 2 does not take catalogue names;
+  clearing the rest of the cursor. A GLEIF or OpenFIGI transport failure
+  backs that name off (`retry_count`, `next_try_at`) and the walk takes the
+  next candidate. After four failures the name is a cached miss. When
+  candidates remain and the re-screen has not moved for 24 hours, the check
+  also warns **Catalogue home re-screen stalled** (`auto_fixable=false`).
+  A retry row is not progress. Stream 2 does not take catalogue names;
   it ingests the buy queue one name at a time, and an empty queue exits.
   The 2400-second wait is only for a real euro fetch or a real stream-1
   index fetch. A stream-1 catalogue screen is not that wait. Both streams
@@ -638,7 +649,7 @@ They do **not** deepen ingest or rememo.
 | `check_universe_filing_archive_pack_bottleneck` | **Universe archive pack bottleneck review stale** / **… processing bottleneck** | Bottleneck review missing/stale (>36h) or dominant stage / errors on an allowed dry pass; suspend/quiet_only outcomes do **not** warn. A stale review is `auto_fixable` only inside the quiet window, and then ops-monitor dispatches `universe-filing-archive-pack.yml` with that workflow's own gate (no outside-quiet override, no cap override). Errors and a dominant-stage note stay observe-only. `head_needs_fat_slot` is not an archive suspend | `docs/data/universe_filing_archive_bottleneck_review.json` (owned by `universe-filing-archive-pack.yml` @ 22:00 UTC nightly) | Gated dry lane live |
 | `check_universe_filing_archive_auto_widen` | **Cold-store archive pack auto-widened** / **Cold-store archive ceiling raise held** / **Cold-store archive ceiling issue healed** | Info when the quiet-night rule recently raised one documented step (≤36h), when an observe-only archive issue holds the next raise, or when a drifted cap was snapped back onto the rung (heal already applied, `fixed=true`). Static table through stage 5 (64/256); further clean streaks append the next double. Streak resets on suspend/isolation fail. Held issues stay `auto_fixable=false` — no eng-spray / fourth sprint (N180/N181). Dashboard: Automation → Archive (`#automation/archive`). See [universe-filing-archive-pack.md](universe-filing-archive-pack.md#scale--revisit) | `docs/data/universe_filing_archive_status.json` → `stage_ladder` | Live |
 | `check_ingest_occupancy_mismatch` | **Ingest occupancy mismatch** | Euro market-status `ingest` badge says `sprint` while dispatch `ingest_cascade.head_needs_fat_slot` is false. Observe-only (`auto_fixable=false`). Does not turn sprint back on, clear a park, or add a stream. The row also records dispatch mode, `should_run_sprint_ingest`, euro `ingest_reason`, cold-store gate time vs dispatch `evaluated_at`, spare `should_run_parallel_ingest`, and eng open count. | `docs/data/ingest_occupancy.json` (ops-monitor `GHA_COMMIT_OPTIONAL`); also `queue_health.ingest_occupancy` | Live |
-| `check_catalogue_explorer` | **Catalogue explorer** | Info each ops-monitor run (`auto_fixable=false`). Quotes the last name and its seconds, and counts names screened, seconds per screen, signals, buys handed off, buys ingested, skips, names screened per venue, home listings resolved by basis (`isin`, `lei`, `library_sibling`, `manual`) plus unresolved, buy-tier filing rollups (key-body parity, open fillable, awaiting home listing, set aside by reason), and rolling re-screen counters (re-screened today vs daily budget 500, entered/left tier, buy-tier screen age: share fresher than 14d and oldest active buy-tier screen). Missing state means the walk has not started. An unreadable file warns **Catalogue explorer state unreadable** (`auto_fixable=false`) and is left in place. Does not fetch, add a screener, or seat a market. One-off parity refresh: `ftse-library catalogue-parity-migrate` (no re-ingest). | `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests the buy queue); screen history `docs/data/library/catalogue_explorer/history/`; home-listing counts from `docs/data/library/catalogue_home_listings.json` | Live |
+| `check_catalogue_explorer` | **Catalogue explorer** / **Catalogue home re-screen stalled** | Info each ops-monitor run (`auto_fixable=false`). Quotes the last name and its seconds, and counts names screened, seconds per screen, signals, buys handed off, buys ingested, skips, names screened per venue, home listings resolved by basis (`isin`, `lei`, `library_sibling`, `manual`) plus unresolved and waiting, buy-tier filing rollups (key-body parity, open fillable, awaiting home listing, set aside by reason), and rolling re-screen counters (re-screened today vs daily budget 500, entered/left tier, buy-tier screen age: share fresher than 14d and oldest active buy-tier screen). Warns **Catalogue home re-screen stalled** when candidates remain and the home re-screen has not moved for 24 hours (`auto_fixable=false`). A retry row is not progress. Missing state means the walk has not started. An unreadable file warns **Catalogue explorer state unreadable** (`auto_fixable=false`) and is left in place. Does not fetch, add a screener, or seat a market. One-off parity refresh: `ftse-library catalogue-parity-migrate` (no re-ingest). | `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests the buy queue); screen history `docs/data/library/catalogue_explorer/history/`; home-listing counts from `docs/data/library/catalogue_home_listings.json` | Live |
 | `check_ingest_post_run_review` | **Ingest post-run review** (info) / **Ingest post-run review safe heal** (info, `auto_fixable=true` only while a heal is pending) / **Ingest review needs authorisation** (warn, `auto_fixable=false`) | Daily. Reviews the last run of the catalogue walker, both deepen slots, the live FTSE ingest loop, and seated-market maintenance. See [Ingest post-run review](#ingest-post-run-review). | `docs/data/ingest_post_run_review.json` (ops-monitor `GHA_COMMIT_OPTIONAL`) | Live |
 
 Thin **L521** Ops panel: `docs/data/universe_filing_archive_status.json` (last outcome,
@@ -983,7 +994,8 @@ failed log and take a guarded next step (no blind infinite reruns).
 | Responder | Trigger | Actions |
 |-----------|---------|---------|
 | **Library Ladder Responder** | `library-grow.yml` failure | Classify log → **one guarded rerun per ~20h** when partial success / transient / fixed corrupt-json; else draft engineering task |
-| **Workflow Failure Responder** | `ingest-loop`, `euro-ingest-loop`, `library-ingest-sprint` / `-2`, `library-ingest-maintenance`, `email-report`, `analysis-review`, `library-model-review`, `data-backup`, `paper-auto`, `horizon-scan`, `automation-orchestrator` failures | Match log signature → draft scoped `workflow_failure` engineering task |
+| **Data self-heal** | Every data-side workflow in the registry (`docs/ops/data-self-heal.md`), plus an hourly sweep of unfixed data-category findings | Playbook, or the existing engineering agent with auto-merge inside the data lane. Activity log replaces per-fix approval. Own health is warn-only |
+| **Workflow Failure Responder** | `email-report`, `analysis-review`, `paper-auto`, `horizon-scan`, `automation-orchestrator`, `gha-secret-hygiene` failures | Match log signature → draft scoped `workflow_failure` engineering task. Data workflows moved to data self-heal on 2026-12-18 |
 | **CI Fix Responder** | `CI` / `CI Main Nightly` pytest failures | Existing pytest-scoped auto-merge path |
 
 Ledger: `docs/data/library/ladder_responder_log.json` records ladder reruns for
@@ -994,8 +1006,31 @@ CLI (local / Actions):
 
 ```bash
 ftse-engineering respond-library-ladder --run-id <id>
-ftse-engineering draft-workflow-failure --workflow-file ingest-loop.yml --run-id <id>
+ftse-engineering draft-workflow-failure --workflow-file email-report.yml --run-id <id>
+ftse-data-self-heal run --workflow-file ingest-loop.yml --conclusion failure --log-file /tmp/failed.log
 ```
+
+## Data self-heal {#data-self-heal}
+
+Owner decision 2026-12-18: data-side failures and detectable warnings are fixed
+automatically. The activity log replaces per-fix approval. Strategy and
+investment paths keep their gates. Runbook:
+[data-self-heal.md](data-self-heal.md).
+
+`check_data_self_heal` reads `docs/data/self_heal_log.json`.
+
+| Finding | Severity | `auto_fixable` | When |
+|---------|----------|----------------|------|
+| **Data self-heal loop** | info | false | The log has activity and no signature is waiting on a human |
+| **Data self-heal needs a human** | warn | false | A signature exhausted two automatic attempts (or the recursion cap) and has not since verified |
+| **Data self-heal loop stale** | warn | false | The log has entries and `updated_at` is older than 36 hours |
+
+The warn is the escalation the loop promised. It does not dispatch another
+fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest
+Grok the engineering-agent dispatch path accepts). Global daily caps are 12
+dispatches and 6 merges, recorded on `summary.caps` in the activity log.
+Per-signature bounds stay at 2 playbook actions and 2 failed attempts.
+Dashboard: Automation → Ops (`#automation/ops`).
 
 ## Email policy
 

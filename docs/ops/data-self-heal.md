@@ -1,0 +1,156 @@
+# Data self-heal {#owner-decision-2026-12-18}
+
+Owner decision, 18 December 2026. On the Data side, performance outranks
+per-fix human oversight. Failures and detectable warnings are fixed
+automatically. The activity log replaces approval of each fix. Strategy and
+investment paths keep their current gates: live capital, sealed books and
+registrations, LLM live-path evidence, decision-review apply, and strategy
+rules and thresholds.
+
+Recorded in [`PROJECT_OBJECTIVE.md`](../PROJECT_OBJECTIVE.md#owner-decision-2026-12-18-automatic-data-repair)
+and wired through ops-monitor
+([finding](ops-monitor.md#data-self-heal)).
+
+## Why the old responder drafted nothing
+
+`workflow-failure-responder.yml` called `ftse-engineering draft-workflow-failure`
+for a fixed list of 13 workflows, and only when `conclusion == failure`.
+In the week of 18 December 2026, main had on the order of 56 failed runs and
+the responder drafted **zero** engineering tasks. Eight `workflow_failure`
+tasks exist in the queue's history; five are cancelled and three are merged.
+None were open, so dedupe was not what silenced this week.
+
+The causes, in the order they mattered:
+
+1. **The list.** Library Ladder, Strategy book forward, epoch-0 marks, Hunter
+   Fix, archive pack, and CI are not on that list. Those failures never reach
+   the drafter. Hunter Fix and CI stay off the data loop on purpose (engineering
+   meta, and the pytest gate below).
+2. **`skip_draft`.** The dominant ingest failure was a main push race
+   (`fetch first` / `Failed to push ingest artifacts after N attempts while main
+   moved`). That signature is classified `ignore` and writes neither a task nor
+   a hub row. Responder run `50328154611` did exactly this for ingest run
+   `50307476081`: the draft step succeeded, the commit step was skipped.
+3. **The hub.** A failure that looks real but matches no signature is appended
+   to the Daily-hub bundle (`gha_failure_triage.json`). That is not an
+   engineering task, so it does not increase the `workflow_failure` count.
+4. **The pytest-only gate is a different path.** `draft-ci-fix` tries a
+   workflow signature only when the log has no pytest failures and
+   `--workflow-file` is set. The responder itself does not use that gate.
+   Non-pytest CI failures (nightly, autofix) therefore never become
+   `workflow_failure` tasks. Data self-heal does not take over CI.
+
+Dedupe in the old drafter is also workflow-wide: any open `workflow_failure`
+task for that file suppresses every later signature. That rule stays on the
+supervised responder. The data loop dedupes per signature.
+
+91 of the last 100 responder runs were skipped because `workflow_run` fires on
+every completion, including success, and the job requires `conclusion == failure`.
+That skip is expected. It is not why the failure runs drafted nothing.
+
+## Loop
+
+Registry: `workflow_lane()` in `src/value_investor/data_self_heal.py`. Every
+file under `.github/workflows/` is `data`, `strategy`, or `meta`. A new file
+fails `tests/test_data_self_heal.py` until it is classified. The
+`workflow_run` list in `data-self-heal.yml` is that data set's display names.
+`data-self-heal.yml` is meta, so the loop is not in its own trigger list.
+
+| Trigger | What it sees |
+|---------|----------------|
+| `workflow_run` completed | Failure and `timed_out` on every data workflow. A success whose job still has a failed step (continue-on-error) is a warning. |
+| Hourly `17 * * * *` | Unfixed `warn`/`fail` findings in categories `ingest` and `artifacts`, and workflow findings that name a data workflow. Findings with `auto_fixable: true` stay on the ops-monitor heal path. |
+
+Signature: `sha256(workflow + step + normalized error)[:16]`. The normalizer
+strips timestamps, run ids, SHAs, and digit runs, so "after 40 attempts" and
+"after 4 attempts" are one signature. A specific fault line wins over
+`Process completed with exit code 1`.
+
+One open fix per signature. An unsigned open `workflow_failure` task for that
+file also counts, so the old responder and this loop do not both draft.
+
+### Playbooks, then the existing agent
+
+1. **`clear_stale_lock`** — `index.lock` / another git process. Action: `gh run rerun --failed`. The lock dies with the runner.
+2. **`rerun_transient`** — push race (`fetch first`, non-fast-forward, failed to push), network reset, HTTP 502/503/504, runner acquisition. Same bounded rerun.
+3. **`redispatch_missed_slot`** — a data workflow named in a "Workflow overdue" finding. `gh workflow run <file>` for a registry file only.
+
+Library Ladder keeps its own responder. When that responder will rerun or
+draft, this loop records `delegated` and does not start a second repair. When
+the ladder responder is in its cooldown and does nothing, this loop is the
+backstop.
+
+Otherwise the loop drafts one task on the existing engineering queue
+(`source=data_self_heal`) and dispatches `engineering-agent.yml`.
+
+| Attempt | Model |
+|---------|--------|
+| First code fix | `composer-2.5` |
+| After one composer attempt fails on that signature | strongest Grok the engineering-agent dispatch path accepts (`grok-4.7`) |
+| After two failed fix attempts | Hub: warn finding **Data self-heal needs a human**, plus the Daily-hub bundle. No further dispatch. |
+
+`merge_class` is `data_self_heal` and `auto_merge` is true only when every
+allowed path is in the data lane (ingest, library, catalogue, filings, and the
+matching tests, scripts, and data workflow files). CI must be green. The
+existing `engineering-auto-merge.yml` performs the merge and writes the squash
+sha into the activity log (`ftse-data-self-heal note-merge`) so the next run
+can verify or revert. A diff that touches strategy, investment, a contended
+path, or this loop falls back to a supervised draft (`auto_merge` false) or is
+refused at merge time.
+
+Strategy workflows are not in the trigger list. If one is passed in, the loop
+calls the existing `respond_to_workflow_failure` supervised drafter.
+
+Push scripts (`gha_commit_artifacts.sh`, `push_library_ingest_artifacts.sh`,
+`push_ingest_loop_artifacts.sh`) and `universe-filing-archive-pack.yml` are
+contended with other work. The loop reruns a push race. It does not dispatch
+an edit of those files. Archive-pack timeouts can still dispatch against the
+pack Python modules.
+
+## Guardrails
+
+- CI green before merge (existing auto-merge check).
+- Post-merge verify: the next run of that workflow. Success marks the row
+  verified. The same signature again reverts the merge commit and counts as a
+  failed attempt.
+- Per signature: 2 playbook actions a day, and a human after 2 failed fix
+  attempts. Those bounds do not limit how many signatures can be opened.
+- Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
+  6 merges, across every signature. The activity log summary records both
+  caps and today's counts (`summary.caps`). A dispatch past 12 is logged as
+  `cap_reached` and is not sent. A merge past 6 is refused by auto-merge.
+- The loop does not dispatch a fix of itself. A failure of
+  `data-self-heal.yml` escalates immediately. Its paths are outside the
+  auto-merge allowlist.
+- Playbook commands accept only a numeric run id, a registry workflow file,
+  and a `eng-YYYYMMDD-NN` task id.
+- Concurrency group `data-self-heal` so two heal jobs do not overwrite the log.
+
+## Activity log {#activity-log}
+
+`docs/data/self_heal_log.json` stores, per row: signature, run link, action
+(playbook or task id), model, PR, merge, verify result, revert. `summary.caps`
+records the global daily caps and how many dispatches and merges have been
+used today.
+
+Dashboard: Automation → Ops (`#automation/ops`), panel **Data self-heal**.
+It shows recent activity, open signatures, success rate, and median fix latency.
+
+Optional human cadence: glance at that panel. A quiet log needs no ack.
+**Data self-heal needs a human** is the point to act. That task is
+`weekday-data-self-heal-activity-log` in the human checklist. The repair
+itself is `weekday-data-self-heal` and is automated.
+
+## CLI
+
+Drill-down only. The workflow is the trigger.
+
+```bash
+ftse-data-self-heal registry
+ftse-data-self-heal summary
+ftse-data-self-heal run --workflow-file ingest-loop.yml --conclusion failure --log-file /tmp/failed.log
+ftse-data-self-heal run --sweep
+```
+
+`--apply` runs the `gh` commands. The workflow passes it. A local run without
+`--apply` only writes the log and the task.

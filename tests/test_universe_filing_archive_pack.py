@@ -253,6 +253,7 @@ def test_workflow_pins_weekday_2200_utc_and_week_first() -> None:
     assert 'cron: "0 22 * * *"' in text
     assert 'cron: "0 22 * * 1-5"' not in text
     assert "cancel-in-progress: true" in text
+    assert "ARCHIVE_PACK_WALL_CLOCK_SECONDS" in text
     assert "ftse-universe-archive-pack" in text
     assert "universe_filing_archive_bottleneck_review.json" in text
     assert "fourth" not in text.lower() or "NOT a fourth" in text or "not a fourth" in text.lower()

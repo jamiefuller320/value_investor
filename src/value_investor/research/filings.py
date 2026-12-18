@@ -4366,7 +4366,12 @@ def _ir_allowlist_fetch_headers(url: str) -> dict[str, str]:
     return headers
 
 
-def _http_get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 30) -> bytes:
+def _http_get(
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    timeout: int | float | tuple[float, float] = 30,
+) -> bytes:
     url = _sanitize_http_url(url)
     request_headers = {
         "User-Agent": USER_AGENT,
@@ -5079,7 +5084,12 @@ def _esef_country_hint(ticker: str) -> str | None:
     return _ESEF_TICKER_COUNTRY.get(suffix)
 
 
-def _esef_entity_search_rows(name: str, *, country: str | None) -> list[dict[str, Any]]:
+def _esef_entity_search_rows(
+    name: str,
+    *,
+    country: str | None,
+    http_timeout: int | float | tuple[float, float] = 30,
+) -> list[dict[str, Any]]:
     """Fetch ESEF entity search rows for a legal-name variant."""
     params: dict[str, str] = {
         "filter[name]": name,
@@ -5090,21 +5100,26 @@ def _esef_entity_search_rows(name: str, *, country: str | None) -> list[dict[str
     query = urllib.parse.urlencode(params)
     url = f"{ESEF_API_BASE}/entities?{query}"
     try:
-        payload = json.loads(_http_get(url, timeout=30).decode("utf-8"))
+        payload = json.loads(_http_get(url, timeout=http_timeout).decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
         logger.debug("ESEF entity search failed for %r (country=%s): %s", name, country, exc)
         return []
     return list(payload.get("data") or [])
 
 
-def _esef_search_entity_identifier(company_name: str, *, ticker: str = "") -> str | None:
+def _esef_search_entity_identifier(
+    company_name: str,
+    *,
+    ticker: str = "",
+    http_timeout: int | float | tuple[float, float] = 30,
+) -> str | None:
     """Resolve an ESEF entity LEI/identifier via name search."""
     country = _esef_country_hint(ticker)
     for name in _esef_entity_name_variants(company_name, ticker=ticker):
-        rows = _esef_entity_search_rows(name, country=country)
+        rows = _esef_entity_search_rows(name, country=country, http_timeout=http_timeout)
         # filings.xbrl.org dropped filter[country]; retry without it on empty/error.
         if not rows and country:
-            rows = _esef_entity_search_rows(name, country=None)
+            rows = _esef_entity_search_rows(name, country=None, http_timeout=http_timeout)
         for row in rows:
             attrs = row.get("attributes") or {}
             identifier = str(attrs.get("identifier") or "").strip()
@@ -5310,7 +5325,11 @@ def _esef_apply_recency_bound(
     return kept
 
 
-def _esef_identifier_has_filings(identifier: str) -> bool:
+def _esef_identifier_has_filings(
+    identifier: str,
+    *,
+    http_timeout: int | float | tuple[float, float] = 20,
+) -> bool:
     """True when filings.xbrl.org lists at least one package for this LEI."""
     lei = str(identifier or "").strip()
     if not lei:
@@ -5323,7 +5342,7 @@ def _esef_identifier_has_filings(identifier: str) -> bool:
     )
     url = f"{ESEF_API_BASE}/filings?{query}"
     try:
-        payload = json.loads(_http_get(url, timeout=20).decode("utf-8"))
+        payload = json.loads(_http_get(url, timeout=http_timeout).decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
         return False
     return bool(payload.get("data"))
@@ -5334,10 +5353,14 @@ def _esef_resolve_identifier(
     *,
     ticker: str,
     identifier_map_path: Path | None = None,
+    http_timeout: int | float | tuple[float, float] | None = None,
+    http_get: Any | None = None,
 ) -> str | None:
     """LEI cache first, then filings.xbrl.org name search, then one GLEIF lookup."""
+    esef_timeout = http_timeout if http_timeout is not None else 30
     variants = _esef_entity_name_variants(company_name, ticker=ticker)
     country = _esef_country_hint(ticker)
+    gleif_getter = http_get
     cached = resolve_lei(
         ticker,
         company_name=company_name,
@@ -5346,10 +5369,15 @@ def _esef_resolve_identifier(
         search=False,
         persist=False,
         name_variants=variants,
+        http_get=gleif_getter,
     )
-    if cached and _esef_identifier_has_filings(cached):
+    if cached and _esef_identifier_has_filings(cached, http_timeout=esef_timeout):
         return cached
-    identifier = _esef_search_entity_identifier(company_name, ticker=ticker)
+    identifier = _esef_search_entity_identifier(
+        company_name,
+        ticker=ticker,
+        http_timeout=esef_timeout,
+    )
     if identifier:
         return identifier
     return resolve_lei(
@@ -5360,6 +5388,7 @@ def _esef_resolve_identifier(
         search=True,
         persist=True,
         name_variants=variants,
+        http_get=gleif_getter,
     )
 
 
@@ -5372,6 +5401,8 @@ def fetch_filings_esef_direct(
     official_annual_floor: int = ESEF_OFFICIAL_ANNUAL_FLOOR,
     identifier_map_path: Path | None = None,
     now: datetime | None = None,
+    http_timeout: int | float | tuple[float, float] | None = None,
+    http_get: Any | None = None,
 ) -> list[dict[str, Any]]:
     """
     Fetch EU annual/interim ESEF/iXBRL filings via the public filings.xbrl.org API.
@@ -5383,10 +5414,14 @@ def fetch_filings_esef_direct(
 
     Returns metadata rows with direct XHTML report URLs suitable for body extraction.
     """
+    filings_timeout = http_timeout if http_timeout is not None else 40
+    getter = http_get or _http_get
     identifier = _esef_resolve_identifier(
         company_name,
         ticker=ticker,
         identifier_map_path=identifier_map_path,
+        http_timeout=filings_timeout,
+        http_get=getter if http_get is not None else None,
     )
     if not identifier:
         return []
@@ -5399,7 +5434,7 @@ def fetch_filings_esef_direct(
     )
     url = f"{ESEF_API_BASE}/filings?{query}"
     try:
-        payload = json.loads(_http_get(url, timeout=40).decode("utf-8"))
+        payload = json.loads(getter(url, timeout=filings_timeout).decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
         logger.warning("ESEF filings fetch failed for %s (%s): %s", ticker, company_name, exc)
         return []
@@ -6202,7 +6237,13 @@ def _resolve_ir_allowlist_fetch_url(url: str) -> str:
     return str(url or "")
 
 
-def fetch_filing_body(url: str | None, *, allow_sec_exhibits: bool = True) -> str | None:
+def fetch_filing_body(
+    url: str | None,
+    *,
+    allow_sec_exhibits: bool = True,
+    http_timeout: int | float | tuple[float, float] | None = None,
+    http_get: Any | None = None,
+) -> str | None:
     """Download and extract plain text from a direct announcement URL."""
     if not url or not url.startswith("http"):
         return None
@@ -6228,8 +6269,10 @@ def fetch_filing_body(url: str | None, *, allow_sec_exhibits: bool = True) -> st
     if blocked:
         logger.info("Filing body fetch skipped for %s: %s", url, blocked)
         return None
+    body_timeout = http_timeout if http_timeout is not None else 60
+    getter = http_get or _http_get
     try:
-        raw = _http_get(url, headers=headers, timeout=60)
+        raw = getter(url, headers=headers, timeout=body_timeout)
     except urllib.error.HTTPError as exc:
         source_host_health.observe_block(url, exc.code)
         logger.debug("Filing body fetch failed for %s: HTTP %s", url, exc.code)
