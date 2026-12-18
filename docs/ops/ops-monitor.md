@@ -40,6 +40,12 @@ lane change and readiness gate (see N152 / P1 pin rules).
 
 **Shipped above the bar:**
 
+- **Data self-heal** (owner 2026-12-18) — `data-self-heal.yml` on every data-side
+  workflow completion that failed, timed out, or succeeded with a failed step,
+  plus an hourly finding sweep. Activity log `docs/data/self_heal_log.json`.
+  `check_data_self_heal` is warn-only for the loop's own health
+  (`auto_fixable=false`). See [data-self-heal.md](data-self-heal.md).
+
 - **L703 outcome-scored memo model shadow** — `composer-2.5` and `grok-4.6` write shadow memos on real strategy-book signals. Each block or pass is scored against the 63-session outcome, with the memo-free shadow's 10- and 20-session marks. Daily `check_strategy_book_memo_model_shadow` reads the store (`auto_fixable=false`). The weekday forward job requests the memos. `inconclusive_keep` leaves `composer-2.5` in place. See [strategy-book-memo-model-shadow.md](strategy-book-memo-model-shadow.md).
 
 - **Agent token usage** — every Cursor SDK agent run appends real token counts
@@ -970,7 +976,8 @@ failed log and take a guarded next step (no blind infinite reruns).
 | Responder | Trigger | Actions |
 |-----------|---------|---------|
 | **Library Ladder Responder** | `library-grow.yml` failure | Classify log → **one guarded rerun per ~20h** when partial success / transient / fixed corrupt-json; else draft engineering task |
-| **Workflow Failure Responder** | `ingest-loop`, `euro-ingest-loop`, `library-ingest-sprint` / `-2`, `library-ingest-maintenance`, `email-report`, `analysis-review`, `library-model-review`, `data-backup`, `paper-auto`, `horizon-scan`, `automation-orchestrator` failures | Match log signature → draft scoped `workflow_failure` engineering task |
+| **Data self-heal** | Every data-side workflow in the registry (`docs/ops/data-self-heal.md`), plus an hourly sweep of unfixed data-category findings | Playbook, or the existing engineering agent with auto-merge inside the data lane. Activity log replaces per-fix approval. Own health is warn-only |
+| **Workflow Failure Responder** | `email-report`, `analysis-review`, `paper-auto`, `horizon-scan`, `automation-orchestrator`, `gha-secret-hygiene` failures | Match log signature → draft scoped `workflow_failure` engineering task. Data workflows moved to data self-heal on 2026-12-18 |
 | **CI Fix Responder** | `CI` / `CI Main Nightly` pytest failures | Existing pytest-scoped auto-merge path |
 
 Ledger: `docs/data/library/ladder_responder_log.json` records ladder reruns for
@@ -981,8 +988,31 @@ CLI (local / Actions):
 
 ```bash
 ftse-engineering respond-library-ladder --run-id <id>
-ftse-engineering draft-workflow-failure --workflow-file ingest-loop.yml --run-id <id>
+ftse-engineering draft-workflow-failure --workflow-file email-report.yml --run-id <id>
+ftse-data-self-heal run --workflow-file ingest-loop.yml --conclusion failure --log-file /tmp/failed.log
 ```
+
+## Data self-heal {#data-self-heal}
+
+Owner decision 2026-12-18: data-side failures and detectable warnings are fixed
+automatically. The activity log replaces per-fix approval. Strategy and
+investment paths keep their gates. Runbook:
+[data-self-heal.md](data-self-heal.md).
+
+`check_data_self_heal` reads `docs/data/self_heal_log.json`.
+
+| Finding | Severity | `auto_fixable` | When |
+|---------|----------|----------------|------|
+| **Data self-heal loop** | info | false | The log has activity and no signature is waiting on a human |
+| **Data self-heal needs a human** | warn | false | A signature exhausted two automatic attempts (or the recursion cap) and has not since verified |
+| **Data self-heal loop stale** | warn | false | The log has entries and `updated_at` is older than 36 hours |
+
+The warn is the escalation the loop promised. It does not dispatch another
+fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest
+Grok the engineering-agent dispatch path accepts). Global daily caps are 12
+dispatches and 6 merges, recorded on `summary.caps` in the activity log.
+Per-signature bounds stay at 2 playbook actions and 2 failed attempts.
+Dashboard: Automation → Ops (`#automation/ops`).
 
 ## Email policy
 

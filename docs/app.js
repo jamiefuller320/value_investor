@@ -628,6 +628,7 @@ const DASHBOARD_SIDECARS = [
   ["daily_discuss_inbox", "data/daily_discuss_inbox.json"],
   ["daily_hub_history", "data/daily_hub_history.json"],
   ["pr_fix_occasions", "data/pr_fix_occasions.json"],
+  ["self_heal_log", "data/self_heal_log.json"],
 ];
 
 let dashboardRefreshInFlight = null;
@@ -10396,6 +10397,79 @@ function renderAutomationSettingsSection(data, auto) {
     </div>`;
 }
 
+function renderDataSelfHealPanel(data) {
+  const log = (data && data.self_heal_log) || null;
+  if (!log) {
+    return `<section class="automation-section automation-section-full self-heal-panel" id="data-self-heal">
+      <h2>Data self-heal</h2>
+      <p class="muted">No <code>self_heal_log.json</code> yet.</p>
+    </section>`;
+  }
+  const summary = log.summary || {};
+  const recent = Array.isArray(summary.recent)
+    ? summary.recent
+    : (Array.isArray(log.entries) ? log.entries.slice(-12).reverse() : []);
+  const openRows = Array.isArray(summary.open_signatures) ? summary.open_signatures : [];
+  const rate = summary.success_rate;
+  const rateText = rate == null ? "n/a" : `${Math.round(Number(rate) * 100)}%`;
+  const latency = summary.fix_latency_seconds;
+  const latencyText =
+    latency == null ? "n/a" : Number(latency) >= 3600
+      ? `${(Number(latency) / 3600).toFixed(1)}h`
+      : `${Math.round(Number(latency) / 60)}m`;
+  const activity = recent
+    .map((row) => {
+      const run = row.run_url
+        ? `<a href="${esc(row.run_url)}" target="_blank" rel="noopener">${esc(row.run_id || "run")}</a>`
+        : "—";
+      const pr = row.pr_url
+        ? `<a href="${esc(row.pr_url)}" target="_blank" rel="noopener">PR</a>`
+        : "—";
+      const action = row.playbook ? `${row.action}:${row.playbook}` : row.action || "—";
+      return `<tr>
+        <td><code>${esc(row.signature || "")}</code></td>
+        <td class="small">${esc(row.workflow_file || "")}</td>
+        <td>${run}</td>
+        <td class="small">${esc(action)}</td>
+        <td class="small">${esc(row.model || "—")}</td>
+        <td>${pr}</td>
+        <td>${row.merged ? "yes" : "—"}</td>
+        <td class="small">${esc(row.verify_result || row.status || "—")}</td>
+        <td>${row.reverted ? "yes" : "—"}</td>
+      </tr>`;
+    })
+    .join("");
+  const openHtml = openRows
+    .map(
+      (row) =>
+        `<li><code>${esc(row.signature || "")}</code> ${esc(row.workflow_file || "")} · ${esc(row.status || "")}</li>`
+    )
+    .join("");
+  return `<section class="automation-section automation-section-full self-heal-panel" id="data-self-heal">
+    <h2>Data self-heal</h2>
+    <p class="small muted" style="margin-top:0">
+      Automatic repair of data-side workflow failures. Strategy and investment gates stay as they are.
+      Activity log replaces per-fix approval.
+      ${log.updated_at ? `Updated ${esc(fmtDate(log.updated_at))}.` : ""}
+    </p>
+    <div class="self-heal-metrics">
+      <span class="badge badge-neutral">Success rate ${esc(rateText)}</span>
+      <span class="badge badge-neutral">Median fix latency ${esc(latencyText)}</span>
+      <span class="badge badge-neutral">Open signatures ${openRows.length}</span>
+      <span class="badge badge-neutral">Global daily caps ${esc(String((summary.caps || {}).dispatches_today ?? 0))}/${esc(String((summary.caps || {}).max_dispatches_per_day ?? 12))} dispatches, ${esc(String((summary.caps || {}).merges_today ?? 0))}/${esc(String((summary.caps || {}).max_merges_per_day ?? 6))} merges</span>
+    </div>
+    <h3>Open signatures</h3>
+    ${openHtml ? `<ul class="self-heal-open">${openHtml}</ul>` : '<p class="muted">None.</p>'}
+    <h3>Recent activity</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Signature</th><th>Workflow</th><th>Run</th><th>Action</th><th>Model</th><th>PR</th><th>Merge</th><th>Verify</th><th>Revert</th></tr></thead>
+        <tbody>${activity || '<tr><td colspan="9" class="muted">No activity yet.</td></tr>'}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
 function renderAutomation(data) {
   const panel = document.getElementById("panel-automation");
   if (!panel) return;
@@ -10442,6 +10516,7 @@ function renderAutomation(data) {
     <div class="automation-section-pane" data-automation-pane="ops" ${
       section === "ops" ? "" : "hidden"
     }>
+      ${renderDataSelfHealPanel(data)}
       ${renderPrFixCommonIssuesPanel(data)}
       ${renderColdStoreArchiveStatusPanel(data)}
       ${renderUiReconcileTable(data)}

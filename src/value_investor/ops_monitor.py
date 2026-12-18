@@ -6199,6 +6199,22 @@ def _guarded_check(check: Any, /, *args: Any, **kwargs: Any) -> list[OpsFinding]
         ]
 
 
+def check_data_self_heal() -> list[OpsFinding]:
+    """Loop health. Warns when a signature needs a human. Never auto-fixes itself."""
+    from value_investor.data_self_heal import health_findings
+
+    return [
+        OpsFinding(
+            severity=row["severity"],
+            category=row["category"],
+            title=row["title"],
+            summary=row["summary"],
+            auto_fixable=False,
+        )
+        for row in health_findings()
+    ]
+
+
 def collect_ops_findings(
     *,
     tasks_path: Path = COMMITTED_TASKS_PATH,
@@ -6281,6 +6297,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_lifecycle_maturity_trajectory))
     findings.extend(_guarded_check(check_ui_state_reconciliation))
     findings.extend(_guarded_check(check_gha_failure_triage))
+    findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
     findings.extend(_guarded_check(check_missing_ir_allowlist_stall))
     findings.extend(_guarded_check(check_phase_b_producer_progress))

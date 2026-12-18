@@ -294,6 +294,16 @@ remembering.
   change gate thresholds, verdict rules, memo age limits or any registration
   parameter; a rule change is a Strategy decision at the version review.
 
+### Owner decision (2026-12-18): automatic data repair
+
+On the Data side, performance outranks per-fix human oversight. Workflow
+failures and detectable warnings are fixed automatically. A dashboard activity
+log (`docs/data/self_heal_log.json`, Automation → Ops) replaces approval of
+each fix. Strategy and investment paths keep their current gates: live capital,
+sealed books and registrations, LLM live-path evidence, decision-review apply,
+and strategy rules and thresholds. The loop and its guardrails are in
+[`ops/data-self-heal.md`](ops/data-self-heal.md).
+
 ### Machinery spend (P1 / P2)
 
 P1 and P2 are the Data pillar's serve order. P1 decides **which names are

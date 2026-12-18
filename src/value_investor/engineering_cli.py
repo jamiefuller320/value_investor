@@ -36,6 +36,7 @@ from value_investor.cursor_api_key import resolve_cursor_api_key
 from value_investor.engineering_agent import (
     DEFAULT_ESTIMATED_USD,
     record_engineering_spend,
+    resolve_run_model,
     run_engineering_agent,
 )
 from value_investor.engineering_auto_merge import evaluate_auto_merge, perform_auto_merge
@@ -1722,7 +1723,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 task=task,
                 output_dir=args.output_dir,
                 api_key=args.api_key,
-                model=args.model,
+                model=resolve_run_model(task, args.model),
             )
         except RuntimeError as err:
             print(str(err), file=sys.stderr)

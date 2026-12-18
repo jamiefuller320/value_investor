@@ -22,6 +22,10 @@ on:
         description: "Run even if ad-hoc spend checkpoint is reached"
         type: boolean
         default: false
+      model:
+        description: "Cursor model. Empty uses the task stamp, else composer-2.5."
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -123,6 +127,7 @@ jobs:
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
           FORCE_RUN: ${{ github.event.inputs.force }}
           TASK_ID: ${{ steps.task.outputs.task_id }}
+          MODEL_INPUT: ${{ github.event.inputs.model }}
         run: |
           ARGS=(run --max-tasks 1 --defer-pr-open)
           if [ -n "${TASK_ID:-}" ]; then
@@ -131,6 +136,16 @@ jobs:
           if [ "$FORCE_RUN" = "true" ]; then
             ARGS+=(--force)
           fi
+          case "${MODEL_INPUT:-}" in
+            "") ;;
+            composer-2.5|grok-4.5|grok-4.6|grok-4.7)
+              ARGS+=(--model "$MODEL_INPUT")
+              ;;
+            *)
+              echo "Rejecting model outside the engineering allowlist" >&2
+              exit 1
+              ;;
+          esac
           ftse-engineering --output-dir output "${ARGS[@]}"
 
       - name: Commit ad-hoc spend to main
