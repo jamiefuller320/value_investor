@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T19:36:10+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-18T17:36:52+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -331,6 +331,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N299 | **German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)** | Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity. | Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired. |
 | N300 | **US OTC non-SEC filing source for catalogue buy tier** | Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers. | Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired. |
 | N301 | **Catalogue venues Milan and Oslo** | The catalogue explorer walks US, Xetra, LSE, then CA, Paris, Madrid, SIX, Brussels, Vienna, Amsterdam and Lisbon. Milan and Oslo are one STOCK each and are not in that walk. | When the catalogue explorer has screened the unheld CA, PA, MC, SW, BE, AT, AS, PT and BB stocks added in the home-listing venues change. |
+| N303 | **Batch engineering-queue monitor commits** | Engineering-queue recovery and monitor commits were about 62 of the 3,557 main commits on 17 Dec 2026. They already use the fast rebase retry. Batching them was set aside because the 10x cut comes from the per-name ingest and catalogue loops. | The Scheduled run lost to push race finding is still present after the ingest batches land, and engineering-queue commits are a large share of main. |
 
 ---
 

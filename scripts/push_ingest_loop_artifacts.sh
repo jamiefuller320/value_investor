@@ -7,11 +7,16 @@
 # after the job started — that clobber blocked hunter auto-merge on 2026-09-11.
 set -euo pipefail
 
+_FAST_PUSH_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/gha_fast_push.sh"
+# shellcheck source=scripts/gha_fast_push.sh
+source "$_FAST_PUSH_LIB"
+
 COMMIT_MESSAGE="${1:-chore: weekday ingest loop [skip ci]}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 # Main-moved rejections only. A hook or auth failure still uses MAX_ATTEMPTS.
 # 12 Dec 2026 runs 48904804066 and 48941404934 each lost four fetch-first
-# races (~45s per attempt) while other jobs kept landing on main.
+# races (~45s per attempt) while other jobs kept landing on main. Retry by
+# rebasing the commit that already exists; rebuild it only on a real conflict.
 RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-40}"
 
 # Only these paths may be restored from the stash and committed.
@@ -87,14 +92,6 @@ main_moved_under_push() {
   grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
 }
 
-race_pause() {
-  local base="${RACE_RETRY_SLEEP:-1}"
-  if [ "$base" = "0" ]; then
-    return 0
-  fi
-  sleep "$base.$((RANDOM % 400))"
-}
-
 finish_synced() {
   local ref="$1" reason="$2"
   echo "$reason"
@@ -156,15 +153,9 @@ collect_dirty_artifact_paths > "$DIRTY_LIST"
 # Stash the whole docs/data tree so leftover dirty files (ops_status, …)
 # cannot fail `checkout -B main origin/main`. Restore is allowlisted + dirty-only.
 git stash push -u -m "$STASH_LABEL" -- docs/data/
+register_catalogue_merge_drivers
 
-attempt=1
-race_attempt=0
-while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
-  if [ "$race_attempt" -gt 0 ]; then
-    echo "Push attempt $((race_attempt + 1))/$RACE_MAX_ATTEMPTS after main moved"
-  else
-    echo "Push attempt $attempt/$MAX_ATTEMPTS"
-  fi
+overlay_and_commit() {
   git_clean_state
   git fetch origin main
   git checkout -B main origin/main
@@ -202,8 +193,27 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
 
   git commit -m "$COMMIT_MESSAGE"
+}
+
+attempt=1
+race_attempt=0
+need_overlay=1
+report_rebase_ms=0
+while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+  if [ "$race_attempt" -gt 0 ]; then
+    echo "Push attempt $((race_attempt + 1))/$RACE_MAX_ATTEMPTS after main moved"
+  else
+    echo "Push attempt $attempt/$MAX_ATTEMPTS"
+  fi
+  if [ "$need_overlay" -eq 1 ]; then
+    overlay_and_commit
+    need_overlay=0
+  fi
   push_log="$(mktemp)"
   if git push origin HEAD:main >"$push_log" 2>&1; then
+    if [ "$report_rebase_ms" -eq 1 ]; then
+      echo "rebase-retry-ms=$(( $(_epoch_ms) - rebase_started_ms ))"
+    fi
     cat "$push_log"
     rm -f "$push_log"
     echo "Ingest artifacts pushed to main"
@@ -222,7 +232,18 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
       exit 1
     fi
     echo "Main moved — retrying so the finished ingest artifacts are not dropped"
-    race_pause
+    fast_push_sleep "$race_attempt" "${RACE_RETRY_SLEEP:-0.5}" "${RACE_RETRY_SLEEP_CAP:-8}"
+    rebase_started_ms="$(_epoch_ms)"
+    git fetch origin main
+    rebase_result="$(try_rebase_onto origin/main)"
+    if [ "$rebase_result" = "ok" ]; then
+      need_overlay=0
+      report_rebase_ms=1
+    else
+      echo "overlay fallback (${rebase_result})" >&2
+      need_overlay=1
+      report_rebase_ms=0
+    fi
     continue
   fi
 
@@ -233,6 +254,7 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
   echo "Push failed — retrying after backoff"
   sleep "${PUSH_BACKOFF_SECONDS:-$((4 * attempt))}"
+  need_overlay=1
   attempt=$((attempt + 1))
 done
 

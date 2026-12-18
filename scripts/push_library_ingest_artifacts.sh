@@ -6,13 +6,18 @@
 # allowlisted path, then restore only files this job actually changed so a
 # concurrent engineering-queue update is not clobbered.
 #
-# Catalogue screens and handoff buys also commit through this script, one name
-# at a time. On 23 Nov 2026 a finished BWA screen (run 45187088011) and a
-# finished AROW buy (run 45163550295) were rejected four times — fetch first /
-# cannot lock ref — while other catalogue commits kept landing on main. Those
-# rejections retry until this commit lands or the same artifacts are already
-# on main. Stopping early drops the finished screen or buy.
+# Catalogue screens and handoff buys also commit through this script. On
+# 23 Nov 2026 a finished BWA screen (run 45187088011) and a finished AROW buy
+# (run 45163550295) were rejected four times — fetch first / cannot lock ref.
+# The commit is made once. A main-moved rejection rebases that commit onto
+# origin/main (catalogue JSON uses the union merge drivers) and pushes again.
+# A real conflict falls back to the stash overlay. Stopping early drops the
+# finished screen or buy.
 set -euo pipefail
+
+_FAST_PUSH_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/gha_fast_push.sh"
+# shellcheck source=scripts/gha_fast_push.sh
+source "$_FAST_PUSH_LIB"
 
 COMMIT_MESSAGE="${1:-chore: euro_depth ingest loop [skip ci]}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
@@ -167,15 +172,6 @@ main_moved_under_push() {
   grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
 }
 
-race_pause() {
-  local base="${RACE_RETRY_SLEEP:-1}"
-  if [ "$base" = "0" ]; then
-    return 0
-  fi
-  # Whole seconds plus a short jitter so two retries do not push together.
-  sleep "$base.$((RANDOM % 400))"
-}
-
 finish_synced() {
   local ref="$1" reason="$2"
   echo "$reason"
@@ -220,15 +216,10 @@ collect_dirty_artifact_paths > "$DIRTY_LIST"
 # Stash the whole docs/data tree so leftover dirty files (ops_status, …)
 # cannot fail `checkout -B main origin/main`. Restore is allowlisted + dirty-only.
 git stash push -u -m "$STASH_LABEL" -- docs/data/
+register_catalogue_merge_drivers
 
-attempt=1
-race_attempt=0
-while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
-  if [ "$race_attempt" -gt 0 ]; then
-    echo "Push attempt $((race_attempt + 1))/$RACE_MAX_ATTEMPTS after main moved"
-  else
-    echo "Push attempt $attempt/$MAX_ATTEMPTS"
-  fi
+# Checkout latest main and commit the stashed job files once.
+overlay_and_commit() {
   git_clean_state
   git fetch origin main
   git checkout -B main origin/main
@@ -267,18 +258,42 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
 
   git commit -m "$COMMIT_MESSAGE"
+}
+
+finish_push() {
+  local push_log="$1"
+  cat "$push_log"
+  rm -f "$push_log"
+  echo "Library ingest artifacts pushed to main"
+  if [ -n "${ref:-}" ]; then
+    git stash drop "$ref" 2>/dev/null || true
+  fi
+  if [ "${DISPATCH_PAGES:-}" = "true" ]; then
+    bash "$(dirname "$0")/dispatch_pages.sh" || echo "pages dispatch skipped"
+  fi
+  exit 0
+}
+
+attempt=1
+race_attempt=0
+need_overlay=1
+report_rebase_ms=0
+while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+  if [ "$race_attempt" -gt 0 ]; then
+    echo "Push attempt $((race_attempt + 1))/$RACE_MAX_ATTEMPTS after main moved"
+  else
+    echo "Push attempt $attempt/$MAX_ATTEMPTS"
+  fi
+  if [ "$need_overlay" -eq 1 ]; then
+    overlay_and_commit
+    need_overlay=0
+  fi
   push_log="$(mktemp)"
   if git push origin HEAD:main >"$push_log" 2>&1; then
-    cat "$push_log"
-    rm -f "$push_log"
-    echo "Library ingest artifacts pushed to main"
-    if [ -n "${ref:-}" ]; then
-      git stash drop "$ref" 2>/dev/null || true
+    if [ "$report_rebase_ms" -eq 1 ]; then
+      echo "rebase-retry-ms=$(( $(_epoch_ms) - rebase_started_ms ))"
     fi
-    if [ "${DISPATCH_PAGES:-}" = "true" ]; then
-      bash "$(dirname "$0")/dispatch_pages.sh" || echo "pages dispatch skipped"
-    fi
-    exit 0
+    finish_push "$push_log"
   fi
   cat "$push_log" >&2
 
@@ -290,7 +305,18 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
       exit 1
     fi
     echo "Main moved — retrying so the finished screen or buy is not dropped"
-    race_pause
+    fast_push_sleep "$race_attempt" "${RACE_RETRY_SLEEP:-0.5}" "${RACE_RETRY_SLEEP_CAP:-8}"
+    rebase_started_ms="$(_epoch_ms)"
+    git fetch origin main
+    rebase_result="$(try_rebase_onto origin/main)"
+    if [ "$rebase_result" = "ok" ]; then
+      need_overlay=0
+      report_rebase_ms=1
+    else
+      echo "overlay fallback (${rebase_result})" >&2
+      need_overlay=1
+      report_rebase_ms=0
+    fi
     continue
   fi
 
@@ -301,6 +327,7 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
   echo "Push failed — retrying after backoff"
   sleep "${PUSH_BACKOFF_SECONDS:-$((4 * attempt))}"
+  need_overlay=1
   attempt=$((attempt + 1))
 done
 

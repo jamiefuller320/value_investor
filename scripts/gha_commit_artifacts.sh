@@ -52,19 +52,30 @@
 #   COMMIT_MESSAGE         commit message (required for a real commit)
 #   GHA_COMMIT_REF         default main
 #   GHA_COMMIT_REMOTE      default origin
-#   GHA_COMMIT_ATTEMPTS    default 5
-#   GHA_COMMIT_SLEEP_BASE  default 3
-#   GHA_COMMIT_SLEEP_CAP   default 15 — max seconds between push retries
+#   GHA_COMMIT_ATTEMPTS    default 15 — enough for an end-of-run Ladder or
+#                          strategy-book forward push while main is moving
+#   GHA_COMMIT_SLEEP_BASE  default 1 — exponential backoff base; 0 skips sleep
+#   GHA_COMMIT_SLEEP_CAP   default 8 — max seconds between push retries
+#
+# The first attempt overlays and commits once. A rejected push rebases that
+# commit onto origin/<ref> (catalogue JSON uses the union merge drivers).
+# JSON freshness and the owned/optional path rules are checked on the rebased
+# commit. A real rebase conflict, a dropped commit, or a freshness miss falls
+# back to this overlay path.
 #   GHA_COMMIT_LABEL       log label (default artifacts)
 #   GHA_COMMIT_RESULT_FILE optional path written with "pushed" or "noop"
 
 set -euo pipefail
 
+_FAST_PUSH_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/gha_fast_push.sh"
+# shellcheck source=scripts/gha_fast_push.sh
+source "$_FAST_PUSH_LIB"
+
 REMOTE="${GHA_COMMIT_REMOTE:-origin}"
 REF="${GHA_COMMIT_REF:-main}"
-MAX_ATTEMPTS="${GHA_COMMIT_ATTEMPTS:-5}"
-SLEEP_BASE="${GHA_COMMIT_SLEEP_BASE:-3}"
-SLEEP_CAP="${GHA_COMMIT_SLEEP_CAP:-15}"
+MAX_ATTEMPTS="${GHA_COMMIT_ATTEMPTS:-15}"
+SLEEP_BASE="${GHA_COMMIT_SLEEP_BASE:-1}"
+SLEEP_CAP="${GHA_COMMIT_SLEEP_CAP:-8}"
 LABEL="${GHA_COMMIT_LABEL:-artifacts}"
 COMMIT_MESSAGE="${COMMIT_MESSAGE:-}"
 PRESERVE_NEWER_GENERATED_AT="${GHA_COMMIT_PRESERVE_NEWER_GENERATED_AT:-1}"
@@ -617,10 +628,11 @@ PY
 
 git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
 git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
+register_catalogue_merge_drivers
 
-attempt=1
-while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
-  echo "${LABEL} commit attempt $attempt/$MAX_ATTEMPTS"
+# One overlay commit. Freshness, owned paths, and optional paths are applied
+# here. Later attempts rebase this commit instead of repeating the overlay.
+overlay_commit_once() {
   git fetch "$REMOTE" "$REF"
   git reset --hard "${REMOTE}/${REF}"
   if [ -s "$OPTIONAL_MANIFEST" ]; then
@@ -695,23 +707,170 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
 
   git commit -m "$COMMIT_MESSAGE"
+}
+
+# 0 when the rebased commit still obeys JSON freshness and the optional-path
+# rule. 1 when the caller should throw it away and overlay again.
+rebase_obeys_owned_rules() {
+  python3 - \
+    "$OWNED_MANIFEST" \
+    "$OPTIONAL_MANIFEST" \
+    "$START_SHA" \
+    "$PRESERVE_NEWER_GENERATED_AT" \
+    "$LABEL" <<'PY'
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+owned_manifest, optional_manifest, start_sha, preserve, label = sys.argv[1:6]
+
+
+def blob(rev: str, path: str) -> str:
+    proc = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{rev}:{path}"],
+        capture_output=True,
+        text=True,
+    )
+    return (proc.stdout or "").strip()
+
+
+def load(rev: str, path: str):
+    proc = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True)
+    if proc.returncode != 0:
+        return None
+    try:
+        return json.loads(proc.stdout.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+
+def parse_iso(value: str):
+    try:
+        return datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def remote_newer(local_iso: str, remote_iso: str) -> bool:
+    if not local_iso or not remote_iso:
+        return False
+    local = parse_iso(local_iso)
+    remote = parse_iso(remote_iso)
+    if local is None or remote is None:
+        return False
+    return remote > local
+
+
+def top_string(data, key: str) -> str:
+    if isinstance(data, dict):
+        value = data.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
+
+
+changed = subprocess.run(
+    ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+    capture_output=True,
+    text=True,
+    check=True,
+).stdout.splitlines()
+changed_set = {path for path in changed if path}
+
+if preserve != "0":
+    owned = [
+        line.strip()
+        for line in Path(owned_manifest).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    for path in owned:
+        if path not in changed_set or not path.endswith(".json"):
+            continue
+        local_doc = load("HEAD", path)
+        remote_doc = load("HEAD^", path)
+        if remote_doc is None:
+            continue
+        if path == "docs/data/latest.json":
+            local_run = top_string(local_doc, "run_at")
+            remote_run = top_string(remote_doc, "run_at")
+            if local_run and remote_run:
+                if remote_newer(remote_run, local_run):
+                    continue
+                if remote_newer(local_run, remote_run):
+                    print(
+                        f"Preserving newer HEAD^ {path} "
+                        f"(run_at ahead of {label} commit)",
+                        file=sys.stderr,
+                    )
+                    raise SystemExit(1)
+        local_iso = top_string(local_doc, "generated_at")
+        remote_iso = top_string(remote_doc, "generated_at")
+        if local_iso and remote_newer(local_iso, remote_iso):
+            print(
+                f"Preserving newer HEAD^ {path} "
+                f"(generated_at ahead of {label} commit)",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
+
+optional = [
+    line.strip()
+    for line in Path(optional_manifest).read_text(encoding="utf-8").splitlines()
+    if line.strip()
+]
+for path in optional:
+    if path not in changed_set:
+        continue
+    if blob(start_sha, path) != blob("HEAD^", path):
+        print(
+            f"Skipping {path} — origin changed it since checkout {start_sha[:12]}",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+raise SystemExit(0)
+PY
+}
+
+attempt=1
+commit_ready=0
+while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+  echo "${LABEL} commit attempt $attempt/$MAX_ATTEMPTS"
+  fast_ok=0
+  if [ "$commit_ready" -eq 0 ]; then
+    overlay_commit_once
+    commit_ready=1
+  else
+    start_ms="$(_epoch_ms)"
+    git fetch "$REMOTE" "$REF"
+    rebase_result="$(try_rebase_onto "${REMOTE}/${REF}")"
+    if [ "$rebase_result" = "ok" ] && rebase_obeys_owned_rules; then
+      fast_ok=1
+    else
+      echo "${LABEL} overlay fallback (${rebase_result})" >&2
+      if [ "$rebase_result" = "ok" ]; then
+        git reset --hard "${REMOTE}/${REF}"
+      fi
+      overlay_commit_once
+    fi
+  fi
+
   if git push "$REMOTE" "HEAD:${REF}"; then
+    if [ "$fast_ok" -eq 1 ]; then
+      echo "${LABEL} rebase-retry-ms=$(( $(_epoch_ms) - start_ms ))"
+    fi
     echo "${LABEL} artifacts committed on attempt $attempt"
     emit_result pushed
     exit 0
   fi
 
   echo "${LABEL} push rejected (attempt $attempt/$MAX_ATTEMPTS); retrying" >&2
-  git reset --hard "${REMOTE}/${REF}"
   if [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
     break
   fi
-  delay=$((SLEEP_BASE * attempt))
-  if [ "$delay" -gt "$SLEEP_CAP" ]; then
-    delay="$SLEEP_CAP"
-  fi
-  echo "Retrying in ${delay}s…" >&2
-  sleep "$delay"
+  echo "Retrying…" >&2
+  fast_push_sleep "$attempt" "$SLEEP_BASE" "$SLEEP_CAP"
   attempt=$((attempt + 1))
 done
 

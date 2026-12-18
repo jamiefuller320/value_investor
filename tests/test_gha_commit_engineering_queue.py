@@ -46,7 +46,11 @@ def _seed_repo(tmp_path: Path) -> tuple[Path, Path]:
     _write_json(work / "docs" / "data" / "latest.json", {})
     scripts_dir = work / "scripts"
     scripts_dir.mkdir()
-    for name in ("gha_commit_engineering_queue.sh", "gha_commit_artifacts.sh"):
+    for name in (
+        "gha_commit_engineering_queue.sh",
+        "gha_commit_artifacts.sh",
+        "gha_fast_push.sh",
+    ):
         script = scripts_dir / name
         script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
         script.chmod(script.stat().st_mode | stat.S_IEXEC)

@@ -215,9 +215,16 @@ jobs:
           fi
           FIX_KIND=$(python3 -c "import json; print(json.load(open('/tmp/hunter_fix_result.json')).get('fix_kind') or 'gate')")
           git commit -m "chore(hunter-fix): address hunter-merge-gate ${FIX_KIND}"
-          git push origin "HEAD:$BRANCH"
-          git diff --name-only origin/main...HEAD > /tmp/changed_files.txt
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          # The PR branch can move while hunter-fix runs. Rebase onto its tip.
+          # A conflict skips the push instead of failing the job on non-fast-forward.
+          push_result="$(bash scripts/push_branch_rebase.sh "$BRANCH")"
+          if [ "$push_result" = "pushed" ]; then
+            git diff --name-only origin/main...HEAD > /tmp/changed_files.txt
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "push_skipped=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Verify hunter merge gate after fix
         id: verify
@@ -225,6 +232,7 @@ jobs:
           steps.branch.outputs.branch != ''
           && steps.gate.outputs.skip != 'true'
           && steps.eligible.outputs.eligible == 'true'
+          && steps.commit.outputs.push_skipped != 'true'
         run: |
           set -euo pipefail
           if ftse-engineering hunter-merge-gate \

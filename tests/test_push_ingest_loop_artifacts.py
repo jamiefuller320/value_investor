@@ -40,9 +40,10 @@ def test_push_ingest_artifacts_does_not_commit_stale_ops_status(tmp_path: Path):
     (data / "ops_status.json").write_text('{"run_at":"old","overall":"ok"}\n', encoding="utf-8")
     (data / "ingest_health_log.json").write_text('{"entries":[]}\n', encoding="utf-8")
     (work / "scripts").mkdir()
-    script_src = Path("scripts/push_ingest_loop_artifacts.sh").read_text(encoding="utf-8")
-    (work / "scripts" / "push_ingest_loop_artifacts.sh").write_text(script_src, encoding="utf-8")
-    os.chmod(work / "scripts" / "push_ingest_loop_artifacts.sh", 0o755)
+    for name in ("push_ingest_loop_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
 
     _git(work, "add", "docs/data/ops_status.json", "docs/data/ingest_health_log.json", "scripts")
     _git(work, "commit", "-m", "seed")
@@ -118,9 +119,10 @@ def test_push_preserves_untouched_engineering_tasks(tmp_path: Path):
     )
     (data / "ingest_health_log.json").write_text('{"entries":[]}\n', encoding="utf-8")
     (work / "scripts").mkdir()
-    script_src = Path("scripts/push_ingest_loop_artifacts.sh").read_text(encoding="utf-8")
-    (work / "scripts" / "push_ingest_loop_artifacts.sh").write_text(script_src, encoding="utf-8")
-    os.chmod(work / "scripts" / "push_ingest_loop_artifacts.sh", 0o755)
+    for name in ("push_ingest_loop_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
 
     _git(
         work,
@@ -195,9 +197,10 @@ def test_push_retries_when_main_moves_during_the_push(tmp_path: Path):
     (data / "ops_status.json").write_text('{"run_at":"old"}\n', encoding="utf-8")
     (data / "ingest_health_log.json").write_text('{"entries":[]}\n', encoding="utf-8")
     (work / "scripts").mkdir()
-    script_src = Path("scripts/push_ingest_loop_artifacts.sh").read_text(encoding="utf-8")
-    (work / "scripts" / "push_ingest_loop_artifacts.sh").write_text(script_src, encoding="utf-8")
-    os.chmod(work / "scripts" / "push_ingest_loop_artifacts.sh", 0o755)
+    for name in ("push_ingest_loop_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
     _git(work, "add", "docs/data", "scripts")
     _git(work, "commit", "-m", "seed")
     _git(work, "branch", "-M", "main")
@@ -293,6 +296,13 @@ def test_push_retries_when_main_moves_during_the_push(tmp_path: Path):
         """
     )
     assert "Main moved — retrying" in result.stdout
+    assert "overlay fallback" not in result.stderr
+    windows = [
+        int(line.split("=", 1)[1])
+        for line in result.stdout.splitlines()
+        if line.startswith("rebase-retry-ms=")
+    ]
+    assert windows and max(windows) < 5000, result.stdout + "\n" + result.stderr
     assert int((tmp_path / "push_count").read_text(encoding="utf-8")) == 4
 
     _git(work, "fetch", "origin")
