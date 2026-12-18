@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 11 · Updated 2026-12-16T22:04:45.962626+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-18T01:30:08.996406+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: FY26 filing-aligned cash is unchanged; new Kalkine interim-guidance and Eventide headlines are uncorroborated, and cyclicality plus screen FCF-yield/valuation fails mean research only partly supports Hold.
+Rationale: Empty news since 16 Dec; filing-aligned FY26 OCF/FCF unchanged and quarterly cashflow still empty, so cyclicality and screen valuation/FCF-yield fails mean research only partly supports Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -63,3 +63,8 @@ Screen signal remains Hold; prior snapshot still shows raw Buy with Hold overlay
 Since the 14 Dec refresh, the news batch adds two Kalkine headlines on lifted interim earnings guidance and Eventide-related communications guidance; no new filing text in that window.  
 Yahoo annuals re-fetched 16 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-yield concerns are unchanged.
+
+### 2026-12-18T01:30:08.996406+00:00
+No new articles in the 18 Dec UTC news batch since the 16 Dec refresh.  
+Yahoo annuals re-fetched 18 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; filing-aligned cash and prior valuation/FCF-yield concerns are unchanged.

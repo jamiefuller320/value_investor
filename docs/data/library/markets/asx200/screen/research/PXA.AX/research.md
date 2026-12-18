@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 34 · Updated 2026-12-16T22:41:30.186225+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-18T02:01:42.358564+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.55
-Rationale: 15 Dec Kalkine coverage restates pending IPART fee-review uncertainty only; no fresh filings, so FY27 cuts, volume and regulatory risks still weaken the buy screen versus on-file deleveraging.
+Rationale: 17 Dec Kalkine UK-expansion piece adds no new numbers; pending IPART review, FY27 cuts and soft volumes still weaken the buy screen with on-file TTM FCF unverified.
 RiskTags: regulatory, cyclical, competitive, accounting, leverage
 
 ## Weekly updates
@@ -168,5 +168,10 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 
 ### 2026-12-16T22:41:30.186225+00:00
 16 Dec batch: one thin Kalkine piece on what the final IPART fee review could mean; no new ASX filing bodies.  
+Prior themes—FY27 guidance cuts, softer transfers, pending IPART ELNO review, UK spend—unchanged on the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-18T02:01:42.358564+00:00
+18 Dec batch: one thin Kalkine piece on UK expansion; no new ASX filing bodies.  
 Prior themes—FY27 guidance cuts, softer transfers, pending IPART ELNO review, UK spend—unchanged on the on-file corpus.  
 Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.

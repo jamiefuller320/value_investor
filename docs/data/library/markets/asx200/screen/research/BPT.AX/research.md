@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 51 · Updated 2026-12-16T23:03:34.487771+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:21:57.471260+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -255,3 +255,8 @@ Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain th
 The 16 Dec batch adds two Kalkine pieces on the $75m Taroom acquisition and post–Waitsia full-rate operations; no new ASX disclosures in supplied sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 Buy screen persists; binding Santos Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures—no material change versus the prior verdict.
+
+### 2026-12-18T02:21:57.471260+00:00
+The 18 Dec batch adds Kalkine FY26/Taroom farmout commentary and a Simply Wall St valuation piece; no new ASX disclosures in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.

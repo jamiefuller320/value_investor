@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 52 · Updated 2026-12-16T22:21:09.481375+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:44:21.229064+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Export-control headlines and sceptical quantum commentary add noise but do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
+Rationale: Layoff press and repeated quantum/AWS commentary add noise but do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -257,4 +257,9 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-16T22:21:09.481375+00:00
 Since the 14 Dec run, headlines cite a reported ~2.9% decline as US quantum export controls take effect, alongside sceptical Seeking Alpha pieces on quantum monetisation and repeated ~$30bn Quantum Day framing.  
 Coverage also restates IBM–AWS AI-agent partnership themes and contrasts nearer-term order growth in another segment versus the long quantum revenue horizon; Traders Union flags a golden-cross path toward ~$280.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-18T01:44:21.229064+00:00
+Since the 16 Dec run, press reports ~230 Costa Rica job cuts and broader global layoffs as part of workforce restructuring, without matching issuer filings in the library.
+Headlines mostly repeat Quantum Day targets, IBM–Cloudflare post-quantum cryptography work, and IBM–AWS transformation themes, alongside a modest reported session gain that lagged the broader market.
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

@@ -1,6 +1,6 @@
 # Perenti Limited (PRN.AX) — Research memo
 
-_Version 50 · Updated 2026-12-16T23:13:51.829897+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-18T02:34:02.652560+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.60
-Rationale: Syndicated West African backlog and buyback/cash-flow commentary mildly support the buy screen, but zero passed models and suppressed Yahoo quarterly cashflow still cap conviction.
+Rationale: Syndicated valuation and Senegal backlog pieces mildly support the buy screen, but zero passed models and suppressed Yahoo quarterly cashflow still cap conviction.
 RiskTags: cyclical, customer_concentration, leverage, accounting, competitive, key_person, other
 
 ## Weekly updates
@@ -248,5 +248,10 @@ No new ASX filing bodies with accounts in this pack.
 
 ### 2026-12-16T23:13:51.829897+00:00
 Three syndicated Kalkine pieces (15–16 Dec) revisit Senegal/West Africa contracts, cash-flow targets and the buyback; no verified terms or figures in this pack.  
+Buy screen unchanged with zero passed models; Yahoo quarterly cashflow is still suppressed so screen TTM FCF remains unverified.  
+No new ASX filing bodies with accounts in this pack.
+
+### 2026-12-18T02:34:02.652560+00:00
+Syndicated Yahoo (18 Dec) and two Kalkine pieces (17 Dec) revisit valuation, Senegal work and sector momentum; no verified contract terms or figures.  
 Buy screen unchanged with zero passed models; Yahoo quarterly cashflow is still suppressed so screen TTM FCF remains unverified.  
 No new ASX filing bodies with accounts in this pack.

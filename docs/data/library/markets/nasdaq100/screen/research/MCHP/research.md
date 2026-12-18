@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 33 · Updated 2026-12-16T22:53:13.372328+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-18T02:13:35.390081+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.58
-Rationale: Third-party valuation chatter does not offset on-file FY2026 FCF still trailing common dividends and thin cash versus net debt, so research stays neutral versus the screen buy.
+Rationale: Share-move and analyst-target headlines do not offset on-file FY2026 FCF still below common dividends and thin cash versus net debt, so research stays neutral versus the screen buy.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
 
 ## Weekly updates
@@ -163,3 +163,8 @@ No material change to the filing-backed balance-sheet or dividend-coverage pictu
 Since the 14 Dec refresh the batch is mostly options listings plus third-party undervaluation and share-move commentary; no new company filings.  
 Refreshed annual and quarterly files (16 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change.
+
+### 2026-12-18T02:13:35.390081+00:00
+Since the 16 Dec refresh, headlines add a Wells Fargo price-target cut to $60, large single-day share moves with broad tech, and third-party valuation scores; no new company filings.  
+Refreshed annual and quarterly files (18 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change to the filing-backed balance-sheet or dividend-coverage picture.

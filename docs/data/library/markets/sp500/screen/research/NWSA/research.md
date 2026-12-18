@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 41 · Updated 2026-12-16T22:34:18.151227+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-18T01:57:05.731496+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Routine 15–16 Dec repurchase 8-Ks and Quantisnow/Yahoo press add no operating detail; research neutral on buy, with Q1 beat, negative Sep FCF and zero families passing still tempering conviction.
+Rationale: Routine 17 Dec repurchase 8-K and press on Realtor.com/AI add no filing-backed operating detail; research neutral on buy, with Q1 beat, negative Sep FCF and zero families passing still tempering conviction.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -204,4 +204,9 @@ Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and 
 ### 2026-12-16T22:34:18.151227+00:00
 Filings index adds routine 15 Dec and 16 Dec Item 8.01 ASX repurchase 8-Ks under the $1bn programme; bodies match prior buyback disclosures only.  
 Press cites Quantisnow on the 16 Dec 8-K and generic Yahoo forecast/quote pages—no filing-backed operating detail.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-18T01:57:05.731496+00:00
+Filings index adds a routine 17 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme; the body matches prior buyback disclosures only.  
+Press cites Quantisnow on the 17 Dec 8-K and a Yahoo piece on Realtor.com margins and AI content monetisation—no filing-backed operating detail; a Barron’s obituary headline is unrelated to NWSA.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.

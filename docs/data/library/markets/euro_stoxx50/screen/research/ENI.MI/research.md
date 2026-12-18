@@ -1,6 +1,6 @@
 # Eni S.p.A. (ENI.MI) — Research memo
 
-_Version 9 · Updated 2026-11-26T04:10:59.458832+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-18T02:26:50.140899+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: LNG and gas project momentum plus on-file cash generation support the strong_buy screen, but Venezuela JV capex and commodity or sanction risk keep the research overlay cautious.
+Confidence: 0.68
+Rationale: New gas offtake, LNG project steps, EU CCS backing and buybacks support strong_buy; Venezuela activity and commodity or sanction risk keep the overlay at accumulate.
 RiskTags: cyclical, regulatory, leverage, litigation, other
 
 ## Weekly updates
@@ -53,3 +53,8 @@ Venezuela/Argentina LNG, Indonesia Geliga, buybacks and broker themes in file ar
 No indexed news in the `news_batch_20261126_041032` pull since the 04:10 UTC refresh.  
 Venezuela/Argentina LNG, Indonesia Geliga, buybacks and broker themes in file are unchanged.  
 **Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged; accumulate overlay stands.
+
+### 2026-12-18T02:26:50.140899+00:00
+Equinor ten-year France gas deal (~18TWh from 2027), Japan emergency LNG framework with JOGMEC, and McDermott early scope on Argentina LNG NGL advance gas themes.  
+~€124m treasury buybacks (8–11 Dec), EU Innovation Fund backing for Ravenna CCS Phase 2, and Venezuela Junin-5 drilling restart feature in the batch.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged.

@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 10 · Updated 2026-12-16T22:39:53.324742+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T02:00:12.511493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: 16 Dec news adds Grizzly short-attack press and valuation commentary only; December downgrade and evergreen themes still weaken sentiment while re-fetched filings and H1 metrics are unchanged and partly support the screen buy, with TTM F...
+Rationale: 18 Dec news is only a generic private-markets roundup; December downgrade, evergreen and short-attack themes are unchanged, filings and H1 metrics unchanged—research partly supports the buy while TTM FCF stays unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -58,3 +58,8 @@ Filings were re-fetched 14 Dec but metrics are unchanged; quarterly cash-flow is
 The 16 Dec batch adds German press on a Grizzly short attack and a ~5% move, plus valuation commentary on multi-year share weakness—no new company disclosures.  
 December sell-side downgrade, evergreen outflow and ~$2bn infrastructure secondaries themes are unchanged since 14 Dec.  
 Filings were re-fetched 16 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-18T02:00:12.511493+00:00
+The 18 Dec batch adds one Yahoo investment roundup naming Partners Group among recent private-market announcements—no new company disclosures.  
+December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged since 16 Dec.  
+Filings were re-fetched 18 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 24 · Updated 2026-12-16T22:25:58.850480+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-18T01:49:26.257854+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: 16 Dec trading headlines are not filing-backed; no new SEC filings and ~$2.4bn Yahoo TTM FCF unchanged modestly confirm the strong-buy screen with prior risks intact.
+Rationale: 17–18 Dec analyst target cuts and cited downgrade headlines are not filing-backed; ~$2.4bn Yahoo TTM FCF unchanged modestly confirms the strong-buy screen with prior risks intact.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -120,3 +120,8 @@ No material change.
 16 Dec batch: Quiver Quantitative and Ticker News cite a same-day share decline; drivers are not confirmed in supplied filings.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change to filing-backed hold, capex or leverage since the 14 Dec refresh.
+
+### 2026-12-18T01:49:26.257854+00:00
+18 Dec batch: Yahoo and GuruFocus cite share volatility, Barclays/Citi target cuts to $45, and unconfirmed Macau/Beijing regulatory themes; not in supplied filings.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to filing-backed hold, capex or leverage since the 16 Dec refresh.

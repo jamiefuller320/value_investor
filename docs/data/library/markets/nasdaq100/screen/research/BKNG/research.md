@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 52 · Updated 2026-12-16T21:59:17.693771+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:25:15.314894+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: Filings unchanged; news rehashes Burry, sell-side Buy calls and cyclical scenarios without new disclosures. Research still confirms FCF and screen cheapness; prior risk mix unchanged.
+Rationale: Filings unchanged; flow is mostly options stubs plus repeat undervaluation and AI-disruption commentary without new disclosures. Research still confirms filing-backed FCF and the buy screen.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -259,4 +259,9 @@ Filing-backed fundamentals and the buy screen are unchanged.
 ### 2026-12-16T21:59:17.693771+00:00
 Since the 14 Dec verdict, readable items include repeat Burry cheapness headlines, BofA Buy reiteration, a travel-demand stall scenario citing the known Dec-quarter nights guide, Evercore turnaround commentary, and a CHRO share-sale headline; most of the batch is options stubs.  
 EDGAR re-fetch at 21:59 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-18T01:25:15.314894+00:00
+Since the 16 Dec verdict, readable items are ChartMill/Yahoo undervaluation pieces (~11.7× forward earnings, bargain narrative), a Zacks attention stub, and mostly options-chart headlines; AI and geopolitical themes recur in summaries.  
+EDGAR re-fetch at 01:24 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.

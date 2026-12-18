@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 52 · Updated 2026-12-16T22:31:43.931742+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:54:29.167271+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: 16 Dec £5m buyback extension and steady purchases support the cash case; 27 Nov crop underpins strong_buy; cyclical, regulatory, pension and liquidity risks keep accumulate overlay.
+Rationale: 27 Nov crop and 16 Dec £5m buyback extension confirm the strong_buy cash case; 17 Dec Yahoo mill-economics piece is third-party only; cyclical, regulatory, pension and liquidity keep accumulate overlay.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -260,3 +260,8 @@ Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$14
 Filings add 15 Dec buyback (VWAP ~1,855.85p), 16 Dec £5m programme extension to 15 Mar 2027, and routine deferred-bonus PDMR options; substantive set still ends at 27 Nov crop update.  
 News batch since 14 Dec is empty; no new articles in the supplied sources.  
 Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged); accumulate overlay unchanged.
+
+### 2026-12-18T01:54:29.167271+00:00
+News adds one third-party Yahoo article (17 Dec) on mill economics and higher internal fresh-fruit supply; no new company operating figures in the batch.  
+Filings re-pull (~18 Dec) shows no RNS after the 16 Dec £5m buyback extension; last substantive disclosure remains the 27 Nov crop update.  
+Screen **strong_buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged).

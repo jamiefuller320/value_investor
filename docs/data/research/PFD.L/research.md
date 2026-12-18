@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 56 · Updated 2026-12-16T22:36:41.599176+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-18T01:59:16.968057+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: H1 and the Openway agreement still modestly confirm buy; 15–16 Dec PDMR and Sharesave RNS are routine only; unconfirmed Openway completion and FCF, ROE and liquidity gaps keep the overlay measured.
+Rationale: H1 and the Openway deal still modestly confirm buy; 17 Dec syndicated pieces only; unconfirmed completion and FCF, ROE and liquidity gaps keep the overlay measured.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -281,4 +281,9 @@ Buy screen persists (third week, stable); no material change to the accumulate o
 ### 2026-12-16T22:36:41.599176+00:00
 Indexed filings since 14 Dec are routine only: 15 Dec Sharesave grants and CEO/CFO LTIP exercises, plus 16 Dec General Counsel LTIP sale; no separate Openway completion RNS.  
 The 16 Dec news batch is syndicated Openway commentary and PDMR headlines plus unrelated “PFD” preferred-ticker noise—no new filing-backed operating facts.  
+Buy screen persists (third week, stable); no material change to the accumulate overlay.
+
+### 2026-12-18T01:59:16.968057+00:00
+No new RNS or indexed filings since the 16 Dec refresh; the latest material disclosure remains the 7 Dec Openway agreement, with separate completion not confirmed in indexed filings.  
+The 18 Dec news batch is syndicated Kalkine Openway and interim-outlook commentary only—no new filing-backed operating facts.  
 Buy screen persists (third week, stable); no material change to the accumulate overlay.

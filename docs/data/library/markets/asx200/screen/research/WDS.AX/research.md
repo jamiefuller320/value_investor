@@ -1,6 +1,6 @@
 # Woodside Energy Group Ltd (WDS.AX) — Research memo
 
-_Version 13 · Updated 2026-12-16T23:21:46.651715+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-18T02:40:52.065093+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.68
-Rationale: Unchanged FY25 cash metrics (dividends above APM FCF, statutory FCF negative); 16 Dec news is COO appointment and oil/market commentary only and does not offset cyclical and leverage risks that weaken the buy.
+Rationale: Research weakens the buy: unchanged FY25 cash metrics (dividends above APM FCF, statutory FCF negative); 17 Dec Citiwarrants item only and does not offset cyclical, leverage and regulatory risks.
 RiskTags: cyclical, leverage, key_person, regulatory
 
 ## Weekly updates
@@ -71,5 +71,10 @@ Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary c
 
 ### 2026-12-16T23:21:46.651715+00:00
 Six headlines since the 14 Dec refresh (Frank Cassulo appointed COO International from Jan 2027; Kalkine on Brent/oil and energy-sector weakness; Citiwarrants listing)—commentary only; no new ASX filings in this batch.  
+FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.  
+Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.
+
+### 2026-12-18T02:40:52.065093+00:00
+One Citiwarrants listing headline (17 Dec) since the 16 Dec refresh—commentary only; no new ASX filings in this batch.  
 FY25 cash metrics unchanged: screen OCF ~$7.2bn, filing APM free cash flow $1.9bn, dividends ~$2.1bn, Yahoo statutory FCF −$0.78bn.  
 Yahoo quarterly cash flow remains empty; filing APM bridges remain the primary cash check.

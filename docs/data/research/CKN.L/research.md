@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 10 · Updated 2026-12-16T23:04:13.456607+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T02:22:45.937385+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -58,3 +58,8 @@ Quantitative screen stays buy (persistent, neutral timing; filing–screen FCF d
 No material change: no RNS or filings since the 9 Dec refresh; the last trading disclosure is still the 8 Dec FY26 underlying PBT floor (≥£152.5m).  
 The news batch is Kalkine commentary on the December guidance raise only—no new primary disclosures.  
 Quantitative screen remains buy (six models, stable eleven weeks, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-18T02:22:45.937385+00:00
+No material change: the 18 Dec news batch is empty and adds no RNS or filings since the 16 Dec refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m).  
+Quantitative screen stays buy (six models, stable eleven weeks, neutral timing; filing–screen FCF divergence unchanged).

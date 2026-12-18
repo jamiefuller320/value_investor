@@ -1,6 +1,6 @@
 # Premier Miton Group plc (PMI.L) — Research memo
 
-_Version 16 · Updated 2026-12-16T23:13:22.469724+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-18T02:33:34.038601+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -88,3 +88,8 @@ FY26 September year-end results are still scheduled for 3 December 2026 per that
 16 Dec news batch adds only UK macro PMI articles; nothing company-specific on Premier Miton.  
 3 Dec RNS: FY26 Sep results — £8.1bn AuM, £2.6bn FY net outflows, £2.4m statutory loss, adjusted PBT £5.4m, total dividend 3.0p; £26.0m cash and no external debt per filing.  
 8 and 14 Dec RNS are routine LTIP equity issues and PDMR dealings only.
+
+### 2026-12-18T02:33:34.038601+00:00
+18 Dec news batch adds one UK flash PMI macro article only; nothing company-specific on Premier Miton.  
+No material RNS or new accounts since the 16 Dec refresh; 3 Dec FY26 Sep annual remains the latest results set.  
+No material change to the research picture versus the prior verdict.

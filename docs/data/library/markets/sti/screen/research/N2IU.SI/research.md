@@ -1,6 +1,6 @@
 # Mapletree Pan Asia Commercial Trust (N2IU.SI) — Research memo
 
-_Version 18 · Updated 2026-12-16T23:11:47.047871+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-18T02:31:58.963200+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.58
-Rationale: Filed 1H FY25/26 DPU −1.2% and ~37.6% leverage are unchanged; the 16 Dec news batch is empty, so research still weakens—not supports—the hold case.
+Rationale: Filed 1H FY25/26 DPU −1.2% and ~37.6% leverage are unchanged; the 18 Dec news batch is empty, so research still weakens—not supports—the hold case.
 RiskTags: cyclical, leverage
 
 ## Weekly updates
@@ -89,4 +89,9 @@ Filed 1H FY25/26 still shows DPU −1.2% and ~37.6% aggregate leverage—no mate
 ### 2026-12-16T23:11:47.047871+00:00
 News batch since 14 Dec 22:57 UTC is empty; no new issuer articles.  
 Filing index unchanged at nine bodies; vendor financials re-fetched 16 Dec 23:11 UTC.  
+Filed 1H FY25/26 still shows DPU −1.2% and ~37.6% aggregate leverage—no material change for the hold case.
+
+### 2026-12-18T02:31:58.963200+00:00
+News batch since 16 Dec 23:11 UTC is empty; no new issuer articles in the 18 Dec batch.  
+Filing index unchanged at nine bodies; vendor financials re-fetched 18 Dec 02:31 UTC.  
 Filed 1H FY25/26 still shows DPU −1.2% and ~37.6% aggregate leverage—no material change for the hold case.

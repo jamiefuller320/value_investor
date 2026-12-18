@@ -1,6 +1,6 @@
 # Boliden AB (publ) (BOL.ST) — Research memo
 
-_Version 7 · Updated 2026-12-16T23:03:11.146584+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-18T02:21:25.744835+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Third-party 2027 volume-guidance commentary modestly supports the screen buy after price falls, but filings stop at Q3 and capex-heavy TTM FCF plus leverage still partly offset valuation.
+Rationale: Third-party 2027 volume guidance modestly supports the screen buy after recent weakness, but filings stop at Q3 and capex-heavy TTM FCF plus leverage still partly offset valuation.
 RiskTags: cyclical, leverage, pension, regulatory, other
 
 ## Weekly updates
@@ -43,3 +43,8 @@ No new regulatory releases after Q3 2026; core leverage and cyclical risks uncha
 One Yahoo piece (16 Dec) cites fresh 2027 operating guidance (Aitik volumes, Tara/Zinkgruvan) and recent share-price weakness; not an indexed company release.  
 Filings pack still ends at Q3 2026 interim; Yahoo TTM FCF ~SEK 3.75bn and Nexa/leverage themes unchanged.  
 No material change to filed risk picture.
+
+### 2026-12-18T02:21:25.744835+00:00
+No new articles in the 18 Dec news batch since the 16 Dec refresh; filings and Yahoo financials were re-fetched without adding releases after Q3 2026 interim.  
+Q3 interim, Nexa-linked leverage and TTM FCF ~SEK 3.75bn amid heavy capex remain as before.  
+No material change.

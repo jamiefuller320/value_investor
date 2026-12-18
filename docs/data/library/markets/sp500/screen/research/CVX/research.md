@@ -1,6 +1,6 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 5 · Updated 2026-12-16T23:05:34.519043+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-18T02:25:13.047961+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.69
-Rationale: Iraq term sheets and Texas data-centre power approval add optionality, but unchanged filings and undisclosed terms plus oil-cycle volatility leave research neutral on the screen hold.
+Confidence: 0.70
+Rationale: Texas Kilby air permits and a cited Microsoft power contract add optionality, but unchanged SEC filings, undisclosed Iraq terms and cyclical oil keep research neutral on the screen hold.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -33,3 +33,8 @@ Coverage recaps the 11 Dec ~5.5% sell-off, Guyana free-cash-flow commentary, and
 No new SEC filings since the 14 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
 Press reports Iraq term sheets for West Qurna 2 and Nasiriyah (terms undisclosed) and Texas approval for a 2.7 GW Permian plant linked to a Microsoft data centre.  
 Macro pieces note restored Gulf output and continued crude volatility without new Chevron disclosures.
+
+### 2026-12-18T02:25:13.047961+00:00
+No new SEC filings since the 16 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Coverage elaborates Texas environmental clearance for Project Kilby (2.7 GW, Joulent partner, 20-year Microsoft supply, first power cited around 2028) with open questions on cost, timing and politics.  
+17 Dec press ties Gulf tanker strikes to Brent near $88 and a ~2% CVX rebound; CEO Wirth is scheduled for Goldman Sachs on 7 Jan.

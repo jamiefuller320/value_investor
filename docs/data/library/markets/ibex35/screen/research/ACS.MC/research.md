@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2026-12-18T00:24:59.950316+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-18T01:06:57.278550+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.58
-Rationale: ESEF 2024–25 notes and Yahoo FY2025 cash flow (used where filing headlines are absent) support dividend/GARP passes, but ~€1.3bn screen FCF vs ~€2.3bn vendor FY2025, negative Yahoo TTM FCF, pension gaps, leverage and large unusual items...
+Rationale: ESEF 2024–25 and Yahoo cash flows support dividend/GARP screens, but filing vs vendor FCF gap, negative Yahoo TTM FCF, pension shortfalls and leverage temper conviction versus the buy signal.
 RiskTags: cyclical, leverage, pension, accounting, governance
+
+## Weekly updates
+
+### 2026-12-18T01:06:57.278550+00:00
+No material change since the 18 Dec structured verdict refresh.  
+News batch since 00:24 UTC returned zero articles; filings index unchanged (ESEF 2024–25 annual bodies on file).  
+Buy screen metrics and the filing vs vendor FCF / negative Yahoo TTM FCF tension are unchanged.

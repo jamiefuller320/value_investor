@@ -1,6 +1,6 @@
 # Teck Resources Limited (TECK-B.TO) — Research memo
 
-_Version 10 · Updated 2026-12-16T23:19:46.973126+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T02:37:24.491650+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: Unchanged Q3 TTM cash still supports the screen, but the continuing HVC strike, merger approval gaps and copper–USD volatility modestly weaken the strong-buy case.
+Rationale: Q3 TTM cash still supports the screen; firmer copper lifted shares, but the HVC strike, merger approval gaps and macro volatility still modestly weaken the strong-buy case.
 RiskTags: cyclical, leverage, regulatory, governance, pension, other
 
 ## Weekly updates
@@ -58,3 +58,8 @@ No material change.
 The 16 Dec news batch links TSX weakness to softer copper and a firmer US dollar; the 15 Dec item is a Yahoo quote page only.  
 HVC strike, Anglo merger-approval and Q3 TTM cash themes in the pack are unchanged.  
 No material change.
+
+### 2026-12-18T02:37:24.491650+00:00
+The 18 Dec batch cites Teck outperforming the TSX as copper firmed on 17 Dec (Kalkine); no strike, merger or filing updates.  
+Q3 Yahoo TTM free cash flow and strong-buy screen inputs in the pack are unchanged.  
+HVC strike and Anglo merger-approval risks in the pack are unchanged.

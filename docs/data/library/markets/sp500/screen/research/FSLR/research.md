@@ -1,6 +1,6 @@
 # First Solar, Inc. (FSLR) — Research memo
 
-_Version 11 · Updated 2026-12-16T23:08:20.623674+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-18T02:27:48.248329+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.68
-Rationale: BAAJA headlines and bullish analyst/Yahoo pieces mildly support the buy screen; on-file lowered 2026 outlook and lumpy nine-month cash use still cap how far research confirms it.
+Confidence: 0.69
+Rationale: GLJ buy upgrade and valuation-gap headlines mildly support the buy screen; on-file lowered 2026 outlook and lumpy nine-month cash use still cap how far research confirms it.
 RiskTags: regulatory, cyclical, competitive, litigation, customer_concentration, liquidity
 
 ## Weekly updates
@@ -61,3 +61,8 @@ No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operat
 Investors.com frames new BAAJA energy-project rules with uncertain months-to-years implications for First Solar; Yahoo repeats UBS upside, undervaluation and post-downgrade buying-opportunity angles alongside the October sales-guidance cut.
 Most of the batch is options-chain noise; no new SEC body extracts in this refresh.
 $150m ASR, lowered 2026 outlook, and nine-month operating cash use ~$403m themes are unchanged.
+
+### 2026-12-18T02:27:48.248329+00:00
+GLJ Research upgrade to Buy ($176 target) and GuruFocus GF Value vs spot add mild bullish colour atop the 16 Dec BAAJA/analyst themes.  
+Yahoo/Simply Wall St revisit post-guidance-cut cheapness; Musk/Tesla 100GW solar is competitive sentiment—most of the batch is options-chain noise.  
+No new SEC body extracts; $150m ASR, lowered 2026 outlook, and nine-month operating cash use ~$403m themes are unchanged.
