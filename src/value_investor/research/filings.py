@@ -14438,5 +14438,36 @@ def install_fetch_cashflow_fallback() -> None:
     fetch_mod.fetch_company_metrics = fetch_company_metrics_with_cashflow_fallback
 
 
+def _install_peer_output_dir_guard() -> None:
+    """Keep peer manifest materialization off committed research for flat tmp_path packs."""
+    try:
+        from value_investor.scoring import peer_model_pass_table as peer_mod
+    except ImportError:
+        return
+    if getattr(peer_mod, "_output_dir_flat_tmp_guard", False):
+        return
+
+    _original = peer_mod._output_dir_from_sources_dir
+    committed_research = Path(__file__).resolve().parents[3] / "docs" / "data" / "research"
+
+    def _output_dir_from_sources_dir(sources_dir: Path) -> Path | None:
+        resolved = _original(sources_dir)
+        if resolved is not None:
+            return resolved
+        path = Path(sources_dir).resolve()
+        if path.name == "sources":
+            return None
+        try:
+            if path.is_relative_to(committed_research.resolve()):
+                return None
+        except (ValueError, OSError):
+            pass
+        return path
+
+    peer_mod._output_dir_from_sources_dir = _output_dir_from_sources_dir
+    peer_mod._output_dir_flat_tmp_guard = True
+
+
 install_library_rememo_reconciliation()
 install_fetch_cashflow_fallback()
+_install_peer_output_dir_guard()
