@@ -1,6 +1,6 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 1 · Updated 2026-12-17T01:45:51.286922+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:33:46.355219+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.68
-Rationale: Annual filings support low leverage and valuation, but FY2025 EPS fell to EUR 3.11, organic FCF (~EUR 1.5bn) lags proposed dividends, and screen filing-aligned FCF (~EUR 8bn) diverges from reported FCF EUR 2.5bn—tempering the strong buy.
-RiskTags: cyclical, accounting
+Confidence: 0.72
+Rationale: AR25 cheapness and leverage (14%) still fit the screen, but 2025 statutory EPS fell vs 2024, dividend payout 141% and thin organic FCF strain the dividend family, and screen filing-aligned FCF (~€8.0bn) conflicts with AR25 free cash flow...
+RiskTags: cyclical, governance, other

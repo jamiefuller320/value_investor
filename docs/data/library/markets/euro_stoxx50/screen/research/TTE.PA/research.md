@@ -1,6 +1,6 @@
 # TotalEnergies SE (TTE.PA) — Research memo
 
-_Version 1 · Updated 2026-12-17T01:31:29.661998+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:20:22.765144+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,5 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Filings support cheapness and dividend screens—9M26 adjusted income and CFFO rose sharply, gearing fell to 9.1%, dividends were affirmed—but FY25 IFRS FCF (~$10.4bn) trails the screen’s filing-aligned FCF (~$14bn) and commodity/geopoliti...
-RiskTags: cyclical, regulatory, other
+Rationale: FY25 filings support cheapness, quality and cash-backed dividends, but lower earnings, higher gearing and buybacks above IFRS FCF partly offset the persistent strong-buy screen versus filing-year cash flow.
+RiskTags: cyclical, leverage

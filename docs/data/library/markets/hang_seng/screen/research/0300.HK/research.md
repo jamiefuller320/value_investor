@@ -1,13 +1,13 @@
 # Midea Group Co., Ltd. (0300.HK) — Research memo
 
-_Version 1 · Updated 2026-12-17T01:42:34.047259+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:30:50.914830+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: FY2025 HKEX filings show operating cash well above dividends and solid growth, conflicting with the screen’s negative FCF that caps the signal to Hold; 9M2026 operating cash is down ~30% YoY, so that cash-conversion tension stays partly...
-RiskTags: cyclical, governance, key_person, competitive, leverage
+Confidence: 0.62
+Rationale: HKEX FY2025 filings back cheapness and OCF dividend cover, but screen negative FCF vs filing/Yahoo FCF and ~27% Yahoo growth vs filing EPS +6.6% leave the cash-conversion hold overlay tension unresolved.
+RiskTags: cyclical, competitive, liquidity, governance, other
