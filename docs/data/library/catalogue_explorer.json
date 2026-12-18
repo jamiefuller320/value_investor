@@ -10289,34 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "CRTPF_US_EQ",
-      "venue": "US",
-      "yahoo": "CRTPF",
-      "isin": "CA14161Y2006",
-      "name": "CRDL",
-      "seconds": 0.898,
-      "outcome": "miss",
-      "at": "2026-12-18T19:38:58.847976+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.82
-      },
-      "quoted_yahoo": "CRTPF",
-      "screen_yahoo": "CRDL.TO",
-      "home_yahoo": "CRDL.TO",
-      "home_basis": "isin",
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": true,
-      "screen_seconds": 0.82,
-      "signal": "avoid",
-      "rescreen": true,
-      "rescreen_kind": "home"
-    },
-    {
       "t212_ticker": "ACHC_US_EQ",
       "venue": "US",
       "yahoo": "ACHC",
@@ -11410,6 +11382,34 @@
       "home_resolved": true,
       "screen_seconds": 0.784,
       "signal": "hold",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "ISMAY_US_EQ",
+      "venue": "US",
+      "yahoo": "ISMAY",
+      "isin": "US45579R1068",
+      "name": "ISMAY",
+      "seconds": 7.65,
+      "outcome": "miss",
+      "at": "2026-12-18T19:55:56.020434+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.69
+      },
+      "quoted_yahoo": "ISMAY",
+      "screen_yahoo": "IDR.MC",
+      "home_yahoo": "IDR.MC",
+      "home_basis": "lei",
+      "library_market": "ibex35",
+      "library_ticker": "IDR.MC",
+      "home_resolved": true,
+      "screen_seconds": 0.69,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -53061,6 +53061,11 @@
       "signal": "buy",
       "status": "done",
       "queued_at": "2026-11-24T11:24:17.964398+00:00",
+      "home_yahoo": "IDR.MC",
+      "screen_yahoo": "IDR.MC",
+      "library_ticker": "IDR.MC",
+      "library_market": "ibex35",
+      "home_basis": "lei",
       "ingest": {
         "seconds": 1.714,
         "financial_years": 4,
@@ -140657,60 +140662,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "IMBBY_US_EQ",
+    "t212_ticker": "ISMAY_US_EQ",
     "venue": "US",
-    "yahoo": "IMBBY",
-    "isin": "US45262P1021",
-    "name": "IMBBY",
-    "seconds": 0.787,
-    "outcome": "saved",
-    "at": "2026-12-18T19:55:21.407359+00:00",
-    "rows": 4,
-    "filings": [
-      {
-        "title": null,
-        "date": null,
-        "url": "http://www.rns-pdf.londonstockexchange.com/rns/3914D_1-2026-11-16.pdf",
-        "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://www.investegate.co.uk/announcement/rns/imperial-brands--imb/annual-financial-report/9908439",
-        "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://document-api.company-information.service.gov.uk/document/eclpEVhskcQwlrrBfeL02pXTppIexgoDL04X1G9rTVY",
-        "has_body": true
-      },
-      {
-        "title": null,
-        "date": null,
-        "url": "https://document-api.company-information.service.gov.uk/document/gmMfVeNruNjo3J4POB-g9suEDPsaw9VKXEOtpjkceK0",
-        "has_body": true
-      }
-    ],
+    "yahoo": "ISMAY",
+    "isin": "US45579R1068",
+    "name": "ISMAY",
+    "seconds": 7.65,
+    "outcome": "miss",
+    "at": "2026-12-18T19:55:56.020434+00:00",
+    "rows": 0,
+    "filings": [],
     "screen": {
-      "signal": "hold",
-      "fits": false,
-      "data_quality_score": 0.9,
-      "seconds": 0.784
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.69
     },
-    "quoted_yahoo": "IMBBY",
-    "screen_yahoo": "IMB.L",
-    "home_yahoo": "IMB.L",
+    "quoted_yahoo": "ISMAY",
+    "screen_yahoo": "IDR.MC",
+    "home_yahoo": "IDR.MC",
     "home_basis": "lei",
-    "library_market": "ftse350",
-    "library_ticker": "IMB.L",
+    "library_market": "ibex35",
+    "library_ticker": "IDR.MC",
     "home_resolved": true,
-    "screen_seconds": 0.784,
-    "signal": "hold",
+    "screen_seconds": 0.69,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ISMAY_US_EQ"
+    }
   },
-  "updated_at": "2026-12-18T19:55:21.407359+00:00",
+  "updated_at": "2026-12-18T19:55:56.020434+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -141473,7 +141458,26 @@
     "ILAG_US_EQ",
     "ILKAY_US_EQ",
     "IMAX_US_EQ",
-    "IMBBY_US_EQ"
+    "IMBBY_US_EQ",
+    "IMCC_US_EQ",
+    "IMC_US_EQ",
+    "IMPPP_US_EQ",
+    "IMPP_US_EQ",
+    "IMPUY_US_EQ",
+    "IMTE_US_EQ",
+    "IMTX_US_EQ",
+    "INCR_US_EQ",
+    "INDO_US_EQ",
+    "INIO_US_EQ",
+    "INLF_US_EQ",
+    "INMD_US_EQ",
+    "INSW_US_EQ",
+    "INTJ_US_EQ",
+    "INTR_US_EQ",
+    "IOTR_US_EQ",
+    "IPNFF_US_EQ",
+    "IREN_US_EQ",
+    "ISMAY_US_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T19:55:21.432972+00:00"
+  "home_rescreen_progress_at": "2026-12-18T19:55:56.046948+00:00"
 }
