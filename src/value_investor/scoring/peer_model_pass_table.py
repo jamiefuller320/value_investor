@@ -152,7 +152,11 @@ def ensure_sector_peer_manifests(
 
     Gap-fill often attaches a manifest for one ticker only; sibling manifests
     are materialized from the latest committed history run so peer tables work.
+    ``output_dir`` is required. A missing directory must not fall back to the
+    committed ``docs/data/research`` tree.
     """
+    if output_dir is None:
+        return 0
     from value_investor.research.gap_fill_sources import (
         _latest_history_run_paths,
         attach_screen_run_manifest,
@@ -235,16 +239,19 @@ def attach_peer_model_pass_table(
     market: str | None = None,
 ) -> dict[str, Any]:
     """Write ``peer_model_pass_table.json`` beside gap-fill source packs."""
+    resolved_output = output_dir
+    if resolved_output is None:
+        resolved_output = _output_dir_from_sources_dir(sources_dir)
     ensure_sector_peer_manifests(
         ticker,
         sector=sector,
-        output_dir=output_dir,
+        output_dir=resolved_output,
         market=market,
     )
     table = build_peer_model_pass_table(
         ticker,
         sector=sector,
-        output_dir=output_dir,
+        output_dir=resolved_output,
     )
     sources_dir = Path(sources_dir)
     sources_dir.mkdir(parents=True, exist_ok=True)
