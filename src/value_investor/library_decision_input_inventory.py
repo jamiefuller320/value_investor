@@ -27,8 +27,6 @@ from value_investor.decision_input_inventory import (
 from value_investor.paper_fund import BUY_SIGNALS
 from value_investor.research.overlay_refresh import install_gap_fill_peer_manifest_scope_guard
 from value_investor.research.verdict import compute_adjusted_signal
-
-install_gap_fill_peer_manifest_scope_guard()
 from value_investor.scoring.fcf import (
     compute_filing_aligned_fcf,
     fcf_basis_divergence_flagged,
@@ -698,6 +696,8 @@ def ops_finding_from_library_decision_input_inventory(payload: dict[str, Any]) -
         "auto_fixable": False,
     }
 
+
+install_gap_fill_peer_manifest_scope_guard()
 
 __all__ = [
     "DEFAULT_LIBRARY_ROOT",
