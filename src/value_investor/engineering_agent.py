@@ -19,6 +19,24 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_ENGINEERING_MODEL = "composer-2.5"
 DEFAULT_ESTIMATED_USD = 1.2
+ALLOWED_ENGINEERING_MODELS = frozenset(
+    {DEFAULT_ENGINEERING_MODEL, "grok-4.5", "grok-4.6", "grok-4.7"}
+)
+
+
+def resolve_run_model(task: EngineeringTask, requested: str | None) -> str:
+    """Prefer a model stamped on the task when the caller left the default.
+
+    Data self-heal stamps ``grok-4.5`` after one composer attempt fails. An
+    explicit non-default ``--model`` still wins. Unknown ids fall back to composer.
+    """
+    requested_model = (requested or "").strip() or DEFAULT_ENGINEERING_MODEL
+    stamped = str((task.evidence or {}).get("model") or "").strip()
+    if requested_model == DEFAULT_ENGINEERING_MODEL and stamped in ALLOWED_ENGINEERING_MODELS:
+        return stamped
+    if requested_model in ALLOWED_ENGINEERING_MODELS:
+        return requested_model
+    return DEFAULT_ENGINEERING_MODEL
 
 
 @dataclass

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-18",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -34,6 +34,22 @@
           "automated": true,
           "doc_path": "docs/ops/gha-secret-hygiene.md",
           "doc_anchor": "automated-daily-check"
+        },
+        {
+          "id": "weekday-data-self-heal",
+          "title": "Data-side workflow failures self-heal",
+          "summary": "Data self-heal runs on every data-side workflow failure, on success that still has a failed step, and hourly over unfixed data-category findings. A known playbook reruns or redispatches. Otherwise the existing engineering agent drafts a fix with composer-2.5 (grok-4.5 after one composer failure on that signature) and auto-merges when the diff stays in the data-lane allowlist and CI is green. The next run of the workflow verifies the merge; a repeat of the signature reverts it. Two failed attempts escalate to a warn finding. Strategy, investment, live-capital, sealed-book, and decision-review gates are unchanged. Per-fix approval is the activity log, not a human gate.",
+          "automated": true,
+          "doc_path": "docs/ops/data-self-heal.md",
+          "doc_anchor": "owner-decision-2026-12-18"
+        },
+        {
+          "id": "weekday-data-self-heal-activity-log",
+          "title": "Optional glance at the data self-heal activity log",
+          "summary": "Optional weekday glance, not a per-fix approval. Open Automation → Ops (#automation/ops) and read docs/data/self_heal_log.json: recent actions, open signatures, success rate, and fix latency. Act when the ops finding Data self-heal needs a human is present (a signature exhausted two automatic attempts, or a revert did not stick). Quiet logs need no ack.",
+          "automated": false,
+          "doc_path": "docs/ops/data-self-heal.md",
+          "doc_anchor": "activity-log"
         },
         {
           "id": "weekday-epoch0-local-open",

@@ -113,6 +113,21 @@ jobs:
           fi
           ftse-engineering "${MARK_ARGS[@]}"
 
+          # Data self-heal verifies on the next run of the failing workflow.
+          # The merge sha has to land in the activity log or that verify cannot revert.
+          if [ "$MERGE_CLASS" = "data_self_heal" ] && [[ "$TASK_ID" =~ ^eng-[0-9]{8}-[0-9]{2}$ ]]; then
+            MERGE_SHA=$(gh pr view "$PR_NUMBER" --json mergeCommit --jq '.mergeCommit.oid' || true)
+            if [[ "$MERGE_SHA" =~ ^[0-9a-fA-F]{7,40}$ ]]; then
+              ftse-data-self-heal note-merge \
+                --task-id "$TASK_ID" \
+                --merge-sha "$MERGE_SHA" \
+                --pr-url "$PR_URL" \
+                --pr-number "$PR_NUMBER" || true
+            else
+              echo "No merge sha for data self-heal task ${TASK_ID}; verify will wait"
+            fi
+          fi
+
           # Prefer compile-cap / role-coherence drain over hunter on idle queue.
           ftse-engineering try-compile-cap-drain --apply \
             --output-dir output \
@@ -125,10 +140,10 @@ jobs:
           ftse-library parked-hunter-compile --leftover-key-bodies --allow-behind-open \
             --max-hunters 9 --json | tee /tmp/leftover_key_bodies_hunter_compile.json || true
 
-          if git diff --quiet -- docs/data/engineering_tasks.json; then
-            echo "No engineering_tasks.json changes after mark-merged/compile"
+          if git diff --quiet -- docs/data/engineering_tasks.json docs/data/self_heal_log.json; then
+            echo "No engineering_tasks.json or self-heal log changes after mark-merged/compile"
           else
-            git add docs/data/engineering_tasks.json
+            git add docs/data/engineering_tasks.json docs/data/self_heal_log.json
             SUBJECT="chore(engineering): mark ${TASK_ID:-$BRANCH} merged after auto-merge [skip ci]"
             git commit -m "$SUBJECT"
             git push origin HEAD:main

@@ -57,6 +57,7 @@ INDEPENDENTLY_VERIFIED_MERGE_CLASSES = frozenset(
         "compile_cap_drain",
         "ci_fix",
         "parked_hunter",
+        "data_self_heal",
     }
 )
 

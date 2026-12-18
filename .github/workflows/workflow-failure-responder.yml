@@ -1,19 +1,12 @@
 name: Workflow Failure Responder
 
-# Draft supervised engineering tasks when key bundle workflows fail on main
-# without pytest failures (ingest-loop, euro/library ingest, email report, etc.).
+# Draft supervised engineering tasks when non-data bundle workflows fail on main.
+# Data-side workflows are handled by data-self-heal.yml (owner 2026-12-18).
 on:
   workflow_run:
     workflows:
-      - "FTSE Ingest Loop"
-      - "Euro library ingest loop"
-      - "Library ingest sprint (parallel)"
-      - "Library ingest sprint 2 (parallel)"
-      - "Library ingest maintenance"
       - "FTSE Email Report"
       - "FTSE Analysis Review"
-      - "FTSE Library Model Review"
-      - "FTSE Data Backup"
       - "FTSE Paper Automation"
       - "FTSE Horizon Scan"
       - "Automation Orchestrator"
@@ -58,15 +51,8 @@ jobs:
           WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
         run: |
           case "$WORKFLOW_NAME" in
-            "FTSE Ingest Loop") FILE="ingest-loop.yml" ;;
-            "Euro library ingest loop") FILE="euro-ingest-loop.yml" ;;
-            "Library ingest sprint (parallel)") FILE="library-ingest-sprint.yml" ;;
-            "Library ingest sprint 2 (parallel)") FILE="library-ingest-sprint-2.yml" ;;
-            "Library ingest maintenance") FILE="library-ingest-maintenance.yml" ;;
             "FTSE Email Report") FILE="email-report.yml" ;;
             "FTSE Analysis Review") FILE="analysis-review.yml" ;;
-            "FTSE Library Model Review") FILE="library-model-review.yml" ;;
-            "FTSE Data Backup") FILE="data-backup.yml" ;;
             "FTSE Paper Automation") FILE="paper-auto.yml" ;;
             "FTSE Horizon Scan") FILE="horizon-scan.yml" ;;
             "Automation Orchestrator") FILE="automation-orchestrator.yml" ;;

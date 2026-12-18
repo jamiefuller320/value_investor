@@ -1,0 +1,217 @@
+name: Data self-heal
+
+# Data-side failures and detectable warnings. Playbooks, then the existing
+# engineering agent (composer-2.5, then one stronger model). Strategy workflows
+# stay on their current gates. This workflow is not in its own trigger list.
+# See docs/ops/data-self-heal.md.
+on:
+  workflow_run:
+    workflows:
+      - "EODHD coverage check"
+      - "Euro library ingest loop"
+      - "FTSE Data Backup"
+      - "FTSE Ingest Loop"
+      - "FTSE Library Ladder"
+      - "FTSE Library Model Review"
+      - "Import ingest crons on cadence change"
+      - "Library epoch-0 weekday marks"
+      - "Library ingest maintenance"
+      - "Library ingest sprint (parallel)"
+      - "Library ingest sprint 2 (parallel)"
+      - "Memo backfill (buy-tier)"
+      - "Memo model comparison"
+      - "Trading 212 catalogue refresh"
+      - "Universe filing archive pack"
+    types: [completed]
+  schedule:
+    # Hourly sweep of data-category findings. Offset from the engineering queue.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: read
+
+concurrency:
+  group: data-self-heal
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: >-
+      github.event_name != 'workflow_run'
+      || (
+        github.event.workflow_run.head_branch == 'main'
+        && github.event.workflow_run.head_repository.full_name == github.repository
+      )
+    runs-on: ubuntu-latest
+    outputs:
+      should_heal: ${{ steps.decide.outputs.should_heal }}
+      mode: ${{ steps.decide.outputs.mode }}
+      warning_excerpt: ${{ steps.decide.outputs.warning_excerpt }}
+    steps:
+      - name: Decide whether this completion needs a heal
+        id: decide
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const eventName = context.eventName;
+            const set = (key, value) => core.setOutput(key, value || '');
+            if (eventName === 'schedule' || eventName === 'workflow_dispatch') {
+              set('should_heal', 'true');
+              set('mode', eventName);
+              return;
+            }
+            const run = context.payload.workflow_run || {};
+            const conclusion = String(run.conclusion || '');
+            if (conclusion === 'failure' || conclusion === 'timed_out') {
+              set('should_heal', 'true');
+              set('mode', conclusion);
+              return;
+            }
+            if (conclusion !== 'success') {
+              set('should_heal', 'false');
+              set('mode', conclusion || 'ignored');
+              return;
+            }
+            const { data } = await github.rest.actions.listJobsForWorkflowRun({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: run.id,
+              per_page: 100,
+            });
+            let excerpt = '';
+            for (const job of data.jobs || []) {
+              for (const step of job.steps || []) {
+                if (step.conclusion === 'failure') {
+                  excerpt = excerpt || `${job.name} / ${step.name} failed inside a successful run`;
+                }
+              }
+            }
+            excerpt = excerpt.replace(/[\r\n]/g, ' ').slice(0, 180);
+            set('should_heal', excerpt ? 'true' : 'false');
+            set('mode', excerpt ? 'warning' : 'clean');
+            set('warning_excerpt', excerpt);
+
+  heal:
+    needs: gate
+    if: needs.gate.outputs.should_heal == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Classify and record
+        id: respond
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          MODE: ${{ needs.gate.outputs.mode }}
+          WARNING_EXCERPT: ${{ needs.gate.outputs.warning_excerpt }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          ARGS=(run --apply --json --github-output "$GITHUB_OUTPUT")
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            ARGS+=(--sweep)
+          fi
+          if [ -n "${RUN_ID:-}" ]; then
+            ARGS+=(
+              --workflow-name "$WORKFLOW_NAME"
+              --conclusion "${CONCLUSION:-}"
+              --run-id "$RUN_ID"
+              --run-url "${RUN_URL:-}"
+              --head-branch "${HEAD_BRANCH:-main}"
+            )
+            if [ "$MODE" = "warning" ]; then
+              ARGS+=(--warnings-detected --warning-excerpt "$WARNING_EXCERPT")
+            fi
+            if [ "$CONCLUSION" = "failure" ] || [ "$CONCLUSION" = "timed_out" ]; then
+              gh run view "$RUN_ID" --log-failed > /tmp/self_heal_failed.log || true
+              ARGS+=(--log-file /tmp/self_heal_failed.log)
+            fi
+          fi
+          ftse-data-self-heal "${ARGS[@]}" | tee /tmp/self_heal_result.json
+
+      - name: Commit activity log
+        env:
+          COMMIT_MESSAGE: "chore: data self-heal activity [skip ci]"
+          GHA_COMMIT_LABEL: "Data self-heal"
+          GHA_COMMIT_OWNED: |
+            docs/data/self_heal_log.json
+            docs/data/engineering_tasks.json
+            docs/data/gha_failure_triage.json
+        run: bash scripts/gha_commit_artifacts.sh
+
+      - name: Auto-revert a fix the next run rejected
+        id: revert
+        if: steps.respond.outputs.revert_sha != ''
+        env:
+          REVERT_SHA: ${{ steps.respond.outputs.revert_sha }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$REVERT_SHA" =~ ^[0-9a-f]{7,40}$ ]]; then
+            echo "Rejecting revert sha" >&2
+            exit 1
+          fi
+          git fetch origin main
+          git checkout -B main origin/main
+          if ! git merge-base --is-ancestor "$REVERT_SHA" HEAD; then
+            echo "Revert sha is not on main" >&2
+            exit 1
+          fi
+          if ! git revert --no-edit "$REVERT_SHA"; then
+            git revert --abort 2>/dev/null || true
+            git revert -m 1 --no-edit "$REVERT_SHA"
+          fi
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Record revert result
+        if: steps.respond.outputs.revert_sha != ''
+        env:
+          REVERT_SHA: ${{ steps.respond.outputs.revert_sha }}
+          REVERT_PUSHED: ${{ steps.revert.outputs.pushed }}
+        run: |
+          set -euo pipefail
+          if [ "${REVERT_PUSHED:-}" = "true" ]; then
+            ftse-data-self-heal note-revert --merge-sha "$REVERT_SHA" --ok
+          else
+            ftse-data-self-heal note-revert --merge-sha "$REVERT_SHA"
+          fi
+
+      - name: Commit revert record
+        if: steps.respond.outputs.revert_sha != ''
+        env:
+          COMMIT_MESSAGE: "chore: data self-heal revert result [skip ci]"
+          GHA_COMMIT_LABEL: "Data self-heal revert"
+          GHA_COMMIT_OWNED: |
+            docs/data/self_heal_log.json
+        run: bash scripts/gha_commit_artifacts.sh
