@@ -14565,7 +14565,22 @@
         "store": "docs/data/complete_names.json",
         "doc": "docs/PROJECT_OBJECTIVE.md#data-pillar",
         "runbook": "docs/ops/complete-names-scoreboard.md",
-        "as_of": "2026-12-17"
+        "as_of": "2026-12-17",
+        "verify_status": "passed",
+        "verify_chain_root_id": "eng-20261217-01",
+        "verified_at": "2026-12-18T14:55:26.345921+00:00",
+        "verify_pytest": {
+          "returncode": 0,
+          "paths": [
+            "tests/test_library_decision_input_inventory.py",
+            "tests/test_decision_input_inventory.py",
+            "tests/test_library_screen.py",
+            "tests/test_data_library.py",
+            "tests/test_overlay_refresh.py",
+            "tests/test_research_overlay.py"
+          ],
+          "output_tail": "................................................                         [100%]\n=============================== warnings summary ===============================\ntests/test_overlay_refresh.py::test_p1_roundtrip_producer_overlay_slim_and_agree_veto\n  /home/runner/work/value_investor/value_investor/src/value_investor/scoring/fcf.py:3863: Pandas4Warning: Setting a value on a DataFrame via .at with a key that does not exist in the index is deprecated and will raise a KeyError in a future version. Use .loc instead.\n    out.at[index, \"earnings_growth\"] = filing_growth\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n48 passed, 1 warning in 6.50s"
+        }
       },
       "acceptance_criteria": [
         "Identify the root cause for the example names and fix it within allowed_paths",
@@ -14597,11 +14612,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261217-01.md",
       "branch_name": "cursor/eng-20261217-01-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-17T03:13:59.078003+00:00"
+      "completed_at": "2026-12-17T03:13:59.078003+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1602",
+      "pr_number": 1602,
+      "merged_at": "2026-12-18T14:55:26.352379+00:00"
     },
     {
       "id": "eng-20261104-04",
@@ -23738,7 +23756,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 0,
-    "evaluated_at": "2026-12-18T14:24:09.295543+00:00",
+    "evaluated_at": "2026-12-18T14:55:51.623857+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
