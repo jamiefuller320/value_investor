@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-18T17:54:42.126651+00:00`
+Generated: `2026-12-18T21:22:01.840925+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -37,7 +37,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `human`/human PR #1594 `eng-20261214-01` — Hunt fetchable IR source for parked aim leftover ASY.L
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 482
+- Occasion count: 483
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
