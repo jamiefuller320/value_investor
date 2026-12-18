@@ -1003,7 +1003,11 @@ investment paths keep their gates. Runbook:
 | **Data self-heal loop stale** | warn | false | The log has entries and `updated_at` is older than 36 hours |
 
 The warn is the escalation the loop promised. It does not dispatch another
-fix of the loop. Dashboard: Automation → Ops (`#automation/ops`).
+fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest
+Grok the engineering-agent dispatch path accepts). Global daily caps are 12
+dispatches and 6 merges, recorded on `summary.caps` in the activity log.
+Per-signature bounds stay at 2 playbook actions and 2 failed attempts.
+Dashboard: Automation → Ops (`#automation/ops`).
 
 ## Email policy
 

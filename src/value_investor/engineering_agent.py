@@ -27,8 +27,9 @@ ALLOWED_ENGINEERING_MODELS = frozenset(
 def resolve_run_model(task: EngineeringTask, requested: str | None) -> str:
     """Prefer a model stamped on the task when the caller left the default.
 
-    Data self-heal stamps ``grok-4.5`` after one composer attempt fails. An
-    explicit non-default ``--model`` still wins. Unknown ids fall back to composer.
+    Data self-heal stamps the strongest accepted Grok (``grok-4.7``) after one
+    composer attempt fails. An explicit non-default ``--model`` still wins.
+    Unknown ids fall back to composer.
     """
     requested_model = (requested or "").strip() or DEFAULT_ENGINEERING_MODEL
     stamped = str((task.evidence or {}).get("model") or "").strip()

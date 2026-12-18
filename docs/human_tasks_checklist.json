@@ -38,7 +38,7 @@
         {
           "id": "weekday-data-self-heal",
           "title": "Data-side workflow failures self-heal",
-          "summary": "Data self-heal runs on every data-side workflow failure, on success that still has a failed step, and hourly over unfixed data-category findings. A known playbook reruns or redispatches. Otherwise the existing engineering agent drafts a fix with composer-2.5 (grok-4.5 after one composer failure on that signature) and auto-merges when the diff stays in the data-lane allowlist and CI is green. The next run of the workflow verifies the merge; a repeat of the signature reverts it. Two failed attempts escalate to a warn finding. Strategy, investment, live-capital, sealed-book, and decision-review gates are unchanged. Per-fix approval is the activity log, not a human gate.",
+          "summary": "Data self-heal runs on every data-side workflow failure, on success that still has a failed step, and hourly over unfixed data-category findings. A known playbook reruns or redispatches. Otherwise the existing engineering agent drafts a fix with composer-2.5 (grok-4.7, the strongest Grok the engineering-agent dispatch path accepts, after one composer failure on that signature) and auto-merges when the diff stays in the data-lane allowlist and CI is green. Global daily caps are 12 dispatches and 6 merges. The next run of the workflow verifies the merge; a repeat of the signature reverts it. Two failed attempts escalate to a warn finding. Strategy, investment, live-capital, sealed-book, and decision-review gates are unchanged. Per-fix approval is the activity log, not a human gate.",
           "automated": true,
           "doc_path": "docs/ops/data-self-heal.md",
           "doc_anchor": "owner-decision-2026-12-18"

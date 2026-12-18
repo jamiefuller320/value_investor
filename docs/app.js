@@ -10456,6 +10456,7 @@ function renderDataSelfHealPanel(data) {
       <span class="badge badge-neutral">Success rate ${esc(rateText)}</span>
       <span class="badge badge-neutral">Median fix latency ${esc(latencyText)}</span>
       <span class="badge badge-neutral">Open signatures ${openRows.length}</span>
+      <span class="badge badge-neutral">Global daily caps ${esc(String((summary.caps || {}).dispatches_today ?? 0))}/${esc(String((summary.caps || {}).max_dispatches_per_day ?? 12))} dispatches, ${esc(String((summary.caps || {}).merges_today ?? 0))}/${esc(String((summary.caps || {}).max_merges_per_day ?? 6))} merges</span>
     </div>
     <h3>Open signatures</h3>
     ${openHtml ? `<ul class="self-heal-open">${openHtml}</ul>` : '<p class="muted">None.</p>'}

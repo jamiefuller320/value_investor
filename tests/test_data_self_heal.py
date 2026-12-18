@@ -15,6 +15,7 @@ from value_investor.data_self_heal import (
     commands_for,
     data_self_heal_merge_allowed,
     data_workflow_display_names,
+    dispatch_accepted_models,
     handle_event,
     handle_findings,
     health_findings,
@@ -22,6 +23,7 @@ from value_investor.data_self_heal import (
     note_merge,
     path_is_data_lane,
     paths_merge_class,
+    resolve_escalation_model,
     unclassified_workflow_files,
     workflow_lane,
 )
@@ -184,7 +186,7 @@ def test_composer_failure_escalates_model_then_hub(tmp_path: Path):
         run_id="22",
     )
     assert second["action"] == "dispatch"
-    assert second["model"] == "grok-4.5"
+    assert second["model"] == "grok-4.7"
     payload = json.loads(log_path.read_text(encoding="utf-8"))
     for row in payload["entries"]:
         if row["status"] == "dispatched":
@@ -248,6 +250,13 @@ def test_daily_dispatch_cap(tmp_path: Path):
         data_dir=paths["data"],
     )
     assert second["action"] == "cap_reached"
+    assert "global daily dispatch cap" in second["reason"]
+    logged = json.loads(paths["log"].read_text(encoding="utf-8"))
+    caps = logged["summary"]["caps"]
+    assert caps["scope"] == "global"
+    assert caps["max_dispatches_per_day"] == 1
+    assert caps["dispatch_cap_reached"] is True
+    assert caps["dispatches_today"] == 1
 
 
 def test_strategy_workflow_stays_supervised(tmp_path: Path):
@@ -538,19 +547,61 @@ def test_auto_merge_accepts_a_data_lane_diff_and_refuses_strategy(tmp_path: Path
     assert "strategy" in refused.reason
 
 
+def test_escalation_model_is_the_strongest_accepted_grok():
+    from value_investor.agent_model_policy import MODEL_API_RATES
+    from value_investor.engineering_agent import ALLOWED_ENGINEERING_MODELS
+    from value_investor.memo_model_comparison import strongest_configured_grok
+
+    model = resolve_escalation_model("grok-4.5")
+    assert model == "grok-4.7"
+    assert resolve_escalation_model("not-a-model") == model
+    assert resolve_escalation_model(None) == model
+    assert model == strongest_configured_grok()
+    assert model in MODEL_API_RATES
+    assert model in ALLOWED_ENGINEERING_MODELS
+    assert model in dispatch_accepted_models()
+    workflow = Path(".github/workflows/engineering-agent.yml").read_text(encoding="utf-8")
+    assert model in workflow.split("composer-2.5|", 1)[1].split(")", 1)[0]
+    refused = commands_for(
+        {
+            "action": "dispatch",
+            "workflow_file": "ingest-loop.yml",
+            "task_id": "eng-20261218-01",
+            "model": "grok-9",
+        }
+    )
+    assert refused == []
+    accepted = commands_for(
+        {
+            "action": "dispatch",
+            "workflow_file": "ingest-loop.yml",
+            "task_id": "eng-20261218-01",
+            "model": model,
+        }
+    )
+    assert f"model={model}" in accepted[0]
+
+
 def test_config_defaults_match_the_committed_file():
     config = load_config()
-    assert config["max_dispatches_per_day"] == 4
-    assert config["max_merges_per_day"] == 3
+    assert config["max_dispatches_per_day"] == 12
+    assert config["max_merges_per_day"] == 6
     assert config["composer_model"] == "composer-2.5"
-    assert config["escalation_model"] == "grok-4.5"
+    assert config["escalation_model"] == resolve_escalation_model()
+    assert config["escalation_model"] == "grok-4.7"
     assert config["max_failed_fix_attempts"] == 2
+    log = json.loads(Path("docs/data/self_heal_log.json").read_text(encoding="utf-8"))
+    caps = log["summary"]["caps"]
+    assert caps["max_dispatches_per_day"] == 12
+    assert caps["max_merges_per_day"] == 6
+    assert caps["scope"] == "global"
 
 
 def test_dashboard_and_checklist_name_the_loop():
     app = Path("docs/app.js").read_text(encoding="utf-8")
     assert '["self_heal_log", "data/self_heal_log.json"]' in app
     assert "function renderDataSelfHealPanel(" in app
+    assert "Global daily caps" in app
     assert "renderDataSelfHealPanel(data)" in app
     checklist = json.loads(Path("docs/human_tasks_checklist.json").read_text(encoding="utf-8"))
     tasks = [task for section in checklist["sections"] for task in section["tasks"]]

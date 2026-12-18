@@ -35,8 +35,62 @@ SCHEMA_VERSION = 1
 SOURCE = "data_self_heal"
 SELF_HEAL_WORKFLOW = "data-self-heal.yml"
 COMPOSER_MODEL = "composer-2.5"
-ESCALATION_MODEL = "grok-4.5"
-ALLOWED_MODELS = frozenset({COMPOSER_MODEL, ESCALATION_MODEL, "grok-4.6", "grok-4.7"})
+# Recorded default. plan_action dispatches resolve_escalation_model(), which
+# is the strongest grok-* that both has a rate and is accepted by the
+# engineering-agent workflow. A stale or unknown slug in config is not used.
+ESCALATION_MODEL = "grok-4.7"
+_ENGINEERING_AGENT_WORKFLOW = (
+    Path(__file__).resolve().parents[2] / ".github" / "workflows" / "engineering-agent.yml"
+)
+
+
+def _grok_rank(model_id: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", model_id))
+
+
+def dispatch_accepted_models() -> frozenset[str]:
+    """Models the engineering-agent resolver and its workflow case both accept.
+
+    The workflow exits 1 on any other slug. Escalation must stay inside this set.
+    """
+    from value_investor.engineering_agent import ALLOWED_ENGINEERING_MODELS
+
+    accepted = set(ALLOWED_ENGINEERING_MODELS)
+    path = _ENGINEERING_AGENT_WORKFLOW
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+        arms = re.findall(r"^\s+((?:[A-Za-z0-9._-]+\|)+[A-Za-z0-9._-]+)\)\s*$", text, re.M)
+        if arms:
+            accepted &= set(arms[0].split("|"))
+    return frozenset(accepted)
+
+
+def resolve_escalation_model(configured: str | None = None) -> str:
+    """Strongest grok-* the dispatch path accepts.
+
+    ``configured`` is used only when it is that strongest accepted slug.
+    A weaker pin or an unknown id is ignored, so a stale config cannot
+    dispatch a slug the workflow would reject.
+    """
+    from value_investor.agent_model_policy import MODEL_API_RATES
+
+    accepted = dispatch_accepted_models()
+    ranked = sorted(
+        (
+            model_id
+            for model_id in MODEL_API_RATES
+            if str(model_id).startswith("grok-") and model_id in accepted
+        ),
+        key=_grok_rank,
+    )
+    if not ranked:
+        return COMPOSER_MODEL
+    strongest = ranked[-1]
+    requested = (configured or "").strip()
+    if requested == strongest and requested in accepted:
+        return requested
+    return strongest
+
 
 OPEN_STATUSES = frozenset({"open", "dispatched", "playbook", "awaiting_verify"})
 FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out"})
@@ -257,8 +311,8 @@ _EXACT_DATA_FILES = frozenset(
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": SCHEMA_VERSION,
-    "max_dispatches_per_day": 4,
-    "max_merges_per_day": 3,
+    "max_dispatches_per_day": 12,
+    "max_merges_per_day": 6,
     "max_playbook_actions_per_signature_per_day": 2,
     "max_failed_fix_attempts": 2,
     "composer_model": COMPOSER_MODEL,
@@ -405,18 +459,51 @@ def load_log(path: Path = LOG_PATH) -> dict[str, Any]:
     return payload
 
 
+def global_cap_snapshot(
+    log: dict[str, Any],
+    config: dict[str, Any] | None = None,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Today's global dispatch and merge usage against the configured caps."""
+    now = now or _utcnow()
+    settings = config if config is not None else load_config()
+    dispatch_cap = int(settings.get("max_dispatches_per_day") or 12)
+    merge_cap = int(settings.get("max_merges_per_day") or 6)
+    sent = dispatches_today(log, now=now)
+    merged = merges_today(log, now=now)
+    return {
+        "scope": "global",
+        "max_dispatches_per_day": dispatch_cap,
+        "max_merges_per_day": merge_cap,
+        "max_playbook_actions_per_signature_per_day": int(
+            settings.get("max_playbook_actions_per_signature_per_day") or 2
+        ),
+        "dispatches_today": sent,
+        "merges_today": merged,
+        "dispatch_cap_reached": sent >= dispatch_cap,
+        "merge_cap_reached": merged >= merge_cap,
+    }
+
+
 def save_log(
-    payload: dict[str, Any], path: Path = LOG_PATH, *, now: datetime | None = None
+    payload: dict[str, Any],
+    path: Path = LOG_PATH,
+    *,
+    now: datetime | None = None,
+    config: dict[str, Any] | None = None,
 ) -> None:
     stamp = _iso(now or _utcnow())
     entries = list(payload.get("entries") or [])
+    summary = summarize_log(entries)
+    summary["caps"] = global_cap_snapshot({"entries": entries}, config, now=now or _utcnow())
     payload = {
         **payload,
         "schema_version": SCHEMA_VERSION,
         "generated_at": stamp,
         "updated_at": stamp,
         "entries": entries[-400:],
-        "summary": summarize_log(entries),
+        "summary": summary,
     }
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -557,10 +644,9 @@ def data_self_heal_merge_allowed(
         return False, "diff touches the self-heal loop"
     if not all(path_is_data_lane(path) for path in files):
         return False, "diff leaves the data-lane allowlist"
-    if merges_today(load_log(log_path), now=now) >= int(
-        load_config(config_path).get("max_merges_per_day") or 0
-    ):
-        return False, "daily data self-heal merge cap reached"
+    merge_cap = int(load_config(config_path).get("max_merges_per_day") or 6)
+    if merges_today(load_log(log_path), now=now) >= merge_cap:
+        return False, f"global daily merge cap ({merge_cap})"
     return True, "diff stays inside the data-lane allowlist"
 
 
@@ -750,7 +836,7 @@ def draft_data_task(
             "normalized_error": signature["normalized_error"],
             "run_id": run_id,
             "run_url": run_url,
-            "model": model if model in ALLOWED_MODELS else COMPOSER_MODEL,
+            "model": model if model in dispatch_accepted_models() else COMPOSER_MODEL,
             "merge_class": "data_self_heal" if auto_merge else "supervised",
         },
         acceptance_criteria=_default_acceptance_criteria(area, allowed),
@@ -820,11 +906,14 @@ def plan_action(
     sig = signature["signature"]
     lane = workflow_lane(workflow_file)
     composer = str(config.get("composer_model") or COMPOSER_MODEL)
-    stronger = str(config.get("escalation_model") or ESCALATION_MODEL)
+    if composer not in dispatch_accepted_models():
+        composer = COMPOSER_MODEL
+    stronger = resolve_escalation_model(str(config.get("escalation_model") or ""))
     max_fails = int(config.get("max_failed_fix_attempts") or 2)
     recursion_cap = int(config.get("self_heal_recursion_cap") or 1)
     playbook_cap = int(config.get("max_playbook_actions_per_signature_per_day") or 2)
-    dispatch_cap = int(config.get("max_dispatches_per_day") or 4)
+    dispatch_cap = int(config.get("max_dispatches_per_day") or 12)
+    merge_cap = int(config.get("max_merges_per_day") or 6)
 
     if lane == "strategy":
         return {
@@ -942,13 +1031,21 @@ def plan_action(
             "merge_class": "supervised",
         }
 
-    if dispatches_today(log, now=now) >= dispatch_cap:
+    sent = dispatches_today(log, now=now)
+    if sent >= dispatch_cap:
         return {
             "action": "cap_reached",
-            "reason": "daily dispatch cap",
+            "reason": f"global daily dispatch cap ({dispatch_cap})",
             "model": "",
             "playbook": "",
             "merge_class": "",
+            "caps": {
+                "scope": "global",
+                "max_dispatches_per_day": dispatch_cap,
+                "max_merges_per_day": merge_cap,
+                "dispatches_today": sent,
+                "merges_today": merges_today(log, now=now),
+            },
         }
 
     model = composer
@@ -1012,6 +1109,7 @@ def _entry_from_plan(
         "playbook": plan.get("playbook") or "",
         "task_id": task_id or plan.get("task_id"),
         "model": plan.get("model") or "",
+        "caps": plan.get("caps") or None,
         "pr_url": None,
         "pr_number": None,
         "merge_class": plan.get("merge_class") or "",
@@ -1044,7 +1142,11 @@ def commands_for(entry: dict[str, Any]) -> list[list[str]]:
         if workflow_file in DATA_WORKFLOW_FILES:
             return [["gh", "workflow", "run", workflow_file]]
         return []
-    if action in {"dispatch", "supervised_draft"} and task_id and model in ALLOWED_MODELS:
+    if (
+        action in {"dispatch", "supervised_draft"}
+        and task_id
+        and model in dispatch_accepted_models()
+    ):
         if not re.fullmatch(r"eng-\d{8}-\d{2}", task_id):
             return []
         return [
@@ -1176,7 +1278,7 @@ def handle_event(
 
     if conclusion == "success" and not warnings_detected:
         if reconciled:
-            save_log(log, log_path, now=now)
+            save_log(log, log_path, now=now, config=config)
         return {
             "action": "verify" if reconciled else "ignore",
             "reason": "success" if not reconciled else "next run passed",
@@ -1186,17 +1288,17 @@ def handle_event(
         }
     if conclusion in {"cancelled", "skipped", "neutral"} and kind == "failure":
         if reconciled:
-            save_log(log, log_path, now=now)
+            save_log(log, log_path, now=now, config=config)
         return {"action": "ignore", "reason": conclusion or "ignored", "commands": []}
     if not workflow_file or signature is None:
         if reconciled:
-            save_log(log, log_path, now=now)
+            save_log(log, log_path, now=now, config=config)
         return {"action": "ignore", "reason": "no workflow event", "commands": []}
 
     # A verify failure already consumed this run. Dispatch waits for the next one
     # when a revert is in flight, so the loop does not fix and revert together.
     if revert_sha:
-        save_log(log, log_path, now=now)
+        save_log(log, log_path, now=now, config=config)
         return {
             "action": "revert",
             "reason": "post-merge verify failed",
@@ -1282,7 +1384,7 @@ def handle_event(
     )
     entry["signature_opened_at"] = _signature_opened_at(log, signature["signature"]) or entry["at"]
     log.setdefault("entries", []).append(entry)
-    save_log(log, log_path, now=now)
+    save_log(log, log_path, now=now, config=config)
     return {
         "action": entry["action"],
         "reason": entry["reason"],
@@ -1547,7 +1649,6 @@ def revert_allowed(merge_sha: str) -> bool:
 
 
 __all__ = [
-    "ALLOWED_MODELS",
     "COMPOSER_MODEL",
     "CONFIG_PATH",
     "DATA_WORKFLOW_FILES",

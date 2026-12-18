@@ -86,7 +86,7 @@ Otherwise the loop drafts one task on the existing engineering queue
 | Attempt | Model |
 |---------|--------|
 | First code fix | `composer-2.5` |
-| After one composer attempt fails on that signature | `grok-4.5` |
+| After one composer attempt fails on that signature | strongest Grok the engineering-agent dispatch path accepts (`grok-4.7`) |
 | After two failed fix attempts | Hub: warn finding **Data self-heal needs a human**, plus the Daily-hub bundle. No further dispatch. |
 
 `merge_class` is `data_self_heal` and `auto_merge` is true only when every
@@ -113,9 +113,12 @@ pack Python modules.
 - Post-merge verify: the next run of that workflow. Success marks the row
   verified. The same signature again reverts the merge commit and counts as a
   failed attempt.
-- Daily caps in `docs/data/self_heal_config.json`: 4 dispatches, 3 merges,
-  2 playbook actions per signature.
-- A signature escalates to a human after 2 failed fix attempts.
+- Per signature: 2 playbook actions a day, and a human after 2 failed fix
+  attempts. Those bounds do not limit how many signatures can be opened.
+- Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
+  6 merges, across every signature. The activity log summary records both
+  caps and today's counts (`summary.caps`). A dispatch past 12 is logged as
+  `cap_reached` and is not sent. A merge past 6 is refused by auto-merge.
 - The loop does not dispatch a fix of itself. A failure of
   `data-self-heal.yml` escalates immediately. Its paths are outside the
   auto-merge allowlist.
@@ -126,7 +129,9 @@ pack Python modules.
 ## Activity log {#activity-log}
 
 `docs/data/self_heal_log.json` stores, per row: signature, run link, action
-(playbook or task id), model, PR, merge, verify result, revert.
+(playbook or task id), model, PR, merge, verify result, revert. `summary.caps`
+records the global daily caps and how many dispatches and merges have been
+used today.
 
 Dashboard: Automation → Ops (`#automation/ops`), panel **Data self-heal**.
 It shows recent activity, open signatures, success rate, and median fix latency.
