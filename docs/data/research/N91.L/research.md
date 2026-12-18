@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 15 · Updated 2026-12-18T01:55:14.387551+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-18T02:36:39.310568+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: H1 interim confirms profit, margin and a larger buyback, but £4.2bn net outflows and weaker one-year outperformance partly weaken the screen buy case; no new disclosures since 17 Dec.
+Rationale: Interim filings confirm earnings and margin growth plus a larger buyback, but £4.2bn H1 net outflows and weaker short-term performance partly weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, governance, key_person, accounting
 
 ## Weekly updates
@@ -79,7 +79,7 @@ No new RNS, filings or news in `news_batch_20261217_023532.json` since the 16 De
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
 No material change.
 
-### 2026-12-18T01:55:14.387551+00:00
-No new RNS, filings or news in `news_batch_20261218_015432.json` since the 17 Dec refresh.  
+### 2026-12-18T02:36:39.310568+00:00
+No new RNS, filings or news in `news_batch_20261218_023557.json` since the 17 Dec refresh.  
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
 No material change.
