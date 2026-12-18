@@ -38,6 +38,11 @@ from value_investor.universe_filing_archive_isolation import (
     archive_budget_id,
     budgets_share_quota,
 )
+from value_investor.universe_filing_archive_wall_clock import (
+    HttpTimeout,
+    archive_http_connect_read_timeout,
+    wall_clock_budget_exhausted,
+)
 
 SCHEMA_VERSION = 1
 
@@ -220,6 +225,19 @@ def select_pilot_tickers(
     return list(selected["tickers"])
 
 
+def _archive_http_get_factory() -> tuple[HttpTimeout, Any]:
+    """Bounded connect/read wrapper used for archive-lane discovery and body fetch."""
+    from value_investor.research.filings import _http_get
+
+    timeout = archive_http_connect_read_timeout()
+
+    def getter(url: str, *, headers: dict[str, str] | None = None, timeout: Any = None) -> bytes:
+        _ = timeout
+        return _http_get(url, headers=headers, timeout=archive_http_connect_read_timeout())
+
+    return timeout, getter
+
+
 def _default_discover(market_id: str, ticker: str, company_name: str) -> list[dict[str, Any]]:
     """Primary-source discovery only — no news / deepen fan-out."""
     from value_investor.research.filings import (
@@ -229,6 +247,7 @@ def _default_discover(market_id: str, ticker: str, company_name: str) -> list[di
         resolve_filings_regime,
     )
 
+    http_timeout, http_get = _archive_http_get_factory()
     regime = resolve_filings_regime(market_id, ticker)
     rows: list[dict[str, Any]] = []
     if regime == "sec_edgar":
@@ -248,6 +267,8 @@ def _default_discover(market_id: str, ticker: str, company_name: str) -> list[di
                 ticker=ticker,
                 max_items=DEFAULT_MAX_DISCOVER_ITEMS,
                 lookback_days=400,
+                http_timeout=http_timeout,
+                http_get=http_get,
             )
             or []
         )
@@ -293,8 +314,9 @@ def _infer_source(url: str, regime: str) -> str:
 def _default_body_fetch(url: str, source: str) -> str | None:
     from value_investor.research.filings import fetch_filing_body
 
+    http_timeout, http_get = _archive_http_get_factory()
     _ = source
-    return fetch_filing_body(url)
+    return fetch_filing_body(url, http_timeout=http_timeout, http_get=http_get)
 
 
 def write_cold_objects(
@@ -365,6 +387,7 @@ def assemble_archive_pack_units(
     max_tickers_per_unit: int = DEFAULT_MAX_TICKERS_PER_UNIT,
     max_bodies_per_ticker: int = DEFAULT_MAX_BODIES_PER_TICKER,
     max_http_fetches: int = DEFAULT_MAX_HTTP_FETCHES,
+    wall_clock_deadline: float | None = None,
     discover_fn: DiscoverFn | None = None,
     body_fetch_fn: BodyFetchFn | None = None,
 ) -> dict[str, Any]:
@@ -385,7 +408,18 @@ def assemble_archive_pack_units(
     errors: list[str] = []
     by_source: dict[str, dict[str, int]] = {}
 
+    wall_clock_budget_reached = False
     for unit in units:
+        if wall_clock_deadline is not None and wall_clock_budget_exhausted(wall_clock_deadline):
+            wall_clock_budget_reached = True
+            unit_results.append(
+                {
+                    "unit_id": unit.get("unit_id"),
+                    "status": "skipped_wall_clock",
+                    "market_id": unit.get("market_id"),
+                }
+            )
+            break
         if not budget.can_fetch():
             unit_results.append(
                 {
@@ -421,6 +455,9 @@ def assemble_archive_pack_units(
 
         unit_objects = 0
         for row in tickers:
+            if wall_clock_deadline is not None and wall_clock_budget_exhausted(wall_clock_deadline):
+                wall_clock_budget_reached = True
+                break
             if not budget.can_fetch():
                 break
             tick = row["ticker"]
@@ -508,11 +545,14 @@ def assemble_archive_pack_units(
                     "skipped_hydrated": unit_skipped,
                 }
             )
+        if wall_clock_budget_reached:
+            break
 
     isolation = budget.snapshot()
     return {
         "schema_version": SCHEMA_VERSION,
         "mode": "apply",
+        "wall_clock_budget_reached": wall_clock_budget_reached,
         "units_planned": int(plan.get("unit_count") or len(units)),
         "units_attempted": attempted,
         "units_completed": completed,
