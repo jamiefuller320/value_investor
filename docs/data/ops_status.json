@@ -1,12 +1,12 @@
 {
-  "run_at": "2026-12-18T02:33:21.198581+00:00",
+  "run_at": "2026-12-18T07:48:44.310037+00:00",
   "overall": "warn",
   "findings": [
     {
       "severity": "info",
       "category": "budget",
       "title": "Agent token usage (measuring)",
-      "summary": "Week 2026-W51: raw $92.69, charged $0.0000, tokens 79335090 (in 14533780 / out 960281 / cache_read 63787351 / cache_write 53678). Top jobs: research_memo $72.73 (394 runs), l703_memo_model_shadow $11.34 (12 runs), engineering $8.11 (6 runs). Research memo raw median $0.16 / p90 $0.34 vs ledger estimate $0.40 (394 of 394 runs with cost). Estimated-USD ledger this week $147.18. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
+      "summary": "Week 2026-W51: raw $109.18, charged $0.0000, tokens 92403556 (in 17196227 / out 1187612 / cache_read 73966039 / cache_write 53678). Top jobs: research_memo $89.22 (529 runs), l703_memo_model_shadow $11.34 (12 runs), engineering $8.11 (6 runs). Research memo raw median $0.14 / p90 $0.32 vs ledger estimate $0.40 (529 of 529 runs with cost). Estimated-USD ledger this week $199.98. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -33,7 +33,7 @@
       "severity": "info",
       "category": "research",
       "title": "Library decision-input binds (observe)",
-      "summary": "Graduated library buy-tier names: 376; all four binds true: 148. Gaps: key_filing_bodies=4, fcf_basis_bound=4, overlay_bound=54, memo_recent=224. Largest gap: memo_recent. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/library_decision_input_inventory.json.",
+      "summary": "Graduated library buy-tier names: 376; all four binds true: 149. Gaps: key_filing_bodies=4, fcf_basis_bound=4, overlay_bound=54, memo_recent=223. Largest gap: memo_recent. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/library_decision_input_inventory.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -105,7 +105,7 @@
       "severity": "info",
       "category": "research",
       "title": "Post-sale review queue (observe)",
-      "summary": "Active uncommented post-sale reviews: 36; actioned history=139; candidates sealed+control=83. Accept/Comment/Duplicate observe-only (influences_live=false).",
+      "summary": "Active uncommented post-sale reviews: 36; actioned history=139; candidates sealed+control=80. Accept/Comment/Duplicate observe-only (influences_live=false).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -204,7 +204,7 @@
       "severity": "warn",
       "category": "ingest",
       "title": "Source hosts blocking cloud fetches",
-      "summary": "Investment-used names affected: KPN.AS (library buy tier (aex); alternative: filings.xbrl.org ESEF annual report (annual EPS via the XBRL source, PR #1529) and the ESEF/OAM filing sources). 2 host(s) refuse cloud fetches host-wide: s202.q4cdn.com/886546970: HTTP 403 for 17 days (40 probe(s) in a row); tickers: KPN.AS [library buy tier (aex)] | www.emarketstorage.it: HTTP 403 for 17 days (40 probe(s) in a row); tickers: AZM.MI. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
+      "summary": "Investment-used names affected: KPN.AS (library buy tier (aex); alternative: filings.xbrl.org ESEF annual report (annual EPS via the XBRL source, PR #1529) and the ESEF/OAM filing sources). 2 host(s) refuse cloud fetches host-wide: s202.q4cdn.com/886546970: HTTP 403 for 17 days (41 probe(s) in a row); tickers: KPN.AS [library buy tier (aex)] | www.emarketstorage.it: HTTP 403 for 17 days (41 probe(s) in a row); tickers: AZM.MI. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -258,7 +258,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo job refreshed",
-      "summary": "Spend on. Signals 96, all-but-memo 34, memo needed 21, dry-run requests 0. First tickers: ftse350:FOUR.L, ftse350:N91.L, ftse_mib:MONC.MI. ftse350 signals 33 all_but_memo 16 memo_needed 6; aex signals 0 all_but_memo 0 memo_needed 0; aim signals 4 all_but_memo 0 memo_needed 0; atx signals 4 all_but_memo 0 memo_needed 0; bel20 signals 0 all_but_memo 0 memo_needed 0; cac40 signals 5 all_but_memo 1 memo_needed 0; dax signals 1 all_but_memo 1 memo_needed 0; euro_stoxx50 signals 7 all_but_memo 1 memo_needed 1 Signed exception: a memo is written when a name already passes parts 1–3 and the other three F9-B binds and the memo is missing or older than 21 days, and for a launched episode at review index 63, 126, or 189 whose memo is older than 21 days. Refused: the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, and N138.",
+      "summary": "Spend on. Signals 0, all-but-memo 0, memo needed 0, dry-run requests 0. First tickers: none. No due session. Signed exception: a memo is written when a name already passes parts 1–3 and the other three F9-B binds and the memo is missing or older than 21 days, and for a launched episode at review index 63, 126, or 189 whose memo is older than 21 days. Refused: the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, and N138.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -267,7 +267,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo spend this week",
-      "summary": "2026-W51: 21 memos requested ($8.40 at $0.40), 0 budget skips, 3 memo needed. Since switch-on 2026-11-10: 88 memos ($35.20). weekly_ops cap $640.00, remaining $495.22. Spend-vs-use review due 2026-12-08. 2026-W51 use: 0 used (0 fill, 0 memo_blocked), 21 unused (0 memo_not_ready, 21 nothing). Since switch-on: 11 used, 77 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
+      "summary": "2026-W51: 21 memos requested ($8.40 at $0.40), 0 budget skips, 3 memo needed. Since switch-on 2026-11-10: 88 memos ($35.20). weekly_ops cap $640.00, remaining $443.62. Spend-vs-use review due 2026-12-08. 2026-W51 use: 0 used (0 fill, 0 memo_blocked), 21 unused (0 memo_not_ready, 21 nothing). Since switch-on: 11 used, 77 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -300,10 +300,10 @@
       "action_taken": null
     },
     {
-      "severity": "warn",
+      "severity": "info",
       "category": "research",
-      "title": "Strategy book observe failed",
-      "summary": "Missed the 2026-12-17T21:30:00+00:00 slot (last status 2026-12-16T21:36:36.310369+00:00). The weekday job is strategy-book-forward.yml (17:45 and 21:30 UTC, cron-job.org primary); freshness is tested against the 21:30 slot.",
+      "title": "Strategy book observe refreshed",
+      "summary": "Signals 307, entries that would open 103. Blocked: already_open_skip 194, cooldown_skip 1, f9 1, gate 181, late_signal 2, memo_not_ready 7. First tickers: FOUR.L, MEGP.L, CRM, FIS, NWSA, 2628.HK, NVDA, BS6.SI.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -438,7 +438,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "ftse_mib: 2 of 4 buy-tier charts end before 2026-12-16 after the fetch. First tickers: BZU.MI, IG.MI. The next forward slot retries them. No rememo or ingest.",
+      "summary": "ftse350: 78 of 78 buy-tier charts end before 2026-12-17 after the fetch. First tickers: AEP.L, MGNS.L, ALFA.L, PAF.L, MEGP.L, CURY.L, FGP.L, JSG.L. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -447,7 +447,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "ftse_smallcap: 3 of 3 buy-tier charts end before 2026-12-16 after the fetch. First tickers: CARD.L, CAPD.L, TRI.L. The next forward slot retries them. No rememo or ingest.",
+      "summary": "aex: 9 of 9 buy-tier charts end before 2026-12-17 after the fetch. First tickers: AD.AS, WKL.AS, RAND.AS, AKZA.AS, PRX.AS, ASM.AS, ADYEN.AS, KPN.AS. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -456,7 +456,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "hang_seng: 14 of 14 buy-tier charts end before 2026-12-16 after the fetch. First tickers: 1099.HK, 1378.HK, 2628.HK, 1093.HK, 6690.HK, 0101.HK, 1024.HK, 1113.HK. The next forward slot retries them. No rememo or ingest.",
+      "summary": "aim: 18 of 18 buy-tier charts end before 2026-12-17 after the fetch. First tickers: CAML.L, IPX.L, YNGN.L, MPE.L, TFW.L, RWS.L, CRW.L, CAM.L. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -465,7 +465,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "ibex35: 3 of 3 buy-tier charts end before 2026-12-16 after the fetch. First tickers: REP.MC, AENA.MC, ACS.MC. The next forward slot retries them. No rememo or ingest.",
+      "summary": "atx: 4 of 4 buy-tier charts end before 2026-12-17 after the fetch. First tickers: OMV.VI, STR.VI, ANDR.VI, VOE.VI. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -474,7 +474,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "iseq20: 4 of 4 buy-tier charts end before 2026-12-16 after the fetch. First tickers: OIZ.IR, GL9.IR, MIO.IR, C5H.IR. The next forward slot retries them. No rememo or ingest.",
+      "summary": "bel20: 1 of 1 buy-tier charts end before 2026-12-17 after the fetch. First tickers: UMI.BR. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -483,7 +483,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "nasdaq100: 42 of 42 buy-tier charts end before 2026-12-16 after the fetch. First tickers: CMCSA, GEHC, ROP, INTU, HON, PYPL, MU, FANG. The next forward slot retries them. No rememo or ingest.",
+      "summary": "cac40: 14 of 14 buy-tier charts end before 2026-12-17 after the fetch. First tickers: CA.PA, FGR.PA, ORA.PA, CAP.PA, TTE.PA, DG.PA, EN.PA, SAN.PA. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -492,7 +492,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "omxs30: 11 of 11 buy-tier charts end before 2026-12-16 after the fetch. First tickers: SKF-B.ST, SKA-B.ST, VOLV-B.ST, TEL2-B.ST, ESSITY-B.ST, ERIC-B.ST, BOL.ST, NIBE-B.ST. The next forward slot retries them. No rememo or ingest.",
+      "summary": "dax: 4 of 4 buy-tier charts end before 2026-12-17 after the fetch. First tickers: FME.DE, DHL.DE, MTX.DE, VOW3.DE. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -501,7 +501,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "psi20: 2 of 2 buy-tier charts end before 2026-12-16 after the fetch. First tickers: COR.LS, GALP.LS. The next forward slot retries them. No rememo or ingest.",
+      "summary": "euro_stoxx50: 9 of 9 buy-tier charts end before 2026-12-17 after the fetch. First tickers: DG.PA, SGO.PA, AD.AS, TTE.PA, ENI.MI, DHL.DE, DTE.DE, SAN.PA. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -510,7 +510,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "sp500: 136 of 136 buy-tier charts end before 2026-12-16 after the fetch. First tickers: FIS, CVS, TXT, CMCSA, CI, CTSH, LVS, SWK. The next forward slot retries them. No rememo or ingest.",
+      "summary": "ftse_mib: 4 of 4 buy-tier charts end before 2026-12-17 after the fetch. First tickers: MONC.MI, ENI.MI, BZU.MI, IG.MI. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -519,7 +519,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "asx200: 28 of 28 buy-tier charts end before 2026-12-16 after the fetch. First tickers: HVN.AX, PMV.AX, RRL.AX, CQR.AX, FMG.AX, AAI.AX, EBO.AX, PXA.AX. The next forward slot retries them. No rememo or ingest.",
+      "summary": "ftse_smallcap: 3 of 3 buy-tier charts end before 2026-12-17 after the fetch. First tickers: CARD.L, CAPD.L, TRI.L. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -528,7 +528,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "tsx60: 8 of 8 buy-tier charts end before 2026-12-16 after the fetch. First tickers: OTEX.TO, TECK-B.TO, WSP.TO, MG.TO, ABX.TO, MRU.TO, SAP.TO, L.TO. The next forward slot retries them. No rememo or ingest.",
+      "summary": "hang_seng: 14 of 14 buy-tier charts end before 2026-12-17 after the fetch. First tickers: 1099.HK, 1378.HK, 2628.HK, 1093.HK, 6690.HK, 0101.HK, 1024.HK, 1113.HK. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -537,7 +537,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "smi: 5 of 5 buy-tier charts end before 2026-12-16 after the fetch. First tickers: AMRZ.SW, ALC.SW, NOVN.SW, LOGN.SW, PGHN.SW. The next forward slot retries them. No rememo or ingest.",
+      "summary": "ibex35: 3 of 3 buy-tier charts end before 2026-12-17 after the fetch. First tickers: REP.MC, AENA.MC, ACS.MC. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -546,7 +546,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "sti: 4 of 4 buy-tier charts end before 2026-12-16 after the fetch. First tickers: J36.SI, Y92.SI, G13.SI, BS6.SI. The next forward slot retries them. No rememo or ingest.",
+      "summary": "iseq20: 4 of 4 buy-tier charts end before 2026-12-17 after the fetch. First tickers: OIZ.IR, GL9.IR, MIO.IR, C5H.IR. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -555,7 +555,79 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "us_adr_asia: 2 of 2 buy-tier charts end before 2026-12-16 after the fetch. First tickers: WIT, SONY. The next forward slot retries them. No rememo or ingest.",
+      "summary": "nasdaq100: 42 of 42 buy-tier charts end before 2026-12-17 after the fetch. First tickers: CMCSA, GEHC, ROP, INTU, HON, PYPL, MU, FANG. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "omxs30: 11 of 11 buy-tier charts end before 2026-12-17 after the fetch. First tickers: SKF-B.ST, SKA-B.ST, VOLV-B.ST, TEL2-B.ST, ESSITY-B.ST, ERIC-B.ST, BOL.ST, NIBE-B.ST. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "psi20: 2 of 2 buy-tier charts end before 2026-12-17 after the fetch. First tickers: COR.LS, GALP.LS. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "sp500: 136 of 136 buy-tier charts end before 2026-12-17 after the fetch. First tickers: FIS, CVS, TXT, CMCSA, CI, CTSH, LVS, SWK. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "asx200: 28 of 28 buy-tier charts end before 2026-12-17 after the fetch. First tickers: HVN.AX, PMV.AX, RRL.AX, CQR.AX, FMG.AX, AAI.AX, EBO.AX, PXA.AX. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "tsx60: 8 of 8 buy-tier charts end before 2026-12-17 after the fetch. First tickers: OTEX.TO, TECK-B.TO, WSP.TO, MG.TO, ABX.TO, MRU.TO, SAP.TO, L.TO. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "smi: 5 of 5 buy-tier charts end before 2026-12-17 after the fetch. First tickers: AMRZ.SW, ALC.SW, NOVN.SW, LOGN.SW, PGHN.SW. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "sti: 4 of 4 buy-tier charts end before 2026-12-17 after the fetch. First tickers: J36.SI, Y92.SI, G13.SI, BS6.SI. The next forward slot retries them. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book closes short of session",
+      "summary": "us_adr_asia: 2 of 2 buy-tier charts end before 2026-12-17 after the fetch. First tickers: WIT, SONY. The next forward slot retries them. No rememo or ingest.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -564,7 +636,7 @@
       "severity": "info",
       "category": "research",
       "title": "Data pillar complete names",
-      "summary": "350 of 456 in-scope names complete (77%); +1 newly complete, -0 dropped since 2026-12-17. 7-day: 20 newly complete, net 17, 2.86/day over 7 measured day(s). Top gaps: research_overlay=54, sector_verdict=44, price_chart=44. Memo delivery (28d): 7 not ready vs 69 primary fills. Differentiation: sector_earnings_fallback=369, sector_regional_basis=44, decline_annual_only=233. Accuracy: screen FCF disagrees with filings on 190 of 372. Ingest schedule (7d): 290 runs, 388.9 runner hours, 61 lost, 112 scheduled starts over 60 min late, 19.4 runner hours per newly complete name. Cold store: last run apply_complete at stage 4, 6 apply runs seen in 28d, packs retained: yes, S3 ok (215 indexes restored, 30 files uploaded), buy-tier entry miss rate 27%. Improvement task eng-20261217-01 on research_overlay (round 1). Catalogue buy-tier, separate from the book: 0 of 2471 complete (0%); 0 newly complete. Gaps: price_chart=2471, research_overlay=2471, sector_verdict=2374. Observe-only; the improvement loop queues engineering in the apply pass. See docs/data/complete_names.json.",
+      "summary": "350 of 456 in-scope names complete (77%); +1 newly complete, -0 dropped since 2026-12-17. 7-day: 20 newly complete, net 17, 2.86/day over 7 measured day(s). Top gaps: research_overlay=54, sector_verdict=44, price_chart=44. Memo delivery (28d): 7 not ready vs 69 primary fills. Differentiation: sector_earnings_fallback=369, sector_regional_basis=44, decline_annual_only=233. Accuracy: screen FCF disagrees with filings on 190 of 372. Ingest schedule (7d): 280 runs, 375.2 runner hours, 58 lost, 103 scheduled starts over 60 min late, 18.8 runner hours per newly complete name. Cold store: last run apply_complete at stage 4, 6 apply runs seen in 28d, packs retained: yes, S3 ok (215 indexes restored, 30 files uploaded), buy-tier entry miss rate 27%. Improvement task eng-20261217-01 on research_overlay (round 1). Catalogue buy-tier, separate from the book: 0 of 2471 complete (0%); 0 newly complete. Gaps: price_chart=2471, research_overlay=2471, sector_verdict=2338. Observe-only; the improvement loop queues engineering in the apply pass. See docs/data/complete_names.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -574,15 +646,6 @@
       "category": "research",
       "title": "Strategy book reviews queued",
       "summary": "Strategy book reviews: closed=207 primary=24 companion=183 open_skipped=353 provenance_missing=0. Primary closes are the attention list. Comparison, control, shadow and bench closes are queued beside them. influences_live=false. Opinion model off. Evidence for the version review only. Post-sale notes: notes=24 grounded=24 fail_closed=0. One note per closed primary episode. A missing input has no learning point. influences_live=false.",
-      "auto_fixable": false,
-      "fixed": false,
-      "action_taken": null
-    },
-    {
-      "severity": "info",
-      "category": "research",
-      "title": "Strategy book demo orders placed",
-      "summary": "5 order(s) sent to the Trading 212 demo host this run. The book is unchanged. See docs/ops/strategy-book-demo-mirror.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -600,7 +663,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book demo slippage",
-      "summary": "10 measured fill(s). On-time entries: 10, median -0.2181%. On-time exits: 0, median n/a. Catch-ups: 0, median n/a. Catch-up slippage is versus the book's fill close, kept apart from on-time orders. On-time entries filled: 20 of 20 (100%). FX-converted fills with a conversion fee: 17, median fee 0.1485% of cash, not counted as price slippage. The assumed half-spread is not replaced. See docs/ops/strategy-book-demo-mirror.md.",
+      "summary": "10 measured fill(s). On-time entries: 10, median -0.2181%. On-time exits: 0, median n/a. Catch-ups: 0, median n/a. Catch-up slippage is versus the book's fill close, kept apart from on-time orders. On-time entries filled: 25 of 25 (100%). FX-converted fills with a conversion fee: 17, median fee 0.1485% of cash, not counted as price slippage. The assumed half-spread is not replaced. See docs/ops/strategy-book-demo-mirror.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -609,7 +672,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book FX rates refreshed",
-      "summary": "Observe-only USD closes: CHF 2026-10-01 to 2026-12-16 (56); SEK 2026-10-01 to 2026-12-16 (58); HKD 2026-10-01 to 2026-12-16 (58); SGD 2026-10-01 to 2026-12-16 (58). influences_live is false. The fair-cost formula is unchanged.",
+      "summary": "Observe-only USD closes: CHF 2026-10-01 to 2026-12-18 (58); SEK 2026-10-01 to 2026-12-18 (60); HKD 2026-10-01 to 2026-12-18 (60); SGD 2026-10-01 to 2026-12-18 (60). influences_live is false. The fair-cost formula is unchanged.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -678,28 +741,46 @@
       "action_taken": null
     },
     {
-      "severity": "warn",
+      "severity": "info",
       "category": "research",
-      "title": "Strategy book memo-free shadow stale",
-      "summary": "Shadow store is older than the 2026-12-17T21:30:00+00:00 slot (generated_at 2026-12-16T21:36:59.705962+00:00). No rememo or ingest.",
+      "title": "Strategy book memo-free shadow refreshed",
+      "summary": "Shadow episodes 101 (open 75, mature 0, pending fill 8). Markets: aex 1, aim 1, asx200 11, bel20 1, dax 1, ftse350 31, ftse_mib 1, hang_seng 4. Failed-bind labels: fcf_basis_bound 1, memo_recent 64, none 37. Early-outcome board ok (minimum 8). Report-only. It does not open book episodes.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
     },
     {
-      "severity": "warn",
+      "severity": "info",
       "category": "research",
-      "title": "Strategy book memo-ranking shadow stale",
-      "summary": "Memo-ranking shadow is older than the 2026-12-17T21:30:00+00:00 slot (generated_at 2026-12-16T21:37:22.991902+00:00). No rememo or ingest.",
+      "title": "Strategy book memo-ranking shadow refreshed",
+      "summary": "Candidates 284 (filled 86, skipped for a slot 17, gate-rejected 181, scored 23). Signal markets with no buy: atx, euro_stoxx50, ftse_smallcap, omxs30, psi20. Readout awaiting_closed_outcomes; counts_as_evidence False. Observe-only.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
     },
     {
-      "severity": "warn",
+      "severity": "info",
       "category": "research",
-      "title": "Strategy book memo model shadow stale",
-      "summary": "Shadow store is older than the 2026-12-17T21:30:00+00:00 slot (generated_at 2026-12-16T23:22:15.827022+00:00). No rememo and no model switch.",
+      "title": "Strategy book memo-ranking cost",
+      "summary": "Full width is $0.4 a candidate a day, about $21.85 a weekday week, inside the $640 safety ceiling (practical cap lifted 2026-11-22 because Composer credit is spare; kept at review 2026-12-09). The weekday job requests missing or stale observe memos. influences_live stays false. This does not turn on live capital.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book memo-ranking input gaps",
+      "summary": "P1 cite rank on strategy-book candidates, top overlay_bound. 1.overlay_bound unlocks 53, 2.key_filing_bodies unlocks 5, 3.memo_recent unlocks 1, 4.fcf_basis_bound unlocks 0. No ingest. Names outside this candidate set are not counted.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book memo model shadow refreshed",
+      "summary": "Signals 206. composer-2.5 scored 0 hits 0 hit_rate n/a; grok-4.6 scored 0 hits 0 hit_rate n/a. Early marks with s10 74; 63-session outcomes 24. Decision inconclusive_keep (recorded). Live model composer-2.5 unchanged. Observe-only. It does not feed the book or rememo live names.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -825,7 +906,7 @@
       "severity": "info",
       "category": "research",
       "title": "Trading 212 catalogue fresh",
-      "summary": "Catalogue age 3.19 days (fetched 2026-12-14T22:15:39.600620+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
+      "summary": "Catalogue age 3.4 days (fetched 2026-12-14T22:15:39.600620+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null
@@ -950,20 +1031,20 @@
       "max_age_hours": 30,
       "last_success_at": "2026-12-17T20:25:16+00:00",
       "last_success_run_id": 50149719636,
-      "age_hours": 6.3,
+      "age_hours": 11.5,
       "stale": false,
-      "recent_failures_24h": 1,
+      "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
     },
     {
       "workflow": "automation-orchestrator.yml",
       "name": "Automation Orchestrator",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
       "last_success_at": "2026-12-17T17:15:59+00:00",
       "last_success_run_id": 50111495527,
-      "age_hours": 9.4,
+      "age_hours": 14.6,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -974,9 +1055,9 @@
       "expected_today": true,
       "past_email_ready": false,
       "max_age_hours": 3,
-      "last_success_at": "2026-12-18T02:15:39+00:00",
-      "last_success_run_id": 50207929242,
-      "age_hours": 0.4,
+      "last_success_at": "2026-12-18T07:15:41+00:00",
+      "last_success_run_id": 50246646125,
+      "age_hours": 0.6,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -987,9 +1068,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 1,
-      "last_success_at": "2026-12-18T02:30:52+00:00",
-      "last_success_run_id": 50209985135,
-      "age_hours": 0.2,
+      "last_success_at": "2026-12-18T07:50:35+00:00",
+      "last_success_run_id": 50251469555,
+      "age_hours": 0.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1002,7 +1083,7 @@
       "max_age_hours": 28,
       "last_success_at": "2026-12-16T18:10:25+00:00",
       "last_success_run_id": 49868361556,
-      "age_hours": 32.5,
+      "age_hours": 37.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1015,7 +1096,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-13T23:55:57+00:00",
       "last_success_run_id": 49181698650,
-      "age_hours": 98.8,
+      "age_hours": 104.0,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1028,7 +1109,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-14T06:52:55+00:00",
       "last_success_run_id": 49230565803,
-      "age_hours": 91.8,
+      "age_hours": 97.0,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1041,7 +1122,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-13T21:31:37+00:00",
       "last_success_run_id": 49166581363,
-      "age_hours": 101.2,
+      "age_hours": 106.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1054,7 +1135,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-13T07:28:01+00:00",
       "last_success_run_id": 49081925073,
-      "age_hours": 115.2,
+      "age_hours": 120.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1067,7 +1148,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-14T03:52:36+00:00",
       "last_success_run_id": 49208332783,
-      "age_hours": 94.8,
+      "age_hours": 100.0,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1080,7 +1161,7 @@
       "max_age_hours": 28,
       "last_success_at": "2026-12-17T11:28:13+00:00",
       "last_success_run_id": 50042275194,
-      "age_hours": 15.2,
+      "age_hours": 20.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1091,9 +1172,9 @@
       "expected_today": true,
       "past_email_ready": false,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-17T18:23:55+00:00",
-      "last_success_run_id": 50125488569,
-      "age_hours": 8.3,
+      "last_success_at": "2026-12-18T02:30:27+00:00",
+      "last_success_run_id": 50209925837,
+      "age_hours": 5.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1122,7 +1203,7 @@
         "20 6 * * *"
       ],
       "last_due_at": "2026-12-17T06:20:00+00:00",
-      "last_success_at": "2026-12-17T13:08:01+00:00",
+      "last_success_at": "2026-12-18T06:20:29+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1163,8 +1244,8 @@
         "15 14 * * 1-5",
         "15 15 * * 1-5"
       ],
-      "last_due_at": "2026-12-17T15:15:00+00:00",
-      "last_success_at": "2026-12-18T00:45:36+00:00",
+      "last_due_at": "2026-12-18T00:45:00+00:00",
+      "last_success_at": "2026-12-18T05:52:49+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1265,8 +1346,8 @@
         "40 4,5,19,20 * * 1-5",
         "10 15,16 * * 1-5"
       ],
-      "last_due_at": "2026-12-17T20:40:00+00:00",
-      "last_success_at": "2026-12-17T23:03:21+00:00",
+      "last_due_at": "2026-12-18T04:40:00+00:00",
+      "last_success_at": "2026-12-18T05:40:36+00:00",
       "stale": false,
       "recent_failures_24h": 1,
       "unresolved_failures_24h": 0
