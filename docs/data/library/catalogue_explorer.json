@@ -10289,34 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "WOPEY_US_EQ",
-      "venue": "US",
-      "yahoo": "WOPEY",
-      "isin": "US9802283088",
-      "name": "WDS",
-      "seconds": 6.003,
-      "outcome": "miss",
-      "at": "2026-12-18T20:48:27.044057+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "insufficient_data",
-        "fits": false,
-        "data_quality_score": 0.0,
-        "seconds": 4.131
-      },
-      "quoted_yahoo": "WOPEY",
-      "screen_yahoo": "WOPEY",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 4.131,
-      "signal": "insufficient_data",
-      "rescreen": true,
-      "rescreen_kind": "home"
-    },
-    {
       "t212_ticker": "1E2d_EQ",
       "venue": "DE",
       "yahoo": "1E2.DE",
@@ -11405,6 +11377,34 @@
       "home_resolved": true,
       "screen_seconds": 0.737,
       "signal": "avoid",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "2B4d_EQ",
+      "venue": "DE",
+      "yahoo": "2B4.DE",
+      "isin": "SE0009858152",
+      "name": "2B4",
+      "seconds": 23.833,
+      "outcome": "miss",
+      "at": "2026-12-18T21:07:50.883839+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.774
+      },
+      "quoted_yahoo": "2B4.DE",
+      "screen_yahoo": "BONEX.ST",
+      "home_yahoo": "BONEX.ST",
+      "home_basis": "isin",
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": true,
+      "screen_seconds": 0.774,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -141149,38 +141149,54 @@
       "home_yahoo": "ANORA.HE",
       "screen_yahoo": "ANORA.HE",
       "home_basis": "isin"
+    },
+    {
+      "t212_ticker": "2B4d_EQ",
+      "yahoo": "2B4.DE",
+      "name": "2B4",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-18T21:07:50.883839+00:00",
+      "home_yahoo": "BONEX.ST",
+      "screen_yahoo": "BONEX.ST",
+      "home_basis": "isin"
     }
   ],
   "last": {
-    "t212_ticker": "2AEd_EQ",
+    "t212_ticker": "2B4d_EQ",
     "venue": "DE",
-    "yahoo": "2AE.DE",
-    "isin": "CA00762V1094",
-    "name": "2AE",
-    "seconds": 40.759,
+    "yahoo": "2B4.DE",
+    "isin": "SE0009858152",
+    "name": "2B4",
+    "seconds": 23.833,
     "outcome": "miss",
-    "at": "2026-12-18T21:07:11.316308+00:00",
+    "at": "2026-12-18T21:07:50.883839+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.737
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.774
     },
-    "quoted_yahoo": "2AE.DE",
-    "screen_yahoo": "ARE.TO",
-    "home_yahoo": "ARE.TO",
+    "quoted_yahoo": "2B4.DE",
+    "screen_yahoo": "BONEX.ST",
+    "home_yahoo": "BONEX.ST",
     "home_basis": "isin",
     "library_market": null,
     "library_ticker": null,
     "home_resolved": true,
-    "screen_seconds": 0.737,
-    "signal": "avoid",
+    "screen_seconds": 0.774,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "2B4d_EQ"
+    }
   },
-  "updated_at": "2026-12-18T21:07:11.316308+00:00",
+  "updated_at": "2026-12-18T21:07:50.883839+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -143003,7 +143019,8 @@
     "28QD_EQ",
     "29H0D_EQ",
     "29WD_EQ",
-    "2AED_EQ"
+    "2AED_EQ",
+    "2B4D_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T21:07:11.341049+00:00"
+  "home_rescreen_progress_at": "2026-12-18T21:07:50.908335+00:00"
 }
