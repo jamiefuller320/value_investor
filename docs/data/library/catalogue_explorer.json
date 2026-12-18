@@ -10289,35 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "ACM_US_EQ",
-      "venue": "US",
-      "yahoo": "ACM",
-      "isin": "US00766T1007",
-      "name": "ACM",
-      "seconds": 2.392,
-      "outcome": "saved",
-      "at": "2026-12-18T19:59:23.959677+00:00",
-      "rows": 19,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.69
-      },
-      "quoted_yahoo": "ACM",
-      "screen_yahoo": "ACM",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.69,
-      "signal": "hold",
-      "rescreen": true,
-      "rescreen_kind": "rolling",
-      "rolling_tier": "hold_avoid"
-    },
-    {
       "t212_ticker": "KRYAY_US_EQ",
       "venue": "US",
       "yahoo": "KRYAY",
@@ -11413,6 +11384,34 @@
       "home_resolved": true,
       "screen_seconds": 4.205,
       "signal": "insufficient_data",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "KBGGY_US_EQ",
+      "venue": "US",
+      "yahoo": "KBGGY",
+      "isin": "US50048U2015",
+      "name": "KBGGY",
+      "seconds": 17.761,
+      "outcome": "miss",
+      "at": "2026-12-18T20:17:26.148648+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.79
+      },
+      "quoted_yahoo": "KBGGY",
+      "screen_yahoo": "KOG.OL",
+      "home_yahoo": "KOG.OL",
+      "home_basis": "lei",
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": true,
+      "screen_seconds": 0.79,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -55511,6 +55510,9 @@
       "signal": "buy",
       "status": "done",
       "queued_at": "2026-11-24T13:53:02.648066+00:00",
+      "home_yahoo": "KOG.OL",
+      "screen_yahoo": "KOG.OL",
+      "home_basis": "lei",
       "ingest": {
         "seconds": 2.204,
         "financial_years": 5,
@@ -140801,35 +140803,40 @@
     }
   ],
   "last": {
-    "t212_ticker": "JBSAY_US_EQ",
+    "t212_ticker": "KBGGY_US_EQ",
     "venue": "US",
-    "yahoo": "JBSAY",
-    "isin": "NL0015002J37",
-    "name": "JBS",
-    "seconds": 24.472,
+    "yahoo": "KBGGY",
+    "isin": "US50048U2015",
+    "name": "KBGGY",
+    "seconds": 17.761,
     "outcome": "miss",
-    "at": "2026-12-18T20:16:53.994475+00:00",
+    "at": "2026-12-18T20:17:26.148648+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "insufficient_data",
-      "fits": false,
-      "data_quality_score": 0.0,
-      "seconds": 4.205
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.79
     },
-    "quoted_yahoo": "JBSAY",
-    "screen_yahoo": "2299603D.AS",
-    "home_yahoo": "2299603D.AS",
+    "quoted_yahoo": "KBGGY",
+    "screen_yahoo": "KOG.OL",
+    "home_yahoo": "KOG.OL",
     "home_basis": "lei",
     "library_market": null,
     "library_ticker": null,
     "home_resolved": true,
-    "screen_seconds": 4.205,
-    "signal": "insufficient_data",
+    "screen_seconds": 0.79,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "KBGGY_US_EQ"
+    }
   },
-  "updated_at": "2026-12-18T20:16:53.994475+00:00",
+  "updated_at": "2026-12-18T20:17:26.148648+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -142175,7 +142182,8 @@
     "SHIP_US_EQ",
     "SHMD_US_EQ",
     "SHMUY_US_EQ",
-    "JBSAY_US_EQ"
+    "JBSAY_US_EQ",
+    "KBGGY_US_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T20:16:54.019145+00:00"
+  "home_rescreen_progress_at": "2026-12-18T20:17:26.173018+00:00"
 }
