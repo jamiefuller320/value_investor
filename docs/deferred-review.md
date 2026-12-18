@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-15T19:36:10+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-18T17:27:19+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -331,6 +331,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N299 | **German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)** | Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity. | Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired. |
 | N300 | **US OTC non-SEC filing source for catalogue buy tier** | Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers. | Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired. |
 | N301 | **Catalogue venues Milan and Oslo** | The catalogue explorer walks US, Xetra, LSE, then CA, Paris, Madrid, SIX, Brussels, Vienna, Amsterdam and Lisbon. Milan and Oslo are one STOCK each and are not in that walk. | When the catalogue explorer has screened the unheld CA, PA, MC, SW, BE, AT, AS, PT and BB stocks added in the home-listing venues change. |
+| N303 | **Let data self-heal edit contended push and archive-pack files** | Push races are rerun. The loop does not edit gha_commit_artifacts.sh, the ingest push scripts, or universe-filing-archive-pack.yml while the main-push and archive-pack workers are in flight. | The main push contention and archive-pack nightly timeout changes have merged to main. |
 
 ---
 
@@ -829,6 +830,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L746 | **Per-slot ingest yield ledger for schedule tuning** | Record names improved and bodies added per ingest run for every lane (sprint, sprint 2, maintenance, euro, weekday loop), so the ingest-schedule target can be tuned on yield per slot rather than only on lost runs and late starts. Today only the weekday loop and maintenance capacity samples carry per-run outcomes. | The ingest_schedule improvement target has been improved or escalated once, or the owner asks to retime slots on yield |
 | L749 | **Verify cron-job.org primary jobs exist from ops-monitor** | The scheduled workflow watch catches a missing cron-job.org primary only when the GitHub fallback cron starts late. A daily read of the cron-job.org job list against scripts/import_cron_jobs.py specs would name a missing or disabled primary directly. | A workflow-overdue finding traced to a missing cron-job.org job, or CRONJOB_API_KEY is available to the ops-monitor workflow |
 | L750 | **Audit budget-cap stops outside the memo comparison for silent waits** | strategy_book_observe, the UK tape/replay, US rehearsal, memo ranking shadow and the Sharadar adapter record budget stops. Check each raises a finding while work is owed and the cap cannot pay, as the memo judge now does. | After the scheduled workflow watch and judge cap-blocked finding have run for two weeks without false alarms |
+| L758 | **Scan full logs for data-workflow warnings** | Data self-heal treats a failed step inside a green run as a warning via the jobs API. A full-log or annotation scan of every successful data run was left out because it downloads every log. | A data workflow keeps shipping continue-on-error warnings that the jobs API does not mark as a failed step. |
 
 ---
 
