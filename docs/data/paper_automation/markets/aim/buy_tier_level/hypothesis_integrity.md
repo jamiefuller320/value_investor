@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-17T14:18:55.956743+00:00
+Track: `buy_tier_level` · updated 2026-12-18T14:18:39.495200+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 16 (38% count, 38% NAV)
+- Losers: **6** / 17 (35% count, 36% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -25,7 +25,7 @@ Track: `buy_tier_level` · updated 2026-12-17T14:18:55.956743+00:00
 - conviction 51%
 
 ### CAM.L — weakening / watch_review (-9.5%)
-- research verdict caution
+- research verdict neutral
 - still buy
 - cheapness family still passes
 
@@ -98,6 +98,13 @@ Track: `buy_tier_level` · updated 2026-12-17T14:18:55.956743+00:00
 - conviction 19% below intact floor
 - still buy
 - cheapness family still passes
+
+### KGH.L — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 58%
 
 ### YNGA.L — intact / hold_tolerate (+3.2%)
 - still buy

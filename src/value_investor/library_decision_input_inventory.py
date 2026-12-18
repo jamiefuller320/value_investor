@@ -25,6 +25,8 @@ from value_investor.decision_input_inventory import (
     _overlay_bound,
 )
 from value_investor.paper_fund import BUY_SIGNALS
+from value_investor.research.overlay_refresh import install_gap_fill_peer_manifest_scope_guard
+from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.scoring.fcf import (
     compute_filing_aligned_fcf,
     fcf_basis_divergence_flagged,
@@ -414,6 +416,8 @@ def _buy_tier_members(
                 "name": str(row.get("name") or ""),
                 "signal": str(row.get("signal") or ""),
                 "free_cashflow": _number(row.get("free_cashflow")),
+                "adjusted_signal": _clean_text(row.get("adjusted_signal")),
+                "research_verdict": _clean_text(row.get("research_verdict")),
             }
         return members, summary_at, "latest_signals"
 
@@ -426,6 +430,8 @@ def _buy_tier_members(
             "name": str(row.get("name") or ""),
             "signal": signal,
             "free_cashflow": _number(row.get("free_cashflow")),
+            "adjusted_signal": _clean_text(row.get("adjusted_signal")),
+            "research_verdict": _clean_text(row.get("research_verdict")),
         }
     return members, run_at, "screen_run"
 
@@ -450,9 +456,15 @@ def _row_for_name(
     age = _memo_age_days(memo_at, now=as_of)
     memo_recent = bool(has_memo and age is not None and age <= float(memo_max_age_days))
 
-    run_row = run_row or {}
-    adjusted = _clean_text(run_row.get("adjusted_signal"))
-    run_verdict = _clean_text(run_row.get("research_verdict"))
+    had_screen_run_row = bool(run_row)
+    run_payload = run_row or {}
+    signal = str(member.get("signal") or "hold")
+    adjusted = _clean_text(run_payload.get("adjusted_signal")) or _clean_text(
+        member.get("adjusted_signal")
+    )
+    run_verdict = _clean_text(run_payload.get("research_verdict")) or _clean_text(
+        member.get("research_verdict")
+    )
     if run_verdict:
         verdict = run_verdict
         verdict_source = "screen_run"
@@ -462,6 +474,13 @@ def _row_for_name(
     else:
         verdict = None
         verdict_source = None
+
+    if not adjusted and verdict:
+        adjusted = compute_adjusted_signal(signal, verdict)
+        if verdict_source == "research_json" and not had_screen_run_row:
+            verdict_source = "research_json_join"
+        elif verdict_source == "screen_run" and not _clean_text(run_payload.get("adjusted_signal")):
+            verdict_source = "screen_run_join"
 
     overlay = _overlay_bound({"adjusted_signal": adjusted}, research_verdict=verdict)
     fcf = evaluate_library_fcf_basis(
@@ -490,8 +509,8 @@ def _row_for_name(
         "adjusted_signal": adjusted,
         "research_verdict": verdict,
         "research_verdict_source": verdict_source,
-        "screen_run_at": run_at.isoformat() if run_at and run_row else None,
-        "screen_run_file": run_name if run_row else None,
+        "screen_run_at": run_at.isoformat() if run_at and had_screen_run_row else None,
+        "screen_run_file": run_name if had_screen_run_row else None,
         "key_filing_bodies": bool(index["key_bodies"]),
         "fcf_basis_bound": bool(fcf["fcf_basis_bound"]),
         "fcf_basis_overlay": fcf["fcf_basis_overlay"],
@@ -677,6 +696,8 @@ def ops_finding_from_library_decision_input_inventory(payload: dict[str, Any]) -
         "auto_fixable": False,
     }
 
+
+install_gap_fill_peer_manifest_scope_guard()
 
 __all__ = [
     "DEFAULT_LIBRARY_ROOT",
