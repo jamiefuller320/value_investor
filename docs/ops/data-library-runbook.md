@@ -26,8 +26,26 @@ reopens them. ADR / Xetra second listings with zero filings stay open under
 worker.
 
 Ops monitor finding **Catalogue explorer** quotes rollups (at parity, open
-fillable, awaiting home listing, set aside by reason). Recompute handoff flags
-without re-ingest:
+fillable, awaiting home listing, set aside by reason). After the first-time
+venue walk and home-listing resolves, stream 1 also **rolls re-screens**
+completed names (oldest first): active buy-tier handoffs not set aside (target
+freshness 14 days), then hold/avoid, then `insufficient_data` weekly. Daily
+budget: **500** re-screens (`ROLLING_RESCREEN_DAILY_BUDGET` in
+`catalogue_explorer.py`), shared across slot commits on a UTC day and applied
+only after first-time / home-listing work in the same catalogue step.
+Dated screen rows append to
+`docs/data/library/catalogue_explorer/history/YYYY-MM-DD.jsonl.gz`. Buy-tier
+names that re-screen to hold/avoid get `status=left_tier` (row kept); a later
+buy screens them back onto the handoff queue.
+
+Smoke / projection (no state write by default):
+
+```bash
+ftse-library catalogue-rolling-smoke --limit 20 --json
+ftse-library catalogue-rolling-projection --json
+```
+
+Recompute handoff flags without re-ingest:
 
 ```bash
 ftse-library catalogue-parity-migrate          # apply

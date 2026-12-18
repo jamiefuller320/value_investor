@@ -2169,6 +2169,7 @@ def check_catalogue_explorer(
                 state,
                 home_listings=home_listings,
                 ticker_case=ticker_case,
+                library_root=path.parent,
             ),
             auto_fixable=False,
         )

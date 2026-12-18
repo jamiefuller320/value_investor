@@ -839,6 +839,31 @@ def build_parser() -> argparse.ArgumentParser:
     catalogue_p.add_argument("--json-path", type=Path, default=None)
     catalogue_p.set_defaults(func=cmd_catalogue_explore)
 
+    rolling_smoke_p = sub.add_parser(
+        "catalogue-rolling-smoke",
+        parents=[common],
+        help="Run bounded rolling re-screens (optional persist) for smoke tests",
+    )
+    rolling_smoke_p.add_argument("--limit", type=int, default=20)
+    rolling_smoke_p.add_argument(
+        "--persist",
+        action="store_true",
+        help="Write catalogue_explorer.json and name artifacts (default: dry-run)",
+    )
+    rolling_smoke_p.add_argument("--json", action="store_true")
+    rolling_smoke_p.add_argument("--json-path", type=Path, default=None)
+    rolling_smoke_p.set_defaults(func=cmd_catalogue_rolling_smoke)
+
+    rolling_proj_p = sub.add_parser(
+        "catalogue-rolling-projection",
+        parents=[common],
+        help="Project slot throughput and days until buy-tier screens are fresh",
+    )
+    rolling_proj_p.add_argument("--slot-seconds", type=float, default=12900.0)
+    rolling_proj_p.add_argument("--json", action="store_true")
+    rolling_proj_p.add_argument("--json-path", type=Path, default=None)
+    rolling_proj_p.set_defaults(func=cmd_catalogue_rolling_projection)
+
     handoff_p = sub.add_parser(
         "catalogue-handoff",
         parents=[common],
@@ -2648,6 +2673,44 @@ def cmd_ingest_hunt_finish(args: argparse.Namespace) -> int:
     payload["lane"] = args.lane
     if args.json or args.json_path is not None:
         _emit_cli_json(payload, args)
+    return 0
+
+
+def cmd_catalogue_rolling_smoke(args: argparse.Namespace) -> int:
+    from value_investor.catalogue_explorer import run_rolling_rescreen_smoke
+
+    payload = run_rolling_rescreen_smoke(
+        args.root,
+        limit=int(args.limit),
+        persist=bool(args.persist),
+    )
+    if args.json or args.json_path is not None:
+        _emit_cli_json(payload, args)
+    else:
+        print(
+            f"rolling-smoke ran={payload.get('ran')} "
+            f"tiers={payload.get('tiers')} persist={payload.get('persist')}"
+        )
+    return 0
+
+
+def cmd_catalogue_rolling_projection(args: argparse.Namespace) -> int:
+    from value_investor.catalogue_explorer import load_state, project_rolling_rescreen_slot
+
+    payload = project_rolling_rescreen_slot(
+        load_state(args.root),
+        library_root=args.root,
+        slot_seconds=float(args.slot_seconds),
+    )
+    if args.json or args.json_path is not None:
+        _emit_cli_json(payload, args)
+    else:
+        print(
+            "rolling-projection "
+            f"stale={payload.get('stale_buy_tier')} "
+            f"per_slot={payload.get('projected_screens_per_slot')} "
+            f"days={payload.get('projected_days_until_buy_tier_fresh')}"
+        )
     return 0
 
 
