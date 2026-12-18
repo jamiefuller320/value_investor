@@ -192,3 +192,41 @@ def refresh_paper_auto_reports(
         doc_count = max(doc_count, refresh_research_overlay(output_dir))
 
     return bundle_path if bundle_path.exists() else output_dir / "email_reports.json"
+
+
+def install_gap_fill_peer_manifest_scope_guard() -> None:
+    """Keep isolated gap-fill source dirs from refreshing committed research manifests.
+
+    ``prepare_gap_fill_source_pack`` hooks call ``attach_peer_model_pass_table``.
+    When ``sources_dir`` is a flat tmp folder (not ``…/research/{ticker}/sources``),
+    the peer helper used to treat ``output_dir=None`` as permission to rewrite manifests
+    under ``docs/data/research``. Scope those runs to the isolated dir instead.
+    """
+    from value_investor.scoring import peer_model_pass_table as ppt
+
+    if getattr(install_gap_fill_peer_manifest_scope_guard, "_installed", False):
+        return
+    install_gap_fill_peer_manifest_scope_guard._installed = True
+
+    original_attach = ppt.attach_peer_model_pass_table
+
+    def attach_peer_model_pass_table_scoped(
+        sources_dir: Path,
+        ticker: str,
+        *,
+        sector: str | None = None,
+        output_dir: Path | None = None,
+        market: str | None = None,
+    ) -> dict[str, Any]:
+        if output_dir is None and ppt._output_dir_from_sources_dir(Path(sources_dir)) is None:
+            output_dir = Path(sources_dir)
+        return original_attach(
+            sources_dir,
+            ticker,
+            sector=sector,
+            output_dir=output_dir,
+            market=market,
+        )
+
+    ppt.attach_peer_model_pass_table = attach_peer_model_pass_table_scoped
+    ppt.ensure_gap_fill_peer_table_hooks()

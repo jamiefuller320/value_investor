@@ -524,6 +524,51 @@ def test_disk_verdict_is_point_in_time(tmp_path: Path) -> None:
     assert future["memo_at"] == "2026-09-01T00:00:00+00:00"
 
 
+def test_overlay_joins_memo_verdict_when_screen_run_missing_buy_row(tmp_path: Path) -> None:
+    """Buy-tier CSV row without a matching history signal still binds overlay from memos."""
+    status = tmp_path / "market_status.json"
+    _write_status(status, graduated=["alpha"], skipped=[])
+    screen = _screen(tmp_path, "alpha")
+    research = screen / "research"
+    _write_summary(screen, "2026-11-04T00:00:00+00:00")
+    _write_signals(
+        screen,
+        [
+            {
+                "ticker": "ORPH",
+                "name": "Orphan Buy",
+                "signal": "buy",
+                "free_cashflow": "150",
+            },
+        ],
+    )
+    _write_run(
+        screen,
+        "20261101_120000",
+        "2026-11-01T12:00:00+00:00",
+        [_signal("OTHER", "buy", "150", adjusted="buy", verdict="accumulate")],
+    )
+    _write_research(research, "ORPH", updated_at=FRESH, verdict="accumulate")
+    _write_index(research, "ORPH", fetched_at=BEFORE)
+    _write_financials(research, "ORPH", fetched_at=BEFORE)
+
+    payload = run_library_decision_input_inventory(
+        library_root=tmp_path,
+        market_status_path=status,
+        store_path=tmp_path / "store.json",
+        as_of=AS_OF,
+        persist=False,
+    )
+    row = _row(payload, "alpha", "ORPH")
+    assert row["overlay_bound"] is True
+    assert row["research_verdict"] == "accumulate"
+    assert row["research_verdict_source"] == "research_json_join"
+    assert row["adjusted_signal"] == "buy"
+    assert row["screen_run_at"] is None
+    assert "overlay_bound" not in row["gaps"]
+    assert row["memo_recent"] is True
+
+
 def test_undated_bridge_does_not_bind(tmp_path: Path) -> None:
     research = tmp_path / "ZZZ"
     sources = research / "sources"
