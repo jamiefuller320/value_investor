@@ -10289,34 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "ARREF_US_EQ",
-      "venue": "US",
-      "yahoo": "ARREF",
-      "isin": "CA03074G1090",
-      "name": "ARREF",
-      "seconds": 0.889,
-      "outcome": "miss",
-      "at": "2026-12-18T19:25:52.102045+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "buy",
-        "fits": true,
-        "data_quality_score": 0.95,
-        "seconds": 0.777
-      },
-      "quoted_yahoo": "ARREF",
-      "screen_yahoo": "ARG.TO",
-      "home_yahoo": "ARG.TO",
-      "home_basis": "isin",
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": true,
-      "screen_seconds": 0.777,
-      "signal": "buy",
-      "rescreen": true,
-      "rescreen_kind": "home"
-    },
-    {
       "t212_ticker": "ARZGY_US_EQ",
       "venue": "US",
       "yahoo": "ARZGY",
@@ -11408,6 +11380,34 @@
       "home_resolved": true,
       "screen_seconds": 0.68,
       "signal": "hold",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "DTEGY_US_EQ",
+      "venue": "US",
+      "yahoo": "DTEGY",
+      "isin": "US2515661054",
+      "name": "DTEGY",
+      "seconds": 0.712,
+      "outcome": "saved",
+      "at": "2026-12-18T19:43:18.098402+00:00",
+      "rows": 1,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.71
+      },
+      "quoted_yahoo": "DTEGY",
+      "screen_yahoo": "DTE.DE",
+      "home_yahoo": "DTE.DE",
+      "home_basis": "lei",
+      "library_market": "dax",
+      "library_ticker": "DTE.DE",
+      "home_resolved": true,
+      "screen_seconds": 0.71,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -34403,6 +34403,11 @@
       "signal": "buy",
       "status": "done",
       "queued_at": "2026-11-23T23:29:58.376993+00:00",
+      "home_yahoo": "DTE.DE",
+      "screen_yahoo": "DTE.DE",
+      "library_ticker": "DTE.DE",
+      "library_market": "dax",
+      "home_basis": "lei",
       "ingest": {
         "seconds": 1.99,
         "financial_years": 4,
@@ -140573,35 +140578,47 @@
     }
   ],
   "last": {
-    "t212_ticker": "DTEA_US_EQ",
+    "t212_ticker": "DTEGY_US_EQ",
     "venue": "US",
-    "yahoo": "DTEA",
-    "isin": "CA2386611024",
-    "name": "DTEAF",
-    "seconds": 0.73,
-    "outcome": "miss",
-    "at": "2026-12-18T19:43:04.312668+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "DTEGY",
+    "isin": "US2515661054",
+    "name": "DTEGY",
+    "seconds": 0.712,
+    "outcome": "saved",
+    "at": "2026-12-18T19:43:18.098402+00:00",
+    "rows": 1,
+    "filings": [
+      {
+        "title": null,
+        "date": null,
+        "url": "https://report.telekom.com/annual-report-2025/_assets/downloads/entire-dtag-ar25.pdf",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "hold",
-      "fits": false,
+      "signal": "buy",
+      "fits": true,
       "data_quality_score": 1.0,
-      "seconds": 0.68
+      "seconds": 0.71
     },
-    "quoted_yahoo": "DTEA",
-    "screen_yahoo": "DTEA.V",
-    "home_yahoo": "DTEA.V",
-    "home_basis": "isin",
-    "library_market": null,
-    "library_ticker": null,
+    "quoted_yahoo": "DTEGY",
+    "screen_yahoo": "DTE.DE",
+    "home_yahoo": "DTE.DE",
+    "home_basis": "lei",
+    "library_market": "dax",
+    "library_ticker": "DTE.DE",
     "home_resolved": true,
-    "screen_seconds": 0.68,
-    "signal": "hold",
+    "screen_seconds": 0.71,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "DTEGY_US_EQ"
+    }
   },
-  "updated_at": "2026-12-18T19:43:04.312668+00:00",
+  "updated_at": "2026-12-18T19:43:18.098402+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -141060,7 +141077,8 @@
     "DSX_US_EQ",
     "DTCK_US_EQ",
     "DTCWY_US_EQ",
-    "DTEA_US_EQ"
+    "DTEA_US_EQ",
+    "DTEGY_US_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T19:43:04.336699+00:00"
+  "home_rescreen_progress_at": "2026-12-18T19:43:18.123270+00:00"
 }
