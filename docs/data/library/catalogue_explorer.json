@@ -10289,34 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "BBKCF_US_EQ",
-      "venue": "US",
-      "yahoo": "BBKCF",
-      "isin": "CA86890A1093",
-      "name": "SRGDF",
-      "seconds": 0.774,
-      "outcome": "miss",
-      "at": "2026-12-18T19:29:09.020864+00:00",
-      "rows": 0,
-      "screen": {
-        "signal": "avoid",
-        "fits": false,
-        "data_quality_score": 0.95,
-        "seconds": 0.701
-      },
-      "quoted_yahoo": "BBKCF",
-      "screen_yahoo": "SRGE.V",
-      "home_yahoo": "SRGE.V",
-      "home_basis": "isin",
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": true,
-      "screen_seconds": 0.701,
-      "signal": "avoid",
-      "rescreen": true,
-      "rescreen_kind": "home"
-    },
-    {
       "t212_ticker": "BCNAY_US_EQ",
       "venue": "US",
       "yahoo": "BCNAY",
@@ -11410,6 +11382,34 @@
       "home_resolved": true,
       "screen_seconds": 0.778,
       "signal": "avoid",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "ESLOY_US_EQ",
+      "venue": "US",
+      "yahoo": "ESLOY",
+      "isin": "US2972842007",
+      "name": "ESLOY",
+      "seconds": 0.749,
+      "outcome": "saved",
+      "at": "2026-12-18T19:46:33.142708+00:00",
+      "rows": 4,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 1.0,
+        "seconds": 0.747
+      },
+      "quoted_yahoo": "ESLOY",
+      "screen_yahoo": "EL.PA",
+      "home_yahoo": "EL.PA",
+      "home_basis": "lei",
+      "library_market": "cac40",
+      "library_ticker": "EL.PA",
+      "home_resolved": true,
+      "screen_seconds": 0.747,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -37037,6 +37037,11 @@
       "signal": "buy",
       "status": "done",
       "queued_at": "2026-11-24T01:37:30.010578+00:00",
+      "home_yahoo": "EL.PA",
+      "screen_yahoo": "EL.PA",
+      "library_ticker": "EL.PA",
+      "library_market": "cac40",
+      "home_basis": "lei",
       "ingest": {
         "seconds": 2.052,
         "financial_years": 5,
@@ -140584,35 +140589,65 @@
     }
   ],
   "last": {
-    "t212_ticker": "ENGMF_US_EQ",
+    "t212_ticker": "ESLOY_US_EQ",
     "venue": "US",
-    "yahoo": "ENGMF",
-    "isin": "CA29385B1094",
-    "name": "EGLXF",
-    "seconds": 0.984,
-    "outcome": "miss",
-    "at": "2026-12-18T19:46:16.389979+00:00",
-    "rows": 0,
-    "filings": [],
+    "yahoo": "ESLOY",
+    "isin": "US2972842007",
+    "name": "ESLOY",
+    "seconds": 0.749,
+    "outcome": "saved",
+    "at": "2026-12-18T19:46:33.142708+00:00",
+    "rows": 4,
+    "filings": [
+      {
+        "title": null,
+        "date": null,
+        "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2025/02/FCMKW118194_20250212.pdf",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2026/02/FCMKW114264_20260211.pdf",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://www.essilorluxottica.com/api/getCapContent/?download=true&id=284350",
+        "has_body": true
+      },
+      {
+        "title": null,
+        "date": null,
+        "url": "https://fr.ftp.opendatasoft.com/datadila/INFOFI/MKW/2025/07/FCMKW110101_20250728.pdf",
+        "has_body": true
+      }
+    ],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.95,
-      "seconds": 0.778
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 1.0,
+      "seconds": 0.747
     },
-    "quoted_yahoo": "ENGMF",
-    "screen_yahoo": "EGLX.TO",
-    "home_yahoo": "EGLX.TO",
-    "home_basis": "isin",
-    "library_market": null,
-    "library_ticker": null,
+    "quoted_yahoo": "ESLOY",
+    "screen_yahoo": "EL.PA",
+    "home_yahoo": "EL.PA",
+    "home_basis": "lei",
+    "library_market": "cac40",
+    "library_ticker": "EL.PA",
     "home_resolved": true,
-    "screen_seconds": 0.778,
-    "signal": "avoid",
+    "screen_seconds": 0.747,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "ESLOY_US_EQ"
+    }
   },
-  "updated_at": "2026-12-18T19:46:16.389979+00:00",
+  "updated_at": "2026-12-18T19:46:33.142708+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -141111,7 +141146,25 @@
     "ENCUF_US_EQ",
     "ENGGY_US_EQ",
     "ENGIY_US_EQ",
-    "ENGMF_US_EQ"
+    "ENGMF_US_EQ",
+    "ENGS_US_EQ",
+    "ENLAY_US_EQ",
+    "ENLT_US_EQ",
+    "ENLV_US_EQ",
+    "ENTX_US_EQ",
+    "EONGY_US_EQ",
+    "EPOKY_US_EQ",
+    "EPRX_US_EQ",
+    "EPSM_US_EQ",
+    "EPSN_US_EQ",
+    "EPWK_US_EQ",
+    "EQX_US_EQ",
+    "ERMAY_US_EQ",
+    "ERO_US_EQ",
+    "ESAIY_US_EQ",
+    "ESEA_US_EQ",
+    "ESGC_US_EQ",
+    "ESLOY_US_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T19:46:16.413728+00:00"
+  "home_rescreen_progress_at": "2026-12-18T19:46:33.166542+00:00"
 }
