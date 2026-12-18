@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 51 · Updated 2026-12-11T23:03:55.282705+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T02:39:33.454617+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
-Rationale: Break-up and Medicare-for-All commentary is sentiment only; unresolved CMS star-rating litigation and Medicare Advantage stress still weaken the buy screen case.
+Confidence: 0.61
+Rationale: Research still weakens strong buy: post-investor-day revenue vs consensus and pharmacy scrutiny persist despite DOJ dismissal and bullish targets; CMS star-rating suit unchanged in this pack.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -255,3 +255,18 @@ No new interim SEC filing body; firm-specific CMS payment impact remains unquant
 Since the 19:25 refresh, headlines add a modest session decline (~1.1%) and Mark Cuban commentary linking Medicare-for-All to break-up risk for UNH’s insurance–Optum structure.  
 CMS star-rating litigation and the Goldman conviction-list exit are unchanged; screen buy metrics are unchanged.  
 No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-14T23:04:26.596653+00:00
+12–14 Dec news adds Medicaid funding-gap margin risk, 228-county 2027 Medicare Advantage exits, and bargain/rebound pieces after recent weakness; Morgan Stanley cites upside against unchanged CMS audit and star-rating stress.
+CMS star-rating litigation and Goldman’s conviction-list exit are unchanged; screen strong_buy cash metrics are unchanged.
+No new interim SEC filing body in this pack; firm-specific CMS payment impact remains unquantified.
+
+### 2026-12-16T23:20:44.597427+00:00
+15–16 Dec news reports dismissal of the DOJ’s ~$2.1bn Medicare fraud case, alongside a 2027 outlook (>US$23.50 adj. EPS floor, >US$457bn revenue) that trails consensus and a raised 2026 EPS guide (US$20.75) with pharmacy/Optum reshaping.  
+Coverage links a share slide to the revenue shortfall, thin margins, and an ongoing Medicare probe; CMS star-rating litigation from 24 Nov is unchanged in this pack.  
+Screen strong_buy cash metrics are unchanged; no new interim SEC filing body is supplied here.
+
+### 2026-12-18T02:39:33.454617+00:00
+17 Dec news adds mixed sell-side targets after investor day, pharmacy reshaping and AI return pledges, plus routine dividend-equivalent insider filings; valuation and rebound pieces sit alongside a ~17% monthly slide headline.  
+DOJ Medicare overpayment dismissal and 2027 revenue below consensus from 15–16 Dec are reiterated, not new filing-backed detail here.  
+CMS star-rating litigation is unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body in this pack.

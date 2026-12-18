@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 57 · Updated 2026-12-12T09:04:31.465277+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-18T01:07:35.728516+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: The 9 Dec 8-K cites record FY26 revenue and operating cash flow, but ARR shortfall and a ~$1bn FY27 revenue gap versus consensus weakens the strong-buy screen.
+Confidence: 0.66
+Rationale: Since 16 Dec only CX AI-agent product news and Analytics holiday-traffic coverage; no new filings, so post–Q4 ARR and FY2027 outlook concerns persist and research mildly weakens a pure hold.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -281,3 +281,18 @@ Quantitative screen signal remains **strong buy**; Q3 FY2026 10-Q is still the l
 No material change since the 11 Dec 21:41 UTC refresh.  
 The 12 Dec 09:04 news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and existing pack.  
 Quantitative screen signal remains **strong buy**; Q3 FY2026 10-Q is still the latest interim filing in the pack.
+
+### 2026-12-14T21:43:57.670835+00:00
+Since the 12 Dec refresh, the 14 Dec batch adds mostly post–Q4 derivative coverage (value-buy versus hold/fold on slower ARR and FY2027 outlook, Michael Burry stake, AI commoditisation); options quotes and peer pieces dominate.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal is now **hold**.
+
+### 2026-12-16T21:43:38.419486+00:00
+Since the 14 Dec refresh, the 16 Dec batch adds mixed post–Q4 items: a near-52-week-low upgrade and AI shopping-agent/CX headlines versus new sell ratings and bearish Q4-confidence commentary; options noise dominates.  
+The 9 Dec 8-K and filing set are unchanged; Q3 FY2026 10-Q remains the latest interim SEC filing in the pack.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-18T01:07:35.728516+00:00
+Since 16 Dec, the batch adds Adobe CX personal AI-agent tools and Meta-cited Adobe Analytics BFCM spend data only.  
+No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack are unchanged.  
+Quantitative screen signal remains **hold**.

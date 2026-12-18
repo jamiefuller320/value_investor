@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 22 · Updated 2026-12-12T09:53:26.224881+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-18T02:03:43.003488+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research is neutral on buy: empty batch adds no RNS; seven-week stable buy screen but ~0.73× statutory FCF dividend cover and screen quality gaps still cap conviction.
+Confidence: 0.74
+Rationale: Research modestly confirms buy via the filed 14 Dec year-end strategy; 17 Dec press is secondary only (UBS, Hindalco JV talks); statutory ~0.73× FCF dividend cover still weakens screen support.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -110,3 +110,18 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnin
 No articles or RNS in `news_batch_20261212_095135.json` since the 11 Dec evening verdict run.  
 Buy screen unchanged: seven weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-14T22:37:07.675363+00:00
+14 Dec secondary press reports ~$12bn portfolio capital release (above prior $5–10bn target), a $4bn copper push, and higher 2027 iron-ore/copper output; no RNS in `news_batch_20261214_223525.json`.  
+Buy screen unchanged: eight weeks at buy, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-16T22:43:31.010421+00:00
+15–16 Dec coverage is secondary broker reaction to the 14 Dec year-end investor update (UBS Buy, Deutsche Hold, RBC target raised with iron-ore caution); the confirming RNS is in filings (~$12bn capital release, $4bn copper push).  
+Buy screen unchanged: eight weeks at buy, stable trend, 13 model passes.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-18T02:03:43.003488+00:00
+17 Dec coverage is secondary only—UBS Buy/7,000p recap, Hindalco Mahan smelting JV exploration, and repeat commentary on the $12bn capital release; no RNS since the 16 Dec verdict run.  
+Buy screen unchanged: eight weeks at buy, stable trend, 13 model passes.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.

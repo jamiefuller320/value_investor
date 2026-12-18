@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 12 · Updated 2026-12-13T08:45:13.023624+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-18T01:24:21.187665+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Filing-aligned FCF and cheapness still support the screen, but statutory EPS decline, Piotroski 3/9 and leverage failures leave research below full strong-buy alignment.
+Rationale: Third-party Kalkine and director-disclosure noise only; unchanged statutory EPS decline, Piotroski 3/9 and leverage screen fails still cap research below full strong-buy alignment.
 RiskTags: regulatory, leverage, cyclical, other
 
 ## Weekly updates
@@ -67,4 +67,14 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 ### 2026-12-13T08:45:13.023624+00:00
 Since 10 Dec, supplied news is third-party Kalkine (BlackRock below 5% voting) and TipRanks (remuneration committee changes) only; no new RNS or filings in the batch.  
 Strong buy screen is week sixteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-16T21:58:22.328119+00:00
+Since 13 Dec, supplied sources include a 15 Dec RNS on JSC Bank of Georgia’s EUR 25m ten-year Tier-2 subordinated loan from Proparco (Kalkine recap), a 14 Dec own-share purchase headline, and Yahoo quote noise only.  
+Strong buy screen is week seventeen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-18T01:24:21.187665+00:00
+Since 16 Dec, supplied news is third-party Kalkine (independent director’s Raízen role, Proparco capital recap) and Yahoo quote pages only; no new RNS or filings in the batch.
+Strong buy screen is week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.

@@ -40,11 +40,16 @@ list or the launch queue ([data-pillar priorities](ops/data-pillar-priorities.md
 
 ## Strategy pillar
 
-The strategy book is the single track to live capital. Strategy consumes
-complete names from the Data pillar and never patches inputs itself. Its
-performance is monitored daily by the strategy-book proof board, closed-episode
-reviews and the bench, and it improves only through sealed versions at a
-version review ([plan](ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04)).
+The strategy book is the single track to live capital. Up to two sealed
+sibling books may run beside it. They are observe-only, and live capital still
+goes only through the primary
+([sibling books](ops/strategy-sibling-books.md)).
+Strategy consumes complete names from the Data pillar and never patches inputs
+itself. Its performance is monitored daily by the strategy-book proof board,
+closed-episode reviews and the bench, and it improves only through sealed
+versions at a version review, at most one promotion at a time, from the bench
+or from a sibling
+([plan](ops/strategy-reorientation-plan.md#single-track-to-live-owner-2026-11-04)).
 
 ### Investment strategy (owner, 2026-11-03)
 
@@ -96,10 +101,14 @@ target set. That is not this strategy's exit. Those books remain as controls
 and keep their history. The strategy runs on a **new cold-start book**; live
 books are never rewritten mid-flight.
 
-**Single track to live (owner, 2026-11-04):** that strategy book is the only
-route to live capital. There is no second book. Other instruments are feeders
-or controls. Improvements arrive as sealed versions of the book at a version
-review, not as new instruments. The 2026-11-04 line that the book reads the
+**Single track to live (owner, 2026-11-04; siblings 2026-12-15):** that
+strategy book (`owner-strategy-book-v0` and its promoted successors) is the
+only route to live capital. Up to two sibling books may run beside it. They
+are forward, observe-only and paper, on a fixed stake of 100 units, and they
+are never mirrored to the demo account
+([sibling books](ops/strategy-sibling-books.md)). Other instruments are feeders
+or controls. Improvements arrive as sealed versions at a version review, at
+most one promotion at a time. The 2026-11-04 line that the book reads the
 FTSE 350 and every graduated library market predates recognising that Trading
 212 differs from Wikipedia constituent lists. Owner, 2026-11-28: a catalogue
 buy-tier name (`buy` or `strong_buy`) can join this book once it has filing

@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
+Track: `buy_tier_level` · updated 2026-12-17T14:18:55.956743+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 17 (35% count, 36% NAV)
+- Losers: **6** / 16 (38% count, 38% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
@@ -25,7 +25,7 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - conviction 51%
 
 ### CAM.L — weakening / watch_review (-9.5%)
-- research verdict neutral
+- research verdict caution
 - still buy
 - cheapness family still passes
 
@@ -62,13 +62,6 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - still buy
 - cheapness family still passes
 
-### ASY.L — intact / hold_tolerate (-3.2%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 55%
-
 ### POLR.L — intact / hold_tolerate (-2.8%)
 - still buy
 - research accumulate
@@ -100,19 +93,18 @@ Track: `buy_tier_level` · updated 2026-12-14T07:45:04.312971+00:00
 - still buy
 - cheapness family still passes
 
-### KGH.L — intact / hold_tolerate (+2.2%)
+### KETL.L — weakening / watch_review (+0.0%)
+- research verdict caution
+- conviction 19% below intact floor
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 58%
 
 ### YNGA.L — intact / hold_tolerate (+3.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 55%
+- conviction 62%
 
 ### CRW.L — weakening / watch_review (+4.2%)
 - research verdict caution

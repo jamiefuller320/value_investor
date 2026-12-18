@@ -1184,6 +1184,86 @@ def _load_sources(
     )
 
 
+def _catalogue_members(library_root: Path) -> list[tuple[dict[str, Any], Path]]:
+    """In-scope catalogue handoffs that have annual statements on disk."""
+    from value_investor.catalogue_universe import (
+        catalogue_sources_dir,
+        describe_handoff,
+        iter_catalogue_buy_tier,
+        load_catalogue_state,
+    )
+
+    state = load_catalogue_state(library_root)
+    out: list[tuple[dict[str, Any], Path]] = []
+    for handoff in iter_catalogue_buy_tier(state, library_root=library_root):
+        identity = describe_handoff(handoff, library_root=library_root)
+        ticker = str(identity.get("ticker") or "").strip()
+        if not ticker:
+            continue
+        sources = catalogue_sources_dir(library_root, str(identity.get("yahoo") or ticker))
+        if (sources / "financials_annual.json").is_file():
+            out.append((identity, sources))
+    return out
+
+
+def score_catalogue_declines(
+    library_root: Path,
+    *,
+    as_of: date,
+    fund_overrides: dict[str, Any],
+    persist: bool,
+) -> dict[str, dict[str, Any]]:
+    """Score catalogue names with the same assessor. Does not touch live names.
+
+    A ticker that also exists on the FTSE or library screen stays in that
+    screen's row. The catalogue verdict is stored separately.
+    """
+    from value_investor.fund_or_trust import classify_fund_or_trust
+
+    names: dict[str, dict[str, Any]] = {}
+    for identity, sources_dir in _catalogue_members(Path(library_root)):
+        ticker = str(identity.get("ticker") or "").strip()
+        if not ticker or ticker in names:
+            continue
+        row = {
+            "ticker": ticker,
+            "name": identity.get("name") or ticker,
+            "signal": identity.get("signal") or "",
+            "sector": identity.get("sector") or "",
+        }
+        try:
+            financials, filings, filing_interim, interim_body = _load_sources(sources_dir, as_of)
+            if not persist:
+                fresh = _extract_half_year_in_memory(sources_dir, ticker)
+                if fresh is not None:
+                    filing_interim = fresh
+            result = assess_operating_decline(
+                row,
+                financials,
+                filings,
+                as_of=as_of,
+                filing_interim=filing_interim,
+                interim_body=interim_body,
+                fund_or_trust=classify_fund_or_trust(ticker, row, fund_overrides),
+            )
+        except (OSError, ValueError, TypeError, KeyError, ZeroDivisionError):
+            result = {
+                "verdict": "insufficient_data",
+                "reasons": [{"code": "score_failed"}],
+                "checks": {},
+            }
+        names[ticker] = {
+            "market": str(identity.get("home_market") or "catalogue"),
+            "home_market": identity.get("home_market"),
+            "home_region": identity.get("home_region"),
+            "venue": identity.get("venue"),
+            "sector": str(row.get("sector") or "") or None,
+            "signal": str(row.get("signal") or "") or None,
+            **result,
+        }
+    return names
+
+
 def _library_rows(library_root: Path) -> list[tuple[str, dict, Path]]:
     out: list[tuple[str, dict, Path]] = []
     markets_dir = library_root / "markets"
@@ -1314,6 +1394,15 @@ def refresh_operating_decline_gate(
         for market, row, sources_dir in _library_rows(Path(library_root)):
             score(market, row, sources_dir, sanitize=False)
 
+    catalogue_names: dict[str, dict[str, Any]] = {}
+    if library_root is not None:
+        catalogue_names = score_catalogue_declines(
+            Path(library_root),
+            as_of=as_of_date,
+            fund_overrides=fund_overrides,
+            persist=persist,
+        )
+
     summary = _empty_summary()
     for entry in names.values():
         summary["names"] += 1
@@ -1338,6 +1427,15 @@ def refresh_operating_decline_gate(
             if entry["checks"]["eps_interim"]["evaluable"]:
                 summary["buy_tier_with_interim_eps"] += 1
 
+    catalogue_counts = {"names": 0, "clear": 0, "declining": 0, "insufficient_data": 0}
+    for entry in catalogue_names.values():
+        catalogue_counts["names"] += 1
+        verdict = str(entry.get("verdict") or "insufficient_data")
+        if verdict not in {"clear", "declining", "insufficient_data"}:
+            verdict = "insufficient_data"
+        catalogue_counts[verdict] += 1
+    summary["catalogue"] = catalogue_counts
+
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(UTC).isoformat(),
@@ -1347,6 +1445,7 @@ def refresh_operating_decline_gate(
         "learning_question": LEARNING_QUESTION,
         "summary": summary,
         "names": dict(sorted(names.items())),
+        "catalogue_names": dict(sorted(catalogue_names.items())),
     }
     if persist:
         store = Path(store_path)

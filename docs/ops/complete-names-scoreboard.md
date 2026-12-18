@@ -52,6 +52,17 @@ in-flight PRs, the traffic pause and the ad-hoc spend checkpoint.
 - `history`: one entry per day, kept 400 days. A rerun on the same day
   replaces that day's entry and still compares with the prior day.
 - `rows`: one row per in-scope name with its gaps and flags.
+- `catalogue`: the Trading 212 catalogue buy tier on its own line. Scope is
+  `buy` and `strong_buy` handoffs that are not set aside. It records scope,
+  complete, complete share, newly complete that day (null on the first day),
+  and gap counts for the same inputs as the book. It is not added to
+  `today.scope` or `today.complete`, and it is not an improvement-loop target.
+  The info finding names this line in the same sentence block as the book.
+  Catalogue price charts live in `docs/data/catalogue_charts` and are refreshed
+  by the weekday strategy-book close job, 40 names a day, after that job's own
+  budget is clear. A screen row older than 14 days stays a gap until the
+  rolling re-screen that follows the home-listing work; this scoreboard does
+  not rewrite those screen dates.
 
 An input is usable when:
 

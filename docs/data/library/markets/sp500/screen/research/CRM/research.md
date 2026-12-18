@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 63 · Updated 2026-12-12T09:23:28.967193+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-18T01:31:42.486029+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Filing-backed FY26 FCF (~$14.4bn) and screen cheapness persist, but softer cRPO/Q4 guidance, 10-Q leverage and AI-disruption sentiment still weaken the Strong Buy case.
+Confidence: 0.68
+Rationale: Seeking Alpha Strong Buy partly offsets KeyBanc and a Morgan Stanley $185 target cut, but soft post-earnings guidance and 10-Q leverage leave research tempering the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -310,3 +310,23 @@ No material change.
 Seeking Alpha (12 Dec) adds ultra-bullish valuation commentary framing CRM near 2008 price/sales lows; not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Post-earnings softer cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged; leverage and competitive themes persist.
+
+### 2026-12-14T22:02:00.512304+00:00
+14 Dec headlines stack peer-group cheapness and dip-buy cases against ServiceNow coverage citing ~40% growth in large CRM deals as a renewal threat.  
+Snowflake-led AI-winner narratives contrast CRM’s reported YTD drawdown; sector AI-agent commentary is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-16T22:06:43.696546+00:00
+16 Dec headlines centre on KeyBanc cutting CRM to Underweight/Sell with a $145 target, citing AI budget pressure on enterprise software in 2027; Barron’s links the call to core SaaS spend risk.  
+Yahoo flags fair value reset toward ~$249 on soft guidance and M&A worries; 15 Dec Google Cloud partnership coverage is not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-17T02:44:50.224236+00:00
+Since 16 Dec, Seeking Alpha (17 Dec) upgrades to Strong Buy citing Slack and AI at roughly 10x P/E; Meta AI-limit and options-chart headlines are not issuer disclosures.  
+KeyBanc Underweight and post-earnings soft cRPO/Q4 guidance remain the dominant narrative; no new primary filings since the 3 Dec 10-Q.  
+Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-18T01:31:42.486029+00:00
+17 Dec headlines add Morgan Stanley cutting its price target to $185, plus follow-on KeyBanc sell and SaaS-apocalypse exit commentary; Simply Wall St revisits pre-drop investor errors.
+Seeking Alpha Strong Buy (prior refresh) still partly offsets the bearish analyst stack; no new primary filings since the 3 Dec 10-Q.
+Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.

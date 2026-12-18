@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 51 · Updated 2026-12-12T09:24:59.112422+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T01:35:23.215108+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 profits and cash in filings still support accumulate; news-only Omnicare sale and undisclosed split/MA risks keep research below the strong-buy screen.
+Rationale: Q3 profits and cash in filings still support accumulate; 17 Dec headlines rehash dividend, split and MA-sector risks versus undervaluation pieces—research weakens, not confirms, the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -253,3 +253,18 @@ No material change to the accumulate overlay versus the 18:20 refresh.
 Since the 11 Dec 22:01 UTC refresh, one headline names LSE CVSG (UK veterinary), not CVS Health; BenefitsPRO repeats Tennessee PBM suit progress already in the 9 Dec batch (news only).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 11 Dec refresh.
+
+### 2026-12-14T22:03:29.089392+00:00
+Since the 12 Dec refresh, headlines add dividend and undervaluation commentary, a Seeking Alpha valuation-versus-risks piece, Omnicare interim-CEO PR, and Aetna maternal-care initiatives (news only, not filings).  
+UnitedHealth Medicare Advantage commentary still frames sector pressure including CVS; retail-media and seasonal consumer items are operational noise.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.
+
+### 2026-12-16T22:10:10.587907+00:00
+Since the 14 Dec refresh, headlines add yfinance/Trefis Medicare medical-cost and “what could go wrong” risk framing, undervaluation pieces tied to Omnicare interim leadership, and peer Medicare audit/star-rating noise (news only, not filings).  
+MarketWatch relative underperformance and dividend-versus-split commentary rehash the Nov split reaction; drone delivery, MMR vaccines and store-opening items are operational PR.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics remain undisclosed in filings.
+
+### 2026-12-18T01:35:23.215108+00:00
+Since 16 Dec, headlines add Snap-on versus CVS dividend comparisons, Simply Wall St earnings-undervaluation commentary, and CVS Health Ventures co-leading Ellipsis Health’s $70m Series B (news only, not filings).  
+UnitedHealth pharmacy-overhaul and PBM-scrutiny pieces are peer-only; a healthcare-dividend roundup cites payout uncertainty among CVS trade-offs (news only).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 16 Dec refresh.

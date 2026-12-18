@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 54 · Updated 2026-12-12T09:25:59.558173+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-18T01:36:36.000964+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -268,3 +268,18 @@ Screen remains **Strong Buy** (8 models, improving); filing FCF £40M vs screen 
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 12 Dec filing pull still has no results or trading update.  
 News batch since 11 Dec 22:02 UTC is empty—no DATA.L-specific coverage.  
 Screen remains **Strong Buy** (8 models, improving); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.
+
+### 2026-12-14T22:04:31.028954+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 14 Dec filing pull still has no results or trading update.  
+News since 12 Dec: two query-match items (AJ Bell cyber headline, generic S&P 500 page)—not DATA.L disclosures.  
+Screen remains **Strong Buy** (9/22, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.
+
+### 2026-12-16T22:11:29.392528+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 16 Dec filing pull still has no results or trading update.  
+News since 14 Dec: one query-match Hyperscale Data (GPUS) headline—not a DATA.L disclosure.  
+Screen remains **Strong Buy** (9 models, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.
+
+### 2026-12-18T01:36:36.000964+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 18 Dec filing pull adds no results or trading update.  
+News since 16 Dec: a Yahoo agentic-AI/insurance item (GlobalData not named in the batch) and a generic S&P 500 query match—not DATA.L disclosures.  
+Screen remains **Strong Buy** (9/22, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.

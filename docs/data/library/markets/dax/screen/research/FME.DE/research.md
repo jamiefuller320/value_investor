@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 52 · Updated 2026-12-12T09:29:43.349203+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-18T01:39:30.405783+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.44
-Rationale: Research still weakens strong buy: 12 Dec news adds no disclosure; Q3 reimbursement and broker caution unchanged; TTM FCF ~€1.72bn; empty annual extract and wrong Investegate bodies persist.
+Rationale: Research still weakens strong buy: 15 Dec reimbursement-cliff commentary is unchanged; Q3 headwinds and broker caution persist; TTM FCF ~€1.79bn; wrong Investegate bodies and empty annual extract remain.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -258,3 +258,18 @@ Q3 US reimbursement, broker caution and parent-versus-CEO themes persist; Invest
 No material change since the 11 December evening refresh.
 The 12 December news batch adds no substantive articles (one Yahoo Finanzen portal link only).
 Financials refetch is unchanged (Q3 revenue ~€4.9bn, TTM FCF ~€1.72bn); Q3 reimbursement, broker caution and wrong Investegate bodies persist.
+
+### 2026-12-14T22:07:56.435864+00:00
+No material change since the 12 December refresh: the 14 December news batch adds no substantive articles (Yahoo Finanzen portal link only).  
+14 December financials are unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.79bn versus ~€1.72bn on 12 December).  
+Q3 US reimbursement, broker caution and parent-versus-CEO themes persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual extract is still empty.
+
+### 2026-12-16T22:15:23.768014+00:00
+One Yahoo Finance piece (15 Dec) flags a 2027 reimbursement cliff while citing cost discipline and balance-sheet resilience; no new company operating figures.  
+16 Dec financials are unchanged (Q3 revenue ~€4.9bn, TTM FCF ~€1.79bn); Q3 reimbursement and broker caution themes persist.  
+Investegate bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.
+
+### 2026-12-18T01:39:30.405783+00:00
+No material change since the 16 December refresh: the 18 December news batch adds no articles.  
+18 December financials are unchanged (Q3 revenue ~€4.9bn, TTM FCF ~€1.79bn); Q3 reimbursement and broker caution themes persist.  
+Investegate bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.

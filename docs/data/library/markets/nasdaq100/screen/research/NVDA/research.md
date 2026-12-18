@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 31 · Updated 2026-12-12T09:47:01.442823+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-18T01:56:14.748589+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Nine-month OCF ~$122.7B supports the screen, but filed 10-Q weaknesses and probes plus the Dec 8-K conduct and pay disclosures still weaken the strong buy case.
+Rationale: Nine-month OCF of $122.7B on the filed 10-Q supports the screen, but 17 Dec Senate testimony adds expanded export probes, penalty rhetoric and a DOJ-investigation call on Huang that weaken the strong buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -151,3 +151,23 @@ Nine-month operating cash flow remains $122.7B on that 10-Q; filed probes, contr
 Since 02:35, the batch is mostly unrelated retail headlines; press cites a third-party NVDA downgrade, AI-trade pessimism and Cathie Wood-style AI bargain-hunting—not new company or regulatory disclosures.  
 The 09:46 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K already in the set; nine-month operating cash flow remains $122.7B on that filing.  
 Regulatory, governance, accounting and litigation overhang is unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-14T22:28:33.552012+00:00
+13–14 Dec press cites AI-led risk-off, NVDA weakness and reported lows, with Huang’s post-reinstatement rally fully reversed in coverage; analysts reportedly cut targets amid neocloud-funding and scrutiny themes.  
+Headlines flag Washington as the next catalyst, including press on a 17 Dec Senate session; commentary on the filed 10-Q and export controls dominates—not new company disclosures.  
+The 22:28 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and 8-K; nine-month operating cash flow remains $122.7B on that filing.
+
+### 2026-12-16T22:33:41.620435+00:00
+15–16 Dec press adds a reported NY attorney-general probe on Huang affairs and Megaspeed, board scrutiny over his reinstatement, and coverage of closed testimony revelations; shares bounced on China chip-cooperation readouts after fresh multi-month lows.  
+Press cites Anthropic chip-purchase talks and Commerce Secretary Lutnick’s 17 Dec Senate session; no new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q in the pack.  
+Nine-month operating cash flow remains $122.7B on that filing; governance and regulatory overhang deepens versus the 14 Dec refresh.
+
+### 2026-12-17T02:42:47.541092+00:00
+Since 16 Dec, the batch is mostly Yahoo options pages and third-party commentary on the filed 10-Q and historical drawdowns—not new company or regulatory disclosures.  
+No new SEC filing bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.  
+Governance and regulatory overhang from the 16 Dec refresh is unchanged; the 17 Dec Senate session outcome is unknown in this pack.
+
+### 2026-12-18T01:56:14.748589+00:00
+17 Dec Commerce Secretary Lutnick told the Senate Banking Committee direct Nvidia-to-China chip flows were unlikely, lifting shares sharply while bipartisan senators vowed to widen the AI chip-export probe.  
+Press cites Sen. Banks calling for a Justice Department investigation of CEO Jensen Huang and Lutnick saying chip makers must face tough smuggling penalties.  
+No new SEC filing bodies in the pack; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.

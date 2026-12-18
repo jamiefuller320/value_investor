@@ -1,6 +1,6 @@
 # Sandvik AB (publ) (SAND.ST) — Research memo
 
-_Version 9 · Updated 2026-12-11T23:02:49.532287+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-18T02:36:08.761032+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Filed Q3 profit and Q3 FOCF rebound still support the buy screen; empty 23:01 news batch leaves Del Rey, mining orders and cyclical/premium-valuation caps unchanged.
+Rationale: Filed Q3 profit and Q3 FOCF rebound still support the buy screen; empty 18 Dec news batch leaves Del Rey, mining orders and cyclical/premium-valuation caps unchanged.
 RiskTags: cyclical
 
 ## Weekly updates
@@ -51,5 +51,20 @@ No material change.
 
 ### 2026-12-11T23:02:49.532287+00:00
 23:01 UTC news batch since the 19:23 refresh is empty; the indexed article pack is unchanged.  
+Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
+No material change.
+
+### 2026-12-14T23:02:01.974012+00:00
+23:00 UTC news batch since the 11 Dec refresh is empty; the indexed article pack is unchanged.  
+Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
+No material change.
+
+### 2026-12-16T23:18:28.733594+00:00
+23:16 UTC news batch since the 14 Dec refresh is empty; the indexed article pack is unchanged.  
+Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
+No material change.
+
+### 2026-12-18T02:36:08.761032+00:00
+02:35 UTC news batch since the 16 Dec refresh is empty; the indexed article pack is unchanged.  
 Q3 interim themes, Del Rey Minerals acquisition and Jerritt Canyon fleet order in the pack are unchanged.  
 No material change.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T07:53:04.959979+00:00",
+  "generated_at": "2026-12-18T07:55:29.712187+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-12-06",
   "counts": {
     "new_info": 7,
-    "unacked": 37,
+    "unacked": 38,
     "acked": 35,
     "automated": 21,
-    "human": 79
+    "human": 80
   },
   "tasks": [
     {
@@ -29,15 +29,15 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-14T07:52:20.117471+00:00",
+        "updated_at": "2026-12-18T07:54:33.846720+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
-          "ai_judgment_matched30_fair: total return -2.7% vs FTAL.L +2.3% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +1.9% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-1.0243, 0.2792] · excess at 3% stress -0.1583",
-          "vs control buy_tier_matched30_fair: difference 0.0191 (common window, not significance)",
+          "ai_judgment_matched30_fair: total return -4.5% vs FTAL.L -1.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.5% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6391, 0.3212] · excess at 3% stress -0.1725",
+          "vs control buy_tier_matched30_fair: difference 0.0249 (common window, not significance)",
           "AI gate binds: False (N189 while it never binds)",
           "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0461 over 23 days",
+          "twin buy_tier_matched30_fair: difference -0.0516 over 27 days",
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)"
         ],
         "source_keys": [
@@ -50,6 +50,48 @@
         "acked_at": "2026-10-09T15:43:43.187966+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "782b2addb6782b0b"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "sunday-shard-epoch0-watch",
+      "title": "Watch shard epoch-0 and near-miss before forking AI",
+      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/market-sharded-learning.md",
+      "doc_anchor": "what-enter-learning-means",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Admitted shard epoch-0 watch · 22",
+        "updated_at": "2026-12-18T00:09:32.290067+00:00",
+        "fingerprint": "dab51f8108b1ddf9",
+        "bullets": [
+          "euro_depth: phase=3 ai=False knob=False holdings=34",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=16",
+          "atx: phase=0 ai=False knob=False holdings=4",
+          "bel20: phase=0 ai=False knob=False holdings=1",
+          "cac40: phase=1 ai=False knob=False holdings=13",
+          "dax: phase=1 ai=False knob=False holdings=3",
+          "euro_stoxx50: phase=1 ai=False knob=False holdings=8"
+        ],
+        "source_keys": [
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-21T22:54:00.304576+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -70,10 +112,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-14T07:21:06.832610+00:00",
-        "fingerprint": "6ed52f6122507fed",
+        "updated_at": "2026-12-15T20:14:30.352043+00:00",
+        "fingerprint": "c44226600a4d3038",
         "bullets": [
-          "Occasions logged: 474",
+          "Occasions logged: 476",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -111,7 +153,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-14T06:58:44.879752+00:00",
+        "updated_at": "2026-12-14T10:27:16.306619+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -129,48 +171,6 @@
         "acked_at": "2026-10-09T15:43:43.166131+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "f765d60144146672"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "sunday-shard-epoch0-watch",
-      "title": "Watch shard epoch-0 and near-miss before forking AI",
-      "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/market-sharded-learning.md",
-      "doc_anchor": "what-enter-learning-means",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/market-sharded-learning.md#what-enter-learning-means",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-14T06:58:44.650756+00:00",
-        "fingerprint": "dab51f8108b1ddf9",
-        "bullets": [
-          "euro_depth: phase=3 ai=False knob=False holdings=34",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17",
-          "atx: phase=0 ai=False knob=False holdings=4",
-          "bel20: phase=0 ai=False knob=False holdings=1",
-          "cac40: phase=1 ai=False knob=False holdings=11",
-          "dax: phase=1 ai=False knob=False holdings=4",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=7"
-        ],
-        "source_keys": [
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-21T22:54:00.304576+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "445acb0f9a3f9032"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -592,6 +592,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "f346da73ded3e5b2",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-seal-sibling-book",
+      "title": "Seal a sibling book",
+      "summary": "Owner signs each sibling book's own registration before any score is read. At most two sibling books run at once, besides owner-strategy-book-v0 and its promoted successors and that book's bench. Each sibling has its own registration_id, is frozen before scoring, and keeps provenance hashes the way v0 does. It is never edited mid-run: a changed rule is a new sibling, and the old one is frozen with its history. It differs from the current primary in exactly one respect, the universe or one entry rule. It is forward, observe-only and paper, at a fixed stake of 100 units, and it is never mirrored to the demo account. The catalogue-universe candidate is queued as N297. Do not seal it until catalogue names have dated screen rows, decline and sector verdicts, an FCF basis, a research overlay, and a screen history from a rolling re-screen. The shared-name wiring check, the overlap-date comparison board and the early-review info finding (queued as N298) must be in place before the first sibling starts. Nothing starts or promotes itself (F8).",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-sibling-books.md",
+      "doc_anchor": "sealing-a-sibling",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-sibling-books.md#sealing-a-sibling",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "018d0ca5563629bf",
         "bullets": [],
         "source_keys": []
       },
@@ -1105,14 +1136,14 @@
     {
       "id": "adhoc-strategy-version-review",
       "title": "Strategy book version review",
-      "summary": "At the strategy book's thickness gate, then at most every 26 weeks: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) into a new registration_id, or none; retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
+      "summary": "At the strategy book's thickness gate, then at most every 26 weeks, or earlier when a sibling book has reached its own thickness gate and cleared the overlap bar: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one change into a new registration_id, or none. That change may be a bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) or a sibling whose median matched excess beats the primary on the dates both were running by at least 2.5 standard errors. The sibling standard error comes from resampling whole ISO entry weeks. The sibling also needs at least 48 counted mature episodes (at most 6 per entry week) and the same sign in both halves of the overlap. Shared-name episodes are not counted twice as independent evidence. Ops-monitor raises an info finding for an early sibling review; nothing promotes itself (F8). Still at most one promotion per review, whether a bench challenger or a sibling. Retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Sibling rules: docs/ops/strategy-sibling-books.md. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
       "automated": false,
       "cadence": "ad_hoc",
       "section_id": "ad_hoc",
       "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/strategy-book-registration.md",
-      "doc_anchor": "8-scoring",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-registration.md#8-scoring",
+      "doc_path": "docs/ops/strategy-sibling-books.md",
+      "doc_anchor": "version-review",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-sibling-books.md#version-review",
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
@@ -1458,11 +1489,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-13T10:37:50.278949+00:00",
-        "fingerprint": "284e936b7d72bc0c",
+        "updated_at": "2026-12-17T11:31:26.792853+00:00",
+        "fingerprint": "c34cb3d2a36f5b90",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
-          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=33 fail_shadows=0 raw_recommend=34",
+          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=48 fail_shadows=0 raw_recommend=49",
           "acked: entry_dca_overlay at=2026-09-13",
           "capacity/eng|manual: ana-20260921-02 area=scoring",
           "capacity/eng|manual: ana-20260921-04 area=paper_churn",
@@ -1479,7 +1510,7 @@
           "ack_sufficient": true,
           "reason": "acked_and_capacity_only",
           "failed_shadows": [],
-          "recommend_raw_count": 34,
+          "recommend_raw_count": 49,
           "recommend_acked": [
             {
               "experiment_id": "entry_dca_overlay",
@@ -1581,6 +1612,38 @@
               "acked_at": null
             },
             {
+              "experiment_id": "ana-20261213-01",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261213-02",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261213-04",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261213-05",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
               "experiment_id": "plr-20261108-01",
               "kind": "paper_learning_task",
               "status": "recommend",
@@ -1677,6 +1740,54 @@
               "acked_at": null
             },
             {
+              "experiment_id": "plr-20261213-01",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261213-02",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261213-03",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261214-01",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261214-02",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261214-03",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
               "experiment_id": "ldr-20261108-02",
               "kind": "learning_director_task",
               "status": "recommend",
@@ -1755,20 +1866,60 @@
               "area": "paper_churn",
               "human_acked": false,
               "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261213-01",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261213-02",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261214-01",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261214-02",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261214-05",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
             }
           ],
-          "human_ack_pending": 33,
-          "summary_recommend": 34,
+          "human_ack_pending": 48,
+          "summary_recommend": 49,
           "summary_fail": 0,
-          "total_experiments": 58
+          "total_experiments": 79
         }
       },
       "ack": {
         "acked": true,
         "stale": false,
-        "acked_at": "2026-12-08T02:42:18.816619+00:00",
+        "acked_at": "2026-12-15T02:39:29.924194+00:00",
         "decision": "ack_observe",
-        "finding_fingerprint": "284e936b7d72bc0c"
+        "finding_fingerprint": "c34cb3d2a36f5b90"
       },
       "sort_bucket": "acked",
       "auto_ackable": true,
@@ -1789,12 +1940,12 @@
       "approval_label": null,
       "analysis": {
         "headline": "0 attention-parked eng tasks · quiet (auto-ackable)",
-        "updated_at": "2026-12-14T07:53:01.856176+00:00",
+        "updated_at": "2026-12-18T07:55:25.952586+00:00",
         "fingerprint": "c0c3ee56f97eb146",
         "bullets": [
           "Quiet after recover-queue — observe Acknowledge is sufficient (no list-parked triage).",
           "Parked tasks: 0 (attention ~0)",
-          "Queue-clearing pause active: False — evaluated 2026-12-14T07:53:01.856176+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-18T07:55:25.952586+00:00",
           "Traffic pause active: False"
         ],
         "source_keys": [
@@ -2528,7 +2679,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-13T10:23:31.646481+00:00",
+        "updated_at": "2026-12-17T11:31:26.790912+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",

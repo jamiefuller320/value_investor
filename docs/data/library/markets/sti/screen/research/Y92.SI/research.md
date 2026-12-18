@@ -1,6 +1,6 @@
 # Thai Beverage Public Company Limited (Y92.SI) — Research memo
 
-_Version 11 · Updated 2026-12-12T09:55:39.040024+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-18T02:07:11.372603+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: The buy screen still fits margins, dividend and annual FCF, but unverified TTM FCF plus leverage and family control keep research only partial confirmation.
+Rationale: Buy screen still fits on annual cash and yield, but unverified TTM FCF plus leverage and governance gaps limit confirmation; 18 Dec news batch empty since 16 Dec.
 RiskTags: governance, leverage, cyclical, regulatory
 
 ## Weekly updates
@@ -62,4 +62,19 @@ Buy screen on refreshed 12 Dec snapshot; Yahoo `quarterly_cashflow` still empty,
 ### 2026-12-12T09:55:39.040024+00:00
 No material change.  
 News batch since 06:37 is empty; H2 FY2026 call themes, on-file SGX-linked extracts and Sep/Oct items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-14T22:40:18.795225+00:00
+14 Dec headline cites large Feb-2027 Sabeco dividends to Thai investors; Y92’s stake is not detailed in the batch.  
+H2 FY2026 call themes, on-file extracts and Sep/Oct management items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF stays unverified.
+
+### 2026-12-16T22:47:11.474508+00:00
+No material Y92-specific change: the 16 Dec news batch since 14 Dec is one unrelated Tingyi (322) valuation headline only.  
+H2 FY2026 call themes, filing-pack gaps, Sabeco-dividend context and Sep/Oct management items are unchanged.  
+Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2026-12-18T02:07:11.372603+00:00
+No material change.  
+News batch since 16 Dec is empty; H2 FY2026 call themes, filing-pack gaps, Sabeco-dividend context and Sep/Oct items are unchanged.  
 Buy screen on refreshed snapshot; Yahoo `quarterly_cashflow` still empty, so TTM FCF remains unverified per screening prompts.

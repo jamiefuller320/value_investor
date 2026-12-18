@@ -1,6 +1,6 @@
 # Andritz AG (ANDR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-14T07:26:05.414965+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:12:25.317313+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: FY2025 filings align on OCF (MEUR 652.7), net liquidity and record backlog with a higher proposed DPS, but revenue, EBITA and EPS fell YoY while screen ~12% earnings growth is Yahoo TTM—not filing FY—partially supporting the buy.
+Confidence: 0.66
+Rationale: FY2025 filings back net liquidity, OCF €652.7m and rising DPS, but revenue and EPS fell vs 2024 despite record backlog; screen FCF (~€701m) matches TTM, not FY €454.6m (Yahoo).
 RiskTags: cyclical, pension, competitive

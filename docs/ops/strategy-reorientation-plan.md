@@ -33,19 +33,33 @@ the business case still stands (exit amended 2026-11-04; see the
 The project settles on one route to live capital, so that improvements arrive
 as versions of one book rather than as a new instrument each month.
 
+**Siblings (owner, 2026-12-15).** One book at a time meant a long wait before
+the next improvement could start. The owner allows up to two sealed sibling
+books beside the primary, and names a catalogue-universe book as the first
+candidate. That candidate is not sealed. The live route stays this book, and
+the comparisons that make a result readable stay too. Merging
+[strategy-sibling-books.md](strategy-sibling-books.md) is the sign-off for
+this relaxation. Each sibling still needs its own registration signature
+before it scores.
+
 1. **One track can reach live capital: the strategy book.** That is
    `owner-strategy-book-v0` ([registration](strategy-book-registration.md)) and
    its successor versions. Every other instrument is either a feeder (it
    produces inputs or proposals for the strategy book) or a control (it gives
    the strategy book something to beat). Nothing else is promoted toward live.
+   A sibling stays off that route: observe-only, and never mirrored to the
+   demo account.
 2. **Multi-market from v0.** The 2026-11-04 rule that the book reads the FTSE
    350 screen and the library screens of every graduated market predates
    recognising that Trading 212 differs from Wikipedia constituent lists.
    Owner, 2026-11-28: a catalogue buy-tier name (`buy` or `strong_buy`) can
    join this same book once it has filing bodies, an FCF basis, overlay bind,
    and a fresh memo. It does not need to be on a Wikipedia constituent list.
-   There is no second book. More markets still give more closed episodes for
-   the same rules. The live screener stays on the FTSE 350.
+   That join is still this same book. A sibling (owner, 2026-12-15) is a
+   separate sealed observe book, at most two at once, and it does not reach
+   live ([sibling books](strategy-sibling-books.md)). More markets still give
+   more closed episodes for the same rules on this book. The live screener
+   stays on the FTSE 350.
 3. **The cue-consumer lab (super book) becomes a feeder and a reference.** Its
    aim, training toward better timing, is the right one; its design cannot
    reach live because it tunes itself mid-run and declares its scores
@@ -60,24 +74,38 @@ as versions of one book rather than as a new instrument each month.
      novelty distance and cull (N223, N226, N227) stay queued until two
      version reviews are complete. See [cue-consumer-mft.md](cue-consumer-mft.md#role-under-the-single-track-owner-2026-11-04).
 4. **Versions, not ideas.** v0 runs to its thickness gate. The version review
-   happens at that gate and then at most once every 26 weeks. Between reviews,
-   up to four sealed **bench** challengers (exit variants or entry filters)
-   are scored daily on the book's own entries, with a 2.5-standard-error bar
+   happens at that gate and then at most once every 26 weeks. A sibling that
+   has reached its own thickness gate and cleared its overlap bar (2.5
+   standard errors on the dates both books were running) may call the review
+   early, instead of waiting for this book's gate or the 26-week cadence
+   ([sibling books](strategy-sibling-books.md#version-review)). Ops-monitor
+   raises an info finding. Nothing promotes itself (F8). Between reviews,
+   up to four sealed **bench** challengers (exit variants or entry filters
+   on this book's own entries) are scored daily, with a 2.5-standard-error bar
    because several run at once ([registration](strategy-book-registration.md#8-scoring)).
-   At each review the owner may promote **at most one** challenger. The
-   evidence also includes post-sale reviews, five-lever scores, the selection
-   board, the gate-rejected shadows, channel columns (N254), the US rehearsal
-   (step 2.5), demo-account fills and the closed-episode results of the N201
-   and N206 sealed books. Each completed review is logged in
-   `docs/data/strategy_book_version_reviews.json`. A promoted challenger becomes a new
-   `registration_id`; the old version is frozen with its history. New bench
-   challengers are sealed only at a review. Ideas that arise between reviews go
-   to the deferred store with the tag `strategy-version-review`; they are not
-   built as instruments.
+   Those paired tests stay on the bench. A change of universe, or one entry
+   rule that changes which names enter, is a sibling book. It does not take a
+   bench slot. At each review the owner may promote **at most one** change,
+   whether a bench challenger or a sibling. The evidence also includes
+   post-sale reviews, five-lever scores, the selection board, the
+   gate-rejected shadows, channel columns (N254), the US rehearsal (step 2.5),
+   demo-account fills, sibling overlap results when a sibling is running, and
+   the closed-episode results of the N201 and N206 sealed books. Each
+   completed review is logged in
+   `docs/data/strategy_book_version_reviews.json`. A promoted challenger or
+   sibling becomes a new `registration_id`; the old version is frozen with its
+   history. New bench challengers are sealed only at a review. A sibling is
+   sealed when the owner signs its own registration, and at most two run at
+   once. Ideas that arise between reviews go to the deferred store with the
+   tag `strategy-version-review`; they are not built as instruments.
 5. **No new observe instruments** unless the instrument is a strategy-book
-   component or a step in this plan. Freeze decision (owner, 2026-11-29): the
-   super-book lab book and the parallel timing lenses (L652) are frozen with
-   their history; N201 and N206 keep running, leave the post-sale review
+   component or a step in this plan. Sibling books are the allowed exception
+   to one book at a time: up to two, sealed and observe-only, under
+   [strategy-sibling-books.md](strategy-sibling-books.md). They are not a new
+   instrument family, and they are never mirrored to the demo account.
+   Freeze decision (owner, 2026-11-29): the super-book lab book and the
+   parallel timing lenses (L652) are frozen with their history; N201 and N206
+   keep running, leave the post-sale review
    queue and report to the version review; the spawn and cull work stays
    queued. Record and mechanics:
    [observe-instrument-freezes.md](observe-instrument-freezes.md).
@@ -87,7 +115,10 @@ as versions of one book rather than as a new instrument each month.
 7. **Data priority.** At signature the strategy book takes the head of the
    launch queue for a narrow scope: filing bodies and memo recency on its
    universe names that already pass parts 1 and 2 (registration question 7).
-   Holdings and the running units stay ahead of it.
+   Holdings and the running units stay ahead of it. A sibling's extra Data
+   demand joins the same launch queue and waits behind holdings, signal-day
+   names, feeder and control books, and this book's universe
+   ([sibling books](strategy-sibling-books.md#data-priority)).
 8. **Learning rate, stated.** Forward evidence is slow. In replays a paired
    difference of about 2 points per trade took roughly a year of multi-market
    entries to read clearly, and longer on the FTSE 350 alone. Four things
@@ -102,7 +133,10 @@ as versions of one book rather than as a new instrument each month.
    - **selection is cross-sectional:** each week offers many names to compare
      side by side, so "which names make the better winners" (the selection
      board) learns faster than "which timing rule is better".
-   A slow read is expected, not a failure.
+   A slow read is expected, not a failure. Sibling books do not change that.
+   They run the next question beside this one. They do not shorten the 63
+   sessions a trade needs before it is mature, and a difference of about 2
+   points per trade still takes a long time to read.
 
 **Memo-free forward shadow (owner, 2026-11-10).** Rule 5 allows a new observe
 instrument when it is a strategy-book component. The owner approved this one

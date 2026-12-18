@@ -10,6 +10,48 @@ library is judged by the complete names it adds for the strategy
 
 `docs/data/library/t212_coverage/` is the tradable overlay. Fetch the official instrument book with `ftse-library t212-catalogue` (env: `TRADING212_API_KEY`, `TRADING212_API_SECRET`, optional `TRADING212_ENV=demo|live`; **default `demo`**). Pair each API key with the env it was issued for — production / Actions-injected catalogue keys usually authenticate only on **live** (`TRADING212_ENV=live` or `ftse-library t212-catalogue --env live`); a bare demo default often returns 401 with those keys. Then join library tickers via `ftse-library t212-overlay` (ISIN / shortName catalogue hits; venue allowlist fallback). Advisory only — does not filter screens. Dashboard **Unavailable** bypass keeps unactionable names on a watched list and excludes them from suggested trades / paper auto-entries. Optional FIRDS MIC filter remains enrichment only (`ftse-library firds-filter`).
 
+## Trading 212 catalogue buy-tier filing parity
+
+State: `docs/data/library/catalogue_explorer.json` (stream 1 screens; stream 2 ingests
+queued buys). After seated books in a slot, ingest continues on buy / `strong_buy`
+handoffs toward **key-body parity** (same rule as F9-B `key_filing_bodies`: latest
+annual body plus interim body when interim filings exist). Strict all-indexed-bodies
+parity is retained on each row as `all_bodies` for observability only.
+
+Names with no reachable filing source after a full ingest pass, or repeated passes
+with no improvement, are marked `set_aside` with a reason and leave the slot
+rotation until a catalogue refresh, a new country fetcher, or home-listing resolution
+reopens them. ADR / Xetra second listings with zero filings stay open under
+`filing_hold.reason=awaiting_home_listing` (not set aside) for the home-listing
+worker.
+
+Ops monitor finding **Catalogue explorer** quotes rollups (at parity, open
+fillable, awaiting home listing, set aside by reason). After the first-time
+venue walk and home-listing resolves, stream 1 also **rolls re-screens**
+completed names (oldest first): active buy-tier handoffs not set aside (target
+freshness 14 days), then hold/avoid, then `insufficient_data` weekly. Daily
+budget: **500** re-screens (`ROLLING_RESCREEN_DAILY_BUDGET` in
+`catalogue_explorer.py`), shared across slot commits on a UTC day and applied
+only after first-time / home-listing work in the same catalogue step.
+Dated screen rows append to
+`docs/data/library/catalogue_explorer/history/YYYY-MM-DD.jsonl.gz`. Buy-tier
+names that re-screen to hold/avoid get `status=left_tier` (row kept); a later
+buy screens them back onto the handoff queue.
+
+Smoke / projection (no state write by default):
+
+```bash
+ftse-library catalogue-rolling-smoke --limit 20 --json
+ftse-library catalogue-rolling-projection --json
+```
+
+Recompute handoff flags without re-ingest:
+
+```bash
+ftse-library catalogue-parity-migrate          # apply
+ftse-library catalogue-parity-migrate --dry-run  # counts only
+```
+
 ## Offline ladder slices
 
  `aim` → `ibex35` → `ftse_mib` → `aex` → `bel20` → `hang_seng` → `sti` → `us_adr_asia` → `atx` → `psi20` → `smi` → `omxs30` → `iseq20` (see `t212_coverage/policy.json`). Confirm tradability with `ftse-library t212-align` once the catalogue is fetched.

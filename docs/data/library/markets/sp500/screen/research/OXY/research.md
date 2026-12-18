@@ -1,6 +1,6 @@
 # Occidental Petroleum Corporation (OXY) — Research memo
 
-_Version 6 · Updated 2026-11-23T18:20:30.808463+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-18T02:32:45.216227+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Post-19 Nov headlines cite value multiples and fund interest but disclose nothing new; Q3 10-Q and the 18 Nov tender 8-K still support deleveraging while cyclical oil and legacy liabilities keep the buy screen ahead of research.
+Confidence: 0.68
+Rationale: Tender-led deleveraging still supports the buy screen, but no new filings and thin, cyclical third-party news only partly confirm the quantitative signal.
 RiskTags: cyclical, leverage, regulatory, litigation, governance, accounting, other
 
 ## Weekly updates
@@ -35,3 +35,17 @@ Q3 2026 10-Q, principal debt ~$10.0bn, and the 18 Nov senior-notes tender 8-K re
 23 Nov news adds third-party value-screen, Bridgewater energy, and Berkshire 13F commentary only; no new OXY figures or SEC items since the 18 Nov tender 8-K.  
 Q3 2026 10-Q and ~$10.0bn principal debt remain the latest filing inputs.  
 Prior commodity-cyclicality themes are unchanged in this batch.
+
+### 2026-12-14T22:58:15.001259+00:00
+4 Dec 8-K reports upsized senior-note tender early results (pools raised to ~$747m and ~$1.25bn) and a covenant-related supplemental indenture; Q3 10-Q remains the latest interim accounts.  
+December news cites oil at multi-month lows and OXY share falls with the sector; coverage repeats low P/E versus peers and analyst target cuts without new issuer figures.
+
+### 2026-12-16T23:12:24.325794+00:00
+16 Dec news: Truist keeps Hold and cuts price target to $62; commentary cites roughly a 15% share fall over the past month and Berkshire dividend-safety angles, without new issuer figures.  
+No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
+Third-party US–China crude tariff pieces flag possible sector upside for OXY; outcome is unknown and not disclosed by the company.
+
+### 2026-12-18T02:32:45.216227+00:00
+18 Dec news batch is mostly listed-option chart pages; one third-party piece on hedge-fund energy buying cites sector supply themes only, with no new OXY figures.  
+No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
+Deleveraging, cyclical-oil, and Truist target-cut themes are unchanged versus the 16 Dec pass.

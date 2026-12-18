@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:42:45.175678+00:00
+Track: `buy_tier_level` · updated 2026-12-17T15:18:38.021138+00:00
 
 ## Portfolio loser feedback
 
@@ -10,10 +10,13 @@ Track: `buy_tier_level` · updated 2026-12-14T07:42:45.175678+00:00
 
 ## Holding reviews
 
-### OTEX.TO — weakening / watch_review (-9.1%)
-- research verdict caution
+### OTEX.TO — intact / hold_tolerate (-9.1%)
+- price drawdown alone does not invalidate value thesis
 - still strong_buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 86%
 
 ### TECK-B.TO — intact / hold_tolerate (-8.7%)
 - price drawdown alone does not invalidate value thesis

@@ -1,6 +1,6 @@
 # BWP Trust (BWP.AX) — Research memo
 
-_Version 1 · Updated 2026-12-14T06:39:15.735134+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:10:52.598783+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: FY26 filings back cheap P/B vs NTA and FFO-led distributions (~19.41c vs 19.29c FFO), but statutory profit is revaluation-heavy and filing-aligned FCF (~$120m) trails Yahoo OCF/dividends (~$134–135m); dividend screens hold on FFO policy,...
-RiskTags: customer_concentration, leverage, cyclical, governance
+Confidence: 0.74
+Rationale: FY26 filings back the screen’s value and income case (NTA $4.11, FFO and distributions up), but P/E is revaluation-heavy and FFO payout exceeds 100% while 1H26 free cash flow was negative—partly qualifying dividend/FCF screen passes.
+RiskTags: customer_concentration, leverage, cyclical

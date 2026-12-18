@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 9 · Updated 2026-12-11T23:03:09.804236+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-18T02:36:31.520327+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: Post-19:23 coverage is one bearish AI-demand piece only; deeply negative TTM FCF and still no filing evidence on controls or cash conversion weaken blind reliance on the screen buy.
+Rationale: 17 Dec sector rally and undervaluation commentary do not offset deeply negative TTM free cash flow, live DOJ/export overhang and customer concentration; research weakens the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -53,3 +53,18 @@ Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn 
 23:02 UTC batch since the 19:23 refresh is a single Seeking Alpha “AI bust” bearish take on SMCI; no new company disclosure.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).  
 No new filing evidence on controls, liquidity or cash conversion.
+
+### 2026-12-14T23:02:27.186805+00:00
+12–14 Dec batch is mostly sector AI-capex slowdown and Dell peer pieces; Sacks commentary flags open-model regulation risk for Nvidia-linked builders including SMCI.  
+12 Dec DCBBS/SuperCloud uptime coverage is product marketing only; no new SMCI disclosure on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).
+
+### 2026-12-16T23:18:49.127500+00:00
+15–16 Dec coverage adds Bloomberg-linked Alibaba/restricted Nvidia H200 SMCI server rental headlines and a tech/Jabil-driven peer rally; commentary still cites thin margins and customer concentration.  
+16 Dec VAST all-flash DCBBS storage launch is product marketing only; no new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn).
+
+### 2026-12-18T02:36:31.520327+00:00
+17 Dec news mixes a sector bid (Anthropic chip financing, Lutnick/Megaspeed hearing) and undervaluation pieces with ongoing DOJ indictment, export-control and cash-burn commentary.  
+17 Dec 20PB storage-server launch and AI-demand messaging are product/marketing only; no new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn).

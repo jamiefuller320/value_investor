@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-14T07:50:19.173422+00:00",
+  "generated_at": "2026-12-18T08:48:26.812885+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,28 +55,28 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 66,
-    "swap_closed_count": 3,
+    "hold_closed_count": 68,
+    "swap_closed_count": 5,
     "hold_with_data_quality_count": 88,
     "gaps": [
-      "swap_rotation closed rotations=3 (target >=10)"
+      "swap_rotation closed rotations=5 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
-      "count": 27,
-      "recovered_to_breakeven": 19,
+      "count": 25,
+      "recovered_to_breakeven": 17,
       "close_reasons": {
-        "open": 27
+        "open": 25
       }
     },
     "closed": {
-      "count": 66,
-      "recovered_to_breakeven": 57,
+      "count": 68,
+      "recovered_to_breakeven": 59,
       "close_reasons": {
-        "sold_while_recovered": 51,
-        "recovered_max_window": 6,
+        "sold_while_recovered": 52,
+        "recovered_max_window": 7,
         "sold_while_underwater": 7,
         "underwater_max_window": 2
       }
@@ -84,15 +84,16 @@
   },
   "swap_rotation": {
     "open": {
-      "count": 34,
+      "count": 33,
       "verdicts": {
-        "open": 34
+        "open": 33
       }
     },
     "closed": {
-      "count": 3,
+      "count": 5,
       "verdicts": {
-        "exit_outperformed": 3
+        "exit_outperformed": 4,
+        "replacement_outperformed": 1
       }
     }
   },
@@ -102,7 +103,7 @@
     "swap_rotations": 0
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 0,
+    "hold_episodes": 2,
     "swap_rotations": 0
   }
 }

@@ -66,18 +66,25 @@ path_is_allowed() {
 # drop the other lane's cursor or a finished ingest. Merge the origin file
 # (already checked out) with the stashed copy.
 CATALOGUE_STATE="docs/data/library/catalogue_explorer.json"
+HOME_LISTINGS_STATE="docs/data/library/catalogue_home_listings.json"
 
 restore_artifact() {
   local path="$1" ref="$2"
-  if [ "$path" != "$CATALOGUE_STATE" ]; then
+  if [ "$path" != "$CATALOGUE_STATE" ] && [ "$path" != "$HOME_LISTINGS_STATE" ]; then
     git checkout "$ref" -- "$path" 2>/dev/null || true
     return
   fi
-  local base_tmp incoming_tmp src_root
+  local base_tmp incoming_tmp src_root merge_kind
   base_tmp="$(mktemp)"
   incoming_tmp="$(mktemp)"
+  merge_kind="explorer"
+  if [ "$path" = "$HOME_LISTINGS_STATE" ]; then
+    merge_kind="home"
+  fi
   if [ -f "$path" ]; then
     cp "$path" "$base_tmp"
+  elif [ "$merge_kind" = "home" ]; then
+    printf '%s\n' '{"schema_version":1,"rows":{}}' > "$base_tmp"
   else
     printf '%s\n' '{"schema_version":1,"completed":[],"runs":[],"handoffs":[]}' > "$base_tmp"
   fi
@@ -87,14 +94,21 @@ restore_artifact() {
     cp "$base_tmp" "$incoming_tmp"
   fi
   src_root="$(cd "$(dirname "$0")/.." && pwd)"
-  PYTHONPATH="${src_root}/src${PYTHONPATH:+:$PYTHONPATH}" \
+  MERGE_KIND="$merge_kind" \
+    PYTHONPATH="${src_root}/src${PYTHONPATH:+:$PYTHONPATH}" \
     python3 - "$base_tmp" "$incoming_tmp" "$path" <<'PY'
+import os
 import sys
 from pathlib import Path
 
 from value_investor.catalogue_explorer import merge_state_files
+from value_investor.catalogue_home_listing import merge_home_listing_files
 
-merge_state_files(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+dest = Path(sys.argv[3])
+if os.environ.get("MERGE_KIND") == "home":
+    merge_home_listing_files(Path(sys.argv[1]), Path(sys.argv[2]), dest)
+else:
+    merge_state_files(Path(sys.argv[1]), Path(sys.argv[2]), dest)
 PY
   rm -f "$base_tmp" "$incoming_tmp"
 }

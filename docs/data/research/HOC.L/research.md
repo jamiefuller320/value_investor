@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 19 · Updated 2026-12-12T09:34:31.348544+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-18T01:43:33.943025+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Empty 12 Dec news since 11 Dec 22:11; last ops is 21 Oct Q3 RNS. Buy fits quality/GARP, but FCF mismatch and cyclical, regulatory, liquidity and leverage risks keep research neutral versus a full buy.
+Rationale: No RNS after 25 Nov TR-1; last ops is 21 Oct Q3 RNS. 17 Dec Kalkine Brazil/production piece is third-party only. Buy fits the screen; FCF mismatch and cyclical, regulatory, liquidity and leverage risks stay neutral vs a full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -94,4 +94,19 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 ### 2026-12-12T09:34:31.348544+00:00
 09:33 news batch has no articles since the 11 Dec 22:11 refresh.  
 Filings pull (09:34) shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational disclosure remains the 21 Oct Q3/9M production RNS. Monte Do Carmo FID is still not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-14T22:13:45.632618+00:00
+14 Dec news batch adds eight unrelated Google hits plus a 13 Dec Yahoo quality-screener listicle mentioning Hochschild—no company disclosure.  
+Filings pull (14 Dec) shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-16T22:20:21.479360+00:00
+16 Dec news batch adds five unrelated Google hits, 15 Dec Kalkine cash-conversion commentary, and a Yahoo quote page—no company disclosure.  
+16 Dec filings pull shows no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-18T01:43:33.943025+00:00
+18 Dec news batch: five unrelated Google hits plus 17 Dec Kalkine Brazil/production commentary—no company disclosure.  
+18 Dec filings pull: no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

@@ -1,6 +1,6 @@
 # Snap-On Incorporated (SNA) — Research memo
 
-_Version 2 · Updated 2026-11-23T18:26:58.789057+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-18T02:04:55.049258+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.71
-Rationale: Q3 10-Q shows nine-month sales ahead of last year and net cash, but Q3 earnings fell year on year and goodwill rose with acquisitions; research still supports accumulate versus the strong-buy screen.
+Rationale: No filing after the Oct Q3 10-Q and only generic news since then; unchanged Q3 softness and cyclical demand keep accumulate, not full confirmation of the strong-buy screen.
 RiskTags: cyclical, competitive, other
 
 ## Weekly updates
@@ -18,3 +18,23 @@ RiskTags: cyclical, competitive, other
 Q3 FY2026 10-Q (filed 22 Oct): nine-month net sales rose about 3% year on year, but Q3 net earnings were roughly 8% below the prior-year quarter; cash of about $1.67bn exceeded total debt.
 Goodwill increased after FY2026 bolt-ons (e.g. Diesel Laptops); $300m notes due 2027 are in current maturities.
 News since 18 Sep cites a dividend increase and franchisee destocking in the Tools Group, partly offset by industrial/C&I demand themes in commentary.
+
+### 2026-12-14T22:38:15.400883+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; latest sources are still that interim report plus prior 10-K.
+News since 23 Nov is mostly dividend and tool-demand commentary (quick-payback vs big-ticket weakness), not new company disclosures.
+In-file headlines repeat strong margins with slowing growth; prior Q3 earnings softness and goodwill themes are unchanged.
+
+### 2026-12-16T22:44:36.423193+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; in-file sources are still that 10-Q and the Feb FY2026 10-K.
+News since 14 Dec is generic Yahoo forecast and options noise, with no company-specific disclosures.
+No material change to Q3 earnings softness, franchisee demand themes, or balance-sheet points in the memo.
+
+### 2026-12-17T02:46:46.144842+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; in-file sources remain that 10-Q and the Feb FY2026 10-K.  
+News batch since 16 Dec has no articles; no new company-specific disclosures.  
+No material change.
+
+### 2026-12-18T02:04:55.049258+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; in-file sources remain that 10-Q and the Feb FY2026 10-K.  
+News since 17 Dec is one generic Yahoo Finance hub link, not a company-specific disclosure.  
+No material change.

@@ -1,0 +1,93 @@
+{
+  "label": "B",
+  "slug": "sp500__URI__2026-12-14",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "cf3cd24661e4d733ca444e4e38494688a98b5469ef20c3a476efc3a3a981d132",
+    "files": 33,
+    "filing_bodies": 21,
+    "git_commit": "523b202eb0610e4a82d5c34cd235161bd015d9e5",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "caution",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Research weakens the buy: dividend screens pass while statutory OCF−CapEx dividend cover is below 1.0× (FY2024 0.96×; 9M 2026 0.85×), screen TTM FCF $1.71bn is not filing-aligned, and $14.7bn debt plus cyclicality persist.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "RESEARCH VERDICT\nVerdict: caution\nRisk: high\nConfidence: 0.68\nRationale: Research weakens the buy: dividend screens pass while statutory OCF−CapEx dividend cover is below 1.0× (FY2024 0.96×; 9M 2026 0.85×), screen TTM FCF $1.71bn is not filing-aligned, and $14.7bn debt plus cyclicality persist.\nRiskTags: cyclical, leverage, liquidity, competitive\n\nEVIDENCE\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Net cash provided by operating activities 4,934 3,934 Cash Flows From Investing Activities: Payments for purchases of rental equipment ( 4,339 ) ( 3,576 )\" — 9M 2026 statutory OCF $4.934bn versus rental capex $4.339bn (plus $280m other equipment purchases), so OCF−CapEx is $315m before dividends.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Dividends paid ( 371 ) ( 350 ) Net cash used in financing activities ( 1,284 ) ( 1,129 )\" — 9M 2026 dividends $371m exceed that $315m statutory OCF−CapEx (cover 0.85×); FY2024 SEC XBRL was already 0.96× ($416m FCF vs $434m dividends).\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"On October 21, 2026, our Board of Directors declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026.\" — No interim cut is flagged, so the dividend-family pass sits in tension with sub-1.0× filing cover rather than a cut overlay.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Common stock repurchased, including tax withholdings for compensation ( 1,191 ) ( 1,338 )\" — 9M 2026 buybacks of $1.191bn dwarf statutory FCF, so capital returns are not funded by OCF−CapEx.\n- [filings/bodies/a9a545a1fbe0fec9.txt] \"significant indebtedness, which totaled $14.7 billion at September 30, 2026 and requires a significant amount of cash for debt service\" — Leverage and liquidity remain open: adjusted_signal stayed buy because Financial Health failed in the screen but cyclical/dividend-sustainability overlays did not fire.\n- [filings/bodies/65d6a6cd66ee9843.txt] \"At December 31, 2025, our total indebtedness was $14.2 billion.\" — Year-end 2025 debt of $14.2bn (SEC OCF $5.19bn) underpins the screen’s high D/E and weak current-ratio fails; FY2025 XBRL capex is untagged so statutory FCF is unknown versus Yahoo FCF $662m.\n- [filings/bodies/65d6a6cd66ee9843.txt] \"the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry;\" — Construction/industrial cyclicality is explicit in the 10-K, yet the snapshot has cyclical_exposure_detected false, so that overlay tension is still open.",
+  "checks": {
+    "evidence_count": 7,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 2529,
+    "words": 361,
+    "evidence": [
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/sp500/URI/2026-12-14/grok-4.6.json"
+}

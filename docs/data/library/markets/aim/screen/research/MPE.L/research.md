@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:45:00.079361+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:54:29.167271+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: Empty news batch; no RNS after 11 Dec buyback; unreconciled screen vs Yahoo TTM cash still leaves 27 Nov crop supporting strong_buy but cyclical, regulatory, pension and liquidity risks keep accumulate.
+Rationale: 27 Nov crop and 16 Dec £5m buyback extension confirm the strong_buy cash case; 17 Dec Yahoo mill-economics piece is third-party only; cyclical, regulatory, pension and liquidity keep accumulate overlay.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -250,3 +250,18 @@ Screen **strong_buy** with TTM OCF US$149.3m and FCF US$124.5m unchanged; accumu
 News batch since the 11 Dec 22:25 UTC refresh is empty; no new articles in the supplied sources.  
 Filings pull at ~09:43 UTC on 12 Dec shows no RNS after 11 Dec “transaction in own shares”; last substantive disclosure remains 27 Nov crop and production update.  
 Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged in snapshot); accumulate overlay unchanged.
+
+### 2026-12-14T22:26:46.960741+00:00
+News batch since 12 Dec is empty; no new articles in the supplied sources.  
+Filings add 14 Dec buyback (VWAP ~1,834.24p on 11 Dec purchases) and routine CFO PDMR option exercise/sale; substantive set still ends at 27 Nov crop update.  
+Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged).
+
+### 2026-12-16T22:31:43.931742+00:00
+Filings add 15 Dec buyback (VWAP ~1,855.85p), 16 Dec £5m programme extension to 15 Mar 2027, and routine deferred-bonus PDMR options; substantive set still ends at 27 Nov crop update.  
+News batch since 14 Dec is empty; no new articles in the supplied sources.  
+Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$149.3m/US$124.5m unchanged); accumulate overlay unchanged.
+
+### 2026-12-18T01:54:29.167271+00:00
+News adds one third-party Yahoo article (17 Dec) on mill economics and higher internal fresh-fruit supply; no new company operating figures in the batch.  
+Filings re-pull (~18 Dec) shows no RNS after the 16 Dec £5m buyback extension; last substantive disclosure remains the 27 Nov crop update.  
+Screen **strong_buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged).

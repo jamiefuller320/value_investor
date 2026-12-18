@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 8 · Updated 2026-12-12T09:50:25.353698+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T02:00:12.511493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: Fresh press recap of price weakness and target cuts adds no filings; evergreen and downgrade themes still weaken sentiment while unchanged metrics partly support the screen buy, with TTM FCF unverified.
+Rationale: 18 Dec news is only a generic private-markets roundup; December downgrade, evergreen and short-attack themes are unchanged, filings and H1 metrics unchanged—research partly supports the buy while TTM FCF stays unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -48,3 +48,18 @@ Filings were re-fetched 12 Dec but metrics are unchanged; quarterly cash-flow is
 The 12 Dec 09:49 batch adds one German comment piece on a ~7.8% weekly share fall, banks cutting targets and five consecutive down days—no new company disclosures.  
 December sell-side downgrade, evergreen outflow and ~$2bn infrastructure secondaries themes in the pack are unchanged since the 06:36 refresh.  
 Filings and H1 metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-14T22:33:49.109702+00:00
+No new articles in the 14 Dec news batch since the 12 Dec verdict refresh.  
+December sell-side downgrade, evergreen outflow and ~$2bn infrastructure secondaries themes in the pack are unchanged.  
+Filings were re-fetched 14 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-16T22:39:53.324742+00:00
+The 16 Dec batch adds German press on a Grizzly short attack and a ~5% move, plus valuation commentary on multi-year share weakness—no new company disclosures.  
+December sell-side downgrade, evergreen outflow and ~$2bn infrastructure secondaries themes are unchanged since 14 Dec.  
+Filings were re-fetched 16 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-18T02:00:12.511493+00:00
+The 18 Dec batch adds one Yahoo investment roundup naming Partners Group among recent private-market announcements—no new company disclosures.  
+December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged since 16 Dec.  
+Filings were re-fetched 18 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

@@ -4652,11 +4652,12 @@ def fetch_filings_sec_edgar(
     descriptions = recent.get("primaryDocDescription") or []
 
     cutoff = datetime.now(UTC) - timedelta(days=lookback_days)
-    rows: list[dict[str, Any]] = []
-    annual_interim = 0
+    annual_rows: list[dict[str, Any]] = []
+    fill_rows: list[dict[str, Any]] = []
     other_count = 0
     # Prefer keeping room for 10-K/10-Q; cap noisy 8-Ks.
     max_other = max(4, max_items // 4) if include_current_reports else 0
+    max_annual = max(3, max_items // 6)
 
     for idx, form in enumerate(forms):
         form_s = str(form or "").strip()
@@ -4671,7 +4672,7 @@ def fetch_filings_sec_edgar(
             try:
                 published_dt = datetime.strptime(str(filing_date), "%Y-%m-%d").replace(tzinfo=UTC)
                 if published_dt < cutoff:
-                    continue
+                    break
                 published = published_dt.isoformat()
             except ValueError:
                 published = str(filing_date)
@@ -4686,13 +4687,6 @@ def fetch_filings_sec_edgar(
             continue
 
         period = classify_filing_period(form_s, form=form_s)
-        if period == "other":
-            if other_count >= max_other:
-                continue
-            other_count += 1
-        else:
-            annual_interim += 1
-
         desc = descriptions[idx] if idx < len(descriptions) else ""
         headline = f"{form_s}: {desc}".strip(": ").strip() if desc else form_s
         archive_url = SEC_ARCHIVE_URL.format(
@@ -4700,27 +4694,38 @@ def fetch_filings_sec_edgar(
             accession_nodash=str(accession).replace("-", ""),
             document=document,
         )
-        rows.append(
-            {
-                "id": _filing_id("sec", str(accession), form_s),
-                "source": "sec_edgar",
-                "headline": headline,
-                "published_at": published,
-                "url": archive_url,
-                "period": period,
-                "category": form_s,
-                "form": form_s,
-                "summary": "",
-                "has_body": False,
-                "body_path": None,
-                "priority": _priority_score(headline, period)
-                + (10 if form_s in SEC_ANNUAL_FORMS else 0),
-                "provider_id": str(accession),
-                "cik": cik,
-            }
-        )
-        if len(rows) >= max_items:
-            break
+        row = {
+            "id": _filing_id("sec", str(accession), form_s),
+            "source": "sec_edgar",
+            "headline": headline,
+            "published_at": published,
+            "url": archive_url,
+            "period": period,
+            "category": form_s,
+            "form": form_s,
+            "summary": "",
+            "has_body": False,
+            "body_path": None,
+            "priority": _priority_score(headline, period)
+            + (10 if form_s in SEC_ANNUAL_FORMS else 0),
+            "provider_id": str(accession),
+            "cik": cik,
+        }
+        if period == "annual":
+            if len(annual_rows) < max_annual:
+                annual_rows.append(row)
+            continue
+        fill_budget_full = len(fill_rows) >= max_items
+        if fill_budget_full:
+            continue
+        if period == "other":
+            if other_count >= max_other:
+                continue
+            other_count += 1
+        fill_rows.append(row)
+
+    rows = annual_rows + fill_rows
+    annual_interim = sum(1 for row in rows if row.get("period") in {"annual", "interim"})
 
     if not rows:
         logger.info("No SEC filings in lookback for %s (CIK %s)", ticker, cik)
@@ -10028,7 +10033,8 @@ def backfill_filing_interim_financials(
     """Refresh ``filing_interim_financials.json`` for every filings index on disk.
 
     Covers FTSE research folders and, when ``library_root`` is set, each library
-    market's screen research tree. Unchanged extracts keep their ``extracted_at``.
+    market's screen research tree plus catalogue buy-tier research folders.
+    Unchanged extracts keep their ``extracted_at``.
     """
     indexes: list[Path] = []
     research_root = Path(research_root)
@@ -10040,6 +10046,9 @@ def backfill_filing_interim_financials(
             indexes.extend(
                 sorted(markets.glob("*/screen/research/*/sources/filings/filings_index.json"))
             )
+        catalogue = Path(library_root) / "catalogue_explorer" / "research"
+        if catalogue.is_dir():
+            indexes.extend(sorted(catalogue.glob("*/sources/filings/filings_index.json")))
     written = 0
     unchanged = 0
     for index_path in indexes:

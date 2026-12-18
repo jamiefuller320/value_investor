@@ -247,6 +247,7 @@ class IngestImprovementSummary:
     discovery_scan: dict[str, Any] | None = None
     research_index_reconcile: dict[str, Any] | None = None
     research_publish_reconcile: dict[str, Any] | None = None
+    research_publish_triangle: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload = {
@@ -277,6 +278,7 @@ class IngestImprovementSummary:
             "discovery_scan": self.discovery_scan,
             "research_index_reconcile": self.research_index_reconcile,
             "research_publish_reconcile": self.research_publish_reconcile,
+            "research_publish_triangle": self.research_publish_triangle,
         }
         return payload
 
@@ -1671,7 +1673,10 @@ def _execute_ingest_improvement_pass(
         path=backlog_path,
     )
     try:
-        from value_investor.research.ingest import reconcile_committed_research_publish
+        from value_investor.research.ingest import (
+            reconcile_committed_research_publish,
+            research_publish_triangle_metrics,
+        )
 
         # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
         # ingest-improvement batch — reconcile every missing committed verdict.
@@ -1684,6 +1689,9 @@ def _execute_ingest_improvement_pass(
             summary.research_publish_reconcile.get("index")
             if isinstance(summary.research_publish_reconcile, dict)
             else None
+        )
+        summary.research_publish_triangle = research_publish_triangle_metrics(
+            data_dir=Path("docs/data"),
         )
     except Exception as exc:  # noqa: BLE001
         logger.warning("Research publish reconcile skipped: %s", exc)

@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 55 · Updated 2026-12-12T09:26:24.387003+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-18T01:37:01.429957+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.50
-Rationale: On-file Q3 10-Q still shows ~$174bn RPO, but repeated Nvidia chip-strategy press (~9% Friday fall) weakens the hold case without new Dell guidance.
+Rationale: On-file Q3 ~$174bn RPO supports scale, but Senate export-channel and indictment press weakens the strong-buy case; leverage and cyclical AI-server risks are unchanged.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -273,3 +273,18 @@ Screen remains **hold**; supplier-model press weakens sentiment without Dell gui
 The 09:26 UTC batch largely repeats Friday Nvidia chip-supply model-shift copy (press cites ~8–9% fall) and generic forecast headlines; no new Dell SEC extracts.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt, $29.4bn inventories) is unchanged.  
 Screen remains **hold**; no material change beyond prior supplier-model sentiment.
+
+### 2026-12-14T22:04:52.835309+00:00
+Since 12 Dec, press mixes a Monday ~3.8% rebound, Susquehanna/Seeking Alpha on 2027 server demand and export exposure, and bullish valuation copy with Friday ~8–9% Nvidia-leasing selloff and memory-cost PC margin warnings.  
+Executive share-sale and stalled Nscale data-centre headlines are news only; on-file Q3 FY2027 10-Q (~$174bn RPO) is unchanged with no new SEC extracts.  
+Quantitative screen is now **strong_buy**; supplier-model and cyclical risks are unchanged.
+
+### 2026-12-16T22:12:04.307380+00:00
+The 16 Dec batch adds a ~5–8% rebound after a four-day AI-hardware slide, Russell Top 50 index inclusion, and Jabil-linked AI-revenue sympathy; China chip-access copy revives sector appetite (press only).  
+On-file Q3 FY2027 10-Q (~$174bn RPO) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; cyclical rebound is sentiment, not new Dell guidance.
+
+### 2026-12-18T01:37:01.429957+00:00
+The 18 Dec batch adds a ~8% Thursday rebound on AI-hardware sympathy (~$132.3bn backlog copy) and after-hours weakness with memory peers; GuruFocus overvaluation and dip-buy pieces are mixed.  
+Senate hearing press (16 Dec) names Dell in Nvidia export channels and cites looming circumvention indictments—no new SEC extracts.  
+On-file Q3 FY2027 10-Q (~$174bn RPO) is unchanged; screen remains **strong_buy**.

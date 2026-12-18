@@ -7735,6 +7735,43 @@ def test_sec_edgar_supplement_rejects_vinci_dg_collision(monkeypatch):
     assert _sec_edgar_supplement_allowed("DG.PA", "Vinci SA") is False
 
 
+def test_fetch_filings_sec_edgar_keeps_annual_amid_recent_6k_flood(monkeypatch):
+    """Annual forms must not be dropped when interim 6-K rows fill the max_items window."""
+    from value_investor.research.filings import fetch_filings_sec_edgar
+
+    filing_day = datetime.now(UTC).strftime("%Y-%m-%d")
+    recent_forms = ["6-K"] * 45 + ["20-F"]
+    payload = {
+        "filings": {
+            "recent": {
+                "form": recent_forms,
+                "filingDate": [filing_day] * len(recent_forms),
+                "accessionNumber": [f"0001193125-26-{i:06d}" for i in range(len(recent_forms))],
+                "primaryDocument": ["d6k.htm"] * (len(recent_forms) - 1) + ["d20f.htm"],
+                "primaryDocDescription": [""] * len(recent_forms),
+            }
+        }
+    }
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.resolve_sec_cik",
+        lambda ticker: 12345,
+    )
+
+    def _fake_http_get(url, *, headers=None, timeout=None):
+        return json.dumps(payload).encode("utf-8")
+
+    monkeypatch.setattr("value_investor.research.filings._http_get", _fake_http_get)
+
+    rows = fetch_filings_sec_edgar(ticker="ABEV", max_items=40)
+    annual_20f = [
+        row
+        for row in rows
+        if str(row.get("form") or "") == "20-F" and row.get("period") == "annual"
+    ]
+    assert len(annual_20f) == 1
+
+
 def test_filter_misattributed_filings_drops_uk_rns_google_news_noise():
     rows = [
         {

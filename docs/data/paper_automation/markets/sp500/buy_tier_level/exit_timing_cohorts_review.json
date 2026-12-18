@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-14T07:41:11.931960+00:00",
+  "generated_at": "2026-12-17T15:18:35.431893+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -54,29 +54,27 @@
     ]
   },
   "readiness": {
-    "ready_for_probability_analysis": false,
-    "hold_closed_count": 268,
-    "swap_closed_count": 8,
-    "hold_with_data_quality_count": 359,
-    "gaps": [
-      "swap_rotation closed rotations=8 (target >=10)"
-    ],
-    "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
+    "ready_for_probability_analysis": true,
+    "hold_closed_count": 272,
+    "swap_closed_count": 10,
+    "hold_with_data_quality_count": 361,
+    "gaps": [],
+    "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
   "hold_recovery": {
     "open": {
-      "count": 96,
-      "recovered_to_breakeven": 44,
+      "count": 94,
+      "recovered_to_breakeven": 40,
       "close_reasons": {
-        "open": 96
+        "open": 94
       }
     },
     "closed": {
-      "count": 268,
-      "recovered_to_breakeven": 204,
+      "count": 272,
+      "recovered_to_breakeven": 208,
       "close_reasons": {
         "sold_while_recovered": 182,
-        "recovered_max_window": 22,
+        "recovered_max_window": 26,
         "underwater_max_window": 10,
         "sold_while_underwater": 54
       }
@@ -84,26 +82,26 @@
   },
   "swap_rotation": {
     "open": {
-      "count": 57,
+      "count": 55,
       "verdicts": {
-        "open": 57
+        "open": 55
       }
     },
     "closed": {
-      "count": 8,
+      "count": 10,
       "verdicts": {
-        "replacement_outperformed": 4,
+        "replacement_outperformed": 6,
         "exit_outperformed": 4
       }
     }
   },
-  "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
+  "note": "Closed cohorts reached initial targets; probability strand analysis can begin.",
   "ingested_this_pass": {
-    "hold_episodes": 0,
-    "swap_rotations": 1
+    "hold_episodes": 1,
+    "swap_rotations": 0
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 9,
-    "swap_rotations": 5
+    "hold_episodes": 15,
+    "swap_rotations": 2
   }
 }

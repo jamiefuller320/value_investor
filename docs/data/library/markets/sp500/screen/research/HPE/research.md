@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 48 · Updated 2026-12-11T22:56:37.067800+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-18T02:28:30.626843+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: Sector supply-chain headlines add noise; without an audited Q4 periodic report, margin, inventory and leverage still weaken the strong buy screen.
+Confidence: 0.62
+Rationale: FY2026 10-K remains the anchor; 17 December bounce and AI-peer sentiment are commentary-only, so research still weakens rather than confirms the strong buy screen.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -238,3 +238,18 @@ No new SEC items since the 23 November 8-K; periodic reports in the set still en
 Since the afternoon refresh, the news batch adds only sector-wide Nvidia China chip-access and Samsung DRAM contract-price headlines; nothing HPE-specific.  
 No new SEC items since the 23 November 8-K; periodic reports in the set still end at the Q3 10-Q (period ended 31 July 2026).  
 Post-Q4 margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-14T22:55:40.229850+00:00
+The filing set now includes the FY2026 Form 10-K (period ended 31 October 2026), filed 14 December; prior refreshes had only the 23 November earnings 8-K beyond the Q3 10-Q.
+Since 11 December, headlines centre on reported CFO and EVP share sales, an automatic shelf registration, and a recap of security incidents described as immaterial; AI-networking and screener pieces are mixed.
+The 10-K still flags volatile inventory, component shortages, and backlog dynamics; post-Q4 margin and leverage concerns versus the strong buy screen are unchanged.
+
+### 2026-12-16T23:09:03.851309+00:00
+Since the 14 December refresh, headlines widen coverage of reported executive share sales (~$21.5m) and add an I-NET Morpheus cloud win; GuruFocus and Trefis pieces mix bullish momentum with DCF below the cited price.  
+Sector AI-server and memory-cost items cite peers only; commentary reiterates that management does not expect recent server-margin gains to persist.  
+No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-18T02:28:30.626843+00:00
+Since the 16 December refresh, headlines cite a ~6% session bounce and sector AI-infrastructure gains tied to reported hyperscaler chip-funding talks; GuruFocus momentum scoring is mixed commentary.
+Evening items are mostly retainer-share issuances, award vesting conversions, a reported CEO share acquisition, and a Form 144 proposed sale—none alter audited fundamentals.
+No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.

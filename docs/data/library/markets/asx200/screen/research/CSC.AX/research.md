@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 56 · Updated 2026-12-12T09:23:53.721558+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-18T01:32:18.799293+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.57
-Rationale: Empty 12 Dec news batch; unchanged Q3 EBITDA, low-end 2026 guidance and no Cozamin completion in indexed filings—research remains neutral on hold.
+Confidence: 0.59
+Rationale: Indexed Dec material change confirms Pinto Valley normal operations; Q3 EBITDA, low-end 2026 guidance and pending Cozamin close unchanged—research stays neutral on hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, litigation, other
 
 ## Weekly updates
@@ -280,3 +280,18 @@ No material change to the hold case; primary interim financial disclosure gaps i
 No new articles in the 12 Dec incremental news batch since the 11 Dec 22:00 refresh.  
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
 No material change to the hold case; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-14T22:02:36.636899+00:00
+Two new articles (13–14 Dec): Kalkine reports Pinto Valley back to normal operations after crusher repairs; TheBull notes a share pullback as the relief rally pauses.
+No indexed primary disclosure in the pack; Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing) are unchanged.
+No material change to the hold case; interim financial disclosure gaps in the pack persist.
+
+### 2026-12-16T22:07:22.640324+00:00
+No new articles in the 16 Dec incremental news batch since the 14 Dec refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-18T01:32:18.799293+00:00
+Indexed ASX material change report (16 Dec) confirms Pinto Valley returned to normal operations after crusher repairs; two 17 Dec media pieces recap the story and valuation debate.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change to the hold case; interim financial disclosure gaps in the pack persist.

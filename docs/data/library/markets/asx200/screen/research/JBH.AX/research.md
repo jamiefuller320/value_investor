@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 5 · Updated 2026-12-12T09:40:18.130002+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-18T01:48:21.857814+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: FY26 filings still support ~A$614m FCF and cash dividend cover; Q1 flat comps, October slowdown and Good Guys succession sustain cyclical caution without refuting the screen buy case.
+Rationale: FY26 filings still support ~A$613.7m filing-reconciled FCF; 18 Dec Kalkine headlines add no new figures—Q1 softness keeps cyclical caution but research confirms the screen buy case.
 RiskTags: cyclical, competitive
 
 ## Weekly updates
@@ -33,3 +33,23 @@ News batch since then returned no articles; filings re-indexed with no post–28
 No material change since the 11 Dec 22:19 UTC refresh.  
 12 Dec news batch returned no articles; filings unchanged (last FY27 sales update 29 Oct).  
 ~A$613.7m filing-reconciled FCF screen buy and accumulate overlay unchanged.
+
+### 2026-12-14T22:20:36.107675+00:00
+No new ASX filings since the 10 Nov Good Guys MD appointment; the last trading update is still 29 Oct Q1 FY27 (flat comps; October slowdown).
+The 14 Dec news batch returned two Kalkine headlines on Good Guys succession and Australia vs New Zealand trading—commentary only, with no new disclosed figures.
+~A$613.7m filing-reconciled FCF screen buy case and accumulate overlay unchanged.
+
+### 2026-12-16T22:24:40.236159+00:00
+No new ASX filings since the Good Guys MD appointment; the last trading update is still 29 Oct Q1 FY27 (flat comps; October slowdown).  
+16 Dec news batch: four Kalkine articles on festive trading, FY26 sales, softer July, and Good Guys succession—commentary only, no new figures.  
+~A$613.7m filing-reconciled FCF screen buy and accumulate overlay unchanged.
+
+### 2026-12-17T02:47:32.113254+00:00
+No new ASX filings since the 10 Nov executive appointment; the last trading update remains 29 Oct Q1 FY27 (flat comps; October slowdown).  
+17 Dec news batch: one Kalkine headline on Christmas positioning—commentary only, with no new disclosed figures.  
+~A$613.7m filing-reconciled FCF screen buy and accumulate overlay unchanged.
+
+### 2026-12-18T01:48:21.857814+00:00
+No new ASX filings since the 10 Nov Good Guys MD appointment; the last trading update remains 29 Oct Q1 FY27 (flat comps; October slowdown).  
+18 Dec news batch: two Kalkine pieces on record sales/Boxing Day and Good Guys succession—commentary only, with no new disclosed figures.  
+~A$613.7m filing-reconciled FCF screen buy case and accumulate overlay unchanged.

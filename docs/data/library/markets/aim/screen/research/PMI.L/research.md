@@ -1,6 +1,6 @@
 # Premier Miton Group plc (PMI.L) — Research memo
 
-_Version 15 · Updated 2026-11-25T04:57:23.795828+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-18T02:33:34.038601+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.73
-Rationale: Empty batch and no new RNS; on-file £8.1bn AuM, FY £2.6bn net outflows and HY26 Mar loss with 1.5p interim still weaken the buy case versus the screen.
+Confidence: 0.78
+Rationale: Filed FY26 Sep results confirm £2.6bn net outflows, £2.4m statutory loss and 3.0p total dividend; better fund performance and extra cost saves still weaken the buy case versus the screen.
 RiskTags: competitive, cyclical, key_person
 
 ## Weekly updates
@@ -83,3 +83,13 @@ FY26 September year-end results are still scheduled for 3 December 2026 per that
 25 Nov news batch since the 24 Nov evening refresh is empty; no company-specific coverage.  
 No material RNS or new accounts since the 15 Oct Q4 AuM update; 4 Jun HY26 Mar interim remains the latest published set.  
 FY26 September year-end results are still scheduled for 3 December 2026 per that notice.
+
+### 2026-12-16T23:13:22.469724+00:00
+16 Dec news batch adds only UK macro PMI articles; nothing company-specific on Premier Miton.  
+3 Dec RNS: FY26 Sep results — £8.1bn AuM, £2.6bn FY net outflows, £2.4m statutory loss, adjusted PBT £5.4m, total dividend 3.0p; £26.0m cash and no external debt per filing.  
+8 and 14 Dec RNS are routine LTIP equity issues and PDMR dealings only.
+
+### 2026-12-18T02:33:34.038601+00:00
+18 Dec news batch adds one UK flash PMI macro article only; nothing company-specific on Premier Miton.  
+No material RNS or new accounts since the 16 Dec refresh; 3 Dec FY26 Sep annual remains the latest results set.  
+No material change to the research picture versus the prior verdict.

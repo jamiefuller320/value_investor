@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:35:02.977489+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:44:21.229064+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Follow-on quantum headlines and split analyst fair-value read-through do not refresh filing-backed fundamentals, leaving research neutral on the screen buy case.
-RiskTags: leverage, pension, competitive, cyclical, litigation, regulatory
+Rationale: Layoff press and repeated quantum/AWS commentary add noise but do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
+RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
 
@@ -247,4 +247,19 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 ### 2026-12-12T09:35:02.977489+00:00
 Since the 11 Dec run, headlines largely repeat the roughly $30bn quantum revenue ambition; one piece cites a fair-value estimate rise to about $263.52 amid split views on monetising quantum and post-quantum security.
 Other coverage includes bullish analyst mentions and a dividend-yield comparison; neither adds filing-backed issuer fundamentals.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-14T22:14:13.180250+00:00
+Since the 12 Dec run, headlines extend Quantum Day follow-on: Stifel reportedly lifts its target to $285 and cites durable quantum leadership, while pieces repeat the ~$30bn ambition and CEO “conservative” framing amid a cited ~11% monthly gain.  
+Coverage restates IBM–AWS transformation and marketplace themes, NVIDIA AI-quantum convergence read-through, and US quantum export controls as sector context; a Salesforce comparison adds no issuer fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-16T22:21:09.481375+00:00
+Since the 14 Dec run, headlines cite a reported ~2.9% decline as US quantum export controls take effect, alongside sceptical Seeking Alpha pieces on quantum monetisation and repeated ~$30bn Quantum Day framing.  
+Coverage also restates IBM–AWS AI-agent partnership themes and contrasts nearer-term order growth in another segment versus the long quantum revenue horizon; Traders Union flags a golden-cross path toward ~$280.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-18T01:44:21.229064+00:00
+Since the 16 Dec run, press reports ~230 Costa Rica job cuts and broader global layoffs as part of workforce restructuring, without matching issuer filings in the library.
+Headlines mostly repeat Quantum Day targets, IBM–Cloudflare post-quantum cryptography work, and IBM–AWS transformation themes, alongside a modest reported session gain that lagged the broader market.
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.

@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 7 · Updated 2026-12-12T09:42:02.105981+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-18T01:50:35.451685+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Q2 filings and separation still support value; unfiled investor-event growth targets help slightly but China, competition and recall themes modestly temper the strong-buy screen.
+Rationale: Filed Q2 growth and separation still anchor value; press on Spectrumedics IVL and Contego completion mildly supports the buy screen; recall, leverage, litigation and competition themes still temper conviction.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -43,3 +43,18 @@ Latest filed evidence remains Q2 growth, MiniMed separation, leverage and litiga
 No material change since the earlier 12 Dec refresh.  
 The news batch since 02:37 UTC is empty; no new filings or company disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior Charlotte targets, China, competition, recall, leverage and litigation themes.
+
+### 2026-12-14T22:22:48.709321+00:00
+Press reports completion of the $380 million Contego Medical tuck-in; no new SEC disclosures since the 2 Dec FY27 Q2 10-Q.  
+Sell-side initiations and further China portfolio reassessment coverage; otherwise options listings and spin-off commentary only.  
+Latest filed evidence remains Q2 growth, MiniMed separation, and prior recall, leverage and litigation themes.
+
+### 2026-12-16T22:26:58.501183+00:00
+Press cites CEO Geoff Martha targeting higher acquisition and venture spending on revenue-stage technologies; not in new filings.  
+Peer comparison press favours DexCom over Medtronic on growth and valuation; otherwise options listings and unrelated ticker noise.  
+No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior China, Contego, recall, leverage and litigation themes unchanged.
+
+### 2026-12-18T01:50:35.451685+00:00
+Press reports up to $80m Spectrumedics IVL investment with distribution rights and a future acquisition option; not in new filings.  
+Further Contego completion coverage and a cardiovascular president option exercise/sale; otherwise options listings and market-cap rank noise.  
+No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior Q2 growth, separation, recall, leverage and litigation themes unchanged.

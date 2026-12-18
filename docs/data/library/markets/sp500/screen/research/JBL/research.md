@@ -1,15 +1,15 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 49 · Updated 2026-12-12T09:59:14.870206+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:11:56.058564+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: caution
+Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Preview commentary still supports AI infrastructure demand, but leverage, negative tangible book and unresolved screen–filing EPS tension mildly weaken the buy case.
+Confidence: 0.75
+Rationale: The filed Q1 beat-and-raise still supports the screen buy on AI-led cash generation, but post-rally analyst caution and EMS cyclicality, leverage and customer concentration keep conviction below a full buy overlay.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -245,3 +245,18 @@ Screen–filing earnings reconciliation remains unresolved; filing-backed risk p
 Since the 11 Dec 22:42 UTC refresh, the 12 Dec news batch is empty—no new Jabil-specific fundamental headlines.  
 12 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.  
 Screen–filing earnings reconciliation remains unresolved; filing-backed risk profile unchanged.
+
+### 2026-12-14T22:43:55.057747+00:00
+Since the 12 Dec refresh, commentary-only Q1 earnings previews (Benzinga, Quiver, Simply Wall St) plus a bullish AI-infrastructure piece and a 14–18 Dec earnings-calendar mention; listed-options quote pages fill much of the batch.
+14 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book persist.
+Screen–filing earnings reconciliation remains unresolved; no new filing bodies in the supplied index.
+
+### 2026-12-16T22:51:37.175389+00:00
+Fiscal Q1 2027 on the 16 Dec 8-K: revenue $12.5bn, core diluted EPS $4.96; FY27 outlook raised to $50.4bn revenue, $22.25 core EPS and $1.8bn+ adjusted free cash flow.
+News since 14 Dec centres on the beat-and-raise and AI-infrastructure read-through; one piece trims fair value on sector multiple reset (~US$406 to ~US$389).
+The 16 Dec financial pull still carries TTM OCF ~$2.0bn and FCF ~$1.37bn; the Q1 balance sheet shows higher receivables and inventory, net debt near ~$2.0bn, and equity below goodwill and intangibles.
+
+### 2026-12-18T02:11:56.058564+00:00
+Since the 16 Dec refresh, commentary-only follow-through covers the post-Q1 share rally, FY27 AI revenue near ~$27.6bn and a broader hyperscaler mix, plus Baird’s Neutral downgrade after the move and mixed price-target notes.  
+18 Dec financial and filing pulls are unchanged from the Q1 8-K (TTM OCF ~$2.0bn, FCF ~$1.37bn; leverage and negative tangible book); no new SEC bodies in the supplied index.  
+Screen–filing earnings reconciliation remains unresolved.

@@ -1,0 +1,100 @@
+{
+  "label": "B",
+  "slug": "nasdaq100__TER__2026-12-14",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "3d92abf0c337e01dcc44fe71c8651986559b9ab6d80ed4b37dcbc42909f0b253",
+    "files": 31,
+    "filing_bodies": 19,
+    "git_commit": "523b202eb0610e4a82d5c34cd235161bd015d9e5",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "neutral",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Research is neutral on the buy: FY2025 FCF covers dividends ~5.9×, yet Lynch/PEG and a 17% yield rest on a cyclical EPS spike and a misstated yield, while customer concentration and cycle risk remain unflagged.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "RESEARCH VERDICT\n\nVerdict: neutral\nRisk: medium\nConfidence: 0.63\nRationale: Research is neutral on the buy: FY2025 FCF covers dividends ~5.9×, yet Lynch/PEG and a 17% yield rest on a cyclical EPS spike and a misstated yield, while customer concentration and cycle risk remain unflagged.\nRiskTags: cyclical, customer_concentration, regulatory\n\nEVIDENCE\n- [filings/bodies/48472f34dcacd0df.txt] \"Net cash provided by operating activities 281,638 282,557 674,415 672,176 Cash flows from investing activities: Purchases of property, plant and equipment (62,888 ) (57,385 ) (224,009 ) (198,095 )\" — FY2025 statutory OCF $674.4m and PP&E capex $224.0m (FCF $450.4m), matching SEC XBRL and the screen’s annual FCF, not Yahoo TTM FCF of $800m.\n- [filings/bodies/48472f34dcacd0df.txt] \"Dividend payments (18,739 ) (19,487 ) (76,313 ) (76,423 )\" — FY2025 dividends $76.3m; filing FCF cover ~5.9×, so the dividend-family pass is not a cover fail (no cut flagged).\n- [filings/bodies/48472f34dcacd0df.txt] \"Cash dividend declared per common share $ 0.12 $ 0.12 $ 0.12 $ 0.48 $ 0.48\" — Statutory DPS was $0.48 in FY2025, inconsistent with the screen’s 17.0% yield.\n- [filings/bodies/17fb649025608502.txt] \"In January 2026 , Teradyne’s Board of Directors declared a quarterly cash dividend of $ 0.13 per share to be paid on March 13, 2026 to shareholders of record as of February 13, 2026 .\" — Dividend was raised, not cut; screen yield remains a data artefact versus this DPS.\n- [filings/bodies/5102fea5f1a3a6b1.txt] \"estimated annual dividend amount of $ 0.52 per share divided by Teradyne’s stock price on the grant dates, which have a weighted average grant date stock price of $ 274.13\" — Filing-implied yield ~0.2%, versus screen Yield 17.0%; dividend-family pass is yield-distorted, not cash-cover weak.\n- [filings/bodies/17fb649025608502.txt] \"The additional direct customer, a customer of our Semiconductor Test segment, accounted for 19 % of consolidated revenues including certain revenues specified by other customers.\" — Customer concentration the screen’s cyclical overlay did not flag (`cyclical_exposure_detected` false; `adjusted_signal` still buy).\n- [filings/bodies/ccaccfc99ae9d5b5.txt] \"Revenue up 70% and earnings up over 150% from Q3'25, exceeding the high end of our Q3 Guidance\" — 2026 AI-cycle spike explains Yahoo 189% earnings growth and Lynch/PEG; FY2025 diluted EPS was only $3.47 vs $3.32.\n- [filings/bodies/ccaccfc99ae9d5b5.txt] \"decreased or delayed product demand from one or more significant customers; a slowdown or inability in the development, delivery and acceptance of new products; the ability to grow the Robotics business\" — Cycle, customer and Robotics execution risks remain open after review.",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 2722,
+    "words": 392,
+    "evidence": [
+      {
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/17fb649025608502.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/nasdaq100/TER/2026-12-14/grok-4.6.json"
+}

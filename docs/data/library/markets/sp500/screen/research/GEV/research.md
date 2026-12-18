@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 49 · Updated 2026-12-12T09:56:00.025070+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:08:36.375568+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.57
-Rationale: Filed FY25 FCF $3.71bn still far below TTM ~$17.15bn; 12 Dec news is options-only—oversupply, offshore wind and neocloud timing continue to weaken the buy case.
-RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration
+Confidence: 0.60
+Rationale: Press rallies on doubled dividend and $20bn buyback plus eased AI-financing sentiment; no new SEC filing and filed FY25 FCF $3.71bn still far below TTM ~$17.15bn—research still weakens the buy case.
+RiskTags: cyclical, regulatory, liquidity, pension, accounting, leverage, competitive, litigation, key_person, customer_concentration, governance
 
 ## Weekly updates
 
@@ -243,3 +243,18 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and F
 Since 11 Dec 22:39 UTC, the incremental batch is three options-page headlines only; no new SEC filings or sourced financial changes.  
 09:55 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-14T22:40:40.663194+00:00
+14 Dec batch centres on Citigroup’s upgrade to Buy (price target $988) and a ~4% share move, plus backlog/AI-power commentary; no new SEC filings in the pack.  
+22:40 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud demand-timing and FCF-basis gaps from prior runs remain unresolved.
+
+### 2026-12-16T22:48:26.815033+00:00
+16 Dec headlines cite a doubled quarterly dividend to $1, buyback authorisation raised to $20bn, and CEO Scott Strazik named board chair, alongside an AI-infrastructure sector rebound; no new SEC filings in the pack.  
+22:47 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and FCF-basis gaps remain unresolved; commentary also flags insider buying and overheated shares.
+
+### 2026-12-18T02:08:36.375568+00:00
+17 Dec commentary extends the dividend-doubling and $20bn buyback rally; BofA stresses buybacks over dividend, while Morgan Stanley stays Overweight with a price target cut to $1,250.  
+Press ties a ~5% rebound to Bloomberg reporting Anthropic may borrow ~$17bn for Nvidia chips, easing December AI-financing selloff fears; backlog themes remain press-only.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with TTM FCF ~$17.15bn still far above annual filed cash flow.

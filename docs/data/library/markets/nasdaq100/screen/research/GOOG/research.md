@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 14 · Updated 2026-12-12T09:33:55.838146+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-18T01:43:00.505700+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.57
-Rationale: Ives’s 2027 pick is a modest bull offset, but repeated negative-FCF and search-competition commentary without new filings keeps research only modestly aligned with the buy screen.
+Confidence: 0.58
+Rationale: FTC/DOJ reverse-acquihire review rules name Google atop the settled school-search issue; Gemini–search transition headlines and unchanged TTM negative-FCF leave the buy screen only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -78,3 +78,18 @@ No material change to the accumulate view.
 Since the 22:10 pass, headlines add Ives naming Alphabet among 2027 AI winners, Gil Luria’s negative-FCF framing, Meta-versus-search competition, and commentary on a ~6% weekly share drop.  
 Anthropic/antitrust consolidation stories are incremental peer noise, not new Alphabet SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).
+
+### 2026-12-14T22:13:20.719782+00:00
+Since 12 Dec, JPMorgan names Alphabet among its top 2027 Magnificent Seven ideas; Jefferies highlights longer-term AI-agent positioning versus Meta despite early Gemini-vs-Muse tests.  
+Arnold Foundation’s reported 13F is concentrated in Alphabet; Seeking Alpha rating pieces and a sub-$283 technical headline are commentary only—not company filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+
+### 2026-12-16T22:19:40.378765+00:00
+Since 14 Dec, Reuters reports Google agreed to pay about $1bn and let schools opt out of AI mode in an FTC settlement (court documents filed 16 Dec).  
+Headlines also cite Wells Fargo comfort, NYT AI partnership expansion, and a reported 52-week low; BMO 2027 internet themes and chip/quantum commentary are sell-side noise, not new SEC disclosures.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+
+### 2026-12-18T01:43:00.505700+00:00
+Since 16 Dec, FTC/DOJ joint guidance requires antitrust review of certain reverse acquihire deals, naming Google among major tech firms.  
+Headlines add a reported rebound from a 52-week low, Gemini-agent versus search commentary, and mixed negative-FCF opinion pieces—not new company filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).

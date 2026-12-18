@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 50 · Updated 2026-12-12T09:19:13.835625+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T01:25:15.314894+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: One options headline only since the last pull; filings unchanged. Research still confirms FCF and screen cheapness, but unchanged cyclical, regulatory, competitive and leverage risks keep accumulate.
+Rationale: Filings unchanged; flow is mostly options stubs plus repeat undervaluation and AI-disruption commentary without new disclosures. Research still confirms filing-backed FCF and the buy screen.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -250,3 +250,18 @@ No material change.
 Since the 11 Dec 21:55 UTC verdict, the 12 Dec batch adds one Yahoo options-chart stub only; the supplied summary adds no fundamental detail.  
 EDGAR re-fetch at 09:19 UTC still shows 23 filings and 22 bodies with no new extracts.  
 No material change.
+
+### 2026-12-14T21:57:17.680873+00:00
+Since the 12 Dec verdict, readable flow is a repeat Chewy comparison, another Michael Burry cheapness headline, and mostly options-chart stubs; Virgin Hotels coverage is unrelated.  
+EDGAR re-fetch at 21:56 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-16T21:59:17.693771+00:00
+Since the 14 Dec verdict, readable items include repeat Burry cheapness headlines, BofA Buy reiteration, a travel-demand stall scenario citing the known Dec-quarter nights guide, Evercore turnaround commentary, and a CHRO share-sale headline; most of the batch is options stubs.  
+EDGAR re-fetch at 21:59 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-18T01:25:15.314894+00:00
+Since the 16 Dec verdict, readable items are ChartMill/Yahoo undervaluation pieces (~11.7× forward earnings, bargain narrative), a Zacks attention stub, and mostly options-chart headlines; AI and geopolitical themes recur in summaries.  
+EDGAR re-fetch at 01:24 UTC still shows 23 filings and 22 bodies with no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.

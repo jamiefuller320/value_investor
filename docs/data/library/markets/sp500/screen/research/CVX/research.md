@@ -1,15 +1,15 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 3 · Updated 2026-12-12T10:10:14.635100+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-18T02:25:13.047961+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.72
-Rationale: Filing-backed Q2–Q3 earnings recovery still supports the screen buy, but renewed Brent weakness and the share sell-off keep cyclical and balance-sheet risks in focus.
+Confidence: 0.70
+Rationale: Texas Kilby air permits and a cited Microsoft power contract add optionality, but unchanged SEC filings, undisclosed Iraq terms and cyclical oil keep research neutral on the screen hold.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -23,3 +23,18 @@ On 11 Dec, crude fell to four-month lows and energy shares including CVX sold of
 No new SEC filings since the 11 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.
 Coverage highlights Brent below $85 (lowest since August) and about a 5% fall in Chevron and peer energy shares.
 CEO Mike Wirth is quoted saying near-term oil prices do not drive capital plans, with a cited 2027 budget of about $18bn.
+
+### 2026-12-14T22:54:08.761271+00:00
+No new SEC filings since the 12 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Morgan Stanley trimmed CVX price targets on Friday while keeping buy ratings; Scotiabank initiated at Sector Perform ($241); press notes an overnight rebound after the crude-led weekly drop.  
+Coverage recaps the 11 Dec ~5.5% sell-off, Guyana free-cash-flow commentary, and near-term oil/geopolitical volatility without new company disclosures.
+
+### 2026-12-16T23:05:34.519043+00:00
+No new SEC filings since the 14 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Press reports Iraq term sheets for West Qurna 2 and Nasiriyah (terms undisclosed) and Texas approval for a 2.7 GW Permian plant linked to a Microsoft data centre.  
+Macro pieces note restored Gulf output and continued crude volatility without new Chevron disclosures.
+
+### 2026-12-18T02:25:13.047961+00:00
+No new SEC filings since the 16 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Coverage elaborates Texas environmental clearance for Project Kilby (2.7 GW, Joulent partner, 20-year Microsoft supply, first power cited around 2028) with open questions on cost, timing and politics.  
+17 Dec press ties Gulf tanker strikes to Brent near $88 and a ~2% CVX rebound; CEO Wirth is scheduled for Goldman Sachs on 7 Jan.

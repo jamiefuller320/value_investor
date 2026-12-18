@@ -270,6 +270,34 @@ Regional rows are stored at `region:<region>:<sector>`. The frozen map is:
 This applies to FTSE sectors as well. A FTSE sector with fewer than four
 members, such as Agriculture/Commodities, can be scored across `uk`.
 
+### Catalogue names
+
+The Trading 212 venue (US, Xetra, LSE) is not a market. Each catalogue buy or strong_buy that is not set aside is mapped from its ISIN country, not from that venue. The map is `CATALOGUE_HOME_BY_ISIN` in `src/value_investor/catalogue_universe.py`.
+
+| ISIN country | Home market | Region when the market is too thin |
+|---|---|---|
+| US | sp500 | north_america |
+| CA | tsx60 | north_america |
+| GB, JE, GG, IM | ftse350 | uk |
+| IE | iseq20 | europe |
+| DE | dax | europe |
+| FR | cac40 | europe |
+| NL | aex | europe |
+| BE | bel20 | europe |
+| ES | ibex35 | europe |
+| IT | ftse_mib | europe |
+| PT | psi20 | europe |
+| AT | atx | europe |
+| CH | smi | europe |
+| SE | omxs30 | europe |
+| DK, FI, NO, LU, LI | none (region only) | europe |
+| AU | asx200 | asia_pacific |
+| HK | hang_seng | asia_pacific |
+| SG | sti | asia_pacific |
+| JP, CN, KR, IN, TW, NZ | none (region only) | asia_pacific |
+
+A country not in the table is unmapped. The sector label is the Yahoo `info` sector, the same field the library screen stores, cached once per name in `docs/data/catalogue_sector_labels.json`. Ops-monitor fetches up to 40 missing labels a day (`docs/data/catalogue_refresh_policy.json`). A failed fetch is cached as a miss and retried after 7 days; the name stays `insufficient_data`. When `docs/data/library/catalogue_home_listings.json` has a resolved `home_yahoo` for the Trading 212 ticker, that symbol is the one fetched. The store keys the ticker in upper case, the same token the home-listing worker writes. When that row also records a `library_market` the sector gate already scores, that market is the home market for the inherited verdict. The screening snapshot's sector is used only when the cache has no sector yet. The name takes the home market's already scored sector verdict when that verdict is `sound` or `headwind`. When the home-market sector is `insufficient_data` only because of `TOO_FEW_SECTOR_MEMBERS`, or the home market was not scored, it takes the existing `region:<region>:<sector>` row. A regional `insufficient_data` stays `insufficient_data`. A missing sector label is `insufficient_data`. These rows are stored in `catalogue_names`. They are not added to `names` or `names_by_market`, so they do not change a live sector's members or verdict.
+
 A regional group mixes economies. `asia_pacific` is the loosest mix. The
 label `sector_basis=regional` is how the strategy book keeps those episodes
 separate from an own-market sector score.
@@ -313,6 +341,15 @@ per-name verdicts. It emits:
   buy-tier name is `insufficient_data`, and when a library market's buy-tier
   sectors are mostly `insufficient_data`. The finding names the FTSE sector
   and the library markets. It does not list every library sector.
+- **Sector headwind gate price chart coverage gap** when an own-market sector
+  row is `insufficient_data` only because price breadth or the 126d trend
+  lacks 60% member coverage (missing or too-short `docs/data/charts/{TICKER}.json`
+  files), with sector row counts and buy-tier names blocked. Chart refill is
+  the weekday ``ftse-strategy-book-prices`` job: buy-tier closes first, then an
+  incremental sector-pool pass over the same membership files this gate scores
+  (FTSE ``latest.json`` reports and each graduated ``latest_signals.csv``).
+  State: ``docs/data/sector_gate_chart_refill.json``. No gate thresholds or
+  book edits from the finding.
 - **Sector headwind gate refresh failed** if committed inputs cannot be read.
 - **Sector headwind gate fallback reliance (observe)** with buy-tier counts
   by `sector_basis` (own-market vs regional) and by `earnings_fallback_used`,

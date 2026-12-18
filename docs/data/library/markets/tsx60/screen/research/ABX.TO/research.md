@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 57 · Updated 2026-12-12T09:03:48.909870+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-18T01:05:08.793430+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Verified Q2 MD&A and net cash still support accumulate versus the buy screen; Reuters Reko Diq security coverage modestly weakens the growth case but adds no new financial disclosures.
-RiskTags: cyclical, governance, other
+Confidence: 0.70
+Rationale: Verified Q2 MD&A still supports accumulate versus the buy screen; the 17 Dec pull adds no new fundamentals while Reko Diq and litigation overhangs persist.
+RiskTags: cyclical, governance, litigation, other
 
 ## Weekly updates
 
@@ -285,3 +285,18 @@ Reko Diq work suspension from the 10 Dec pull remains the latest operating headl
 The 12 Dec batch adds one Reuters piece on Reko Diq security fears and hostage-taking in Pakistan, extending the 10 Dec work-suspension reports; the summary discloses no new operating or financial data.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
 No new Barrick regulatory filings with fundamentals in this pull.
+
+### 2026-12-14T21:41:16.940878+00:00
+The 14 Dec batch adds Simply Wall St on a court-certified Pascua Lama lawsuit and a generic Yahoo piece on gold-miner leverage versus bullion; neither summary discloses new fundamentals.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Reko Diq work suspension and security reports from 10–12 Dec remain the latest operating headlines; no new Barrick regulatory filings in this pull.
+
+### 2026-12-16T21:41:44.022854+00:00
+The 16 Dec batch adds Kalkine on ABX sliding with lower metal prices, Kalkine on gold volatility and project risk, and Simply Wall St on fair value after the Reko Diq attack; summaries disclose no new fundamentals.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Pascua Lama litigation and Reko Diq operating headlines from prior pulls are unchanged; no new Barrick regulatory filings in this batch.
+
+### 2026-12-18T01:05:08.793430+00:00
+No material change: the 18 Dec batch since the 16 Dec refresh adds only a generic Yahoo Finance UK quote page (17 Dec), with no substantive Barrick headline.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+Reko Diq suspension, Pascua Lama litigation, and prior metal-price commentary are unchanged; no new Barrick regulatory filings in this pull.

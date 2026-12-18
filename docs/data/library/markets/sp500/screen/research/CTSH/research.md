@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 51 · Updated 2026-12-12T09:24:39.389259+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T01:33:14.373534+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Steady Q3 revenue and FCF still support the screen, but the Citi outsourcing-cut anecdote mildly weakens the strong-buy case; M&A and regulatory themes remain unconfirmed in EDGAR.
-RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage
+Confidence: 0.72
+Rationale: Q3 revenue and FCF still support the screen; Vodafone UK AI partnership adds to the pivot narrative, but unconfirmed Citi outsourcing cuts and competitive AI risk still mildly weaken the strong-buy case.
+RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
 
@@ -252,4 +252,19 @@ Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green
 ### 2026-12-12T09:24:39.389259+00:00
 The 12 Dec 09:24 news batch since the 11 Dec 22:01 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-14T22:03:08.643739+00:00
+The 14 Dec batch since 12 Dec adds Form 144 officer sale intent, Yahoo relative-performance commentary, and an Accenture peer headline—not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged, last EDGAR 29 Oct 2026.  
+Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-16T22:08:18.058171+00:00
+The 16 Dec batch since 14 Dec adds a 15 Dec 8-K filing (amended and restated by-laws), Yahoo/Rabobank ten-year AI mortgage-utility headlines, and Google Cloud Gemini AI-agent launches; options pages and generic analyst round-ups are not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow of $925m versus $459m in Q2.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-18T01:33:14.373534+00:00
+The 18 Dec batch since 16 Dec adds Vodafone Business UK enterprise AI partnership headlines and several Stock Titan officer vesting items—governance flow, not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

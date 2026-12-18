@@ -285,7 +285,9 @@ def resolve_yahoo_ticker_for_market(ticker: str, market: str | None = None) -> s
         return base if base.endswith(".AX") else f"{base.replace('.', '-')}.AX"
     if market_id in {"tsx60", "tsx", "canada"}:
         base = raw.upper()
-        return base if base.endswith(".TO") else f"{base.replace('.', '-')}.TO"
+        if base.endswith(".TO") or base.endswith(".V"):
+            return base
+        return f"{base.replace('.', '-')}.TO"
     if market_id in {"hang_seng", "hk", "hkex"}:
         from value_investor.data_library import _to_hk_yahoo
 
@@ -354,7 +356,23 @@ def resolve_yahoo_ticker_for_market(ticker: str, market: str | None = None) -> s
     if market_id in {"smi", "swiss", "switzerland"}:
         base = raw.strip().upper()
         return base if base.endswith(".SW") else f"{base.replace('.', '-')}.SW"
+    if market_id == "catalogue":
+        # Catalogue symbols are already Yahoo symbols (quoted line, or the
+        # home listing when that store has resolved one). Do not append .L.
+        return str(raw or "").strip()
     return resolve_yahoo_ticker(raw)
+
+
+def fetch_yahoo_sector(ticker: str) -> dict[str, str | None]:
+    """Sector and industry from the same Yahoo ``info`` the library screen uses.
+
+    A network or empty-info failure leaves both fields null. Callers cache the
+    attempt and keep the name ``insufficient_data`` until a sector is present.
+    """
+    _stock, info, _fast = _load_ticker_payload(str(ticker or "").strip())
+    sector = str(info.get("sector") or "").strip() or None
+    industry = str(info.get("industry") or "").strip() or None
+    return {"sector": sector, "industry": industry}
 
 
 def fetch_company_metrics(

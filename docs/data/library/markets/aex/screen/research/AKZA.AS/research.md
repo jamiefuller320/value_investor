@@ -1,6 +1,6 @@
 # Akzo Nobel N.V. (AKZA.AS) — Research memo
 
-_Version 1 · Updated 2026-12-14T06:56:52.437010+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-18T00:26:04.983530+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,5 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: FY2025 ESEF shows FCF €606m and EPS growth vs 2024, supporting dividend-family screens; screen FCF ~€825m exceeds filing FY2025, while Yahoo TTM FCF €445m is softer, with the Axalta merger and litigation still open.
-RiskTags: cyclical, litigation, governance, competitive
+Rationale: FY2025 ESEF free cash flow of €606m (operating cash €915m less capex €309m) covers ~€382m dividends at ~1.6× and aligns with the screen’s €606m FCF, supporting yield/quality; revenue fell to €10.2bn, the Axalta deal and conditional €2.5b...
+RiskTags: regulatory, cyclical, litigation, pension, competitive

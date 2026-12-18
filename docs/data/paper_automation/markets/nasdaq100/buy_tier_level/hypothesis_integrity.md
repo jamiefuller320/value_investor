@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
+Track: `buy_tier_level` · updated 2026-12-17T15:18:57.401973+00:00
 
 ## Portfolio loser feedback
 
@@ -135,7 +135,7 @@ Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 54%
+- conviction 61%
 
 ### CEG — weakening / watch_review (-4.8%)
 - research verdict neutral
@@ -212,6 +212,13 @@ Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
 - still buy
 - cheapness family still passes
 
+### MAR — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 0.90
+- conviction 56%
+
 ### ADP — intact / hold_tolerate (+0.6%)
 - still buy
 - research accumulate
@@ -230,13 +237,6 @@ Track: `buy_tier_level` · updated 2026-12-14T07:43:37.975043+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 71%
-
-### REGN — intact / hold_tolerate (+6.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 74%
 
 ### AMGN — weakening / watch_review (+6.4%)
 - cheapness family no longer passes

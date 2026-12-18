@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 43 · Updated 2026-12-12T10:01:39.283851+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-18T02:14:38.135160+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: File-set FCF still supports the buy screen; one fair-value headline adds no filings, while earlier cost, rating and bullion volatility in sources continue to mildly weaken near-term comfort.
+Confidence: 0.65
+Rationale: File-set FCF still supports the buy screen; headline Kalkine on firmer gold is neutral on prior sub-US$3,800 gold and cost headwinds, with no new company disclosure in the batch.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -215,3 +215,18 @@ Filings index refreshed at 22:44 on 11 Dec with 20 items (all with bodies); no n
 Since the 11 Dec 22:45 refresh, yfinance suggests NEM may trade below fair value on durable cash generation; headline commentary only.  
 Buy screen and zero model passes unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed at 10:01 on 12 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-14T22:46:13.861629+00:00
+Since 12 Dec, five items: yfinance on NEM’s ~12% three-month decline, Q4 2026 as the strongest gold quarter and likely 2027 unit-cost rises; macro gold/miner leverage pieces are sector-wide.  
+Buy screen and zero model passes unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed 14 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-16T22:54:13.996363+00:00
+Since 14 Dec, two yfinance items cite strong liquidity, cash flows and debt reduction for growth and returns, and note shares up 6% over a year but 23% below August highs after gold fell below US$3,800 following the Fed’s 9 Dec hike.  
+Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed 16 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-18T02:14:38.135160+00:00
+Since 16 Dec, the batch adds two headline-only Kalkine items on firmer gold and Australian mines, plus a yfinance one-year outlook with no usable body; other articles are not NEM-specific.  
+Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed 18 Dec with 20 items; no new company-specific disclosure in the batch.

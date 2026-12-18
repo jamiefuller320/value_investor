@@ -1,6 +1,6 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 51 · Updated 2026-12-12T10:05:58.056888+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T02:20:23.203562+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -255,3 +255,18 @@ On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash
 No indexed news since the 11 Dec 22:49 UTC refresh (`news_batch_20261212_100523.json` is empty).  
 On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
 **Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-14T22:51:34.550089+00:00
+No indexed news since the 12 Dec verdict refresh (`news_batch_20261214_225013.json` is empty).  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-16T23:00:14.925419+00:00
+No indexed news since the 14 Dec refresh (`news_batch_20261216_225905.json` is empty).  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-18T02:20:23.203562+00:00
+No indexed news since the 16 Dec refresh (`news_batch_20261218_021919.json` is empty).  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.

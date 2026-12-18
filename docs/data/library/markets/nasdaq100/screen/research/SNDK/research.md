@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 10 · Updated 2026-12-12T09:54:33.690867+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-18T02:05:20.871600+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.58
-Rationale: FY26 cash flows still suit the screen, but zero quality families pass and falling spot NAND outweighs reported CFO contract-floor margin visibility—no new SNDK filing.
-RiskTags: cyclical, competitive, governance, other
+Confidence: 0.57
+Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families pass and Micron-led memory volatility plus mixed cyclical views leave NAND risk unresolved—research weakens the screen; no new SNDK filing.
+RiskTags: cyclical, competitive, governance, customer_concentration, other
 
 ## Weekly updates
 
@@ -58,3 +58,18 @@ Cyclical and competitive risks remain unresolved in the files.
 09:54 source refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; the screen still shows zero passing quality families.  
 Since the 11 Dec verdict, news adds falling spot NAND coverage offset by reported CFO commentary on multiyear pricing floors supporting ~80% gross margin—no SNDK filing or guidance.  
 Cyclical and competitive risks remain unresolved in the files.
+
+### 2026-12-14T22:38:36.392016+00:00
+14 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 12 Dec verdict, news adds wider $94b supply-contract coverage, a reported memory-sector rebound, and mixed sell-side views (JPM/Susquehanna vs Bernstein/Seeking Alpha bears)—no SNDK filing or guidance.  
+Cyclical and competitive risks remain unresolved in the files.
+
+### 2026-12-16T22:44:56.499140+00:00
+16 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 14 Dec verdict, news adds a memory-peer rally (Micron–Apple deal; SNDK up with peers, not on the deal), echoed CEO demand and contract-floor commentary, and mixed cyclical views—no SNDK filing or guidance.  
+Spot NAND versus contracted pricing is still debated; cyclical and competitive risks are unresolved in the files.
+
+### 2026-12-18T02:05:20.871600+00:00
+18 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 16 Dec verdict, news adds Micron beating views but sliding late (reported ~7% SNDK after-hours), debt clearance on NAND pricing, US–China chip-cooperation lift, Wells Fargo target cuts, and bearish customer-risk commentary—no SNDK filing or guidance.  
+Cyclical peer read-through and NAND downside debate remain unresolved in the files.

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T08:31:40.234422+00:00",
+  "generated_at": "2026-12-18T09:18:06.406698+00:00",
   "market_id": "ftse350",
   "observe_only": true,
   "tracks": {
@@ -408,24 +408,25 @@
       "schema_version": 2,
       "market_id": "ftse350",
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-14T08:31:21.699191+00:00",
+      "generated_at": "2026-12-18T09:17:56.241063+00:00",
       "observe_only": true,
-      "open_count": 40,
-      "closed_count": 3,
+      "open_count": 31,
+      "closed_count": 15,
       "by_exit_kind": {
         "grace": {
           "count": 0,
           "verdicts": {}
         },
         "screen_rotation": {
-          "count": 3,
+          "count": 15,
           "verdicts": {
-            "good_exit": 2,
-            "neutral": 1
+            "good_exit": 6,
+            "neutral": 4,
+            "early_exit": 5
           },
-          "avg_peak_since_exit_pct": 0.2273,
-          "avg_trough_since_exit_pct": -0.0499,
-          "avg_final_return_since_exit_pct": 0.2242
+          "avg_peak_since_exit_pct": 0.177,
+          "avg_trough_since_exit_pct": -0.0684,
+          "avg_final_return_since_exit_pct": 0.0939
         },
         "stop": {
           "count": 0,
@@ -446,33 +447,35 @@
           "verdicts": {}
         },
         "screen_rotation_closed": {
-          "count": 3,
+          "count": 15,
           "verdicts": {
-            "good_exit": 2,
-            "neutral": 1
+            "good_exit": 6,
+            "neutral": 4,
+            "early_exit": 5
           },
-          "avg_peak_since_exit_pct": 0.2273,
-          "avg_trough_since_exit_pct": -0.0499,
-          "avg_final_return_since_exit_pct": 0.2242
+          "avg_peak_since_exit_pct": 0.177,
+          "avg_trough_since_exit_pct": -0.0684,
+          "avg_final_return_since_exit_pct": 0.0939
         }
       },
       "first_episode": {
-        "open_count": 35,
-        "closed_count": 3,
+        "open_count": 25,
+        "closed_count": 15,
         "by_exit_kind": {
           "grace": {
             "count": 0,
             "verdicts": {}
           },
           "screen_rotation": {
-            "count": 3,
+            "count": 15,
             "verdicts": {
-              "good_exit": 2,
-              "neutral": 1
+              "good_exit": 6,
+              "neutral": 4,
+              "early_exit": 5
             },
-            "avg_peak_since_exit_pct": 0.2273,
-            "avg_trough_since_exit_pct": -0.0499,
-            "avg_final_return_since_exit_pct": 0.2242
+            "avg_peak_since_exit_pct": 0.177,
+            "avg_trough_since_exit_pct": -0.0684,
+            "avg_final_return_since_exit_pct": 0.0939
           },
           "stop": {
             "count": 0,
@@ -493,28 +496,29 @@
             "verdicts": {}
           },
           "screen_rotation_closed": {
-            "count": 3,
+            "count": 15,
             "verdicts": {
-              "good_exit": 2,
-              "neutral": 1
+              "good_exit": 6,
+              "neutral": 4,
+              "early_exit": 5
             },
-            "avg_peak_since_exit_pct": 0.2273,
-            "avg_trough_since_exit_pct": -0.0499,
-            "avg_final_return_since_exit_pct": 0.2242
+            "avg_peak_since_exit_pct": 0.177,
+            "avg_trough_since_exit_pct": -0.0684,
+            "avg_final_return_since_exit_pct": 0.0939
           }
         }
       },
-      "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 3 closed exit(s) so far; wait for a thicker cohort.",
+      "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
       "ingested_this_pass": 0,
-      "checkpoints_added_this_pass": 3
+      "checkpoints_added_this_pass": 4
     },
     "buy_tier_level_dca": {
       "schema_version": 2,
       "market_id": "ftse350",
       "track_id": "buy_tier_level_dca",
-      "generated_at": "2026-12-14T08:31:39.770158+00:00",
+      "generated_at": "2026-12-18T09:18:05.934216+00:00",
       "observe_only": true,
-      "open_count": 34,
+      "open_count": 38,
       "closed_count": 0,
       "by_exit_kind": {
         "grace": {
@@ -549,7 +553,7 @@
         }
       },
       "first_episode": {
-        "open_count": 30,
+        "open_count": 32,
         "closed_count": 0,
         "by_exit_kind": {
           "grace": {
@@ -586,7 +590,7 @@
       },
       "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
       "ingested_this_pass": 0,
-      "checkpoints_added_this_pass": 5
+      "checkpoints_added_this_pass": 0
     },
     "still_in_buy_set": {
       "schema_version": 2,
@@ -1312,9 +1316,9 @@
       "schema_version": 2,
       "market_id": "ftse350",
       "track_id": "ai_judgment_matched30_fair",
-      "generated_at": "2026-12-14T08:30:45.829655+00:00",
+      "generated_at": "2026-12-18T09:17:37.509022+00:00",
       "observe_only": true,
-      "open_count": 18,
+      "open_count": 20,
       "closed_count": 0,
       "by_exit_kind": {
         "grace": {
@@ -1349,7 +1353,7 @@
         }
       },
       "first_episode": {
-        "open_count": 13,
+        "open_count": 15,
         "closed_count": 0,
         "by_exit_kind": {
           "grace": {
@@ -1386,15 +1390,15 @@
       },
       "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
       "ingested_this_pass": 0,
-      "checkpoints_added_this_pass": 9
+      "checkpoints_added_this_pass": 0
     },
     "buy_tier_matched30_fair": {
       "schema_version": 2,
       "market_id": "ftse350",
       "track_id": "buy_tier_matched30_fair",
-      "generated_at": "2026-12-14T08:31:03.483493+00:00",
+      "generated_at": "2026-12-18T09:17:46.810985+00:00",
       "observe_only": true,
-      "open_count": 29,
+      "open_count": 40,
       "closed_count": 0,
       "by_exit_kind": {
         "grace": {
@@ -1429,7 +1433,7 @@
         }
       },
       "first_episode": {
-        "open_count": 26,
+        "open_count": 34,
         "closed_count": 0,
         "by_exit_kind": {
           "grace": {
@@ -1466,7 +1470,7 @@
       },
       "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
       "ingested_this_pass": 0,
-      "checkpoints_added_this_pass": 3
+      "checkpoints_added_this_pass": 0
     }
   },
   "note": "Post-exit shadow learning (observe-only). Compare grace vs screen_rotation once closed cohorts thicken; knob auto-tune is deferred. Tagged market_id is required for a cross-market join \u2014 do not concat on track_id alone."

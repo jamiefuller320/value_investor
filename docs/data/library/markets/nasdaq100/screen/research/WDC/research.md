@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 50 · Updated 2026-12-12T10:04:47.101857+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T02:18:23.002417+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.64
-Rationale: Thin options-only news adds no filing relief; unchanged TTM FCF and zero quant passes keep research only partly aligned with the buy signal.
+Confidence: 0.65
+Rationale: Chip rally and Micron-earnings peer volatility add cycle colour; zero quant passes and no filing since 20 Nov leave research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -250,3 +250,18 @@ No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
 The post-22:48 batch is thin: three Yahoo options contract quote pages only; no WDC-specific fundamentals in the supplied files.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
 No new WDC filing appears in the supplied sources since the 20 Nov 8-K.
+
+### 2026-12-14T22:49:44.626462+00:00
+Sunday’s batch reports a storage rebound (WDC cited up about 6–7%) on JPMorgan memory optimism, a Bank of America $2tn 2030 memory estimate and CEO commentary that HDD price gains may run three to four quarters before plateauing; TrackFlex/UltraSMR and duopoly pricing pieces add product and competitive colour.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.  
+No new WDC filing appears in the supplied sources since the 20 Nov 8-K; near-peak memory warnings in peer coverage are cyclical colour only.
+
+### 2026-12-16T22:58:06.355108+00:00
+Wednesday’s batch reports a chip-sector rally on US–China chip-cooperation headlines, with WDC cited up about 7–8% alongside Sandisk and Seagate; Micron’s Apple supply deal drew broader storage-peer momentum in press.
+Third-party AI-storage and beyond-2027 narrative pieces add colour; much else is options quotes and peer-led memory coverage.
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero and no new WDC filing since the 20 Nov 8-K.
+
+### 2026-12-18T02:18:23.002417+00:00
+Thursday’s batch reports a chip rally with WDC up about 6–9% ahead of Micron’s results; after-hours peer moves (Micron beat, Sandisk down ~7%) add cyclical colour.  
+Press reiterates supply agreements through 2031 and cites guidance up to about $5.2bn quarterly revenue; GuruFocus flags overvaluation after the move.  
+Q1 FY26 revenue $4.38bn and TTM FCF ~$4.29bn are unchanged; models_passed remain zero and no new WDC filing since the 20 Nov 8-K.

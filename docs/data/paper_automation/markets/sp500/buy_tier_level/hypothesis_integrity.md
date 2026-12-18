@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-14T07:41:11.952273+00:00
+Track: `buy_tier_level` · updated 2026-12-17T15:18:35.447940+00:00
 
 ## Portfolio loser feedback
 
@@ -124,10 +124,13 @@ Track: `buy_tier_level` · updated 2026-12-14T07:41:11.952273+00:00
 - cheapness family still passes
 - data_quality 1.00
 
-### JBL — weakening / watch_review (-16.3%)
-- research verdict caution
+### JBL — intact / watch_review (-16.3%)
+- deep drawdown (-16.3%) — re-check facts; thesis still intact
+- price drawdown alone does not invalidate value thesis
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
 
 ### NEM — intact / watch_review (-15.6%)
 - deep drawdown (-15.6%) — re-check facts; thesis still intact

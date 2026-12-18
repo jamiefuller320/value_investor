@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T02:20:01+00:00",
+  "updated_at": "2026-12-15T19:36:10+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -18986,6 +18986,187 @@
       "status": "open",
       "source": "AMF ESEF package EPS fallback 2026-12-12",
       "added_at": "2026-12-12T20:51:27+00:00"
+    },
+    {
+      "id": "N297",
+      "category": "not_now",
+      "section": "research",
+      "title": "Catalogue-universe sibling book, after bind rows and a screen history",
+      "summary": "First sibling candidate under docs/ops/strategy-sibling-books.md. Universe is owner-strategy-book-v0's universe plus Trading 212 catalogue buy-tier names (buy or strong_buy handoffs in docs/data/library/catalogue_explorer.json) that meet F9-B. Same rules otherwise. Do not seal or start it yet. Two prerequisites: (a) catalogue names need dated screen rows, decline and sector verdicts, an FCF basis and a research overlay (today they have only filings); (b) catalogue names need a screen history, so a rolling re-screen is needed.",
+      "revisit_when": "The sibling-book rule in docs/ops/strategy-sibling-books.md has merged (owner sign-off) and catalogue names have dated screen rows, decline and sector verdicts, an FCF basis, a research overlay, and a screen history from a rolling re-screen.",
+      "tags": [
+        "strategy-version-review",
+        "sibling-book",
+        "catalogue"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-2b5a0dcf-e161-56a9-8103-9e626fbf7d2c",
+      "added_at": "2026-12-15T19:36:07+00:00"
+    },
+    {
+      "id": "N298",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Sibling-book comparison wiring before the first sibling starts",
+      "summary": "Before the first sibling book scores, wire three observe-only checks and persist them from ops-monitor: a shared-name wiring check (a universe sibling's episodes on names the primary also holds must match the primary's episodes exactly; a mismatch is a warn finding), an overlap-date comparison board (median matched excess versus the primary only on dates both were running, standard error from resampling whole ISO entry weeks, shared-name episodes not counted twice), and an info finding when a sibling reaches its own thickness gate and clears the 2.5 standard-error overlap bar so a version review can be called early. Nothing promotes itself (F8). Not in the rule change, because no sibling exists yet. Build it when the first sibling registration is being sealed, before any score is read. Required before the first sibling starts; see docs/ops/strategy-sibling-books.md.",
+      "revisit_when": "First sibling registration sealed.",
+      "tags": [
+        "strategy-version-review",
+        "sibling-book"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-2b5a0dcf-e161-56a9-8103-9e626fbf7d2c",
+      "added_at": "2026-12-15T19:36:10+00:00"
+    },
+    {
+      "id": "N299",
+      "category": "not_now",
+      "section": "universe",
+      "title": "German domestic filings fetcher (Unternehmensregister / Bundesanzeiger)",
+      "summary": "Catalogue Xetra buy-tier names with no indexed filings need a DE domestic statutory source before ingest can reach key-body parity.",
+      "revisit_when": "Catalogue explorer set-aside reason no_filing_source_de_domestic is non-zero in the Catalogue explorer ops finding, or a DE domestic fetcher is wired.",
+      "tags": [
+        "catalogue",
+        "P2",
+        "filings",
+        "DE"
+      ],
+      "status": "open",
+      "source": "cursor/catalogue-parity-rule-06f4",
+      "added_at": "2026-12-15T19:34:01+00:00"
+    },
+    {
+      "id": "N300",
+      "category": "not_now",
+      "section": "universe",
+      "title": "US OTC non-SEC filing source for catalogue buy tier",
+      "summary": "Small US OTC / pink-sheet catalogue names ingest zero SEC filings; key-body parity needs a reachable non-SEC statutory source for banks and other non-reporting issuers.",
+      "revisit_when": "Catalogue explorer set-aside reason no_filing_source_us_otc is non-zero in the Catalogue explorer ops finding, or a US OTC statutory fetcher is wired.",
+      "tags": [
+        "catalogue",
+        "P2",
+        "filings",
+        "US",
+        "OTC"
+      ],
+      "status": "open",
+      "source": "cursor/catalogue-parity-rule-06f4",
+      "added_at": "2026-12-15T19:34:01+00:00"
+    },
+    {
+      "id": "L753",
+      "category": "later",
+      "section": "universe",
+      "title": "Catalogue: pre-10-K US listings without SEC annual forms",
+      "summary": "Names like BSEM/ARXS ingest 10-Q/8-K from SEC but have no 10-K/20-F in submissions; key-body parity stays false. Consider IR supplement, home-market filings, or a dedicated set-aside reason distinct from 6-K-heavy foreign issuers after SEC annual reservation fix.",
+      "revisit_when": "Open fillable slice still shows annual-total-0 US names after parity migrate plus SEC annual fetch fix shipped",
+      "tags": [
+        "catalogue",
+        "P2",
+        "SEC"
+      ],
+      "status": "open",
+      "source": "PR1596 ingest probe BSEM/ARXS",
+      "added_at": "2026-12-15T20:06:48+00:00"
+    },
+    {
+      "id": "N301",
+      "category": "not_now",
+      "section": "universe",
+      "title": "Catalogue venues Milan and Oslo",
+      "summary": "The catalogue explorer walks US, Xetra, LSE, then CA, Paris, Madrid, SIX, Brussels, Vienna, Amsterdam and Lisbon. Milan and Oslo are one STOCK each and are not in that walk.",
+      "revisit_when": "When the catalogue explorer has screened the unheld CA, PA, MC, SW, BE, AT, AS, PT and BB stocks added in the home-listing venues change.",
+      "tags": [
+        "catalogue",
+        "venues",
+        "p2"
+      ],
+      "status": "open",
+      "source": "catalogue home listing venues",
+      "added_at": "2026-12-15T20:08:26+00:00"
+    },
+    {
+      "id": "L754",
+      "category": "later",
+      "section": "universe",
+      "title": "Home listing for NYSE and NASDAQ ADRs",
+      "summary": "The explorer treats a five-letter US ticker ending in Y or F as a second listing even when the ISIN is American. A sponsored ADR on NYSE or NASDAQ with a US ISIN is still screened on the depositary line.",
+      "revisit_when": "When most five-letter Y and F OTC names in the home-listing cache are resolved and plain US insufficient_data is still mostly foreign issuers.",
+      "tags": [
+        "catalogue",
+        "adr",
+        "home-listing"
+      ],
+      "status": "open",
+      "source": "catalogue home listing venues",
+      "added_at": "2026-12-15T20:08:26+00:00"
+    },
+    {
+      "id": "L755",
+      "category": "later",
+      "section": "universe",
+      "title": "OTC ADR ISINs missing from GLEIF",
+      "summary": "An OTC ADR whose ISIN is not in GLEIF cannot be joined to a home listing. AACAY (US0003041052, AAC Technologies, home 2018.HK) stayed unresolved on 2026-12-15 because the ISIN had no LEI. A name-only match is not used.",
+      "revisit_when": "When GLEIF lists that ADR ISIN, or a share-class identifier joins the ADR to the ordinary without a name guess.",
+      "tags": [
+        "catalogue",
+        "adr",
+        "gleif"
+      ],
+      "status": "open",
+      "source": "catalogue home listing venues",
+      "added_at": "2026-12-15T20:08:26+00:00"
+    },
+    {
+      "id": "L756",
+      "category": "later",
+      "section": "universe",
+      "title": "Native-script LEI names fail the home-listing name check",
+      "summary": "An OTC ADR whose GLEIF legal name is only Japanese or Korean (Omron, Panasonic, Samsung) fails the Latin token overlap even though the ISIN resolved to the issuer LEI, so the home listing stays unresolved.",
+      "revisit_when": "When a legal name with no Latin tokens is treated as confirmed by the ISIN, and a unique common stock on that LEI's exchange is accepted.",
+      "tags": [
+        "catalogue",
+        "adr",
+        "gleif",
+        "home-listing"
+      ],
+      "status": "open",
+      "source": "catalogue home listing 100-name sample",
+      "added_at": "2026-12-15T20:17:13+00:00"
+    },
+    {
+      "id": "N302",
+      "category": "not_now",
+      "section": "research",
+      "title": "Catalogue buy-tier price charts",
+      "summary": "Catalogue complete-names still gaps price_chart for every in-scope buy-tier name. A chart refresh for that set would sit behind P1 and P2 and must not join the live chart path the strategy book reads at decision time.",
+      "revisit_when": "The catalogue overlay tier has started and a chart refresh can run behind holdings, signal-day names, feeder books and v0.",
+      "tags": [
+        "catalogue",
+        "complete-names",
+        "charts"
+      ],
+      "status": "done",
+      "source": "catalogue bind inventory",
+      "added_at": "2026-12-15T21:29:37+00:00",
+      "updated_at": "2026-12-15T21:41:02+00:00",
+      "status_note": "Catalogue charts ship on the weekday close refresh, 40 a day, after the strategy-book budget is clear."
+    },
+    {
+      "id": "L757",
+      "category": "later",
+      "section": "research",
+      "title": "Dated catalogue gate history before the sibling seal",
+      "summary": "Decline and sector catalogue rows live beside the live names maps. Dated gate history still keeps only the live keys so v0 cannot read catalogue verdicts. A catalogue history slice belongs with the sibling-book draft.",
+      "revisit_when": "The catalogue-universe sibling book (N297) is being drafted and still must not be sealed onto the live path.",
+      "tags": [
+        "catalogue",
+        "gates",
+        "sibling-book"
+      ],
+      "status": "open",
+      "source": "catalogue bind inventory",
+      "added_at": "2026-12-15T21:29:37+00:00"
     }
   ],
   "fragments": [

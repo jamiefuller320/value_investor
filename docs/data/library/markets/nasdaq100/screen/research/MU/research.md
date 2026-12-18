@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 50 · Updated 2026-12-12T10:00:59.001970+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-18T02:13:57.030369+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.71
-Rationale: Automotive-memory and contract/supply editorials modestly support demand versus cyclical pullback pieces, but no new filings ahead of 17 Dec results—research still only partly aligns with strong buy.
+Confidence: 0.73
+Rationale: Q1 beat and ~$36bn buyback headlines confirm momentum, but after-hours drop on outlook/near-term demand and Wells downgrade—no new filings; research only partly aligns with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -246,3 +246,18 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Follow-on headlines add automotive-memory leadership and mixed cyclical buy-versus-wait editorials (~36% off highs), plus week-ahead focus on 17 Dec earnings; Friday’s tech bounce is macro colour only.  
 No new filings or sourced financials in this batch.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-14T22:45:37.432287+00:00
+14 Dec coverage centres on 17 Dec Q1 results after a wave of analyst target cuts, offset by beat-preview and buyback-restart bulls and MU gaining on the session despite a wider tech selloff.  
+Headlines tie Oracle earnings week to AI-trade scrutiny; Seeking Alpha mixes memory-glut concern with strong-buy editorials—editorial only.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF and zero quantitative models passed.
+
+### 2026-12-16T22:53:32.859997+00:00
+16 Dec coverage highlights a reported $8.5bn expanded Apple US 5G-modem memory deal and MU up roughly 6–8% ahead of 17 Dec Q1 results.  
+BofA’s 2027 target reset, analyst fair-value trims and durability-test pieces sit alongside beat-preview bulls; no new filings.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
+
+### 2026-12-18T02:13:57.030369+00:00
+17 Dec Q1 headlines report a beat with record ~$63.6bn revenue, ~$36bn buyback and $25bn New York capex; shares fell ~5–8% after hours on outlook and near-term demand worries.  
+Wells Fargo cut to Equal Weight ($860) before release; coverage mixes monster-quarter bulls with cyclical-downturn scepticism.  
+No new filings in batch; screen remains strong buy; filing-based risks unchanged.

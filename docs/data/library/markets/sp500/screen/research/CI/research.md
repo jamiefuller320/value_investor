@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 52 · Updated 2026-12-12T09:22:45.061957+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-18T01:30:54.801622+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: The 11 Dec outlook reaffirmation supports the cheap adjusted-earnings case, while Evernorth margin pressure, IFP exit and PBM/CMS risks still modestly weaken the strong-buy overlay.
+Rationale: No new disclosures since 17 Dec; the 11 Dec adjusted-EPS reaffirmation still supports valuation, while Evernorth margin, IFP exit and PBM/CMS risks modestly weaken the strong-buy overlay.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -259,3 +259,23 @@ Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchange
 No material change since the 11 Dec 21:59 refresh.  
 The 12 Dec news batch is empty; no new CI-specific disclosures in supplied sources.  
 Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes are unchanged.
+
+### 2026-12-14T22:01:27.066196+00:00
+No material change since the 12 Dec refresh.  
+The 14 Dec batch is generic Yahoo dividend/value commentary and a quote hub; no new CI SEC disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-16T22:05:38.786092+00:00
+No material change since the 14 Dec refresh.  
+The 16 Dec batch is a price headline and unrelated Brazilian FII ticker matches only; no new CI SEC disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-17T02:44:12.100066+00:00
+No material change since the 16 Dec refresh.  
+The 17 Dec news batch is empty; no new CI-specific SEC disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.
+
+### 2026-12-18T01:30:54.801622+00:00
+No material change since the 17 Dec refresh.  
+The 18 Dec batch is generic Yahoo health-insurer dividend commentary naming CI among peers; no new CI SEC disclosures in supplied sources.  
+Filing-backed Evernorth margin, IFP exit and CMS sector-risk themes remain unchanged.

@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 19 · Updated 2026-12-13T08:48:25.746387+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-18T02:24:52.508461+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Research confirms the buy on unchanged H1 evidence; since 10 Dec no new RNS; stable 29w buy (9/22)—RSI ~58 neutral timing does not alter the filing thesis.
+Rationale: Research confirms the buy on unchanged H1 evidence; routine 17 Dec holdings RNS and third-party price commentary do not alter the filing thesis; stable 29w buy (9/22).
 RiskTags: cyclical, regulatory, pension, competitive, customer_concentration, other
 
 ## Weekly updates
@@ -103,3 +103,13 @@ Buy signal stable at twenty-eight weeks (9/22 models); neutral timing with RSI ~
 No new results or trading update since H1; the filing picture is unchanged.  
 Since 10 December, the news batch is empty and filings show no new Costain RNS.  
 Buy signal stable at twenty-nine weeks (9/22 models); neutral timing with RSI ~58 (was ~66).
+
+### 2026-12-16T23:05:12.272120+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+16 December RNS admits scrip and Sharesave shares (~1.1% dilution); no change to earnings or guidance.  
+Since 13 December the news batch is empty; buy signal stable at twenty-nine weeks (9/22 models); neutral timing with RSI ~58.
+
+### 2026-12-18T02:24:52.508461+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+Since 16 December, RNS is limited to a 17 December routine holdings disclosure; news is third-party Yahoo commentary on share-price volatility only.  
+Buy signal stable at twenty-nine weeks (9/22 models); neutral timing per screen snapshot.

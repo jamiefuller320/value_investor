@@ -586,7 +586,67 @@ def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[O
     return findings
 
 
-def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFinding]:
+# One chained ingest chunk is about an hour. Ops-monitor slots are 02:30, 07:45,
+# and 13:15 UTC, so three hours is long enough for that chunk to write a row and
+# short enough that a cutoff with no follow-up is visible at the next slot.
+# A follow-up that already lowered targets_deferred stays quiet at that slot
+# even when the row itself is older than three hours (the slot gap is longer).
+_RUNTIME_CUTOFF_FOLLOWUP_GRACE = timedelta(hours=3)
+
+
+def _health_log_targets_deferred(entry: dict[str, Any]) -> int:
+    try:
+        return int(entry.get("targets_deferred") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _health_log_run_at(entry: dict[str, Any]) -> datetime | None:
+    parsed = _parse_github_time(str(entry.get("run_at") or ""))
+    if parsed is None:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+
+def _runtime_cutoff_stall_reason(entries: list[Any], *, now: datetime) -> str | None:
+    """Why the latest ingest row should warn, or None while recovery can still work.
+
+    Quiet when the latest row is a cutoff with deferred targets and a later row
+    reduced ``targets_deferred``, or when this is the first cutoff after a
+    non-cutoff and a chained chunk has not yet had three hours to write.
+    Warn when the previous cutoff left the deferred count the same or higher,
+    or when that first cutoff is older than three hours and no newer row exists.
+    """
+    if not entries or not isinstance(entries[-1], dict):
+        return None
+    latest = entries[-1]
+    deferred = _health_log_targets_deferred(latest)
+    if not latest.get("runtime_cutoff") or deferred <= 0:
+        return None
+
+    previous = entries[-2] if len(entries) >= 2 and isinstance(entries[-2], dict) else None
+    if previous is not None and previous.get("runtime_cutoff"):
+        previous_deferred = _health_log_targets_deferred(previous)
+        if deferred < previous_deferred:
+            return None
+        return f"previous cutoff deferred {previous_deferred}; this run still deferred {deferred}"
+
+    run_at = _health_log_run_at(latest)
+    if run_at is None:
+        return None
+    current = now.astimezone(UTC) if now.tzinfo is not None else now.replace(tzinfo=UTC)
+    if current - run_at > _RUNTIME_CUTOFF_FOLLOWUP_GRACE:
+        return "no newer health-log entry within 3 hours of this cutoff"
+    return None
+
+
+def check_ingest_health_log(
+    path: Path = DEFAULT_HEALTH_LOG_PATH,
+    *,
+    now: datetime | None = None,
+) -> list[OpsFinding]:
     findings: list[OpsFinding] = []
     if not path.exists():
         findings.append(
@@ -639,10 +699,14 @@ def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFin
                 auto_fixable=True,
             )
         )
-    latest = entries[-1] if entries else {}
-    if latest.get("runtime_cutoff") and int(latest.get("targets_deferred") or 0) > 0:
-        deferred = int(latest.get("targets_deferred") or 0)
-        completed = int(latest.get("targets_completed") or 0)
+    stall = _runtime_cutoff_stall_reason(entries, now=now or datetime.now(UTC))
+    if stall and entries and isinstance(entries[-1], dict):
+        latest = entries[-1]
+        deferred = _health_log_targets_deferred(latest)
+        try:
+            completed = int(latest.get("targets_completed") or 0)
+        except (TypeError, ValueError):
+            completed = 0
         reason = str(latest.get("cutoff_reason") or "runtime_cutoff")
         findings.append(
             OpsFinding(
@@ -651,7 +715,7 @@ def check_ingest_health_log(path: Path = DEFAULT_HEALTH_LOG_PATH) -> list[OpsFin
                 title="Ingest loop hit runtime cutoff",
                 summary=(
                     f"Last run deferred {deferred} ticker(s) after completing {completed} "
-                    f"({reason}) — backlog resume or chained chunk should drain remainder."
+                    f"({reason}) — {stall}."
                 ),
             )
         )
@@ -2089,12 +2153,24 @@ def check_catalogue_explorer(
             ]
     else:
         state = None
+    home_listings = None
+    cache_path = path.with_name("catalogue_home_listings.json")
+    if cache_path.exists():
+        from value_investor.catalogue_home_listing import load_home_listings
+
+        home_listings = load_home_listings(cache_path.parent)
+    ticker_case = explorer.ticker_case_map(path.parent)
     return [
         OpsFinding(
             severity="info",
             category="ingest",
             title=explorer.EXPLORER_TITLE,
-            summary=explorer.finding_summary(state),
+            summary=explorer.finding_summary(
+                state,
+                home_listings=home_listings,
+                ticker_case=ticker_case,
+                library_root=path.parent,
+            ),
             auto_fixable=False,
         )
     ]
@@ -2257,6 +2333,57 @@ def check_library_decision_input_inventory(
             )
         ]
     finding = ops_finding_from_library_decision_input_inventory(payload)
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or FINDING_TITLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+    ]
+
+
+def check_catalogue_decision_input_inventory(
+    *,
+    library_root: Path | None = None,
+    store_path: Path | None = None,
+    persist: bool = True,
+    as_of: datetime | None = None,
+) -> list[OpsFinding]:
+    """Observe-only F9-B binds for catalogue buy-tier names that are not set aside.
+
+    Writes ``docs/data/catalogue_decision_input_inventory.json``. Does not add
+    those names to the library inventory or to the strategy book.
+    """
+    from value_investor.catalogue_decision_input_inventory import (
+        DEFAULT_LIBRARY_ROOT,
+        DEFAULT_STORE_PATH,
+        FINDING_TITLE,
+        STORE_FAILED_TITLE,
+        ops_finding_from_catalogue_decision_input_inventory,
+        run_catalogue_decision_input_inventory,
+    )
+
+    path = Path(store_path) if store_path is not None else DEFAULT_STORE_PATH
+    try:
+        payload = run_catalogue_decision_input_inventory(
+            library_root=Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT,
+            store_path=path,
+            persist=persist,
+            as_of=as_of,
+        )
+    except (OSError, ValueError, TypeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    finding = ops_finding_from_catalogue_decision_input_inventory(payload)
     return [
         OpsFinding(
             severity=str(finding.get("severity") or "info"),
@@ -2986,6 +3113,16 @@ def check_sector_headwind_gate(
     )
 
     store = Path(store_path) if store_path is not None else DEFAULT_STORE_PATH
+    label_root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    if persist and (label_root / "catalogue_explorer.json").is_file():
+        # A modest Yahoo batch, cached once per name. The gate then scores
+        # those labels. A fetch failure leaves the name insufficient_data.
+        try:
+            from value_investor.catalogue_profiles import refresh_catalogue_sector_labels
+
+            refresh_catalogue_sector_labels(label_root)
+        except Exception:  # noqa: BLE001 — the gate still scores; a miss stays insufficient_data
+            pass
     try:
         payload = refresh_sector_headwind_gate(
             latest_path=Path(latest_path) if latest_path is not None else DEFAULT_LATEST_PATH,
@@ -6071,6 +6208,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_buy_tier_flip_lag, latest_path=latest_path))
     findings.extend(_guarded_check(check_decision_input_inventory, latest_path=latest_path))
     findings.extend(_guarded_check(check_library_decision_input_inventory))
+    findings.extend(_guarded_check(check_catalogue_decision_input_inventory))
     findings.extend(_guarded_check(check_p1_first_run_pin, latest_path=latest_path))
     findings.extend(_guarded_check(check_universe_filing_archive_miss_rate))
     findings.extend(_guarded_check(check_universe_filing_archive_pack_bottleneck))

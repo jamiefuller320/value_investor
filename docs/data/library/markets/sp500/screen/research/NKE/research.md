@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 49 · Updated 2026-12-12T10:02:02.614944+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-18T02:15:00.306099+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.65
-Rationale: No new filings; thin commentary cites DTC strain and Hoka/On competition alongside dip-buy interest—research still weakens the buy on reset, payout strain and duty risks.
+Confidence: 0.72
+Rationale: Q2 filing confirms an 11% revenue drop, Greater China −32%, and unchanged FY27 decline guidance—estimate misses and slow turnaround execution weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -245,3 +245,18 @@ Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-di
 Since the 11 Dec evening refresh, the batch is thin: options quotes and one Scott Galloway piece on DTC retail strain and Hoka/On competition, citing potential value after a large decline—no new SEC filings.  
 Aug-2026 10-Q pressure and prior Belgian duty/VAT, franchise-reset and frozen-dividend themes are unchanged in the file set.  
 Q2 FY27 on 17 Dec remains outside the supplied sources.
+
+### 2026-12-14T22:46:40.049519+00:00
+Since the 12 Dec refresh, the batch is commentary only ahead of 17 Dec Q2; no new SEC filings in the supplied set.  
+Headlines add a Q2 preview wave (Sportswear weakness, China and margin headwinds, smaller-rival share loss), frozen $0.41 dividend context, and Dick’s wholesale optimism versus no-rush-to-buy scepticism.  
+Aug-2026 10-Q pressure and prior Belgian duty/VAT and franchise-reset themes are unchanged; Q2 FY27 remains outside the supplied sources.
+
+### 2026-12-16T22:54:46.725389+00:00
+Since the 14 Dec refresh, commentary only on the eve of after-close Q2 on 17 Dec; no new SEC filings in the supplied set.  
+Headlines add estimate-cut and Moody’s-versus-dividend previews, China and tax-loss/valuation debate, and Jefferies reiterating Buy with a cited $60 target.  
+Q2 FY27 outcomes remain outside the supplied file set as of 16 Dec.
+
+### 2026-12-18T02:15:00.306099+00:00
+17 Dec Q2 FY27 is in the file set: 8-K/Ex.99.1 reports $11.0bn revenue (−11%), Greater China −32% constant currency, diluted EPS $0.37, and reaffirmed FY27 decline guidance; Pace targets ~$2.5bn annualised savings.
+Commentary cites revenue/earnings shortfalls versus expectations, after-hours share weakness, Moody's A3 cut with negative outlook, and CFO remarks that Nike is not where it wants to be.
+No new interim 10-Q since the Aug-2026 quarter; Belgian duty/VAT and prior reset themes are unchanged in sources.
