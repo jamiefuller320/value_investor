@@ -299,6 +299,51 @@ def screen_dir_for(root: Path, market_id: str) -> Path:
     return market_dir(root, market_id) / "screen"
 
 
+def _enrich_signals_with_library_memos(
+    root: Path,
+    market_id: str,
+    *,
+    screen_dir: Path,
+    signals: pd.DataFrame,
+    universe: pd.DataFrame,
+    run_at: datetime,
+) -> pd.DataFrame:
+    """Apply point-in-time memo overlay and persist a sim-ready history snapshot."""
+    from value_investor.backtest import HISTORY_DIR
+    from value_investor.library_sim import (
+        benchmark_for_market,
+        build_library_run_snapshot,
+        enrich_signals_with_library_research,
+    )
+    from value_investor.research.market_store import library_research_dirs
+
+    research_dirs = library_research_dirs(root, market_id)
+    primary = research_dirs[0] if research_dirs else screen_dir / "research"
+    enriched = enrich_signals_with_library_research(
+        signals,
+        research_dir=primary,
+        run_at=run_at,
+        extra_research_dirs=research_dirs[1:],
+    )
+    history_dir = screen_dir / HISTORY_DIR
+    history_dir.mkdir(parents=True, exist_ok=True)
+    snapshot = build_library_run_snapshot(
+        signals=enriched,
+        universe=universe,
+        run_at=run_at,
+        benchmark=benchmark_for_market(market_id),
+        benchmark_closes=pd.Series(dtype=float),
+    )
+    stamp = run_at.strftime("%Y%m%d_%H%M%S")
+    write_json(
+        history_dir / f"run_{stamp}.json.gz",
+        snapshot.to_dict(),
+        compact=True,
+        compress=True,
+    )
+    return enriched
+
+
 def run_library_screen(
     root: Path,
     market_id: str,
@@ -358,6 +403,19 @@ def run_library_screen(
         for c in ("conviction_score", "composite_score", "data_quality_score")
         if c in shortlist.columns
     ]
+    if sort_cols:
+        shortlist = shortlist.sort_values(sort_cols, ascending=False)
+
+    signals = _enrich_signals_with_library_memos(
+        root,
+        market_id,
+        screen_dir=screen_dir,
+        signals=signals,
+        universe=universe,
+        run_at=run_at,
+    )
+    buy_mask = signals["signal"].isin(["strong_buy", "buy"])
+    shortlist = signals.loc[buy_mask].copy()
     if sort_cols:
         shortlist = shortlist.sort_values(sort_cols, ascending=False)
 

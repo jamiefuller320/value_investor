@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -86,6 +87,34 @@ def test_run_library_screen_writes_artifacts(tmp_path: Path):
     assert "investor_net_yield_isa" in signals.columns
     gap = (signals["investor_net_yield_isa"] - signals["dividend_yield"] * 0.85).abs()
     assert gap.max() < 1e-6
+
+
+def test_run_library_screen_applies_memo_overlay_to_signals_and_history(tmp_path: Path):
+    root = tmp_path / "library"
+    _seed_metrics(root, "sp500", n=30)
+    screen_dir = root / "markets" / "sp500" / "screen"
+    research_dir = screen_dir / "research" / "T000"
+    research_dir.mkdir(parents=True)
+    run_at = "2026-11-01T12:00:00+00:00"
+    (research_dir / "research.json").write_text(
+        '{"ticker":"T000","created_at":"2026-10-01T00:00:00+00:00",'
+        '"updated_at":"2026-10-01T00:00:00+00:00","research_verdict":"caution"}',
+        encoding="utf-8",
+    )
+
+    result = run_library_screen(
+        root, "sp500", run_at=datetime.fromisoformat(run_at).replace(tzinfo=UTC)
+    )
+    signals = pd.read_csv(result.screen_dir / "latest_signals.csv")
+    ticker_row = signals.loc[signals["ticker"] == "T000"].iloc[0]
+    assert ticker_row["research_verdict"] == "caution"
+    assert ticker_row["adjusted_signal"] in {"buy", "hold", "strong_buy"}
+
+    history_runs = list((result.screen_dir / "history").glob("run_*.json.gz"))
+    assert history_runs
+    snapshot = read_json(history_runs[0])
+    history_tickers = {row["ticker"] for row in snapshot.get("signals") or []}
+    assert "T000" in history_tickers
 
 
 def test_run_library_screen_iseq20_tail_market(tmp_path: Path):
