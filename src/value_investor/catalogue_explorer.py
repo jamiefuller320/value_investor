@@ -42,7 +42,7 @@ import json
 import re
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -116,6 +116,11 @@ _SUFFIX_QUOTE_MARKET = {
 # listing to walk again. A hit is screened instead of a new name. A miss still
 # leaves room for the next venue.
 HOME_RESCREEN_INSPECT_BUDGET = 50
+# Fresh transport failures tried in one pick. Further names wait for the next
+# call so a rate limit does not walk the whole queue in one process.
+HOME_RESCREEN_NETWORK_ATTEMPTS = 8
+HOME_RESCREEN_STALL_AFTER = timedelta(hours=24)
+HOME_RESCREEN_STALL_TITLE = "Catalogue home re-screen stalled"
 # Rolling re-screen of completed catalogue names (oldest first, tiered). The
 # daily budget is shared across slot commits on a UTC day and must not crowd
 # out first-time venue walks or home-listing resolves.
@@ -1359,7 +1364,13 @@ def pick_home_rescreen(
     Ordinary completed names are left in place. At most
     ``HOME_RESCREEN_INSPECT_BUDGET`` candidates are opened per call.
     """
-    from value_investor.catalogue_home_listing import is_second_listing, resolve_home_listing
+    from value_investor.catalogue_home_listing import (
+        is_second_listing,
+        listing_retry_waiting,
+        load_home_listings,
+        load_issuer_index,
+        resolve_home_listing,
+    )
 
     empty = {"instrument": None, "checked": [], "complete": True, "previous": None}
     if state.get("home_rescreen_complete"):
@@ -1379,8 +1390,17 @@ def pick_home_rescreen(
     }
     checked: list[str] = []
     exhausted = True
+    deferred = False
+    network_calls = 0
+    now = datetime.now(UTC)
+    listings = load_home_listings(library_root)
+    issuer_index = load_issuer_index(library_root)
     for token in _completed_tokens(state):
         if token in done:
+            continue
+        cached = (listings.get("rows") or {}).get(token)
+        if listing_retry_waiting(cached if isinstance(cached, dict) else None, now=now):
+            deferred = True
             continue
         row = by_ticker.get(token)
         if isinstance(row, dict) and str(row.get("ticker") or "").strip():
@@ -1416,11 +1436,22 @@ def pick_home_rescreen(
                 "type": "STOCK",
             }
         )
-        listing = resolve_home_listing(instrument, library_root=library_root)
+        listing = resolve_home_listing(
+            instrument,
+            library_root=library_root,
+            index=issuer_index,
+            listings=listings,
+            now=now,
+        )
         if isinstance(listing, dict) and listing.get("retry"):
             checked.pop()
-            exhausted = False
-            break
+            deferred = True
+            if listing.get("attempted"):
+                network_calls += 1
+                if network_calls >= HOME_RESCREEN_NETWORK_ATTEMPTS:
+                    exhausted = False
+                    break
+            continue
         quoted = yahoo_ticker(original, instrument.get("shortName"))
         home = str((listing or {}).get("home_yahoo") or "")
         resolved = bool(isinstance(listing, dict) and listing.get("resolved") and home)
@@ -1435,23 +1466,33 @@ def pick_home_rescreen(
             "complete": False,
             "previous": artifact,
         }
-    return {"instrument": None, "checked": checked, "complete": exhausted, "previous": None}
+    return {
+        "instrument": None,
+        "checked": checked,
+        "complete": exhausted and not deferred,
+        "previous": None,
+    }
 
 
 def _apply_rescreen_progress(state: dict[str, Any], pick: dict[str, Any]) -> None:
     done = [
         str(item).upper() for item in (state.get("home_rescreen_done") or []) if str(item).strip()
     ]
+    before = len(done)
     seen = set(done)
     for token in pick.get("checked") or []:
         upper = str(token).upper()
         if upper and upper not in seen:
             seen.add(upper)
             done.append(upper)
+    grew = len(done) > before
     if done:
         state["home_rescreen_done"] = done
+    newly_complete = bool(pick.get("complete")) and not state.get("home_rescreen_complete")
     if pick.get("complete"):
         state["home_rescreen_complete"] = True
+    if grew or newly_complete:
+        state["home_rescreen_progress_at"] = datetime.now(UTC).isoformat()
 
 
 def _remove_completed(state: dict[str, Any], ticker: str, previous: dict[str, Any] | None) -> None:
@@ -2623,6 +2664,12 @@ def _merge_newer_epoch(winner: dict[str, Any], loser: dict[str, Any]) -> dict[st
         merged["home_rescreen_done"] = [str(item).upper() for item in done if str(item).strip()]
     if winner.get("home_rescreen_complete"):
         merged["home_rescreen_complete"] = True
+    progress_at = _later_stamp(
+        winner.get("home_rescreen_progress_at"),
+        loser.get("home_rescreen_progress_at"),
+    )
+    if progress_at:
+        merged["home_rescreen_progress_at"] = progress_at
     return merged
 
 
@@ -2704,7 +2751,82 @@ def merge_states(base: dict[str, Any], incoming: dict[str, Any]) -> dict[str, An
         merged["home_rescreen_done"] = done
     if base.get("home_rescreen_complete") and incoming.get("home_rescreen_complete"):
         merged["home_rescreen_complete"] = True
+    progress_at = _later_stamp(
+        base.get("home_rescreen_progress_at"),
+        incoming.get("home_rescreen_progress_at"),
+    )
+    if progress_at:
+        merged["home_rescreen_progress_at"] = progress_at
     return merged
+
+
+def _later_stamp(*values: Any) -> str | None:
+    best = ""
+    for value in values:
+        text = str(value or "")
+        if text > best:
+            best = text
+    return best or None
+
+
+def _stamp(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=UTC)
+    return parsed
+
+
+def home_rescreen_stall_summary(
+    state: dict[str, Any] | None,
+    home_listings: dict[str, Any] | None = None,
+    *,
+    now: datetime | None = None,
+) -> str | None:
+    """Warn text when the home re-screen has not moved for 24 hours.
+
+    A retry row is not progress. The clock is ``home_rescreen_progress_at``,
+    or the latest cached resolution that is not waiting on a retry.
+    """
+    if not isinstance(state, dict) or state.get("home_rescreen_complete"):
+        return None
+    if not _completed_tokens(state):
+        return None
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    clock = _stamp(state.get("home_rescreen_progress_at"))
+    if clock is None:
+        clock = _latest_resolution_at(home_listings)
+    if clock is None or moment - clock < HOME_RESCREEN_STALL_AFTER:
+        return None
+    done = len(state.get("home_rescreen_done") or [])
+    hours = int((moment - clock).total_seconds() // 3600)
+    return (
+        f"Home re-screen last moved {hours}h ago ({clock.isoformat()}) "
+        f"with {done} names done and candidates still open. "
+        "A lookup failure backs off that name and the walk continues. "
+        "This check does not fetch."
+    )
+
+
+def _latest_resolution_at(home_listings: dict[str, Any] | None) -> datetime | None:
+    rows = home_listings.get("rows") if isinstance(home_listings, dict) else None
+    if not isinstance(rows, dict):
+        return None
+    latest: datetime | None = None
+    for row in rows.values():
+        if not isinstance(row, dict) or row.get("retry") or "resolved" not in row:
+            continue
+        stamp = _stamp(row.get("at"))
+        if stamp is not None and (latest is None or stamp > latest):
+            latest = stamp
+    return latest
 
 
 def _union_rescreen_done(base: dict[str, Any], incoming: dict[str, Any]) -> list[str]:
@@ -2970,7 +3092,9 @@ def _home_listing_line(home_listings: dict[str, Any] | None) -> str:
     counts = cache_counts(home_listings)
     basis = counts.get("by_basis") if isinstance(counts.get("by_basis"), dict) else {}
     bits = ", ".join(f"{key} {int(basis.get(key) or 0)}" for key in BASIS_KEYS)
+    waiting = int(counts.get("waiting") or 0)
+    waiting_bit = f" Waiting {waiting}." if waiting else ""
     return (
         f"Home listings resolved {int(counts.get('resolved') or 0)} ({bits}). "
-        f"Unresolved {int(counts.get('unresolved') or 0)}."
+        f"Unresolved {int(counts.get('unresolved') or 0)}.{waiting_bit}"
     )

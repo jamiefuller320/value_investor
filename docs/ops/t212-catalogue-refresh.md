@@ -136,10 +136,19 @@ resolved home listing before the next unheld name. The screen step in
 stop for the commit, after the euro-depth wait (up to 40 minutes) and the
 seated hunt (70-minute budget). Weekday slots are 07:45, 10:45, 13:45 and
 16:45 UTC; Sunday is 13:45 and 16:45 UTC. Past screen bursts committed a name
-about every 10–15 seconds. A call that finds no resolved home listing in its
-next 50 candidates screens one new-venue name instead. Ops-monitor's
+about every 10–15 seconds. When GLEIF and OpenFIGI answer, one lookup and
+one screen fit in that same pace, so a slot with an hour or two left walks
+a few hundred home re-screens. A transport failure stores `retry_count` and
+`next_try_at` (20 minutes, then 2 hours, then 8 hours; the fourth failure is
+a cached miss) and the same call moves to the next candidate, up to eight
+fresh failures before it stops for the next process. A call that finds no
+resolved home listing in its next 50 candidates screens one new-venue name
+instead, or a rolling re-screen when the venues are exhausted. Ops-monitor's
 **Catalogue explorer** finding counts screens per venue and home listings by
-basis.
+basis. **Catalogue home re-screen stalled** warns when candidates remain and
+the re-screen has not moved for 24 hours. A retry is not progress. GLEIF's
+`filter[isin]` accepts a comma list, but the LEI record does not include the
+ISIN, so lookups stay one ISIN per request.
 
 Manual drill-down:
 

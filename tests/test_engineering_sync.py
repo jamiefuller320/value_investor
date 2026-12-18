@@ -179,6 +179,11 @@ def test_prepare_gap_fill_source_map_tags_ch_parse_quality_on_refetch(
         "rns": {"fetched": 0, "investegate": {"fetched": 0}, "ticker_rns": {"fetched": 0}},
     }
     mock_ir_refetch.return_value = {"fetched": 0}
+    committed = (
+        Path(__file__).resolve().parents[1]
+        / "docs/data/research/MONY.L/sources/screen_run_manifest.json"
+    )
+    before = committed.read_bytes()
 
     pack = prepare_gap_fill_source_pack(
         ticker="ITV.L",
@@ -189,6 +194,7 @@ def test_prepare_gap_fill_source_map_tags_ch_parse_quality_on_refetch(
     )
 
     assert pack["ch_refetch"]["body_parse_quality"][0]["parse_quality"] == "ixbrl"
+    assert committed.read_bytes() == before
     saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
     assert saved["ch_refetch"]["body_parse_quality"][0]["filing_id"] == row_id
 
