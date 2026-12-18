@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager, nullcontext
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -45,6 +47,7 @@ from value_investor.universe_filing_archive_stage import resolve_apply_caps
 from value_investor.universe_filing_archive_wall_clock import (
     BUDGET_REACHED_LOG_LINE,
     BUDGET_REACHED_OUTCOME,
+    archive_http_connect_read_timeout,
     resolve_archive_pack_wall_clock_seconds,
     wall_clock_deadline,
 )
@@ -68,6 +71,43 @@ FINDING_TITLE_BOTTLENECK = "Universe archive pack processing bottleneck"
 DEFAULT_STALE_AFTER_HOURS = 36.0
 # Observe-only warn when one stage dominates wall time on an allowed dry pass.
 DEFAULT_DOMINANT_STAGE_SHARE = 0.6
+
+
+def archive_lane_scalar_http_timeout() -> float:
+    """Single wall-clock cap for urllib connect (tuple timeouts break urlopen)."""
+    connect, read = archive_http_connect_read_timeout()
+    return float(connect) + float(read)
+
+
+def archive_lane_http_get_factory() -> tuple[float, Any]:
+    """Archive-lane HTTP getter using a scalar timeout (not connect/read tuple)."""
+    scalar = archive_lane_scalar_http_timeout()
+
+    def getter(
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        timeout: Any = None,
+    ) -> bytes:
+        from value_investor.research.filings import _http_get
+
+        _ = timeout
+        return _http_get(url, headers=headers, timeout=scalar)
+
+    return scalar, getter
+
+
+@contextmanager
+def _patch_archive_writer_scalar_http() -> Iterator[None]:
+    """Writer defaults use connect/read tuples; urllib needs a scalar on connect."""
+    from value_investor import universe_filing_archive_writer as archive_writer
+
+    prior = archive_writer._archive_http_get_factory
+    archive_writer._archive_http_get_factory = archive_lane_http_get_factory
+    try:
+        yield
+    finally:
+        archive_writer._archive_http_get_factory = prior
 
 
 def _now() -> datetime:
@@ -945,17 +985,23 @@ def run_universe_filing_archive_pack(
                 )
             )
         else:
-            assemble = assemble_archive_pack_units(
-                plan,
-                cold_root=Path(cold_root),
-                library_root=Path(library_root),
-                max_tickers_per_unit=effective_max_tickers,
-                max_bodies_per_ticker=effective_max_bodies,
-                max_http_fetches=effective_max_http_fetches,
-                wall_clock_deadline=pack_deadline,
-                discover_fn=discover_fn,
-                body_fetch_fn=body_fetch_fn,
+            writer_http_patch = (
+                _patch_archive_writer_scalar_http()
+                if discover_fn is None or body_fetch_fn is None
+                else nullcontext()
             )
+            with writer_http_patch:
+                assemble = assemble_archive_pack_units(
+                    plan,
+                    cold_root=Path(cold_root),
+                    library_root=Path(library_root),
+                    max_tickers_per_unit=effective_max_tickers,
+                    max_bodies_per_ticker=effective_max_bodies,
+                    max_http_fetches=effective_max_http_fetches,
+                    wall_clock_deadline=pack_deadline,
+                    discover_fn=discover_fn,
+                    body_fetch_fn=body_fetch_fn,
+                )
             for err in assemble.get("errors") or []:
                 errors.append(str(err))
             stages.append(
@@ -1032,6 +1078,8 @@ __all__ = [
     "FINDING_TITLE_STALE",
     "LIVE_SCREEN_MARKET",
     "SCHEMA_VERSION",
+    "archive_lane_http_get_factory",
+    "archive_lane_scalar_http_timeout",
     "build_bottleneck_review",
     "capped_unit_results",
     "format_bottleneck_review_summary",

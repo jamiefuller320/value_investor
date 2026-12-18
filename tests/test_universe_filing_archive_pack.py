@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, date, datetime
 from pathlib import Path
+from unittest import mock
 
 from value_investor.ops_monitor import check_universe_filing_archive_pack_bottleneck
 from value_investor.universe_filing_archive_pack_order import (
@@ -15,6 +16,8 @@ from value_investor.universe_filing_archive_pack_order import (
 )
 from value_investor.universe_filing_archive_pack_run import (
     FINDING_TITLE_STALE,
+    archive_lane_http_get_factory,
+    archive_lane_scalar_http_timeout,
     build_bottleneck_review,
     format_bottleneck_review_summary,
     merge_unit_results_into_by_market,
@@ -23,6 +26,53 @@ from value_investor.universe_filing_archive_pack_run import (
     run_universe_filing_archive_pack,
     unit_status_counts,
 )
+
+
+def test_archive_lane_scalar_http_timeout_avoids_connect_read_tuple() -> None:
+    with mock.patch(
+        "value_investor.universe_filing_archive_pack_run.archive_http_connect_read_timeout",
+        return_value=(11.0, 22.0),
+    ):
+        assert archive_lane_scalar_http_timeout() == 33.0
+
+
+def test_archive_lane_http_get_passes_scalar_timeout_to_urllib() -> None:
+    with mock.patch(
+        "value_investor.universe_filing_archive_pack_run.archive_http_connect_read_timeout",
+        return_value=(5.0, 10.0),
+    ):
+        scalar, getter = archive_lane_http_get_factory()
+    assert isinstance(scalar, float)
+    with mock.patch("value_investor.research.filings._http_get") as http_get:
+        http_get.return_value = b"ok"
+        assert getter("https://example.test/doc", headers={"X": "1"}, timeout=(1.0, 2.0)) == b"ok"
+        _args, kwargs = http_get.call_args
+        timeout = kwargs["timeout"]
+        assert isinstance(timeout, float)
+        assert timeout == scalar
+        assert not isinstance(timeout, tuple)
+
+
+def test_patch_archive_writer_scalar_http_factory() -> None:
+    """Apply path must not wire connect/read tuples into urllib (GHA exit 1)."""
+    from value_investor import universe_filing_archive_writer as archive_writer
+    from value_investor.universe_filing_archive_pack_run import (
+        _patch_archive_writer_scalar_http,
+        archive_lane_http_get_factory,
+    )
+
+    original = archive_writer._archive_http_get_factory
+    with _patch_archive_writer_scalar_http():
+        assert archive_writer._archive_http_get_factory is archive_lane_http_get_factory
+        scalar, getter = archive_writer._archive_http_get_factory()
+        assert scalar == archive_lane_scalar_http_timeout()
+        with mock.patch("value_investor.research.filings._http_get") as http_get:
+            http_get.return_value = b"ok"
+            assert getter("https://example.test/doc") == b"ok"
+            timeout = http_get.call_args.kwargs["timeout"]
+            assert isinstance(timeout, float)
+            assert not isinstance(timeout, tuple)
+    assert archive_writer._archive_http_get_factory is original
 
 
 def test_week_first_then_backward_order() -> None:
