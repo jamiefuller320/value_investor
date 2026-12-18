@@ -10289,35 +10289,6 @@
   ],
   "runs": [
     {
-      "t212_ticker": "AAP_US_EQ",
-      "venue": "US",
-      "yahoo": "AAP",
-      "isin": "US00751Y1064",
-      "name": "AAP",
-      "seconds": 1.913,
-      "outcome": "saved",
-      "at": "2026-12-18T20:34:17.562007+00:00",
-      "rows": 19,
-      "screen": {
-        "signal": "hold",
-        "fits": false,
-        "data_quality_score": 1.0,
-        "seconds": 0.646
-      },
-      "quoted_yahoo": "AAP",
-      "screen_yahoo": "AAP",
-      "home_yahoo": null,
-      "home_basis": null,
-      "library_market": null,
-      "library_ticker": null,
-      "home_resolved": false,
-      "screen_seconds": 0.646,
-      "signal": "hold",
-      "rescreen": true,
-      "rescreen_kind": "rolling",
-      "rolling_tier": "hold_avoid"
-    },
-    {
       "t212_ticker": "0B51d_EQ",
       "venue": "DE",
       "yahoo": "0B51.DE",
@@ -11408,6 +11379,34 @@
       "home_resolved": true,
       "screen_seconds": 0.783,
       "signal": "avoid",
+      "rescreen": true,
+      "rescreen_kind": "home"
+    },
+    {
+      "t212_ticker": "1J8d_EQ",
+      "venue": "DE",
+      "yahoo": "1J8.DE",
+      "isin": "CH1485899350",
+      "name": "1J8",
+      "seconds": 9.571,
+      "outcome": "miss",
+      "at": "2026-12-18T20:50:23.010003+00:00",
+      "rows": 0,
+      "screen": {
+        "signal": "buy",
+        "fits": true,
+        "data_quality_score": 0.7,
+        "seconds": 0.906
+      },
+      "quoted_yahoo": "1J8.DE",
+      "screen_yahoo": "BCGE.SW",
+      "home_yahoo": "BCGE.SW",
+      "home_basis": "isin",
+      "library_market": null,
+      "library_ticker": null,
+      "home_resolved": true,
+      "screen_seconds": 0.906,
+      "signal": "buy",
       "rescreen": true,
       "rescreen_kind": "home"
     }
@@ -141036,38 +141035,54 @@
       "home_yahoo": "GOOS.TO",
       "screen_yahoo": "GOOS.TO",
       "home_basis": "isin"
+    },
+    {
+      "t212_ticker": "1J8d_EQ",
+      "yahoo": "1J8.DE",
+      "name": "1J8",
+      "signal": "buy",
+      "status": "pending",
+      "queued_at": "2026-12-18T20:50:23.010003+00:00",
+      "home_yahoo": "BCGE.SW",
+      "screen_yahoo": "BCGE.SW",
+      "home_basis": "isin"
     }
   ],
   "last": {
-    "t212_ticker": "1I1d_EQ",
+    "t212_ticker": "1J8d_EQ",
     "venue": "DE",
-    "yahoo": "1I1.DE",
-    "isin": "CA46050R1029",
-    "name": "1I1",
-    "seconds": 1.734,
+    "yahoo": "1J8.DE",
+    "isin": "CH1485899350",
+    "name": "1J8",
+    "seconds": 9.571,
     "outcome": "miss",
-    "at": "2026-12-18T20:49:59.695762+00:00",
+    "at": "2026-12-18T20:50:23.010003+00:00",
     "rows": 0,
     "filings": [],
     "screen": {
-      "signal": "avoid",
-      "fits": false,
-      "data_quality_score": 0.85,
-      "seconds": 0.783
+      "signal": "buy",
+      "fits": true,
+      "data_quality_score": 0.7,
+      "seconds": 0.906
     },
-    "quoted_yahoo": "1I1.DE",
-    "screen_yahoo": "ITH.TO",
-    "home_yahoo": "ITH.TO",
+    "quoted_yahoo": "1J8.DE",
+    "screen_yahoo": "BCGE.SW",
+    "home_yahoo": "BCGE.SW",
     "home_basis": "isin",
     "library_market": null,
     "library_ticker": null,
     "home_resolved": true,
-    "screen_seconds": 0.783,
-    "signal": "avoid",
+    "screen_seconds": 0.906,
+    "signal": "buy",
     "rescreen": true,
-    "rescreen_kind": "home"
+    "rescreen_kind": "home",
+    "handoff": {
+      "status": "pending",
+      "signal": "buy",
+      "t212_ticker": "1J8d_EQ"
+    }
   },
-  "updated_at": "2026-12-18T20:49:59.695762+00:00",
+  "updated_at": "2026-12-18T20:50:23.010003+00:00",
   "totals": {
     "screened": 10284,
     "signals": {
@@ -142840,7 +142855,9 @@
     "1FW2D_EQ",
     "1G2D_EQ",
     "1GCD_EQ",
-    "1I1D_EQ"
+    "1I1D_EQ",
+    "1IGD_EQ",
+    "1J8D_EQ"
   ],
-  "home_rescreen_progress_at": "2026-12-18T20:49:59.720642+00:00"
+  "home_rescreen_progress_at": "2026-12-18T20:50:23.035077+00:00"
 }
