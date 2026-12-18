@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-18T20:13:00.653501+00:00",
+  "compiled_at": "2026-12-18T22:11:22.698396+00:00",
   "run_at": null,
-  "task_count": 361,
+  "task_count": 362,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6612,6 +6612,43 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261218-02",
+      "area": "ops",
+      "title": "Data self-heal 56730a96c1d3065a: universe-filing-archive-pack.yml",
+      "summary": "Data workflow universe-filing-archive-pack.yml failed step set -euo pipefail. Error: process completed with exit code . Run: https://github.com/jamiefuller320/value_investor/actions/runs/50397397939",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "universe-filing-archive-pack.yml",
+        "signature": "56730a96c1d3065a",
+        "step": "set -euo pipefail",
+        "normalized_error": "process completed with exit code .",
+        "run_id": "50397397939",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/50397397939",
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/universe_filing_archive_pack_run.py",
+        "src/value_investor/universe_filing_archive_pack_order.py",
+        "tests/test_universe_filing_archive_pack.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261218-01",
