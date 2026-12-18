@@ -5420,7 +5420,7 @@ def fetch_filings_esef_direct(
         company_name,
         ticker=ticker,
         identifier_map_path=identifier_map_path,
-        http_timeout=files_timeout,
+        http_timeout=filings_timeout,
         http_get=getter if http_get is not None else None,
     )
     if not identifier:
@@ -5434,7 +5434,7 @@ def fetch_filings_esef_direct(
     )
     url = f"{ESEF_API_BASE}/filings?{query}"
     try:
-        payload = json.loads(getter(url, timeout=files_timeout).decode("utf-8"))
+        payload = json.loads(getter(url, timeout=filings_timeout).decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
         logger.warning("ESEF filings fetch failed for %s (%s): %s", ticker, company_name, exc)
         return []
