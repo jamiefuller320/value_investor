@@ -2160,7 +2160,7 @@ def check_catalogue_explorer(
 
         home_listings = load_home_listings(cache_path.parent)
     ticker_case = explorer.ticker_case_map(path.parent)
-    return [
+    findings = [
         OpsFinding(
             severity="info",
             category="ingest",
@@ -2174,6 +2174,18 @@ def check_catalogue_explorer(
             auto_fixable=False,
         )
     ]
+    stall = explorer.home_rescreen_stall_summary(state, home_listings)
+    if stall:
+        findings.append(
+            OpsFinding(
+                severity="warn",
+                category="ingest",
+                title=explorer.HOME_RESCREEN_STALL_TITLE,
+                summary=stall,
+                auto_fixable=False,
+            )
+        )
+    return findings
 
 
 def check_decision_input_inventory(

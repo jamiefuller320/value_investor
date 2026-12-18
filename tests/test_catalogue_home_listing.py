@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from value_investor.catalogue_home_listing import (
@@ -466,3 +467,107 @@ def test_merge_prefers_a_resolved_row_and_counts_basis():
     assert counts["unresolved"] == 0
     assert counts["by_basis"]["isin"] == 1
     assert counts["by_basis"]["lei"] == 1
+    assert counts["waiting"] == 0
+
+
+def test_transport_failure_backs_off_then_stays_a_miss(tmp_path: Path):
+    from value_investor.catalogue_home_listing import HOME_LOOKUP_MAX_ATTEMPTS, _LookupFailed
+
+    start = datetime(2026, 12, 18, tzinfo=UTC)
+    instrument = {
+        "ticker": "FAILY_US_EQ",
+        "isin": "US0000000001",
+        "shortName": "FAILY",
+        "name": "Failure",
+        "type": "STOCK",
+    }
+
+    def fail(url: str) -> bytes:
+        del url
+        raise _LookupFailed("HTTP 429", retry_after=90)
+
+    first = resolve_home_listing(
+        instrument,
+        library_root=tmp_path,
+        http_get=fail,
+        http_post=_empty_post,
+        now=start,
+    )
+    assert first is not None
+    assert first["retry"] is True
+    assert first["retry_count"] == 1
+    assert first["attempted"] is True
+    quiet_calls: list[str] = []
+
+    def explode(url: str) -> bytes:
+        quiet_calls.append(url)
+        raise AssertionError(url)
+
+    quiet = resolve_home_listing(
+        instrument,
+        library_root=tmp_path,
+        http_get=explode,
+        http_post=_empty_post,
+        now=start + timedelta(minutes=19),
+    )
+    assert quiet is not None
+    assert quiet["retry"] is True
+    assert quiet_calls == []
+    moment = start
+    row = first
+    for _attempt in range(2, HOME_LOOKUP_MAX_ATTEMPTS + 1):
+        moment = datetime.fromisoformat(row["next_try_at"])
+        row = resolve_home_listing(
+            instrument,
+            library_root=tmp_path,
+            http_get=fail,
+            http_post=_empty_post,
+            now=moment,
+        )
+        assert row is not None
+    assert row["retry"] is False
+    assert row["resolved"] is False
+    assert row["retry_count"] == HOME_LOOKUP_MAX_ATTEMPTS
+    later = resolve_home_listing(
+        instrument,
+        library_root=tmp_path,
+        http_get=explode,
+        http_post=_empty_post,
+        now=moment + timedelta(days=2),
+    )
+    assert later is not None
+    assert later["resolved"] is False
+    assert later.get("retry") is False
+    stored = json.loads((tmp_path / "catalogue_home_listings.json").read_text(encoding="utf-8"))
+    assert stored["rows"]["FAILY_US_EQ"]["resolved"] is False
+    assert cache_counts(stored)["unresolved"] == 1
+    assert cache_counts(stored)["waiting"] == 0
+
+
+def test_retry_does_not_replace_a_resolved_or_finished_miss():
+    resolved = {
+        "t212_ticker": "A_US_EQ",
+        "second_listing": True,
+        "resolved": True,
+        "basis": "lei",
+        "home_yahoo": "AAA.HK",
+        "at": "2026-12-16T00:00:00+00:00",
+    }
+    retry = {
+        "t212_ticker": "A_US_EQ",
+        "second_listing": True,
+        "resolved": False,
+        "retry": True,
+        "retry_count": 2,
+        "at": "2026-12-18T00:00:00+00:00",
+    }
+    kept = merge_home_listings({"rows": {"A_US_EQ": resolved}}, {"rows": {"A_US_EQ": retry}})
+    assert kept["rows"]["A_US_EQ"]["home_yahoo"] == "AAA.HK"
+    miss = {
+        "t212_ticker": "A_US_EQ",
+        "second_listing": True,
+        "resolved": False,
+        "at": "2026-12-16T00:00:00+00:00",
+    }
+    still_miss = merge_home_listings({"rows": {"A_US_EQ": miss}}, {"rows": {"A_US_EQ": retry}})
+    assert still_miss["rows"]["A_US_EQ"].get("retry") is not True

@@ -12,7 +12,12 @@ ISIN). ``_CLOSED_MAINTENANCE_ISIN`` is the ISIN fallback. The cross-listed
 name matcher is not a resolver: a shared name with a different ISIN stays
 unresolved.
 
-Each attempt is cached, including a miss. A miss is not a guess.
+Each attempt is cached, including a miss and a transport failure. A miss is
+not a guess. GLEIF's ``filter[isin]`` accepts a comma-separated list, but the
+LEI record does not include the ISIN, so a multi-ISIN response cannot be
+joined back to the names that were asked. Lookups stay one ISIN per request.
+A transport failure is stored with a retry count and a next-try time, and the
+caller moves on.
 """
 
 from __future__ import annotations
@@ -24,7 +29,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +48,13 @@ logger = logging.getLogger(__name__)
 HOME_LISTINGS_NAME = "catalogue_home_listings.json"
 BASIS_KEYS = ("isin", "lei", "library_sibling", "manual")
 GLEIF_LEI_RECORDS_URL = "https://api.gleif.org/api/v1/lei-records"
+# GLEIF allows 60 requests a minute. Four failures, then the name is a miss.
+HOME_LOOKUP_MAX_ATTEMPTS = 4
+HOME_LOOKUP_BACKOFFS = (
+    timedelta(minutes=20),
+    timedelta(hours=2),
+    timedelta(hours=8),
+)
 OPENFIGI_MAPPING_URL = "https://api.openfigi.com/v3/mapping"
 OPENFIGI_SEARCH_URL = "https://api.openfigi.com/v3/search"
 # Same common-stock ticker on more than one of these boards is a Yahoo
@@ -236,19 +248,27 @@ def cache_counts(payload: dict[str, Any] | None) -> dict[str, Any]:
     by_basis = {key: 0 for key in BASIS_KEYS}
     resolved = 0
     unresolved = 0
+    waiting = 0
     if not isinstance(rows, dict):
-        return {"resolved": 0, "unresolved": 0, "by_basis": by_basis}
+        return {"resolved": 0, "unresolved": 0, "waiting": 0, "by_basis": by_basis}
     for row in rows.values():
         if not isinstance(row, dict) or not row.get("second_listing"):
             continue
-        if row.get("resolved"):
+        if row.get("retry"):
+            waiting += 1
+        elif row.get("resolved"):
             resolved += 1
             basis = str(row.get("basis") or "")
             if basis in by_basis:
                 by_basis[basis] += 1
         else:
             unresolved += 1
-    return {"resolved": resolved, "unresolved": unresolved, "by_basis": by_basis}
+    return {
+        "resolved": resolved,
+        "unresolved": unresolved,
+        "waiting": waiting,
+        "by_basis": by_basis,
+    }
 
 
 def merge_home_listings(base: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
@@ -305,10 +325,19 @@ def _prefer_listing_row(current: dict[str, Any], other: dict[str, Any]) -> dict[
         winner, loser = other, current
     elif current.get("resolved") and not other.get("resolved"):
         winner, loser = current, other
+    elif _finished_miss(current) and other.get("retry"):
+        return current
+    elif _finished_miss(other) and current.get("retry"):
+        return other
     else:
         other_at = str(other.get("at") or "")
         current_at = str(current.get("at") or "")
         winner, loser = (other, current) if other_at >= current_at else (current, other)
+        if winner.get("retry") and loser.get("retry"):
+            winner_count = int(winner.get("retry_count") or 0)
+            loser_count = int(loser.get("retry_count") or 0)
+            if loser_count > winner_count:
+                winner, loser = loser, winner
     merged = dict(loser)
     merged.update({key: value for key, value in winner.items() if value is not None})
     if loser.get("canada_board") and not merged.get("canada_board"):
@@ -407,6 +436,19 @@ def names_share_token(left: str | None, right: str | None) -> bool:
     return bool(one & two)
 
 
+def listing_retry_waiting(row: dict[str, Any] | None, *, now: datetime | None = None) -> bool:
+    """True when a cached transport failure is still inside its backoff."""
+    if not isinstance(row, dict) or not row.get("retry"):
+        return False
+    due = _parse_time(row.get("next_try_at"))
+    if due is None:
+        return False
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    return moment < due
+
+
 def resolve_home_listing(
     instrument: dict[str, Any],
     *,
@@ -415,11 +457,16 @@ def resolve_home_listing(
     http_post: HttpPost | None = None,
     use_network: bool = True,
     persist: bool = True,
+    index: IssuerIndex | None = None,
+    listings: dict[str, Any] | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any] | None:
     """Resolve a second listing. ``None`` when the quoted line is already home.
 
-    ``retry`` is set when a lookup failed open (network). That row is not
-    cached. A cached miss stays unresolved.
+    A transport failure is cached with ``retry``, ``retry_count`` and
+    ``next_try_at``. The caller skips that name until the time arrives and
+    tries the next candidate. After ``HOME_LOOKUP_MAX_ATTEMPTS`` the name is
+    a cached miss. A cached miss stays unresolved.
     """
     ticker = str(instrument.get("ticker") or "").strip()
     venue = t212_venue(ticker)
@@ -428,16 +475,21 @@ def resolve_home_listing(
     if not is_second_listing(venue, symbol, isin):
         return None
     root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
-    cached = _cached_row(root, ticker)
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    cached = _cached_row(root, ticker, listings)
     if cached is not None and "resolved" in cached and not cached.get("retry"):
         return cached
+    if listing_retry_waiting(cached, now=moment):
+        return dict(cached)
     quoted = quoted_yahoo_symbol(
         ticker,
         instrument.get("shortName"),
         canada_board=instrument.get("canada_board"),
     )
     name = str(instrument.get("name") or instrument.get("shortName") or "")
-    index = load_issuer_index(root)
+    issuer_index = index if index is not None else load_issuer_index(root)
     try:
         row = _resolve_uncached(
             ticker=ticker,
@@ -445,25 +497,27 @@ def resolve_home_listing(
             isin=isin,
             quoted=quoted,
             name=name,
-            index=index,
+            index=issuer_index,
             http_get=http_get,
             http_post=http_post,
             use_network=use_network,
         )
-    except _LookupFailed:
-        return {
-            "t212_ticker": ticker,
-            "second_listing": True,
-            "resolved": False,
-            "retry": True,
-            "isin": isin,
-            "quoted_yahoo": quoted,
-            "basis": None,
-            "home_yahoo": None,
-        }
-    row["at"] = datetime.now(UTC).isoformat()
-    if persist and not row.get("retry"):
-        _store_row(root, row)
+    except _LookupFailed as exc:
+        return _persist_retry(
+            root,
+            cached,
+            ticker=ticker,
+            isin=isin,
+            quoted=quoted,
+            error=str(exc),
+            retry_after=exc.retry_after,
+            now=moment,
+            persist=persist,
+            listings=listings,
+        )
+    row["at"] = moment.isoformat()
+    if persist:
+        _store_row(root, row, listings)
     return row
 
 
@@ -600,11 +654,16 @@ def filing_rows_from_index(path: Path, *, limit: int = 4) -> list[dict[str, Any]
     return slim
 
 
-def _cached_row(library_root: Path, ticker: str) -> dict[str, Any] | None:
+def _cached_row(
+    library_root: Path,
+    ticker: str,
+    listings: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
     token = ticker.strip().upper()
     if not token:
         return None
-    row = load_home_listings(library_root).get("rows", {}).get(token)
+    payload = listings if listings is not None else load_home_listings(library_root)
+    row = (payload.get("rows") or {}).get(token)
     if not isinstance(row, dict):
         return None
     if "second_listing" not in row and "resolved" not in row:
@@ -612,15 +671,19 @@ def _cached_row(library_root: Path, ticker: str) -> dict[str, Any] | None:
     return dict(row)
 
 
-def _store_row(library_root: Path, row: dict[str, Any]) -> None:
+def _store_row(
+    library_root: Path,
+    row: dict[str, Any],
+    listings: dict[str, Any] | None = None,
+) -> None:
     token = str(row.get("t212_ticker") or "").strip().upper()
     if not token:
         return
-    payload = load_home_listings(library_root)
+    payload = listings if listings is not None else load_home_listings(library_root)
     rows = dict(payload.get("rows") or {})
     current = rows.get(token)
     stored = dict(row)
-    stored.pop("retry", None)
+    stored.pop("attempted", None)
     if isinstance(current, dict):
         stored = _prefer_listing_row(current, stored)
     rows[token] = stored
@@ -629,6 +692,97 @@ def _store_row(library_root: Path, row: dict[str, Any]) -> None:
     path = home_listings_path(library_root)
     path.parent.mkdir(parents=True, exist_ok=True)
     write_json(path, payload, compact=False)
+
+
+def _finished_miss(row: dict[str, Any]) -> bool:
+    return bool(
+        row.get("second_listing")
+        and "resolved" in row
+        and not row.get("resolved")
+        and not row.get("retry")
+    )
+
+
+def _parse_time(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=UTC)
+    return parsed
+
+
+def _retry_after_seconds(exc: urllib.error.HTTPError) -> float | None:
+    headers = getattr(exc, "headers", None)
+    raw = headers.get("Retry-After") if headers is not None else None
+    if raw is None:
+        return None
+    try:
+        seconds = float(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+    if seconds < 0:
+        return None
+    return seconds
+
+
+def _persist_retry(
+    library_root: Path,
+    cached: dict[str, Any] | None,
+    *,
+    ticker: str,
+    isin: str | None,
+    quoted: str | None,
+    error: str,
+    retry_after: float | None,
+    now: datetime,
+    persist: bool,
+    listings: dict[str, Any] | None,
+) -> dict[str, Any]:
+    prior = int((cached or {}).get("retry_count") or 0)
+    attempt = prior + 1
+    note = error.strip()[:200]
+    row: dict[str, Any] = {
+        "t212_ticker": ticker,
+        "second_listing": True,
+        "resolved": False,
+        "isin": isin,
+        "quoted_yahoo": quoted,
+        "basis": None,
+        "home_yahoo": None,
+        "retry_count": attempt,
+        "last_error": note or "lookup failed",
+        "at": now.isoformat(),
+    }
+    if attempt >= HOME_LOOKUP_MAX_ATTEMPTS:
+        row["retry"] = False
+        logger.warning(
+            "home listing lookup gave up on %s after %s attempts: %s",
+            ticker,
+            attempt,
+            row["last_error"],
+        )
+    else:
+        delay = HOME_LOOKUP_BACKOFFS[min(attempt - 1, len(HOME_LOOKUP_BACKOFFS) - 1)]
+        if retry_after is not None:
+            delay = max(delay, timedelta(seconds=min(retry_after, 24 * 60 * 60)))
+        row["retry"] = True
+        row["next_try_at"] = (now + delay).isoformat()
+        row["attempted"] = True
+        logger.warning(
+            "home listing lookup failed for %s (attempt %s, next try %s): %s",
+            ticker,
+            attempt,
+            row["next_try_at"],
+            row["last_error"],
+        )
+    if persist:
+        _store_row(library_root, row, listings)
+    return row
 
 
 def _store_canada_board(library_root: Path, ticker: str, board: str) -> None:
@@ -1051,6 +1205,11 @@ def figi_listings_for_isin(isin: str, *, http_post: HttpPost | None = None) -> l
 
 
 def gleif_lei_for_isin(isin: str, *, http_get: HttpGet | None = None) -> dict[str, str] | None:
+    """One ISIN. ``filter[isin]`` accepts a comma list, but the record has no ISIN.
+
+    A multi-ISIN response cannot be joined back to the names that were asked,
+    and the relationship endpoints that would carry the ISIN return 404.
+    """
     getter = http_get or _default_get
     url = f"{GLEIF_LEI_RECORDS_URL}?filter[isin]={isin}&page[size]=1"
     payload = _get_json(getter, url)
@@ -1121,7 +1280,11 @@ def _get_json(getter: HttpGet, url: str) -> dict[str, Any]:
 
 
 class _LookupFailed(Exception):
-    """A transport failure. The listing stays unresolved and is not cached."""
+    """A transport failure. The listing is cached with a backoff."""
+
+    def __init__(self, message: str, *, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
 
 
 def _default_get(url: str) -> bytes:
@@ -1139,7 +1302,10 @@ def _default_get(url: str) -> bytes:
         if exc.code == 404:
             return b"{}"
         if exc.code >= 500 or exc.code == 429:
-            raise _LookupFailed(f"HTTP {exc.code}") from exc
+            raise _LookupFailed(
+                f"HTTP {exc.code}",
+                retry_after=_retry_after_seconds(exc),
+            ) from exc
         return b"{}"
     except urllib.error.URLError as exc:
         raise _LookupFailed(str(exc.reason)) from exc
@@ -1162,7 +1328,10 @@ def _default_post(url: str, body: list[dict[str, Any]] | dict[str, Any]) -> byte
             return response.read()
     except urllib.error.HTTPError as exc:
         if exc.code >= 500 or exc.code == 429:
-            raise _LookupFailed(f"HTTP {exc.code}") from exc
+            raise _LookupFailed(
+                f"HTTP {exc.code}",
+                retry_after=_retry_after_seconds(exc),
+            ) from exc
         return b"[{}]"
     except urllib.error.URLError as exc:
         raise _LookupFailed(str(exc.reason)) from exc
