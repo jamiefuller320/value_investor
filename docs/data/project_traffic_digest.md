@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-18T12:38:50.434214+00:00`
+Generated: `2026-12-18T17:37:19.432158+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,10 +33,11 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- _(none merged today)_
+- `human`/human PR #1602 `eng-20261217-01` — Data pillar: raise complete names - research overlay not bound (round 1)
+- `human`/human PR #1594 `eng-20261214-01` — Hunt fetchable IR source for parked aim leftover ASY.L
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 477
+- Occasion count: 482
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
