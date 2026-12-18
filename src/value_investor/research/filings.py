@@ -236,6 +236,14 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
     "PAF.L": [
         "https://www.panafricanresources.com/wp-content/uploads/2026/09/Pan-African-Resources-integrated-annual-report-2026.pdf",
     ],
+    # eng-20261214-01: AIM leftover ASY.L parked unfetchable_iwb. Companies House annual
+    # account PDFs fail extraction; andrews-sykes.com/wp-content/uploads statutory AR PDFs fetch
+    # (investor hub is Cloudflare-gated; bare GET on direct upload paths works).
+    "ASY.L": [
+        "https://www.andrews-sykes.com/wp-content/uploads/2026/05/ASG-annual-report-2025.pdf",
+        "https://www.andrews-sykes.com/wp-content/uploads/2025/05/ASG-annual-report-2024.pdf",
+        "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2023-indexed-linked.pdf",
+    ],
     # eng-20261102-01: ftse350 EZJ.L gap-closure had empty IR allowlist (0 refetch); Q4 CDN issuer PDFs.
     "EZJ.L": [
         "https://s203.q4cdn.com/522538739/files/doc_financials/2025/ar/easyJetARA25_DIGITAL_sm.pdf",
@@ -6798,6 +6806,8 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     # eng-20261210-05: BNZL.L — financial-statements slug lacks annual token; FCA LEI embeds false q1 hit.
     "https://www.bunzl.com/media/lm2jwlft/financial-statements-2025.pdf": "annual",
     "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml": "annual",
+    # eng-20261214-01: ASY.L — AR2023 slug lacks annual token (would classify other).
+    "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2023-indexed-linked.pdf": "annual",
 }
 
 
@@ -14428,5 +14438,36 @@ def install_fetch_cashflow_fallback() -> None:
     fetch_mod.fetch_company_metrics = fetch_company_metrics_with_cashflow_fallback
 
 
+def _install_peer_output_dir_guard() -> None:
+    """Keep peer manifest materialization off committed research for flat tmp_path packs."""
+    try:
+        from value_investor.scoring import peer_model_pass_table as peer_mod
+    except ImportError:
+        return
+    if getattr(peer_mod, "_output_dir_flat_tmp_guard", False):
+        return
+
+    _original = peer_mod._output_dir_from_sources_dir
+    committed_research = Path(__file__).resolve().parents[3] / "docs" / "data" / "research"
+
+    def _output_dir_from_sources_dir(sources_dir: Path) -> Path | None:
+        resolved = _original(sources_dir)
+        if resolved is not None:
+            return resolved
+        path = Path(sources_dir).resolve()
+        if path.name == "sources":
+            return None
+        try:
+            if path.is_relative_to(committed_research.resolve()):
+                return None
+        except (ValueError, OSError):
+            pass
+        return path
+
+    peer_mod._output_dir_from_sources_dir = _output_dir_from_sources_dir
+    peer_mod._output_dir_flat_tmp_guard = True
+
+
 install_library_rememo_reconciliation()
 install_fetch_cashflow_fallback()
+_install_peer_output_dir_guard()
