@@ -54,7 +54,7 @@ def _is_dispatch_command(argv: list[str]) -> bool:
         and argv[0] == "gh"
         and argv[1] == "workflow"
         and argv[2] == "run"
-        and (argv[3] == "engineering-agent.yml")
+        and argv[3] in {"engineering-agent.yml", "engineering-queue.yml"}
     )
 
 
@@ -228,13 +228,29 @@ def _cmd_dispatch_ready(args: argparse.Namespace) -> int:
         executed = _execute(list(prepared.get("commands") or []))
         failed_ids: list[str] = []
         ok_ids: list[str] = []
-        ready_ids = list(prepared.get("ready") or [])
-        for index, task_id in enumerate(ready_ids):
-            result = executed[index] if index < len(executed) else {"returncode": 1}
+        ready_ids = [str(task_id) for task_id in (prepared.get("ready") or [])]
+        family_ready = {str(task_id) for task_id in (prepared.get("family_ready") or [])}
+        agent_ids = [task_id for task_id in ready_ids if task_id not in family_ready]
+        agent_results = [
+            row for row in executed if list(row.get("argv") or [])[3:4] == ["engineering-agent.yml"]
+        ]
+        queue_results = [
+            row for row in executed if list(row.get("argv") or [])[3:4] == ["engineering-queue.yml"]
+        ]
+        for index, task_id in enumerate(agent_ids):
+            result = agent_results[index] if index < len(agent_results) else {"returncode": 1}
             if int(result.get("returncode") or 0) == 0:
-                ok_ids.append(str(task_id))
+                ok_ids.append(task_id)
             else:
-                failed_ids.append(str(task_id))
+                failed_ids.append(task_id)
+        if family_ready:
+            queue_ok = bool(queue_results) and all(
+                int(row.get("returncode") or 0) == 0 for row in queue_results
+            )
+            if queue_ok:
+                ok_ids.extend(task_id for task_id in ready_ids if task_id in family_ready)
+            else:
+                failed_ids.extend(task_id for task_id in ready_ids if task_id in family_ready)
         if ok_ids:
             confirm_dispatches(
                 ok_ids,
@@ -248,7 +264,7 @@ def _cmd_dispatch_ready(args: argparse.Namespace) -> int:
                 ok=False,
                 log_path=Path(args.log_path),
                 config_path=Path(args.config_path),
-                reason="engineering-agent dispatch command failed",
+                reason="engineering dispatch command failed",
             )
     payload = {**prepared, "executed": executed}
     _print_json(payload)

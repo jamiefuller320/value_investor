@@ -253,11 +253,9 @@ def test_daily_cap_is_not_a_one_dispatch_sweep_limit(tmp_path: Path) -> None:
     config.write_text(json.dumps({"max_dispatches_per_day": 12}), encoding="utf-8")
     results = handle_finding_families(
         [
-            _finding("Strategy book memo model shadow stale", "shadow marks are stale"),
-            _finding("Strategy book memo-free shadow stale", "shadow marks are stale"),
-            _finding(
-                "Annual EPS missing on latest fiscal year (holdings / buy tier)", "EPS missing"
-            ),
+            _finding("Filing bodies missing on buy tier", "filing body absent"),
+            _finding("Overlay bind missing on holdings", "overlay bind absent"),
+            _finding("FCF basis missing on buy tier", "fcf basis absent"),
         ],
         log_path=log_path,
         tasks_path=tasks_path,
@@ -270,6 +268,80 @@ def test_daily_cap_is_not_a_one_dispatch_sweep_limit(tmp_path: Path) -> None:
     assert not any(row["action"] == "cap_reached" for row in results)
     ids = [row["task_id"] for row in dispatched]
     assert len(set(ids)) == 3
+    log = json.loads(log_path.read_text(encoding="utf-8"))
+    family_rows = [
+        row for row in log["entries"] if row.get("kind") == "finding" and row.get("task_id")
+    ]
+    assert family_rows
+    assert all(row.get("agent_dispatched") is False for row in family_rows)
+
+
+def test_family_sweep_cap_stops_at_three(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(
+            {
+                "max_dispatches_per_day": 12,
+                "max_family_dispatches_per_sweep": 3,
+                "workflow_dispatch_reserve": 4,
+            }
+        ),
+        encoding="utf-8",
+    )
+    results = handle_finding_families(
+        [
+            _finding("Filing bodies missing on buy tier", "filing body absent"),
+            _finding("Overlay bind missing on holdings", "overlay bind absent"),
+            _finding("FCF basis missing on buy tier", "fcf basis absent"),
+            _finding("Library filing body missing", "filing body absent"),
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=config,
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 13, 32, tzinfo=UTC),
+    )
+    assert len([row for row in results if row["action"] == "dispatch"]) == 3
+    capped = [row for row in results if row["action"] == "cap_reached"]
+    assert len(capped) == 1
+    assert "per-sweep" in capped[0]["reason"]
+
+
+def test_observe_only_families_do_not_open_code_tasks(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    results = handle_finding_families(
+        [
+            _finding(
+                "Strategy book memo model shadow stale",
+                "Shadow store is older than the slot. No rememo and no model switch.",
+                category="research",
+            ),
+            _finding(
+                "Annual EPS missing on latest fiscal year (holdings / buy tier)",
+                "The scheduled XBRL pass retries daily; no rememo or ingest from this finding.",
+                category="research",
+            ),
+            _finding(
+                "Parked engineering tasks need manual review",
+                "1 parked task(s): eng-20261218-01",
+                category="engineering",
+            ),
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 13, 32, tzinfo=UTC),
+    )
+    assert results
+    assert all(row["action"] == "delegated" for row in results)
+    tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    assert tasks["tasks"] == []
 
 
 def test_lookback_finding_waits_when_evidence_predates_the_fix() -> None:

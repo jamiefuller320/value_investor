@@ -128,9 +128,15 @@ pack Python modules.
 - Per signature: 2 playbook actions a day, and a human after 2 failed fix
   attempts. Those bounds do not limit how many signatures can be opened.
 - Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
-  6 merges, across every signature. The activity log summary records both
-  caps and today's counts (`summary.caps`). A dispatch past 12 is logged as
-  `cap_reached` and is not sent. A merge past 6 is refused by auto-merge.
+  6 merges, across every signature. Finding families may open at most 3 tasks
+  in one sweep, and at most 8 family tasks a day, so 4 of the 12 stay reserved
+  for workflow-failure signatures. The activity log summary records both
+  caps and today's counts (`summary.caps`). A dispatch past those bounds is
+  logged as `cap_reached` and is not sent. A merge past 6 is refused by
+  auto-merge.
+- A persisted family task is handed to `engineering-queue.yml`, which
+  dispatches at most 2 clash-aware agents. Self-heal does not start one
+  engineering agent per family task.
 - The loop does not dispatch a fix of itself. A failure of
   `data-self-heal.yml` escalates immediately. Its paths are outside the
   auto-merge allowlist.
@@ -161,10 +167,13 @@ runs all predate the latest fix on that area waits for fresh evidence and does
 not dispatch a code task.
 
 Serve order follows P1: strategy-book and memo-ranking families, then gate
-coverage, then the rest. One chart refill per run. Engineering dispatches in
-one sweep may continue until the global daily dispatch cap. Gap closure uses the existing
+coverage, then the rest. One chart refill per run. A sweep opens at most 3
+family tasks, and family tasks stop at the daily family budget so workflow
+failures keep the reserved remainder of the 12. Gap closure uses the existing
 batching. The loop does not rememo or spray ingest, and it does not edit a
-gate module.
+gate module. An observe-only finding, a gap the scheduled XBRL or chart
+refresh already retries, or a human parked-task review does not open a code
+task.
 
 "Strategy book closes stale" and "Strategy book closes short of session" share
 one root cause: the close-refresh budget spent earlier markets before later

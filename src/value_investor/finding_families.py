@@ -22,6 +22,7 @@ from value_investor.data_self_heal import (
     allocate_task_id,
     dispatch_accepted_models,
     dispatches_today,
+    family_dispatches_today,
     load_config,
     load_log,
     paths_merge_class,
@@ -116,6 +117,28 @@ _INFO_NEEDLES = (
 # Stale closes and closes short of session share one root cause: the close
 # refresh budget. Ops-monitor dispatches one prices-only refresh for that.
 _DELEGATED_TITLES = ("closes stale", "closes short")
+# Existing batching, observe-only alerts, or a human review already owns these.
+# A composer task would rememo, ingest, or edit outside that path.
+_OWNED_ELSEWHERE_TITLES = (
+    "shadow stale",
+    "observe failed",
+    "annual eps missing",
+    "chart highs and lows",
+    "decision-input utilization",
+    "gate fields missing",
+    "parked engineering",
+    "workflow failure: email report",
+    "sec filed fcf diverges",
+    "sector headwind gate coverage gap",
+)
+_OWNED_ELSEWHERE_PHRASES = (
+    "no rememo",
+    "observe-only",
+    "no automated ingest",
+    "retries daily",
+    "next rebuild",
+    "do not rememo",
+)
 
 
 def _utcnow() -> datetime:
@@ -317,6 +340,19 @@ def serve_rank(family: dict[str, Any]) -> int:
     return 2
 
 
+def family_owned_elsewhere(family: dict[str, Any]) -> str:
+    """Why this family must not open a new engineering task, or empty."""
+    title = str(family.get("normalized_title") or family.get("title") or "").lower()
+    if "price chart" in title:
+        return ""
+    if any(token in title for token in _OWNED_ELSEWHERE_TITLES):
+        return "existing batching, observe-only alert, or human review already owns this family"
+    blob = " ".join(str(item) for item in (family.get("summaries") or [])).lower()
+    if any(phrase in blob for phrase in _OWNED_ELSEWHERE_PHRASES):
+        return "finding says not to rememo or ingest from this alert"
+    return ""
+
+
 def family_playbook(family: dict[str, Any]) -> str:
     title = str(family.get("normalized_title") or "")
     if any(token in title for token in _DELEGATED_TITLES):
@@ -513,6 +549,101 @@ def _chart_command(budget: int) -> list[str]:
     return ["ftse-strategy-book-prices", "--apply", "--budget", str(budget)]
 
 
+def _family_dispatch_blocked(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+    dispatch_cap: int,
+    family_daily_cap: int,
+    sweep_cap: int,
+    sweep_count: int,
+) -> bool:
+    if sweep_count >= sweep_cap:
+        return True
+    if family_dispatches_today(log, now=now) >= family_daily_cap:
+        return True
+    return dispatches_today(log, now=now) >= dispatch_cap
+
+
+def _family_cap_reason(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+    dispatch_cap: int,
+    family_daily_cap: int,
+    sweep_cap: int,
+    sweep_count: int,
+) -> str:
+    if sweep_count >= sweep_cap:
+        return "per-sweep finding-family dispatch cap"
+    if family_dispatches_today(log, now=now) >= family_daily_cap:
+        return "finding-family daily dispatch budget; remainder reserved for workflow failures"
+    if dispatches_today(log, now=now) >= dispatch_cap:
+        return "global daily dispatch cap"
+    return "finding-family dispatch cap"
+
+
+def cancel_blocked_family_tasks(
+    *,
+    tasks_path: Path,
+    log_path: Path,
+    now: datetime,
+) -> list[dict[str, str]]:
+    """Cancel open family tasks that existing batching or a review already owns."""
+    payload = load_engineering_tasks(tasks_path)
+    rows = list(payload.get("tasks") or [])
+    cancelled: list[dict[str, str]] = []
+    changed = False
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "open") != "open":
+            continue
+        if str(row.get("source") or "") != SOURCE:
+            continue
+        evidence = row.get("evidence") if isinstance(row.get("evidence"), dict) else {}
+        if str(evidence.get("kind") or "") != "finding":
+            continue
+        title = str(row.get("title") or "")
+        family_title = title.split(": ", 1)[-1]
+        family = {
+            "title": family_title,
+            "normalized_title": family_title.lower(),
+            "summaries": [],
+        }
+        reason = family_owned_elsewhere(family)
+        if not reason:
+            continue
+        row["status"] = "cancelled"
+        row["cancelled_reason"] = reason
+        row["cancelled_at"] = now.isoformat()
+        changed = True
+        cancelled.append(
+            {"task_id": str(row.get("id") or ""), "reason": reason, "title": family_title}
+        )
+    if changed:
+        payload["tasks"] = rows
+        payload["compiled_at"] = now.isoformat()
+        payload["generated_at"] = now.isoformat()
+        payload["task_count"] = len(rows)
+        write_json(tasks_path, payload, compact=False)
+        log = load_log(log_path)
+        cancelled_ids = {item["task_id"] for item in cancelled}
+        for entry in log.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            if str(entry.get("task_id") or "") not in cancelled_ids:
+                continue
+            if str(entry.get("status") or "") not in {"dispatched", "dispatch_failed"}:
+                continue
+            entry["status"] = "cancelled"
+            entry["reason"] = next(
+                item["reason"] for item in cancelled if item["task_id"] == entry.get("task_id")
+            )
+        save_log(log, log_path, now=now)
+    return cancelled
+
+
 def handle_finding_families(
     findings: list[dict[str, Any]],
     *,
@@ -533,10 +664,15 @@ def handle_finding_families(
     persistence = int(config.get("finding_persistence_days") or 3)
     budget = int(config.get("chart_refill_budget") or 8)
     dispatch_cap = int(config.get("max_dispatches_per_day") or 12)
+    sweep_cap = int(config.get("max_family_dispatches_per_sweep") or 3)
+    reserve = int(config.get("workflow_dispatch_reserve") or 4)
+    family_daily_cap = max(0, dispatch_cap - reserve)
     families = group_families(findings)
+    cancel_blocked_family_tasks(tasks_path=tasks_path, log_path=Path(log_path), now=now)
     log = load_log(log_path)
     results: list[dict[str, Any]] = []
     chart_used = False
+    family_dispatched_this_sweep = 0
     if findings:
         live = {
             str(family["signature"])
@@ -649,8 +785,19 @@ def handle_finding_families(
             action = "waiting"
             status = "waiting"
             reason = "evidence predates the latest fix on this area; waiting for a fresh finding"
+        elif family_owned_elsewhere(family):
+            action = "delegated"
+            status = "delegated"
+            reason = family_owned_elsewhere(family)
         elif root_reason:
-            if dispatches_today(log, now=now) >= dispatch_cap:
+            if _family_dispatch_blocked(
+                log,
+                now=now,
+                dispatch_cap=dispatch_cap,
+                family_daily_cap=family_daily_cap,
+                sweep_cap=sweep_cap,
+                sweep_count=family_dispatched_this_sweep,
+            ):
                 action = "cap_reached"
                 status = "capped"
                 reason = root_reason
@@ -672,6 +819,8 @@ def handle_finding_families(
                 action = "dispatch" if task_id else "deduped"
                 status = "root_cause" if task_id else "deduped"
                 reason = root_reason
+                if task_id:
+                    family_dispatched_this_sweep += 1
         else:
             playbook = family_playbook(family)
             if playbook == "chart_refill" and not chart_used:
@@ -691,10 +840,24 @@ def handle_finding_families(
                 action = "deduped"
                 status = "deduped"
                 reason = "chart refill already queued this run"
-            elif dispatches_today(log, now=now) >= dispatch_cap:
+            elif _family_dispatch_blocked(
+                log,
+                now=now,
+                dispatch_cap=dispatch_cap,
+                family_daily_cap=family_daily_cap,
+                sweep_cap=sweep_cap,
+                sweep_count=family_dispatched_this_sweep,
+            ):
                 action = "cap_reached"
                 status = "capped"
-                reason = "global daily dispatch cap"
+                reason = _family_cap_reason(
+                    log,
+                    now=now,
+                    dispatch_cap=dispatch_cap,
+                    family_daily_cap=family_daily_cap,
+                    sweep_cap=sweep_cap,
+                    sweep_count=family_dispatched_this_sweep,
+                )
             else:
                 model = COMPOSER_MODEL
                 task_id = (
@@ -711,6 +874,8 @@ def handle_finding_families(
                 action = "dispatch" if task_id else "deduped"
                 status = "dispatched" if task_id else "deduped"
                 reason = "no safe playbook; composer-2.5 data task"
+                if task_id:
+                    family_dispatched_this_sweep += 1
         entry = {
             "id": f"ff-{signature}-{now.strftime('%H%M%S')}",
             "kind": "finding",
@@ -729,6 +894,7 @@ def handle_finding_families(
             "at": _iso(now),
             "family_opened_at": opened_at or _iso(now),
             "workflow_file": "",
+            "agent_dispatched": False if action == "dispatch" else None,
         }
         log.setdefault("entries", []).append(entry)
         results.append(
