@@ -33,6 +33,7 @@ def _env(tmp_path: Path) -> dict[str, str]:
         "PUSHES": str(pushes),
         "PUSH_LIBRARY_SCRIPT": str(tmp_path / "bin" / "push.sh"),
         "JOB_START_EPOCH": str(int(time.time())),
+        "INGEST_EARLY_STOP_IDLE_STREAK": "100",
     }
 
 
@@ -85,7 +86,7 @@ printf '{"action":"%s","t212_ticker":"%s"}\\n' "$action" "$ticker" > "$json"
     assert calls.count("catalogue-explore") == 3
     assert "catalogue-handoff" not in calls
     pushes = (tmp_path / "pushes").read_text(encoding="utf-8").strip().splitlines()
-    assert pushes == ["chore: catalogue explorer one name [skip ci]"]
+    assert pushes == ["chore: catalogue explorer one name (2 names) [skip ci]"]
 
 
 def test_empty_handoff_queue_exits_without_a_commit(tmp_path: Path):

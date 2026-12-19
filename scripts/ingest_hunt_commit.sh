@@ -55,7 +55,24 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 push_artifacts() {
   local push_script="${PUSH_LIBRARY_SCRIPT:-$ROOT/scripts/push_library_ingest_artifacts.sh}"
-  bash "$push_script" "$COMMIT_MESSAGE"
+  local msg="$COMMIT_MESSAGE"
+  if [ "$PENDING" -gt 1 ]; then
+    msg="$(PYTHONPATH="${ROOT}/src${PYTHONPATH:+:$PYTHONPATH}" \
+      COMMIT_BATCH_COUNT="$PENDING" COMMIT_BATCH_BASE="$COMMIT_MESSAGE" \
+      python3 - <<'PY'
+import os
+from value_investor.ingest_commit_batch import format_batch_commit_message
+
+print(
+    format_batch_commit_message(
+        os.environ.get("COMMIT_BATCH_BASE") or "",
+        int(os.environ.get("COMMIT_BATCH_COUNT") or "0"),
+    )
+)
+PY
+)"
+  fi
+  bash "$push_script" "$msg"
 }
 
 # One commit per name lost the push race (17 Dec 2026: ~319 main commits in
@@ -105,6 +122,52 @@ print(payload.get("t212_ticker") or payload.get("reason") or "")
 PY
 }
 
+catalogue_early_stop_state="/tmp/catalogue_early_stop_state.json"
+
+update_catalogue_early_stop() {
+  local mode="$1"
+  PYTHONPATH="${ROOT}/src${PYTHONPATH:+:$PYTHONPATH}" \
+    JSON_PATH="$json_path" MODE="$mode" STATE_PATH="$catalogue_early_stop_state" \
+    python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+
+from value_investor.ingest_lane_early_stop import (
+    hunt_run_early_stop,
+    record_catalogue_slice,
+    write_lane_run_summary,
+)
+
+state_path = Path(os.environ["STATE_PATH"])
+payload = json.loads(Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+state: dict = {}
+if state_path.exists():
+    try:
+        raw = json.loads(state_path.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            state = raw
+    except json.JSONDecodeError:
+        state = {}
+mode = os.environ.get("MODE") or "screen"
+record_catalogue_slice(state, payload, mode=mode)
+state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+early = hunt_run_early_stop(state)
+if isinstance(early, dict) and early.get("reason"):
+    write_lane_run_summary(
+        lane=str(early.get("lane") or f"catalogue_{mode}"),
+        early_stop=early,
+        names_processed=int(state.get("run_names_processed") or 0),
+    )
+    if early.get("reason") == "idle_streak" and str(payload.get("action") or "") == "ran":
+        print("stop_after_slice")
+    else:
+        print("continue")
+else:
+    print("continue")
+PY
+}
+
 run_catalogue_loop() {
   local start now deadline window previous json_path action ticker rc
   if [ "$CATALOGUE_MODE" != "screen" ] && [ "$CATALOGUE_MODE" != "handoff" ]; then
@@ -134,6 +197,7 @@ run_catalogue_loop() {
   previous=""
   PENDING=0
   LAST_PUSH_EPOCH=0
+  rm -f "$catalogue_early_stop_state"
   echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} commits every ${BATCH_NAMES} names or ${BATCH_SECONDS}s"
   if [ "$CATALOGUE_MODE" = "screen" ]; then
     json_path="/tmp/catalogue_explore.json"
@@ -169,6 +233,7 @@ run_catalogue_loop() {
     ticker="${lines[1]:-}"
     if [ "$action" != "ran" ]; then
       echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} ${action} ${ticker}"
+      update_catalogue_early_stop "$CATALOGUE_MODE" >/dev/null || true
       flush_pending
       break
     fi
@@ -180,6 +245,12 @@ run_catalogue_loop() {
     previous="$ticker"
     echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} ${ticker}"
     note_finished
+    stop_signal="$(update_catalogue_early_stop "$CATALOGUE_MODE")"
+    if [ "$stop_signal" = "stop_after_slice" ] || [ "$stop_signal" = "stop_now" ]; then
+      echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} early stop (${stop_signal})"
+      flush_pending
+      break
+    fi
   done
   flush_pending
 }
@@ -215,6 +286,7 @@ if loop_path and batch is not None:
     Path(loop_path).write_text(json.dumps(batch, indent=2) + "\n", encoding="utf-8")
 print(payload.get("action") or "idle")
 print("true" if payload.get("explore") else "false")
+print("true" if payload.get("stop_after_slice") else "false")
 PY
 }
 
@@ -246,10 +318,15 @@ while true; do
   mapfile -t lines < <(write_slice_outputs)
   action="${lines[0]:-idle}"
   explore="${lines[1]:-false}"
+  stop_after="${lines[2]:-false}"
   if [ "$action" != "ran" ]; then
     break
   fi
   note_finished
+  if [ "$stop_after" = "true" ]; then
+    echo "ingest_hunt_commit: early stop after idle streak — ending ${LANE} hunt"
+    break
+  fi
   if [ "$(date +%s)" -ge "$deadline" ]; then
     flush_pending
     break

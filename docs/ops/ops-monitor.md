@@ -215,6 +215,9 @@ lane change and readiness gate (see N152 / P1 pin rules).
   2026-11-29:** the store keeps its history and the only finding is
   **Cue-consumer MFT lab frozen** (`info`). See
   [observe-instrument-freezes.md](observe-instrument-freezes.md).
+- **Ingest lane early stop** — `check_ingest_lane_early_stop` (info, observe-only)
+  when `docs/data/library/ingest_lane_last_run.json` records a lane that ended on
+  an empty backlog or an idle streak. Not a stall warning.
 - **Ingest occupancy mismatch** — `check_ingest_occupancy_mismatch` writes
   `docs/data/ingest_occupancy.json` every ops-monitor run and warns only when
   the euro badge says `sprint` and `head_needs_fat_slot` is false

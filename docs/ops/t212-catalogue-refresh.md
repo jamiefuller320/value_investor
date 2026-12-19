@@ -100,6 +100,29 @@ add a cron:
 - `.github/workflows/library-ingest-sprint.yml` — `scripts/ingest_hunt_commit.sh --catalogue screen`
 - `.github/workflows/library-ingest-sprint-2.yml` — `--catalogue handoff`
 
+Artifact commits batch by **10 names** or **600 seconds** (env:
+`ARTIFACT_COMMIT_BATCH_NAMES`, `ARTIFACT_COMMIT_BATCH_SECONDS`), plus before the
+job commit-reserve and at the end.
+
+**Early stop (2026-12-19 calibration)**
+
+| Lane | Stop when | Idle-streak backstop K |
+|------|-----------|------------------------|
+| **Catalogue screen** | Empty backlog only (`catalogue_covered`, `no_catalogue`, …). A miss is still useful work — **no** streak stop. | n/a |
+| **Catalogue handoff** | Empty backlog; or **K** consecutive handoffs with explicit `improved==0` | K=10 (N=24, p=0.693; N·p·(1−p)^K≈1.2×10⁻⁴ < 5%) |
+| **Sprint / sprint_2 / maintenance hunt** | Empty backlog, or a streak of K names with explicit zero improvement (`improved == 0` or `move_on==nothing_improves`, which is set per name) | See below |
+
+Per-lane streak defaults (`INGEST_EARLY_STOP_IDLE_STREAK_<LANE>`, else code defaults):
+
+- **maintenance** — N≈199 (`maintenance_capacity.json` `target_count_total` mean), p≈0.198 (`euro_ingest_health_log.json` improved/targets) → **K=31** (N·p·(1−p)^31≈0.042).
+- **sprint** — N=24 (workflow `max_targets`), p≈0.761 (`markets/sp500/ingest_health_log.json`) → **K=10** (≈1.1×10⁻⁵).
+- **sprint_2** — N=24, p≈0.892 (`markets/nasdaq100/ingest_health_log.json` proxy) → **K=10** (≈4.8×10⁻⁹).
+- Unmeasured lane → **K=25**.
+
+False-stop budget: N·p·(1−p)^K < 5% per run (union bound). Missing `improved` on a slice/handoff does **not** advance the streak.
+
+Stop reasons land in `docs/data/library/ingest_lane_last_run.json` (ops-monitor info).
+
 Venue order is US, Xetra (`d`), LSE (`l`), then CA (`.TO`, or `.V` when
 OpenFIGI shows only TSX Venture), PA (`.PA`), MC (`.MC`), SW (`.SW`), BE and
 BB (both Euronext Brussels, `.BR`; BB is the Trading 212 exchange code for
