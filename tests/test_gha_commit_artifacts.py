@@ -228,16 +228,21 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_ranking_lab.json" in email
     forward = Path(".github/workflows/strategy-book-forward.yml").read_text(encoding="utf-8")
     assert 'cron: "30 21 * * 1-5"' in forward
-    # 180 leaves time to commit after observe memo requests. A 120-minute
-    # stop cancelled the 2026-12-19 catch-up walk during the artifact commit.
+    # 135 leaves room after the 105-minute ranking-shadow cap for the later
+    # observe steps and the artifact commit. The weekly observe safety ceiling
+    # is $640 (1600 memos).
+    assert "timeout-minutes: 135" in forward
     forward_job = forward.split("\n  forward:\n", 1)[1]
-    assert "timeout-minutes: 180" in forward_job
+    # Catalogue-explorer writes main about once a minute. Five retries lost
+    # the 2026-12-18 evening walk after the book had already been written.
     assert 'GHA_COMMIT_ATTEMPTS: "30"' in forward_job
     assert "docs/data/strategy_book_observe.json" in forward
     assert "docs/data/strategy_book_fx_rates.json" in forward
     assert "docs/data/strategy_book_proof_board.json" in forward
     assert "docs/data/strategy_book_fair_value.json" in forward
+    assert "docs/data/strategy_book_post_exit_counterfactual.json" in forward
     assert "ftse-strategy-book-fair-value" in forward
+    assert "ftse-strategy-book-post-exit-counterfactual" in forward
     assert "ftse-strategy-book-fx-rates" in forward
     assert "ftse-strategy-book-proof" in forward
     proof_at = forward.index("ftse-strategy-book-proof")
@@ -249,6 +254,7 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_fx_rates.json" in exclude
     assert "docs/data/strategy_book_proof_board.json" in exclude
     assert "docs/data/strategy_book_fair_value.json" in exclude
+    assert "docs/data/strategy_book_post_exit_counterfactual.json" in exclude
     assert "docs/data/strategy_book_us_rehearsal.json" in exclude
     assert "docs/data/strategy_book_uk_replay.json" in exclude
     assert "docs/data/strategy_book_uk_replay_share_coverage.json" in exclude

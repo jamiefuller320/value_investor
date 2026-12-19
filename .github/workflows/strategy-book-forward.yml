@@ -129,7 +129,9 @@ jobs:
   forward:
     if: ${{ (github.event_name != 'workflow_dispatch' || github.event.inputs.memo_budget_catchup != 'true') && (github.event_name != 'workflow_dispatch' || github.event.inputs.prices_only != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # Ranking shadow often needs about 100 minutes. Leave room after a
+    # 105-minute shadow cap for the later observe steps and the artifact commit.
+    timeout-minutes: 135
     steps:
       - uses: actions/checkout@v5
 
@@ -145,16 +147,47 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Refresh closes and walk the forward book
+      - name: Refresh strategy-book closes
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
           set -euo pipefail
           if [ "${DRY_RUN}" = "true" ]; then
             ftse-strategy-book-prices --repo-root .
-            ftse-strategy-book-forward --repo-root .
           else
             ftse-strategy-book-prices --repo-root . --apply
+          fi
+
+      # The artifact helper resets to origin/main and restores only owned paths.
+      # Commit charts before the walk and the memo shadows so a long or hung
+      # ranking shadow cannot drop the close refresh. A later full commit still
+      # publishes the walk. Dry runs leave the tree uncommitted.
+      - name: Commit strategy-book close charts
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          COMMIT_MESSAGE: "chore: strategy book closes [skip ci]"
+          GHA_COMMIT_LABEL: "Strategy book closes"
+          GHA_COMMIT_OWNED: |
+            docs/data/charts
+            docs/data/catalogue_charts
+            docs/data/strategy_book_closes.json
+            docs/data/sector_gate_chart_refill.json
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run: close charts stay uncommitted"
+            exit 0
+          fi
+          bash scripts/gha_commit_artifacts.sh
+
+      - name: Walk the forward book
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-forward --repo-root .
+          else
             ftse-strategy-book-forward --repo-root . --apply
           fi
 
@@ -171,6 +204,21 @@ jobs:
             ftse-strategy-book-reviews --data-dir docs/data --no-persist
           else
             ftse-strategy-book-reviews --data-dir docs/data
+          fi
+
+      # Observe-only post-exit path for early primary closes. Does not change
+      # the sealed exit, post-sale notes, or reopen a position.
+      # See docs/ops/strategy-book-post-exit-counterfactual.md.
+      - name: Refresh strategy book post-exit counterfactual
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-post-exit-counterfactual --repo-root . --no-write
+          else
+            ftse-strategy-book-post-exit-counterfactual --repo-root .
           fi
 
       # Report-only. A shadow failure must not stop the forward commit.
@@ -197,6 +245,10 @@ jobs:
       # See docs/ops/strategy-book-observe.md.
       - name: Memo-led ranking shadow
         continue-on-error: true
+        # Recent apply runs spent 95-113 minutes requesting observe memos.
+        # Cap the step so a hang cannot consume the job. Charts are already
+        # on main before this step.
+        timeout-minutes: 105
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
@@ -352,6 +404,7 @@ jobs:
           export GHA_COMMIT_OWNED="docs/data/strategy_book_observe.json
           docs/data/strategy_book_review_queue.json
           docs/data/strategy_book_post_sale_notes.json
+          docs/data/strategy_book_post_exit_counterfactual.json
           docs/data/strategy_book_replay.json
           docs/data/strategy_book_replay_episodes.json.gz
           docs/data/strategy_book_gate_log.jsonl

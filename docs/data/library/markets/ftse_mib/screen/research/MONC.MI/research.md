@@ -1,6 +1,6 @@
 # Moncler S.p.A. (MONC.MI) — Research memo
 
-_Version 26 · Updated 2026-12-18T02:37:54.391807+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-19T02:38:46.624142+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.58
-Rationale: Research weakens the strong-buy case: analyst fair-value trims and split regional-risk views add noise, while flat Q3, cyclical pressure and unverified screen FCF (~€740m) are unchanged.
+Rationale: Research still weakens the strong-buy case: only third-party technical and retrospective valuation noise since 18 Dec; flat Q3, cyclical pressure and unverified screen FCF (~€740m) are unchanged.
 RiskTags: cyclical, competitive, key_person, leverage
 
 ## Weekly updates
@@ -130,3 +130,8 @@ No material change.
 Since 17 Dec, news adds a modest fair-value trim (€57.01 to €54.51) with a wide €39–€65 Street range and split regional-risk vs brand narratives, plus Traders Union oversold technical commentary.  
 Filings and IR metrics re-pulled 18 Dec add no new disclosure; empty quarterly cash flow leaves screen FCF (~€740m) unverified.  
 Flat Q3 revenue and Morgan Stanley underweight remain the fundamental drivers; no material change to the research view.
+
+### 2026-12-19T02:38:46.624142+00:00
+Since 18 Dec, news adds only third-party items: Traders Union range-trading commentary and an Investing.com piece on the ~38% drawdown versus a 2024 InvestingPro overvaluation signal.
+Filings re-pulled 19 Dec add no new disclosure; empty quarterly cash flow leaves screen FCF (~€740m) unverified.
+Flat Q3 revenue and Morgan Stanley underweight remain the drivers; no material change.

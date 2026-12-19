@@ -50,8 +50,10 @@ Both slots are the same job. Each fetches only charts behind a market's
 latest completed session and drops bars dated after it, so a second, late,
 or weekend run is a safe catch-up and does not write a partial intraday bar.
 
-The job refreshes due charts, then runs the forward walk so the walk sees the
-new closes. Decline and sector stores are already refreshed by the 07:45 UTC
+The job refreshes due charts, commits those chart paths, then runs the forward
+walk so the walk sees the new closes. The chart commit is before the memo-led
+ranking shadow, which is capped at 105 minutes, so a long or hung shadow cannot
+drop the close refresh. Decline and sector stores are already refreshed by the 07:45 UTC
 ops-monitor. The walk reads their dated copies under `docs/data/gate_history/`,
 one gate observation per version date, not the live files, so a refresh dated
 today never decides an earlier close. `check_strategy_book_observe` only reads the status those runs
@@ -115,7 +117,8 @@ stale rule below.
 After the fetch, a market is **Strategy book closes stale** when more than a
 tenth of its buy tier (`STALE_CLOSE_MAX_SHARE`) is still more than one session
 behind. One session behind does not warn. The denominator is the buy tier.
-Open episodes and basket members are refreshed and are not in that share.
+Open episodes, early-close primary names still short of session 63, and
+basket members are refreshed and are not in that share.
 
 ## Forward job
 
@@ -384,7 +387,8 @@ from this shadow.
 ### Schedule and files
 
 Weekdays, in `.github/workflows/strategy-book-forward.yml`, after the
-memo-free shadow (17:45 and 21:30 UTC). The step is `continue-on-error`.
+memo-free shadow (17:45 and 21:30 UTC). The step is `continue-on-error` and
+stops after 105 minutes. Charts are committed before this step.
 
 ```bash
 ftse-strategy-book-memo-ranking-shadow --repo-root .           # counts only
@@ -423,6 +427,12 @@ check reads this store and the gate log and writes
 closed primary episode in `docs/data/strategy_book_post_sale_notes.json`.
 See [strategy-book-reviews.md](strategy-book-reviews.md). The walker does not
 write that queue or those notes, and a review never changes the book.
+
+Early primary closes also have an observe-only post-exit counterfactual in
+`docs/data/strategy_book_post_exit_counterfactual.json`: the name's return
+and matched excess from the exit through session 63 from the fill. The path
+freezes at maturity. The position is not reopened. See
+[strategy-book-post-exit-counterfactual.md](strategy-book-post-exit-counterfactual.md).
 
 ## Findings
 
@@ -464,6 +474,7 @@ without firing the same title twice for one missed run.
 - `docs/data/strategy_book_demo_slippage.json` (observe-only copy of that ledger's slippage summary for the dashboard strip; same writers; does not feed the book)
 - `docs/data/strategy_book_proof_board.json` (step 3.2 proof bars; see [strategy-book-proof.md](strategy-book-proof.md))
 - `docs/data/strategy_book_fair_value.json` (step 4.1 fair-value range; see [strategy-book-fair-value.md](strategy-book-fair-value.md))
+- `docs/data/strategy_book_post_exit_counterfactual.json` (early-close path through session 63; see [strategy-book-post-exit-counterfactual.md](strategy-book-post-exit-counterfactual.md))
 - `docs/data/strategy_book_memo_free_shadow.json` (memo-free shadow; see [strategy-book-memo-free-shadow.md](strategy-book-memo-free-shadow.md))
 - `docs/data/strategy_book_memo_ranking_shadow.json` (memo-led ranking shadow; see [Memo-led ranking shadow](#memo-led-ranking-shadow-l694))
 

@@ -231,6 +231,24 @@ def test_forward_workflow_has_a_europe_slot_and_external_primary() -> None:
     assert '".github/workflows/strategy-book-forward.yml"' in importer
 
 
+def test_forward_job_commits_closes_before_the_ranking_shadow() -> None:
+    workflow = Path(".github/workflows/strategy-book-forward.yml").read_text(encoding="utf-8")
+    forward = workflow[workflow.index("\n  forward:") :]
+    prices_at = forward.index("ftse-strategy-book-prices --repo-root . --apply")
+    chart_commit_at = forward.index("Commit strategy-book close charts")
+    walk_at = forward.index("ftse-strategy-book-forward --repo-root . --apply")
+    shadow_at = forward.index("Memo-led ranking shadow")
+    final_commit_at = forward.index("Commit strategy-book forward artifacts")
+    assert prices_at < chart_commit_at < walk_at < shadow_at < final_commit_at
+    shadow = forward[shadow_at : forward.index("Outcome-scored memo model shadow")]
+    assert "timeout-minutes: 105" in shadow
+    assert "timeout-minutes: 135" in forward
+    assert "continue-on-error: true" in shadow
+    owned = forward[chart_commit_at:walk_at]
+    assert "docs/data/charts" in owned
+    assert "docs/data/strategy_book_closes.json" in owned
+
+
 def test_forward_loader_ignores_a_partial_bar_after_the_completed_session(
     tmp_path: Path,
 ) -> None:
