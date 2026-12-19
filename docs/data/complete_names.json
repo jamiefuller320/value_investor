@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T07:50:36.283338+00:00",
-  "as_of": "2026-12-18",
+  "generated_at": "2026-12-19T02:39:00.989155+00:00",
+  "as_of": "2026-12-19",
   "observe_only": true,
   "influences_live": false,
   "guiding_objective": "Produce complete, usable names for the strategy. Supporting goals: speed (complete names per day) and quality (accuracy, and differentiation between similar names).",
@@ -9,19 +9,23 @@
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "today": {
     "scope": 456,
-    "complete": 350,
-    "complete_share": 0.7675,
-    "complete_7d_ago": 345,
-    "prior_date": "2026-12-17",
+    "complete": 355,
+    "complete_share": 0.7785,
+    "complete_7d_ago": 346,
+    "prior_date": "2026-12-18",
     "newly_complete": [
-      "aim:CRW.L"
+      "aex:SHELL.AS",
+      "bel20:APAM.AS",
+      "dax:BAS.DE",
+      "dax:BNR.DE",
+      "dax:DTG.DE"
     ],
     "dropped": [],
     "left_scope_while_complete": [],
     "by_market": {
       "aex": {
         "scope": 10,
-        "complete": 9
+        "complete": 10
       },
       "aim": {
         "scope": 18,
@@ -37,7 +41,7 @@
       },
       "bel20": {
         "scope": 2,
-        "complete": 1
+        "complete": 2
       },
       "cac40": {
         "scope": 14,
@@ -45,7 +49,7 @@
       },
       "dax": {
         "scope": 8,
-        "complete": 3
+        "complete": 6
       },
       "euro_stoxx50": {
         "scope": 10,
@@ -116,7 +120,7 @@
       "price_chart": 44,
       "filing_bodies": 4,
       "fcf_basis": 4,
-      "research_overlay": 54
+      "research_overlay": 5
     },
     "gap_examples": {
       "bind_inventory_row": [
@@ -186,126 +190,116 @@
         "nasdaq100:CEG"
       ],
       "research_overlay": [
-        "aex:SHELL.AS",
-        "asx200:ALK.AX",
-        "asx200:IMD.AX",
-        "asx200:SMR.AX",
         "atx:ANDR.VI",
-        "atx:EVN.VI",
         "atx:VOE.VI",
-        "bel20:APAM.AS",
         "cac40:TTE.PA",
-        "dax:BAS.DE",
-        "dax:BNR.DE",
         "dax:DTE.DE",
-        "dax:DTG.DE",
-        "euro_stoxx50:BAS.DE",
-        "ftse_mib:FCT.MI"
+        "euro_stoxx50:BAS.DE"
       ]
     },
     "complete_with_fresh_memo": 199
   },
   "speed": {
     "days_measured_7d": 7,
-    "newly_complete_7d": 20,
+    "newly_complete_7d": 24,
     "dropped_7d": 3,
-    "net_7d": 17,
-    "newly_complete_per_day_7d": 2.86,
-    "median_days_to_complete_28d": 0.0,
-    "completions_with_known_entry_28d": 30
+    "net_7d": 21,
+    "newly_complete_per_day_7d": 3.43,
+    "median_days_to_complete_28d": 0,
+    "completions_with_known_entry_28d": 31
   },
   "ingest_schedule": {
     "available": true,
     "window_days": 7,
     "late_start_minutes": 60,
-    "runs_7d": 280,
-    "runner_hours_7d": 375.2,
-    "lost_7d": 58,
-    "late_scheduled_starts_7d": 103,
-    "issues_7d": 161,
+    "runs_7d": 304,
+    "runner_hours_7d": 416.9,
+    "lost_7d": 76,
+    "late_scheduled_starts_7d": 112,
+    "issues_7d": 188,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 71,
-        "runner_hours": 61.3,
-        "lost": 22,
-        "late_scheduled_starts": 11,
-        "scheduled_runs": 12,
-        "median_schedule_delay_minutes": 620,
+        "runs": 84,
+        "runner_hours": 70.0,
+        "lost": 26,
+        "late_scheduled_starts": 12,
+        "scheduled_runs": 13,
+        "median_schedule_delay_minutes": 562,
         "fetch_error": null
       },
       "euro-ingest-loop.yml": {
-        "runs": 30,
-        "runner_hours": 2.4,
+        "runs": 32,
+        "runner_hours": 2.5,
         "lost": 0,
-        "late_scheduled_starts": 21,
-        "scheduled_runs": 27,
-        "median_schedule_delay_minutes": 407,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 29,
+        "median_schedule_delay_minutes": 260,
         "fetch_error": null
       },
       "library-ingest-sprint.yml": {
-        "runs": 53,
-        "runner_hours": 100.2,
-        "lost": 7,
-        "late_scheduled_starts": 20,
-        "scheduled_runs": 27,
-        "median_schedule_delay_minutes": 390,
+        "runs": 55,
+        "runner_hours": 113.3,
+        "lost": 10,
+        "late_scheduled_starts": 22,
+        "scheduled_runs": 29,
+        "median_schedule_delay_minutes": 244,
         "fetch_error": null
       },
       "library-ingest-sprint-2.yml": {
-        "runs": 53,
-        "runner_hours": 89.2,
-        "lost": 11,
-        "late_scheduled_starts": 22,
-        "scheduled_runs": 27,
-        "median_schedule_delay_minutes": 405,
+        "runs": 55,
+        "runner_hours": 99.0,
+        "lost": 16,
+        "late_scheduled_starts": 24,
+        "scheduled_runs": 29,
+        "median_schedule_delay_minutes": 296,
         "fetch_error": null
       },
       "library-ingest-maintenance.yml": {
-        "runs": 53,
-        "runner_hours": 116.4,
-        "lost": 11,
-        "late_scheduled_starts": 21,
-        "scheduled_runs": 27,
-        "median_schedule_delay_minutes": 401,
+        "runs": 55,
+        "runner_hours": 126.3,
+        "lost": 14,
+        "late_scheduled_starts": 23,
+        "scheduled_runs": 29,
+        "median_schedule_delay_minutes": 254,
         "fetch_error": null
       },
       "universe-filing-archive-pack.yml": {
-        "runs": 20,
-        "runner_hours": 5.7,
-        "lost": 7,
+        "runs": 23,
+        "runner_hours": 5.8,
+        "lost": 10,
         "late_scheduled_starts": 8,
         "scheduled_runs": 8,
-        "median_schedule_delay_minutes": 710,
+        "median_schedule_delay_minutes": 698,
         "fetch_error": null
       }
     },
     "examples": [
-      "ingest-loop.yml: 22 lost, 11 late of 71 runs",
-      "euro-ingest-loop.yml: 0 lost, 21 late of 30 runs",
-      "library-ingest-sprint.yml: 7 lost, 20 late of 53 runs",
-      "library-ingest-sprint-2.yml: 11 lost, 22 late of 53 runs",
-      "library-ingest-maintenance.yml: 11 lost, 21 late of 53 runs",
-      "universe-filing-archive-pack.yml: 7 lost, 8 late of 20 runs"
+      "ingest-loop.yml: 26 lost, 12 late of 84 runs",
+      "euro-ingest-loop.yml: 0 lost, 23 late of 32 runs",
+      "library-ingest-sprint.yml: 10 lost, 22 late of 55 runs",
+      "library-ingest-sprint-2.yml: 16 lost, 24 late of 55 runs",
+      "library-ingest-maintenance.yml: 14 lost, 23 late of 55 runs",
+      "universe-filing-archive-pack.yml: 10 lost, 8 late of 23 runs"
     ],
-    "newly_complete_7d": 20,
-    "runner_hours_per_newly_complete_7d": 18.8
+    "newly_complete_7d": 24,
+    "runner_hours_per_newly_complete_7d": 17.4
   },
   "cold_store": {
     "available": true,
     "runbook": "docs/ops/universe-filing-archive-pack.md",
     "last_run": {
-      "at": "2026-12-18T01:22:25.011133+00:00",
+      "at": "2026-12-19T01:36:09.441638+00:00",
       "outcome": "apply_complete",
-      "objects_written": 10,
+      "objects_written": 9,
       "stage": 4,
       "max_units": 32
     },
-    "apply_runs_28d": 6,
-    "pairs_written_28d": 96,
-    "pairs_compared_28d": 62,
+    "apply_runs_28d": 7,
+    "pairs_written_28d": 101,
+    "pairs_compared_28d": 67,
     "pairs_rewritten_28d": 7,
-    "rewrite_share_28d": 0.1129,
-    "distinct_pairs_seen": 89,
+    "rewrite_share_28d": 0.1045,
+    "distinct_pairs_seen": 94,
     "retained": true,
     "entry_miss_rate": 0.2683,
     "entry_miss_count": 143,
@@ -313,10 +307,10 @@
     "persistence": {
       "recorded": true,
       "backend": "s3",
-      "updated_at": "2026-12-18T01:28:35.958089+00:00",
+      "updated_at": "2026-12-19T01:45:54.602599+00:00",
       "configured": true,
-      "restored_indexes": 215,
-      "uploaded_files": 30,
+      "restored_indexes": 235,
+      "uploaded_files": 27,
       "ok": true,
       "error": null
     },
@@ -393,10 +387,10 @@
   },
   "memo_delivery": {
     "window_days": 28,
-    "primary_fills": 69,
+    "primary_fills": 55,
     "memo_not_ready": 7,
     "memo_blocked": 0,
-    "not_ready_share": 0.0921,
+    "not_ready_share": 0.1129,
     "examples": [
       "ftse_mib:MONC.MI",
       "nasdaq100:INTU",
@@ -408,20 +402,20 @@
     ]
   },
   "catalogue": {
-    "scope": 2471,
+    "scope": 2618,
     "complete": 0,
     "complete_share": 0.0,
     "newly_complete": 0,
     "newly_complete_names": [],
     "gap_counts": {
       "bind_inventory_row": 0,
-      "screen_row": 2028,
-      "decline_verdict": 127,
-      "sector_verdict": 2338,
-      "price_chart": 2471,
-      "filing_bodies": 742,
-      "fcf_basis": 17,
-      "research_overlay": 2471
+      "screen_row": 2025,
+      "decline_verdict": 270,
+      "sector_verdict": 2451,
+      "price_chart": 2618,
+      "filing_bodies": 889,
+      "fcf_basis": 176,
+      "research_overlay": 2618
     },
     "separate_from_book": true,
     "history": [
@@ -456,16 +450,32 @@
           "fcf_basis": 17,
           "research_overlay": 2471
         }
+      },
+      {
+        "date": "2026-12-19",
+        "scope": 2618,
+        "complete": 0,
+        "newly_complete": 0,
+        "gap_counts": {
+          "bind_inventory_row": 0,
+          "screen_row": 2025,
+          "decline_verdict": 270,
+          "sector_verdict": 2451,
+          "price_chart": 2618,
+          "filing_bodies": 889,
+          "fcf_basis": 176,
+          "research_overlay": 2618
+        }
       }
     ],
     "tracking": {
       "bootstrap_date": "2026-12-17",
       "prior_day": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "complete_keys": []
       },
       "last_day": {
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "complete_keys": []
       },
       "first_in_scope": {
@@ -801,7 +811,6 @@
         "catalogue:PHR": "2026-12-17",
         "catalogue:ULS": "2026-12-17",
         "catalogue:AROC": "2026-12-17",
-        "catalogue:MCM.MC": "2026-12-17",
         "catalogue:EADSY": "2026-12-17",
         "catalogue:BMRRY": "2026-12-17",
         "catalogue:EVCM": "2026-12-17",
@@ -889,7 +898,6 @@
         "catalogue:AMH": "2026-12-17",
         "catalogue:CNS": "2026-12-17",
         "catalogue:RYN": "2026-12-17",
-        "catalogue:ALUNI.PA": "2026-12-17",
         "catalogue:CXDO": "2026-12-17",
         "catalogue:TND.L": "2026-12-17",
         "catalogue:CTG.L": "2026-12-17",
@@ -1164,7 +1172,6 @@
         "catalogue:PSBQ": "2026-12-17",
         "catalogue:ALPWG.PA": "2026-12-17",
         "catalogue:XUSIO.MC": "2026-12-17",
-        "catalogue:NTH.MC": "2026-12-17",
         "catalogue:UCBJY": "2026-12-17",
         "catalogue:ADMA": "2026-12-17",
         "catalogue:TSUKY": "2026-12-17",
@@ -1485,7 +1492,6 @@
         "catalogue:FANUY": "2026-12-17",
         "catalogue:KNT.TO": "2026-12-17",
         "catalogue:SSREY": "2026-12-17",
-        "catalogue:ALGIL.PA": "2026-12-17",
         "catalogue:BOSC": "2026-12-17",
         "catalogue:APWC": "2026-12-17",
         "catalogue:CSL": "2026-12-17",
@@ -1519,7 +1525,6 @@
         "catalogue:DPMLF": "2026-12-17",
         "catalogue:CPBI": "2026-12-17",
         "catalogue:IDXG": "2026-12-17",
-        "catalogue:MRC.TO": "2026-12-17",
         "catalogue:SONVY": "2026-12-17",
         "catalogue:WCP.TO": "2026-12-17",
         "catalogue:OLP": "2026-12-17",
@@ -1912,7 +1917,6 @@
         "catalogue:PB": "2026-12-17",
         "catalogue:VIV": "2026-12-17",
         "catalogue:HKUOY": "2026-12-17",
-        "catalogue:AGVI.L": "2026-12-17",
         "catalogue:TMVWY": "2026-12-17",
         "catalogue:ASCCY": "2026-12-17",
         "catalogue:SAIC": "2026-12-17",
@@ -2019,7 +2023,6 @@
         "catalogue:CCR.L": "2026-12-17",
         "catalogue:FDM.L": "2026-12-17",
         "catalogue:ACOPY": "2026-12-17",
-        "catalogue:JUSC.L": "2026-12-17",
         "catalogue:DEA": "2026-12-17",
         "catalogue:DRVN": "2026-12-17",
         "catalogue:CRTO": "2026-12-17",
@@ -2058,7 +2061,6 @@
         "catalogue:CFRUY": "2026-12-17",
         "catalogue:ECEL.L": "2026-12-17",
         "catalogue:WYN.L": "2026-12-17",
-        "catalogue:ALHGO.PA": "2026-12-17",
         "catalogue:FXNC": "2026-12-17",
         "catalogue:HLP": "2026-12-17",
         "catalogue:WATR.L": "2026-12-17",
@@ -2232,7 +2234,6 @@
         "catalogue:TVRB.PA": "2026-12-17",
         "catalogue:TXR.TO": "2026-12-17",
         "catalogue:VSME": "2026-12-17",
-        "catalogue:ALDAT.PA": "2026-12-17",
         "catalogue:KINS": "2026-12-17",
         "catalogue:FKYS": "2026-12-17",
         "catalogue:PAYS": "2026-12-17",
@@ -2545,7 +2546,6 @@
         "catalogue:MYRG": "2026-12-17",
         "catalogue:ADRNY": "2026-12-17",
         "catalogue:AUB": "2026-12-17",
-        "catalogue:UEM.L": "2026-12-17",
         "catalogue:FUSB": "2026-12-17",
         "catalogue:EPAM": "2026-12-17",
         "catalogue:ROOT": "2026-12-17",
@@ -2841,7 +2841,6 @@
         "catalogue:SGKN.SW": "2026-12-17",
         "catalogue:DKSH.SW": "2026-12-17",
         "catalogue:LLBN.SW": "2026-12-17",
-        "catalogue:BAR.BR": "2026-12-17",
         "catalogue:AVOL.SW": "2026-12-17",
         "catalogue:BSKP.SW": "2026-12-17",
         "catalogue:BAER.SW": "2026-12-17",
@@ -2924,7 +2923,6 @@
         "catalogue:SLIGR.AS": "2026-12-18",
         "catalogue:LUNA.VI": "2026-12-18",
         "catalogue:SSU.VI": "2026-12-18",
-        "catalogue:SPA.BR": "2026-12-18",
         "catalogue:ROU.BR": "2026-12-18",
         "catalogue:TWEKA.AS": "2026-12-18",
         "catalogue:BHD.VI": "2026-12-18",
@@ -2938,7 +2936,166 @@
         "catalogue:VIO.BR": "2026-12-18",
         "catalogue:LIGHT.AS": "2026-12-18",
         "catalogue:AGR.VI": "2026-12-18",
-        "catalogue:SBMO.AS": "2026-12-18"
+        "catalogue:SBMO.AS": "2026-12-18",
+        "catalogue:0B8.DE": "2026-12-19",
+        "catalogue:BBD.DE": "2026-12-19",
+        "catalogue:5JP.DE": "2026-12-19",
+        "catalogue:FJK.DE": "2026-12-19",
+        "catalogue:209.DE": "2026-12-19",
+        "catalogue:0GS.DE": "2026-12-19",
+        "catalogue:3Y0.DE": "2026-12-19",
+        "catalogue:73GN.DE": "2026-12-19",
+        "catalogue:1AL.DE": "2026-12-19",
+        "catalogue:AA2.DE": "2026-12-19",
+        "catalogue:CF2.DE": "2026-12-19",
+        "catalogue:D1NC.DE": "2026-12-19",
+        "catalogue:C0Y.DE": "2026-12-19",
+        "catalogue:0Q2.DE": "2026-12-19",
+        "catalogue:1AKA.DE": "2026-12-19",
+        "catalogue:45T.DE": "2026-12-19",
+        "catalogue:B15A.DE": "2026-12-19",
+        "catalogue:COE.DE": "2026-12-19",
+        "catalogue:41Z0.DE": "2026-12-19",
+        "catalogue:ATO0.DE": "2026-12-19",
+        "catalogue:39B.DE": "2026-12-19",
+        "catalogue:6X5.DE": "2026-12-19",
+        "catalogue:BKMA.DE": "2026-12-19",
+        "catalogue:5BG.DE": "2026-12-19",
+        "catalogue:7EX.DE": "2026-12-19",
+        "catalogue:5XE.DE": "2026-12-19",
+        "catalogue:92K.DE": "2026-12-19",
+        "catalogue:D7Q1.DE": "2026-12-19",
+        "catalogue:DPU0.DE": "2026-12-19",
+        "catalogue:89M.DE": "2026-12-19",
+        "catalogue:D4S.DE": "2026-12-19",
+        "catalogue:CTZ.DE": "2026-12-19",
+        "catalogue:C7G.DE": "2026-12-19",
+        "catalogue:F1YN.DE": "2026-12-19",
+        "catalogue:9KX.DE": "2026-12-19",
+        "catalogue:ENUR.DE": "2026-12-19",
+        "catalogue:CJ8A.DE": "2026-12-19",
+        "catalogue:CJ1.DE": "2026-12-19",
+        "catalogue:CUP.DE": "2026-12-19",
+        "catalogue:EMB.DE": "2026-12-19",
+        "catalogue:31D1.DE": "2026-12-19",
+        "catalogue:3RK.DE": "2026-12-19",
+        "catalogue:LACW": "2026-12-19",
+        "catalogue:1J8.DE": "2026-12-19",
+        "catalogue:CH6.DE": "2026-12-19",
+        "catalogue:DSN.DE": "2026-12-19",
+        "catalogue:DNQ.DE": "2026-12-19",
+        "catalogue:0MO.DE": "2026-12-19",
+        "catalogue:4YC.DE": "2026-12-19",
+        "catalogue:4BD0.DE": "2026-12-19",
+        "catalogue:A781.DE": "2026-12-19",
+        "catalogue:D2N.DE": "2026-12-19",
+        "catalogue:AH2N.DE": "2026-12-19",
+        "catalogue:A8X.DE": "2026-12-19",
+        "catalogue:PDRDY": "2026-12-19",
+        "catalogue:3E4.DE": "2026-12-19",
+        "catalogue:DNO.DE": "2026-12-19",
+        "catalogue:0HE1.DE": "2026-12-19",
+        "catalogue:EAR.DE": "2026-12-19",
+        "catalogue:FDO.DE": "2026-12-19",
+        "catalogue:D69.DE": "2026-12-19",
+        "catalogue:69B.DE": "2026-12-19",
+        "catalogue:ASAA.DE": "2026-12-19",
+        "catalogue:C7UA.DE": "2026-12-19",
+        "catalogue:DW1.DE": "2026-12-19",
+        "catalogue:ARMN": "2026-12-19",
+        "catalogue:9CD1.DE": "2026-12-19",
+        "catalogue:BEHV.DE": "2026-12-19",
+        "catalogue:DAO.DE": "2026-12-19",
+        "catalogue:ELO1.DE": "2026-12-19",
+        "catalogue:3YL.DE": "2026-12-19",
+        "catalogue:FOZN.DE": "2026-12-19",
+        "catalogue:1GC.DE": "2026-12-19",
+        "catalogue:7SN.DE": "2026-12-19",
+        "catalogue:B1V1.DE": "2026-12-19",
+        "catalogue:E3M.DE": "2026-12-19",
+        "catalogue:22F.DE": "2026-12-19",
+        "catalogue:1E2.DE": "2026-12-19",
+        "catalogue:FQ00.DE": "2026-12-19",
+        "catalogue:4HO.DE": "2026-12-19",
+        "catalogue:CJ2.DE": "2026-12-19",
+        "catalogue:D65.DE": "2026-12-19",
+        "catalogue:2QT.DE": "2026-12-19",
+        "catalogue:DKI.DE": "2026-12-19",
+        "catalogue:5O7.DE": "2026-12-19",
+        "catalogue:3NW.DE": "2026-12-19",
+        "catalogue:AJI.DE": "2026-12-19",
+        "catalogue:CYA.DE": "2026-12-19",
+        "catalogue:BZ9.DE": "2026-12-19",
+        "catalogue:ARC.DE": "2026-12-19",
+        "catalogue:1Z3.DE": "2026-12-19",
+        "catalogue:DS5.DE": "2026-12-19",
+        "catalogue:97S.DE": "2026-12-19",
+        "catalogue:CPK.DE": "2026-12-19",
+        "catalogue:2J9.DE": "2026-12-19",
+        "catalogue:28Q.DE": "2026-12-19",
+        "catalogue:DOOO": "2026-12-19",
+        "catalogue:AKN.DE": "2026-12-19",
+        "catalogue:DMI.DE": "2026-12-19",
+        "catalogue:7TC.DE": "2026-12-19",
+        "catalogue:FKM.DE": "2026-12-19",
+        "catalogue:FG5.DE": "2026-12-19",
+        "catalogue:4D7.DE": "2026-12-19",
+        "catalogue:8C4.DE": "2026-12-19",
+        "catalogue:DDL.DE": "2026-12-19",
+        "catalogue:31F.DE": "2026-12-19",
+        "catalogue:BKJ.DE": "2026-12-19",
+        "catalogue:F6O1.DE": "2026-12-19",
+        "catalogue:CAC1.DE": "2026-12-19",
+        "catalogue:ALE.DE": "2026-12-19",
+        "catalogue:93V.DE": "2026-12-19",
+        "catalogue:DML2.DE": "2026-12-19",
+        "catalogue:280.DE": "2026-12-19",
+        "catalogue:32JP.DE": "2026-12-19",
+        "catalogue:SPGYF": "2026-12-19",
+        "catalogue:DPSGY": "2026-12-19",
+        "catalogue:B5H.DE": "2026-12-19",
+        "catalogue:DNHBY": "2026-12-19",
+        "catalogue:83PN.DE": "2026-12-19",
+        "catalogue:CHY.DE": "2026-12-19",
+        "catalogue:FOT.DE": "2026-12-19",
+        "catalogue:AGJ.DE": "2026-12-19",
+        "catalogue:2B4.DE": "2026-12-19",
+        "catalogue:ABW.DE": "2026-12-19",
+        "catalogue:3N8.DE": "2026-12-19",
+        "catalogue:F4S0.DE": "2026-12-19",
+        "catalogue:ASI1.DE": "2026-12-19",
+        "catalogue:AN5.DE": "2026-12-19",
+        "catalogue:CLVLY": "2026-12-19",
+        "catalogue:EII.DE": "2026-12-19",
+        "catalogue:021.DE": "2026-12-19",
+        "catalogue:7CI.DE": "2026-12-19",
+        "catalogue:SOLVY": "2026-12-19",
+        "catalogue:8JQ.DE": "2026-12-19",
+        "catalogue:1LRC.DE": "2026-12-19",
+        "catalogue:22E.DE": "2026-12-19",
+        "catalogue:108.DE": "2026-12-19",
+        "catalogue:RTMVY": "2026-12-19",
+        "catalogue:FAI0.DE": "2026-12-19",
+        "catalogue:0PY.DE": "2026-12-19",
+        "catalogue:6I4.DE": "2026-12-19",
+        "catalogue:3I6.DE": "2026-12-19",
+        "catalogue:4J60.DE": "2026-12-19",
+        "catalogue:CBR.DE": "2026-12-19",
+        "catalogue:BBDC.DE": "2026-12-19",
+        "catalogue:CNN1.DE": "2026-12-19",
+        "catalogue:4NK.DE": "2026-12-19",
+        "catalogue:3AG1.DE": "2026-12-19",
+        "catalogue:3XV.DE": "2026-12-19",
+        "catalogue:9VY.DE": "2026-12-19",
+        "catalogue:8GB.DE": "2026-12-19",
+        "catalogue:7XU.DE": "2026-12-19",
+        "catalogue:E8K.DE": "2026-12-19",
+        "catalogue:EJD.DE": "2026-12-19",
+        "catalogue:1RH.DE": "2026-12-19",
+        "catalogue:FJE.DE": "2026-12-19",
+        "catalogue:B4A1.DE": "2026-12-19",
+        "catalogue:3BX.DE": "2026-12-19",
+        "catalogue:9AS.DE": "2026-12-19"
       },
       "first_complete": {},
       "completions": []
@@ -2946,14 +3103,6 @@
     "note": "Trading 212 catalogue buy and strong_buy names that are not set aside. Not included in today.scope or today.complete."
   },
   "targets": [
-    {
-      "id": "research_overlay",
-      "kind": "completeness",
-      "label": "research overlay not bound",
-      "count": 54,
-      "count_7d_ago": 56,
-      "stalled": false
-    },
     {
       "id": "price_chart",
       "kind": "completeness",
@@ -2979,6 +3128,14 @@
       "stalled": true
     },
     {
+      "id": "research_overlay",
+      "kind": "completeness",
+      "label": "research overlay not bound",
+      "count": 5,
+      "count_7d_ago": 56,
+      "stalled": false
+    },
+    {
       "id": "fcf_basis",
       "kind": "completeness",
       "label": "FCF basis not bound",
@@ -2991,7 +3148,7 @@
       "kind": "completeness",
       "label": "filing bodies missing",
       "count": 4,
-      "count_7d_ago": 7,
+      "count_7d_ago": 6,
       "stalled": false
     },
     {
@@ -3006,8 +3163,8 @@
       "id": "ingest_schedule",
       "kind": "capacity",
       "label": "ingest runs lost or started late",
-      "count": 161,
-      "count_7d_ago": 153,
+      "count": 188,
+      "count_7d_ago": 149,
       "stalled": true
     },
     {
@@ -3015,7 +3172,7 @@
       "kind": "differentiation",
       "label": "sector verdict leans on the screen earnings fallback",
       "count": 369,
-      "count_7d_ago": 369,
+      "count_7d_ago": 368,
       "stalled": true
     },
     {
@@ -3260,12 +3417,37 @@
       "memo_not_ready": 7,
       "ingest_schedule_issues": 161,
       "ingest_runner_hours_7d": 375.2
+    },
+    {
+      "date": "2026-12-19",
+      "scope": 456,
+      "complete": 355,
+      "newly_complete": 5,
+      "dropped": 0,
+      "gap_counts": {
+        "bind_inventory_row": 2,
+        "screen_row": 0,
+        "decline_verdict": 13,
+        "sector_verdict": 44,
+        "price_chart": 44,
+        "filing_bodies": 4,
+        "fcf_basis": 4,
+        "research_overlay": 5
+      },
+      "differentiation": {
+        "sector_earnings_fallback": 369,
+        "sector_regional_basis": 44,
+        "decline_annual_only": 233
+      },
+      "memo_not_ready": 7,
+      "ingest_schedule_issues": 188,
+      "ingest_runner_hours_7d": 416.9
     }
   ],
   "tracking": {
     "bootstrap_date": "2026-12-10",
     "prior_day": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -3279,6 +3461,7 @@
         "aim:ASY.L",
         "aim:CAM.L",
         "aim:CAML.L",
+        "aim:CRW.L",
         "aim:IPX.L",
         "aim:KGH.L",
         "aim:MPE.L",
@@ -3619,7 +3802,7 @@
       ]
     },
     "last_day": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -3629,6 +3812,7 @@
         "aex:KPN.AS",
         "aex:PRX.AS",
         "aex:RAND.AS",
+        "aex:SHELL.AS",
         "aex:WKL.AS",
         "aim:ASY.L",
         "aim:CAM.L",
@@ -3666,6 +3850,7 @@
         "asx200:ZIM.AX",
         "atx:OMV.VI",
         "atx:STR.VI",
+        "bel20:APAM.AS",
         "bel20:UMI.BR",
         "cac40:CA.PA",
         "cac40:CAP.PA",
@@ -3680,7 +3865,10 @@
         "cac40:SGO.PA",
         "cac40:URW.PA",
         "cac40:VIE.PA",
+        "dax:BAS.DE",
+        "dax:BNR.DE",
         "dax:DHL.DE",
+        "dax:DTG.DE",
         "dax:FME.DE",
         "dax:MTX.DE",
         "euro_stoxx50:AD.AS",
@@ -4790,7 +4978,12 @@
       "sp500:NVR": "2026-12-15",
       "sp500:BSX": "2026-12-15",
       "nasdaq100:TRI": "2026-12-15",
-      "aim:CRW.L": "2026-12-18"
+      "aim:CRW.L": "2026-12-18",
+      "dax:BNR.DE": "2026-12-19",
+      "bel20:APAM.AS": "2026-12-19",
+      "aex:SHELL.AS": "2026-12-19",
+      "dax:DTG.DE": "2026-12-19",
+      "dax:BAS.DE": "2026-12-19"
     },
     "completions": [
       {
@@ -4962,6 +5155,31 @@
         "key": "aim:CRW.L",
         "date": "2026-12-18",
         "days": null
+      },
+      {
+        "key": "aex:SHELL.AS",
+        "date": "2026-12-19",
+        "days": null
+      },
+      {
+        "key": "bel20:APAM.AS",
+        "date": "2026-12-19",
+        "days": null
+      },
+      {
+        "key": "dax:BAS.DE",
+        "date": "2026-12-19",
+        "days": null
+      },
+      {
+        "key": "dax:BNR.DE",
+        "date": "2026-12-19",
+        "days": 8
+      },
+      {
+        "key": "dax:DTG.DE",
+        "date": "2026-12-19",
+        "days": null
       }
     ],
     "cold_store": {
@@ -5054,7 +5272,12 @@
         "2026-W51:nasdaq100|KDP": "2026-12-18",
         "2026-W51:sp500|ATO": "2026-12-18",
         "2026-W51:sp500|ADSK": "2026-12-18",
-        "2026-W51:us_adr_asia|RDY": "2026-12-18"
+        "2026-W51:us_adr_asia|RDY": "2026-12-18",
+        "2026-W51:nasdaq100|MELI": "2026-12-19",
+        "2026-W51:sp500|BAC": "2026-12-19",
+        "2026-W51:us_adr_asia|ASX": "2026-12-19",
+        "2026-W51:nasdaq100|META": "2026-12-19",
+        "2026-W51:sp500|BAX": "2026-12-19"
       },
       "runs": [
         {
@@ -5104,6 +5327,14 @@
           "rewrites": 0,
           "compared": true,
           "objects_written": 10
+        },
+        {
+          "run_id": "uap-20261219T013609Z-55a90021",
+          "date": "2026-12-19",
+          "writes": 5,
+          "rewrites": 0,
+          "compared": true,
+          "objects_written": 9
         }
       ]
     }
@@ -5115,7 +5346,9 @@
       "task_id": "eng-20261217-01",
       "task_title": "Data pillar: raise complete names - research overlay not bound (round 1)",
       "drafted_on": "2026-12-17",
-      "count_at_draft": 54
+      "count_at_draft": 54,
+      "closed_on": "2026-12-19",
+      "closed_status": "merged"
     },
     "escalated": {},
     "log": [
@@ -5248,10 +5481,8 @@
       "key": "aex:SHELL.AS",
       "market": "aex",
       "ticker": "SHELL.AS",
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback",
         "sector_regional_basis"
@@ -5541,8 +5772,7 @@
       "complete": false,
       "gaps": [
         "decline_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -5696,8 +5926,7 @@
       "gaps": [
         "sector_verdict",
         "price_chart",
-        "filing_bodies",
-        "research_overlay"
+        "filing_bodies"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -5846,8 +6075,7 @@
       "ticker": "SMR.AX",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -5967,8 +6195,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "filing_bodies",
-        "research_overlay"
+        "filing_bodies"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -6024,10 +6251,8 @@
       "key": "bel20:APAM.AS",
       "market": "bel20",
       "ticker": "APAM.AS",
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback",
         "decline_annual_only"
@@ -6241,10 +6466,8 @@
       "key": "dax:BAS.DE",
       "market": "dax",
       "ticker": "BAS.DE",
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback"
       ],
@@ -6255,10 +6478,8 @@
       "key": "dax:BNR.DE",
       "market": "dax",
       "ticker": "BNR.DE",
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback"
       ],
@@ -6298,10 +6519,8 @@
       "key": "dax:DTG.DE",
       "market": "dax",
       "ticker": "DTG.DE",
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "sector_earnings_fallback"
       ],
@@ -7352,8 +7571,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "decline_annual_only"
@@ -7394,8 +7612,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "decline_annual_only"
@@ -7410,8 +7627,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [],
       "fcf_source_disagreement": false,
@@ -7449,8 +7665,7 @@
       "ticker": "DFS.L",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7464,8 +7679,7 @@
       "ticker": "FOXT.L",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7479,8 +7693,7 @@
       "ticker": "MER.L",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7494,8 +7707,7 @@
       "ticker": "REC.L",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7524,8 +7736,7 @@
       "complete": false,
       "gaps": [
         "decline_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7539,8 +7750,7 @@
       "ticker": "0001.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7568,8 +7778,7 @@
       "ticker": "0285.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7584,8 +7793,7 @@
       "ticker": "0288.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7613,8 +7821,7 @@
       "ticker": "0857.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7628,8 +7835,7 @@
       "ticker": "0883.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -7643,8 +7849,7 @@
       "ticker": "0941.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7659,8 +7864,7 @@
       "ticker": "0968.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7715,8 +7919,7 @@
       "complete": false,
       "gaps": [
         "price_chart",
-        "filing_bodies",
-        "research_overlay"
+        "filing_bodies"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -7757,8 +7960,7 @@
       "ticker": "2331.HK",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -8352,8 +8554,7 @@
       "ticker": "PDD",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -8887,8 +9088,7 @@
       "ticker": "APTV",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -8976,8 +9176,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -9251,8 +9450,7 @@
       "ticker": "EME",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -9777,8 +9975,7 @@
       "ticker": "LH",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -9804,8 +10001,7 @@
       "ticker": "LMT",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -9982,8 +10178,7 @@
       "complete": false,
       "gaps": [
         "sector_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10585,8 +10780,7 @@
       "ticker": "5E2.SI",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10642,8 +10836,7 @@
       "ticker": "ME8U.SI",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10658,8 +10851,7 @@
       "ticker": "U14.SI",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10700,8 +10892,7 @@
       "ticker": "CNQ.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -10715,8 +10906,7 @@
       "ticker": "CP.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10731,8 +10921,7 @@
       "ticker": "CTC-A.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10747,8 +10936,7 @@
       "ticker": "CVE.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10763,8 +10951,7 @@
       "ticker": "GIB-A.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -10778,8 +10965,7 @@
       "ticker": "K.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -10807,8 +10993,7 @@
       "complete": false,
       "gaps": [
         "decline_verdict",
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10849,8 +11034,7 @@
       "ticker": "NTR.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"
@@ -10889,8 +11073,7 @@
       "ticker": "SU.TO",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10930,8 +11113,7 @@
       "ticker": "JD",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10946,8 +11128,7 @@
       "ticker": "PDD",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10974,8 +11155,7 @@
       "ticker": "TME",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
@@ -10991,8 +11171,7 @@
       "ticker": "UMC",
       "complete": false,
       "gaps": [
-        "price_chart",
-        "research_overlay"
+        "price_chart"
       ],
       "differentiation_flags": [
         "sector_earnings_fallback"

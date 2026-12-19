@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 15 · Updated 2026-12-18T02:36:39.310568+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-19T02:37:14.824694+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -83,3 +83,8 @@ No material change.
 No new RNS, filings or news in `news_batch_20261218_023557.json` since the 17 Dec refresh.  
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend) and the £80m buyback cap remain the latest disclosures.  
 No material change.
+
+### 2026-12-19T02:37:14.824694+00:00
+Holding(s) in Company RNS (18 Dec): Protea Limited reported **3.02%** of Ninety One plc voting rights (threshold crossed 17 Dec; **1.99%** on the DLC joint-electorate basis per the filing).  
+The news batch matches that RNS only; no new AUM, results or buyback disclosures since H1 interim and the **£80m** programme cap.  
+No material change to the accumulation thesis; prior risk tags unchanged.

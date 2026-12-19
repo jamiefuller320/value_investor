@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 6 · Updated 2026-12-18T01:52:32.410094+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T02:36:22.817177+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -37,4 +37,9 @@ Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and 
 ### 2026-12-18T01:52:32.410094+00:00
 No material change: the 18 Dec news batch adds no articles since the 17 Dec refresh.  
 Since 17 Dec: only a routine 14 Dec transaction-in-own-shares RNS under the ongoing buyback; no trading update.  
+Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-19T02:36:22.817177+00:00
+No material change: the 19 Dec news batch adds no articles since the 18 Dec refresh.  
+No new RNS since the 14 Dec transaction-in-own-shares notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

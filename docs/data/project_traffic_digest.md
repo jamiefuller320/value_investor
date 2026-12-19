@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-18T21:22:01.840925+00:00`
+Generated: `2026-12-19T02:48:50.128749+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,11 +33,10 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `human`/human PR #1602 `eng-20261217-01` — Data pillar: raise complete names - research overlay not bound (round 1)
-- `human`/human PR #1594 `eng-20261214-01` — Hunt fetchable IR source for parked aim leftover ASY.L
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 483
+- Occasion count: 484
 - `validate failed` — 12×
 - `PR mergeable=CONFLICTING against main` — 7×
 - `validate check failed` — 7×
@@ -46,6 +45,22 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — WARN`
+- Findings: 32 (open=32, resolved=0)
+- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book observe failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book closes stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
