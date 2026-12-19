@@ -3896,6 +3896,49 @@ def check_strategy_book_reviews(
     ]
 
 
+def check_strategy_book_review_pack(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Refresh the strategy-book version-review pack. Observe-only."""
+    from value_investor.strategy_book_review_pack import (
+        STORE_FAILED_TITLE,
+        ops_findings_from_strategy_book_review_pack,
+        refresh_strategy_book_review_pack,
+    )
+
+    root = Path(repo_root or Path("."))
+    moment = now or datetime.now(UTC)
+    try:
+        payload = refresh_strategy_book_review_pack(
+            repo_root=root,
+            now=moment,
+            persist=persist,
+        )
+    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or STORE_FAILED_TITLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in ops_findings_from_strategy_book_review_pack(payload)
+    ]
+
+
 def check_n206_plain_ey_observe(
     *,
     output_dir: Path | None = None,
@@ -6603,6 +6646,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_observe))
     findings.extend(_guarded_check(check_complete_names))
     findings.extend(_guarded_check(check_strategy_book_reviews))
+    findings.extend(_guarded_check(check_strategy_book_review_pack))
     findings.extend(_guarded_check(check_strategy_book_post_exit_counterfactual))
     findings.extend(_guarded_check(check_strategy_book_demo_mirror))
     findings.extend(_guarded_check(check_strategy_book_fx_rates))
