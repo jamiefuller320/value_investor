@@ -3326,8 +3326,9 @@ def check_strategy_book_observe(
 ) -> list[OpsFinding]:
     """Read the forward status. Does not walk, download, or write a score.
 
-    Observe-only (``auto_fixable=False``). The weekday job at 21:30 UTC owns
-    the refresh. See docs/ops/strategy-book-observe.md.
+    Most titles stay ``auto_fixable=False``. **Strategy book closes stale** is
+    the exception: ops-monitor dispatches a prices-only close refresh, which
+    does not walk the book, rememo, or ingest. See docs/ops/strategy-book-observe.md.
     """
     from value_investor.strategy_book_forward import TITLE_FAILED, findings_from_state
 
@@ -3350,7 +3351,7 @@ def check_strategy_book_observe(
             category=str(finding.get("category") or "research"),
             title=str(finding.get("title") or TITLE_FAILED),
             summary=str(finding.get("summary") or ""),
-            auto_fixable=False,
+            auto_fixable=bool(finding.get("auto_fixable")),
         )
         for finding in rows
     ]
@@ -6000,6 +6001,53 @@ def apply_auto_fixes(
             finding.fixed = True
             finding.action_taken = action
 
+    if apply:
+        stale_closes = [
+            row
+            for row in findings
+            if row.title == "Strategy book closes stale" and row.auto_fixable and not row.fixed
+        ]
+        if stale_closes:
+            workflow_file = "strategy-book-forward.yml"
+            active = active_workflow_runs(workflow_file, repo=repo, token=token)
+            if active:
+                active_id = active[0].get("id")
+                action = f"Close refresh in flight (#{active_id}); suppressed from alert"
+                results.append(
+                    {
+                        "action": "dispatch_closes_refresh",
+                        "workflow": workflow_file,
+                        "detail": action,
+                    }
+                )
+            else:
+                try:
+                    dispatch_workflow(
+                        workflow_file,
+                        repo=repo,
+                        token=token,
+                        inputs={"prices_only": "true"},
+                    )
+                except Exception as exc:  # noqa: BLE001 — leave supervised on dispatch failure
+                    logger.warning("Failed to dispatch close refresh: %s", exc)
+                    action = f"auto-dispatch failed: {exc}"
+                    for finding in stale_closes:
+                        finding.auto_fixable = False
+                        finding.action_taken = action
+                    stale_closes = []
+                else:
+                    action = f"dispatched {workflow_file} prices-only close refresh"
+                    results.append(
+                        {
+                            "action": "dispatch_closes_refresh",
+                            "workflow": workflow_file,
+                            "detail": action,
+                        }
+                    )
+            for finding in stale_closes:
+                finding.fixed = True
+                finding.action_taken = action
+
     return results
 
 
@@ -6600,7 +6648,12 @@ def run_ops_monitor(
         dispatched = {
             str(row.get("workflow") or "")
             for row in auto_fixes
-            if row.get("action") in {"dispatch_overdue_workflow", "dispatch_lane_workflow"}
+            if row.get("action")
+            in {
+                "dispatch_overdue_workflow",
+                "dispatch_lane_workflow",
+                "dispatch_closes_refresh",
+            }
             and row.get("workflow")
         }
         if dispatched:
@@ -6610,6 +6663,8 @@ def run_ops_monitor(
                 workflow_file = _workflow_file_for_overdue_title(finding.title)
                 if workflow_file is None:
                     workflow_file = LANE_WORKFLOW_HEALS.get(finding.title)
+                if workflow_file is None and finding.title == "Strategy book closes stale":
+                    workflow_file = "strategy-book-forward.yml"
                 if not workflow_file or workflow_file not in dispatched:
                     continue
                 finding.fixed = True
