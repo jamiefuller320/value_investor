@@ -454,6 +454,22 @@ Alert email is skipped when **every** unfixed warn/fail is still “pending toda
 tasks are **not** drafted for deferred findings. Use `email_always=true` / `--email-always`
 to force a digest anyway.
 
+### Weekly info digest (owner 2026-12-19)
+
+Info-severity findings (and the full set in `docs/data/ops_status.json`) still
+land on every run for the dashboard. They are **not** listed one-by-one on the
+daily ops alert email (warn/fail only — unchanged).
+
+Each ops-monitor run rolls info rows into
+`docs/data/ops_weekly_digest.json` (ISO week, category counts, one line per
+distinct title with first/last seen and whether the summary changed during the
+week). The file is in `GHA_COMMIT_OPTIONAL`.
+
+**Email:** the Sunday `email-report` bundle prepends the digest section when
+present. If Sunday email has not run yet, the first **Sunday** ops-monitor pass
+that sends mail also emits `send_ops_weekly_digest_email` (digest-only subject)
+once per ISO week.
+
 ### cron-job.org setup (one-time) {#cron-joborg-setup-one-time}
 
 Register **three** HTTP jobs on cron-job.org (early hub + morning + catch-up).

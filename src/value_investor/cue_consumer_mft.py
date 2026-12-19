@@ -21,7 +21,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from value_investor.observe_freeze import frozen_finding, frozen_payload, instrument_freeze
+from value_investor.observe_freeze import frozen_finding_for_record, instrument_freeze
 from value_investor.storage import write_json
 
 SCHEMA_VERSION = 1
@@ -1891,12 +1891,9 @@ def refresh_cue_consumer_mft(
     prior = _safe_read(store) if store.is_file() else None
     freeze = instrument_freeze(LAB_ID, data_dir=data_dir)
     if freeze is not None:
-        payload = frozen_payload(
-            prior if isinstance(prior, dict) else None, freeze, instrument_id=LAB_ID
-        )
+        payload = dict(prior) if isinstance(prior, dict) else {}
         if persist:
-            store.parent.mkdir(parents=True, exist_ok=True)
-            write_json(store, payload, compact=False)
+            pass  # frozen: store, registration, and start-gate files stay untouched
         return payload
     prior_armed = None
     if isinstance(prior, dict):
@@ -2039,10 +2036,21 @@ def refresh_cue_consumer_mft(
     return payload
 
 
-def ops_findings_from_cue_consumer_mft(payload: dict[str, Any]) -> list[dict[str, Any]]:
-    frozen = frozen_finding(payload, title=FROZEN_TITLE)
-    if frozen is not None:
-        return [frozen]
+def ops_findings_from_cue_consumer_mft(
+    payload: dict[str, Any],
+    *,
+    data_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    root = Path(data_dir) if data_dir is not None else DEFAULT_OUTPUT_DIR
+    freeze = instrument_freeze(LAB_ID, data_dir=root)
+    if freeze is not None:
+        return [
+            frozen_finding_for_record(
+                freeze,
+                title=FROZEN_TITLE,
+                instrument_id=LAB_ID,
+            )
+        ]
     gate = payload.get("start_gate") if isinstance(payload.get("start_gate"), dict) else {}
     cohort = (
         payload.get("start_gate_cohort")

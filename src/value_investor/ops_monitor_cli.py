@@ -15,6 +15,7 @@ from value_investor.ops_monitor import (
     append_monitor_log_entry,
     run_ops_monitor,
     send_ops_monitor_email,
+    send_ops_weekly_digest_email,
     workflow_stale_only_failures,
 )
 
@@ -144,6 +145,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 "Ops monitor email skipped — SMTP not configured; job exit unchanged",
                 file=sys.stderr,
             )
+        try:
+            send_ops_weekly_digest_email()
+        except ValueError:
+            pass
     if args.json:
         print(json.dumps(report.to_dict(), indent=2))
     else:
