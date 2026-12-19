@@ -593,9 +593,7 @@ def test_observe_findings_are_not_auto_fixable(tmp_path: Path) -> None:
     live_titles = {row.title for row in live}
     assert TITLE_PENDING not in live_titles
     assert TITLE_THICKNESS in live_titles
-    assert all(
-        row.auto_fixable is (row.title == TITLE_CLOSES_STALE) for row in live
-    )
+    assert all(row.auto_fixable is (row.title == TITLE_CLOSES_STALE) for row in live)
 
     _write(
         data / "strategy_book_forward_status.json",

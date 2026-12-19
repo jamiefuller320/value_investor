@@ -6036,9 +6036,7 @@ def apply_auto_fixes(
                         finding.action_taken = action
                     stale_closes = []
                 else:
-                    action = (
-                        f"dispatched {workflow_file} prices-only close refresh"
-                    )
+                    action = f"dispatched {workflow_file} prices-only close refresh"
                     results.append(
                         {
                             "action": "dispatch_closes_refresh",
