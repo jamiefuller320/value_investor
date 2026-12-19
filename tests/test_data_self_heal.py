@@ -11,7 +11,9 @@ from value_investor.data_self_heal import (
     DATA_WORKFLOW_FILES,
     SELF_HEAL_WORKFLOW,
     WORKFLOW_ALLOWED_PATHS,
+    allocate_task_id,
     build_signature,
+    choose_playbook,
     commands_for,
     data_self_heal_merge_allowed,
     data_workflow_display_names,
@@ -23,7 +25,9 @@ from value_investor.data_self_heal import (
     note_merge,
     path_is_data_lane,
     paths_merge_class,
+    prepare_dispatch,
     resolve_escalation_model,
+    sweep_maintenance,
     unclassified_workflow_files,
     workflow_lane,
 )
@@ -44,6 +48,16 @@ TIMEOUT_LOG = """
 CODE_LOG = """
 ##[group]Run Weekday ingest
 ##[error]ValueError: filing body parser rejected the payload
+"""
+GITHUB_CONNECT_LOG = """
+##[group]Run actions/checkout@v5
+fatal: unable to access 'https://github.com/jamiefuller320/value_investor/': Failed to connect to github.com port 443 after 21050 ms: Could not connect to server
+##[error]Process completed with exit code 128.
+"""
+CRON_429_LOG = """
+##[group]Run Import ingest crons
+cron-job.org rate limit (HTTP 429). Cool off hours/overnight; do not re-run this workflow or parallel-retry. See docs/ops/dashboard-bridge.md#cron-joborg-429-cool-off
+##[error]Process completed with exit code 3.
 """
 
 
@@ -614,3 +628,279 @@ def test_dashboard_and_checklist_name_the_loop():
     objective = Path("docs/PROJECT_OBJECTIVE.md").read_text(encoding="utf-8")
     assert "2026-12-18" in objective
     assert "self-heal" in objective.lower()
+    workflow = Path(".github/workflows/data-self-heal.yml").read_text(encoding="utf-8")
+    assert "--defer-dispatch" in workflow
+    assert "dispatch-ready --apply --require-on-main" in workflow
+    classify_at = workflow.index("Classify and record")
+    commit_at = workflow.index("Commit activity log")
+    dispatch_at = workflow.index("Dispatch persisted engineering tasks")
+    assert classify_at < commit_at < dispatch_at
+
+
+def test_github_connect_failure_is_rerun_transient(tmp_path: Path):
+    signature = build_signature("library-ingest-sprint-2.yml", GITHUB_CONNECT_LOG)
+    assert choose_playbook(signature) == "rerun_transient"
+    result = _handle(
+        tmp_path,
+        workflow_file="library-ingest-sprint-2.yml",
+        conclusion="failure",
+        log_text=GITHUB_CONNECT_LOG,
+        run_id="50365087816",
+    )
+    assert result["action"] == "playbook"
+    assert result["playbook"] == "rerun_transient"
+    assert result["commands"] == [["gh", "run", "rerun", "50365087816", "--failed"]]
+    assert load_engineering_tasks(_paths(tmp_path)["tasks"])["tasks"] == []
+
+
+def test_cron_429_is_cooloff_not_a_code_task(tmp_path: Path):
+    signature = build_signature("import-ingest-crons.yml", CRON_429_LOG)
+    assert choose_playbook(signature, log_text=CRON_429_LOG) == "wait_cooloff"
+    result = _handle(
+        tmp_path,
+        workflow_file="import-ingest-crons.yml",
+        conclusion="failure",
+        log_text=CRON_429_LOG,
+        run_id="50451987286",
+    )
+    assert result["action"] == "playbook"
+    assert result["playbook"] == "wait_cooloff"
+    assert result["commands"] == []
+    assert result.get("task_id") in {None, ""}
+    log = json.loads(_paths(tmp_path)["log"].read_text(encoding="utf-8"))
+    row = log["entries"][0]
+    assert row["cooloff_until"]
+    assert row["cooloff_retried"] is False
+    assert load_engineering_tasks(_paths(tmp_path)["tasks"])["tasks"] == []
+
+    early = sweep_maintenance(
+        log_path=_paths(tmp_path)["log"],
+        tasks_path=_paths(tmp_path)["tasks"],
+        config_path=_paths(tmp_path)["config"],
+        now=NOW,
+    )
+    assert early["commands"] == []
+    later = sweep_maintenance(
+        log_path=_paths(tmp_path)["log"],
+        tasks_path=_paths(tmp_path)["tasks"],
+        config_path=_paths(tmp_path)["config"],
+        now=datetime(2026, 12, 18, 18, 0, tzinfo=UTC),
+    )
+    assert later["commands"] == [["gh", "workflow", "run", "import-ingest-crons.yml"]]
+    again = sweep_maintenance(
+        log_path=_paths(tmp_path)["log"],
+        tasks_path=_paths(tmp_path)["tasks"],
+        config_path=_paths(tmp_path)["config"],
+        now=datetime(2026, 12, 19, 1, 0, tzinfo=UTC),
+    )
+    assert again["commands"] == []
+
+
+def test_task_id_allocation_uses_log_ids(tmp_path: Path):
+    paths = _paths(tmp_path)
+    paths["log"].write_text(
+        json.dumps({"entries": [{"task_id": "eng-20261218-01", "status": "dispatched"}]}),
+        encoding="utf-8",
+    )
+    task_id = allocate_task_id(
+        paths["tasks"],
+        now=NOW,
+        log_path=paths["log"],
+        include_origin_main=False,
+    )
+    assert task_id == "eng-20261218-02"
+
+
+def test_dispatch_ready_requires_persisted_task(tmp_path: Path):
+    result = _handle(
+        tmp_path,
+        workflow_file="ingest-loop.yml",
+        conclusion="failure",
+        log_text=CODE_LOG,
+        run_id="91",
+    )
+    assert result["action"] == "dispatch"
+    paths = _paths(tmp_path)
+    missing = prepare_dispatch(
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        require_on_main=True,
+        origin_ids=set(),
+    )
+    assert missing["commands"] == []
+    assert missing["failed"] == [result["task_id"]]
+    log = json.loads(paths["log"].read_text(encoding="utf-8"))
+    row = log["entries"][0]
+    assert row["status"] == "dispatch_failed"
+    assert row["counts_as_failed_attempt"] is True
+    assert log["summary"]["caps"]["dispatches_today"] == 0
+
+    retry = handle_findings(
+        [
+            {
+                "severity": "fail",
+                "category": "workflows",
+                "title": "Workflow failed: FTSE Ingest Loop",
+                "summary": "ValueError: filing body parser rejected the payload",
+                "auto_fixable": False,
+                "fixed": False,
+            }
+        ],
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        data_dir=paths["data"],
+    )
+    assert retry[0]["action"] == "deduped"
+    tasks = json.loads(paths["tasks"].read_text(encoding="utf-8"))
+    tasks["tasks"][0]["status"] = "failed"
+    paths["tasks"].write_text(json.dumps(tasks), encoding="utf-8")
+    escalated = handle_event(
+        workflow_file="ingest-loop.yml",
+        conclusion="failure",
+        log_text=CODE_LOG,
+        run_id="93",
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        data_dir=paths["data"],
+    )
+    assert escalated["action"] == "dispatch"
+    assert escalated["model"] == "grok-4.7"
+
+
+def test_sweep_reconciles_merged_and_parked_and_verifies(tmp_path: Path):
+    paths = _paths(tmp_path)
+    paths["config"].write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    paths["log"].write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "id": "sh-merged",
+                        "signature": "aaaa",
+                        "workflow_file": "universe-filing-archive-pack.yml",
+                        "action": "dispatch",
+                        "task_id": "eng-20261218-02",
+                        "status": "dispatched",
+                        "merged": False,
+                        "verify_result": None,
+                        "at": "2026-12-18T22:11:22+00:00",
+                        "signature_opened_at": "2026-12-18T22:11:22+00:00",
+                    },
+                    {
+                        "id": "sh-parked",
+                        "signature": "bbbb",
+                        "workflow_file": "library-ingest-sprint-2.yml",
+                        "action": "dispatch",
+                        "task_id": "eng-20261218-01",
+                        "status": "dispatched",
+                        "merged": False,
+                        "at": "2026-12-18T20:13:00+00:00",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    paths["tasks"].write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {
+                        "id": "eng-20261218-02",
+                        "status": "merged",
+                        "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1608",
+                        "pr_number": 1608,
+                        "merged_at": "2026-12-18T23:22:30+00:00",
+                    },
+                    {
+                        "id": "eng-20261218-01",
+                        "status": "parked",
+                        "parked_reason": "workflow permission",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def lookup(workflow_file: str):
+        if workflow_file != "universe-filing-archive-pack.yml":
+            return []
+        return [
+            {
+                "run_id": "509999",
+                "conclusion": "success",
+                "created_at": "2026-12-19T04:00:00+00:00",
+            }
+        ]
+
+    maintained = sweep_maintenance(
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=datetime(2026, 12, 19, 6, 12, tzinfo=UTC),
+        run_lookup=lookup,
+    )
+    assert maintained["reconciled_tasks"] == 2
+    log = json.loads(paths["log"].read_text(encoding="utf-8"))
+    by_id = {row["task_id"]: row for row in log["entries"]}
+    assert by_id["eng-20261218-02"]["merged"] is True
+    assert by_id["eng-20261218-02"]["pr_number"] == 1608
+    assert by_id["eng-20261218-02"]["status"] == "verified"
+    assert by_id["eng-20261218-02"]["verify_result"] == "pass"
+    assert by_id["eng-20261218-01"]["status"] == "parked"
+
+
+def test_missing_task_after_dispatch_is_a_failed_attempt(tmp_path: Path):
+    paths = _paths(tmp_path)
+    paths["config"].write_text(
+        json.dumps({"max_dispatches_per_day": 1, "max_failed_fix_attempts": 5}),
+        encoding="utf-8",
+    )
+    paths["log"].write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "signature": "cccc",
+                        "workflow_file": "import-ingest-crons.yml",
+                        "action": "dispatch",
+                        "task_id": "eng-20261219-01",
+                        "status": "dispatched",
+                        "at": "2026-12-18T06:12:10+00:00",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    paths["tasks"].write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    sweep_maintenance(
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+    )
+    log = json.loads(paths["log"].read_text(encoding="utf-8"))
+    row = log["entries"][0]
+    assert row["status"] == "dispatch_failed"
+    assert row["counts_as_failed_attempt"] is True
+    assert log["summary"]["caps"]["dispatches_today"] == 0
+    nxt = handle_event(
+        workflow_file="eodhd-coverage-check.yml",
+        conclusion="failure",
+        log_text=CODE_LOG,
+        run_id="92",
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        data_dir=paths["data"],
+    )
+    assert nxt["action"] == "dispatch"

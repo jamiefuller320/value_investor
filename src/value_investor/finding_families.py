@@ -19,6 +19,7 @@ from value_investor.data_self_heal import (
     COMPOSER_MODEL,
     LOG_PATH,
     SOURCE,
+    allocate_task_id,
     dispatch_accepted_models,
     dispatches_today,
     load_config,
@@ -314,6 +315,7 @@ def draft_family_task(
     tasks_path: Path,
     now: datetime,
     root_cause: bool,
+    log_path: Path | None = None,
 ) -> str | None:
     """Queue one engineering task. Auto-merge only when every path is data-lane."""
     allowed = [path for path in _allowed_paths(family) if Path(path).exists()]
@@ -332,16 +334,7 @@ def draft_family_task(
             continue
         if str(row.get("status") or "") not in {"merged", "completed", "failed", "cancelled"}:
             return None
-    stamp = now.strftime("%Y%m%d")
-    seq = 1
-    for row in rows:
-        task_id = str(row.get("id") or "")
-        if task_id.startswith(f"eng-{stamp}-"):
-            try:
-                seq = max(seq, int(task_id.rsplit("-", 1)[-1]) + 1)
-            except ValueError:
-                continue
-    task_id = f"eng-{stamp}-{seq:02d}"
+    task_id = allocate_task_id(tasks_path, now=now, log_path=log_path)
     kind = "root cause" if root_cause else "data defect"
     label = "Root cause" if root_cause else "Finding family"
     title = f"{label} {signature}: {family.get('title')}"[:160]
@@ -384,6 +377,7 @@ def draft_family_task(
         {
             **payload,
             "compiled_at": _iso(now),
+            "generated_at": _iso(now),
             "task_count": len(merged),
             "tasks": merged,
             "data_self_heal_compiled": True,
@@ -560,6 +554,7 @@ def handle_finding_families(
                         tasks_path=tasks_path,
                         now=now,
                         root_cause=True,
+                        log_path=Path(log_path),
                     )
                     or ""
                 )
@@ -599,6 +594,7 @@ def handle_finding_families(
                         tasks_path=tasks_path,
                         now=now,
                         root_cause=False,
+                        log_path=Path(log_path),
                     )
                     or ""
                 )
