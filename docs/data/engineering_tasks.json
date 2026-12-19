@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-19T06:12:10.716503+00:00",
+  "compiled_at": "2026-12-18T22:11:22.698396+00:00",
   "run_at": null,
-  "task_count": 363,
+  "task_count": 362,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6612,44 +6612,6 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
-    },
-    {
-      "id": "eng-20261219-01",
-      "area": "ingest",
-      "title": "Data self-heal 3056a0553a4fab3c: import-ingest-crons.yml",
-      "summary": "Data workflow import-ingest-crons.yml failed step set -euo pipefail. Error: cron-job.org rate limit ( ). cool off hours/overnight; do not re-run this workflow or parallel-retry. see docs/ops/dashboard-bridge.md#cron-joborg- -cool-off Run: https://github.com/jamiefuller320/value_investor/actions/runs/50451987286",
-      "priority": "high",
-      "priority_score": 91.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "workflow": "import-ingest-crons.yml",
-        "signature": "3056a0553a4fab3c",
-        "step": "set -euo pipefail",
-        "normalized_error": "cron-job.org rate limit ( ). cool off hours/overnight; do not re-run this workflow or parallel-retry. see docs/ops/dashboard-bridge.md#cron-joborg- -cool-off",
-        "run_id": "50451987286",
-        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/50451987286",
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for .github/workflows/import-ingest-crons.yml",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        ".github/workflows/import-ingest-crons.yml",
-        "scripts/import_cron_jobs.py",
-        "tests/test_import_cron_jobs.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "open"
     },
     {
       "id": "eng-20261218-02",
@@ -23877,7 +23839,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-19T03:37:59.954971+00:00",
+    "evaluated_at": "2026-12-19T06:18:35.016897+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
