@@ -359,6 +359,58 @@ def test_artifact_commit_preserves_newer_generated_at(tmp_path: Path):
     assert progress["defer"] == []
 
 
+def test_artifact_commit_preserves_newer_chart_last_date(tmp_path: Path):
+    """A late chart refresh must not rewind a committed close."""
+    remote, work = _seed_repo(tmp_path)
+    chart = work / "docs" / "data" / "charts" / "AEP.L.json"
+    _write(
+        chart,
+        json.dumps({"ticker": "AEP.L", "dates": ["2026-12-15", "2026-12-16"], "closes": [1, 2]})
+        + "\n",
+    )
+    _git(work, "add", "docs/data/charts")
+    _git(work, "commit", "-m", "seed chart")
+    _git(work, "push", "origin", "main")
+
+    other = tmp_path / "other"
+    _git(tmp_path, "clone", str(remote), str(other))
+    _git(other, "config", "user.email", "other@example.com")
+    _git(other, "config", "user.name", "other")
+    _write(
+        other / "docs" / "data" / "charts" / "AEP.L.json",
+        json.dumps({"ticker": "AEP.L", "dates": ["2026-12-16", "2026-12-18"], "closes": [2, 3]})
+        + "\n",
+    )
+    _git(other, "add", "docs/data/charts/AEP.L.json")
+    _git(other, "commit", "-m", "newer close")
+    _git(other, "push", "origin", "main")
+
+    _write(
+        chart,
+        json.dumps(
+            {
+                "ticker": "AEP.L",
+                "dates": ["2026-12-15", "2026-12-16"],
+                "closes": [1, 2],
+                "as_of": "2026-12-19T00:57:03+00:00",
+            }
+        )
+        + "\n",
+    )
+
+    result = _run_script(work, owned="docs/data/charts")
+    assert result.returncode == 0, result.stderr
+    assert "chart last date 2026-12-18 ahead of" in result.stderr
+
+    latest = tmp_path / "latest"
+    _git(tmp_path, "clone", str(remote), str(latest))
+    landed = json.loads(
+        (latest / "docs" / "data" / "charts" / "AEP.L.json").read_text(encoding="utf-8")
+    )
+    assert landed["dates"][-1] == "2026-12-18"
+    assert "as_of" not in landed
+
+
 def test_artifact_commit_lands_newer_screen_run_at(tmp_path: Path):
     """A newer screen run_at lands even when origin's generated_at is later.
 

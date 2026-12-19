@@ -25,6 +25,10 @@ on:
         description: "Request memos that were skipped for weekly_ops budget, using the screen snapshots recorded on those skips. Does not walk the book or set influences_live."
         type: boolean
         default: false
+      prices_only:
+        description: "Refresh strategy-book closes and commit charts only. Does not walk the book, request memos, or place demo orders."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -81,8 +85,49 @@ jobs:
             --workdir "${RUNNER_TEMP}/memo-catchup" \
             --publish-main
 
+  prices:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.prices_only == 'true' && github.event.inputs.memo_budget_catchup != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: bash scripts/gha_pip_install.sh -e .
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Refresh strategy-book closes
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-prices --repo-root .
+          else
+            ftse-strategy-book-prices --repo-root . --apply
+          fi
+
+      - name: Commit strategy-book close charts
+        env:
+          COMMIT_MESSAGE: "chore: strategy book closes [skip ci]"
+          GHA_COMMIT_LABEL: "Strategy book closes"
+          GHA_COMMIT_OWNED: |
+            docs/data/charts
+            docs/data/catalogue_charts
+            docs/data/strategy_book_closes.json
+            docs/data/sector_gate_chart_refill.json
+        run: bash scripts/gha_commit_artifacts.sh
+
   forward:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.memo_budget_catchup != 'true' }}
+    if: ${{ (github.event_name != 'workflow_dispatch' || github.event.inputs.memo_budget_catchup != 'true') && (github.event_name != 'workflow_dispatch' || github.event.inputs.prices_only != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

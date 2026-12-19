@@ -16,7 +16,7 @@ from value_investor.ops_monitor import (
     check_strategy_book_observe,
 )
 from value_investor.strategy_book_forward import TITLE_CLOSES_SHORT, TITLE_FAILED
-from value_investor.strategy_book_prices import run_close_refresh, short_markets
+from value_investor.strategy_book_prices import plan_close_refresh, run_close_refresh, short_markets
 
 
 def _write(path: Path, payload: dict) -> None:
@@ -261,3 +261,64 @@ def test_forward_loader_ignores_a_partial_bar_after_the_completed_session(
     assert specs, loaded["blocked"]
     assert specs[0].sessions[-1] == date(2026, 11, 9)
     assert specs[0].closes[-1] == 3.0
+
+
+def test_close_refresh_budget_takes_later_market_buy_tier_before_sector_pool(
+    tmp_path: Path,
+) -> None:
+    """A later market's buy tier is not starved by an earlier market's sector pool."""
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    history = data / "history"
+    history.mkdir(parents=True)
+    _write(
+        history / "run_20261104_120000.json",
+        {
+            "run_at": "2026-11-04T12:00:00Z",
+            "reports": [{"ticker": "AAA.L", "signal": "buy", "name": "AAA"}],
+        },
+    )
+    _write(
+        data / "latest.json",
+        {
+            "run_at": "2026-11-04",
+            "reports": [
+                {"ticker": "AAA.L", "signal": "buy", "sector": "Banks"},
+                {"ticker": "POOL1.L", "signal": "hold", "sector": "Banks"},
+                {"ticker": "POOL2.L", "signal": "hold", "sector": "Banks"},
+            ],
+        },
+    )
+    _write(
+        data / "market_status.json",
+        {"markets": [{"market_id": "sp500", "is_graduated": True}]},
+    )
+    sp_history = data / "library" / "markets" / "sp500" / "screen" / "history"
+    sp_history.mkdir(parents=True)
+    _write(
+        sp_history / "run_20261104_120000.json",
+        {
+            "run_at": "2026-11-04T12:00:00Z",
+            "reports": [{"ticker": "FIS", "signal": "buy", "name": "FIS"}],
+        },
+    )
+    screen = data / "library" / "markets" / "sp500" / "screen"
+    _write(screen / "latest_summary.json", {"run_at": "2026-11-04"})
+    (screen / "latest_signals.csv").write_text(
+        "ticker,sector,signal\nFIS,Technology,buy\n",
+        encoding="utf-8",
+    )
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    _write(charts / "AAA.L.json", {"dates": ["2026-11-03"], "closes": [1.0]})
+    _write(charts / "FIS.json", {"dates": ["2026-11-03"], "closes": [1.0]})
+
+    plan = plan_close_refresh(
+        repo_root=repo,
+        now=datetime(2026, 11, 5, 22, 0, tzinfo=UTC),
+        budget=2,
+    )
+    assert plan["markets"]["ftse350"]["refresh_tickers"] == ["AAA.L"]
+    assert plan["markets"]["sp500"]["refresh_tickers"] == ["FIS"]
+    assert plan["markets"]["ftse350"]["sector_pool_take"] == 0
+    assert plan["budget_take"] == 2

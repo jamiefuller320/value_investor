@@ -10397,6 +10397,32 @@ function renderAutomationSettingsSection(data, auto) {
     </div>`;
 }
 
+function renderFindingFamilies(log) {
+  const families = Array.isArray(log && log.families) ? log.families : [];
+  if (!families.length) return "";
+  const rows = families
+    .map((family) => {
+      const klass = family.classification || "";
+      const markets = Array.isArray(family.markets) ? family.markets.slice(0, 6).join(", ") : "";
+      return `<tr>
+        <td>${esc(family.title || "")}</td>
+        <td class="small">${esc(klass)}</td>
+        <td>${esc(String(family.count || ""))}</td>
+        <td class="small">${esc(markets || "—")}</td>
+      </tr>`;
+    })
+    .join("");
+  const proposals = families.filter((family) => family.classification === "strategy_process").length;
+  return `<h3>Finding families</h3>
+    <p class="small muted">${proposals} strategy proposal(s) wait for Accept or Discuss on the Daily hub. Data never applies those knobs.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Family</th><th>Class</th><th>Rows</th><th>Markets</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
 function renderDataSelfHealPanel(data) {
   const log = (data && data.self_heal_log) || null;
   if (!log) {
@@ -10460,6 +10486,7 @@ function renderDataSelfHealPanel(data) {
     </div>
     <h3>Open signatures</h3>
     ${openHtml ? `<ul class="self-heal-open">${openHtml}</ul>` : '<p class="muted">None.</p>'}
+    ${renderFindingFamilies(log)}
     <h3>Recent activity</h3>
     <div class="table-wrap">
       <table class="data-table">

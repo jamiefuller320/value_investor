@@ -262,8 +262,10 @@ def plan_close_refresh(
     file is too short for the sector gate's 126d trend and SMA inputs.
 
     Sector-pool members (every screened name the headwind gate scores) use the
-    same due rules. The per-run budget serves buy-tier due names first, then
-    sector-pool due names rotated through ``sector_gate_chart_refill.json``.
+    same due rules. The per-run budget serves every market's buy-tier and
+    open-episode due names first, then sector-pool due names rotated through
+    ``sector_gate_chart_refill.json``. Sector refill in an earlier market must
+    not consume the cap before a later market's buy tier is taken.
     """
     moment = _aware(now or datetime.now(UTC))
     paths = repo_paths(repo_root)
@@ -277,6 +279,7 @@ def plan_close_refresh(
     remaining = max(int(budget), 0)
     planned: dict[str, Any] = {}
     errors: list[str] = []
+    pending: list[dict[str, Any]] = []
     for market in markets:
         completed = latest_completed_session(market, moment)
         if completed is None:
@@ -333,29 +336,64 @@ def plan_close_refresh(
 
         cursor = _sector_gate_refill_cursor(paths, market) if sector_due else 0
         rotated = sector_due[cursor:] + sector_due[:cursor] if sector_due else []
+        pending.append(
+            {
+                "market": market,
+                "completed": completed,
+                "prior": prior,
+                "rows": rows,
+                "wanted": wanted,
+                "closed_at": closed_at,
+                "buy_due": buy_due,
+                "current": current,
+                "behind_session": behind_session,
+                "partial": partial,
+                "sector_only": sector_only,
+                "sector_due": sector_due,
+                "cursor": cursor,
+                "rotated": rotated,
+                "pool_rows": pool_rows,
+            }
+        )
 
-        take_buy = buy_due[:remaining]
+    # Buy-tier and open-episode names across every market, then sector refill.
+    # A per-market pass let the first markets' sector pools spend the whole cap
+    # (16 Dec 2026: sp500 and nasdaq100 buy-tier budget_take 0).
+    takes: dict[str, dict[str, list[str]]] = {}
+    for item in pending:
+        take_buy = item["buy_due"][:remaining]
         remaining -= len(take_buy)
-        take_sector = rotated[:remaining]
+        takes[item["market"]] = {"buy": take_buy, "sector": []}
+    for item in pending:
+        take_sector = item["rotated"][:remaining]
         remaining -= len(take_sector)
-        take = [*take_buy, *take_sector]
+        takes[item["market"]]["sector"] = take_sector
 
-        report_lookup = sector_pool_reports(pool_rows, buy_reports=rows)
-        buy_count = len(rows)
+    for item in pending:
+        market = item["market"]
+        take_buy = takes[market]["buy"]
+        take_sector = takes[market]["sector"]
+        take = [*take_buy, *take_sector]
+        report_lookup = sector_pool_reports(item["pool_rows"], buy_reports=item["rows"])
+        buy_count = len(item["rows"])
+        behind_session = item["behind_session"]
         share = (len(behind_session) / buy_count) if buy_count else 0.0
+        sector_only = item["sector_only"]
+        sector_due = item["sector_due"]
+        closed_at = item["closed_at"]
         planned[market] = {
-            "closes_through": completed.isoformat(),
-            "prior_session": prior.isoformat(),
+            "closes_through": item["completed"].isoformat(),
+            "prior_session": item["prior"].isoformat(),
             "buy_tier": buy_count,
             "sector_pool": len(sector_only),
             "sector_pool_due": len(sector_due),
             "sector_pool_take": len(take_sector),
-            "sector_pool_cursor": cursor,
-            "covered": len(wanted) + len(sector_only),
-            "would_refresh": len(buy_due) + len(sector_due),
-            "partial_bar": len(partial),
+            "sector_pool_cursor": item["cursor"],
+            "covered": len(item["wanted"]) + len(sector_only),
+            "would_refresh": len(item["buy_due"]) + len(sector_due),
+            "partial_bar": len(item["partial"]),
             "closed_at": closed_at.isoformat() if closed_at is not None else None,
-            "left_alone": len(current) + len(sector_only) - len(sector_due),
+            "left_alone": len(item["current"]) + len(sector_only) - len(sector_due),
             "budget_take": len(take),
             "refresh_tickers": take,
             "more_than_one_session_behind": len(behind_session),

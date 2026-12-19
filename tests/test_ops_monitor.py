@@ -576,6 +576,45 @@ def test_apply_auto_fixes_dispatches_stale_catalogue_and_quiet_archive():
     assert findings[4].fixed is False and findings[4].auto_fixable is False
 
 
+def test_apply_auto_fixes_dispatches_prices_only_close_refresh():
+    from value_investor.engineering_recovery import RecoveryResult
+
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="research",
+            title="Strategy book closes stale",
+            summary="sp500: 136 of 136 buy-tier names are more than one session behind.",
+            auto_fixable=True,
+        ),
+        OpsFinding(
+            severity="warn",
+            category="research",
+            title="Strategy book closes stale",
+            summary="nasdaq100: 42 of 42 buy-tier names are more than one session behind.",
+            auto_fixable=True,
+        ),
+    ]
+    calls: list[tuple[str, dict]] = []
+
+    def fake_dispatch(workflow_file, **kwargs):
+        calls.append((workflow_file, kwargs.get("inputs") or {}))
+
+    with (
+        patch("value_investor.ops_monitor.active_workflow_runs", return_value=[]),
+        patch("value_investor.ops_monitor.dispatch_workflow", side_effect=fake_dispatch),
+        patch(
+            "value_investor.ops_monitor.recover_engineering_queue",
+            return_value=RecoveryResult(),
+        ),
+    ):
+        fixes = apply_auto_fixes(findings, apply=True)
+
+    assert calls == [("strategy-book-forward.yml", {"prices_only": "true"})]
+    assert [row["action"] for row in fixes] == ["dispatch_closes_refresh"]
+    assert all(row.fixed for row in findings)
+
+
 def test_apply_auto_fixes_dispatch_failure_leaves_supervised():
     from value_investor.engineering_recovery import RecoveryResult
 
