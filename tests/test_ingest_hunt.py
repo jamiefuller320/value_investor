@@ -1086,3 +1086,29 @@ def test_head_claim_runs_the_head_loop_before_a_gap_probe(tmp_path: Path, monkey
     assert "pin_tickers" not in calls[0]
     assert calls[0]["max_targets"] == 1
     assert calls[0]["discovery_scan"] is False
+
+
+def test_maintenance_stops_after_idle_streak(tmp_path: Path, monkeypatch):
+    state: dict = {
+        "built": True,
+        "planned": True,
+        "plan": {"action": "skip", "code": "no_gaps", "markets": [], "max_targets": 0, "max_runtime_seconds": 1.0},
+        "attempted": [],
+        "loops": [],
+        "errors": [],
+        "run_idle_streak": 3,
+        "early_stop": {"reason": "idle_streak", "names_processed": 9, "idle_streak": 3},
+    }
+    payload = maintenance_slice(
+        state,
+        library_root=tmp_path,
+        policy_path=tmp_path / "policy.json",
+        data_dir=tmp_path,
+        markets=[],
+        max_bodies=20,
+        slot_runtime=3600.0,
+        deadline_epoch=None,
+    )
+    assert payload["action"] == "idle"
+    assert payload["reason"] == "early_stop"
+    assert payload["early_stop"]["reason"] == "idle_streak"

@@ -100,6 +100,13 @@ add a cron:
 - `.github/workflows/library-ingest-sprint.yml` — `scripts/ingest_hunt_commit.sh --catalogue screen`
 - `.github/workflows/library-ingest-sprint-2.yml` — `--catalogue handoff`
 
+Artifact commits batch by **10 names** or **600 seconds** (env:
+`ARTIFACT_COMMIT_BATCH_NAMES`, `ARTIFACT_COMMIT_BATCH_SECONDS`), plus before the
+job commit-reserve and at the end. A lane run stops early when the walk is idle
+or **three** consecutive names add no filing bodies (`INGEST_EARLY_STOP_IDLE_STREAK`;
+catalogue screen counts a gain only when a buy handoff is queued). The stop reason
+lands in `docs/data/library/ingest_lane_last_run.json` for ops-monitor (info).
+
 Venue order is US, Xetra (`d`), LSE (`l`), then CA (`.TO`, or `.V` when
 OpenFIGI shows only TSX Venture), PA (`.PA`), MC (`.MC`), SW (`.SW`), BE and
 BB (both Euronext Brussels, `.BR`; BB is the Trading 212 exchange code for
