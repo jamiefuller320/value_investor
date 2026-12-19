@@ -757,9 +757,27 @@ def main(argv: list[str] | None = None) -> int:
     signals_path = args.output_dir / "latest_signals.csv"
     signals.to_csv(signals_path, index=False)
 
+    ops_weekly_digest_text = ""
+    ops_weekly_digest_html = ""
+    digest_payload = None
+    if run_at.weekday() == 6:
+        try:
+            from value_investor.ops_weekly_digest import (
+                format_ops_weekly_digest_html,
+                format_ops_weekly_digest_text,
+                load_ops_weekly_digest,
+            )
+
+            digest_payload = load_ops_weekly_digest()
+            ops_weekly_digest_text = format_ops_weekly_digest_text(digest_payload)
+            ops_weekly_digest_html = format_ops_weekly_digest_html(digest_payload)
+        except Exception:  # noqa: BLE001 — digest block must not block Sunday mail
+            pass
+
     text_body = format_text_report(
         run_at=run_at_str,
         reports=reports,
+        ops_weekly_digest_text=ops_weekly_digest_text or None,
         run_diff=run_diff,
         deep_analysis=deep_analysis,
         backtest=backtest,
@@ -778,6 +796,7 @@ def main(argv: list[str] | None = None) -> int:
     html_body = format_html_report(
         run_at=run_at_str,
         reports=reports,
+        ops_weekly_digest_html=ops_weekly_digest_html or None,
         run_diff=run_diff,
         deep_analysis=deep_analysis,
         backtest=backtest,
@@ -895,6 +914,13 @@ def main(argv: list[str] | None = None) -> int:
         html_body=html_body,
         config=config,
     )
+    if digest_payload and ops_weekly_digest_text:
+        try:
+            from value_investor.ops_weekly_digest import mark_ops_weekly_digest_emailed
+
+            mark_ops_weekly_digest_emailed(digest_payload, now=run_at)
+        except Exception:  # noqa: BLE001
+            pass
     print(f"Email sent to {config.email_to}")
     return 0
 

@@ -385,6 +385,7 @@ def format_text_report(
     *,
     run_at: str,
     reports: list[CompanyReport],
+    ops_weekly_digest_text: str | None = None,
     run_diff: RunDiff | None = None,
     deep_analysis: DeepAnalysis | None = None,
     backtest: BacktestSummary | None = None,
@@ -406,6 +407,9 @@ def format_text_report(
         "=" * 60,
         "",
     ]
+
+    if ops_weekly_digest_text:
+        lines.extend([ops_weekly_digest_text.rstrip(), ""])
 
     if deep_analysis is not None:
         lines.extend(["DEEP ANALYSIS", "-" * 40, deep_analysis.full_text, ""])
@@ -518,6 +522,7 @@ def format_html_report(
     *,
     run_at: str,
     reports: list[CompanyReport],
+    ops_weekly_digest_html: str | None = None,
     run_diff: RunDiff | None = None,
     deep_analysis: DeepAnalysis | None = None,
     backtest: BacktestSummary | None = None,
@@ -669,12 +674,14 @@ def format_html_report(
     gap_fill_section = format_gap_fill_html(gap_fill_summary)
     director_section = format_director_escalation_candidates_html(director_escalation_candidates)
     post_run_section = format_post_run_review_html(post_run_review)
+    digest_section = ops_weekly_digest_html or ""
 
     return f"""<!DOCTYPE html>
 <html>
 <body style="font-family:Arial,sans-serif;color:#222;max-width:900px;margin:0 auto">
   <h2>{screen_label} Value Screen</h2>
   <p style="color:#666">{run_at}</p>
+  {digest_section}
   {deep_section}
   {backtest_section}
   {simulation_section}
