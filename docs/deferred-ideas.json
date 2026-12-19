@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T06:34:07+00:00",
+  "updated_at": "2026-12-19T10:18:19+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19250,6 +19250,22 @@
           }
         ]
       }
+    },
+    {
+      "id": "L760",
+      "category": "later",
+      "section": "ops",
+      "title": "Move bulk library data out of git",
+      "summary": "docs/data/library is 4 GB of the 5 GB data tree and the repo is 2.9 GB packed and growing. Move filing bodies and other bulk library artifacts to a separate data repo or object store, keeping manifests in git, so clones, CI checkouts and history stay small without losing any ingested data.",
+      "revisit_when": "Repo packed size passes 4 GB, GitHub warns on repo size, or clone/checkout time becomes a CI bottleneck",
+      "tags": [
+        "footprint",
+        "repo-size",
+        "library"
+      ],
+      "status": "open",
+      "source": "owner session 2026-12-19 (footprint containment)",
+      "added_at": "2026-12-19T10:18:19+00:00"
     }
   ],
   "fragments": [
