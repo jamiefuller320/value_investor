@@ -197,12 +197,19 @@ def _early_stop_idle(state: dict[str, Any], *, lane: str) -> dict[str, Any] | No
     return idle_payload_from_early_stop(state, stop, lane=lane)
 
 
+def _hunt_lane_key(lane: str, stream: int = 1) -> str:
+    if lane == "sprint" and int(stream) == 2:
+        return "sprint_2"
+    return lane
+
+
 def _finalize_hunt_slice(
     state: dict[str, Any], payload: dict[str, Any], *, lane: str
 ) -> dict[str, Any]:
     from value_investor.ingest_lane_early_stop import hunt_should_stop, record_hunt_slice
 
-    record_hunt_slice(state, payload)
+    lane_key = str(state.get("hunt_lane") or lane)
+    record_hunt_slice(state, payload, lane=lane_key)
     stop = hunt_should_stop(state)
     if stop and str(payload.get("action") or "") == "ran":
         out = dict(payload)
@@ -963,6 +970,7 @@ def maintenance_slice(
         deadline_epoch=deadline_epoch,
         slot=_buy_tier_slot("maintenance"),
     )
+    state.setdefault("hunt_lane", "maintenance")
     return _finalize_hunt_slice(state, payload, lane="maintenance")
 
 
@@ -1204,6 +1212,7 @@ def sprint_slice(
     planner: Callable[[], dict[str, Any]] | None = None,
     fetch_one: Callable[[list[str], set[str], float], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    state.setdefault("hunt_lane", _hunt_lane_key("sprint", stream))
     early_idle = _early_stop_idle(state, lane="sprint")
     if early_idle is not None:
         early_idle["lane"] = "sprint"

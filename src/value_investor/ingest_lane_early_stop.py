@@ -2,16 +2,95 @@
 
 from __future__ import annotations
 
+import math
 import os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from value_investor.library_ingest_scheduler import improved_count
+from value_investor.library_ingest_scheduler import MOVE_ON_NOTHING_IMPROVES, improved_count
 from value_investor.storage import read_json, write_json
 
-DEFAULT_IDLE_STREAK_LIMIT = 3
 DEFAULT_LANE_RUN_PATH = Path("docs/data/library/ingest_lane_last_run.json")
+_FALSE_STOP_TARGET = 0.05
+_STREAK_FLOOR = 10
+_STREAK_FALLBACK = 25
+
+# Measured from committed logs (2026-12-19). K is the smallest integer ≥ floor with
+# N * p * (1-p)^K < 0.05 (union-bound false-stop risk within one run).
+LANE_CALIBRATION: dict[str, dict[str, float | int]] = {
+    "maintenance": {
+        "N": 199,
+        "p": 0.1982,
+        "K": 31,
+        "source": "docs/data/library/maintenance_capacity.json target_count_total (mean); "
+        "p from docs/data/library/euro_ingest_health_log.json improved/targets (recent)",
+    },
+    "sprint": {
+        "N": 24,
+        "p": 0.7605,
+        "K": 10,
+        "source": "N=workflow max_targets; p from markets/sp500/ingest_health_log.json",
+    },
+    "sprint_2": {
+        "N": 24,
+        "p": 0.8916,
+        "K": 10,
+        "source": "N=workflow max_targets; p from markets/nasdaq100/ingest_health_log.json (stream-2 proxy)",
+    },
+    "catalogue_handoff": {
+        "N": 24,
+        "p": 0.6931,
+        "K": 10,
+        "source": "N=handoff budget; p from catalogue_explorer.json done handoffs "
+        "(ingest_no_improve_passes==0)",
+    },
+}
+
+LANE_DEFAULT_K: dict[str, int] = {lane: int(row["K"]) for lane, row in LANE_CALIBRATION.items()}
+
+
+def calibrated_idle_streak_limit(
+    lane: str,
+    *,
+    false_stop_target: float = _FALSE_STOP_TARGET,
+    floor: int = _STREAK_FLOOR,
+    fallback: int = _STREAK_FALLBACK,
+) -> int:
+    """K from calibration table, env override, or recompute from stored N/p."""
+    env_key = f"INGEST_EARLY_STOP_IDLE_STREAK_{lane.upper()}"
+    if env_key in os.environ:
+        try:
+            return max(1, int(os.environ[env_key]))
+        except (TypeError, ValueError):
+            pass
+    if "INGEST_EARLY_STOP_IDLE_STREAK" in os.environ:
+        try:
+            return max(1, int(os.environ["INGEST_EARLY_STOP_IDLE_STREAK"]))
+        except (TypeError, ValueError):
+            pass
+    row = LANE_CALIBRATION.get(lane)
+    if row:
+        return int(row["K"])
+    return fallback
+
+
+def compute_idle_streak_k(
+    N: float,
+    p: float,
+    *,
+    false_stop_target: float = _FALSE_STOP_TARGET,
+    floor: int = _STREAK_FLOOR,
+    fallback: int = _STREAK_FALLBACK,
+) -> int:
+    """Smallest K≥floor with N * p * (1-p)^K below false_stop_target."""
+    if N <= 0 or p <= 0 or p >= 1:
+        return fallback
+    for k in range(floor, 500):
+        if N * p * ((1.0 - p) ** k) < false_stop_target:
+            return k
+    return fallback
+
 
 EMPTY_BACKLOG_REASONS = frozenset(
     {
@@ -26,16 +105,6 @@ EMPTY_BACKLOG_REASONS = frozenset(
         "already_finished",
     }
 )
-
-_CATALOGUE_SCREEN_GAIN_KEYS = ("handoff_saved",)
-
-
-def idle_streak_limit() -> int:
-    raw = os.environ.get("INGEST_EARLY_STOP_IDLE_STREAK", str(DEFAULT_IDLE_STREAK_LIMIT))
-    try:
-        return max(1, int(raw))
-    except (TypeError, ValueError):
-        return DEFAULT_IDLE_STREAK_LIMIT
 
 
 def slice_improved_count(payload: dict[str, Any]) -> int | None:
@@ -56,22 +125,25 @@ def slice_improved_count(payload: dict[str, Any]) -> int | None:
     return None
 
 
-def slice_gained(payload: dict[str, Any]) -> bool:
-    """Conservative: unknown signals count as gained (do not advance idle streak)."""
+def explicit_non_gain(payload: dict[str, Any]) -> bool:
+    """True only when the slice explicitly reports zero improvement."""
     if str(payload.get("action") or "") != "ran":
         return False
-    for key in _CATALOGUE_SCREEN_GAIN_KEYS:
-        if payload.get(key):
-            return True
-    if payload.get("filing_parity"):
-        return True
     move_on = str(payload.get("move_on") or "")
-    if move_on == "nothing_improves":
-        return False
+    if move_on == MOVE_ON_NOTHING_IMPROVES:
+        return True
+    if "improved" not in payload:
+        loop = payload.get("loop")
+        if not (isinstance(loop, dict) and "improved" in loop):
+            return False
     improved = slice_improved_count(payload)
-    if improved is not None:
-        return improved > 0
-    return True
+    return improved is not None and improved <= 0
+
+
+def pass_improves_nothing(payload: dict[str, Any]) -> bool:
+    return str(payload.get("action") or "") == "ran" and str(
+        payload.get("move_on") or ""
+    ) == MOVE_ON_NOTHING_IMPROVES
 
 
 def empty_backlog(payload: dict[str, Any]) -> bool:
@@ -81,30 +153,45 @@ def empty_backlog(payload: dict[str, Any]) -> bool:
     )
 
 
-def catalogue_explore_gained(payload: dict[str, Any]) -> bool:
-    """Catalogue screen: handoff queue growth is the filing-path signal."""
-    if str(payload.get("action") or "") != "ran":
-        return False
-    if payload.get("handoff_saved"):
-        return True
-    return False
-
-
 def catalogue_handoff_gained(payload: dict[str, Any]) -> bool:
     if str(payload.get("action") or "") != "ran":
+        return False
+    ingest = payload.get("ingest")
+    if isinstance(ingest, dict) and ingest.get("error"):
         return False
     improved = slice_improved_count(payload)
     if improved is not None:
         return improved > 0
-    ingest = payload.get("ingest")
-    if isinstance(ingest, dict) and ingest.get("error"):
-        return False
-    return False
+    return True
 
 
-def record_hunt_slice(state: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any] | None:
+def _latch_early_stop(
+    state: dict[str, Any],
+    *,
+    reason: str,
+    names: int,
+    streak: int,
+    lane: str | None = None,
+    detail: str | None = None,
+) -> dict[str, Any]:
+    early: dict[str, Any] = {
+        "reason": reason,
+        "names_processed": names,
+        "idle_streak": streak,
+    }
+    if lane:
+        early["lane"] = lane
+    if detail:
+        early["detail"] = detail
+    state["early_stop"] = early
+    return early
+
+
+def record_hunt_slice(
+    state: dict[str, Any], payload: dict[str, Any], *, lane: str
+) -> dict[str, Any] | None:
     """Update run counters; return early_stop when this run should end."""
-    limit = idle_streak_limit()
+    limit = calibrated_idle_streak_limit(lane)
     names = int(state.get("run_names_processed") or 0)
     streak = int(state.get("run_idle_streak") or 0)
 
@@ -114,26 +201,39 @@ def record_hunt_slice(state: dict[str, Any], payload: dict[str, Any]) -> dict[st
             "names_processed": names,
             "idle_streak": streak,
             "detail": str(payload.get("reason") or ""),
+            "lane": lane,
         }
         state.pop("early_stop", None)
         return None
 
+    if pass_improves_nothing(payload):
+        names += 1
+        state["run_names_processed"] = names
+        return _latch_early_stop(
+            state,
+            reason="nothing_improves",
+            names=names,
+            streak=streak,
+            lane=lane,
+        )
+
     if str(payload.get("action") or "") == "ran":
         names += 1
         state["run_names_processed"] = names
-        if slice_gained(payload):
-            streak = 0
-        else:
+        if explicit_non_gain(payload):
             streak += 1
-        state["run_idle_streak"] = streak
+            state["run_idle_streak"] = streak
+        else:
+            streak = 0
+            state["run_idle_streak"] = 0
         if streak >= limit:
-            early = {
-                "reason": "idle_streak",
-                "names_processed": names,
-                "idle_streak": streak,
-            }
-            state["early_stop"] = early
-            return early
+            return _latch_early_stop(
+                state,
+                reason="idle_streak",
+                names=names,
+                streak=streak,
+                lane=lane,
+            )
     return None
 
 
@@ -143,7 +243,7 @@ def hunt_should_stop(state: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def hunt_run_early_stop(state: dict[str, Any]) -> dict[str, Any] | None:
-    """Latched idle-streak stop or the last natural empty-backlog idle."""
+    """Latched stop or the last natural empty-backlog idle."""
     stop = hunt_should_stop(state)
     if stop is not None:
         return stop
@@ -170,7 +270,7 @@ def record_catalogue_slice(
     *,
     mode: str,
 ) -> dict[str, Any] | None:
-    limit = idle_streak_limit()
+    lane = "catalogue_handoff" if mode == "handoff" else "catalogue_screen"
     names = int(state.get("run_names_processed") or 0)
     streak = int(state.get("run_idle_streak") or 0)
 
@@ -180,35 +280,38 @@ def record_catalogue_slice(
             "names_processed": names,
             "idle_streak": streak,
             "detail": str(payload.get("reason") or ""),
-            "lane": f"catalogue_{mode}",
+            "lane": lane,
         }
         state.pop("early_stop", None)
         return None
 
+    if mode == "screen":
+        if str(payload.get("action") or "") == "ran":
+            state["run_names_processed"] = names + 1
+        return None
+
+    limit = calibrated_idle_streak_limit("catalogue_handoff")
     if str(payload.get("action") or "") != "ran":
         return None
 
     names += 1
     state["run_names_processed"] = names
-    gained = (
-        catalogue_handoff_gained(payload)
-        if mode == "handoff"
-        else catalogue_explore_gained(payload)
-    )
-    if gained:
+    imp = slice_improved_count(payload)
+    if catalogue_handoff_gained(payload):
         streak = 0
-    else:
+    elif imp is not None and imp <= 0:
         streak += 1
+    else:
+        streak = 0
     state["run_idle_streak"] = streak
     if streak >= limit:
-        early = {
-            "reason": "idle_streak",
-            "names_processed": names,
-            "idle_streak": streak,
-            "lane": f"catalogue_{mode}",
-        }
-        state["early_stop"] = early
-        return early
+        return _latch_early_stop(
+            state,
+            reason="idle_streak",
+            names=names,
+            streak=streak,
+            lane=lane,
+        )
     return None
 
 
@@ -246,3 +349,10 @@ def write_lane_run_summary(
     payload["by_lane"] = by_lane
     payload["updated_at"] = row["updated_at"]
     write_json(path, payload, compact=False)
+
+
+def false_stop_check(N: float, p: float, K: int) -> float:
+    """Return N * p * (1-p)^K for runbook arithmetic."""
+    if p <= 0 or p >= 1:
+        return math.nan
+    return float(N) * float(p) * ((1.0 - float(p)) ** int(K))

@@ -2673,8 +2673,10 @@ def cmd_ingest_hunt_finish(args: argparse.Namespace) -> int:
 
         early_stop = hunt_run_early_stop(state)
         names_processed = int(state.get("run_names_processed") or 0)
+        lane_key = str(state.get("hunt_lane") or args.lane)
         payload = {
             "lane": args.lane,
+            "hunt_lane": lane_key,
             "finished": True,
             "matrix_parallel_enabled": False,
             "early_stop": early_stop,
@@ -2682,7 +2684,7 @@ def cmd_ingest_hunt_finish(args: argparse.Namespace) -> int:
         }
         try:
             write_lane_run_summary(
-                lane=args.lane,
+                lane=lane_key,
                 early_stop=early_stop,
                 names_processed=names_processed,
                 path=args.root / "ingest_lane_last_run.json",

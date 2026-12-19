@@ -1091,13 +1091,14 @@ def test_head_claim_runs_the_head_loop_before_a_gap_probe(tmp_path: Path, monkey
 def test_maintenance_stops_after_idle_streak(tmp_path: Path, monkeypatch):
     state: dict = {
         "built": True,
+        "hunt_lane": "maintenance",
         "planned": True,
         "plan": {"action": "skip", "code": "no_gaps", "markets": [], "max_targets": 0, "max_runtime_seconds": 1.0},
         "attempted": [],
         "loops": [],
         "errors": [],
-        "run_idle_streak": 3,
-        "early_stop": {"reason": "idle_streak", "names_processed": 9, "idle_streak": 3},
+        "run_idle_streak": 31,
+        "early_stop": {"reason": "idle_streak", "names_processed": 9, "idle_streak": 31},
     }
     payload = maintenance_slice(
         state,
