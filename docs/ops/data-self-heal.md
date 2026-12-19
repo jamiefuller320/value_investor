@@ -59,7 +59,7 @@ fails `tests/test_data_self_heal.py` until it is classified. The
 | Trigger | What it sees |
 |---------|----------------|
 | `workflow_run` completed | Failure and `timed_out` on every data workflow. A success whose job still has a failed step (continue-on-error) is a warning. |
-| Hourly `17 * * * *` | Unfixed `warn`/`fail` findings in categories `ingest` and `artifacts`, and workflow findings that name a data workflow. Findings with `auto_fixable: true` stay on the ops-monitor heal path. |
+| Hourly `17 * * * *` and `47 * * * *` | Unfixed `warn`/`fail` findings in categories `ingest` and `artifacts`, and workflow findings that name a data workflow. Findings with `auto_fixable: true` stay on the ops-monitor heal path. The second slot covers a skipped GitHub cron. Schedule uses its own concurrency group so a `workflow_run` cannot cancel a pending sweep. Every invocation, including a clean `workflow_run` success, reconciles the activity log. |
 
 Signature: `sha256(workflow + step + normalized error)[:16]`. The normalizer
 strips timestamps, run ids, SHAs, and digit runs, so "after 40 attempts" and
@@ -121,10 +121,10 @@ pack Python modules.
 - Post-merge verify: the next run of that workflow. Success marks the row
   verified. The same signature again reverts the merge commit and counts as a
   failed attempt.
-- Each sweep reconciles open rows from `engineering_tasks.json` and later
-  workflow runs. A merged task becomes `awaiting_verify` and then verified
-  or reverted. A parked task is marked parked. A missing or failed task is
-  `dispatch_failed`.
+- Each invocation, including a clean `workflow_run` success, reconciles open
+  rows from `engineering_tasks.json` and later workflow runs. A merged task
+  becomes `awaiting_verify` and then verified or reverted. A parked task is
+  marked parked. A missing or failed task is `dispatch_failed`.
 - Per signature: 2 playbook actions a day, and a human after 2 failed fix
   attempts. Those bounds do not limit how many signatures can be opened.
 - Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
@@ -136,7 +136,9 @@ pack Python modules.
   auto-merge allowlist.
 - Playbook commands accept only a numeric run id, a registry workflow file,
   and a `eng-YYYYMMDD-NN` task id.
-- Concurrency group `data-self-heal` so two heal jobs do not overwrite the log.
+- Concurrency group `data-self-heal-<event>` so a frequent `workflow_run`
+  cannot cancel a pending hourly sweep. Two heal jobs of the same event still
+  serialize.
 
 ## Finding families {#finding-families}
 
@@ -150,12 +152,17 @@ The Strategy dashboard Inputs tab shows those families, not one row per market.
 | Class | What happens |
 |-------|----------------|
 | **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
-| **Strategy process improvement** | A gate threshold, rule, book design, or memo-policy change. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
-| **Info** | Listed on the Inputs tab and otherwise ignored. |
+| **Strategy process improvement** | Allowlist only: a finding that proposes changing a strategy rule, threshold, exit, or book design. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
+| **Info** | Listed on the Inputs tab and otherwise ignored. An unknown warn that is not a data-category defect and not on the strategy allowlist stays here, not on the owner-proposal path. |
+
+A data-category warn (`ingest`, `artifacts`, `research`, `workflows`,
+`engineering`) defaults to a data-input defect. A lookback finding whose cited
+runs all predate the latest fix on that area waits for fresh evidence and does
+not dispatch a code task.
 
 Serve order follows P1: strategy-book and memo-ranking families, then gate
-coverage, then the rest. One chart refill and one new engineering dispatch per
-run, still inside the global daily dispatch cap. Gap closure uses the existing
+coverage, then the rest. One chart refill per run. Engineering dispatches in
+one sweep may continue until the global daily dispatch cap. Gap closure uses the existing
 batching. The loop does not rememo or spray ingest, and it does not edit a
 gate module.
 
