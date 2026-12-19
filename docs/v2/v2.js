@@ -21,13 +21,14 @@
     library_decision_input_inventory: "../data/library_decision_input_inventory.json",
     market_status: "../data/market_status.json",
     ops_status: "../data/ops_status.json",
+    self_heal_log: "../data/self_heal_log.json",
     human_tasks_board: "../data/human_tasks_board.json",
     human_tasks_checklist: "../human_tasks_checklist.json",
     human_task_acks: "../data/human_task_acks.json",
     daily_focus: "../data/daily_focus.json",
   };
 
-  const OPTIONAL_DATA_FILES = new Set(["strategy_book_forward_status.json"]);
+  const OPTIONAL_DATA_FILES = new Set(["strategy_book_forward_status.json", "self_heal_log.json"]);
 
   const PLACEHOLDER_TABS = [
     {
@@ -562,6 +563,116 @@
     });
   }
 
+  function normalizeFindingTitle(title) {
+    return String(title || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\b\d+(?:\/\d+)?\b/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/^[ .:-]+|[ .:-]+$/g, "");
+  }
+
+  function classifyFindingFamily(family) {
+    const title = String(family.normalized_title || family.title || "").toLowerCase();
+    const dataNeedles = [
+      "coverage gap",
+      "closes stale",
+      "closes short",
+      "input gap",
+      "input gaps",
+      "stale",
+      "missing",
+      "short of",
+      "overlay_bound",
+      "bind gap",
+    ];
+    const strategyNeedles = [
+      "threshold",
+      "knob",
+      "rule change",
+      "memo policy",
+      "memo-policy",
+      "book design",
+      "gate threshold",
+    ];
+    const infoNeedles = [
+      "refreshed",
+      "fresh",
+      "(observe)",
+      "spend this week",
+      "reviews queued",
+      "demo period",
+      "demo slippage",
+      "fx rates",
+      "proof board",
+      "fair value",
+      "memo-ranking cost",
+      "fallback reliance",
+      "observe refreshed",
+      "shadow refreshed",
+    ];
+    if (dataNeedles.some((n) => title.includes(n))) return "data_input";
+    if (strategyNeedles.some((n) => title.includes(n))) return "strategy_process";
+    if (String(family.severity || "") === "info") return "info";
+    if (infoNeedles.some((n) => title.includes(n))) return "info";
+    if (family.severity === "warn" || family.severity === "fail") return "strategy_process";
+    return "info";
+  }
+
+  function groupFindingFamilies(findings) {
+    const grouped = new Map();
+    for (const finding of findings || []) {
+      if (!finding || typeof finding !== "object" || finding.fixed) continue;
+      const title = String(finding.title || "").trim();
+      if (!title || title.toLowerCase().startsWith("data self-heal")) continue;
+      const key = normalizeFindingTitle(title);
+      let family = grouped.get(key);
+      if (!family) {
+        family = {
+          title,
+          normalized_title: key,
+          severity: String(finding.severity || ""),
+          summaries: [],
+          markets: [],
+          names: [],
+          count: 0,
+        };
+        grouped.set(key, family);
+      }
+      family.count += 1;
+      const summary = String(finding.summary || "");
+      if (summary && !family.summaries.includes(summary)) family.summaries.push(summary);
+      const marketRe = /\b([a-z][a-z0-9_]{1,24})(?::|\s+\()/g;
+      const shortMarkets = new Set(["aex", "aim", "atx", "dax", "smi", "sti"]);
+      let marketMatch;
+      while ((marketMatch = marketRe.exec(summary))) {
+        const market = marketMatch[1];
+        const marketLike =
+          market !== "insufficient_data" &&
+          (shortMarkets.has(market) || market.includes("_") || /\d/.test(market));
+        if (marketLike && !family.markets.includes(market)) family.markets.push(market);
+      }
+      const tickerMark = summary.toLowerCase().indexOf("first tickers:");
+      if (tickerMark >= 0) {
+        const tail = summary.slice(tickerMark + "first tickers:".length).split(". ")[0];
+        for (const part of tail.split(",")) {
+          const token = part.trim().replace(/\.$/, "");
+          if (token && token.toLowerCase() !== "none" && !family.names.includes(token)) {
+            family.names.push(token);
+          }
+        }
+      }
+      const severity = String(finding.severity || "");
+      if (severity === "fail" || (severity === "warn" && family.severity !== "fail")) {
+        family.severity = severity;
+      }
+    }
+    return Array.from(grouped.values()).map((family) => {
+      family.classification = classifyFindingFamily(family);
+      return family;
+    });
+  }
+
   function isFtseBuyTierRow(row) {
     if (!row || typeof row !== "object") return false;
     if (row.in_buy_tier === true) return true;
@@ -910,13 +1021,28 @@
       .join("");
 
     const rel = filterRelevantOpsFindings(ops);
-    const opsRows = rel.length
-      ? rel
-          .map((f) => {
-            return `<tr><td>${esc(f.title || "")}</td><td>${esc(f.severity || "")}</td><td>${esc(f.summary || "")}</td></tr>`;
+    const families = groupFindingFamilies(rel);
+    const opsRows = families.length
+      ? families
+          .map((family) => {
+            const markets = (family.markets || []).slice(0, 8).join(", ") || "—";
+            const names = (family.names || []).slice(0, 6).join(", ") || "—";
+            const klass =
+              family.classification === "data_input"
+                ? "data input"
+                : family.classification === "strategy_process"
+                  ? "strategy proposal"
+                  : "info";
+            return `<tr><td>${esc(family.title || "")}</td><td>${esc(klass)}</td><td>${esc(
+              String(family.count || 0)
+            )}</td><td>${esc(markets)}</td><td>${esc(names)}</td></tr>`;
           })
           .join("")
-      : '<tr><td colspan="3">No matching findings (or not yet available).</td></tr>';
+      : '<tr><td colspan="5">No matching findings (or not yet available).</td></tr>';
+    const proposals = families.filter((family) => family.classification === "strategy_process");
+    const proposalNote = proposals.length
+      ? `${proposals.length} strategy proposal(s) wait for Accept or Discuss on the Daily hub. Nothing here applies a gate, rule, or memo policy.`
+      : "No strategy proposals on this ops run. Data-input families go to data self-heal. Info families are listed and left alone.";
 
     return `
       <section class="v2-panel">
@@ -962,10 +1088,12 @@
 
         <div class="v2-card">
           <h2>Relevant ops findings</h2>
-          <p class="v2-panel-meta">${ops && ops.run_at ? `Ops run ${esc(ops.run_at)}` : ""}</p>
+          <p class="v2-panel-meta">${ops && ops.run_at ? `Ops run ${esc(ops.run_at)}. ` : ""}${esc(
+            proposalNote
+          )}</p>
           <div class="v2-table-wrap">
             <table class="v2-table">
-              <thead><tr><th>Title</th><th>Severity</th><th>Summary</th></tr></thead>
+              <thead><tr><th>Family</th><th>Class</th><th>Rows</th><th>Markets</th><th>Names</th></tr></thead>
               <tbody>${opsRows}</tbody>
             </table>
           </div>
@@ -1160,4 +1288,6 @@
   window.__dashboardV2DataPaths = DATA_PATHS;
   window.__dashboardV2OptionalDataFiles = OPTIONAL_DATA_FILES;
   window.__dashboardV2ParseJson = parseDashboardJson;
+  window.__dashboardV2GroupFindingFamilies = groupFindingFamilies;
+  window.__dashboardV2FilterRelevantOpsFindings = filterRelevantOpsFindings;
 })();

@@ -95,6 +95,26 @@ def _cmd_run(args: argparse.Namespace) -> int:
             for row in swept:
                 row["executed"] = _execute(list(row.get("commands") or []))
         results.extend(swept)
+        from value_investor.finding_families import handle_finding_families
+
+        families = handle_finding_families(
+            findings,
+            log_path=Path(args.log_path),
+            tasks_path=Path(args.tasks_path),
+            config_path=Path(args.config_path),
+            data_dir=Path(args.data_dir),
+            apply=bool(args.apply),
+        )
+        if args.apply:
+            for row in families:
+                commands = [
+                    cmd
+                    for cmd in (row.get("commands") or [])
+                    if cmd and cmd[0] != "ftse-strategy-book-prices"
+                ]
+                if commands:
+                    row["executed"] = _execute(commands)
+        results.extend(families)
     revert_sha = ""
     for row in results:
         if row.get("revert_sha"):

@@ -6892,6 +6892,39 @@ def run_ops_monitor(
     dispatch = evaluate_engineering_dispatch(tasks_path=tasks_path, open_prs=open_prs)
     should_dispatch = dispatch.should_dispatch or sync_report.should_redispatch
 
+    try:
+        from value_investor.finding_families import (
+            family_health_findings,
+            handle_finding_families,
+        )
+
+        finding_rows = [row.to_dict() for row in findings]
+        status_dir = Path(status_path).parent
+        committed_status = Path(status_path).resolve() == DEFAULT_STATUS_PATH.resolve()
+        handle_finding_families(
+            finding_rows,
+            log_path=status_dir / "self_heal_log.json",
+            tasks_path=tasks_path,
+            config_path=status_dir / "self_heal_config.json",
+            data_dir=status_dir,
+            apply=bool(apply_fixes and committed_status),
+        )
+        for row in family_health_findings(
+            log_path=status_dir / "self_heal_log.json",
+            config_path=status_dir / "self_heal_config.json",
+        ):
+            findings.append(
+                OpsFinding(
+                    severity=row["severity"],
+                    category=row["category"],
+                    title=row["title"],
+                    summary=row["summary"],
+                    auto_fixable=False,
+                )
+            )
+    except Exception:  # noqa: BLE001 — family loop must not drop the ops report
+        logger.exception("finding family loop failed")
+
     report = OpsMonitorReport(
         run_at=run_at,
         overall=_overall_status(findings),

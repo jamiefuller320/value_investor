@@ -126,6 +126,46 @@ pack Python modules.
   and a `eng-YYYYMMDD-NN` task id.
 - Concurrency group `data-self-heal` so two heal jobs do not overwrite the log.
 
+## Finding families {#finding-families}
+
+Every ops-monitor run, and the hourly self-heal sweep, groups unfixed findings
+into families. The family key is the title with counts and dates removed, so
+fourteen "Strategy book closes stale" rows are one signature. The stored family
+lists the affected markets and the first names.
+
+The Strategy dashboard Inputs tab shows those families, not one row per market.
+
+| Class | What happens |
+|-------|----------------|
+| **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
+| **Strategy process improvement** | A gate threshold, rule, book design, or memo-policy change. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
+| **Info** | Listed on the Inputs tab and otherwise ignored. |
+
+Serve order follows P1: strategy-book and memo-ranking families, then gate
+coverage, then the rest. One chart refill and one new engineering dispatch per
+run, still inside the global daily dispatch cap. Gap closure uses the existing
+batching. The loop does not rememo or spray ingest, and it does not edit a
+gate module.
+
+"Strategy book closes stale" and "Strategy book closes short of session" share
+one root cause: the close-refresh budget spent earlier markets before later
+buy tiers. Both families are recorded as delegated to the prices-only close
+refresh. This loop does not dispatch a second price job for either family.
+
+A family that stays open for `finding_persistence_days` (default 3), or that
+returns after a verified clear, gets a root-cause task instead of another
+symptomatic heal. Activity rows use `kind=finding` in `self_heal_log.json`.
+
+Health findings, both warn-only and never auto-fixed:
+
+| Finding | Severity | When |
+|---------|----------|------|
+| **Data self-heal finding families** | info | The last run stored a family list and none is overdue |
+| **Data self-heal finding families need a root cause** | warn | A data-input family stayed open or recurred and has no root-cause task |
+
+Owner Accept or Discuss on a strategy proposal is
+`weekday-finding-family-proposals` in the human checklist.
+
 ## Activity log {#activity-log}
 
 `docs/data/self_heal_log.json` stores, per row: signature, run link, action
