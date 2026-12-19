@@ -2669,7 +2669,10 @@ def cmd_ingest_hunt_finish(args: argparse.Namespace) -> int:
 
         payload = finish_maintenance_hunt(state, library_root=args.root)
     else:
-        from value_investor.ingest_lane_early_stop import hunt_run_early_stop, write_lane_run_summary
+        from value_investor.ingest_lane_early_stop import (
+            hunt_run_early_stop,
+            write_lane_run_summary,
+        )
 
         early_stop = hunt_run_early_stop(state)
         names_processed = int(state.get("run_names_processed") or 0)
