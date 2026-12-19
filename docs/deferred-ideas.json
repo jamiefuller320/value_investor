@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T06:34:07+00:00",
+  "updated_at": "2026-12-19T11:56:46+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -1450,7 +1450,7 @@
       "section": "learning",
       "title": "LLM synthesis layer for periodic learning-track meta-reports",
       "summary": "Monthly or quarterly agent pass that reads learning_tracks_review.json, learning_tracks_exit_shadow.json, and historical_analysis_summary.json and produces a human-readable diagnosis (AI vs control, grace vs rules, cost drag, suggested experiments). Uses frontier/API-pool models; keep automated knobs deterministic.",
-      "revisit_when": "\u22658 weeks of learning_tracks_review marks and \u226515 closed exit-shadow cohorts; paper-auto artifacts stable",
+      "revisit_when": ">=8 weeks learning_tracks_review on active books (ai_judgment_matched30_fair, buy_tier_matched30_fair, owner-strategy-book-v0 controls) and >=15 exit-shadow cohorts.",
       "tags": [
         "meta-analysis",
         "llm",
@@ -2432,7 +2432,7 @@
       "section": "research",
       "title": "Panic-deployment buy ladder (staged adds on index drawdown)",
       "summary": "Optional inverse overlay: pre-defined tranches to add to high-conviction watchlist when index is in stress (e.g. FTSE \u22125% week) without changing base value screen signals. Paper track only; measure vs rules control.",
-      "revisit_when": "Primary learning track has \u22658 weeks marks and cash deployment policy is defined for live capital",
+      "revisit_when": "buy_tier_matched30_fair or strategy-book bench has >=8 weeks marks and deployment policy defined for live capital path.",
       "tags": [
         "risk",
         "geopolitical",
@@ -2940,7 +2940,7 @@
       "section": "research",
       "title": "Graduated loser-filter tightening ladder experiment",
       "summary": "Complement winner-selection calibration with an observe-only paper track or offline_sim that steps portfolio knobs tighter on a schedule (or when bottom-quartile buy-tier names enter the book), ranking primarily on exclude_rate and bottom_buy_tier_held rather than catch_rate. Mirrors momentum_grace track pattern; keeps N3 screen thresholds frozen.",
-      "revisit_when": "Primary AI track has \u22658 acted rebalance_log entries and knob calibration still shows negligible min_conviction/sector_cap discrimination",
+      "revisit_when": "ai_judgment_matched30_fair has >=8 acted rebalance passes and knob calibration still shows weak discrimination \u2014 observe-only loser-filter ladder.",
       "tags": [
         "paper_knobs",
         "offline_sim",
@@ -7529,7 +7529,7 @@
       "section": "learning",
       "title": "Opportunity-cost rotation instead of always exiting demoted buy-tier",
       "summary": "Softer than always exit_confirm on off-target buy-tier: only free capital when higher-conviction buys are skipped for cash. Preserves long holds for lifecycle experiments when the buy pipeline is idle; still unblocks sleeves when targets need funding. Ranked books vs buy_tier_level remain the dual instrument.",
-      "revisit_when": "Hold-buffer twin or strand-A buy_tier_level / matched-30 exit cohorts show over-churn on demoted buy-tier names \u2014 then consider opportunity-cost rotation observe twin (do not edit live exit knobs mid-flight)",
+      "revisit_when": "Hold-buffer or buy_tier_level exit cohort shows over-churn on demoted buy-tier \u2014 opportunity-cost rotation observe twin.",
       "tags": [
         "rotation",
         "lifecycle",
@@ -9084,7 +9084,7 @@
       "section": "not_now",
       "title": "Do not switch memos to on-request while accumulate gate is live",
       "summary": "Pure on-request memo generation would starve weekday AI-judgment of research_verdict=accumulate labels. Keep scheduled verdict production (or a filing-derived replacement) until that gate changes.",
-      "revisit_when": "Primary track no longer requires research_verdict=accumulate, or a cheap always-on structured verdict path ships",
+      "revisit_when": "Strategy-book (owner-strategy-book-v0) signal-day / ai_judgment_matched30_fair path no longer requires research_verdict=accumulate, or cheap always-on structured verdict ships.",
       "tags": [
         "memo",
         "ai_judgment",
@@ -9175,7 +9175,7 @@
       "section": "learning",
       "title": "Execute DCA on frozen epoch-0 buy_tier_level (or spawn a DCA twin)",
       "summary": "Epoch-0 is the lump-sum control for the entry-DCA overlay. Executing 4x weekly (or spawning a per-market DCA twin) on those books would destroy the frozen cohort lab. Keep scoring as overlay; first optional execute stays on graduated_allocation after adoption-plan gates.",
-      "revisit_when": "entry_dca_adoption_plan paper_execute_graduated is ready AND a human asks whether the FTSE buy_tier_level first-entry cohort should get a second executed book (default still no \u2014 overlay on the same holdings)",
+      "revisit_when": "entry_dca_adoption_plan execute stage ready AND human asks about DCA twin \u2014 default buy_tier_level overlay, not graduated_allocation.",
       "tags": [
         "dca",
         "epoch-0",
@@ -10537,7 +10537,7 @@
       "section": "not_now",
       "title": "Live capital dynamic rotation before paper evidence thickens",
       "summary": "Broad-portfolio capital recycling (skim end-of-cycle, fund new growth-cycle entries) should stay paper/observe-only until primary track beats ^FTSE and rules control with graduated sizing shadow, not just equal-weight top-N rotation.",
-      "revisit_when": "Stage 2b exit criteria met; graduated-sizing shadow beats equal-weight in walk-forward replay; human tasks checklist promotion gate signed off",
+      "revisit_when": "Stage 2b exit on ai_judgment_matched30_fair vs buy_tier_matched30_fair; graduated-sizing evidence on matched-30 shadow \u2014 human checklist sign-off.",
       "tags": [
         "capital-allocation",
         "live-capital",
@@ -11716,7 +11716,7 @@
       "section": "not_now",
       "title": "Live LLM sell overlay without evidence trail",
       "summary": "Do not give LLM hard veto / sell authority on Suite A live books without durable exit_reason + citations. Observe-only llm_agree_veto_shadow is wired; prefer still_in_buy_set twin for capital-path churn. Promote hard veto only via cold-start/epoch after disagreement marks.",
-      "revisit_when": "Thick llm_agree_veto_shadow disagreement cohort on the primary (after Phase-1 LLM judge if owner starts it \u2014 Project store docs/ai-path-roadmap.md) justifies hard veto; review marks on Sunday AI path scoreboard (human checklist sunday-ai-path-scoreboard), not mid-week chat; evidence schema wired 2026-10-01; still_in_buy_set twin frozen 2026-10-06 \u2014 cold-start/epoch only",
+      "revisit_when": "Thick llm_agree_veto_shadow on owner-strategy-book-v0 or ai_judgment_matched30_fair plus Sunday AI-path scoreboard theme before hard veto cold-start.",
       "tags": [
         "llm",
         "sell",
@@ -11850,7 +11850,7 @@
       "section": "learning",
       "title": "Promote LLM agree/veto shadow to hard veto",
       "summary": "Observe-only llm_agree_veto_shadow is live. Promote to hard veto on live capital only after thick disagreement marks vs still_in_buy_set twin, fail-closed evidence on every live-bound card, and an explicit cold-start/epoch \u2014 never mid-flight Suite A edit.",
-      "revisit_when": "llm_agree_veto_shadow multi-week marks on the primary show material veto-on-sell agreement AND authorize_live_llm_influence gate is reviewed (still_in_buy_set twin frozen 2026-10-06)",
+      "revisit_when": "llm_agree_veto_shadow marks on ai_judgment_matched30_fair / strategy-book sells and authorize_live_llm_influence review \u2014 cold-start epoch only.",
       "tags": [
         "llm",
         "agree-veto",
@@ -11871,7 +11871,7 @@
       "section": "learning",
       "title": "LLM agree/veto judge-spec A/B challenger",
       "summary": "After multi-week llm_agree_veto_shadow marks, run an observe-only second judge_spec (heuristic tweak or bounded LLM) writing parallel cards with judge_spec_id; never influences_live. Compare disagreement themes vs still_in_buy_set twin before any live prompt swap.",
-      "revisit_when": "learning_tracks_llm_agree_veto shows multi-week marks with a concrete disagreement theme on the live judgment path (matched-30 / N210 / llm_agree_veto_shadow), and a human picks Option 2/3 from docs/refinement-learning-loops.md",
+      "revisit_when": "Multi-week llm_agree_veto_shadow on ai_judgment_matched30_fair with concrete disagreement theme; human picks judge spec.",
       "tags": [
         "llm",
         "agree-veto",
@@ -11909,7 +11909,7 @@
       "section": "learning",
       "title": "DCA dynamic tranche sizing from intervening behaviour",
       "summary": "After fixed-cadence graduation marks, score an observe-only dynamic add policy (vary remaining tranche size from rank/signal drift or adverse move between marks). Keep separate from ID and timing questions; do not mid-flight rewrite graduated_allocation executes.",
-      "revisit_when": "entry_dca overlay has thick completed-window marks on a stable leading cadence (or paper_execute_graduated running) and timing-shift Q1 counterfactuals are scored or parked",
+      "revisit_when": "Thick entry_dca overlay marks on buy_tier_level or matched-30 DCA twin with stable leading cadence.",
       "tags": [
         "dca",
         "refinement",
@@ -11943,7 +11943,7 @@
       "section": "learning",
       "title": "Mid-flight rewrite of graduated DCA cadence on live books",
       "summary": "After DCA graduates, refine via overlay counterfactuals or a new cold-start/twin \u2014 never silently change tranche count/timing on the running graduated_allocation (or primary) book mid-flight.",
-      "revisit_when": "A documented DCA refinement twin/cold-start is authorised after Q1/Q2 overlay evidence; human asks for epoch promotion",
+      "revisit_when": "DCA refinement twin authorised on buy_tier_level / strategy-book epoch only.",
       "tags": [
         "dca",
         "epoch",
@@ -12709,7 +12709,7 @@
       "section": "learning",
       "title": "AI-gate twin book with a binding gate (no conviction floor)",
       "summary": "ai_judgment and rules held identical names on 31/31 logged days: min_conviction 0.6 leaves 5-12 names, all research 'accumulate', so the AI gate never binds. A twin where the gate binds would test it, but a cross-sectional accumulate-vs-not instrument on weekly snapshots answers the same question faster without another 3-name book.",
-      "revisit_when": "Weekly snapshots carry research_verdict and the cross-sectional AI-gate spread shows a 90% interval above zero",
+      "revisit_when": "Weekly snapshots cross-sectional accumulate-vs-not spread shows 90% interval above zero (no new 3-name stress twins).",
       "tags": [
         "ai-gate",
         "tracks",
@@ -12731,9 +12731,11 @@
         "tracks",
         "costs"
       ],
-      "status": "open",
+      "status": "done",
       "source": "Suite A vs B review (agent, 2026-10-06)",
-      "added_at": "2026-10-06T08:23:41+00:00"
+      "added_at": "2026-10-06T08:23:41+00:00",
+      "updated_at": "2026-12-19T11:55:12+00:00",
+      "status_note": "2026-10-06 assessment-model amalgamation shipped fair-cost primary/control (PR #1000 triage); Suite A stress twins frozen with final records in assessment_model.json. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "L546",
@@ -13103,7 +13105,7 @@
       "section": "learning",
       "title": "Lower trade-plan structural take-profit floors on a fair-cost twin",
       "summary": "With fair round trips (~0.5%) bound in L405, take-profit is set by structural floors (10% above buy, 8% above spot, 1.5x reward:risk) sized for 6% stress. Lowering them changes sell urgency in capital_allocation, so test on a cold-start twin of ai_judgment_fair rather than editing the live config.",
-      "revisit_when": "Hold-buffer twin (L541) has its first readiness read on the assessment scoreboard, or take-profit hits become a material share of primary exits in exit_shadow",
+      "revisit_when": "Cold-start take-profit twin parented on ai_judgment_matched30_fair after L541 readiness or material take-profit share in exit_shadow on matched-30.",
       "tags": [
         "trade-plan",
         "costs",
@@ -13121,7 +13123,7 @@
       "section": "learning",
       "title": "Exit-timing archive held-book ingest after the assessment-model freeze",
       "summary": "ftse-exit-timing-archive still ingests held-book hold/swap episodes from frozen rules/ai_judgment rebalance logs, so that pool stops growing. Switching to primary/control drops the older frozen episodes; a union double-counts overlapping picks. Decide: switch with a dated cutover, or union with dedupe by ticker/open date.",
-      "revisit_when": "exit_timing_near_miss or live hold/swap readiness nears its closed-count target, or the archive closed counts stay flat for 4 Sundays",
+      "revisit_when": "Dated cutover: exit-timing archive held-book ingest from ai_judgment_matched30_fair/buy_tier_matched30_fair only (archive frozen episodes before cutover).",
       "tags": [
         "exit_timing",
         "assessment_model",
@@ -13322,7 +13324,7 @@
       "section": "learning",
       "title": "Core-plus-tactical paper twin measuring the tactical increment",
       "summary": "No paper book runs the two-prong strategy as defined: rules/AI/graduated books hold whole positions and only alert on tactical levels; the frozen technical book sells whole positions at them. Cold-start twin of ai_judgment_fair that splits each position per trade_plan core/tactical pct, trades only the tactical slice on its limit/stop/target, and reports tactical increment = twin NAV minus parent NAV after fair costs (stamp on each rebuy), plus upside forgone by tactical exits.",
-      "revisit_when": "User approves building it (proposed in the two-prong reassessment), or the hsr-v1 replay passes and the tactical prong becomes the next premise to test",
+      "revisit_when": "Owner approves tactical-increment twin cold-start on ai_judgment_matched30_fair (not frozen ai_judgment_fair / Suite A technical).",
       "tags": [
         "tactical",
         "core",
@@ -14661,7 +14663,7 @@
       "section": "learning",
       "title": "Delayed self-score of agree/veto shadow disagreements",
       "summary": "After a frozen post-decision window, re-score observe-only llm_agree_veto_shadow cards (esp. disagreements vs heuristic / still_in_buy_set) for correctness, write durable why-right/why-wrong analysis, and only then open a fail-closed observe refinement lane \u2014 never silent mid-flight judge/prompt edits or live influence.",
-      "revisit_when": "Phase-1 LLM agree/veto shadow has multi-week marks on the primary and Sunday AI path scoreboard shows a concrete disagreement theme (same readiness language as L511); freeze window length and outcome labels pre-registered before any eng.",
+      "revisit_when": "Phase-1 llm_agree_veto_shadow on owner-strategy-book-v0/ai_judgment_matched30_fair with pre-registered freeze window before refinement lane.",
       "tags": [
         "llm",
         "agree-veto",
@@ -15138,7 +15140,7 @@
       "section": "learning",
       "title": "Hardened ruleset proposals from cue-consumer MFT to new sealed twins",
       "summary": "Downstream of N222: when the mid-flight-tune sleeve has incorporation evidence, emit hardened_ruleset_proposal artifacts and re-test only as NEW sealed twins / cold-start observe seals (own registration_id). Never silent promote onto strand A; never mid-flight rewrite of existing sealed cue books; sealed re-test is a new epoch/identity. Distinct from N219 auto-promote of free-form agent mining.",
-      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "hardened-proposal",
@@ -15149,7 +15151,7 @@
       "status": "open",
       "source": "store docs/super-book-midflight-tune-2026-10-25.md",
       "added_at": "2026-10-25T07:29:38+00:00",
-      "updated_at": "2026-11-29T08:13:49+00:00",
+      "updated_at": "2026-12-19T11:55:12+00:00",
       "trigger": {
         "all": [
           {
@@ -15193,9 +15195,11 @@
         "accept-mediation",
         "mid-flight-tune"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "store docs/super-book-midflight-tune-2026-10-25.md",
-      "added_at": "2026-10-25T07:29:38+00:00"
+      "added_at": "2026-10-25T07:29:38+00:00",
+      "updated_at": "2026-12-19T11:55:12+00:00",
+      "status_note": "Mid-flight auto-apply knobs on cue_consumer_mft sleeve; instrument frozen 2026-11-29 with history-only pipeline. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "L629",
@@ -15222,7 +15226,7 @@
       "section": "learning",
       "title": "Novelty/similarity gate before cue-consumer sealed twin spawn",
       "summary": "Hard anti-noise: before sealing a child from a hardened proposal, reject or merge near-duplicates of existing lineage members (ruleset distance / shared levers / same cue+timing recipe fingerprint). Prefer merge into parent over a second similar active seal. Prevents dozens of similar models.",
-      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "novelty",
@@ -15242,7 +15246,7 @@
           }
         ]
       },
-      "updated_at": "2026-11-29T08:13:49+00:00"
+      "updated_at": "2026-12-19T11:55:12+00:00"
     },
     {
       "id": "N227",
@@ -15250,7 +15254,7 @@
       "section": "learning",
       "title": "Per-root concurrent sealed-child cap with cull/replace (super-book lineage)",
       "summary": "Hard cap on concurrent active sealed children per evolutionary_root_id (v0 default \u22643) plus O1/launch-queue global budget. At cap: cull or replace weakest before spawn \u2014 never accumulate. Cull criteria declared (fair-cost episode % and/or MoM levers) not opaque rank. Cull\u2260auto-promote survivor to live capital. Meta-first: no linear review load per child.",
-      "revisit_when": "Two completed strategy-book version reviews (completed_count >= 2 in docs/data/strategy_book_version_reviews.json). Owner, 2026-11-29: queued until the single track has run two reviews; spawn, novelty and cull would add parallel sealed children the version review cannot yet absorb.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "cap",
@@ -15272,7 +15276,7 @@
           }
         ]
       },
-      "updated_at": "2026-11-29T08:13:49+00:00"
+      "updated_at": "2026-12-19T11:55:12+00:00"
     },
     {
       "id": "L630",
@@ -15280,7 +15284,7 @@
       "section": "learning",
       "title": "Lineage tracking for evolutionary sealed forks from cue-consumer proposals",
       "summary": "Every spawned sealed child carries evolutionary_root_id, parent_proposal_id/parent_registration_id, and lineage_fork_id when start-point differs. Forks allowed only with explicit lineage; same declared cull logic applies across forks. Required for novelty gate and per-root caps.",
-      "revisit_when": "First hardened proposal ready to spawn; registration schema includes lineage markers before seal.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "lineage",
@@ -15289,7 +15293,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-93d64983-54dd-5774-b451-11565bce04bf",
-      "added_at": "2026-10-25T07:54:54+00:00"
+      "added_at": "2026-10-25T07:54:54+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L631",
@@ -15297,7 +15312,7 @@
       "section": "learning",
       "title": "Archive frozen cull losers from super-book sealed children (no active noise)",
       "summary": "Periodic cull removes weakest/similar children from the active observe set; retain frozen marks for credit-free mining/archive. Do not leave losers as active dashboard noise. Aligns meta-first attention preference.",
-      "revisit_when": "Cull cadence eng (with per-root cap) lands; archive path + dashboard nest under lineage root.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "cull",
@@ -15307,7 +15322,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-93d64983-54dd-5774-b451-11565bce04bf",
-      "added_at": "2026-10-25T07:54:54+00:00"
+      "added_at": "2026-10-25T07:54:54+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L632",
@@ -15472,7 +15498,7 @@
       "section": "learning",
       "title": "Novelty-gated sealed forks from mixable entry/exit lens policies",
       "summary": "Not infinite model variants. Lenses identify a broad entry or exit pattern; each has an appropriate policy (timing/pacing may differ per side); composition allowed (entry A + exit B). Prefer lenses on cue_consumer_mft. Sealed spawn only as few novelty-gated forks from those lens policies after closes-primary emit + cull proven \u2014 not parallel-model sprawl; hard anti-noise \u22643 active children/root.",
-      "revisit_when": "cue_consumer_mft closes-primary emit path live AND novelty+cull (N226/N227) proven on at least one thin spawn cycle; then consider novelty-gated forks from mixable entry/exit lens policies (not one book per situation)",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "judgment",
@@ -15484,7 +15510,18 @@
       "status": "open",
       "source": "https://cursor.com/agents/bc-25c49a7b-2857-559a-bfce-604c491c4931",
       "added_at": "2026-10-26T09:00:27+00:00",
-      "status_note": "2026-10-26 owner refine: lenses = broad entry/exit patterns with mixable policies (separate timing/pacing; entry A + exit B OK); spawn path = novelty-gated forks from lens policies, not sprawl. Revisit trigger unchanged in substance (emit + cull proven)."
+      "status_note": "2026-10-26 owner refine: lenses = broad entry/exit patterns with mixable policies (separate timing/pacing; entry A + exit B OK); spawn path = novelty-gated forks from lens policies, not sprawl. Revisit trigger unchanged in substance (emit + cull proven).",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L638",
@@ -15492,7 +15529,7 @@
       "section": "learning",
       "title": "Richer confidence and mitigation fields on post-sale autopsy cards",
       "summary": "Owner judgment-in-the-round ask: surface confidence and how-to-mitigate on sell/buy autopsy cards (alongside target/realism/market-agree). Extends Package M voice; alignment-only; do not invent reasons; fail-closed unknown. Distinct from L139 rebalance-log confidence and N27 live gating.",
-      "revisit_when": "judgment-in-the-round super-book rubric in use OR owner asks autopsy cards to mirror B5/B6/S5/S6 checklist fields; after current autopsy voice schema stable",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "autopsy",
         "confidence",
@@ -15502,7 +15539,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-25c49a7b-2857-559a-bfce-604c491c4931",
-      "added_at": "2026-10-26T09:00:27+00:00"
+      "added_at": "2026-10-26T09:00:27+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "N231",
@@ -15510,7 +15558,7 @@
       "section": "learning",
       "title": "Blanket post-sale autopsy clearance of mechanical exits",
       "summary": "Owner: little value analysing all max-days / leave-buy-cohort exits now; comments largely duplicate. Prefer identity-break and other non-mechanical sells; feed premature-sell and no-support downtrend lessons into super-book lenses.",
-      "revisit_when": "After identity-break cohort has thick commented marks and super-book judgment checklist is wired; or when mechanical exits show new distinct failure modes.",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "post-sale",
         "autopsy",
@@ -15518,7 +15566,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-994effe6-e4aa-5259-831d-07bf98409031",
-      "added_at": "2026-10-26T14:59:06+00:00"
+      "added_at": "2026-10-26T14:59:06+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:12+00:00"
     },
     {
       "id": "L639",
@@ -15571,7 +15630,7 @@
       "section": "ops",
       "title": "Q8B cohort head-cap / shrink helper beyond sticky propose",
       "summary": "Proposed non-mechanical cohort is ~78 ids. If owner finds that too large for a named checkpoint, add an explicit capped head-slice or book filter on propose-cohort \u2014 do not silently auto-shrink.",
-      "revisit_when": "Owner rejects freeze of full non_mechanical_open_autopsy_v0 set and asks for a smaller named slice",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "cue_consumer_mft",
@@ -15580,7 +15639,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-0a45c730-19fd-5dd4-8e12-8887ecf99fca",
-      "added_at": "2026-10-26T15:10:29+00:00"
+      "added_at": "2026-10-26T15:10:29+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:12+00:00"
     },
     {
       "id": "N233",
@@ -15595,9 +15665,11 @@
         "paper-auto",
         "anti-noise"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "https://cursor.com/agents/bc-0a45c730-19fd-5dd4-8e12-8887ecf99fca",
-      "added_at": "2026-10-26T15:10:29+00:00"
+      "added_at": "2026-10-26T15:10:29+00:00",
+      "updated_at": "2026-12-19T11:55:12+00:00",
+      "status_note": "Idea was explicit anti-goal (no fourth paper-auto track); cue_consumer_mft frozen 2026-11-29 \u2014 registration never desirable. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "L641",
@@ -15605,7 +15677,7 @@
       "section": "learning",
       "title": "Automatic missed-opportunity analysis for highest-performing not-bought names",
       "summary": "Owner lock (blind-split): beside lab/interesting deep autopsy, automatically analyze highest-performing names not bought as missed-opportunity feed for stock-choice / entry lens on the super book. Not full sealed-book manual autopsy; observe-only; does not block Q8B start.",
-      "revisit_when": "Blind-split entry_blind instrument ships or owner asks for missed-opportunity feed into cue_consumer_mft stock-choice lever",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "super-book",
         "autopsy",
@@ -15615,7 +15687,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-0a45c730-19fd-5dd4-8e12-8887ecf99fca",
-      "added_at": "2026-10-26T17:10:22+00:00"
+      "added_at": "2026-10-26T17:10:22+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "N234",
@@ -15658,7 +15741,7 @@
       "section": "learning",
       "title": "Blind-split auto lens_id from revisit outcomes",
       "summary": "Do not auto-assign lens_id or spawn sealed forks from autopsy revisit themes. Lenses harden via cue_consumer_mft + novelty/cull; learning_point_forward may hint lens_side only.",
-      "revisit_when": "mixable entry/exit lenses wired on lab (N228 path) and closes-primary emit+cull proven",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "autopsy",
         "lenses",
@@ -15667,7 +15750,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-428a006b-c063-51c3-8d96-dae28c3f8f59",
-      "added_at": "2026-10-26T15:12:37+00:00"
+      "added_at": "2026-10-26T15:12:37+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L644",
@@ -15675,7 +15769,7 @@
       "section": "learning",
       "title": "Missed-opportunity auto digest for blind autopsy / stock choice",
       "summary": "Companion observe stream (auto digest, ops-monitor wired) of the highest-performing not-bought cohort vs lab/buy path. Feeds super-book entry lenses and MoM stock-choice lever \u2014 not a manual autopsy of all sealed books. Cap cohort size; alignment-only.",
-      "revisit_when": "entry_blind v0 ships on lab/interesting OR super-book Q8B cohort freeze completes (whichever first); then design ranking metric + cap",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "autopsy",
         "missed-opportunity",
@@ -15685,7 +15779,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-428a006b-c063-51c3-8d96-dae28c3f8f59",
-      "added_at": "2026-10-26T17:11:47+00:00"
+      "added_at": "2026-10-26T17:11:47+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L645",
@@ -15716,9 +15821,11 @@
         "paper-auto",
         "observe"
       ],
-      "status": "open",
+      "status": "done",
       "source": "https://cursor.com/agents/bc-7a4e7273-7f3f-5d67-ba92-394d494e06bc",
-      "added_at": "2026-10-28T12:47:48+00:00"
+      "added_at": "2026-10-28T12:47:48+00:00",
+      "updated_at": "2026-12-19T11:55:13+00:00",
+      "status_note": "Package M walker + observe_utilization shipped (status_note); weekday paper-auto track for frozen lab book no longer needed. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "L647",
@@ -15726,7 +15833,7 @@
       "section": "learning",
       "title": "Remote LLM voice on N228 judgment checklist (still observe-only)",
       "summary": "Deterministic N228 cite fill ships on cue_consumer_mft decide trail. Optional later: remote LLM agree/veto prose on the same B1-B6/S1-S6 checklist with durable cites \u2014 influences_live=false until a separate promote gate; never Package L.",
-      "revisit_when": "Deterministic judgment fill has closed-episode volume and owner asks for LLM voice on lab decide (F1 shadow marks readable)",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "n228",
         "super-book",
@@ -15736,7 +15843,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-75990f2a-2e6d-5c9f-b4e0-422b5be6c2c5",
-      "added_at": "2026-10-28T14:45:35+00:00"
+      "added_at": "2026-10-28T14:45:35+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L648",
@@ -15767,9 +15885,11 @@
         "evolutionary",
         "anti-noise"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "daily-hub-2026-10-30",
-      "added_at": "2026-10-30T08:05:05+00:00"
+      "added_at": "2026-10-30T08:05:05+00:00",
+      "updated_at": "2026-12-19T11:55:12+00:00",
+      "status_note": "Evolutionary spawn hygiene on frozen cue_consumer_mft; first child spawn blocked by instrument freeze (observe-instrument-freezes.md 2026-11-29). (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "L649",
@@ -15777,7 +15897,7 @@
       "section": "learning",
       "title": "Entry-blind Accept/Comment themes as MFT stock_choice MoM prior",
       "summary": "Once entry_blind has a thicker actioned cohort (beyond today's 12 new / 2 history), roll recurring human themes into cue-consumer MFT stock_choice MoM priors \u2014 still observe-only, influences_live=false, no Package L.",
-      "revisit_when": "entry_blind actioned_history >= 24 and cue_consumer_mft MoM stock_choice leaves diagnostic_partial",
+      "revisit_when": "Two completed strategy-book version reviews on owner-strategy-book-v0 (completed_count >= 2 in docs/data/strategy_book_version_reviews.json); then implement spawn/novelty/cull as bench children under version review \u2014 not fresh cue_consumer_mft / parallel_timing_lenses marks.",
       "tags": [
         "entry-blind",
         "mft",
@@ -15787,7 +15907,18 @@
       ],
       "status": "open",
       "source": "daily-hub-2026-10-30",
-      "added_at": "2026-10-30T08:05:10+00:00"
+      "added_at": "2026-10-30T08:05:10+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L650",
@@ -15891,7 +16022,7 @@
       "section": "not_now",
       "title": "Sealed model zoo per hypothesis / slate winner",
       "summary": "Do not spawn a sealed observe model per competing hypothesis or per winning slate class. Anti-noise \u22643 active children/root still governs; lens/ruleset proposals go through novelty+cull \u2014 never one book per story.",
-      "revisit_when": "Mixable entry/exit lenses + novelty-gated sealed forks (L637) proven useful AND owner explicitly wants hypothesis-class twins \u2014 still under anti-noise caps.",
+      "revisit_when": "L637-style bench forks proven useful AND owner wants hypothesis-class children under anti-noise caps on strategy-book version review.",
       "tags": [
         "hypothesis-slate",
         "not-now",
@@ -15901,7 +16032,18 @@
       ],
       "status": "open",
       "source": "https://cursor.com/agents/bc-737a767d-d090-5db3-bf26-2172c00071e0",
-      "added_at": "2026-10-30T11:07:17+00:00"
+      "added_at": "2026-10-30T11:07:17+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_version_reviews.json",
+            "path": "completed_count",
+            "op": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "updated_at": "2026-12-19T11:55:13+00:00"
     },
     {
       "id": "L652",
@@ -15936,7 +16078,7 @@
       "section": "not_now",
       "title": "Multi-book NAV compete for shared slate candidates",
       "summary": "Do not stand up multiple capital/fund-NAV books racing the same candidate to claim credit for favourite vs late lens entries. Parallel timing lenses use per-lens fixed-stake episode marks (O3 alone-first) \u2014 distinct from N239 sealed-per-hypothesis zoo and from L652 observe lenses. Twins-over-edits if a capital-path experiment is ever wanted.",
-      "revisit_when": "Thick per-lens episode cohorts + owner explicitly wants a declared-incomparable capital twin race \u2014 still not back-label of favourite NAV; still anti-noise caps.",
+      "revisit_when": "Read-only analysis on frozen parallel_timing_lenses.json history OR after two owner-strategy-book-v0 version reviews if owner wants a new registered lens epoch (twins-over-edits).",
       "tags": [
         "hypothesis-slate",
         "not-now",
@@ -15954,7 +16096,7 @@
       "section": "not_now",
       "title": "Lens-concurrence risk / sizing layer",
       "summary": "Do not use pre-entry / same-window lens concurrence count to size down (concurrence=1), size up (many agree), or hard-avoid singles on live or mid-flight books. Observe-only concurrence companion stays folded into L652 (design lock \u00a710). Risk layer waits thick fair-cost + drawdown marks; if tested, twins-over-edits / cold-start epoch only \u2014 never mid-flight rewrite.",
-      "revisit_when": "Thick L652 per-lens + concurrence companion cohorts show durable correlation with fair-cost / milder drawdowns after liquidity/popularity falsify checks; owner explicitly authorizes a declared twin for sizing \u2014 still not strand A mid-flight.",
+      "revisit_when": "Read-only analysis on frozen parallel_timing_lenses.json history OR after two owner-strategy-book-v0 version reviews if owner wants a new registered lens epoch (twins-over-edits).",
       "tags": [
         "hypothesis-slate",
         "timing-lenses",
@@ -15973,7 +16115,7 @@
       "section": "learning",
       "title": "Thick concurrence LQ dashboard (lab learning)",
       "summary": "v0 lab learning strip shows concurrence mean + thin fair-cost-by-band join when data exists; a thick multi-band concurrence\u00d7outcome / drawdown LQ dashboard still waits for volume across bands.",
-      "revisit_when": "L652 has fair-cost marks across \u22652 concurrence bands with enough closed episodes to trust median joins (O3 alone-first framing)",
+      "revisit_when": "Read-only analysis on frozen parallel_timing_lenses.json history OR after two owner-strategy-book-v0 version reviews if owner wants a new registered lens epoch (twins-over-edits).",
       "tags": [
         "lab-learning",
         "L652",
@@ -16027,9 +16169,11 @@
         "L558",
         "frozen"
       ],
-      "status": "open",
+      "status": "done",
       "source": "https://cursor.com/agents/bc-7218759d-cb55-536f-b93c-4ac3b6a2b8bb",
-      "added_at": "2026-10-31T11:32:33+00:00"
+      "added_at": "2026-10-31T11:32:33+00:00",
+      "updated_at": "2026-12-19T11:55:14+00:00",
+      "status_note": "L558 trigger already retargeted to reviews.ai_judgment_matched30_fair.significance_gate.passed (2026-11-01); close meta-item L655. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "N242",
@@ -16120,7 +16264,7 @@
         "max-open-positions",
         "observe-twin"
       ],
-      "status": "open",
+      "status": "drop",
       "source": "https://cursor.com/agents/bc-fd6dcd93-ad7a-50c9-9da3-f80d68247b5e",
       "added_at": "2026-11-01T14:25:02+00:00",
       "trigger": {
@@ -16139,8 +16283,8 @@
           }
         ]
       },
-      "updated_at": "2026-11-01T22:24:43+00:00",
-      "status_note": "2026-11-01: owner locked same-book epoch-raise 30\u219250 (not twin) for lens volume; N245 done. Keep L658 later for a future dual-cap A/B (e.g. 100 twin or clean 30-vs-50 retrospective) \u2014 do not implement twin for this fork."
+      "updated_at": "2026-12-19T11:55:14+00:00",
+      "status_note": "Dual-cap twin reads cue_consumer_mft_observe.json fields that no longer refresh after 2026-11-29 freeze; owner already chose epoch raise cap50 (not twin). (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "N244",
@@ -16156,11 +16300,11 @@
         "mom",
         "anti-noise"
       ],
-      "status": "open",
+      "status": "done",
       "source": "https://cursor.com/agents/bc-fd6dcd93-ad7a-50c9-9da3-f80d68247b5e",
       "added_at": "2026-11-01T14:25:19+00:00",
-      "updated_at": "2026-11-01T22:24:19+00:00",
-      "status_note": "Keep not_now against mid-flight raise to 100; owner locked 50 only. Epoch-1 is mft-tune-spec-cap50-epoch1-v0."
+      "updated_at": "2026-12-19T11:55:13+00:00",
+      "status_note": "Owner locked mid-flight cap raise policy (epoch cap50, status_note 2026-11-01); frozen cue_consumer_mft makes further cap work moot. (frozen-book triage, owner-approved 2026-12-19)"
     },
     {
       "id": "N245",
@@ -16308,7 +16452,7 @@
       "section": "learning",
       "title": "Value-filtered swing twin with recovery-hold fallback",
       "summary": "Owner strategy (2026-11-03): buy fundamentally cheap names with no operating decline or sector-wide headwind at short-term price lows, sell at short-term highs, and if mis-timed hold for recovery. Live books instead exit on 'left top-N target set' after 2 screens (median hold 5d), never wait for a price low, have no price-high exit, and core_sell_trigger (sell only on hard avoid / research pass) runs only in two_lot_replay. Cold-start one fixed-stake twin: entry on price-low trigger within the value set; exit on short-term-high trigger; if underwater, switch to recovery-hold that exits only on thesis break (operating decline, sector headwind, hard avoid, research pass) or recovery to entry/fair value; cap recovery-hold share of book. Score swing episodes and recovery holds separately (hit rate, gain, time-to-recovery, loss on thesis break). Extends L541/L659 and L652 stub lenses.",
-      "revisit_when": "Owner opens a design pack for the swing twin, or L652 buy_support_bounce / sell_target_reached lenses get real fire rules",
+      "revisit_when": "Read-only analysis on frozen parallel_timing_lenses.json history OR after two owner-strategy-book-v0 version reviews if owner wants a new registered lens epoch (twins-over-edits).",
       "tags": [
         "swing",
         "timing",
@@ -19250,6 +19394,22 @@
           }
         ]
       }
+    },
+    {
+      "id": "L760",
+      "category": "later",
+      "section": "ops",
+      "title": "Move bulk library data out of git",
+      "summary": "docs/data/library is 4 GB of the 5 GB data tree and the repo is 2.9 GB packed and growing. Move filing bodies and other bulk library artifacts to a separate data repo or object store, keeping manifests in git, so clones, CI checkouts and history stay small without losing any ingested data.",
+      "revisit_when": "Repo packed size passes 4 GB, GitHub warns on repo size, or clone/checkout time becomes a CI bottleneck",
+      "tags": [
+        "footprint",
+        "repo-size",
+        "library"
+      ],
+      "status": "open",
+      "source": "owner session 2026-12-19 (footprint containment)",
+      "added_at": "2026-12-19T10:18:19+00:00"
     }
   ],
   "fragments": [
