@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T01:36:42.058377+00:00",
+  "generated_at": "2026-12-19T09:38:22.314706+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -1103,6 +1103,20 @@
               "buy_tier_level_dca_market": 2506.7
             },
             "market": 1075.93
+          },
+          {
+            "date": "2026-12-17",
+            "held": 977.38,
+            "nav": 977.38,
+            "held_stock": 977.38,
+            "cash": 0.0,
+            "positions": 67,
+            "contributed_capital": null,
+            "branches": {
+              "buy_tier_level_dca": 2414.46,
+              "buy_tier_level_dca_market": 2506.7
+            },
+            "market": 1075.93
           }
         ],
         "series": [
@@ -1162,16 +1176,16 @@
               "monthly_deposit": 500.0,
               "kind": "deposit_matched_index"
             },
-            "point_count": 60
+            "point_count": 61
           }
         ],
         "last": {
-          "date": "2026-12-16",
-          "held": 972.21,
+          "date": "2026-12-17",
+          "held": 977.38,
           "market": 1075.93,
-          "nav": 972.21,
+          "nav": 977.38,
           "positions": 67,
-          "excess_pct": -0.0964
+          "excess_pct": -0.091595
         }
       },
       "learning_depth": null,
