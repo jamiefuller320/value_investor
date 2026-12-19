@@ -189,8 +189,9 @@ than the primary on 48 counted mature forward episodes (2.5 SE, both halves).
 - **Capital-adjusted, lab only.** The nearest sealed-lab shapes without a pre-launch deadline
   earned more per capital-day than the primary on US development: `lab_ladder_newlow252` CDR
   **12.16%** and `lab_trail15_none` **13.01%** against the primary's **9.72%**; the round-2 pick
-  `lab_laddertier_tier` **11.39%**. Deadline shapes in the same labs did not beat that by as much
-  (`lab_trail15_deadline63` 12.18%, `lab_ladder_deadline32` 11.03%). These failed the lab pick on
+  `lab_laddertier_tier` **11.39%**. Within one exit family the deadline also lowers capital-day
+  return: trailing 15% with the 63-session deadline **12.18%**, without it **13.01%**
+  (`lab_trail15_none`) or **13.91%** (`lab_trail15_newlow252`). These failed the lab pick on
   `matched_excess_below_primary` (median matched excess), not on capital-days. Development window
   only; `evidence: false`.
 - **Capital path for primary** is in each store’s `capital` block (CDR, 20-slot book).
