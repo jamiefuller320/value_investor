@@ -115,6 +115,8 @@ SELF_HEAL_PATHS = frozenset(
         "docs/data/self_heal_log.json",
         "docs/data/self_heal_config.json",
         "tests/test_data_self_heal.py",
+        "src/value_investor/finding_families.py",
+        "tests/test_finding_families.py",
     }
 )
 
@@ -286,6 +288,7 @@ _DATA_NAME_TOKENS = (
     "gap_fill",
     "import_cron",
     "epoch0",
+    "overlay",
 )
 
 _STRATEGY_MARKERS = (
@@ -318,6 +321,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "composer_model": COMPOSER_MODEL,
     "escalation_model": ESCALATION_MODEL,
     "self_heal_recursion_cap": 1,
+    "finding_persistence_days": 3,
+    "chart_refill_budget": 8,
 }
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")

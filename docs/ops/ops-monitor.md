@@ -1024,6 +1024,13 @@ investment paths keep their gates. Runbook:
 | **Data self-heal loop** | info | false | The log has activity and no signature is waiting on a human |
 | **Data self-heal needs a human** | warn | false | A signature exhausted two automatic attempts (or the recursion cap) and has not since verified |
 | **Data self-heal loop stale** | warn | false | The log has entries and `updated_at` is older than 36 hours |
+| **Data self-heal finding families** | info | false | Ops-monitor grouped the current findings and no data-input family is overdue |
+| **Data self-heal finding families need a root cause** | warn | false | A data-input family stayed open for the persistence window, or recurred after a clear, without a root-cause task |
+
+Each ops-monitor run groups findings into families and routes them
+([finding families](data-self-heal.md#finding-families)). Data-input defects
+enter the self-heal loop. Strategy process changes become Daily-hub proposals
+and are never applied by Data. The Inputs tab shows families.
 
 The warn is the escalation the loop promised. It does not dispatch another
 fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest
