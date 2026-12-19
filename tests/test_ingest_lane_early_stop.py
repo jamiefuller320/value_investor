@@ -12,7 +12,7 @@ from value_investor.ingest_lane_early_stop import (
     record_catalogue_slice,
     record_hunt_slice,
 )
-from value_investor.library_ingest_scheduler import MOVE_ON_NOTHING_IMPROVES
+from value_investor.ingest_move_on import MOVE_ON_NOTHING_IMPROVES
 
 
 def test_empty_backlog_reasons():

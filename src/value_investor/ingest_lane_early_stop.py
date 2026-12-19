@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from value_investor.library_ingest_scheduler import MOVE_ON_NOTHING_IMPROVES, improved_count
+from value_investor.ingest_move_on import MOVE_ON_NOTHING_IMPROVES, improved_count
 from value_investor.storage import read_json, write_json
 
 DEFAULT_LANE_RUN_PATH = Path("docs/data/library/ingest_lane_last_run.json")
