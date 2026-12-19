@@ -2041,8 +2041,10 @@ def ops_findings_from_cue_consumer_mft(
     *,
     data_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
-    root = Path(data_dir) if data_dir is not None else DEFAULT_OUTPUT_DIR
-    freeze = instrument_freeze(LAB_ID, data_dir=root)
+    if data_dir is not None:
+        freeze = instrument_freeze(LAB_ID, data_dir=Path(data_dir))
+    else:
+        freeze = None
     if freeze is not None:
         return [
             frozen_finding_for_record(
