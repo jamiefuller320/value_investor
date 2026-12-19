@@ -389,7 +389,9 @@ def test_live_stores_stay_separate_and_match_thickness() -> None:
         assert bar["status"] == "insufficient_data"
         assert bar["passed"] is not True
         sealed = next(
-            row for row in registration["step_3_2_proof_numbers"] if row["requirement"] == bar["requirement"]
+            row
+            for row in registration["step_3_2_proof_numbers"]
+            if row["requirement"] == bar["requirement"]
         )
         assert bar["bar"] == sealed["bar"]
     assert report["forward"] == f"{observe['boards']['thickness_gate']['counted']} of 48"
