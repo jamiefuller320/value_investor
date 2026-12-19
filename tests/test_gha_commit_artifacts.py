@@ -228,9 +228,11 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_ranking_lab.json" in email
     forward = Path(".github/workflows/strategy-book-forward.yml").read_text(encoding="utf-8")
     assert 'cron: "30 21 * * 1-5"' in forward
-    # 120 is the hard stop after the close refresh, including observe memo
-    # requests. The weekly observe safety ceiling is $640 (1600 memos). Timeout unchanged.
-    assert "timeout-minutes: 120" in forward
+    # 180 leaves time to commit after observe memo requests. A 120-minute
+    # stop cancelled the 2026-12-19 catch-up walk during the artifact commit.
+    forward_job = forward.split("\n  forward:\n", 1)[1]
+    assert "timeout-minutes: 180" in forward_job
+    assert 'GHA_COMMIT_ATTEMPTS: "30"' in forward_job
     assert "docs/data/strategy_book_observe.json" in forward
     assert "docs/data/strategy_book_fx_rates.json" in forward
     assert "docs/data/strategy_book_proof_board.json" in forward

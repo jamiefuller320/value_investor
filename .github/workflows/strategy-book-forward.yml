@@ -129,7 +129,7 @@ jobs:
   forward:
     if: ${{ (github.event_name != 'workflow_dispatch' || github.event.inputs.memo_budget_catchup != 'true') && (github.event_name != 'workflow_dispatch' || github.event.inputs.prices_only != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
 
@@ -326,6 +326,10 @@ jobs:
         env:
           COMMIT_MESSAGE: "chore: strategy book forward [skip ci]"
           GHA_COMMIT_LABEL: "Strategy book forward"
+          # Catalogue-explorer writes main about once a minute. Five default
+          # retries lost the 2026-12-18 evening walk after the book had already
+          # been written. Match the other heavy artifact writers.
+          GHA_COMMIT_ATTEMPTS: "30"
         run: |
           set -euo pipefail
           MEMO_WRITTEN="$(python3 - <<'PY'
