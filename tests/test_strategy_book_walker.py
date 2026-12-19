@@ -534,6 +534,60 @@ def test_interim_standard_error_uses_entry_week_averages() -> None:
     assert boards["interim_read"]["standard_error"] == pytest.approx(paired["standard_error"])
 
 
+def test_paired_board_capital_days_use_column_hold_lengths() -> None:
+    def _row(
+        ticker: str,
+        column: str,
+        floor: float,
+        close: float,
+        *,
+        days: int,
+        launched: bool,
+    ) -> dict:
+        return {
+            "column": column,
+            "market": "ftse350",
+            "ticker": ticker,
+            "signal_session": "2024-01-02",
+            "fill_session": "2024-01-02",
+            "entry_week": "2024-W01",
+            "mature": True,
+            "status": "closed",
+            "launched": launched,
+            "decision_return_floor": floor,
+            "decision_return_close": close,
+            "fair_cost_return": floor,
+            "capital_return": close,
+            "stake": 100.0,
+            "held_calendar_days": days,
+            "held_sessions": days,
+            "provenance_missing": False,
+            "exit_reason": EXIT_FLOOR,
+            "recovery_label": False,
+            "matched_excess": 0.0,
+            "basket": {},
+            "snapshot": {},
+            "channels": {},
+            "bench": {},
+            "t212_listed": "unknown",
+            "regime": "regime_unknown",
+            "adjusted_signal": "buy",
+        }
+
+    primary = _row("A", COLUMN_PRIMARY, 0.10, 0.10, days=30, launched=True)
+    column = _row("A", COLUMN_LADDER, 0.10, 0.20, days=90, launched=False)
+    boards = build_boards([primary, column], scoring_date=date(2024, 8, 1))
+    paired = boards["paired_exits"][COLUMN_LADDER]
+    assert paired["mean_difference"] == pytest.approx(-0.10)
+    assert paired["capital_days_difference_sign"] == "column_minus_primary"
+    primary_only = capital_days_return([primary])
+    column_only = capital_days_return([column])
+    assert paired["primary_capital_days_return"] == pytest.approx(primary_only)
+    assert paired["column_capital_days_return"] == pytest.approx(column_only)
+    assert paired["capital_days_difference"] == pytest.approx(column_only - primary_only)
+    assert paired["unlaunched_capital_share"] == pytest.approx(1.0)
+
+
 def test_declining_opens_a_shadow_and_not_a_book_episode() -> None:
     closes = _decline() + [100.0, 104.0]
     result = _walk(_spec(closes, decline="declining", sector="sound"))

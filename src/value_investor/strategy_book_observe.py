@@ -3399,6 +3399,21 @@ def _group_weeks(episodes: list[dict[str, Any]], value_of) -> dict[str, list[flo
     return grouped
 
 
+def _stake_days(rows: list[dict[str, Any]]) -> float:
+    return sum(
+        float(episode.get("held_calendar_days") or 0) * float(episode.get("stake") or 0)
+        for episode in rows
+    )
+
+
+def _unlaunched_capital_share(rows: list[dict[str, Any]]) -> float | None:
+    total = _stake_days(rows)
+    if total <= 0:
+        return None
+    unlaunched = [episode for episode in rows if not episode.get("launched")]
+    return _stake_days(unlaunched) / total
+
+
 def _paired_board(episodes: list[dict[str, Any]], column: str) -> dict[str, Any]:
     primary = {
         (episode["market"], episode["ticker"], episode["signal_session"]): episode
@@ -3407,6 +3422,8 @@ def _paired_board(episodes: list[dict[str, Any]], column: str) -> dict[str, Any]
     diffs: list[float] = []
     by_week: dict[str, list[float]] = defaultdict(list)
     better = 0
+    paired_primary: list[dict[str, Any]] = []
+    paired_column: list[dict[str, Any]] = []
     for episode in episodes:
         if episode.get("column") != column or not episode.get("mature"):
             continue
@@ -3423,6 +3440,15 @@ def _paired_board(episodes: list[dict[str, Any]], column: str) -> dict[str, Any]
         by_week[str(base.get("entry_week"))].append(diff)
         if diff > 0:
             better += 1
+        paired_primary.append(base)
+        paired_column.append(episode)
+    primary_capital = capital_days_return(paired_primary)
+    column_capital = capital_days_return(paired_column)
+    capital_diff = (
+        None
+        if primary_capital is None or column_capital is None
+        else float(column_capital) - float(primary_capital)
+    )
     return {
         "column": column,
         "n": len(diffs),
@@ -3431,6 +3457,11 @@ def _paired_board(episodes: list[dict[str, Any]], column: str) -> dict[str, Any]
         "mean_difference": _mean(diffs),
         "standard_error": entry_week_standard_error(by_week),
         "share_primary_better": None if not diffs else better / len(diffs),
+        "primary_capital_days_return": primary_capital,
+        "column_capital_days_return": column_capital,
+        "capital_days_difference": capital_diff,
+        "capital_days_difference_sign": "column_minus_primary",
+        "unlaunched_capital_share": _unlaunched_capital_share(paired_column),
     }
 
 
