@@ -25,7 +25,9 @@ on:
     types: [completed]
   schedule:
     # Hourly sweep of data-category findings. Offset from the engineering queue.
+    # A second slot covers a GitHub cron skip; the sweep is idempotent.
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +36,10 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: data-self-heal
+  # Keep schedule/dispatch out of the workflow_run group. GitHub cancels a
+  # pending run when a newer run joins the same group, and data workflows
+  # complete often enough to drop the hourly sweep.
+  group: data-self-heal-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -71,8 +76,8 @@ jobs:
               return;
             }
             if (conclusion !== 'success') {
-              set('should_heal', 'false');
-              set('mode', conclusion || 'ignored');
+              set('should_heal', 'true');
+              set('mode', 'reconcile');
               return;
             }
             const { data } = await github.rest.actions.listJobsForWorkflowRun({
@@ -90,8 +95,8 @@ jobs:
               }
             }
             excerpt = excerpt.replace(/[\r\n]/g, ' ').slice(0, 180);
-            set('should_heal', excerpt ? 'true' : 'false');
-            set('mode', excerpt ? 'warning' : 'clean');
+            set('should_heal', 'true');
+            set('mode', excerpt ? 'warning' : 'reconcile');
             set('warning_excerpt', excerpt);
 
   heal:
@@ -103,6 +108,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Refresh main before heal
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
 
       - uses: actions/setup-python@v6
         with:
@@ -135,7 +145,15 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             ARGS+=(--sweep)
           fi
-          if [ -n "${RUN_ID:-}" ]; then
+          if [ "$MODE" = "reconcile" ] && [ -n "${RUN_ID:-}" ]; then
+            ARGS+=(
+              --workflow-name "$WORKFLOW_NAME"
+              --conclusion "${CONCLUSION:-success}"
+              --run-id "$RUN_ID"
+              --run-url "${RUN_URL:-}"
+              --head-branch "${HEAD_BRANCH:-main}"
+            )
+          elif [ -n "${RUN_ID:-}" ]; then
             ARGS+=(
               --workflow-name "$WORKFLOW_NAME"
               --conclusion "${CONCLUSION:-}"

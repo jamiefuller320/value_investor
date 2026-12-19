@@ -1025,8 +1025,8 @@ investment paths keep their gates. Runbook:
 [data-self-heal.md](data-self-heal.md).
 
 `check_data_self_heal` reads `docs/data/self_heal_log.json`. Each self-heal
-sweep reconciles that log from the engineering queue and later workflow runs
-before it classifies a new failure.
+invocation, including a clean workflow success, reconciles that log from the
+engineering queue and later workflow runs before it classifies a new failure.
 
 | Finding | Severity | `auto_fixable` | When |
 |---------|----------|----------------|------|
