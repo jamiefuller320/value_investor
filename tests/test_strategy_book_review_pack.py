@@ -15,11 +15,17 @@ from value_investor.strategy_book_review_pack import (
     STORE_FAILED_TITLE,
     build_review_pack,
     challenger_minus_primary_from_paired_mean,
+    compute_comparison_promotion_bar,
     ops_findings_from_strategy_book_review_pack,
     refresh_strategy_book_review_pack,
     review_due_state,
 )
-from value_investor.strategy_book_rules import BENCH_COLUMNS, COLUMN_LADDER
+from value_investor.strategy_book_rules import (
+    BENCH_COLUMNS,
+    BENCH_MIN_COUNTED,
+    COLUMN_LADDER,
+    COLUMN_PRIMARY,
+)
 
 
 def test_sign_conversion_paired_mean() -> None:
@@ -212,6 +218,126 @@ def test_collect_ops_findings_includes_check() -> None:
     import inspect
 
     assert "check_strategy_book_review_pack" in inspect.getsource(collect_ops_findings)
+
+
+def _pair_episodes(
+    index: int,
+    *,
+    week: str,
+    primary_floor: float,
+    column_close: float,
+    capital_ret: float = 0.05,
+    column_capital_ret: float | None = None,
+    days: int = 30,
+) -> list[dict]:
+    ticker = f"T{index:03d}"
+    base = {
+        "market": "ftse350",
+        "ticker": ticker,
+        "signal_session": f"2024-01-{index % 28 + 1:02d}",
+        "fill_session": f"2024-01-{index % 28 + 1:02d}",
+        "entry_week": week,
+        "mature": True,
+        "status": "closed",
+        "launched": True,
+        "provenance_missing": False,
+        "stake": 100.0,
+        "held_calendar_days": days,
+        "held_sessions": days,
+        "fair_cost_return": primary_floor,
+        "capital_return": capital_ret,
+        "exit_reason": "floor_exit",
+    }
+    primary = {
+        **base,
+        "column": COLUMN_PRIMARY,
+        "decision_return_floor": primary_floor,
+        "decision_return_close": primary_floor,
+    }
+    col_cap = column_capital_ret if column_capital_ret is not None else capital_ret + 0.01
+    column = {
+        **base,
+        "column": COLUMN_LADDER,
+        "decision_return_floor": column_close,
+        "decision_return_close": column_close,
+        "fair_cost_return": column_close,
+        "capital_return": col_cap,
+    }
+    return [primary, column]
+
+
+def _episodes_meeting_comparison_bar(
+    *,
+    column_close_delta: float = 0.03,
+    second_half_delta: float | None = None,
+    column_capital_bonus: float = 0.01,
+    column_capital_ret: float | None = None,
+) -> list[dict]:
+    episodes: list[dict] = []
+    weeks = [f"2024-W{w:02d}" for w in range(1, 9)]
+    for index in range(BENCH_MIN_COUNTED):
+        week = weeks[index // 6]
+        second_delta = column_close_delta if second_half_delta is None else second_half_delta
+        base_delta = column_close_delta if index < BENCH_MIN_COUNTED // 2 else second_delta
+        # Entry-week SE needs variation across ISO weeks (not a constant mean every week).
+        delta = base_delta + (index // 6) * 0.002
+        primary_floor = 0.01
+        column_close = primary_floor + delta
+        episodes.extend(
+            _pair_episodes(
+                index,
+                week=week,
+                primary_floor=primary_floor,
+                column_close=column_close,
+                capital_ret=0.05 + column_capital_bonus,
+                column_capital_ret=column_capital_ret,
+            )
+        )
+    return episodes
+
+
+def test_comparison_exit_meeting_bar_is_recommended(tmp_path: Path) -> None:
+    episodes = _episodes_meeting_comparison_bar()
+    bar = compute_comparison_promotion_bar(episodes, COLUMN_LADDER)
+    assert bar["met"] is True
+    assert bar["t_statistic"] is not None and bar["t_statistic"] > 2.5
+    assert bar["counted_mature"] >= BENCH_MIN_COUNTED
+
+    observe = _minimal_observe(thickness_ready=False)
+    observe["episodes"] = episodes
+    observe["boards"]["paired_exits"][COLUMN_LADDER]["mean_difference"] = -0.03
+    _seed_repo(tmp_path, observe=observe)
+    pack, _ = build_review_pack(tmp_path, now=datetime(2026, 12, 19, tzinfo=UTC))
+    assert pack["shortlist"]["recommended"] == COLUMN_LADDER
+    assert pack["shortlist"]["recommended_kind"] == "comparison_exit"
+
+
+def test_comparison_capital_days_below_primary_blocks_bar() -> None:
+    episodes = _episodes_meeting_comparison_bar(column_capital_ret=0.01)
+    bar = compute_comparison_promotion_bar(episodes, COLUMN_LADDER)
+    assert bar["met"] is False
+    assert "capital_days_below_primary" in bar["fail_reasons"]
+
+
+def test_comparison_mixed_halves_blocks_bar() -> None:
+    episodes = _episodes_meeting_comparison_bar(second_half_delta=-0.04)
+    bar = compute_comparison_promotion_bar(episodes, COLUMN_LADDER)
+    assert bar["met"] is False
+    assert "halves_mixed_sign" in bar["fail_reasons"]
+
+
+def test_comparison_t_stat_positive_when_store_mean_negative() -> None:
+    """Store primary_minus_column is negative when challenger leads; t uses challenger minus primary."""
+    episodes = _episodes_meeting_comparison_bar()
+    bar = compute_comparison_promotion_bar(episodes, COLUMN_LADDER)
+    assert bar["mean_challenger_minus_primary"] is not None
+    assert bar["mean_challenger_minus_primary"] > 0
+    store_primary_minus = -bar["mean_challenger_minus_primary"]
+    assert store_primary_minus < 0
+    assert challenger_minus_primary_from_paired_mean(store_primary_minus) == pytest.approx(
+        bar["mean_challenger_minus_primary"]
+    )
+    assert bar["t_statistic"] is not None and bar["t_statistic"] > 0
 
 
 def test_ops_monitor_failure_on_missing_observe(tmp_path: Path) -> None:

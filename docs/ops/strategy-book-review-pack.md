@@ -33,9 +33,12 @@ the pack and generated markdown express **challenger minus primary**. Bench
 `mean_difference` is **kept minus all** (already challenger-minus-primary for filter challengers).
 `capital_days_difference` on paired exits is **column minus primary** as stored.
 
-Promotion eligibility reuses `boards.bench.<column>.promotion_bar` from
-`strategy_book_observe._bench_report` (48 counted mature, 2.5 entry-week SE, both halves same sign,
-capital-days not worse than primary).
+Bench promotion eligibility reuses `boards.bench.<column>.promotion_bar` from
+`strategy_book_observe._bench_report`. Comparison exits (`draft_v0_exit`, `ladder_no_deadline`, …)
+get the same bar computed from forward episodes: challenger-minus-primary paired mean, entry-week
+SE, ≥48 **counted** pairs (provenance present, ≤6 per ISO entry week), both halves same sign via
+`period_halves`, and `capital_days_difference` ≥ 0. The shortlist ranks bench and comparison
+candidates that met their bar by `t = mean / SE` (at most one recommended).
 
 ## Ops-monitor findings
 

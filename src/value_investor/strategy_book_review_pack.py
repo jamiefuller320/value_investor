@@ -8,13 +8,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
+from collections import defaultdict
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 from value_investor.storage import read_json, write_json
+from value_investor.strategy_book_observe import (
+    _mature_primary,
+    capital_days_return,
+    entry_week_standard_error,
+    period_halves,
+)
 from value_investor.strategy_book_rules import (
     BENCH_COLUMNS,
+    BENCH_MIN_COUNTED,
     BENCH_STANDARD_ERRORS,
     COLUMN_ALTERNATIVE,
     COLUMN_DRAFT,
@@ -23,6 +32,7 @@ from value_investor.strategy_book_rules import (
     INTERIM_WEEKS,
     REGISTRATION_ID,
     REGISTRATION_STORE_NAME,
+    THICKNESS_MAX_PER_ENTRY_WEEK,
     THICKNESS_MIN_COUNTED,
     forward_start_date,
 )
@@ -150,11 +160,235 @@ def review_due_state(
     return False, None
 
 
+def _same_sign(left: float | None, right: float | None) -> bool:
+    if left is None or right is None or left == 0 or right == 0:
+        return False
+    return (left > 0) == (right > 0)
+
+
+def _mean(values: list[float]) -> float | None:
+    if not values:
+        return None
+    return float(statistics.fmean(values))
+
+
+def _primary_key(episode: dict[str, Any]) -> tuple[str, str, str]:
+    return (
+        str(episode.get("market")),
+        str(episode.get("ticker")),
+        str(episode.get("signal_session")),
+    )
+
+
+def _paired_comparison_pairs(episodes: list[dict[str, Any]], column: str) -> list[dict[str, Any]]:
+    primary = {_primary_key(episode): episode for episode in _mature_primary(episodes)}
+    pairs: list[dict[str, Any]] = []
+    for episode in episodes:
+        if episode.get("column") != column or not episode.get("mature"):
+            continue
+        base = primary.get(_primary_key(episode))
+        if base is None:
+            continue
+        left = base.get("decision_return_floor")
+        right = episode.get("decision_return_close")
+        if left is None or right is None:
+            continue
+        diff_cp = float(right) - float(left)
+        pairs.append(
+            {
+                "primary": base,
+                "column": episode,
+                "diff_challenger_minus_primary": diff_cp,
+                "entry_week": str(base.get("entry_week") or ""),
+                "provenance_missing": bool(base.get("provenance_missing")),
+            }
+        )
+    return pairs
+
+
+def _counted_pairs_with_week_cap(pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Counted mature pairs: provenance present, at most six per ISO entry week."""
+    by_week: dict[str, int] = defaultdict(int)
+    counted: list[dict[str, Any]] = []
+    for pair in pairs:
+        if pair.get("provenance_missing"):
+            continue
+        week = str(pair.get("entry_week") or "")
+        if not week:
+            continue
+        if by_week[week] >= THICKNESS_MAX_PER_ENTRY_WEEK:
+            continue
+        by_week[week] += 1
+        counted.append(pair)
+    return counted
+
+
+def compute_comparison_promotion_bar(episodes: list[dict[str, Any]], column: str) -> dict[str, Any]:
+    """Promotion bar for a paired comparison exit (same bar as bench, on forward pairs)."""
+    pairs = _paired_comparison_pairs(episodes, column)
+    counted_pairs = _counted_pairs_with_week_cap(pairs)
+    counted_n = len(counted_pairs)
+    counted_before_cap = sum(1 for p in pairs if not p.get("provenance_missing"))
+
+    diffs = [float(p["diff_challenger_minus_primary"]) for p in counted_pairs]
+    mean_cp = _mean(diffs)
+    by_week: dict[str, list[float]] = defaultdict(list)
+    for pair in counted_pairs:
+        by_week[str(pair["entry_week"])].append(float(pair["diff_challenger_minus_primary"]))
+    se = entry_week_standard_error(by_week)
+    t_stat = None if mean_cp is None or se in (None, 0) else mean_cp / se
+
+    primaries_counted = [p["primary"] for p in counted_pairs]
+    first_half, second_half = period_halves(primaries_counted)
+    first_keys = {_primary_key(episode) for episode in first_half}
+    second_keys = {_primary_key(episode) for episode in second_half}
+    first_diffs = [
+        float(p["diff_challenger_minus_primary"])
+        for p in counted_pairs
+        if _primary_key(p["primary"]) in first_keys
+    ]
+    second_diffs = [
+        float(p["diff_challenger_minus_primary"])
+        for p in counted_pairs
+        if _primary_key(p["primary"]) in second_keys
+    ]
+    first_diff = _mean(first_diffs)
+    second_diff = _mean(second_diffs)
+    both_halves = _same_sign(first_diff, second_diff)
+
+    paired_primary = [p["primary"] for p in counted_pairs]
+    paired_column = [p["column"] for p in counted_pairs]
+    primary_capital = capital_days_return(paired_primary)
+    column_capital = capital_days_return(paired_column)
+    capital_diff = (
+        None
+        if primary_capital is None or column_capital is None
+        else float(column_capital) - float(primary_capital)
+    )
+
+    reasons: list[str] = []
+    count_met = counted_n >= BENCH_MIN_COUNTED
+    if not count_met:
+        reasons.append("counted_mature_below_48")
+
+    difference_met = False
+    if mean_cp is None:
+        reasons.append("missing_mean_difference")
+    elif se is None:
+        reasons.append("missing_entry_week_standard_error")
+    elif mean_cp <= 0:
+        reasons.append("challenger_not_ahead_on_mean")
+    elif mean_cp <= BENCH_STANDARD_ERRORS * se:
+        reasons.append("difference_below_2_5_standard_errors")
+    else:
+        difference_met = True
+
+    if first_diff is None or second_diff is None:
+        reasons.append("missing_half_period_mean")
+        both_halves = False
+    elif not both_halves:
+        reasons.append("halves_mixed_sign")
+
+    capital_days_met = False
+    if capital_diff is None:
+        reasons.append("missing_capital_days_difference")
+    elif capital_diff < 0:
+        reasons.append("capital_days_below_primary")
+    else:
+        capital_days_met = True
+
+    met = bool(count_met and difference_met and both_halves and capital_days_met)
+    if not met and not reasons:
+        reasons.append("bar_not_met")
+
+    return {
+        "counted_mature": counted_n,
+        "paired_n": len(pairs),
+        "counted_before_cap": counted_before_cap,
+        "mean_challenger_minus_primary": mean_cp,
+        "standard_error": se,
+        "t_statistic": t_stat,
+        "count_met": count_met,
+        "difference_met": difference_met,
+        "both_halves_same_sign": both_halves,
+        "first_half_difference": first_diff,
+        "second_half_difference": second_diff,
+        "capital_days_difference": capital_diff,
+        "capital_days_met": capital_days_met,
+        "min_counted": BENCH_MIN_COUNTED,
+        "standard_errors_required": BENCH_STANDARD_ERRORS,
+        "met": met,
+        "fail_reasons": [] if met else reasons,
+    }
+
+
+def _comparison_promotion_bar_cited(
+    bar: dict[str, Any],
+    *,
+    column: str,
+    observe_path: str,
+) -> dict[str, Any]:
+    base = f"comparison_promotion_bar.{column}"
+    return {
+        "counted_mature": _cite(
+            bar.get("counted_mature"), path=observe_path, key=f"{base}.counted_mature"
+        ),
+        "paired_n": _cite(bar.get("paired_n"), path=observe_path, key=f"{base}.paired_n"),
+        "counted_before_cap": _cite(
+            bar.get("counted_before_cap"), path=observe_path, key=f"{base}.counted_before_cap"
+        ),
+        "t_statistic": _cite(bar.get("t_statistic"), path=observe_path, key=f"{base}.t_statistic"),
+        "mean_challenger_minus_primary": _cite(
+            bar.get("mean_challenger_minus_primary"),
+            path=observe_path,
+            key=f"{base}.mean_challenger_minus_primary",
+        ),
+        "mean_challenger_minus_primary_pct_points": _cite(
+            _pct_points(_finite(bar.get("mean_challenger_minus_primary"))),
+            path=observe_path,
+            key=f"{base}.mean_challenger_minus_primary",
+        ),
+        "standard_error": _cite(
+            bar.get("standard_error"), path=observe_path, key=f"{base}.standard_error"
+        ),
+        "count_met": _cite(bar.get("count_met"), path=observe_path, key=f"{base}.count_met"),
+        "difference_met": _cite(
+            bar.get("difference_met"), path=observe_path, key=f"{base}.difference_met"
+        ),
+        "both_halves_same_sign": _cite(
+            bar.get("both_halves_same_sign"), path=observe_path, key=f"{base}.both_halves_same_sign"
+        ),
+        "first_half_difference": _cite(
+            bar.get("first_half_difference"), path=observe_path, key=f"{base}.first_half_difference"
+        ),
+        "second_half_difference": _cite(
+            bar.get("second_half_difference"),
+            path=observe_path,
+            key=f"{base}.second_half_difference",
+        ),
+        "capital_days_difference": _cite(
+            bar.get("capital_days_difference"),
+            path=observe_path,
+            key=f"{base}.capital_days_difference",
+        ),
+        "capital_days_met": _cite(
+            bar.get("capital_days_met"), path=observe_path, key=f"{base}.capital_days_met"
+        ),
+        "met": _cite(bar.get("met"), path=observe_path, key=f"{base}.met"),
+        "fail_reasons": bar.get("fail_reasons")
+        if isinstance(bar.get("fail_reasons"), list)
+        else [],
+        "min_counted": BENCH_MIN_COUNTED,
+        "standard_errors_required": BENCH_STANDARD_ERRORS,
+    }
+
+
 def _paired_comparison_row(
     paired: dict[str, Any],
     *,
     column: str,
     observe_path: str,
+    promotion_bar: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     base = f"boards.paired_exits.{column}"
     mean_cp = challenger_minus_primary_from_paired_mean(_finite(paired.get("mean_difference")))
@@ -213,7 +447,28 @@ def _paired_comparison_row(
             path=observe_path,
             key=f"{base}.unlaunched_capital_share",
         ),
+        "promotion_bar": _comparison_promotion_bar_cited(
+            promotion_bar, column=column, observe_path=observe_path
+        )
+        if promotion_bar
+        else {
+            "met": _cite(False, path=observe_path, key=f"comparison_promotion_bar.{column}.met"),
+            "fail_reasons": ["missing_episodes_for_bar"],
+        },
     }
+
+
+def _bar_fail_reasons_bench(bar: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    if not bar.get("count_met"):
+        reasons.append("counted_mature_below_48")
+    if not bar.get("difference_met"):
+        reasons.append("difference_below_2_5_standard_errors")
+    if not bar.get("both_halves_same_sign"):
+        reasons.append("halves_mixed_sign")
+    if not bar.get("capital_days_met"):
+        reasons.append("capital_days_below_primary")
+    return reasons or ["bench_bar_not_met"]
 
 
 def _finite(value: Any) -> float | None:
@@ -261,12 +516,11 @@ def _bench_row(
             path=observe_path,
             key=f"{base}.standard_error",
         ),
-        "t_statistic": {
-            "value": t_stat,
-            "note": "mean_difference / standard_error (bench sign is kept minus all)",
-        },
+        "t_statistic": _cite(t_stat, path=observe_path, key=f"{base}.standard_error"),
         "promotion_bar": {
             "met": _cite(bar.get("met"), path=observe_path, key=f"{base}.promotion_bar.met"),
+            "fail_reasons": [] if bar.get("met") else _bar_fail_reasons_bench(bar),
+            "t_statistic": _cite(t_stat, path=observe_path, key=f"{base}.standard_error"),
             "count_met": _cite(
                 bar.get("count_met"), path=observe_path, key=f"{base}.promotion_bar.count_met"
             ),
@@ -310,42 +564,93 @@ def _bench_row(
     }
 
 
-def _shortlist(bench: dict[str, Any], *, observe_path: str) -> dict[str, Any]:
-    candidates: list[tuple[float, str, dict[str, Any]]] = []
+def _shortlist_entry_from_bench(column: str, row: dict[str, Any]) -> dict[str, Any] | None:
+    bar = row.get("promotion_bar") if isinstance(row.get("promotion_bar"), dict) else {}
+    if not bar.get("met"):
+        return None
+    diff = _finite(row.get("mean_difference"))
+    err = _finite(row.get("standard_error"))
+    t_stat = None if diff is None or err in (None, 0) else diff / err
+    if t_stat is None:
+        return None
+    return {
+        "kind": "bench",
+        "column": column,
+        "t_statistic": t_stat,
+        "counted_n": row.get("counted_mature"),
+        "capital_days_difference": None,
+        "both_halves_same_sign": bar.get("both_halves_same_sign"),
+        "promotion_bar_met": True,
+        "fail_reasons": [],
+        "source": {
+            "store_path": "docs/data/strategy_book_observe.json",
+            "json_key": f"boards.bench.{column}.promotion_bar",
+        },
+    }
+
+
+def _shortlist_entry_from_comparison(column: str, bar: dict[str, Any]) -> dict[str, Any] | None:
+    if not bar.get("met"):
+        return None
+    t_stat = _finite(bar.get("t_statistic"))
+    if t_stat is None:
+        return None
+    return {
+        "kind": "comparison_exit",
+        "column": column,
+        "t_statistic": t_stat,
+        "counted_n": bar.get("counted_mature"),
+        "capital_days_difference": bar.get("capital_days_difference"),
+        "both_halves_same_sign": bar.get("both_halves_same_sign"),
+        "promotion_bar_met": True,
+        "fail_reasons": [],
+        "source": {
+            "store_path": "docs/data/strategy_book_observe.json",
+            "json_key": f"comparison_promotion_bar.{column}",
+        },
+    }
+
+
+def _shortlist(
+    bench: dict[str, Any],
+    comparison_bars: dict[str, dict[str, Any]],
+    *,
+    observe_path: str,
+) -> dict[str, Any]:
+    ranked: list[tuple[float, str, str, dict[str, Any]]] = []
     for column in BENCH_COLUMNS:
         row = bench.get(column)
         if not isinstance(row, dict):
             continue
-        bar = row.get("promotion_bar") if isinstance(row.get("promotion_bar"), dict) else {}
-        if not bar.get("met"):
+        entry = _shortlist_entry_from_bench(column, row)
+        if entry is None:
             continue
-        diff = _finite(row.get("mean_difference")) or 0.0
-        err = _finite(row.get("standard_error")) or 1.0
-        t_stat = diff / err if err else 0.0
-        candidates.append((t_stat, column, row))
-    candidates.sort(key=lambda item: (-item[0], item[1]))
+        ranked.append((float(entry["t_statistic"]), column, "bench", entry))
+    for column, bar in comparison_bars.items():
+        if not isinstance(bar, dict):
+            continue
+        entry = _shortlist_entry_from_comparison(column, bar)
+        if entry is None:
+            continue
+        ranked.append((float(entry["t_statistic"]), column, "comparison_exit", entry))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    candidates = [entry for _t, _col, _kind, entry in ranked]
     if not candidates:
         return {
             "recommended": None,
+            "recommended_kind": None,
             "message": "no promotion recommended",
             "candidates": [],
         }
-    _t, column, row = candidates[0]
+    best = candidates[0]
     return {
-        "recommended": column,
-        "message": f"recommend bench challenger {column!r} (promotion_bar.met)",
-        "candidates": [
-            {
-                "column": col,
-                "t_statistic": t,
-                "promotion_bar_met": True,
-                "source": {
-                    "store_path": observe_path,
-                    "json_key": f"boards.bench.{col}.promotion_bar",
-                },
-            }
-            for t, col, _ in candidates
-        ],
+        "recommended": best["column"],
+        "recommended_kind": best["kind"],
+        "message": (
+            f"recommend {best['kind']} {best['column']!r} "
+            f"(t={best['t_statistic']:.4g}, promotion bar met)"
+        ),
+        "candidates": candidates,
     }
 
 
@@ -385,12 +690,15 @@ def build_review_pack(
     last_completed = _last_completed_day(reviews)
 
     boards: dict[str, Any] = {}
+    episodes: list[dict[str, Any]] = []
     observe_status = "missing"
     if observe_file.is_file():
         raw = read_json(observe_file)
         if isinstance(raw, dict):
             observe_status = "ok"
             boards = raw.get("boards") if isinstance(raw.get("boards"), dict) else {}
+            if isinstance(raw.get("episodes"), list):
+                episodes = [row for row in raw["episodes"] if isinstance(row, dict)]
 
     gate = boards.get("thickness_gate") if isinstance(boards.get("thickness_gate"), dict) else {}
     thickness_ready = bool(gate.get("ready"))
@@ -410,12 +718,28 @@ def build_review_pack(
         boards.get("capital_view") if isinstance(boards.get("capital_view"), dict) else {}
     )
 
+    comparison_bars: dict[str, dict[str, Any]] = {}
+    for column in COMPARISON_COLUMNS:
+        if episodes:
+            comparison_bars[column] = compute_comparison_promotion_bar(episodes, column)
+        else:
+            comparison_bars[column] = {
+                "met": False,
+                "fail_reasons": ["missing_episodes_for_bar"],
+            }
+
     comparison_rows = []
     for column in COMPARISON_COLUMNS:
         paired = paired_all.get(column)
+        bar = comparison_bars.get(column)
         if isinstance(paired, dict):
             comparison_rows.append(
-                _paired_comparison_row(paired, column=column, observe_path=observe_path)
+                _paired_comparison_row(
+                    paired,
+                    column=column,
+                    observe_path=observe_path,
+                    promotion_bar=bar if isinstance(bar, dict) and episodes else None,
+                )
             )
 
     bench_rows = []
@@ -424,7 +748,7 @@ def build_review_pack(
         if isinstance(row, dict):
             bench_rows.append(_bench_row(column, row, observe_path=observe_path))
 
-    shortlist = _shortlist(bench_all, observe_path=observe_path)
+    shortlist = _shortlist(bench_all, comparison_bars, observe_path=observe_path)
 
     pack: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -466,6 +790,11 @@ def build_review_pack(
             "calendar_weeks": INTERIM_WEEKS,
         },
         "comparison_columns": comparison_rows,
+        "comparison_promotion_bars": {
+            column: _comparison_promotion_bar_cited(bar, column=column, observe_path=observe_path)
+            for column, bar in comparison_bars.items()
+            if isinstance(bar, dict)
+        },
         "bench_challengers": bench_rows,
         "capital_view_primary": {
             "unlaunched_capital_share": _cite(
@@ -518,25 +847,27 @@ def render_review_pack_markdown(pack: dict[str, Any]) -> str:
         "Store `mean_difference` is primary minus challenger; figures below flip that sign.",
         "Percents are percentage points on fair-cost episode return.",
         "",
-        "| Column | Paired n | Mean Δ (pp) | Median Δ (pp) | SE | Share chall. wins | "
-        "Cap-days prim. | Cap-days chall. | Cap-days Δ |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Column | Paired n | Counted | Mean Δ (pp) | SE | t | Bar met | Halves | Cap Δ | Reason |",
+        "|---|---:|---:|---:|---:|---:|---|---|---|---|",
     ]
 
     for row in pack.get("comparison_columns") or []:
         if not isinstance(row, dict):
             continue
         mean_pp = row.get("mean_difference_challenger_minus_primary_pct_points", {}).get("value")
-        med = row.get("median_difference_challenger_minus_primary", {}).get("value")
+        bar = row.get("promotion_bar") if isinstance(row.get("promotion_bar"), dict) else {}
+        reasons = bar.get("fail_reasons") if isinstance(bar.get("fail_reasons"), list) else []
         lines.append(
             f"| {row.get('label')} | "
             f"{row.get('paired_n', {}).get('value')} | "
-            f"{_fmt(mean_pp)} | {_fmt(_pct_points(med) if med is not None else None)} | "
-            f"{_fmt(row.get('entry_week_standard_error', {}).get('value'))} | "
-            f"{_fmt_pct(row.get('share_challenger_wins', {}).get('value'))} | "
-            f"{_fmt(row.get('primary_capital_days_return', {}).get('value'))} | "
-            f"{_fmt(row.get('challenger_capital_days_return', {}).get('value'))} | "
-            f"{_fmt(row.get('capital_days_difference_challenger_minus_primary', {}).get('value'))} |"
+            f"{bar.get('counted_mature', {}).get('value')} | "
+            f"{_fmt(mean_pp)} | "
+            f"{_fmt(bar.get('standard_error', {}).get('value'))} | "
+            f"{_fmt(bar.get('t_statistic', {}).get('value'))} | "
+            f"{bar.get('met', {}).get('value')} | "
+            f"{bar.get('both_halves_same_sign', {}).get('value')} | "
+            f"{_fmt(bar.get('capital_days_difference', {}).get('value'))} | "
+            f"{', '.join(str(r) for r in reasons) or '—'} |"
         )
 
     lines.extend(
@@ -547,8 +878,8 @@ def render_review_pack_markdown(pack: dict[str, Any]) -> str:
             f"Promotion bar: {BENCH_STANDARD_ERRORS} entry-week standard errors, both halves same sign, "
             "capital-days not worse than primary (`boards.bench.<column>.promotion_bar`).",
             "",
-            "| Column | Counted mature | Mean Δ | SE | Bar met | Both halves | Cap-days met |",
-            "|---|---:|---:|---:|---|---|---|",
+            "| Column | Counted mature | Mean Δ (pp) | SE | t | Bar met | Both halves | Cap-days met | Reasons |",
+            "|---|---:|---:|---:|---:|---|---|---|---|",
         ]
     )
 
@@ -556,24 +887,43 @@ def render_review_pack_markdown(pack: dict[str, Any]) -> str:
         if not isinstance(row, dict):
             continue
         bar = row.get("promotion_bar") if isinstance(row.get("promotion_bar"), dict) else {}
+        reasons = bar.get("fail_reasons") if isinstance(bar.get("fail_reasons"), list) else []
         lines.append(
             f"| {row.get('column')} | "
             f"{row.get('kept_counted_mature', {}).get('value')} | "
             f"{_fmt(row.get('mean_difference_challenger_minus_primary_pct_points', {}).get('value'))} | "
             f"{_fmt(row.get('entry_week_standard_error', {}).get('value'))} | "
+            f"{_fmt(bar.get('t_statistic', {}).get('value'))} | "
             f"{bar.get('met', {}).get('value')} | "
             f"{bar.get('both_halves_same_sign', {}).get('value')} | "
-            f"{bar.get('capital_days_met', {}).get('value')} |"
+            f"{bar.get('capital_days_met', {}).get('value')} | "
+            f"{', '.join(str(r) for r in reasons) or '—'} |"
         )
 
     rec = shortlist.get("recommended")
+    rec_kind = shortlist.get("recommended_kind")
     msg = shortlist.get("message") or "no promotion recommended"
     lines.extend(
         [
             "",
             "## Promotion shortlist",
             "",
-            f"**{msg}**" + (f" → `{rec}`" if rec else ""),
+            "| Kind | Column | t | Counted n | Cap-days Δ | Halves OK |",
+            "|---|---|---:|---:|---:|---|",
+        ]
+    )
+    for cand in shortlist.get("candidates") or []:
+        if not isinstance(cand, dict):
+            continue
+        lines.append(
+            f"| {cand.get('kind')} | {cand.get('column')} | "
+            f"{_fmt(cand.get('t_statistic'))} | {cand.get('counted_n')} | "
+            f"{_fmt(cand.get('capital_days_difference'))} | {cand.get('both_halves_same_sign')} |"
+        )
+    lines.extend(
+        [
+            "",
+            f"**{msg}**" + (f" → `{rec_kind}` `{rec}`" if rec else ""),
             "",
             "## Owner decision",
             "",
