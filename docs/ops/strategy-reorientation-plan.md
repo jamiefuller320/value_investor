@@ -153,6 +153,7 @@ not count toward the thickness gate or the bench. Runbook:
 
 Owner decisions under this section (version reviews, the instrument freeze)
 are in the [human tasks checklist](human-tasks-checklist.md#ad-hoc-when-triggered).
+Version review 1 evidence pack (fail-to-launch deadline): [strategy-book-version-review-1-pack.md](strategy-book-version-review-1-pack.md).
 
 ## Phases
 
