@@ -421,7 +421,8 @@ owns broad `docs/data` for dashboard publish but sets `GHA_COMMIT_EXCLUDE` for
 cannot rewrite a fresher ops-monitor or progress-report commit from its checkout
 snapshot. Shared `gha_commit_artifacts.sh` also skips owned `*.json` overlay when
 `origin/<ref>` already has a newer top-level `generated_at` (defense in depth for
-foreign-owned dashboard JSON). The workflow commits those
+foreign-owned dashboard JSON), and skips a price-chart overlay when origin's
+last date is newer than the job snapshot. The workflow commits those
 artifacts even when `ftse-ops-monitor` exits non-zero, then fails the job afterward
 so a red finding cannot leave `ops_status.json` stale.
 

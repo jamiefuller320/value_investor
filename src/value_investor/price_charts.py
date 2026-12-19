@@ -610,7 +610,19 @@ def build_price_chart_payload(
 
 def write_price_chart(chart_dir: Path, payload: dict[str, Any]) -> Path:
     chart_dir.mkdir(parents=True, exist_ok=True)
-    path = chart_dir / chart_filename(str(payload["ticker"]))
+    ticker = str(payload["ticker"])
+    path = chart_dir / chart_filename(ticker)
+    existing = _existing_chart(chart_dir, ticker)
+    existing_last = chart_last_close_date(existing)
+    new_last = chart_last_close_date(payload)
+    if existing_last is not None and (new_last is None or new_last < existing_last):
+        logger.warning(
+            "Keeping %s chart through %s; fetched series ends %s",
+            ticker,
+            existing_last.isoformat(),
+            new_last.isoformat() if new_last is not None else "unknown",
+        )
+        return path
     write_json(path, payload, compact=True, compress=False)
     return path
 

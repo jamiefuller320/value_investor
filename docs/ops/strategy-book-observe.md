@@ -97,7 +97,10 @@ every market's buy-tier and open-episode due names before any sector-pool refill
 
 `ftse-strategy-book-prices` lists charts that would refresh. `--apply` downloads
 and writes `docs/data/strategy_book_closes.json` with `closes_through` per
-market. A current chart is left byte-for-byte. Due lists use each market's
+market. A current chart is left byte-for-byte. A fetch whose last date is
+older than the chart already on disk leaves that chart unchanged, and the
+artifact commit skips a chart overlay when `origin/main` already ends on a
+later date. Due lists use each market's
 latest completed session, not the wall clock: a Friday slot that starts on
 Saturday still fetches Friday's closes. A weekend run with nothing due
 fetches and writes nothing (`skipped: weekend`). Fetched bars dated after
