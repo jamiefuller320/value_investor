@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-18T17:27:19+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-19T06:01:11+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -333,6 +333,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N301 | **Catalogue venues Milan and Oslo** | The catalogue explorer walks US, Xetra, LSE, then CA, Paris, Madrid, SIX, Brussels, Vienna, Amsterdam and Lisbon. Milan and Oslo are one STOCK each and are not in that walk. | When the catalogue explorer has screened the unheld CA, PA, MC, SW, BE, AT, AS, PT and BB stocks added in the home-listing venues change. |
 | N303 | **Let data self-heal edit contended push and archive-pack files** | Push races are rerun. The loop does not edit gha_commit_artifacts.sh, the ingest push scripts, or universe-filing-archive-pack.yml while the main-push and archive-pack workers are in flight. | The main push contention and archive-pack nightly timeout changes have merged to main. |
 | N304 | **Batch engineering-queue monitor commits** | Engineering-queue recovery and monitor commits were about 62 of the 3,557 main commits on 17 Dec 2026. They already use the fast rebase retry. Batching them was set aside because the 10x cut comes from the per-name ingest and catalogue loops. | The Scheduled run lost to push race finding is still present after the ingest batches land, and engineering-queue commits are a large share of main. |
+| N305 | **Version review 1: remove the 63-session fail-to-launch deadline** | Owner decision pack at docs/ops/strategy-book-version-review-1-pack.md: promote removing the fail-to-launch deadline, keep ladder + 252 cap, or wait for forward evidence. | Owner decision on docs/ops/strategy-book-version-review-1-pack.md, before the first forward fail-to-launch sale (~mid-February 2027) |
 
 ---
 
