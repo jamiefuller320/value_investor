@@ -478,6 +478,57 @@ def test_ensure_price_charts_rebuilds_charts_behind_closes_through(tmp_path: Pat
     assert fetched == [["OLD.L"]]
 
 
+def test_write_price_chart_keeps_a_newer_last_date(tmp_path: Path):
+    from value_investor.price_charts import write_price_chart
+    from value_investor.storage import read_json
+
+    chart_dir = tmp_path / "charts"
+    chart_dir.mkdir()
+    kept = {
+        "ticker": "AEP.L",
+        "dates": ["2026-12-15", "2026-12-18"],
+        "closes": [100.0, 101.0],
+    }
+    write_json(chart_dir / chart_filename("AEP.L"), kept)
+    path = write_price_chart(
+        chart_dir,
+        {
+            "ticker": "AEP.L",
+            "dates": ["2026-12-15", "2026-12-16"],
+            "closes": [99.0, 100.0],
+        },
+    )
+    assert path == chart_dir / chart_filename("AEP.L")
+    assert read_json(path)["dates"][-1] == "2026-12-18"
+
+
+def test_ensure_price_charts_does_not_regress_last_date(tmp_path: Path, monkeypatch):
+    from datetime import date
+
+    from value_investor import technical_analysis
+    from value_investor.storage import read_json
+
+    chart_dir = tmp_path / "charts"
+    chart_dir.mkdir()
+    _dated_chart(chart_dir, "AEP.L", "2026-12-18")
+
+    def fake_fetch(tickers, period, market=None):
+        index = pd.to_datetime(["2026-12-15", "2026-12-16"])
+        frame = pd.DataFrame({"Close": [100.0, 101.0]}, index=index)
+        return {"AEP.L": frame}
+
+    monkeypatch.setattr(technical_analysis, "fetch_price_history", fake_fetch)
+    ensure_price_charts(
+        reports=[{"ticker": "AEP.L", "signal": "buy", "name": "AEP"}],
+        chart_dir=chart_dir,
+        tickers=["AEP.L"],
+        closes_through=date(2026, 12, 19),
+        refresh_stale=False,
+    )
+    payload = read_json(chart_dir / chart_filename("AEP.L"))
+    assert payload["dates"][-1] == "2026-12-18"
+
+
 def test_chart_last_close_date_reads_last_bar():
     from datetime import date
 

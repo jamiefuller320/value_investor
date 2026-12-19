@@ -19,6 +19,9 @@
 # origin/<ref> already has a strictly newer top-level `generated_at` than the
 # job snapshot, skip the overlay. That stops a long screen from resurrecting
 # a stale copy of a file it rewrote (market_status, progress-report, etc.).
+# Price charts have no generated_at. Skip the overlay when origin's chart
+# last date (dates[-1]) is newer than the job snapshot, so a late refresh
+# or backup cannot rewind a committed close.
 #
 # Do not copy or freshness-check the whole owned tree. email-report owns
 # docs/data (~96k files, 3.2GB). Copying that tree and `git show`'ing every
@@ -508,6 +511,23 @@ def top_string(data, key: str) -> str:
             return value.strip()
     return ""
 
+def is_price_chart(path: str) -> bool:
+    return path.endswith(".json") and (
+        path.startswith("docs/data/charts/")
+        or path.startswith("docs/data/catalogue_charts/")
+    )
+
+def chart_last_date(data) -> str:
+    if not isinstance(data, dict):
+        return ""
+    dates = data.get("dates")
+    if not isinstance(dates, list) or not dates:
+        return ""
+    text = str(dates[-1]).strip()[:10]
+    if len(text) == 10 and text[4] == "-" and text[7] == "-":
+        return text
+    return ""
+
 def load_json(blob: bytes):
     try:
         return json.loads(blob.decode("utf-8"))
@@ -609,6 +629,17 @@ for path in need:
                     file=sys.stderr,
                 )
                 continue
+    if is_price_chart(path):
+        local_last = chart_last_date(local_doc)
+        remote_last = chart_last_date(remote_doc)
+        if remote_last and remote_last > local_last:
+            print(
+                f"Preserving newer {remote_rev} {path} "
+                f"(chart last date {remote_last} ahead of {label} snapshot "
+                f"{local_last or 'missing'})",
+                file=sys.stderr,
+            )
+            continue
     local_iso = top_string(local_doc, "generated_at")
     remote_iso = top_string(remote_doc, "generated_at")
     if local_iso and remote_newer(local_iso, remote_iso):
@@ -771,6 +802,25 @@ def top_string(data, key: str) -> str:
     return ""
 
 
+def is_price_chart(path: str) -> bool:
+    return path.endswith(".json") and (
+        path.startswith("docs/data/charts/")
+        or path.startswith("docs/data/catalogue_charts/")
+    )
+
+
+def chart_last_date(data) -> str:
+    if not isinstance(data, dict):
+        return ""
+    dates = data.get("dates")
+    if not isinstance(dates, list) or not dates:
+        return ""
+    text = str(dates[-1]).strip()[:10]
+    if len(text) == 10 and text[4] == "-" and text[7] == "-":
+        return text
+    return ""
+
+
 changed = subprocess.run(
     ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
     capture_output=True,
@@ -805,6 +855,17 @@ if preserve != "0":
                         file=sys.stderr,
                     )
                     raise SystemExit(1)
+        if is_price_chart(path):
+            local_last = chart_last_date(local_doc)
+            remote_last = chart_last_date(remote_doc)
+            if remote_last and remote_last > local_last:
+                print(
+                    f"Preserving newer HEAD^ {path} "
+                    f"(chart last date {remote_last} ahead of {label} commit "
+                    f"{local_last or 'missing'})",
+                    file=sys.stderr,
+                )
+                raise SystemExit(1)
         local_iso = top_string(local_doc, "generated_at")
         remote_iso = top_string(remote_doc, "generated_at")
         if local_iso and remote_newer(local_iso, remote_iso):
