@@ -50,8 +50,10 @@ Both slots are the same job. Each fetches only charts behind a market's
 latest completed session and drops bars dated after it, so a second, late,
 or weekend run is a safe catch-up and does not write a partial intraday bar.
 
-The job refreshes due charts, then runs the forward walk so the walk sees the
-new closes. Decline and sector stores are already refreshed by the 07:45 UTC
+The job refreshes due charts, commits those chart paths, then runs the forward
+walk so the walk sees the new closes. The chart commit is before the memo-led
+ranking shadow, which is capped at 100 minutes, so a long or hung shadow cannot
+drop the close refresh. Decline and sector stores are already refreshed by the 07:45 UTC
 ops-monitor. The walk reads their dated copies under `docs/data/gate_history/`,
 one gate observation per version date, not the live files, so a refresh dated
 today never decides an earlier close. `check_strategy_book_observe` only reads the status those runs
@@ -384,7 +386,8 @@ from this shadow.
 ### Schedule and files
 
 Weekdays, in `.github/workflows/strategy-book-forward.yml`, after the
-memo-free shadow (17:45 and 21:30 UTC). The step is `continue-on-error`.
+memo-free shadow (17:45 and 21:30 UTC). The step is `continue-on-error` and
+stops after 100 minutes. Charts are committed before this step.
 
 ```bash
 ftse-strategy-book-memo-ranking-shadow --repo-root .           # counts only
