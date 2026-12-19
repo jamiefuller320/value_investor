@@ -13,7 +13,9 @@ stronger model). It does not keep a second task queue.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
+import subprocess
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -323,6 +325,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "self_heal_recursion_cap": 1,
     "finding_persistence_days": 3,
     "chart_refill_budget": 8,
+    "cron_cooloff_hours": 6,
 }
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -348,7 +351,13 @@ _TRANSIENT_RE = re.compile(
     r"connection reset|connection timed out|temporary failure in name resolution|"
     r"curl: \(28\)|curlerror|http(?:error)?\s*50[234]|502 bad gateway|"
     r"503 service|504 gateway|the (?:job|run) was not acquired by runner|"
-    r"startup_failure|higher priority waiting request",
+    r"startup_failure|higher priority waiting request|"
+    r"unable to access|failed to connect to github\.com|could not connect to server",
+    re.IGNORECASE,
+)
+_COOLOFF_RE = re.compile(
+    r"cron-job\.org rate limit|cool off hours|do not re-run this workflow|"
+    r"http(?:\s*error)?\s*429|\b429\b",
     re.IGNORECASE,
 )
 _STEP_TIMEOUT_RE = re.compile(
@@ -724,11 +733,18 @@ def playbook_actions_today(
 
 def dispatches_today(log: dict[str, Any], *, now: datetime | None = None) -> int:
     now = now or _utcnow()
-    return sum(
-        1
-        for row in _entries(log)
-        if str(row.get("action") or "") == "dispatch" and _same_day(str(row.get("at") or ""), now)
-    )
+    count = 0
+    for row in _entries(log):
+        if str(row.get("action") or "") != "dispatch":
+            continue
+        if not _same_day(str(row.get("at") or ""), now):
+            continue
+        # A dispatch that never persisted or whose engineering run failed
+        # does not burn the daily cap.
+        if str(row.get("status") or "") == "dispatch_failed":
+            continue
+        count += 1
+    return count
 
 
 def merges_today(log: dict[str, Any], *, now: datetime | None = None) -> int:
@@ -740,13 +756,19 @@ def merges_today(log: dict[str, Any], *, now: datetime | None = None) -> int:
     )
 
 
-def choose_playbook(signature: dict[str, str], *, kind: str = "failure") -> str | None:
+def choose_playbook(
+    signature: dict[str, str], *, kind: str = "failure", log_text: str = ""
+) -> str | None:
     """Return a playbook id when a deterministic action is safe."""
     if kind == "missed_slot":
         return "redispatch_missed_slot"
-    text = f"{signature.get('error_line') or ''} {signature.get('normalized_error') or ''}"
+    text = (
+        f"{signature.get('error_line') or ''} {signature.get('normalized_error') or ''} {log_text}"
+    )
     if _LOCK_RE.search(text):
         return "clear_stale_lock"
+    if _COOLOFF_RE.search(text):
+        return "wait_cooloff"
     if _PUSH_RACE_RE.search(text) or _TRANSIENT_RE.search(text):
         return "rerun_transient"
     return None
@@ -770,6 +792,80 @@ def _next_task_seq(existing_rows: list[dict[str, Any]], run_stamp: str) -> int:
         and str(row.get("id") or "").removeprefix(prefix).isdigit()
     ]
     return max(used, default=0) + 1
+
+
+def _git_json(ref_path: str) -> dict[str, Any] | None:
+    try:
+        completed = subprocess.run(
+            ["git", "show", ref_path],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if completed.returncode != 0 or not completed.stdout.strip():
+        return None
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def known_task_id_rows(
+    tasks_path: Path,
+    *,
+    log_path: Path | None = None,
+    include_origin_main: bool = True,
+) -> list[dict[str, Any]]:
+    """Union of local tasks, origin/main tasks, and task ids already in the log."""
+    rows: list[dict[str, Any]] = [
+        row
+        for row in (load_engineering_tasks(tasks_path).get("tasks") or [])
+        if isinstance(row, dict)
+    ]
+    if include_origin_main:
+        remote = _git_json("origin/main:docs/data/engineering_tasks.json")
+        if remote:
+            rows.extend(row for row in (remote.get("tasks") or []) if isinstance(row, dict))
+        remote_log = _git_json("origin/main:docs/data/self_heal_log.json")
+        if remote_log:
+            for entry in remote_log.get("entries") or []:
+                if isinstance(entry, dict) and entry.get("task_id"):
+                    rows.append({"id": str(entry.get("task_id"))})
+    if log_path is not None:
+        for entry in _entries(load_log(log_path)):
+            if entry.get("task_id"):
+                rows.append({"id": str(entry.get("task_id"))})
+    return rows
+
+
+def allocate_task_id(
+    tasks_path: Path,
+    *,
+    now: datetime,
+    log_path: Path | None = None,
+    include_origin_main: bool = True,
+) -> str:
+    stamp = now.strftime("%Y%m%d")
+    rows = known_task_id_rows(
+        tasks_path, log_path=log_path, include_origin_main=include_origin_main
+    )
+    return f"eng-{stamp}-{_next_task_seq(rows, stamp):02d}"
+
+
+def task_ids_on_origin_main() -> set[str] | None:
+    """Task ids currently on origin/main. None when git cannot read the file."""
+    remote = _git_json("origin/main:docs/data/engineering_tasks.json")
+    if remote is None:
+        return None
+    return {
+        str(row.get("id") or "")
+        for row in (remote.get("tasks") or [])
+        if isinstance(row, dict) and row.get("id")
+    }
 
 
 def _open_task_for_signature(tasks_path: Path, signature: str, workflow_file: str) -> str | None:
@@ -804,6 +900,7 @@ def draft_data_task(
     tasks_path: Path,
     merge_class: str,
     now: datetime | None = None,
+    log_path: Path | None = None,
 ) -> str | None:
     """Queue one engineering task on the existing queue. Returns the task id."""
     existing_open = _open_task_for_signature(tasks_path, signature["signature"], workflow_file)
@@ -816,8 +913,7 @@ def draft_data_task(
     now = now or _utcnow()
     payload = load_engineering_tasks(tasks_path)
     rows = list(payload.get("tasks") or [])
-    run_stamp = now.strftime("%Y%m%d")
-    task_id = f"eng-{run_stamp}-{_next_task_seq(rows, run_stamp):02d}"
+    task_id = allocate_task_id(tasks_path, now=now, log_path=log_path)
     title = f"Data self-heal {signature['signature']}: {workflow_file}"[:160]
     summary = (
         f"Data workflow {workflow_file} failed step {signature['step']}. "
@@ -857,6 +953,7 @@ def draft_data_task(
         {
             **payload,
             "compiled_at": _iso(now),
+            "generated_at": _iso(now),
             "task_count": len(merged),
             "tasks": merged,
             "data_self_heal_compiled": True,
@@ -958,6 +1055,22 @@ def plan_action(
             "playbook": "",
             "merge_class": "",
         }
+    latest = None
+    for row in reversed(entries_for_signature(log, sig)):
+        latest = row
+        break
+    if (
+        latest is not None
+        and str(latest.get("status") or "") == "dispatch_failed"
+        and not str(signature.get("run_id") or "")
+    ):
+        return {
+            "action": "deduped",
+            "reason": "failed engineering dispatch is not retried from a finding sweep",
+            "model": "",
+            "playbook": "",
+            "merge_class": "",
+        }
     existing = _open_task_for_signature(tasks_path, sig, workflow_file)
     if existing:
         return {
@@ -998,7 +1111,7 @@ def plan_action(
                 "merge_class": "",
             }
 
-    playbook = choose_playbook(signature, kind=kind)
+    playbook = choose_playbook(signature, kind=kind, log_text=log_text)
     if playbook and playbook_actions_today(log, sig, now=now) < playbook_cap:
         if playbook == "rerun_transient" and _PUSH_RACE_RE.search(
             signature.get("error_line") or ""
@@ -1011,6 +1124,16 @@ def plan_action(
                 "reason": "bounded rerun for a main push race",
                 "model": "",
                 "merge_class": "",
+            }
+        if playbook == "wait_cooloff":
+            hours = int(config.get("cron_cooloff_hours") or 6)
+            return {
+                "action": "playbook",
+                "playbook": playbook,
+                "reason": f"cron-job.org cool-off; retry once after {hours} hours",
+                "model": "",
+                "merge_class": "",
+                "cooloff_hours": hours,
             }
         if playbook != "rerun_transient" or not _STEP_TIMEOUT_RE.search(
             signature.get("error_line") or ""
@@ -1127,6 +1250,13 @@ def _entry_from_plan(
         "reason": plan.get("reason") or "",
         "at": _iso(now),
         "counts_as_failed_attempt": False,
+        "agent_dispatched": False if action == "dispatch" else None,
+        "cooloff_until": (
+            _iso(now + timedelta(hours=int(plan.get("cooloff_hours") or 6)))
+            if plan.get("playbook") == "wait_cooloff"
+            else None
+        ),
+        "cooloff_retried": False,
     }
 
 
@@ -1336,6 +1466,7 @@ def handle_event(
             tasks_path=tasks_path,
             merge_class=str(plan.get("merge_class") or "supervised"),
             now=now,
+            log_path=log_path,
         )
         if task_id is None:
             plan = {
@@ -1480,6 +1611,19 @@ def handle_findings(
                 }
             )
             continue
+        if any(
+            str(row.get("workflow_file") or "") == workflow_file
+            and str(row.get("status") or "") == "dispatch_failed"
+            for row in _entries(log)
+        ):
+            results.append(
+                {
+                    "action": "deduped",
+                    "reason": "failed engineering dispatch is not retried from a finding sweep",
+                    "workflow_file": workflow_file,
+                }
+            )
+            continue
         results.append(
             handle_event(
                 workflow_file=workflow_file,
@@ -1550,6 +1694,299 @@ def mark_revert(
         save_log(log, log_path, now=now)
         return row
     return None
+
+
+def _task_index(tasks_path: Path) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for row in load_engineering_tasks(tasks_path).get("tasks") or []:
+        if isinstance(row, dict) and row.get("id"):
+            index[str(row["id"])] = row
+    return index
+
+
+def _mark_dispatch_failed(row: dict[str, Any], *, now: datetime, reason: str) -> None:
+    row["status"] = "dispatch_failed"
+    row["counts_as_failed_attempt"] = True
+    row["agent_dispatched"] = False
+    row["reason"] = reason
+    row["failed_at"] = _iso(now)
+
+
+def _legacy_dispatched(row: dict[str, Any]) -> bool:
+    """Rows written before agent_dispatched existed were sent immediately."""
+    if "agent_dispatched" not in row or row.get("agent_dispatched") is None:
+        return str(row.get("action") or "") == "dispatch"
+    return bool(row.get("agent_dispatched"))
+
+
+def reconcile_from_tasks(
+    log: dict[str, Any],
+    *,
+    tasks_path: Path,
+    now: datetime,
+) -> list[dict[str, Any]]:
+    """Advance dispatched rows from engineering_tasks.json."""
+    tasks = _task_index(tasks_path)
+    updated: list[dict[str, Any]] = []
+    for row in _entries(log):
+        if str(row.get("action") or "") != "dispatch":
+            continue
+        if str(row.get("status") or "") not in {"dispatched", "dispatch_failed"}:
+            continue
+        task_id = str(row.get("task_id") or "")
+        if not task_id:
+            continue
+        task = tasks.get(task_id)
+        if task is None:
+            if str(row.get("status") or "") == "dispatched" and _legacy_dispatched(row):
+                _mark_dispatch_failed(
+                    row,
+                    now=now,
+                    reason=f"engineering task {task_id} never reached the queue",
+                )
+                updated.append(row)
+            continue
+        status = str(task.get("status") or "open")
+        if status in {"merged", "completed"}:
+            row["merged"] = True
+            row["merged_at"] = str(task.get("merged_at") or row.get("merged_at") or _iso(now))
+            if task.get("pr_url"):
+                row["pr_url"] = task.get("pr_url")
+            if task.get("pr_number") is not None:
+                row["pr_number"] = task.get("pr_number")
+            if task.get("merge_sha"):
+                row["merge_sha"] = task.get("merge_sha")
+            row["status"] = "awaiting_verify"
+            row["reason"] = f"engineering task {task_id} merged; waiting for the next run"
+            updated.append(row)
+            continue
+        if status == "parked":
+            row["status"] = "parked"
+            row["reason"] = str(task.get("parked_reason") or f"engineering task {task_id} parked")
+            updated.append(row)
+            continue
+        if status in {"failed", "cancelled"}:
+            _mark_dispatch_failed(
+                row,
+                now=now,
+                reason=f"engineering task {task_id} {status}",
+            )
+            updated.append(row)
+            continue
+        if status == "pr_open":
+            if task.get("pr_url"):
+                row["pr_url"] = task.get("pr_url")
+            if task.get("pr_number") is not None:
+                row["pr_number"] = task.get("pr_number")
+            updated.append(row)
+    return updated
+
+
+def reconcile_from_runs(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+    run_lookup: Any,
+) -> list[dict[str, Any]]:
+    """Verify playbook and awaiting-verify rows from later workflow runs."""
+    if run_lookup is None:
+        return []
+    updated: list[dict[str, Any]] = []
+    cache: dict[str, list[dict[str, Any]]] = {}
+    for row in _entries(log):
+        status = str(row.get("status") or "")
+        if status not in {"playbook", "awaiting_verify"}:
+            continue
+        workflow_file = str(row.get("workflow_file") or "")
+        if not workflow_file:
+            continue
+        if workflow_file not in cache:
+            try:
+                cache[workflow_file] = list(run_lookup(workflow_file) or [])
+            except (OSError, TypeError, ValueError):
+                cache[workflow_file] = []
+        opened = _parse_time(
+            str(row.get("merged_at") or row.get("cooloff_retried_at") or row.get("at") or "")
+        )
+        later = []
+        for run in cache[workflow_file]:
+            created = _parse_time(str(run.get("created_at") or run.get("createdAt") or ""))
+            if opened is not None and created is not None and created <= opened:
+                continue
+            if str(run.get("run_id") or run.get("databaseId") or "") == str(
+                row.get("run_id") or ""
+            ):
+                continue
+            later.append(run)
+        if not later:
+            continue
+        later.sort(key=lambda item: str(item.get("created_at") or item.get("createdAt") or ""))
+        conclusion = str(later[-1].get("conclusion") or "").lower()
+        if conclusion == "success":
+            row["verify_result"] = "pass"
+            row["status"] = "verified"
+            row["verified_at"] = _iso(now)
+            opened_sig = _parse_time(str(row.get("signature_opened_at") or row.get("at") or ""))
+            if opened_sig is not None:
+                row["fix_latency_seconds"] = max(0, int((now - opened_sig).total_seconds()))
+            updated.append(row)
+        elif conclusion in FAILURE_CONCLUSIONS and status == "awaiting_verify":
+            _mark_failed(row, now=now)
+            if row.get("merge_sha"):
+                row["revert_sha"] = row.get("merge_sha")
+            updated.append(row)
+    return updated
+
+
+def cooloff_retry_commands(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+) -> list[list[str]]:
+    """One delayed workflow_dispatch after the cron-job.org cool-off."""
+    commands: list[list[str]] = []
+    for row in _entries(log):
+        if str(row.get("playbook") or "") != "wait_cooloff":
+            continue
+        if str(row.get("status") or "") != "playbook":
+            continue
+        if row.get("cooloff_retried"):
+            continue
+        until = _parse_time(str(row.get("cooloff_until") or ""))
+        if until is None or now < until:
+            continue
+        workflow_file = str(row.get("workflow_file") or "")
+        if workflow_file not in DATA_WORKFLOW_FILES:
+            continue
+        row["cooloff_retried"] = True
+        row["cooloff_retried_at"] = _iso(now)
+        row["reason"] = "cron-job.org cool-off elapsed; one workflow retry"
+        commands.append(["gh", "workflow", "run", workflow_file])
+    return commands
+
+
+def pending_dispatch_entries(log: dict[str, Any]) -> list[dict[str, Any]]:
+    pending: list[dict[str, Any]] = []
+    for row in _entries(log):
+        if str(row.get("action") or "") != "dispatch":
+            continue
+        if str(row.get("status") or "") != "dispatched":
+            continue
+        if row.get("agent_dispatched") is True:
+            continue
+        if "agent_dispatched" not in row:
+            # Legacy rows were dispatched in the same step that wrote them.
+            continue
+        pending.append(row)
+    return pending
+
+
+def prepare_dispatch(
+    *,
+    log_path: Path = LOG_PATH,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    config_path: Path = CONFIG_PATH,
+    now: datetime | None = None,
+    require_on_main: bool = False,
+    origin_ids: set[str] | None = None,
+) -> dict[str, Any]:
+    """Return dispatch commands only for task rows that are persisted."""
+    now = now or _utcnow()
+    log = load_log(log_path)
+    config = load_config(config_path)
+    local_ids = set(_task_index(tasks_path))
+    remote_ids = origin_ids
+    if require_on_main and remote_ids is None:
+        remote_ids = task_ids_on_origin_main()
+    commands: list[list[str]] = []
+    ready: list[str] = []
+    failed: list[str] = []
+    for row in pending_dispatch_entries(log):
+        task_id = str(row.get("task_id") or "")
+        persisted = task_id in local_ids
+        if require_on_main:
+            if remote_ids is None:
+                persisted = False
+                reason = f"could not confirm {task_id} on origin/main"
+            elif task_id not in remote_ids:
+                persisted = False
+                reason = f"engineering task {task_id} is not on origin/main"
+            else:
+                reason = ""
+        else:
+            reason = f"engineering task {task_id} is not in the queue"
+        if not persisted:
+            _mark_dispatch_failed(row, now=now, reason=reason or "task was not persisted")
+            failed.append(task_id)
+            continue
+        row_commands = commands_for(row)
+        if not row_commands:
+            _mark_dispatch_failed(row, now=now, reason=f"no dispatch command for {task_id}")
+            failed.append(task_id)
+            continue
+        commands.extend(row_commands)
+        ready.append(task_id)
+    save_log(log, log_path, now=now, config=config)
+    return {"commands": commands, "ready": ready, "failed": failed}
+
+
+def confirm_dispatches(
+    task_ids: list[str],
+    *,
+    ok: bool,
+    log_path: Path = LOG_PATH,
+    config_path: Path = CONFIG_PATH,
+    now: datetime | None = None,
+    reason: str = "",
+) -> None:
+    now = now or _utcnow()
+    log = load_log(log_path)
+    wanted = set(task_ids)
+    for row in _entries(log):
+        if str(row.get("task_id") or "") not in wanted:
+            continue
+        if str(row.get("status") or "") != "dispatched":
+            continue
+        if ok:
+            row["agent_dispatched"] = True
+        else:
+            _mark_dispatch_failed(
+                row,
+                now=now,
+                reason=reason or "engineering-agent dispatch failed",
+            )
+    save_log(log, log_path, now=now, config=load_config(config_path))
+
+
+def sweep_maintenance(
+    *,
+    log_path: Path = LOG_PATH,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    config_path: Path = CONFIG_PATH,
+    now: datetime | None = None,
+    run_lookup: Any = None,
+) -> dict[str, Any]:
+    """Reconcile the activity log, verify later runs, and queue cool-off retries."""
+    now = now or _utcnow()
+    log = load_log(log_path)
+    config = load_config(config_path)
+    from_tasks = reconcile_from_tasks(log, tasks_path=tasks_path, now=now)
+    from_runs = reconcile_from_runs(log, now=now, run_lookup=run_lookup)
+    commands = cooloff_retry_commands(log, now=now)
+    revert_sha = ""
+    for row in from_runs:
+        if row.get("revert_sha") and not row.get("reverted"):
+            revert_sha = str(row.get("revert_sha") or "")
+            row["status"] = "revert_pending"
+            row["action"] = "revert"
+    if from_tasks or from_runs or commands:
+        save_log(log, log_path, now=now, config=config)
+    return {
+        "reconciled_tasks": len(from_tasks),
+        "verified": len(from_runs),
+        "commands": commands,
+        "revert_sha": revert_sha,
+    }
 
 
 def summarize_log(entries: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1666,9 +2103,13 @@ __all__ = [
     "commands_for",
     "data_self_heal_merge_allowed",
     "data_workflow_display_names",
+    "allocate_task_id",
+    "confirm_dispatches",
     "handle_event",
     "handle_findings",
     "health_findings",
+    "prepare_dispatch",
+    "sweep_maintenance",
     "load_workflow_registry",
     "mark_revert",
     "note_merge",

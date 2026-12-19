@@ -131,7 +131,7 @@ jobs:
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
-          ARGS=(run --apply --json --github-output "$GITHUB_OUTPUT")
+          ARGS=(run --apply --defer-dispatch --json --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "schedule" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             ARGS+=(--sweep)
           fi
@@ -161,6 +161,23 @@ jobs:
             docs/data/self_heal_log.json
             docs/data/engineering_tasks.json
             docs/data/gha_failure_triage.json
+        run: bash scripts/gha_commit_artifacts.sh
+
+      - name: Dispatch persisted engineering tasks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          ftse-data-self-heal dispatch-ready --apply --require-on-main --json | tee /tmp/self_heal_dispatch.json
+
+      - name: Commit dispatch record
+        env:
+          COMMIT_MESSAGE: "chore: data self-heal dispatch record [skip ci]"
+          GHA_COMMIT_LABEL: "Data self-heal dispatch"
+          GHA_COMMIT_OWNED: |
+            docs/data/self_heal_log.json
         run: bash scripts/gha_commit_artifacts.sh
 
       - name: Auto-revert a fix the next run rejected

@@ -72,8 +72,9 @@ file also counts, so the old responder and this loop do not both draft.
 ### Playbooks, then the existing agent
 
 1. **`clear_stale_lock`** — `index.lock` / another git process. Action: `gh run rerun --failed`. The lock dies with the runner.
-2. **`rerun_transient`** — push race (`fetch first`, non-fast-forward, failed to push), network reset, HTTP 502/503/504, runner acquisition. Same bounded rerun.
-3. **`redispatch_missed_slot`** — a data workflow named in a "Workflow overdue" finding. `gh workflow run <file>` for a registry file only.
+2. **`rerun_transient`** — push race (`fetch first`, non-fast-forward, failed to push), network reset, `unable to access` / `failed to connect to github.com`, HTTP 502/503/504, runner acquisition. Same bounded rerun.
+3. **`wait_cooloff`** — cron-job.org HTTP 429 or the cool-off message (`cool off hours`, `do not re-run this workflow`). No code task and no immediate rerun. After `cron_cooloff_hours` (default 6) the hourly sweep retries that workflow once.
+4. **`redispatch_missed_slot`** — a data workflow named in a "Workflow overdue" finding. `gh workflow run <file>` for a registry file only.
 
 Library Ladder keeps its own responder. When that responder will rerun or
 draft, this loop records `delegated` and does not start a second repair. When
@@ -81,7 +82,14 @@ the ladder responder is in its cooldown and does nothing, this loop is the
 backstop.
 
 Otherwise the loop drafts one task on the existing engineering queue
-(`source=data_self_heal`) and dispatches `engineering-agent.yml`.
+(`source=data_self_heal`), commits that task to main, and only then
+dispatches `engineering-agent.yml`. Task ids are allocated from the union of
+the local queue, `origin/main`, and ids already named in the activity log, so
+a lost write cannot reuse an id. A dispatch whose task is missing on
+`origin/main`, or whose engineering run fails, is recorded as
+`dispatch_failed` and counts as a failed attempt. That row does not burn the
+daily dispatch cap, and a finding sweep does not send the same signature
+again.
 
 | Attempt | Model |
 |---------|--------|
@@ -113,6 +121,10 @@ pack Python modules.
 - Post-merge verify: the next run of that workflow. Success marks the row
   verified. The same signature again reverts the merge commit and counts as a
   failed attempt.
+- Each sweep reconciles open rows from `engineering_tasks.json` and later
+  workflow runs. A merged task becomes `awaiting_verify` and then verified
+  or reverted. A parked task is marked parked. A missing or failed task is
+  `dispatch_failed`.
 - Per signature: 2 playbook actions a day, and a human after 2 failed fix
   attempts. Those bounds do not limit how many signatures can be opened.
 - Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
@@ -192,5 +204,7 @@ ftse-data-self-heal run --workflow-file ingest-loop.yml --conclusion failure --l
 ftse-data-self-heal run --sweep
 ```
 
-`--apply` runs the `gh` commands. The workflow passes it. A local run without
-`--apply` only writes the log and the task.
+`--apply` runs playbook `gh` commands. The workflow passes `--defer-dispatch`,
+commits the task, then runs `dispatch-ready --require-on-main` so the
+engineering agent only starts after the task id is on main. A local run
+without `--apply` only writes the log and the task.

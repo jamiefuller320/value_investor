@@ -12,6 +12,7 @@ from value_investor.data_self_heal import (
     CONFIG_PATH,
     LOG_PATH,
     commands_for,
+    confirm_dispatches,
     data_workflow_display_names,
     handle_event,
     handle_findings,
@@ -19,8 +20,10 @@ from value_investor.data_self_heal import (
     load_log,
     mark_revert,
     note_merge,
+    prepare_dispatch,
     revert_allowed,
     summarize_log,
+    sweep_maintenance,
     unclassified_workflow_files,
 )
 from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
@@ -45,6 +48,57 @@ def _execute(commands: list[list[str]]) -> list[dict[str, object]]:
     return results
 
 
+def _is_dispatch_command(argv: list[str]) -> bool:
+    return (
+        len(argv) >= 4
+        and argv[0] == "gh"
+        and argv[1] == "workflow"
+        and argv[2] == "run"
+        and (argv[3] == "engineering-agent.yml")
+    )
+
+
+def _gh_run_lookup(workflow_file: str) -> list[dict[str, object]]:
+    completed = subprocess.run(
+        [
+            "gh",
+            "run",
+            "list",
+            "--workflow",
+            workflow_file,
+            "--branch",
+            "main",
+            "--limit",
+            "12",
+            "--json",
+            "databaseId,conclusion,createdAt,status",
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode != 0 or not completed.stdout.strip():
+        return []
+    try:
+        rows = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        return []
+    found: list[dict[str, object]] = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "") != "completed":
+            continue
+        found.append(
+            {
+                "run_id": str(row.get("databaseId") or ""),
+                "conclusion": row.get("conclusion"),
+                "created_at": row.get("createdAt"),
+            }
+        )
+    return found
+
+
 def _cmd_run(args: argparse.Namespace) -> int:
     log_text = ""
     if args.log_file:
@@ -52,6 +106,25 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.warning_excerpt and not log_text:
         log_text = args.warning_excerpt
     results: list[dict[str, object]] = []
+    lookup = (
+        _gh_run_lookup
+        if args.apply or args.sweep or args.workflow_file or args.workflow_name
+        else None
+    )
+    maintained = sweep_maintenance(
+        log_path=Path(args.log_path),
+        tasks_path=Path(args.tasks_path),
+        config_path=Path(args.config_path),
+        run_lookup=lookup,
+    )
+    if (
+        maintained.get("reconciled_tasks")
+        or maintained.get("verified")
+        or maintained.get("commands")
+    ):
+        if args.apply and maintained.get("commands"):
+            maintained["executed"] = _execute(list(maintained.get("commands") or []))
+        results.append({"action": "reconcile", "reason": "activity log reconciled", **maintained})
     if args.workflow_file or args.workflow_name:
         workflow_file = args.workflow_file or ""
         if not workflow_file and args.workflow_name:
@@ -75,7 +148,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
             config_path=Path(args.config_path),
         )
         if args.apply:
-            event["executed"] = _execute(list(event.get("commands") or []))
+            commands = list(event.get("commands") or [])
+            if args.defer_dispatch:
+                commands = [cmd for cmd in commands if not _is_dispatch_command(cmd)]
+            event["executed"] = _execute(commands)
         results.append(event)
     if args.sweep:
         ops_path = Path(args.ops_status)
@@ -93,7 +169,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
         )
         if args.apply:
             for row in swept:
-                row["executed"] = _execute(list(row.get("commands") or []))
+                commands = list(row.get("commands") or [])
+                if args.defer_dispatch:
+                    commands = [cmd for cmd in commands if not _is_dispatch_command(cmd)]
+                row["executed"] = _execute(commands)
         results.extend(swept)
         from value_investor.finding_families import handle_finding_families
 
@@ -127,6 +206,52 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.github_output and revert_sha and revert_allowed(revert_sha):
         with Path(args.github_output).open("a", encoding="utf-8") as handle:
             handle.write(f"revert_sha={revert_sha}\n")
+    return 0
+
+
+def _cmd_dispatch_ready(args: argparse.Namespace) -> int:
+    if args.require_on_main:
+        subprocess.run(
+            ["git", "fetch", "origin", "main"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    prepared = prepare_dispatch(
+        log_path=Path(args.log_path),
+        tasks_path=Path(args.tasks_path),
+        config_path=Path(args.config_path),
+        require_on_main=bool(args.require_on_main),
+    )
+    executed: list[dict[str, object]] = []
+    if args.apply and prepared.get("commands"):
+        executed = _execute(list(prepared.get("commands") or []))
+        failed_ids: list[str] = []
+        ok_ids: list[str] = []
+        ready_ids = list(prepared.get("ready") or [])
+        for index, task_id in enumerate(ready_ids):
+            result = executed[index] if index < len(executed) else {"returncode": 1}
+            if int(result.get("returncode") or 0) == 0:
+                ok_ids.append(str(task_id))
+            else:
+                failed_ids.append(str(task_id))
+        if ok_ids:
+            confirm_dispatches(
+                ok_ids,
+                ok=True,
+                log_path=Path(args.log_path),
+                config_path=Path(args.config_path),
+            )
+        if failed_ids:
+            confirm_dispatches(
+                failed_ids,
+                ok=False,
+                log_path=Path(args.log_path),
+                config_path=Path(args.config_path),
+                reason="engineering-agent dispatch command failed",
+            )
+    payload = {**prepared, "executed": executed}
+    _print_json(payload)
     return 0
 
 
@@ -205,9 +330,23 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--ops-status", default="docs/data/ops_status.json")
     run.add_argument("--data-dir", default="docs/data")
     run.add_argument("--apply", action="store_true")
+    run.add_argument(
+        "--defer-dispatch",
+        action="store_true",
+        help="Record the task and skip engineering-agent dispatch until dispatch-ready",
+    )
     run.add_argument("--json", action="store_true")
     run.add_argument("--github-output", default="")
     run.set_defaults(func=_cmd_run)
+
+    ready = sub.add_parser(
+        "dispatch-ready",
+        help="Dispatch engineering-agent only for task rows that are persisted",
+    )
+    ready.add_argument("--apply", action="store_true")
+    ready.add_argument("--require-on-main", action="store_true")
+    ready.add_argument("--json", action="store_true")
+    ready.set_defaults(func=_cmd_dispatch_ready)
 
     note = sub.add_parser("note-merge", help="Mark a merged fix as awaiting the next run")
     note.add_argument("--task-id", required=True)
