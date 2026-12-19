@@ -829,3 +829,68 @@ def test_stale_chart_is_suppressed_and_replay_takes_the_latest_closes(tmp_path: 
     )
     assert replay["sessions"] == ["2026-10-29", "2026-10-30"]
     assert replay["suppressed_stale"] == []
+
+
+def _gates_after_session(tmp_path: Path) -> None:
+    _gates(tmp_path, as_of=date(2026, 11, 5))
+
+
+def test_call_coverage_requests_when_gates_fail_but_price_rule_hits(tmp_path: Path) -> None:
+    _green(tmp_path)
+    _gates_after_session(tmp_path)
+    name = _one(tmp_path)
+    assert name.price_entry
+    assert name.memo_needed is False
+
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        markets=["ftse350"],
+        sessions_by_market={"ftse350": [SESSION.isoformat()]},
+        persist=True,
+        runner=lambda **_kwargs: {"verdict": "hold", "finished_at": "2026-11-05T12:00:00+00:00"},
+    )
+    assert len(summary["logged"]) == 1
+    assert summary["logged"][0]["kind"] == "call_coverage"
+    assert summary["logged"][0]["action"] == "dry_run"
+
+
+def test_call_coverage_not_duplicated_when_signal_day_requests(tmp_path: Path) -> None:
+    _green(tmp_path)
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        markets=["ftse350"],
+        sessions_by_market={"ftse350": [SESSION.isoformat()]},
+        persist=True,
+        runner=lambda **_kwargs: {"verdict": "hold", "finished_at": "2026-11-05T12:00:00+00:00"},
+    )
+    assert len(summary["logged"]) == 1
+    assert summary["logged"][0]["kind"] == "signal_day"
+
+
+def test_call_coverage_budget_skip(tmp_path: Path) -> None:
+    _green(tmp_path)
+    _gates_after_session(tmp_path)
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    calls: list[str] = []
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        markets=["ftse350"],
+        sessions_by_market={"ftse350": [SESSION.isoformat()]},
+        persist=True,
+        runner=lambda **_kwargs: calls.append("x"),
+        budget_status=lambda: {"constraining": True, "remaining_weekly_ops_usd": 0.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == []
+    row = summary["logged"][0]
+    assert row["kind"] == "call_coverage"
+    assert row["skip_reason"] == "memo_not_ready_budget"
+    week = summary["weeks"]["2026-W44"]
+    assert week["call_skipped_budget"] == 1
+    assert week.get("skipped_budget", 0) == 0

@@ -465,6 +465,8 @@ RESEARCH VERDICT must use EXACTLY:
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00
+Call63: strong_outperform | outperform | inline | underperform | strong_underperform
+Your expected total return for this share over the next 63 trading sessions from today, relative to an equal-weight basket of the buy-tier names in its own market. Use inline when you have no view. Make a fresh call each time; do not copy the prior call unless your view is unchanged.
 Rationale: one sentence
 
 Rules:
@@ -643,6 +645,7 @@ def run_director_synthesis(
         research_verdict=verdict_fields["research_verdict"],  # type: ignore[arg-type]
         research_risk_level=verdict_fields["research_risk_level"],  # type: ignore[arg-type]
         research_confidence=verdict_fields["research_confidence"],  # type: ignore[arg-type]
+        research_call_63=verdict_fields.get("research_call_63"),  # type: ignore[arg-type]
         research_rationale=verdict_fields["research_rationale"],  # type: ignore[arg-type]
         risk_tags=risk_tags,
         agent_id=agent_id,

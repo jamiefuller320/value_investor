@@ -72,6 +72,7 @@ RESEARCH VERDICT
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00
+Call63: strong_outperform | outperform | inline | underperform | strong_underperform
 Rationale: <≤240 chars>
 RiskTags: <comma-separated allowed tags>
 ```

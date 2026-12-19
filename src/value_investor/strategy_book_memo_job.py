@@ -30,6 +30,7 @@ from value_investor.gate_store_history import GateHistory
 from value_investor.library_decision_input_inventory import _memo_as_of
 from value_investor.market_paper_shard import session_defaults_for_market
 from value_investor.paper_fund import BUY_SIGNALS
+from value_investor.research.timeline import get_research_as_of
 from value_investor.research.weekday_rememo import DEFAULT_MIN_HEADROOM_USD
 from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import write_json
@@ -43,6 +44,7 @@ from value_investor.strategy_book_signals import (
     MEMO_MAX_AGE_DAYS,
     STALE_CHART_CALENDAR_DAYS,
     MarketSignals,
+    NameSignal,
     RepoPaths,
     _load_json,
     _memo_age_days,
@@ -294,6 +296,9 @@ def _empty_week() -> dict[str, Any]:
         "signals": 0,
         "all_but_memo": 0,
         "memo_needed": 0,
+        "call_candidates": 0,
+        "call_requested": 0,
+        "call_skipped_budget": 0,
         "dry_run_requests": 0,
         "requested": 0,
         "skipped_budget": 0,
@@ -310,6 +315,9 @@ def _market_bucket(week: dict[str, Any], market: str) -> dict[str, Any]:
             "signals": 0,
             "all_but_memo": 0,
             "memo_needed": 0,
+            "call_candidates": 0,
+            "call_requested": 0,
+            "call_skipped_budget": 0,
             "dry_run_requests": 0,
             "requested": 0,
             "skipped_budget": 0,
@@ -335,6 +343,20 @@ def _add_counts(summary: dict[str, Any], market: str, session: str, counts: dict
     _stamp_rate(week)
 
 
+def _add_call_counts(summary: dict[str, Any], market: str, session: str, counts: dict[str, int]) -> None:
+    day = date.fromisoformat(session)
+    weeks = summary.setdefault("weeks", {})
+    week = weeks.setdefault(_week_key(day), _empty_week())
+    sessions = week.setdefault("sessions", [])
+    token = f"{market}|{session}"
+    if token not in sessions:
+        sessions.append(token)
+    bucket = _market_bucket(week, market)
+    for name in ("call_candidates",):
+        week[name] = int(week.get(name) or 0) + int(counts.get(name) or 0)
+        bucket[name] = int(bucket.get(name) or 0) + int(counts.get(name) or 0)
+
+
 def _add_log_action(summary: dict[str, Any], row: dict[str, Any]) -> None:
     day = date.fromisoformat(str(row.get("session")))
     week = summary.setdefault("weeks", {}).setdefault(_week_key(day), _empty_week())
@@ -357,8 +379,15 @@ def _add_log_action(summary: dict[str, Any], row: dict[str, Any]) -> None:
             float(bucket.get("estimated_spend_usd") or 0) + spend, 2
         )
     elif action == "skipped" and row.get("skip_reason") == "memo_not_ready_budget":
-        week["skipped_budget"] = int(week.get("skipped_budget") or 0) + 1
-        bucket["skipped_budget"] = int(bucket.get("skipped_budget") or 0) + 1
+        if str(row.get("kind") or "") == "call_coverage":
+            week["call_skipped_budget"] = int(week.get("call_skipped_budget") or 0) + 1
+            bucket["call_skipped_budget"] = int(bucket.get("call_skipped_budget") or 0) + 1
+        else:
+            week["skipped_budget"] = int(week.get("skipped_budget") or 0) + 1
+            bucket["skipped_budget"] = int(bucket.get("skipped_budget") or 0) + 1
+    if str(row.get("kind") or "") == "call_coverage" and action == "requested":
+        week["call_requested"] = int(week.get("call_requested") or 0) + 1
+        bucket["call_requested"] = int(bucket.get("call_requested") or 0) + 1
     _stamp_rate(week)
 
 
@@ -497,6 +526,83 @@ def _review_is_stale(
     return stale, inputs
 
 
+def _research_output_dir(paths: RepoPaths, market: str) -> Path:
+    if market == FTSE_MARKET:
+        return paths.data
+    return paths.library / "markets" / market / "screen"
+
+
+def _memo_fill_as_of(name: NameSignal, market: str) -> datetime | None:
+    gap = name.checks.get("fill_gap")
+    next_raw = gap.detail.get("next_session") if gap is not None else None
+    if not next_raw:
+        return None
+    try:
+        return session_close(market, date.fromisoformat(str(next_raw)))
+    except (UnknownMarketClose, ValueError):
+        return None
+
+
+def _has_fresh_call63(
+    name: NameSignal,
+    *,
+    paths: RepoPaths,
+    market: str,
+) -> bool:
+    memo_as_of = _memo_fill_as_of(name, market)
+    if memo_as_of is None:
+        return False
+    output_dir = _research_output_dir(paths, market)
+    doc = get_research_as_of(output_dir, name.ticker, memo_as_of)
+    if doc is None:
+        return False
+    try:
+        updated = datetime.fromisoformat(doc.updated_at.replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return False
+    age = _memo_age_days(updated, now=memo_as_of)
+    if age is None or age > float(MEMO_MAX_AGE_DAYS):
+        return False
+    return doc.research_call_63 is not None
+
+
+def _call_coverage_needed(name: NameSignal, *, paths: RepoPaths, market: str) -> bool:
+    if not name.price_entry:
+        return False
+    gap = name.checks.get("fill_gap")
+    if gap is not None and not gap.passed:
+        return False
+    return not _has_fresh_call63(name, paths=paths, market=market)
+
+
+def _call_coverage_requests(
+    result: MarketSignals,
+    *,
+    paths: RepoPaths,
+    market: str,
+    signal_requests: list[MemoRequest],
+) -> list[MemoRequest]:
+    signal_keys = {(req.market, req.ticker, req.session) for req in signal_requests}
+    requests: list[MemoRequest] = []
+    for name in result.names:
+        if (name.market, name.ticker, name.session) in signal_keys:
+            continue
+        if not _call_coverage_needed(name, paths=paths, market=market):
+            continue
+        requests.append(
+            MemoRequest(
+                market=name.market,
+                ticker=name.ticker,
+                kind="call_coverage",
+                session=name.session,
+                review_index=None,
+                input_paths=list(name.input_paths),
+                screen_row=dict(name.screen_row),
+            )
+        )
+    return requests
+
+
 def _signal_requests(result: MarketSignals) -> list[MemoRequest]:
     requests: list[MemoRequest] = []
     for name in result.names:
@@ -596,13 +702,19 @@ def _execute_request(
                 record["action"] = "skipped"
                 record["skip_reason"] = f"runner_error: {exc}"
             else:
-                record["action"] = "requested"
-                if isinstance(outcome, dict):
-                    record["verdict"] = outcome.get("verdict")
-                    record["memo_finished_at"] = outcome.get("finished_at")
-                    written.extend(str(path) for path in outcome.get("written_paths") or [])
-                record_spend(ESTIMATED_MEMO_USD)
-                extra_reserved += ESTIMATED_MEMO_USD
+                if isinstance(outcome, dict) and str(outcome.get("action") or "") == "skipped":
+                    record["action"] = "skipped"
+                    record["skip_reason"] = str(
+                        outcome.get("skip_reason") or outcome.get("reason") or "runner_refused"
+                    )
+                else:
+                    record["action"] = "requested"
+                    if isinstance(outcome, dict):
+                        record["verdict"] = outcome.get("verdict")
+                        record["memo_finished_at"] = outcome.get("finished_at")
+                        written.extend(str(path) for path in outcome.get("written_paths") or [])
+                    record_spend(ESTIMATED_MEMO_USD)
+                    extra_reserved += ESTIMATED_MEMO_USD
     return record, extra_reserved
 
 
@@ -709,6 +821,17 @@ def run_strategy_book_memo_job(
                     "memo_needed": evaluated.memo_needed,
                 }
                 _add_counts(summary, market, session_iso, counts)
+                call_candidates = sum(
+                    1
+                    for row in evaluated.names
+                    if _call_coverage_needed(row, paths=paths, market=market)
+                )
+                _add_call_counts(
+                    summary,
+                    market,
+                    session_iso,
+                    {"call_candidates": call_candidates},
+                )
                 market_report["buy_tier"] += evaluated.buy_tier
                 market_report["signals"] += evaluated.signals
                 market_report["all_but_memo"] += evaluated.all_but_memo
@@ -725,6 +848,14 @@ def run_strategy_book_memo_job(
                     }
                 )
                 requests = _signal_requests(evaluated)
+                requests.extend(
+                    _call_coverage_requests(
+                        evaluated,
+                        paths=paths,
+                        market=market,
+                        signal_requests=requests,
+                    )
+                )
                 requests.extend(_review_requests(paths, market, session, observe))
                 for request in requests:
                     logged, reserved = _execute_request(

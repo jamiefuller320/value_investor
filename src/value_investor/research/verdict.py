@@ -7,6 +7,29 @@ from typing import Literal
 
 ResearchVerdict = Literal["accumulate", "neutral", "caution", "pass"]
 ResearchRiskLevel = Literal["low", "medium", "high"]
+ResearchCall63 = Literal[
+    "strong_outperform",
+    "outperform",
+    "inline",
+    "underperform",
+    "strong_underperform",
+]
+
+RESEARCH_CALL_63_LEVELS: tuple[ResearchCall63, ...] = (
+    "strong_outperform",
+    "outperform",
+    "inline",
+    "underperform",
+    "strong_underperform",
+)
+
+RESEARCH_CALL_63_POINTS: dict[ResearchCall63, int] = {
+    "strong_outperform": 2,
+    "outperform": 1,
+    "inline": 0,
+    "underperform": -1,
+    "strong_underperform": -2,
+}
 
 VERDICT_LABELS = {
     "accumulate": "Accumulate",
@@ -114,6 +137,20 @@ def coerce_research_verdict(value: str | None) -> ResearchVerdict | None:
     return None
 
 
+def _normalise_call63_token(value: str) -> str:
+    return re.sub(r"[\s\-]+", "_", value.strip().lower())
+
+
+def coerce_research_call_63(value: str | None) -> ResearchCall63 | None:
+    """Normalise a Call63 slug or label to a canonical level."""
+    if not value:
+        return None
+    key = _normalise_call63_token(str(value))
+    if key in RESEARCH_CALL_63_POINTS:
+        return key  # type: ignore[return-value]
+    return None
+
+
 def _normalise_risk(value: str | None) -> ResearchRiskLevel | None:
     if not value:
         return None
@@ -129,6 +166,7 @@ def parse_research_verdict(text: str) -> dict[str, str | float | None]:
     risk_level = None
     confidence = None
     rationale = None
+    research_call_63 = None
 
     for line in text.splitlines():
         stripped = line.strip()
@@ -145,6 +183,8 @@ def parse_research_verdict(text: str) -> dict[str, str | float | None]:
             if match:
                 value = float(match.group(1))
                 confidence = value / 100 if value > 1 else value
+        elif lower.startswith("call63:") or lower.startswith("call 63:"):
+            research_call_63 = coerce_research_call_63(stripped.split(":", 1)[1])
         elif lower.startswith("rationale:"):
             rationale = stripped.split(":", 1)[1].strip()
 
@@ -153,6 +193,7 @@ def parse_research_verdict(text: str) -> dict[str, str | float | None]:
         "research_risk_level": risk_level,
         "research_confidence": confidence,
         "research_rationale": rationale,
+        "research_call_63": research_call_63,
     }
 
 

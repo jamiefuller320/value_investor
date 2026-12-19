@@ -3,7 +3,10 @@
 import pytest
 
 from value_investor.research.verdict import (
+    RESEARCH_CALL_63_LEVELS,
+    RESEARCH_CALL_63_POINTS,
     adjust_conviction_for_research,
+    coerce_research_call_63,
     compute_adjusted_signal,
     format_research_action_note,
     parse_research_verdict,
@@ -81,3 +84,18 @@ RiskTags: leverage, Pension, key person, invented_risk, customer concentration
 
 def test_parse_risk_tags_missing_line():
     assert parse_risk_tags("Just prose risks.") == []
+
+
+def test_parse_research_call63_all_levels_and_variants():
+    for level in RESEARCH_CALL_63_LEVELS:
+        parsed = parse_research_verdict(f"Verdict: neutral\nCall63: {level}\n")
+        assert parsed["research_call_63"] == level
+    assert coerce_research_call_63("strong outperform") == "strong_outperform"
+    assert coerce_research_call_63("STRONG-UNDERPERFORM") == "strong_underperform"
+    assert parse_research_verdict("Call 63: outperform\n")["research_call_63"] == "outperform"
+
+
+def test_parse_research_call63_missing_line_is_none():
+    parsed = parse_research_verdict("Verdict: accumulate\nConfidence: 0.5\n")
+    assert parsed["research_call_63"] is None
+    assert RESEARCH_CALL_63_POINTS["inline"] == 0

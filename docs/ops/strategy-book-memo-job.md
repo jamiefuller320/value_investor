@@ -43,6 +43,14 @@ Review dates are session indexes 63, 126 and 189 (`REVIEW_INDEXES`) on launched 
 
 The decline store, the sector store, filings indexes, and each library market's `latest_signals.csv` (dated by `latest_summary.json`) are single overwritten snapshots. A point-in-time replay of a close before those dates correctly finds nothing: the files are not yet in force, and the job does not pretend they were. The forward job reads the same files after each refresh and before the next close, which is when their dates sit on the session being scored. There is no dating-override flag.
 
+## Call coverage (owner, 2026-12-19)
+
+A second request kind, `call_coverage`, runs beside the signed `signal_day` exception. For every buy-tier name that hits the primary entry rule on a due session (RSI(14) below 35 and a 10-session closing low), regardless of the decline gate, sector gate, or F9-B binds, the job requests a memo when there is no memo within 21 days at the next session that carries a non-null `research_call_63` (the fixed forward call on every research memo). It uses the same runner (`research.runner._process_ticker`), the same `spend_enabled()` gate, the same weekly_ops headroom check and $0.40 estimate, and the same dedupe key `(market, ticker, kind, session)`. If `signal_day` already requested a memo for that close, `call_coverage` does not request twice. Budget skips log `memo_not_ready_budget` and increment `call_skipped_budget`, not the signal-day `skipped_budget` counter used by memo-routine-falling-behind.
+
+Observe-only: no fill, no gate change, `influences_live` false. Owner approval: "Yes, memo every candidate." Sizing is up to about 100 primary-rule candidates a week (~$40 at $0.40) inside the $640 `weekly_ops` ceiling. This is a deliberate owner-approved exception to the rule against widening rememo for thin memos without filing bodies, for strategy-book entry-rule candidates only; N138 off-buy-tier names are untouched.
+
+Log rows use `kind: call_coverage`. Weekly counters: `call_candidates`, `call_requested`, `call_skipped_budget`. Existing `all_but_memo`, `memo_needed`, memo-routine-falling-behind, and `fed` tagging in `strategy_book_memo_use.py` are unchanged — `call_coverage` rows are not signal-day rows there.
+
 ## Spend gate
 
 **Spend is on since 2026-11-10 (owner).** `spend_enabled()` in `strategy_book_memo_job.py` reads `docs/data/strategy_book_registration.json` and returns true only when that file exists, `spend_enabled` is boolean true, and a signature is present (`signed_at`, `signed: true`, or a non-empty `signature` string or object). The flag alone does not turn spend on. While it is false every request is logged `action: dry_run` with `estimated_spend_usd` 0.40 and no model call.
@@ -86,7 +94,7 @@ Used is `fill` plus `memo_blocked`. Unused is `memo_not_ready` plus `nothing`. A
 
 | Path | Role |
 |------|------|
-| `docs/data/strategy_book_memo_log.jsonl` | Append-only for new requests. Ticker, market, kind (`signal_day` / `review_date`), session, action (`dry_run` / `requested` / `skipped`), skip reason, memo finish time and verdict when a model ran, estimated spend, `inputs` (repo-relative path and SHA-256 of each file read), `data_commit`. A requested row also has `fed` (`fill`, `memo_blocked`, `memo_not_ready`, or `nothing`), rewritten in place when that tag changes. |
+| `docs/data/strategy_book_memo_log.jsonl` | Append-only for new requests. Ticker, market, kind (`signal_day` / `call_coverage` / `review_date`), session, action (`dry_run` / `requested` / `skipped`), skip reason, memo finish time and verdict when a model ran, estimated spend, `inputs` (repo-relative path and SHA-256 of each file read), `data_commit`. A requested row also has `fed` (`fill`, `memo_blocked`, `memo_not_ready`, or `nothing`), rewritten in place when that tag changes. |
 | `docs/data/strategy_book_memo_job.json` | Last run per market, counts by ISO week and market (signals, all-but-memo, memo needed, dry-run requests, estimated spend), and that week's memo-needed count versus the 25–35 estimate (registration section 11). |
 
 Both paths are in `GHA_COMMIT_OPTIONAL` (`scripts/gha_commit_ops_monitor.sh`). Ops-monitor commits them with the other observe stores. The memo files themselves (`research/<ticker>/` under the FTSE data folder or the name's library screen folder, not `sources/`) are listed in the summary's `written_paths` for that run, and the same script commits them as owned paths. Before 2026-11-10 they were not committed: the first three paid memos (SCT.L, ASY.L, NWS.AX on the forced run of 2026-11-10) were logged as `requested` but their files were lost with the runner.

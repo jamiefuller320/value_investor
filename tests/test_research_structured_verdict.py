@@ -138,6 +138,39 @@ RiskTags: governance
 
 
 @patch("value_investor.research.agent._run_agent_prompt")
+def test_weekly_structured_update_omits_call63_stores_none(mock_prompt, tmp_path: Path):
+    mock_prompt.return_value = (
+        """WEEKLY UPDATE
+No material change.
+
+RESEARCH VERDICT
+Verdict: accumulate
+Risk: low
+Confidence: 0.8
+Rationale: Unchanged view.
+""",
+        "agent-call63",
+    )
+    sources = tmp_path / "sources"
+    sources.mkdir()
+    news = tmp_path / "news.json"
+    news.write_text("[]", encoding="utf-8")
+    markdown = tmp_path / "memo.md"
+    markdown.write_text("# memo", encoding="utf-8")
+    prior = _existing_doc()
+    prior.research_call_63 = "outperform"
+    updated = run_weekly_research_update_agent(
+        existing=prior,
+        sources_dir=sources,
+        news_batch_path=news,
+        markdown_path=markdown,
+        api_key="test-key",
+    )
+    assert updated.research_call_63 is None
+    assert updated.research_confidence == 0.8
+
+
+@patch("value_investor.research.agent._run_agent_prompt")
 def test_gap_fill_defaults_to_structured(mock_prompt, tmp_path: Path):
     mock_prompt.return_value = (
         """GAP FILL UPDATE
