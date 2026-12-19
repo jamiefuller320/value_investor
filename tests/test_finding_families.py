@@ -79,7 +79,7 @@ def test_current_titles_classify() -> None:
     assert classify_family(strategy) == "strategy_process"
 
 
-def test_stale_closes_are_delegated_and_info_is_ignored(tmp_path: Path) -> None:
+def test_close_families_share_the_prices_only_heal(tmp_path: Path) -> None:
     log_path = tmp_path / "self_heal_log.json"
     tasks_path = tmp_path / "engineering_tasks.json"
     tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
@@ -88,6 +88,11 @@ def test_stale_closes_are_delegated_and_info_is_ignored(tmp_path: Path) -> None:
             _finding(
                 "Strategy book closes stale",
                 "sp500: 2 of 2 buy-tier names are more than one session behind. First tickers: FIS, CVS.",
+            ),
+            _finding(
+                "Strategy book closes short of session",
+                "ftse350: 78 of 78 buy-tier charts end before 2026-12-17 after the fetch. First tickers: AEP.L.",
+                severity="info",
             ),
             _finding("Strategy book memo job refreshed", "Spend on.", severity="info"),
         ],
@@ -98,7 +103,10 @@ def test_stale_closes_are_delegated_and_info_is_ignored(tmp_path: Path) -> None:
         apply=False,
         now=datetime(2026, 12, 19, 8, 0, tzinfo=UTC),
     )
-    assert any(row["action"] == "delegated" for row in results)
+    delegated = [row for row in results if row["action"] == "delegated"]
+    assert len(delegated) == 2
+    assert all(not row.get("commands") for row in delegated)
+    assert not any(row.get("playbook") == "chart_refill" for row in results)
     assert not any(row.get("task_id") for row in results)
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
     assert tasks["tasks"] == []
@@ -115,9 +123,8 @@ def test_chart_playbook_is_bounded_and_strategy_proposal_does_not_apply(tmp_path
     results = handle_finding_families(
         [
             _finding(
-                "Strategy book closes short of session",
-                "ftse350: 78 of 78 buy-tier charts end before 2026-12-17 after the fetch. First tickers: AEP.L.",
-                severity="info",
+                "Sector headwind gate price chart coverage gap",
+                "asx200:Consumer Defensive (3/7 charts). 31 buy-tier names blocked.",
             ),
             _finding(
                 "Raise the memo policy threshold",

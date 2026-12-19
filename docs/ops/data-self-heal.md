@@ -137,7 +137,7 @@ The Strategy dashboard Inputs tab shows those families, not one row per market.
 
 | Class | What happens |
 |-------|----------------|
-| **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. A playbook runs when one is safe: a bounded `ftse-strategy-book-prices --apply --budget 8` chart refill. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
+| **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
 | **Strategy process improvement** | A gate threshold, rule, book design, or memo-policy change. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
 | **Info** | Listed on the Inputs tab and otherwise ignored. |
 
@@ -147,9 +147,10 @@ run, still inside the global daily dispatch cap. Gap closure uses the existing
 batching. The loop does not rememo or spray ingest, and it does not edit a
 gate module.
 
-"Strategy book closes stale" is left to the strategy-book stale-closes worker.
-This loop records the family as delegated and does not start a second chart
-repair for it.
+"Strategy book closes stale" and "Strategy book closes short of session" share
+one root cause: the close-refresh budget spent earlier markets before later
+buy tiers. Both families are recorded as delegated to the prices-only close
+refresh. This loop does not dispatch a second price job for either family.
 
 A family that stays open for `finding_persistence_days` (default 3), or that
 returns after a verified clear, gets a root-cause task instead of another

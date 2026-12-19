@@ -85,8 +85,9 @@ _INFO_NEEDLES = (
     "shadow refreshed",
 )
 
-# Chart repair for stale strategy-book closes is owned by a separate worker.
-_DELEGATED_TITLES = ("closes stale",)
+# Stale closes and closes short of session share one root cause: the close
+# refresh budget. Ops-monitor dispatches one prices-only refresh for that.
+_DELEGATED_TITLES = ("closes stale", "closes short")
 
 
 def _utcnow() -> datetime:
@@ -217,7 +218,7 @@ def family_playbook(family: dict[str, Any]) -> str:
     title = str(family.get("normalized_title") or "")
     if any(token in title for token in _DELEGATED_TITLES):
         return ""
-    if "price chart" in title or "closes short" in title:
+    if "price chart" in title:
         return "chart_refill"
     return ""
 
@@ -542,7 +543,10 @@ def handle_finding_families(
         elif any(token in str(family["normalized_title"]) for token in _DELEGATED_TITLES):
             action = "delegated"
             status = "delegated"
-            reason = "strategy-book stale closes worker owns this chart repair"
+            reason = (
+                "prices-only close refresh owns stale and short closes; "
+                "no separate chart job"
+            )
         elif root_reason:
             if dispatches_today(log, now=now) >= dispatch_cap or dispatched:
                 action = "cap_reached"
