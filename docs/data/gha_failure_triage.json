@@ -1,22 +1,94 @@
 {
   "schema_version": 1,
   "timezone": "Europe/London",
-  "updated_at": "2026-12-12T01:26:28.878374Z",
+  "updated_at": "2026-12-19T08:14:18.886365Z",
   "open": {
     "task_ref": "gha:workflow-ci-failures",
-    "local_date": "2026-12-12",
+    "local_date": "2026-12-19",
     "title": "Workflow/CI failures needing a proposed fix",
     "failures": [
       {
-        "kind": "unmatched:ingest-loop.yml",
-        "workflow": "ingest-loop.yml",
-        "run_id": "48904804066",
-        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/48904804066",
-        "proposed_solution": "Inspect failed run logs for `ingest-loop.yml`. If it matches docs/ops/github-actions-flakes.md, re-run or ignore. Otherwise add a workflow-failure signature or a supervised YAML/code fix; Discuss if scope is unclear. Do not auto-patch pytest/logic.",
-        "first_seen_at": "2026-12-12T01:26:28.878374Z"
+        "kind": "finding_family:1f8d6a6e6f80acc5",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Strategy book observe failed. Markets: none named. Names: none named. Evidence: Missed the 2026-12-18T21:30:00+00:00 slot (last status 2026-12-18T01:00:31.241214+00:00). The weekday job is strategy-book-forward.yml (17:45 and 21:30 UTC, cron-job.org primary); freshness is tested against the 21:30 slot.",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:87578953b9069269",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Chart highs and lows incomplete. Markets: none named. Names: none named. Evidence: 1226 of 1321 charts (93%) store daily highs and lows. Channel columns (N254) use closes in place of missing highs/lows and label them hl_basis=closes. Charts gain highs/lows on their next rebuild (publish schema refresh or the strategy-book close refresh).",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:5fb2c7a3f7da0571",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of FTSE decision-input utilization gap. Markets: none named. Names: AEP.L, ALFA.L, MGNS.L, BTRW.L, FGP.L, IAG.L, VCT.L. Evidence: Steady-state P1 decision-input gap on holdings ∪ buy-tier: `memo_recent` missing on 7/78 names (e.g. AEP.L, ALFA.L, MGNS.L, BTRW.L, FGP.L, IAG.L, VCT.L). Observe-only — do not rememo this holdings ∪ buy-tier gap or ingest from this alert. The strategy-book signed exception (parts",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:33bbf47ce71b0368",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.1% over 28 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:3b8f4418aa90d631",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Parked engineering tasks need manual review. Markets: none named. Names: none named. Evidence: 1 parked task(s): eng-20261218-01",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:a31bd84b595f52fa",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Recent workflow failure: Email report. Markets: none named. Names: none named. Evidence: 1 unresolved run(s) since last success (failure; runs: 50321257895).",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:d69046ac1927977a",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Scheduled run lost to push race. Markets: none named. Names: none named. Evidence: 8 scheduled run(s) in the last 7 days failed on a commit/push step (20 scheduled failure(s) checked). Main commits per UTC day: 2026-12-13 2406, 2026-12-14 1811, 2026-12-15 2724, 2026-12-16 4026, 2026-12-17 3556, 2026-12-18 3358, 2026-12-19 327. Examples: Strategy book forward #5",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:d589daf00a336e20",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of SEC filed FCF diverges from Yahoo basis on US buy-tier. Markets: none named. Names: none named. Evidence: 10 US buy-tier memo name(s) where SEC-filed OCF − capex differs from the Yahoo filing_aligned basis by >25% (11 of 239 compared overall): FANG (nasdaq100) FY2025 SEC 2,820M vs Yahoo -703M (125%); GM (sp500) FY2025 SEC 17,564M vs Yahoo 1,771M (90%); BXP (sp500) FY2025 SEC 345M vs",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:eeee48b8d9c08879",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
+      },
+      {
+        "kind": "finding_family:6e2ae9802c9b96ff",
+        "workflow": "ops-monitor",
+        "run_id": null,
+        "run_url": null,
+        "proposed_solution": "Strategy proposal, do not auto-apply. strategy process change stays with the owner. Suggested change: owner review of Source hosts blocking cloud fetches. Markets: none named. Names: KPN.AS, AZM.MI. Evidence: Investment-used names affected: KPN.AS (library buy tier (aex); alternative: filings.xbrl.org ESEF annual report (annual EPS via the XBRL source, PR #1529) and the ESEF/OAM filing sources). 2 host(s) refuse cloud fetches host-wide: s202.q4cdn.com/886546970: HTTP 403 for 18 days (",
+        "first_seen_at": "2026-12-19T08:14:18.886365Z"
       }
     ],
-    "opened_at": "2026-12-12T01:26:28.878374Z",
-    "updated_at": "2026-12-12T01:26:28.878374Z"
+    "opened_at": "2026-12-19T08:14:18.886365Z",
+    "updated_at": "2026-12-19T08:14:18.886365Z"
   }
 }

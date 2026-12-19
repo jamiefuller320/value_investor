@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-18T22:11:22.698396+00:00",
+  "compiled_at": "2026-12-19T08:14:18.886365+00:00",
   "run_at": null,
-  "task_count": 362,
+  "task_count": 364,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6614,6 +6614,44 @@
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
     },
     {
+      "id": "eng-20261219-01",
+      "area": "ingest",
+      "title": "Data self-heal 185c6dc9bae1f10e: library-epoch0-weekday.yml",
+      "summary": "Data workflow library-epoch0-weekday.yml failed step unknown. Error: scheduled run lost to push race. scheduled run(s) in the last days failed on a commit/push step ( scheduled failure(s) checked). main commits per utc day: - - , - - , - - , - - , -",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "library-epoch0-weekday.yml",
+        "signature": "185c6dc9bae1f10e",
+        "step": "unknown",
+        "normalized_error": "scheduled run lost to push race. scheduled run(s) in the last days failed on a commit/push step ( scheduled failure(s) checked). main commits per utc day: - - , - - , - - , - - , -",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/library-epoch0-weekday.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/library-epoch0-weekday.yml",
+        "src/value_investor/epoch0_weekday_cron.py",
+        "tests/test_epoch0_weekday_cron.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261218-02",
       "area": "ops",
       "title": "Data self-heal 56730a96c1d3065a: universe-filing-archive-pack.yml",
@@ -6695,6 +6733,42 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261219-02",
+      "area": "ingest",
+      "title": "Finding family b2d5eeeb85176973: Strategy book memo model shadow stale",
+      "summary": "data defect for Strategy book memo model shadow stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b2d5eeeb85176973",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261112-02",
