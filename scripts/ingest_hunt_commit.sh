@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fetch one name, commit the library artifacts, then fetch the next.
+# Fetch names, then commit the library artifacts in a batch, then fetch more.
 #
-# A job timeout can drop only the name still in progress. Earlier slices are
-# already on main. The budget argument is the existing slot ceiling. This
-# script does not raise it.
+# A commit lands every ARTIFACT_COMMIT_BATCH_NAMES finished names (default 10)
+# or every ARTIFACT_COMMIT_BATCH_SECONDS (default 600), whichever comes first,
+# plus once at the end and before the slot deadline. A job timeout can drop
+# only the name still in progress. The budget argument is the existing slot
+# ceiling. This script does not raise it.
 #
 #   ingest_hunt_commit.sh --lane sprint --budget 4200 --stream 2 \
 #     --loop-json /tmp/library_ingest_sprint.json \
@@ -56,6 +58,41 @@ push_artifacts() {
   bash "$push_script" "$COMMIT_MESSAGE"
 }
 
+# One commit per name lost the push race (17 Dec 2026: ~319 main commits in
+# the peak hour). Hold finished names and commit every N names or N seconds,
+# whichever comes first, plus at the end and before the slot deadline.
+BATCH_NAMES="${ARTIFACT_COMMIT_BATCH_NAMES:-10}"
+BATCH_SECONDS="${ARTIFACT_COMMIT_BATCH_SECONDS:-600}"
+DEADLINE_MARGIN="${ARTIFACT_COMMIT_DEADLINE_MARGIN:-60}"
+if ! [[ "$BATCH_NAMES" =~ ^[0-9]+$ && "$BATCH_SECONDS" =~ ^[0-9]+$ && "$DEADLINE_MARGIN" =~ ^[0-9]+$ ]]; then
+  echo "ingest_hunt_commit: ARTIFACT_COMMIT_BATCH_NAMES, ARTIFACT_COMMIT_BATCH_SECONDS, and ARTIFACT_COMMIT_DEADLINE_MARGIN must be whole numbers" >&2
+  exit 2
+fi
+PENDING=0
+LAST_PUSH_EPOCH=0
+
+flush_pending() {
+  if [ "$PENDING" -gt 0 ]; then
+    echo "ingest_hunt_commit: committing ${PENDING} finished name(s)"
+    push_artifacts
+    PENDING=0
+    LAST_PUSH_EPOCH="$(date +%s)"
+  fi
+}
+
+note_finished() {
+  local now elapsed
+  if [ "$LAST_PUSH_EPOCH" -eq 0 ]; then
+    LAST_PUSH_EPOCH="$(date +%s)"
+  fi
+  PENDING=$((PENDING + 1))
+  now="$(date +%s)"
+  elapsed=$((now - LAST_PUSH_EPOCH))
+  if [ "$PENDING" -ge "$BATCH_NAMES" ] || [ "$elapsed" -ge "$BATCH_SECONDS" ]; then
+    flush_pending
+  fi
+}
+
 read_catalogue_result() {
   JSON_PATH="$1" python3 - <<'PY'
 import json
@@ -95,6 +132,9 @@ run_catalogue_loop() {
   fi
   deadline=$((start + window))
   previous=""
+  PENDING=0
+  LAST_PUSH_EPOCH=0
+  echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} commits every ${BATCH_NAMES} names or ${BATCH_SECONDS}s"
   if [ "$CATALOGUE_MODE" = "screen" ]; then
     json_path="/tmp/catalogue_explore.json"
   else
@@ -104,6 +144,7 @@ run_catalogue_loop() {
     now="$(date +%s)"
     if [ "$now" -ge "$deadline" ]; then
       echo "ingest_hunt_commit: stopping the catalogue ${CATALOGUE_MODE} so the job can commit"
+      flush_pending
       break
     fi
     set +e
@@ -115,6 +156,7 @@ run_catalogue_loop() {
     rc=$?
     set -e
     if [ "$rc" -ne 0 ]; then
+      flush_pending
       echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} failed rc=$rc" >&2
       exit "$rc"
     fi
@@ -127,16 +169,19 @@ run_catalogue_loop() {
     ticker="${lines[1]:-}"
     if [ "$action" != "ran" ]; then
       echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} ${action} ${ticker}"
+      flush_pending
       break
     fi
     if [ -n "$previous" ] && [ "$ticker" = "$previous" ]; then
+      flush_pending
       echo "ingest_hunt_commit: catalogue repeated ${ticker} — stopping" >&2
       exit 1
     fi
     previous="$ticker"
     echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} ${ticker}"
-    push_artifacts
+    note_finished
   done
+  flush_pending
 }
 
 if [ -n "$CATALOGUE_MODE" ]; then
@@ -153,6 +198,9 @@ SLICE_PATH="/tmp/ingest_hunt_slice.json"
 deadline="$(( $(date +%s) + BUDGET ))"
 action="idle"
 explore="false"
+PENDING=0
+LAST_PUSH_EPOCH=0
+echo "ingest_hunt_commit: ${LANE} commits every ${BATCH_NAMES} names or ${BATCH_SECONDS}s"
 
 write_slice_outputs() {
   SLICE_PATH="$SLICE_PATH" LOOP_PATH="$LOOP_JSON" python3 - <<'PY'
@@ -171,6 +219,11 @@ PY
 }
 
 while true; do
+  if [ "$(date +%s)" -ge $((deadline - DEADLINE_MARGIN)) ]; then
+    echo "ingest_hunt_commit: flushing finished names before the slot deadline"
+    flush_pending
+    break
+  fi
   set +e
   ftse-library ingest-hunt-slice \
     --lane "$LANE" \
@@ -182,6 +235,7 @@ while true; do
   rc=$?
   set -e
   if [ "$rc" -ne 0 ]; then
+    flush_pending
     echo "ingest_hunt_commit: slice failed rc=$rc" >&2
     exit "$rc"
   fi
@@ -195,8 +249,9 @@ while true; do
   if [ "$action" != "ran" ]; then
     break
   fi
-  push_artifacts
+  note_finished
   if [ "$(date +%s)" -ge "$deadline" ]; then
+    flush_pending
     break
   fi
 done
@@ -209,6 +264,7 @@ if [ -n "${GITHUB_OUTPUT:-}" ]; then
   echo "catalogue_explore=${catalogue_explore}" >> "$GITHUB_OUTPUT"
 fi
 
+flush_pending
 ftse-library ingest-hunt-finish \
   --lane "$LANE" \
   --state-path "$STATE_PATH" \

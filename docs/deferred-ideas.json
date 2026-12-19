@@ -19197,6 +19197,21 @@
       "status": "open",
       "source": "cursor/data-self-heal-4e92",
       "added_at": "2026-12-18T17:27:19+00:00"
+    },
+    {
+      "id": "N304",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Batch engineering-queue monitor commits",
+      "summary": "Engineering-queue recovery and monitor commits were about 62 of the 3,557 main commits on 17 Dec 2026. They already use the fast rebase retry. Batching them was set aside because the 10x cut comes from the per-name ingest and catalogue loops.",
+      "revisit_when": "The Scheduled run lost to push race finding is still present after the ingest batches land, and engineering-queue commits are a large share of main.",
+      "tags": [
+        "push-race",
+        "engineering-queue"
+      ],
+      "status": "open",
+      "source": "cursor/main-push-contention-9f6a",
+      "added_at": "2026-12-18T17:36:52+00:00"
     }
   ],
   "fragments": [

@@ -84,8 +84,9 @@ _WORKFLOW_SIGNATURES: tuple[dict[str, Any], ...] = (
         "skip_reason": (
             "Weekday ingest artifacts were written; the push lost a main-moved "
             "race (fetch first / cannot lock ref). "
-            "scripts/push_ingest_loop_artifacts.sh retries that rejection until "
-            "the commit lands or the same artifacts are already on main. "
+            "scripts/push_ingest_loop_artifacts.sh rebases that commit onto "
+            "main and retries until it lands or the same artifacts are already "
+            "on main. "
             "Do not mint a high-priority eng task that blocks compile-cap drain."
         ),
         "allowed_paths": [

@@ -6199,6 +6199,161 @@ def _guarded_check(check: Any, /, *args: Any, **kwargs: Any) -> list[OpsFinding]
         ]
 
 
+PUSH_RACE_TITLE = "Scheduled run lost to push race"
+PUSH_RACE_WINDOW_DAYS = 7
+PUSH_RACE_RUN_CAP = 150
+
+
+def _is_commit_push_step(name: str) -> bool:
+    """True when a failed Actions step is the job's commit or push."""
+    text = name.strip()
+    lowered = text.lower()
+    if not lowered:
+        return False
+    if lowered.startswith("sync main"):
+        return False
+    if lowered.startswith("skip "):
+        return False
+    if lowered.startswith("restore committed"):
+        return False
+    if "check committed" in lowered or "verify committed" in lowered:
+        return False
+    if "commit" in lowered:
+        return True
+    return lowered.startswith("push")
+
+
+def _commit_counts_by_day(
+    owner: str,
+    name: str,
+    *,
+    token: str,
+    days: int = PUSH_RACE_WINDOW_DAYS,
+) -> list[tuple[str, int | None]]:
+    """UTC commit counts for each of the last ``days`` calendar dates."""
+    from urllib.parse import quote
+
+    today = datetime.now(UTC).date()
+    counts: list[tuple[str, int | None]] = []
+    for offset in range(days - 1, -1, -1):
+        day = today - timedelta(days=offset)
+        query = quote(f"repo:{owner}/{name} committer-date:{day.isoformat()}", safe="")
+        try:
+            payload = github_api_get(f"/search/commits?q={query}&per_page=1", token=token)
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+            logger.warning("main commit count for %s failed: %s", day.isoformat(), exc)
+            counts.append((day.isoformat(), None))
+            continue
+        total = payload.get("total_count") if isinstance(payload, dict) else None
+        counts.append((day.isoformat(), int(total) if total is not None else None))
+    return counts
+
+
+def check_scheduled_push_race(
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+) -> list[OpsFinding]:
+    """Warn when a scheduled run's failing step is a commit or push.
+
+    Counts those runs over the last 7 days and includes main commits per UTC
+    day, so a push-race burst is visible next to the commit rate that caused it.
+    """
+    repo = repo or _github_repo()
+    token = token or _github_token()
+    if not repo or not token or "/" not in repo:
+        return []
+    owner, name = repo.split("/", 1)
+    since = datetime.now(UTC) - timedelta(days=within_days)
+    start = since.date().isoformat()
+    end = datetime.now(UTC).date().isoformat()
+    lost: list[tuple[dict[str, Any], str]] = []
+    looked = 0
+    page = 1
+    stop = False
+    while page <= 5 and looked < PUSH_RACE_RUN_CAP and not stop:
+        payload = github_api_get(
+            f"/repos/{owner}/{name}/actions/runs"
+            f"?event=schedule&status=failure&per_page=100&page={page}"
+            f"&created={start}..{end}",
+            token=token,
+        )
+        batch = list((payload or {}).get("workflow_runs") or [])
+        if not batch:
+            break
+        for row in batch:
+            if not isinstance(row, dict):
+                continue
+            created = _parse_github_time(str(row.get("created_at") or ""))
+            if created is not None and created < since:
+                stop = True
+                continue
+            if str(row.get("conclusion") or "") != "failure":
+                continue
+            if str(row.get("event") or "") not in {"", "schedule"}:
+                continue
+            looked += 1
+            if looked > PUSH_RACE_RUN_CAP:
+                break
+            run_id = row.get("id")
+            if run_id is None:
+                continue
+            jobs = github_api_get(
+                f"/repos/{owner}/{name}/actions/runs/{run_id}/jobs?per_page=100",
+                token=token,
+            )
+            step_name = ""
+            for job in list((jobs or {}).get("jobs") or []):
+                if not isinstance(job, dict):
+                    continue
+                for step in list(job.get("steps") or []):
+                    if not isinstance(step, dict):
+                        continue
+                    if str(step.get("conclusion") or "") != "failure":
+                        continue
+                    candidate = str(step.get("name") or "")
+                    if _is_commit_push_step(candidate):
+                        step_name = candidate
+                        break
+                if step_name:
+                    break
+            if step_name:
+                lost.append((row, step_name))
+        if len(batch) < 100:
+            break
+        page += 1
+    if not lost:
+        return []
+    day_counts = _commit_counts_by_day(owner, name, token=token, days=within_days)
+    day_text = ", ".join(
+        f"{day} {count if count is not None else '?'}" for day, count in day_counts
+    )
+    examples: list[str] = []
+    for row, step_name in lost[:8]:
+        run_name = str(row.get("name") or row.get("display_title") or "run")
+        run_id = row.get("id")
+        examples.append(f"{run_name} #{run_id} ({step_name})")
+    extra = ""
+    if looked >= PUSH_RACE_RUN_CAP:
+        extra = f" Looked at the newest {PUSH_RACE_RUN_CAP} failed scheduled runs."
+    summary = (
+        f"{len(lost)} scheduled run(s) in the last {within_days} days failed on a "
+        f"commit/push step ({looked} scheduled failure(s) checked). "
+        f"Main commits per UTC day: {day_text}. "
+        f"Examples: {'; '.join(examples)}.{extra}"
+    )
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title=PUSH_RACE_TITLE,
+            summary=summary,
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_data_self_heal() -> list[OpsFinding]:
     """Loop health. Warns when a signature needs a human. Never auto-fixes itself."""
     from value_investor.data_self_heal import health_findings
@@ -6298,6 +6453,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_ui_state_reconciliation))
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_data_self_heal))
+    findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
     findings.extend(_guarded_check(check_missing_ir_allowlist_stall))
     findings.extend(_guarded_check(check_phase_b_producer_progress))

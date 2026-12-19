@@ -968,6 +968,24 @@ reviews. A new scheduled workflow is watched with no list to edit.
   empty-reply retry its cap cannot pay
   ([memo-model-comparison.md](memo-model-comparison.md)).
 
+## Scheduled run lost to push race
+
+`check_scheduled_push_race` runs inside `collect_ops_findings` on the daily
+ops-monitor pass. It is warn-only (`auto_fixable` false): a lost push is not
+healed by rememo or another ingest.
+
+Over the last 7 days it counts failed **scheduled** workflow runs whose failing
+step is a commit or push (Library Ladder, strategy-book forward, epoch-0
+weekday marks, library ingest, the ingest loop, hunter-fix). A sync, skip, or
+“check committed” step does not count. The summary includes that count and
+main commits per UTC day (GitHub search `total_count`; a day that cannot be
+read is `?`). The finding is omitted when the count is zero.
+
+The push scripts rebase the commit that already exists instead of rebuilding
+it, and the per-name ingest loops commit in batches
+(`scripts/ingest_hunt_commit.sh`). This finding is how a burst that still
+loses the race shows up.
+
 ## Workflow failure recovery
 
 When a Sunday bundle child fails on **main**, dedicated responders classify the

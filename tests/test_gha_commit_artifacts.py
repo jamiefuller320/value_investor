@@ -42,9 +42,10 @@ def _seed_repo(tmp_path: Path) -> tuple[Path, Path]:
     _write(work / "docs" / "data" / "latest.json", "{}\n")
     scripts_dir = work / "scripts"
     scripts_dir.mkdir()
-    script = scripts_dir / "gha_commit_artifacts.sh"
-    script.write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
-    script.chmod(script.stat().st_mode | stat.S_IEXEC)
+    for name in ("gha_commit_artifacts.sh", "gha_fast_push.sh"):
+        script = scripts_dir / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        script.chmod(script.stat().st_mode | stat.S_IEXEC)
 
     _git(work, "add", "docs", "scripts")
     _git(work, "commit", "-m", "seed")
@@ -841,3 +842,116 @@ def test_artifact_commit_directory_exclude_skips_dirty_child(tmp_path: Path):
     assert json.loads(
         (latest / "docs" / "data" / "memo_model_comparison" / "ratings.json").read_text()
     ) == {"owner": "fresh"}
+
+
+def test_artifact_commit_falls_back_when_rebase_would_drop_a_newer_screen(tmp_path: Path):
+    """A rejected push must not land an older generated_at over a newer main."""
+    remote, work = _seed_repo(tmp_path)
+    _write(
+        work / "docs" / "data" / "latest.json",
+        '{"generated_at":"2026-12-01T00:00:00+00:00","n":1}\n',
+    )
+    _write(work / "docs" / "data" / "notes.txt", "seed\n")
+    _git(work, "add", "docs/data")
+    _git(work, "commit", "-m", "base screen")
+    _git(work, "push", "origin", "main")
+
+    other = tmp_path / "other"
+    _git(tmp_path, "clone", str(remote), str(other))
+    _git(other, "config", "user.email", "test@example.com")
+    _git(other, "config", "user.name", "test")
+
+    _write(
+        work / "docs" / "data" / "latest.json",
+        '{"generated_at":"2026-12-10T00:00:00+00:00","n":2}\n',
+    )
+    _write(work / "docs" / "data" / "notes.txt", "job\n")
+
+    git_real = subprocess.run(
+        ["which", "git"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    advance = tmp_path / "advance.sh"
+    newer = other / "docs" / "data" / "latest.json"
+    advance.write_text(
+        "\n".join(
+            [
+                "#!/bin/bash",
+                "set -euo pipefail",
+                f'printf \'%s\\n\' \'{{"generated_at":"2026-12-18T00:00:00+00:00","n":9}}\' > {newer}',
+                f"{git_real} -C {other} add docs/data/latest.json",
+                f'{git_real} -C {other} commit -m "chore: newer screen [skip ci]"',
+                f"{git_real} -C {other} push origin HEAD:main",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    advance.chmod(0o755)
+    wrapper = bin_dir / "git"
+    wrapper.write_text(
+        textwrap.dedent(
+            """\
+            #!/bin/bash
+            set -u
+            real="$GIT_REAL"
+            is_main_push=0
+            if [ "${1:-}" = "push" ]; then
+              for arg in "$@"; do
+                if [ "$arg" = "HEAD:main" ]; then
+                  is_main_push=1
+                  break
+                fi
+              done
+            fi
+            if [ "$is_main_push" -eq 1 ]; then
+              n=0
+              if [ -f "$RACE_COUNT_FILE" ]; then
+                n=$(cat "$RACE_COUNT_FILE")
+              fi
+              n=$((n + 1))
+              printf '%s\\n' "$n" > "$RACE_COUNT_FILE"
+              if [ "$n" -le 1 ]; then
+                bash "$RACE_ADVANCE_SCRIPT" || exit 1
+                echo " ! [rejected] HEAD -> main (fetch first)" >&2
+                exit 1
+              fi
+            fi
+            exec "$real" "$@"
+            """
+        ),
+        encoding="utf-8",
+    )
+    wrapper.chmod(0o755)
+    env = {
+        **os.environ,
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
+        "GIT_REAL": git_real,
+        "RACE_COUNT_FILE": str(tmp_path / "push_count"),
+        "RACE_ADVANCE_SCRIPT": str(advance),
+        "GHA_COMMIT_OWNED": "docs/data/latest.json docs/data/notes.txt",
+        "COMMIT_MESSAGE": "chore: test artifacts [skip ci]",
+        "GHA_COMMIT_LABEL": "Test artifacts",
+        "GHA_COMMIT_ATTEMPTS": "5",
+        "GHA_COMMIT_SLEEP_BASE": "0",
+        "GIT_AUTHOR_NAME": "test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+    }
+    result = subprocess.run(
+        ["bash", "scripts/gha_commit_artifacts.sh"],
+        cwd=work,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "overlay fallback" in result.stderr
+    latest = tmp_path / "latest"
+    _git(tmp_path, "clone", str(remote), str(latest))
+    landed = json.loads((latest / "docs" / "data" / "latest.json").read_text(encoding="utf-8"))
+    assert landed["generated_at"] == "2026-12-18T00:00:00+00:00"
+    assert (latest / "docs" / "data" / "notes.txt").read_text(encoding="utf-8") == "job\n"

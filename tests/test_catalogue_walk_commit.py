@@ -47,7 +47,7 @@ def _run(tmp_path: Path, *args: str, env: dict[str, str]) -> subprocess.Complete
     )
 
 
-def test_screen_loop_commits_each_name_and_does_not_handoff(tmp_path: Path):
+def test_screen_loop_commits_the_batch_and_does_not_handoff(tmp_path: Path):
     _bin(
         tmp_path,
         """#!/bin/bash
@@ -85,7 +85,7 @@ printf '{"action":"%s","t212_ticker":"%s"}\\n' "$action" "$ticker" > "$json"
     assert calls.count("catalogue-explore") == 3
     assert "catalogue-handoff" not in calls
     pushes = (tmp_path / "pushes").read_text(encoding="utf-8").strip().splitlines()
-    assert pushes == ["chore: catalogue explorer one name [skip ci]"] * 2
+    assert pushes == ["chore: catalogue explorer one name [skip ci]"]
 
 
 def test_empty_handoff_queue_exits_without_a_commit(tmp_path: Path):
@@ -181,3 +181,217 @@ printf '%s\\n' '{"action":"ran","t212_ticker":"AAA_US_EQ"}' > "$json"
     assert "repeated AAA_US_EQ" in proc.stderr
     pushes = (tmp_path / "pushes").read_text(encoding="utf-8").strip().splitlines()
     assert len(pushes) == 1
+
+
+def _catalogue_names(tmp_path: Path, *, count: int, sleep_s: float = 0) -> None:
+    body = f"""#!/bin/bash
+printf '%s\\n' "$*" >> "$CALLS"
+n=$(wc -l < "$CALLS" | tr -d ' ')
+json=""
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = "--json-path" ]; then json="$arg"; fi
+  prev="$arg"
+done
+if [ "$n" -le {int(count)} ]; then
+  sleep {sleep_s}
+  printf '{{"action":"ran","t212_ticker":"N%s_US_EQ"}}\\n' "$n" > "$json"
+else
+  printf '%s\\n' '{{"action":"idle","reason":"done"}}' > "$json"
+fi
+"""
+    _bin(tmp_path, body)
+
+
+def _pushes(tmp_path: Path) -> list[str]:
+    text = (tmp_path / "pushes").read_text(encoding="utf-8").strip()
+    return text.splitlines() if text else []
+
+
+def test_screen_loop_commits_each_name_when_the_batch_is_one(tmp_path: Path):
+    _catalogue_names(tmp_path, count=2)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "1"
+    proc = _run(
+        tmp_path,
+        "--catalogue",
+        "screen",
+        "--job-seconds",
+        "6600",
+        "--commit-reserve",
+        "0",
+        "--commit-message",
+        "chore: catalogue explorer one name [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert _pushes(tmp_path) == ["chore: catalogue explorer one name [skip ci]"] * 2
+
+
+def test_screen_loop_flushes_on_the_name_cap(tmp_path: Path):
+    _catalogue_names(tmp_path, count=3)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "2"
+    env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "600"
+    proc = _run(
+        tmp_path,
+        "--catalogue",
+        "screen",
+        "--job-seconds",
+        "6600",
+        "--commit-reserve",
+        "0",
+        "--commit-message",
+        "chore: catalogue explorer one name [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 2
+
+
+def test_screen_loop_flushes_on_the_time_cap(tmp_path: Path):
+    _catalogue_names(tmp_path, count=3, sleep_s=2)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "100"
+    env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "1"
+    proc = _run(
+        tmp_path,
+        "--catalogue",
+        "screen",
+        "--job-seconds",
+        "6600",
+        "--commit-reserve",
+        "0",
+        "--commit-message",
+        "chore: catalogue explorer one name [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 2
+
+
+def test_catalogue_loop_flushes_a_finished_name_at_the_deadline(tmp_path: Path):
+    _catalogue_names(tmp_path, count=3, sleep_s=3)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "100"
+    env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "600"
+    proc = _run(
+        tmp_path,
+        "--catalogue",
+        "screen",
+        "--job-seconds",
+        "2",
+        "--commit-reserve",
+        "0",
+        "--commit-message",
+        "chore: catalogue explorer one name [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8").strip().splitlines()
+    assert len(calls) == 1
+    assert _pushes(tmp_path) == ["chore: catalogue explorer one name [skip ci]"]
+
+
+def _lane_bin(tmp_path: Path, *, ran: int, fail_on: int = 0) -> None:
+    body = f"""#!/bin/bash
+printf '%s\\n' "$*" >> "$CALLS"
+if [ "$1" = "ingest-hunt-finish" ]; then
+  exit 0
+fi
+n=$(grep -c ingest-hunt-slice "$CALLS" || true)
+if [ "{int(fail_on)}" -gt 0 ] && [ "$n" -eq {int(fail_on)} ]; then
+  exit 9
+fi
+json=""
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = "--json-path" ]; then json="$arg"; fi
+  prev="$arg"
+done
+if [ "$n" -le {int(ran)} ]; then
+  printf '{{"action":"ran","explore":false}}\\n' > "$json"
+else
+  printf '{{"action":"idle","explore":false}}\\n' > "$json"
+fi
+"""
+    _bin(tmp_path, body)
+
+
+def _run_lane(tmp_path: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    return _run(
+        tmp_path,
+        "--lane",
+        "maintenance",
+        "--budget",
+        "3600",
+        "--stream",
+        "1",
+        "--commit-message",
+        "chore: library ingest maintenance [skip ci]",
+        env=env,
+    )
+
+
+def test_lane_batches_names_then_pushes_once_more_at_the_end(tmp_path: Path):
+    _lane_bin(tmp_path, ran=3)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_DEADLINE_MARGIN"] = "0"
+    proc = _run_lane(tmp_path, env)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 2
+    assert "ingest-hunt-finish" in (tmp_path / "calls").read_text(encoding="utf-8")
+
+
+def test_lane_commits_each_name_when_the_batch_is_one(tmp_path: Path):
+    _lane_bin(tmp_path, ran=3)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "1"
+    env["ARTIFACT_COMMIT_DEADLINE_MARGIN"] = "0"
+    proc = _run_lane(tmp_path, env)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 4
+
+
+def test_lane_idle_still_pushes_the_finish_call(tmp_path: Path):
+    _lane_bin(tmp_path, ran=0)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_DEADLINE_MARGIN"] = "0"
+    proc = _run_lane(tmp_path, env)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 1
+    calls = (tmp_path / "calls").read_text(encoding="utf-8")
+    assert calls.count("ingest-hunt-slice") == 1
+    assert "ingest-hunt-finish" in calls
+
+
+def test_lane_flushes_finished_names_before_the_deadline(tmp_path: Path):
+    _lane_bin(tmp_path, ran=3)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_DEADLINE_MARGIN"] = "120"
+    proc = _run(
+        tmp_path,
+        "--lane",
+        "sprint",
+        "--budget",
+        "30",
+        "--commit-message",
+        "chore: library ingest sprint [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8")
+    assert "ingest-hunt-slice" not in calls
+    assert "ingest-hunt-finish" in calls
+    assert _pushes(tmp_path) == ["chore: library ingest sprint [skip ci]"]
+
+
+def test_lane_flushes_finished_names_when_a_slice_fails(tmp_path: Path):
+    _lane_bin(tmp_path, ran=3, fail_on=2)
+    env = _env(tmp_path)
+    env["ARTIFACT_COMMIT_DEADLINE_MARGIN"] = "0"
+    env["ARTIFACT_COMMIT_BATCH_NAMES"] = "10"
+    proc = _run_lane(tmp_path, env)
+    assert proc.returncode == 9, proc.stdout + proc.stderr
+    assert len(_pushes(tmp_path)) == 1
+    assert "ingest-hunt-finish" not in (tmp_path / "calls").read_text(encoding="utf-8")

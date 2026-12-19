@@ -41,10 +41,10 @@ def _seed_library_repo(tmp_path: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
     (work / "scripts").mkdir()
-    script_src = Path("scripts/push_library_ingest_artifacts.sh").read_text(encoding="utf-8")
-    script = work / "scripts" / "push_library_ingest_artifacts.sh"
-    script.write_text(script_src, encoding="utf-8")
-    os.chmod(script, 0o755)
+    for name in ("push_library_ingest_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
 
     _git(
         work,
@@ -526,6 +526,13 @@ def test_push_wins_when_catalogue_screens_land_during_the_push(tmp_path: Path):
         """
     )
     assert "Main moved — retrying" in result.stdout
+    assert "overlay fallback" not in result.stderr
+    windows = [
+        int(line.split("=", 1)[1])
+        for line in result.stdout.splitlines()
+        if line.startswith("rebase-retry-ms=")
+    ]
+    assert windows and max(windows) < 5000
     assert int((tmp_path / "push_count").read_text(encoding="utf-8")) == 4
 
     _git(work, "fetch", "origin")
@@ -621,3 +628,51 @@ def test_push_still_stops_on_a_non_race_rejection(tmp_path: Path):
     assert "after 2 attempts" in result.stderr
     assert "while main moved" not in result.stderr
     assert int((tmp_path / "push_count").read_text(encoding="utf-8")) == 2
+
+
+def test_rebase_retry_of_a_532_file_commit_stays_under_five_seconds(tmp_path: Path):
+    """Job 153696427337 rebuilt 532 files for 3m20s. The retry is a rebase."""
+    work, other = _init_pair(tmp_path)
+    bulk = work / "docs" / "data" / "library" / "bulk"
+    bulk.mkdir()
+    for index in range(532):
+        (bulk / f"file-{index}.txt").write_text(f"name {index}\n", encoding="utf-8")
+    side = other / "docs" / "data" / "library" / "side.txt"
+    advance = tmp_path / "advance.sh"
+    env = _race_env(tmp_path, rejects=1, hard_fails=0, advance=advance)
+    git_real = env["GIT_REAL"]
+    advance.write_text(
+        "\n".join(
+            [
+                "#!/bin/bash",
+                "set -euo pipefail",
+                f"printf '%s\\n' side > {side}",
+                f"{git_real} -C {other} add docs/data/library/side.txt",
+                f'{git_real} -C {other} commit -m "chore: side file [skip ci]"',
+                f"{git_real} -C {other} push origin HEAD:main",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    advance.chmod(0o755)
+    result = _run_repo_push(work, env, "chore: library ingest maintenance [skip ci]")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "overlay fallback" not in result.stderr
+    windows = [
+        int(line.split("=", 1)[1])
+        for line in result.stdout.splitlines()
+        if line.startswith("rebase-retry-ms=")
+    ]
+    assert len(windows) == 1 and windows[0] < 5000
+    _git(work, "fetch", "origin")
+    landed = _git(work, "show", "origin/main:docs/data/library/bulk/file-0.txt").stdout
+    side_text = _git(work, "show", "origin/main:docs/data/library/side.txt").stdout
+    assert landed == "name 0\n"
+    assert side_text == "side\n"
+    artifact = Path("/opt/cursor/artifacts")
+    artifact.mkdir(parents=True, exist_ok=True)
+    (artifact / "rebase-retry-window.txt").write_text(
+        f"rebase-retry-ms={windows[0]}\nfiles=532\n",
+        encoding="utf-8",
+    )
