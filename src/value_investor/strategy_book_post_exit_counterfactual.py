@@ -477,14 +477,8 @@ def refresh_post_exit_counterfactual(
     root = Path(repo_root) if repo_root is not None else Path()
     data = Path(data_dir) if data_dir is not None else root / "docs" / "data"
     charts = Path(charts_dir) if charts_dir is not None else data / "charts"
-    observe_file = (
-        Path(observe_path) if observe_path is not None else data / OBSERVE_STORE_NAME
-    )
-    dest = (
-        Path(store_path_override)
-        if store_path_override is not None
-        else data / STORE_NAME
-    )
+    observe_file = Path(observe_path) if observe_path is not None else data / OBSERVE_STORE_NAME
+    dest = Path(store_path_override) if store_path_override is not None else data / STORE_NAME
     previous = None
     if dest.is_file():
         try:

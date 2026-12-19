@@ -210,7 +210,9 @@ def test_refresh_does_not_reopen_or_rewrite_the_observe_book(tmp_path: Path):
     assert row["ticker"] == "AAA"
     stored = json.loads((root / "docs" / "data" / STORE_NAME).read_text(encoding="utf-8"))
     assert stored["episodes"][0]["reopened"] is False
-    assert all(item.get("status") != "open" or item.get("ticker") == "ZZZ" for item in after["episodes"])
+    assert all(
+        item.get("status") != "open" or item.get("ticker") == "ZZZ" for item in after["episodes"]
+    )
 
 
 def test_influences_live_stays_false(tmp_path: Path):

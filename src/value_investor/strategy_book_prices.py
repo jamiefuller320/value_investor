@@ -155,9 +155,7 @@ def _extra_tickers(observe_path: Path) -> dict[str, set[str]]:
         ):
             held = episode.get("held_sessions")
             mature_close = (
-                isinstance(held, int)
-                and not isinstance(held, bool)
-                and held >= MATURITY_SESSIONS
+                isinstance(held, int) and not isinstance(held, bool) and held >= MATURITY_SESSIONS
             )
             if not mature_close:
                 bucket.add(str(episode["ticker"]).upper())
