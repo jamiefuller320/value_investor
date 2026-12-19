@@ -279,6 +279,16 @@ and the verification commands to run.
 - Tests for every verdict path. `pytest` for touched areas and `ruff check`
   green.
 - No new codenames without a glossary line.
+- Replays over licensed or single-use inputs (owner, 2026-12-19): the public
+  repo and personal-use licences allow aggregates only, and the inputs are
+  deleted or revealed once, so nothing can be recomputed later. Before the
+  run, give every comparison column and bench candidate the same boards as the
+  primary (capital-days return, slot book, holding time, unlaunched share), and
+  list in the registration any figure a coming version review may need. The
+  forward book and our own stores keep episode rows; this applies to the
+  licensed replays only. The 2026-12-06 US deletion left the sealed
+  `ladder_no_deadline` column without its own capital view
+  ([version review 1 pack](strategy-book-version-review-1-pack.md)).
 
 ### Supervisor review checklist
 
