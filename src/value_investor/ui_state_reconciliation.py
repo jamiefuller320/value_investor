@@ -31,6 +31,7 @@ DASHBOARD_V2_OPTIONAL_STORE_BASENAMES = frozenset(
     {
         "strategy_book_forward_status.json",
         "strategy_book_observe.json",
+        "self_heal_log.json",
     }
 )
 
