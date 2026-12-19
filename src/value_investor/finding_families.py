@@ -543,10 +543,7 @@ def handle_finding_families(
         elif any(token in str(family["normalized_title"]) for token in _DELEGATED_TITLES):
             action = "delegated"
             status = "delegated"
-            reason = (
-                "prices-only close refresh owns stale and short closes; "
-                "no separate chart job"
-            )
+            reason = "prices-only close refresh owns stale and short closes; no separate chart job"
         elif root_reason:
             if dispatches_today(log, now=now) >= dispatch_cap or dispatched:
                 action = "cap_reached"
