@@ -204,22 +204,27 @@ than the primary on 48 counted mature forward episodes (2.5 SE, both halves).
 
 | Source | Paired *n* | Primary CDR (paired set) | A CDR (paired set) | CDR Δ (A − primary) | FC mean Δ (A − primary) | A `unlaunched_capital_share` |
 |---|---:|---:|---:|---:|---:|---:|
-| US development | 3802 | *refresh store* | *refresh store* | *refresh store* | +1.52% | *refresh store* |
-| US confirmation | 4113 | *refresh store* | *refresh store* | *refresh store* | +0.45% | *refresh store* |
-| UK development | 556 | *refresh store* | *refresh store* | *refresh store* | +0.55% | *refresh store* |
-| UK holdout | 470 | *refresh store* | *refresh store* | *refresh store* | +0.48% | *refresh store* |
+| US development | 3802 | n/a | n/a | n/a | +1.52% | n/a |
+| US confirmation | 4113 | n/a | n/a | n/a | +0.45% | n/a |
+| UK development | 556 | n/a | n/a | n/a | +0.55% | n/a |
+| UK holdout | 470 | n/a | n/a | n/a | +0.48% | n/a |
 | Archive `archive_buy_tier_only` (recomputed from `strategy_book_replay_episodes.json.gz`, scoring 2026-10-30) | 30 | 14.82% | 15.16% | **+0.34%** | +0.48% | 64.5% |
 | Forward observe (2026-12-18; 0 mature) | 0 | — | — | — | — | — |
 
-*US/UK rows:* committed `strategy_book_us_rehearsal.json` and `strategy_book_uk_replay_v1.json`
-were scored before the paired capital fields existed; rerun `ftse-strategy-book-rehearsal`
-`develop`+`reveal` and `ftse-strategy-book-uk-replay` `develop`+`reveal` (licensed inputs) to
-fill the italics. **Archive** row reproduced in this pack’s worktree with `PYTHONPATH=src` and
+*US/UK rows cannot be filled.* Both stores were scored before the paired capital fields existed
+and keep aggregates only, not episode rows. The US rehearsal's licensed Sharadar inputs were
+deleted on 2026-12-06 (`licensed_data.deleted_at`), so it cannot be rerun. The UK replay allows
+one reveal and refuses to rewrite development (`ReplayRefused` / `RevealRefused`); filling the
+UK rows would need a new rescore-only phase over its encrypted fetch cache, if that cache still
+exists. The nearest US capital evidence is the exit labs' development-window CDR (§5 above:
+no-deadline lab shapes 12.2–13.9% against the primary's 9.7%). **Archive** row reproduced in this pack’s worktree with `PYTHONPATH=src` and
 `build_boards` on the gzipped replay episodes.
 
 **Reading:** on the archive smoke test, **A** earns slightly more per capital-day (**+0.34 pp**
 annualised on stake-days) on the same 30 entries where the episode mean favours **A** by **+0.48 pp**
 fair-cost — consistent in sign, smaller in magnitude because longer **A** holds add stake-days.
+Thirty survivorship-biased episodes are a smoke test, not evidence. Forward episodes will carry
+these fields from now on, so the thickness-gate review gets the column's capital view directly.
 
 **Forward capital (primary only, immature).** CDR **−10.27%** annualised on stake-days so far;
 20-slot reference **−45.0%** annualised (27 trades taken) — dominated by open marks and short
@@ -242,8 +247,8 @@ span; not evidence for any exit choice.
 - **Time cap backstop:** 252-session cap still forces an exit; reviews and thesis breaks still apply.
   `ladder_no_deadline` adds review-path exits before that for persistent unlaunched trades.
 - **Episode vs capital trade-off:** paired tests favour **A** on mean episode return, and lab shapes
-  without the deadline also show higher CDR; committed US/UK aggregates still need a refresh for
-  sealed **A** paired capital-days (§5).
+  without the deadline also show higher CDR. Sealed **A**'s own capital-days figure exists only on
+  the 30-episode archive (+0.34 pp); US/UK cannot be recomputed (§5).
 
 **Promote lab B (`lab_laddertier_tier`) instead.**
 
@@ -326,7 +331,7 @@ the cited stores. Tick one primary-path option and sign.
 **Capital evidence:**
 
 - [ ] Accept episode paired evidence only for this decision
-- [ ] Require refreshed US/UK **`paired_exits.ladder_no_deadline` capital-days fields** (§5) before signing promotion
+- [ ] Wait for forward **`paired_exits.ladder_no_deadline` capital-days fields** at the thickness gate (§5) before signing promotion
 
 **Notes:** _______________________________________________
 
@@ -381,7 +386,7 @@ Use this list when weighing promotion of **A** (`ladder_no_deadline`).
 | Figure | Primary | Candidate A | Candidate B |
 |---|---|---|---|
 | Absolute FC / ME medians (US/UK/archive forward) | Yes | **No** (paired only) | Lab dev only |
-| `capital_days_return` | Yes (not forward-mature) | **Yes** in `paired_exits` (paired-set CDR; US/UK store refresh pending) | Lab dev only |
+| `capital_days_return` | Yes (not forward-mature) | Archive (30) now; forward from this change; US/UK not recomputable | Lab dev only |
 | 20-slot book ann. / MDD / random median | Yes (not forward-mature) | **No** | Lab dev only |
 | `held_sessions` median / calendar days mean | US/UK/archive: **No**; exit-lab primary: Yes | **No** | Lab dev only |
 | `turns_per_slot_year` | **No** (except lab) | **No** | Lab dev only |

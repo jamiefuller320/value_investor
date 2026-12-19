@@ -17,6 +17,8 @@ from value_investor import strategy_book_uk_tape as tape
 # Digests on ``synthetic_records(shares_as_list=True)``. The first set is the
 # pre-refactor runner (develop-scale-v1 matched it exactly). Marker
 # prior-year-visible-v1 changed the outputs on purpose; GOLDEN is after it.
+# The store digest moved again when paired_exits gained the additive capital-days
+# fields; results are unchanged.
 PRE_REFACTOR = {
     "assembled_meta": "bbc88349f8b21d9d67d2525c3b1fc4cf3bb2db8179179a57660bcc75108ea2c6",
     "specs_before_sector": "9029fc9d88bb241c642dd9f665a60d72d28106b5b8ccccff8a23b5bb710cc432",
@@ -29,7 +31,7 @@ GOLDEN = {
     "specs_before_sector": "130e51b55577ae54926ac58da71915946a4be86ea1f8ce365cbec5ba322c7b98",
     "specs_after_sector": "ec91afbc985da85ea0601f0214d6ee3a6fe47505c1ed9488082501cbd0a7e0e8",
     "results": "9d86a4523efb7a2b413b38a3297bbae3268480fe7878c5e65dd6f3eb413da0f3",
-    "store": "4f61f0d2d6a7f83be7c6f08618050ea65e93f3cb101c94d5c22c1f837adb76e4",
+    "store": "491c77efaf282132e02d04f311f378b2c335d69c1f8476177e1de832f45f9b4e",
 }
 
 
