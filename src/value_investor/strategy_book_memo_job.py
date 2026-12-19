@@ -343,7 +343,9 @@ def _add_counts(summary: dict[str, Any], market: str, session: str, counts: dict
     _stamp_rate(week)
 
 
-def _add_call_counts(summary: dict[str, Any], market: str, session: str, counts: dict[str, int]) -> None:
+def _add_call_counts(
+    summary: dict[str, Any], market: str, session: str, counts: dict[str, int]
+) -> None:
     day = date.fromisoformat(session)
     weeks = summary.setdefault("weeks", {})
     week = weeks.setdefault(_week_key(day), _empty_week())
