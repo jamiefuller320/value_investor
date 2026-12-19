@@ -30,7 +30,11 @@ const NOW = Date.parse(process.env.NOW);
 const dataDir = process.env.DATA;
 
 function readJson(name) {
-  return JSON.parse(fs.readFileSync(dataDir + "/" + name, "utf8"));
+  const text = fs.readFileSync(dataDir + "/" + name, "utf8").replace(
+    /([:\[,]\s*)(?:-Infinity|Infinity|NaN)(?=\s*[,\]}])/g,
+    "$1null"
+  );
+  return JSON.parse(text);
 }
 
 const empty = api.replayResults(null, NOW);
@@ -131,9 +135,12 @@ const replay = readJson("strategy_book_replay.json");
 const registration = readJson("strategy_book_registration.json");
 const scoreboard = readJson("assessment_scoreboard.json");
 const trv = readJson("total_return_view.json");
+const observe = readJson("strategy_book_observe.json");
+const proofBoard = readJson("strategy_book_proof_board.json");
+const forwardStatus = readJson("strategy_book_forward_status.json");
 const liveResults = api.replayResults(replay, NOW);
-const liveThickness = api.thicknessProgress(replay, null, NOW);
-const liveBars = api.proofChecklist(registration, replay);
+const liveThickness = api.thicknessProgress(replay, forwardStatus, NOW, observe);
+const liveBars = api.proofChecklist(registration, replay, proofBoard);
 const liveControls = api.controlRows(trv, scoreboard, NOW);
 
 const helpers = {
@@ -148,6 +155,17 @@ const helpers = {
 };
 const ctx = {
   registration: registration,
+  forwardStatus: forwardStatus,
+  data: {
+    strategy_book_replay: { ok: true, data: replay },
+    strategy_book_observe: { ok: true, data: observe },
+    strategy_book_proof_board: { ok: true, data: proofBoard },
+    assessment_scoreboard: { ok: true, data: scoreboard },
+    total_return_view: { ok: true, data: trv },
+  },
+};
+const missingObserveCtx = {
+  registration: registration,
   forwardStatus: null,
   data: {
     strategy_book_replay: { ok: true, data: replay },
@@ -157,7 +175,14 @@ const ctx = {
   },
 };
 const bookHtml = api.renderBook(ctx, helpers);
+const missingBookHtml = api.renderBook(missingObserveCtx, helpers);
 const proofHtml = api.renderProof(ctx, helpers);
+const observeView = api.bookEpisodesView(
+  Object.assign({}, forwardStatus, { forward_live: true, wrote_observe: true }),
+  observe,
+  "archive_full_strategy",
+  NOW
+);
 const buy = liveResults.results.find((row) => row.key === "archive_buy_tier_only");
 
 const report = {
@@ -205,7 +230,7 @@ const report = {
     warnings: Object.fromEntries(liveResults.results.map((row) => [row.key, row.lookaheadWarning])),
     blended: liveResults.blended,
     summed: liveResults.summedEpisodeCount,
-    bars: liveBars.bars.map((row) => ({ requirement: row.requirement, status: row.status, passed: row.passed })),
+    bars: liveBars.bars.map((row) => ({ requirement: row.requirement, bar: row.bar, status: row.status, passed: row.passed })),
     barStatus: liveBars.status,
     controls: liveControls.rows.map((row) => ({
       kind: row.kind,
@@ -217,11 +242,11 @@ const report = {
     forward: liveThickness.forward.text,
   },
   html: {
-    bookObserve: bookHtml.includes("Observe-only"),
-    bookForward: bookHtml.includes("not yet written — forward book not live"),
-    bookEmpty: bookHtml.includes("published an empty board"),
-    bookDate: bookHtml.includes("DATE:"),
-    bookLoad: bookHtml.includes("Load episode table"),
+    bookObserve: missingBookHtml.includes("Observe-only"),
+    bookForward: missingBookHtml.includes("not yet written — forward book not live"),
+    bookEmpty: missingBookHtml.includes("published an empty board"),
+    bookDate: missingBookHtml.includes("DATE:"),
+    bookLoad: missingBookHtml.includes("Load episode table"),
     proofObserve: proofHtml.includes("Observe-only"),
     proofPaper: proofHtml.includes("paper control"),
     proofMissing: proofHtml.includes("not yet measured"),
@@ -230,6 +255,15 @@ const report = {
     proofFull: proofHtml.includes("Full strategy"),
     proofBuyMedian: proofHtml.includes(buy.medianFairCost.text),
     proofDate: proofHtml.includes("DATE:"),
+    proofBoardN: proofHtml.includes("Forward counted episodes"),
+    proofInsufficient: proofHtml.includes("insufficient_data"),
+    proofCounted: proofHtml.includes(liveThickness.forward.text),
+    bookImmature: bookHtml.includes("immature"),
+  },
+  observeCloses: {
+    immatureTotal: observeView.closedImmature && observeView.closedImmature.total,
+    matureFloor: observeView.closedMature.floorExit.count.value,
+    matureThesis: observeView.closedMature.thesisBreak.count.value,
   },
 };
 console.log(JSON.stringify(report));
@@ -346,12 +380,22 @@ def test_live_stores_stay_separate_and_match_thickness() -> None:
     assert "after the trades" in report["warnings"]["lookahead_current_gates"]
     assert report["warnings"]["archive_buy_tier_only"] is None
     assert report["warnings"]["archive_full_strategy"] is None
-    assert report["barStatus"] == "not yet measured"
+    proof = json.loads((DATA / "strategy_book_proof_board.json").read_text(encoding="utf-8"))
+    observe = json.loads((DATA / "strategy_book_observe.json").read_text(encoding="utf-8"))
+    assert report["barStatus"] == proof["forward"]["verdict"]
+    assert report["barStatus"] == "insufficient_data"
     assert len(report["bars"]) == len(registration["step_3_2_proof_numbers"])
     for bar in report["bars"]:
-        assert bar["status"] == "not yet measured"
+        assert bar["status"] == "insufficient_data"
         assert bar["passed"] is not True
-    assert report["forward"] == "not yet measured"
+        sealed = next(
+            row
+            for row in registration["step_3_2_proof_numbers"]
+            if row["requirement"] == bar["requirement"]
+        )
+        assert bar["bar"] == sealed["bar"]
+    assert report["forward"] == f"{observe['boards']['thickness_gate']['counted']} of 48"
+    assert report["forward"] == "0 of 48"
     assert report["controls"]
     for row in report["controls"]:
         assert row["kind"] == "paper control"
@@ -373,3 +417,11 @@ def test_rendered_tabs_label_sources_and_gaps() -> None:
     assert html["proofFull"] is True
     assert html["proofBuyMedian"] is True
     assert html["proofDate"] is True
+    assert html["proofBoardN"] is True
+    assert html["proofInsufficient"] is True
+    assert html["proofCounted"] is True
+    assert html["bookImmature"] is True
+    observe_closes = _report()["observeCloses"]
+    assert observe_closes["matureFloor"] == 0
+    assert observe_closes["matureThesis"] == 0
+    assert observe_closes["immatureTotal"] > 0
