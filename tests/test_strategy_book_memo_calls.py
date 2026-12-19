@@ -17,7 +17,6 @@ from value_investor.strategy_book_memo_calls import (
     TITLE_REFRESHED,
     bootstrap_spread_interval,
     findings_for_store,
-    load_ledger,
     readout_verdict,
     refresh_memo_calls,
     resolve_memo_at_cutoff,
@@ -117,9 +116,7 @@ def _minimal_repo(tmp_path: Path) -> tuple[Path, list[date]]:
 
 def test_rules_hash_pinned() -> None:
     assert EPOCH_ID == "memo-call-v0"
-    assert rules_sha256() == (
-        "ed87cff11f4830fbf96188fcc70a0246b428b0959f5053a642549494bb569c8c"
-    )
+    assert rules_sha256() == ("4d8bcf670e99568386c611b4ad6a20cbf7614ed5619c490390e30bdc0b5b7f04")
 
 
 def test_revision_cutoff_ignores_future_and_stale(tmp_path: Path) -> None:
@@ -156,9 +153,21 @@ def test_revision_cutoff_ignores_future_and_stale(tmp_path: Path) -> None:
             {
                 "ticker": "AAA.L",
                 "revisions": [
-                    {"revision_id": "20260101T120000Z", "as_of": stale["updated_at"], "mode": "update"},
-                    {"revision_id": "20260110T120000Z", "as_of": fresh["updated_at"], "mode": "update"},
-                    {"revision_id": "20260201T120000Z", "as_of": future["updated_at"], "mode": "update"},
+                    {
+                        "revision_id": "20260101T120000Z",
+                        "as_of": stale["updated_at"],
+                        "mode": "update",
+                    },
+                    {
+                        "revision_id": "20260110T120000Z",
+                        "as_of": fresh["updated_at"],
+                        "mode": "update",
+                    },
+                    {
+                        "revision_id": "20260201T120000Z",
+                        "as_of": future["updated_at"],
+                        "mode": "update",
+                    },
                 ],
             }
         ),

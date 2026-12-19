@@ -33,8 +33,8 @@ from value_investor.strategy_book_rules import (
     BASKET_MIN_NAMES,
     MEMO_MAX_AGE_DAYS,
     OBSERVE_STORE_NAME,
-    UnknownMarketClose,
     VALUE_SET_SIGNALS,
+    UnknownMarketClose,
     session_close,
 )
 from value_investor.strategy_book_score_lab import spearman
@@ -86,7 +86,8 @@ RULES: dict[str, Any] = {
     "horizons_sessions": [20, 63],
     "outcome": (
         "gross return from fill close to horizon close minus equal-weight "
-        "buy-tier basket gross over the same sessions (whole-screen fallback "
+        "buy-tier basket gross over the same sessions, the name itself included "
+        "(whole-screen fallback "
         f"when buy-tier count < {BASKET_MIN_NAMES})"
     ),
     "readout_gate": {
@@ -371,8 +372,6 @@ def matched_excess_gross(
     grosses: list[float] = []
     members: list[dict[str, Any]] = []
     for ticker in chosen:
-        if ticker.upper() == name_ticker.upper():
-            continue
         chart = charts.load(ticker)
         if chart is None:
             continue
@@ -396,14 +395,6 @@ def matched_excess_gross(
     detail["episode_gross"] = episode_gross
     detail["basket_gross"] = basket_gross
     return episode_gross - basket_gross, detail
-
-
-def _candidate_key(row: dict[str, Any]) -> tuple[str, str, str]:
-    return (
-        str(row.get("market") or ""),
-        str(row.get("ticker") or ""),
-        _iso(row.get("session")),
-    )
 
 
 def _ledger_key(row: dict[str, Any]) -> tuple[str, str, str]:
@@ -505,7 +496,10 @@ def bootstrap_spread_interval(
         if row.get(point_key) in bottom_values and _finite(row.get(outcome_key)) is not None
     ]
     return {
-        "spread": _spread([v for v in observed_top if v is not None], [v for v in observed_bottom if v is not None]),
+        "spread": _spread(
+            [v for v in observed_top if v is not None],
+            [v for v in observed_bottom if v is not None],
+        ),
         "interval": [spreads[low_index], spreads[high_index]],
         "draws": draws,
         "n_top": len(observed_top),
@@ -558,8 +552,8 @@ def _weekly_spearman(
 
 
 def readout_verdict(
-  rows: list[dict[str, Any]],
-  spread_63: dict[str, Any],
+    rows: list[dict[str, Any]],
+    spread_63: dict[str, Any],
 ) -> str:
     gate = RULES["readout_gate"]
     matured = [
@@ -619,7 +613,6 @@ def build_scored_rows(
             continue
         research_dir = research_root_for(paths, market) / ticker
         memo = resolve_memo_at_cutoff(research_dir, cutoff)
-        key = _candidate_key(candidate)
         ledger_row = ledger.get(
             (market, ticker, _iso(candidate.get("session"))),
         )
@@ -665,7 +658,9 @@ def build_scored_rows(
             "call": memo.call if memo else None,
             "call_points": CALL_POINTS.get(memo.call) if memo and memo.call else None,
             "research_verdict": memo.verdict if memo else None,
-            "verdict_points": VERDICT_POINTS.get(memo.verdict) if memo and memo.verdict in VERDICT_POINTS else None,
+            "verdict_points": VERDICT_POINTS.get(memo.verdict)
+            if memo and memo.verdict in VERDICT_POINTS
+            else None,
             "research_confidence": memo.confidence if memo else None,
             "memo_quality_grade": memo.memo_quality_grade if memo else None,
         }
@@ -701,7 +696,9 @@ def build_scored_rows(
 def build_boards(rows: list[dict[str, Any]]) -> dict[str, Any]:
     with_call = [row for row in rows if row.get("call") is not None]
     matured_63 = [
-        row for row in with_call if row.get("outcome_63") == "matured" and row.get("matched_excess_63") is not None
+        row
+        for row in with_call
+        if row.get("outcome_63") == "matured" and row.get("matched_excess_63") is not None
     ]
     seed = int(RULES["bootstrap_seed"])
     draws = int(RULES["bootstrap_draws"])
