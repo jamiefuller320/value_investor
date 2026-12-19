@@ -80,8 +80,11 @@ episodes that have not launched (`boards.capital_view.unlaunched_capital_share`)
 ## 4. Evidence tables
 
 Percents are fair-cost episode return or matched excess unless noted. “Paired Δ” is
-variant **minus** primary on the same entries. **t** is mean difference ÷ standard error where
-both are stored.
+variant **minus** primary on the same entries, so a positive figure means the variant did better.
+The rehearsal, replay and observe stores record `mean_difference` as primary minus comparison
+(`strategy_book_observe._paired_board`); their signs are flipped here. The exit-lab stores record
+`mean_difference_vs_primary` as variant minus primary and are shown as stored. **t** is mean
+difference ÷ standard error where both are stored.
 
 ### 4.1 US point-in-time rehearsal
 
@@ -94,9 +97,9 @@ instruments; confirmation here is **reused**, not an untouched holdout.
 | Window | Column | Mature *n* | Entry weeks | FC med | FC mean | ME med | CDR | Slot ann. | Slot MDD | Slot rand. med. | FTL *n* | FTL med | Below fill | Time cap *n* | Paired Δ mean | SE | *t* | Share prim. better |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Development | Primary | 3802 | 565 | +1.95% | +2.05% | −0.11% | 9.72% | 11.1% | −39.6% | 11.6% | 1121 | −2.22% | 58.4% | 34 | — | — | — | — |
-| Development | **A** | 3802 | 567 | — | — | — | — | — | — | — | — | — | — | — | −1.52% | 0.19% | −7.92 | 10.5% |
+| Development | **A** | 3802 | 567 | — | — | — | — | — | — | — | — | — | — | — | +1.52% | 0.19% | +7.92 | 10.5% |
 | Confirmation | Primary | 4113 | 561 | +1.73% | +1.13% | −0.10% | 5.42% | 5.47% | −26.4% | 5.51% | 1253 | −2.89% | 61.5% | 21 | — | — | — | — |
-| Confirmation | **A** | 4113 | 563 | — | — | — | — | — | — | — | — | — | — | — | −0.45% | 0.22% | −2.02 | 13.6% |
+| Confirmation | **A** | 4113 | 563 | — | — | — | — | — | — | — | — | — | — | — | +0.45% | 0.22% | +2.02 | 13.6% |
 | Development | **B** | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Confirmation | **B** | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
@@ -114,9 +117,9 @@ Store: `docs/data/strategy_book_uk_replay_v1.json`. Development and single **hol
 | Window | Column | Mature *n* | Entry weeks | FC med | FC mean | ME med | CDR | Slot ann. | Slot MDD | Slot rand. med. | FTL *n* | FTL med | Below fill | Time cap *n* | Paired Δ mean | SE | *t* | Share prim. better |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Development | Primary | 556 | 174 | +1.81% | +2.47% | +0.30% | 11.34% | 6.94% | −5.81% | 6.53% | 188 | −2.52% | 60.6% | 5 | — | — | — | — |
-| Development | **A** | 556 | 169 | — | — | — | — | — | — | — | — | — | — | — | −0.55% | 0.38% | −1.47 | 16.5% |
+| Development | **A** | 556 | 169 | — | — | — | — | — | — | — | — | — | — | — | +0.55% | 0.38% | +1.47 | 16.5% |
 | Holdout | Primary | 470 | 187 | +0.63% | +0.82% | +0.26% | 5.15% | 2.86% | −21.1% | 2.74% | 91 | −3.29% | 61.5% | 0 | — | — | — | — |
-| Holdout | **A** | 470 | 187 | — | — | — | — | — | — | — | — | — | — | — | −0.48% | 0.46% | −1.05 | 8.3% |
+| Holdout | **A** | 470 | 187 | — | — | — | — | — | — | — | — | — | — | — | +0.48% | 0.46% | +1.05 | 8.3% |
 
 ### 4.3 Archive replay (survivorship-biased, report-only)
 
@@ -126,7 +129,7 @@ episodes (short entry window); treat as smoke test, not measurement.
 | Column | Mature *n* | FC med | ME med | CDR | Slot ann. | Slot rand. med. | FTL *n* | FTL med | Below fill | Paired Δ mean | SE | *t* | Share prim. better |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Primary | 30 | +5.98% | +1.06% | 24.75% | 20.3% | 29.6% | 13 | −6.82% | 69.2% | — | — | — | — |
-| **A** | 30 | — | — | — | — | — | — | — | — | −0.48% | 0.33% | −1.43 | 16.7% |
+| **A** | 30 | — | — | — | — | — | — | — | — | +0.48% | 0.33% | +1.43 | 16.7% |
 
 ### 4.4 Forward book (`strategy_book_observe.json`)
 
@@ -177,10 +180,19 @@ than the primary on 48 counted mature forward episodes (2.5 SE, both halves).
 
 **What the stores show for removing the deadline (A vs primary).**
 
-- **Paired episode lead:** On US development, **A** underperforms primary by **1.52%** mean per
-  episode (**t** ≈ **−7.9**); confirmation **−0.45%** (**t** ≈ **−2.0**). UK holdout **−0.48%**
-  (**t** ≈ **−1.05**). Primary wins the paired episode comparison in roughly **85–90%** of entries
-  on US development (`share_primary_better` **10.5%** means variant better only 10.5%).
+- **Paired episode lead:** **A** beats the primary on every source. US development **+1.52%** mean
+  per episode (**t** ≈ **+7.9**); confirmation **+0.45%** (**t** ≈ **+2.0**); UK development
+  **+0.55%**, UK holdout **+0.48%**, archive **+0.48%** (each under 1.5 SE). The primary is ahead
+  on only **8–17%** of entries (`share_primary_better`); the median difference is zero, so most
+  entries end the same way under both rules and the lead comes from trades the deadline sold that
+  later recovered or launched.
+- **Capital-adjusted, lab only.** The nearest sealed-lab shapes without a pre-launch deadline
+  earned more per capital-day than the primary on US development: `lab_ladder_newlow252` CDR
+  **12.16%** and `lab_trail15_none` **13.01%** against the primary's **9.72%**; the round-2 pick
+  `lab_laddertier_tier` **11.39%**. Deadline shapes in the same labs did not beat that by as much
+  (`lab_trail15_deadline63` 12.18%, `lab_ladder_deadline32` 11.03%). These failed the lab pick on
+  `matched_excess_below_primary` (median matched excess), not on capital-days. Development window
+  only; `evidence: false`.
 - **Capital path for primary** is in each store’s `capital` block (CDR, 20-slot book).
 - **Capital path for `ladder_no_deadline`:** **not published** in US rehearsal, UK replay, archive,
   or forward stores — only paired episode differences. **One computation before promotion:** rerun
@@ -208,8 +220,9 @@ span; not evidence for any exit choice.
   removing the deadline extends that unless launch or other exits free slots.
 - **Time cap backstop:** 252-session cap still forces an exit; reviews and thesis breaks still apply.
   `ladder_no_deadline` adds review-path exits before that for persistent unlaunched trades.
-- **Episode vs capital trade-off:** Historical paired tests favour the primary on mean episode return
-  even when variants sometimes show higher CDR in **lab** shapes (not the same as sealed **A**).
+- **Episode vs capital trade-off:** paired tests favour **A** on mean episode return, and lab shapes
+  without the deadline also show higher CDR, but no store has the capital view for sealed **A**
+  itself (§5).
 
 **Promote lab B (`lab_laddertier_tier`) instead.**
 
