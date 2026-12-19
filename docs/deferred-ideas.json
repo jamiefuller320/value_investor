@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T06:01:11+00:00",
+  "updated_at": "2026-12-19T06:34:07+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19214,19 +19214,42 @@
       "added_at": "2026-12-18T17:36:52+00:00"
     },
     {
+      "id": "L759",
+      "category": "later",
+      "section": "ops",
+      "title": "Short-of-session closes trigger prices-only heal",
+      "summary": "Ops-monitor only dispatches the prices-only close refresh for 'Strategy book closes stale'. 'Closes short of session' (info, one session behind) waits for the next weekday forward slot even though the findings loop lists it as delegated to that heal. Add a bounded prices-only retry for short-of-session buy-tier names once the source has the missing close.",
+      "revisit_when": "Short-of-session buy-tier names persist across a forward slot on a session day",
+      "tags": [
+        "strategy-book",
+        "prices",
+        "self-heal"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-2e597133-992d-5293-ad1f-0fb54aeb23b8",
+      "added_at": "2026-12-19T03:14:52+00:00"
+    },
+    {
       "id": "N305",
       "category": "not_now",
       "section": "learning",
       "title": "Version review 1: remove the 63-session fail-to-launch deadline",
-      "summary": "Owner decision pack at docs/ops/strategy-book-version-review-1-pack.md: promote removing the fail-to-launch deadline, keep ladder + 252 cap, or wait for forward evidence.",
-      "revisit_when": "Owner decision on docs/ops/strategy-book-version-review-1-pack.md, before the first forward fail-to-launch sale (~mid-February 2027)",
+      "summary": "Owner decision pack at docs/ops/strategy-book-version-review-1-pack.md: remove the primary exit's 63-session fail-to-launch sale (keep the ladder and 252-session cap), or keep it until the thickness gate. The no-deadline ladder leads on every replay; its capital view is the one figure still to compute.",
+      "revisit_when": "Owner decision on docs/ops/strategy-book-version-review-1-pack.md before the first forward fail-to-launch sale (~mid-February 2027); flagged from 2027-02-01",
       "tags": [
         "strategy-version-review",
         "exit"
       ],
       "status": "open",
       "source": "owner session 2026-12-19",
-      "added_at": "2026-12-19T06:01:11+00:00"
+      "added_at": "2026-12-19T06:34:07+00:00",
+      "trigger": {
+        "all": [
+          {
+            "on_or_after": "2027-02-01"
+          }
+        ]
+      }
     }
   ],
   "fragments": [

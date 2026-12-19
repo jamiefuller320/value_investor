@@ -370,15 +370,22 @@
     };
   }
 
-  function thicknessProgress(replay, forwardStatus, nowMs) {
+  function countedMatureFromObserve(observe) {
+    const gate = isObject(observe) && isObject(observe.boards) ? observe.boards.thickness_gate : null;
+    if (!isObject(gate)) return null;
+    return num(gate.counted);
+  }
+
+  function thicknessProgress(replay, forwardStatus, nowMs, observe) {
     const clock = nowMs == null ? Date.now() : nowMs;
     const results = replayResults(replay, clock).results;
     const byResult = {};
     results.forEach(function (row) {
       byResult[row.key] = row.thickness;
     });
+    const observeCounted = countedMatureFromObserve(observe);
     let forward;
-    if (!isObject(forwardStatus)) {
+    if (!isObject(forwardStatus) && observeCounted == null) {
       forward = {
         status: "not yet measured",
         counted: null,
@@ -389,11 +396,16 @@
         note: FORWARD_NOTE,
       };
     } else {
-      const counted = num(forwardStatus.counted);
-      const matureCount = num(forwardStatus.mature_count);
-      const ready = forwardStatus.thickness_ready === true
+      const status = isObject(forwardStatus) ? forwardStatus : {};
+      const counted = observeCounted != null
+        ? observeCounted
+        : num(status.counted) != null
+          ? num(status.counted)
+          : num(status.mature_count);
+      const matureCount = num(status.mature_count);
+      const ready = status.thickness_ready === true
         ? true
-        : forwardStatus.thickness_ready === false
+        : status.thickness_ready === false
           ? false
           : null;
       forward = {
@@ -424,7 +436,31 @@
     return null;
   }
 
-  function proofChecklist(registration, replay) {
+  const PROOF_BAR_KEYS = {
+    Uncertainty: "uncertainty",
+    "Tail loss": "tail_loss",
+    Drawdown: "drawdown",
+    "Market spread": "market_spread",
+    "Regime spread": "regime_spread",
+    "Sterling slot book": "sterling_slot_book",
+    "Tradable subset": "tradable_subset",
+  };
+
+  function proofBoardBar(proofBoard, requirement) {
+    const forward = isObject(proofBoard) && isObject(proofBoard.forward) ? proofBoard.forward : null;
+    const bars = forward && isObject(forward.bars) ? forward.bars : null;
+    if (!bars) return null;
+    const key = PROOF_BAR_KEYS[requirement] || null;
+    if (key && isObject(bars[key])) return bars[key];
+    const rows = Object.keys(bars);
+    for (let i = 0; i < rows.length; i += 1) {
+      const row = bars[rows[i]];
+      if (isObject(row) && row.requirement === requirement) return row;
+    }
+    return null;
+  }
+
+  function proofChecklist(registration, replay, proofBoard) {
     const bars = registration && Array.isArray(registration.step_3_2_proof_numbers)
       ? registration.step_3_2_proof_numbers
       : [];
@@ -434,6 +470,35 @@
         bars: [],
         signedAt: registration && registration.signed_at ? registration.signed_at : null,
         note: "Sealed proof bars are not in the registration store.",
+        n: null,
+        verdict: null,
+        source: "missing",
+      };
+    }
+    const forward = isObject(proofBoard) && isObject(proofBoard.forward) ? proofBoard.forward : null;
+    if (forward) {
+      const out = bars.map(function (bar) {
+        const found = proofBoardBar(proofBoard, bar && bar.requirement);
+        const verdict = found && found.verdict ? String(found.verdict) : "insufficient_data";
+        const passed = verdict === "pass" ? true : verdict === "fail" ? false : null;
+        return {
+          requirement: bar.requirement || "Proof bar",
+          bar: bar.bar || "",
+          measured: found && found.value != null ? found.value : found && found.n != null ? found.n : null,
+          status: verdict,
+          passed: passed,
+          n: found ? num(found.n) : num(forward.n),
+        };
+      });
+      return {
+        status: forward.verdict || "insufficient_data",
+        bars: out,
+        signedAt: registration.signed_at || null,
+        note: "Live strategy proof reads docs/data/strategy_book_proof_board.json. An archive replay is not the proof.",
+        n: num(forward.n),
+        verdict: forward.verdict || "insufficient_data",
+        scoringDate: forward.scoring_date || proofBoard.generated_at || null,
+        source: "proof_board",
       };
     }
     const measurements = (registration && registration.step_3_2_measurements)
@@ -472,6 +537,9 @@
       bars: out,
       signedAt: registration.signed_at || null,
       note: "Phase 3 reads the forward book. An archive replay is not a measurement of these bars.",
+      n: null,
+      verdict: null,
+      source: "unmeasured",
     };
   }
 
@@ -685,6 +753,7 @@
       recoveryLabel: episode.recovery_label === true,
       exitReason: reason,
       exitLabel: reason ? EXIT_LABELS[reason] || reason.replace(/_/g, " ") : null,
+      mature: episode.mature === true,
       fairCost: num(episode.fair_cost_return),
       fairCostText: num(episode.fair_cost_return) == null ? "insufficient data" : formatPct(episode.fair_cost_return, true),
       entryWeek: episode.entry_week || null,
@@ -762,11 +831,12 @@
         episodeCount: null,
         publishedEmpty: false,
         recoveryHold: recoveryHoldOf(null, false, clock),
-        closedMature: {
-          floorExit: exitBoard(null, false, "floor_exits"),
-          failToLaunch: exitBoard(null, false, "fail_to_launch"),
-          thesisBreak: exitBoard(null, false, "thesis_breaks"),
-        },
+      closedMature: {
+        floorExit: exitBoard(null, false, "floor_exits"),
+        failToLaunch: exitBoard(null, false, "fail_to_launch"),
+        thesisBreak: exitBoard(null, false, "thesis_breaks"),
+      },
+      closedImmature: { floorExit: null, failToLaunch: null, thesisBreak: null, total: null },
         episodes: null,
         otherColumns: null,
       });
@@ -796,6 +866,18 @@
         failToLaunch: exitBoard(result, present, "fail_to_launch"),
         thesisBreak: exitBoard(result, present, "thesis_breaks"),
       },
+      closedImmature: grouped
+        ? {
+            floorExit: grouped.groups.floorExit.filter(function (row) { return row.mature !== true; }).length,
+            failToLaunch: grouped.groups.failToLaunch.filter(function (row) { return row.mature !== true; }).length,
+            thesisBreak: grouped.groups.thesisBreak.filter(function (row) { return row.mature !== true; }).length,
+            total: grouped.groups.floorExit.concat(
+              grouped.groups.failToLaunch,
+              grouped.groups.thesisBreak,
+              grouped.groups.other
+            ).filter(function (row) { return row.mature !== true; }).length,
+          }
+        : { floorExit: null, failToLaunch: null, thesisBreak: null, total: null },
       episodes: grouped ? grouped.groups : null,
       otherColumns: grouped ? grouped.otherColumns : null,
       alsoReportedSeparately: useForward ? RESULT_ORDER.slice() : RESULT_ORDER.filter(function (item) { return item !== key; }),
@@ -1118,19 +1200,37 @@
     parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-closed-h">');
     parts.push('<h2 id="bp-closed-h">Closed trades, by how they ended</h2>');
     parts.push(metaHtml(helpers, view.scoringDate, "chart", "Chart session"));
-    parts.push("<p class=\"v2-muted\">Mature trades only (fill at least 63 sessions before the scoring date). Floor exits, the 63-session wait, and thesis breaks are kept separate.</p>");
+    parts.push("<p class=\"v2-muted\">The cards count mature trades only (fill at least 63 sessions before the scoring date). Immature closes stay on the episode table and are named here so a zero is not read as no closes. Floor exits, the 63-session wait, and thesis breaks are kept separate.</p>");
+    if (view.closedImmature && view.closedImmature.total != null) {
+      parts.push('<p class="bp-stat">' + helpers.esc(String(view.closedImmature.total))
+        + " immature primary closes. Mature closes: "
+        + helpers.esc(String(
+          (view.closedMature.floorExit.count.value || 0)
+          + (view.closedMature.failToLaunch.count.value || 0)
+          + (view.closedMature.thesisBreak.count.value || 0)
+        ))
+        + ".</p>");
+    }
     parts.push('<div class="bp-grid">');
     [
-      ["Floor exit", view.closedMature.floorExit, "floor"],
-      ["Sold at the 63-session wait", view.closedMature.failToLaunch, "recovery"],
-      ["Thesis break", view.closedMature.thesisBreak, "thesis"],
+      ["Floor exit", view.closedMature.floorExit, "floor", view.closedImmature && view.closedImmature.floorExit],
+      ["Sold at the 63-session wait", view.closedMature.failToLaunch, "recovery", view.closedImmature && view.closedImmature.failToLaunch],
+      ["Thesis break", view.closedMature.thesisBreak, "thesis", view.closedImmature && view.closedImmature.thesisBreak],
     ].forEach(function (item) {
       const board = item[1];
+      const immature = item[3];
       const countItem = view.publishedEmpty
         ? { state: "insufficient", text: "insufficient data" }
         : board.count;
       parts.push('<article class="bp-sub"><h3>' + tip(helpers, item[0], item[2]) + "</h3>");
-      parts.push("<p>Trades " + metricHtml(helpers, countItem) + "</p>");
+      parts.push("<p>Mature trades " + metricHtml(helpers, countItem) + "</p>");
+      if (immature != null) {
+        parts.push("<p>Immature closes " + helpers.esc(String(immature))
+          + (immature > 0 && (countItem.value === 0 || countItem.value == null)
+            ? " — these closes are immature, not absent"
+            : "")
+          + "</p>");
+      }
       parts.push("<p>Median fair-cost " + metricHtml(helpers, board.medianFairCost) + "</p>");
       if (board.byReason && Object.keys(board.byReason).length) {
         const reasons = Object.keys(board.byReason).map(function (reason) {
@@ -1268,6 +1368,7 @@
     replayResults: replayResults,
     thicknessProgress: thicknessProgress,
     proofChecklist: proofChecklist,
+    countedMatureFromObserve: countedMatureFromObserve,
     controlRows: controlRows,
     bookEpisodesView: bookEpisodesView,
     paginate: paginate,

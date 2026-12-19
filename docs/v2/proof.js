@@ -1,5 +1,6 @@
 /* Strategy dashboard v2 — Proof tab (WP3).
  * Summaries come from window.__dashboardV2BookProof (book.js loads first).
+ * The live strategy proof is docs/data/strategy_book_proof_board.json.
  */
 (function () {
   "use strict";
@@ -11,13 +12,15 @@
     }
     const registration = ctx && ctx.registration;
     const replay = api.slot(ctx, "strategy_book_replay");
+    const observe = api.slot(ctx, "strategy_book_observe");
+    const proofBoard = api.slot(ctx, "strategy_book_proof_board");
     const scoreboard = api.slot(ctx, "assessment_scoreboard");
     const trv = api.slot(ctx, "total_return_view");
     const forwardStatus = ctx ? ctx.forwardStatus : null;
     const now = helpers.nowMs();
     const pack = api.replayResults(replay, now);
-    const thickness = api.thicknessProgress(replay, forwardStatus, now);
-    const checklist = api.proofChecklist(registration, replay);
+    const thickness = api.thicknessProgress(replay, forwardStatus, now, observe);
+    const checklist = api.proofChecklist(registration, replay, proofBoard);
     const selected = api.state.proofResult;
     const key = pack.results.some(function (row) { return row.key === selected; })
       ? selected
@@ -30,9 +33,53 @@
 
     parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-proof-h">');
     parts.push('<h2 id="bp-proof-h">Is it working?</h2>');
-    parts.push("<p>Three archive results, kept apart. " + api.tip(helpers, "Fair-cost episode %", "fairCost")
+    parts.push("<p>The live strategy proof is the forward board. "
+      + api.tip(helpers, "Fair-cost episode %", "fairCost")
       + " and " + api.tip(helpers, "matched excess", "matched")
-      + " are medians of mature trades. They are not added across results.</p>");
+      + " on the archive cards below are rehearsal medians. They are not the proof, and they are not added across results.</p>");
+    if (checklist.source === "proof_board") {
+      parts.push(api.metaHtml(helpers, checklist.scoringDate, "daily", "Proof board"));
+      parts.push('<p class="bp-stat">Forward counted episodes '
+        + helpers.esc(checklist.n == null ? "insufficient data" : String(checklist.n))
+        + ". Verdict " + helpers.esc(checklist.verdict || "insufficient_data") + ".</p>");
+      if (checklist.n === 0) {
+        parts.push('<p class="bp-note">n=0 and insufficient_data is the honest state until counted mature episodes exist.</p>');
+      }
+    } else {
+      parts.push('<p class="bp-missing">Proof board: not yet measured.</p>');
+    }
+    parts.push("<h3>Forward book</h3>");
+    parts.push("<p>" + helpers.esc(thickness.forward.text) + ". " + helpers.esc(thickness.forward.note || "") + "</p>");
+    if (thickness.forward.counted != null) {
+      parts.push('<p class="v2-muted">Counted mature episodes toward 48: '
+        + helpers.esc(thickness.forward.text) + ".</p>");
+    } else if (thickness.forward.matureCount != null && thickness.forward.counted == null) {
+      parts.push('<p class="v2-muted">Forward status reports ' + helpers.esc(String(thickness.forward.matureCount))
+        + " mature episodes. The capped count toward 48 is not yet measured.</p>");
+    }
+    parts.push("</section>");
+
+    parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-check-h">');
+    parts.push('<h2 id="bp-check-h">Phase 3 proof bars</h2>');
+    parts.push(api.metaHtml(helpers, checklist.signedAt, "daily", "Thresholds sealed"));
+    parts.push('<p class="v2-muted">' + helpers.esc(checklist.note || "") + "</p>");
+    if (!checklist.bars.length) {
+      parts.push('<p class="bp-missing">not yet measured</p>');
+    } else {
+      parts.push('<ul class="bp-check">');
+      checklist.bars.forEach(function (bar) {
+        const status = bar.status || "not yet measured";
+        const cls = status === "met" || status === "pass" ? "bp-num" : "bp-missing";
+        parts.push("<li><strong>" + helpers.esc(bar.requirement) + "</strong> — "
+          + helpers.esc(bar.bar) + ' <span class="' + cls + '">' + helpers.esc(status) + "</span></li>");
+      });
+      parts.push("</ul>");
+    }
+    parts.push("</section>");
+
+    parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-archive-h">');
+    parts.push('<h2 id="bp-archive-h">Archive replay, report-only</h2>');
+    parts.push("<p>Three archive results, kept apart. They are survivorship-biased and are not the live strategy proof.</p>");
     if (runAt) parts.push(api.metaHtml(helpers, runAt, "daily", "Replay written"));
     parts.push('<div class="bp-grid">');
     pack.results.forEach(function (row) {
@@ -55,32 +102,7 @@
       parts.push('<p class="v2-muted">Archive episodes do not count toward the forward thickness gate.</p>');
       parts.push("</article>");
     });
-    parts.push("</div>");
-    parts.push("<h3>Forward book</h3>");
-    parts.push("<p>" + helpers.esc(thickness.forward.text) + ". " + helpers.esc(thickness.forward.note || "") + "</p>");
-    if (thickness.forward.matureCount != null && thickness.forward.counted == null) {
-      parts.push('<p class="v2-muted">Forward status reports ' + helpers.esc(String(thickness.forward.matureCount))
-        + " mature episodes. The capped count toward 48 is not yet measured.</p>");
-    }
-    parts.push("</section>");
-
-    parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-check-h">');
-    parts.push('<h2 id="bp-check-h">Phase 3 proof bars</h2>');
-    parts.push(api.metaHtml(helpers, checklist.signedAt, "daily", "Thresholds sealed"));
-    parts.push('<p class="v2-muted">' + helpers.esc(checklist.note || "") + "</p>");
-    if (!checklist.bars.length) {
-      parts.push('<p class="bp-missing">not yet measured</p>');
-    } else {
-      parts.push('<ul class="bp-check">');
-      checklist.bars.forEach(function (bar) {
-        const status = bar.status || "not yet measured";
-        const cls = status === "met" ? "bp-num" : "bp-missing";
-        parts.push("<li><strong>" + helpers.esc(bar.requirement) + "</strong> — "
-          + helpers.esc(bar.bar) + ' <span class="' + cls + '">' + helpers.esc(status) + "</span></li>");
-      });
-      parts.push("</ul>");
-    }
-    parts.push("</section>");
+    parts.push("</div></section>");
 
     parts.push('<section class="v2-card bp-panel" aria-labelledby="bp-detail-h">');
     parts.push('<h2 id="bp-detail-h">Boards for one result</h2>');
@@ -221,7 +243,10 @@
     dataPaths: {
       total_return_view: "../data/total_return_view.json",
       assessment_scoreboard: "../data/assessment_scoreboard.json",
+      strategy_book_observe: "../data/strategy_book_observe.json",
+      strategy_book_proof_board: "../data/strategy_book_proof_board.json",
     },
+    optionalDataFiles: ["strategy_book_observe.json", "strategy_book_proof_board.json"],
     render: renderProof,
     bind: bindProof,
   });

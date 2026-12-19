@@ -14,6 +14,7 @@
   const DATA_PATHS = {
     strategy_book_registration: "../data/strategy_book_registration.json",
     strategy_book_forward_status: "../data/strategy_book_forward_status.json",
+    strategy_book_closes: "../data/strategy_book_closes.json",
     strategy_book_memo_job: "../data/strategy_book_memo_job.json",
     operating_decline_gate: "../data/operating_decline_gate.json",
     sector_headwind_gate: "../data/sector_headwind_gate.json",
@@ -28,7 +29,11 @@
     daily_focus: "../data/daily_focus.json",
   };
 
-  const OPTIONAL_DATA_FILES = new Set(["strategy_book_forward_status.json", "self_heal_log.json"]);
+  const OPTIONAL_DATA_FILES = new Set([
+    "strategy_book_forward_status.json",
+    "strategy_book_closes.json",
+    "self_heal_log.json",
+  ]);
 
   const PLACEHOLDER_TABS = [
     {
@@ -496,16 +501,14 @@
     return `<h3 class="v2-subhead">Strategy decisions (${strategy.length})</h3>${strategyHtml}${otherHtml}`;
   }
 
-  function collectLatestBars(memoJob) {
-    const markets = memoJob && memoJob.markets;
-    if (!markets || typeof markets !== "object") return { bars: [], minMs: null, maxMs: null };
+  function barsFromDateMap(map) {
+    if (!map || typeof map !== "object") return { bars: [], minMs: null, maxMs: null };
     const bars = [];
     let minMs = null;
     let maxMs = null;
-    for (const key of Object.keys(markets)) {
-      const row = markets[key];
-      if (!row || typeof row !== "object") continue;
-      const lb = row.latest_bar;
+    for (const key of Object.keys(map)) {
+      const raw = map[key];
+      const lb = raw && typeof raw === "object" ? raw.latest_bar : raw;
       if (!lb) continue;
       const ms = parseIsoMs(lb);
       if (ms == null) continue;
@@ -515,6 +518,57 @@
     }
     bars.sort((a, b) => a.market.localeCompare(b.market));
     return { bars, minMs, maxMs };
+  }
+
+  function collectLatestBars(memoJob) {
+    const markets = memoJob && memoJob.markets;
+    return barsFromDateMap(markets);
+  }
+
+  /**
+   * Last chart date implied by the close-refresh store.
+   * ``closes_through`` is the target session. When buy-tier charts are still
+   * short of that session and none are more than one session behind, the
+   * charts end on ``prior_session``.
+   */
+  function lastChartDateFromCloseRow(row) {
+    if (!row || typeof row !== "object") return null;
+    const through = row.closes_through;
+    const prior = row.prior_session;
+    const short = Number(row.short_of_session);
+    const behind = Number(row.more_than_one_session_behind);
+    if (Number.isFinite(short) && short <= 0 && through) return through;
+    if (Number.isFinite(behind) && behind <= 0 && prior) return prior;
+    if (Number.isFinite(behind) && behind > 0) return null;
+    return through || prior || null;
+  }
+
+  function collectCloseChartBars(closes) {
+    const markets = closes && closes.markets;
+    if (!markets || typeof markets !== "object") return { bars: [], minMs: null, maxMs: null };
+    const map = {};
+    for (const key of Object.keys(markets)) {
+      const last = lastChartDateFromCloseRow(markets[key]);
+      if (last) map[key] = last;
+    }
+    return barsFromDateMap(map);
+  }
+
+  /**
+   * Today chart dates follow the close refresh, then the walk, then the
+   * memo-job snapshot. A prices-only refresh can move charts while the
+   * committed walk is still on the previous session.
+   */
+  function collectWalkChartBars(forwardStatus, closes, memoJob) {
+    const closeBars = collectCloseChartBars(closes);
+    if (closeBars.maxMs != null) return closeBars;
+    const closeTargets = barsFromDateMap(closes && closes.closes_through);
+    if (closeTargets.maxMs != null) return closeTargets;
+    const walkSessions = barsFromDateMap(
+      forwardStatus && forwardStatus.candidates_session_by_market
+    );
+    if (walkSessions.maxMs != null) return walkSessions;
+    return collectLatestBars(memoJob);
   }
 
   function sumMemoSignals(memoJob) {
@@ -799,7 +853,8 @@
     const effectiveForwardLive =
       typeof fwdLiveField === "boolean" ? fwdLiveField && forwardLive : forwardLive;
 
-    const memoBars = collectLatestBars(memoJob);
+    const closes = ctx.closes;
+    const memoBars = collectWalkChartBars(fwd, closes, memoJob);
     const n = nowMs();
     const minAge = memoBars.minMs != null ? n - memoBars.minMs : null;
     const maxAge = memoBars.maxMs != null ? n - memoBars.maxMs : null;
@@ -808,6 +863,11 @@
     const thicknessLine =
       typeof mature === "number" && Number.isFinite(mature)
         ? `${mature} of 48 counted mature episodes (cap 6 per entry week; strategy gate needs 48).`
+        : "not yet measured";
+    const filled = fwd && fwd.filled;
+    const fillsLine =
+      typeof filled === "number" && Number.isFinite(filled)
+        ? `${filled} primary fills`
         : "not yet measured";
 
     const dryRun = !!(fwd && fwd.dry_run);
@@ -880,6 +940,7 @@
             <div class="v2-strip-item"><strong>Signed at</strong><span>${signedLine}</span></div>
             <div class="v2-strip-item"><strong>Forward book</strong><span>${esc(bookMode)}</span></div>
             <div class="v2-strip-item"><strong>Spend</strong><span>${spendOn ? "On" : "Off"}</span></div>
+            <div class="v2-strip-item"><strong>Primary fills</strong><span>${esc(fillsLine)}</span></div>
             <div class="v2-strip-item"><strong>Latest closes (charts)</strong><span>${
               memoBars.minMs != null && memoBars.maxMs != null
                 ? `${esc(new Date(memoBars.minMs).toISOString().slice(0, 10))}–${esc(
@@ -1181,6 +1242,7 @@
       return {
         registration,
         forwardStatus: dr.strategy_book_forward_status.ok ? dr.strategy_book_forward_status.data : null,
+        closes: dr.strategy_book_closes && dr.strategy_book_closes.ok ? dr.strategy_book_closes.data : null,
         memoJob: dr.strategy_book_memo_job.ok ? dr.strategy_book_memo_job.data : null,
         declineGate: dr.operating_decline_gate.ok ? dr.operating_decline_gate.data : null,
         sectorGate: dr.sector_headwind_gate.ok ? dr.sector_headwind_gate.data : null,
@@ -1287,6 +1349,7 @@
   // Tests and static analysis: exported path list (optional)
   window.__dashboardV2DataPaths = DATA_PATHS;
   window.__dashboardV2OptionalDataFiles = OPTIONAL_DATA_FILES;
+  window.__dashboardV2CollectWalkChartBars = collectWalkChartBars;
   window.__dashboardV2ParseJson = parseDashboardJson;
   window.__dashboardV2GroupFindingFamilies = groupFindingFamilies;
   window.__dashboardV2FilterRelevantOpsFindings = filterRelevantOpsFindings;

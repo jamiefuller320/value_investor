@@ -232,6 +232,10 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     # observe steps and the artifact commit. The weekly observe safety ceiling
     # is $640 (1600 memos).
     assert "timeout-minutes: 135" in forward
+    forward_job = forward.split("\n  forward:\n", 1)[1]
+    # Catalogue-explorer writes main about once a minute. Five retries lost
+    # the 2026-12-18 evening walk after the book had already been written.
+    assert 'GHA_COMMIT_ATTEMPTS: "30"' in forward_job
     assert "docs/data/strategy_book_observe.json" in forward
     assert "docs/data/strategy_book_fx_rates.json" in forward
     assert "docs/data/strategy_book_proof_board.json" in forward
