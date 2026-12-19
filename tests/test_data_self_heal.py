@@ -642,6 +642,7 @@ def test_config_defaults_match_the_committed_file():
     assert config["max_dispatches_per_day"] == 12
     assert config["max_family_dispatches_per_sweep"] == 3
     assert config["workflow_dispatch_reserve"] == 4
+    assert config["scheduled_owner_sessions"] == 2
     assert config["max_merges_per_day"] == 6
     assert config["composer_model"] == "composer-2.5"
     assert config["escalation_model"] == resolve_escalation_model()

@@ -59,8 +59,8 @@ def test_current_titles_classify() -> None:
         "Sector headwind gate fallback reliance (observe)": "info",
         "Operating-decline gate refreshed (observe)": "info",
         "Sector headwind gate refreshed (observe)": "info",
-        "Recent workflow failure: Email report": "data_input",
-        "Parked engineering tasks need manual review": "data_input",
+        "Recent workflow failure: Email report": "ops_hub",
+        "Parked engineering tasks need manual review": "ops_hub",
         "Source hosts blocking cloud fetches": "data_input",
         "Scheduled run lost to push race": "data_input",
         "Chart highs and lows incomplete": "data_input",
@@ -68,6 +68,7 @@ def test_current_titles_classify() -> None:
         "Strategy book observe failed": "data_input",
         "Longer holds beat live exit buffer in replay": "strategy_process",
         "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier": "strategy_process",
+        "SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier": "info",
     }
     for title, expected in cases.items():
         category = "ops"
@@ -310,7 +311,7 @@ def test_family_sweep_cap_stops_at_three(tmp_path: Path) -> None:
     assert "per-sweep" in capped[0]["reason"]
 
 
-def test_observe_only_families_do_not_open_code_tasks(tmp_path: Path) -> None:
+def test_scheduled_owner_and_hub_families_do_not_open_code_tasks(tmp_path: Path) -> None:
     log_path = tmp_path / "self_heal_log.json"
     tasks_path = tmp_path / "engineering_tasks.json"
     tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
@@ -323,13 +324,18 @@ def test_observe_only_families_do_not_open_code_tasks(tmp_path: Path) -> None:
             ),
             _finding(
                 "Annual EPS missing on latest fiscal year (holdings / buy tier)",
-                "The scheduled XBRL pass retries daily; no rememo or ingest from this finding.",
+                "OIZ.IR FY2026. The scheduled XBRL pass retries daily; no rememo or ingest.",
                 category="research",
             ),
             _finding(
                 "Parked engineering tasks need manual review",
                 "1 parked task(s): eng-20261218-01",
                 category="engineering",
+            ),
+            _finding(
+                "Recent workflow failure: Email report",
+                "1 unresolved run(s) since last success (failure; runs: 50321257895).",
+                category="workflows",
             ),
         ],
         log_path=log_path,
@@ -338,10 +344,136 @@ def test_observe_only_families_do_not_open_code_tasks(tmp_path: Path) -> None:
         data_dir=tmp_path,
         now=datetime(2026, 12, 19, 13, 32, tzinfo=UTC),
     )
-    assert results
-    assert all(row["action"] == "delegated" for row in results)
+    assert any(row["action"] == "scheduled_owner" for row in results)
+    owned = [row for row in results if row["action"] == "scheduled_owner"]
+    assert len(owned) == 2
+    assert all(row.get("owner_job") for row in owned)
+    assert all(row.get("due_by") for row in owned)
+    assert any(row["action"] == "hub" for row in results)
+    assert all(row["classification"] == "ops_hub" for row in results if row["action"] == "hub")
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
     assert tasks["tasks"] == []
+    triage = json.loads((tmp_path / "gha_failure_triage.json").read_text(encoding="utf-8"))
+    assert "Ops hub, not a data task" in json.dumps(triage)
+
+
+def test_scheduled_owner_opens_root_cause_after_due_by(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    finding = _finding(
+        "Strategy book observe failed",
+        "Missed the 2026-12-18T21:30:00+00:00 slot.",
+        category="research",
+    )
+    start = datetime(2026, 12, 17, 13, 32, tzinfo=UTC)
+    first = handle_finding_families(
+        [finding],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=start,
+    )
+    assert first[0]["action"] == "scheduled_owner"
+    later = handle_finding_families(
+        [finding],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=start + timedelta(days=5),
+    )
+    assert later[0]["action"] == "dispatch"
+    assert "did not close the family" in later[0]["reason"]
+    assert "strategy-book-forward.yml" in later[0]["reason"]
+
+
+def test_p1_gate_fields_pin_and_coverage_gap_opens_root_cause(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    results = handle_finding_families(
+        [
+            _finding(
+                "Gate fields missing on newly reported fiscal year (holdings / buy tier)",
+                "ASHM.L FY2026 (ftse_buy_tier: average_shares). No rememo or ingest.",
+                category="research",
+            ),
+            _finding(
+                "Sector headwind gate coverage gap",
+                "Buy-tier sectors lack enough point-in-time gate data. No automated ingest.",
+                category="research",
+            ),
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 13, 32, tzinfo=UTC),
+    )
+    pin = next(row for row in results if row.get("playbook") == "gap_closure_pin")
+    assert pin["action"] == "playbook"
+    assert pin["commands"][0][3] == "ingest-loop.yml"
+    assert "pin_ticker=ASHM.L" in pin["commands"][0]
+    rooted = next(row for row in results if row["action"] == "dispatch")
+    assert "coverage gap" in rooted["reason"]
+    tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    assert len(tasks["tasks"]) == 1
+    assert tasks["tasks"][0]["evidence"]["root_cause"] is True
+
+
+def test_cancelled_family_is_not_redispatched_unless_evidence_changes(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    finding = _finding(
+        "SEC filed FCF diverges from Yahoo basis on US buy-tier",
+        "10 US buy-tier memo name(s) diverge. Observe-only.",
+        category="research",
+    )
+    first = handle_finding_families(
+        [finding],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 13, 32, tzinfo=UTC),
+    )
+    assert first[0]["action"] == "delegated"
+    log = json.loads(log_path.read_text(encoding="utf-8"))
+    log["entries"][-1]["status"] = "cancelled"
+    log["entries"][-1]["reason"] = "observe-only research finding; live scoring path is unchanged"
+    log_path.write_text(json.dumps(log), encoding="utf-8")
+    again = handle_finding_families(
+        [finding],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 14, 32, tzinfo=UTC),
+    )
+    assert again[0]["action"] == "deduped"
+    changed = handle_finding_families(
+        [
+            _finding(
+                "SEC filed FCF diverges from Yahoo basis on US buy-tier",
+                "nasdaq100: FANG diverges. Observe-only.",
+                category="research",
+            ),
+            _finding(
+                "SEC filed FCF diverges from Yahoo basis on US buy-tier",
+                "sp500: GM diverges. Observe-only.",
+                category="research",
+            ),
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 15, 32, tzinfo=UTC),
+    )
+    assert changed[0]["action"] == "delegated"
 
 
 def test_lookback_finding_waits_when_evidence_predates_the_fix() -> None:

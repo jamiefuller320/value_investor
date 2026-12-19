@@ -326,6 +326,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "escalation_model": ESCALATION_MODEL,
     "self_heal_recursion_cap": 1,
     "finding_persistence_days": 3,
+    "scheduled_owner_sessions": 2,
     "chart_refill_budget": 8,
     "cron_cooloff_hours": 6,
 }
