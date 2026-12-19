@@ -230,9 +230,7 @@ def format_ops_weekly_digest_html(digest: dict[str, Any] | None) -> str:
             f"first {row.get('first_seen_at')} · last {row.get('last_seen_at')} · "
             f"{changed} · n={row.get('occurrence_count')}</span></li>"
         )
-    cats = ", ".join(
-        f"{k}: {v}" for k, v in sorted((digest.get("category_counts") or {}).items())
-    )
+    cats = ", ".join(f"{k}: {v}" for k, v in sorted((digest.get("category_counts") or {}).items()))
     return (
         "<h3>Ops monitor — weekly info digest</h3>"
         f"<p style='color:#666'>Week {digest.get('iso_week')}</p>"
