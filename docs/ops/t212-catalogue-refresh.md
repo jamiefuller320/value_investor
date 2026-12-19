@@ -110,7 +110,7 @@ job commit-reserve and at the end.
 |------|-----------|------------------------|
 | **Catalogue screen** | Empty backlog only (`catalogue_covered`, `no_catalogue`, …). A miss is still useful work — **no** streak stop. | n/a |
 | **Catalogue handoff** | Empty backlog; or **K** consecutive handoffs with explicit `improved==0` | K=10 (N=24, p=0.693; N·p·(1−p)^K≈1.2×10⁻⁴ < 5%) |
-| **Sprint / sprint_2 / maintenance hunt** | Empty backlog; **`move_on==nothing_improves`** on a slice (owner pass rule); or streak of explicit zero-improve names | See below |
+| **Sprint / sprint_2 / maintenance hunt** | Empty backlog, or a streak of K names with explicit zero improvement (`improved == 0` or `move_on==nothing_improves`, which is set per name) | See below |
 
 Per-lane streak defaults (`INGEST_EARLY_STOP_IDLE_STREAK_<LANE>`, else code defaults):
 

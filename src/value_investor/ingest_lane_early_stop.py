@@ -126,7 +126,11 @@ def slice_improved_count(payload: dict[str, Any]) -> int | None:
 
 
 def explicit_non_gain(payload: dict[str, Any]) -> bool:
-    """True only when the slice explicitly reports zero improvement."""
+    """True only when the slice explicitly reports zero improvement.
+
+    ``move_on == nothing_improves`` is set per name (one hunt slice), so it only
+    advances the streak; it never ends the run on its own.
+    """
     if str(payload.get("action") or "") != "ran":
         return False
     move_on = str(payload.get("move_on") or "")
@@ -138,12 +142,6 @@ def explicit_non_gain(payload: dict[str, Any]) -> bool:
             return False
     improved = slice_improved_count(payload)
     return improved is not None and improved <= 0
-
-
-def pass_improves_nothing(payload: dict[str, Any]) -> bool:
-    return str(payload.get("action") or "") == "ran" and str(
-        payload.get("move_on") or ""
-    ) == MOVE_ON_NOTHING_IMPROVES
 
 
 def empty_backlog(payload: dict[str, Any]) -> bool:
@@ -205,17 +203,6 @@ def record_hunt_slice(
         }
         state.pop("early_stop", None)
         return None
-
-    if pass_improves_nothing(payload):
-        names += 1
-        state["run_names_processed"] = names
-        return _latch_early_stop(
-            state,
-            reason="nothing_improves",
-            names=names,
-            streak=streak,
-            lane=lane,
-        )
 
     if str(payload.get("action") or "") == "ran":
         names += 1

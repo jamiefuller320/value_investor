@@ -9,7 +9,6 @@ from value_investor.ingest_lane_early_stop import (
     compute_idle_streak_k,
     empty_backlog,
     false_stop_check,
-    pass_improves_nothing,
     record_catalogue_slice,
     record_hunt_slice,
 )
@@ -21,16 +20,17 @@ def test_empty_backlog_reasons():
     assert not empty_backlog({"action": "ran", "reason": "sprint"})
 
 
-def test_nothing_improves_stops_hunt_immediately():
+def test_one_name_improving_nothing_only_advances_the_streak():
     state: dict = {}
     stop = record_hunt_slice(
         state,
         {"action": "ran", "improved": 0, "move_on": MOVE_ON_NOTHING_IMPROVES},
         lane="sprint",
     )
-    assert stop is not None
-    assert stop["reason"] == "nothing_improves"
-    assert state["early_stop"]["reason"] == "nothing_improves"
+    assert stop is None
+    assert state["run_idle_streak"] == 1
+    record_hunt_slice(state, {"action": "ran", "improved": 2}, lane="sprint")
+    assert state["run_idle_streak"] == 0
 
 
 def test_unknown_improved_does_not_advance_streak():
@@ -92,8 +92,3 @@ def test_catalogue_handoff_streak_requires_explicit_zero():
     assert state.get("run_idle_streak", 0) == 0
     record_catalogue_slice(state, {"action": "ran", "improved": 0}, mode="handoff")
     assert state["run_idle_streak"] == 1
-
-
-def test_pass_improves_nothing_detector():
-    assert pass_improves_nothing({"action": "ran", "move_on": MOVE_ON_NOTHING_IMPROVES})
-    assert not pass_improves_nothing({"action": "ran", "move_on": "list_done"})
