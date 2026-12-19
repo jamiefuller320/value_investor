@@ -23,136 +23,6 @@ _STATUS_PENDING = "pending_review"
 _STATUS_REVIEWED = "reviewed"
 _STATUS_DISMISSED = "dismissed"
 
-# eng-20261219-07 / finding family 8f365801b8121b3e: library markets whose
-# buy-tier sectors are mostly insufficient_data on the sector headwind gate.
-SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE = "8f365801b8121b3e"
-SECTOR_HEADWIND_GATE_COVERAGE_GAP_MARKETS: tuple[str, ...] = (
-    "aex",
-    "atx",
-    "cac40",
-    "euro_stoxx50",
-    "ftse_mib",
-    "iseq20",
-    "omxs30",
-    "psi20",
-    "sti",
-)
-DEFAULT_SECTOR_HEADWIND_GATE_STORE = Path("docs/data/sector_headwind_gate.json")
-_DECLINE_COVERAGE_REASON_CODES = frozenset(
-    {
-        "INSUFFICIENT_CORE_COVERAGE",
-        "OPERATING_DECLINE_STORE_THIN_FALLBACK",
-        "SCREEN_EARNINGS_GROWTH_FALLBACK",
-    }
-)
-
-
-def is_sector_headwind_coverage_gap_market(market_id: str) -> bool:
-    return str(market_id or "").strip() in SECTOR_HEADWIND_GATE_COVERAGE_GAP_MARKETS
-
-
-def _load_sector_headwind_gate_store(path: Path | None = None) -> dict[str, Any]:
-    store_path = Path(path) if path is not None else DEFAULT_SECTOR_HEADWIND_GATE_STORE
-    if not store_path.is_file():
-        return {}
-    try:
-        payload = read_json(store_path)
-    except (OSError, ValueError, TypeError):
-        logger.warning("Could not read sector headwind gate store at %s", store_path)
-        return {}
-    return payload if isinstance(payload, dict) else {}
-
-
-def _sector_headwind_fetch_priority_rank(sector_row: dict[str, Any]) -> int:
-    """Lower ranks first: decline/earnings holes before member-count-only sectors."""
-    codes = {
-        str(row.get("code") or "")
-        for row in (sector_row.get("reasons") or [])
-        if isinstance(row, dict)
-    }
-    if codes & _DECLINE_COVERAGE_REASON_CODES:
-        return 0
-    if "TOO_FEW_SECTOR_MEMBERS" in codes:
-        return 2
-    return 1
-
-
-def sector_headwind_coverage_gap_priority_tickers(
-    market_id: str,
-    *,
-    gate_store_path: Path | None = None,
-) -> list[str]:
-    """Buy-tier names in insufficient_data sectors — ingest bodies lift decline breadth."""
-    market = str(market_id or "").strip()
-    if not market or not is_sector_headwind_coverage_gap_market(market):
-        return []
-    payload = _load_sector_headwind_gate_store(gate_store_path)
-    sectors = payload.get("sectors") if isinstance(payload.get("sectors"), dict) else {}
-    ranked: list[tuple[int, int, str]] = []
-    seen: set[str] = set()
-    for key, row in sectors.items():
-        if not isinstance(row, dict):
-            continue
-        if str(row.get("market") or "").strip() != market:
-            continue
-        if str(key).startswith("region:") or row.get("scope") == "regional":
-            continue
-        if row.get("verdict") != "insufficient_data":
-            continue
-        prio = _sector_headwind_fetch_priority_rank(row)
-        members = list(row.get("buy_tier_members") or [])
-        for idx, token in enumerate(members):
-            ticker = str(token or "").strip().upper()
-            if not ticker or ticker in seen:
-                continue
-            seen.add(ticker)
-            ranked.append((prio, idx, ticker))
-    ranked.sort(key=lambda item: (item[0], item[1], item[2]))
-    return [ticker for _, _, ticker in ranked]
-
-
-def sector_headwind_coverage_gap_markets_with_filing_gaps(
-    *,
-    library_root: Path | None = None,
-) -> list[str]:
-    """Gap-market order restricted to markets that still have buy-tier filing gaps."""
-    from value_investor.data_library import DEFAULT_LIBRARY_ROOT
-    from value_investor.library_ingest_escalation import (
-        library_ingest_filing_gaps,
-        snapshot_library_buy_tier_filing_health,
-    )
-
-    root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
-    out: list[str] = []
-    for market in SECTOR_HEADWIND_GATE_COVERAGE_GAP_MARKETS:
-        health = snapshot_library_buy_tier_filing_health(market, library_root=root)
-        if library_ingest_filing_gaps(health) > 0:
-            out.append(market)
-    return out
-
-
-def _apply_coverage_gap_priority_sort(
-    targets: list[Any],
-    *,
-    priority_tickers: list[str] | None,
-    sticky_rank: dict[str, int],
-) -> list[Any]:
-    if not priority_tickers:
-        return targets
-    rank = {str(token).strip().upper(): idx for idx, token in enumerate(priority_tickers)}
-    return sorted(
-        targets,
-        key=lambda row: (
-            rank.get(str(row.ticker or "").strip().upper(), len(rank) + 20),
-            *_gap_pin_sort_key(
-                reason=str(row.reason),
-                ticker=str(row.ticker or ""),
-                priority_score=float(row.priority_score or 0.0),
-                sticky_rank=sticky_rank,
-            ),
-        ),
-    )
-
 
 def resolve_runs_path(path: Path | None = None) -> Path:
     if path is not None:
@@ -1115,7 +985,6 @@ def select_library_gap_closure_candidate(
     reports: list[Any] | None = None,
     max_candidates: int = 8,
     runs_path: Path | None = None,
-    coverage_gap_priority_tickers: list[str] | None = None,
 ) -> dict[str, Any]:
     """Pick the stickiest library buy-tier ticker with outstanding filing gaps."""
     from value_investor.data_library import DEFAULT_LIBRARY_ROOT
@@ -1159,13 +1028,6 @@ def select_library_gap_closure_candidate(
             priority_score=float(row.priority_score or 0.0),
             sticky_rank=sticky_rank,
         ),
-    )
-    if coverage_gap_priority_tickers is None and is_sector_headwind_coverage_gap_market(market):
-        coverage_gap_priority_tickers = sector_headwind_coverage_gap_priority_tickers(market)
-    targets = _apply_coverage_gap_priority_sort(
-        targets,
-        priority_tickers=coverage_gap_priority_tickers,
-        sticky_rank=sticky_rank,
     )
     effective_order = _effective_gap_ticker_priority(health_after)
     if effective_order:
@@ -1310,7 +1172,6 @@ def evaluate_library_ingest_gap_closure_followup(
     reports: list[Any] | None = None,
     tasks_path: Path = Path("docs/data/engineering_tasks.json"),
     runs_path: Path | None = None,
-    gate_store_path: Path | None = None,
 ) -> dict[str, Any]:
     """Dispatch intensive single-ticker gap closure after library stall or slowdown.
 
@@ -1380,26 +1241,11 @@ def evaluate_library_ingest_gap_closure_followup(
             "should_dispatch": False,
             "reason": f"open library ingest engineering task for {market}",
         }
-    coverage_priority: list[str] = []
-    if is_sector_headwind_coverage_gap_market(market):
-        coverage_priority = sector_headwind_coverage_gap_priority_tickers(
-            market,
-            gate_store_path=gate_store_path,
-        )
     prefer = preferred_library_gap_closure_ticker(
         prefer_ticker=prefer_ticker,
         blocker_ticker=blocker_ticker,
         health_after=health_after,
     )
-    if not prefer and coverage_priority:
-        from value_investor.data_library import DEFAULT_LIBRARY_ROOT
-        from value_investor.library_ingest_escalation import library_ingest_ticker_has_gaps
-
-        root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
-        for token in coverage_priority:
-            if library_ingest_ticker_has_gaps(token, market_id=market, library_root=root):
-                prefer = token
-                break
     candidate = select_library_gap_closure_candidate(
         market_id=market,
         library_root=library_root,
@@ -1407,7 +1253,6 @@ def evaluate_library_ingest_gap_closure_followup(
         health_after=health_after,
         reports=reports,
         runs_path=runs_path,
-        coverage_gap_priority_tickers=coverage_priority or None,
     )
     if not candidate.get("should_dispatch"):
         return candidate
@@ -1723,96 +1568,6 @@ def stuck_coverage_tickers_missing_ir(
                 }
             )
     return out
-
-
-def evaluate_sector_headwind_coverage_gap_closure_batch(
-    *,
-    library_root: Path | None = None,
-    gate_store_path: Path | None = None,
-    tasks_path: Path = Path("docs/data/engineering_tasks.json"),
-    runs_path: Path | None = None,
-    stalled: bool = True,
-) -> dict[str, Any]:
-    """Pick the next sector-headwind gap market for intensive library gap closure.
-
-    Uses existing stall/slowdown follow-up batching; does not rememo or spray ingest.
-    """
-    from value_investor.library_ingest_escalation import snapshot_library_buy_tier_filing_health
-
-    markets = sector_headwind_coverage_gap_markets_with_filing_gaps(library_root=library_root)
-    if not markets:
-        return {
-            "should_dispatch": False,
-            "reason": "no buy-tier filing gaps in sector-headwind coverage markets",
-            "finding_signature": SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
-        }
-    evaluations: list[dict[str, Any]] = []
-    for market in markets:
-        health = snapshot_library_buy_tier_filing_health(market, library_root=library_root)
-        result = evaluate_library_ingest_gap_closure_followup(
-            market_id=market,
-            health_after=health,
-            was_gap_closure_run=False,
-            stalled=stalled,
-            library_root=library_root,
-            gate_store_path=gate_store_path,
-            tasks_path=tasks_path,
-            runs_path=runs_path,
-        )
-        result.setdefault("market_id", market)
-        result["finding_signature"] = SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE
-        evaluations.append(result)
-        if result.get("should_dispatch"):
-            return {
-                **result,
-                "evaluations": evaluations,
-                "markets_batch": markets,
-            }
-    return {
-        "should_dispatch": False,
-        "reason": "sector-headwind coverage markets have gaps but follow-up blocked",
-        "evaluations": evaluations,
-        "markets_batch": markets,
-        "finding_signature": SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
-    }
-
-
-def data_self_heal_sector_headwind_gap_closure_rerun(
-    task: dict[str, Any],
-    *,
-    library_root: Path | None = None,
-    gate_store_path: Path | None = None,
-    tasks_path: Path = Path("docs/data/engineering_tasks.json"),
-    runs_path: Path | None = None,
-) -> dict[str, Any]:
-    """Rerun params after eng-20261219-07 merges (library intensive gap-closure pin)."""
-    evidence = task.get("evidence") if isinstance(task.get("evidence"), dict) else {}
-    if str(evidence.get("signature") or "") != SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE:
-        return {"should_dispatch": False, "reason": "not sector headwind coverage-gap task"}
-    batch = evaluate_sector_headwind_coverage_gap_closure_batch(
-        library_root=library_root,
-        gate_store_path=gate_store_path,
-        tasks_path=tasks_path,
-        runs_path=runs_path,
-    )
-    if not batch.get("should_dispatch"):
-        return batch
-    pin = str(batch.get("pin_ticker") or "").strip().upper()
-    market = str(batch.get("market_id") or "").strip()
-    if not pin or not market:
-        return {"should_dispatch": False, "reason": "batch follow-up missing pin or market"}
-    return {
-        "should_dispatch": True,
-        "reason": "sector headwind coverage gap data-self-heal verification pin",
-        "pin_ticker": pin,
-        "market_id": market,
-        "rerun_workflow": "euro-ingest-loop.yml",
-        "rerun_ingest_gap_closure": True,
-        "rerun_library_ingest_loop": True,
-        "gap_closure_trigger": "data_self_heal_sector_headwind_coverage",
-        "finding_signature": SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
-        "task_id": str(task.get("id") or ""),
-    }
 
 
 def compile_pending_gap_closure_engineering(
