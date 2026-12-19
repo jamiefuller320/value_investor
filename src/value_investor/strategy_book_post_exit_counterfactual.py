@@ -527,7 +527,6 @@ def findings_for_store(
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=UTC)
     root = Path(repo_root)
-    path = store_path(root)
     try:
         payload = refresh_post_exit_counterfactual(
             repo_root=root,
