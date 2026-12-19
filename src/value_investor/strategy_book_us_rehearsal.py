@@ -741,6 +741,11 @@ def _paired(window_rows: list[dict[str, Any]], column: str) -> dict[str, Any]:
         "median_difference": board["median_difference"],
         "standard_error": board["standard_error"],
         "share_primary_better": board["share_primary_better"],
+        "primary_capital_days_return": board["primary_capital_days_return"],
+        "column_capital_days_return": board["column_capital_days_return"],
+        "capital_days_difference": board["capital_days_difference"],
+        "capital_days_difference_sign": board["capital_days_difference_sign"],
+        "unlaunched_capital_share": board["unlaunched_capital_share"],
         "pairing": "same_entries",
     }
 

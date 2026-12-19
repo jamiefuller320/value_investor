@@ -72,7 +72,7 @@ episodes that have not launched (`boards.capital_view.unlaunched_capital_share`)
 | ID | Name | What it is | Evidence status |
 |---|---|---|---|
 | **Primary** | Ladder + 63-session deadline + 252 cap | Signed primary on `owner-strategy-book-v0` | Forward, US/UK replay, archive |
-| **A** | `ladder_no_deadline` | Sealed **comparison column** on the same entries: primary ladder **without** fail-to-launch; unlaunched trades follow `draft_v0_exit` review timing (63-session reviews from recovery classification, sale at the fourth review), **not** a sale at the entry price. **Keeps the 252-session time cap.** Thesis breaks unchanged. | Scored forward (column episodes) and in US/UK/archive `paired_exits`; **no** column-level capital board in those stores (see §6) |
+| **A** | `ladder_no_deadline` | Sealed **comparison column** on the same entries: primary ladder **without** fail-to-launch; unlaunched trades follow `draft_v0_exit` review timing (63-session reviews from recovery classification, sale at the fourth review), **not** a sale at the entry price. **Keeps the 252-session time cap.** Thesis breaks unchanged. | Scored forward (column episodes) and in US/UK/archive `paired_exits` with paired capital-days fields (see §5) |
 | **B** | `lab_laddertier_tier` | Exit lab round 2 **pick**: after launch, ladder; **before** launch, hold until the name **leaves the buy tier** (no 63-session deadline). **Not** sealed, **not** forward-scored, development US signals only (2000–2012). Store marks `exploratory` / `evidence: false`. | `docs/data/strategy_book_exit_lab_round2.json` only |
 
 ---
@@ -195,11 +195,31 @@ than the primary on 48 counted mature forward episodes (2.5 SE, both halves).
   `matched_excess_below_primary` (median matched excess), not on capital-days. Development window
   only; `evidence: false`.
 - **Capital path for primary** is in each store’s `capital` block (CDR, 20-slot book).
-- **Capital path for `ladder_no_deadline`:** **not published** in US rehearsal, UK replay, archive,
-  or forward stores — only paired episode differences. **One computation before promotion:** rerun
-  the registration capital-view boards (CDR, recovery/unlaunched share, 20-slot book with random-order
-  median) on the **`ladder_no_deadline` column** episodes, point-in-time on forward and on the
-  same US/UK episode sets, so the owner can compare slot-book outcomes apples-to-apples.
+- **Paired capital-days (`ladder_no_deadline` vs primary, same mature entries).** Walker boards
+  now publish `primary_capital_days_return`, `column_capital_days_return`, and
+  `capital_days_difference` (**column minus primary**) on each `paired_exits` board
+  (`strategy_book_observe._paired_board`; US/UK windows copy the same keys). Values use each
+  column’s own `capital_return` and `held_calendar_days` (open = latest close). Slot-book paths
+  for the column alone are still not in the committed aggregates.
+
+| Source | Paired *n* | Primary CDR (paired set) | A CDR (paired set) | CDR Δ (A − primary) | FC mean Δ (A − primary) | A `unlaunched_capital_share` |
+|---|---:|---:|---:|---:|---:|---:|
+| US development | 3802 | *refresh store* | *refresh store* | *refresh store* | +1.52% | *refresh store* |
+| US confirmation | 4113 | *refresh store* | *refresh store* | *refresh store* | +0.45% | *refresh store* |
+| UK development | 556 | *refresh store* | *refresh store* | *refresh store* | +0.55% | *refresh store* |
+| UK holdout | 470 | *refresh store* | *refresh store* | *refresh store* | +0.48% | *refresh store* |
+| Archive `archive_buy_tier_only` (recomputed from `strategy_book_replay_episodes.json.gz`, scoring 2026-10-30) | 30 | 14.82% | 15.16% | **+0.34%** | +0.48% | 64.5% |
+| Forward observe (2026-12-18; 0 mature) | 0 | — | — | — | — | — |
+
+*US/UK rows:* committed `strategy_book_us_rehearsal.json` and `strategy_book_uk_replay_v1.json`
+were scored before the paired capital fields existed; rerun `ftse-strategy-book-rehearsal`
+`develop`+`reveal` and `ftse-strategy-book-uk-replay` `develop`+`reveal` (licensed inputs) to
+fill the italics. **Archive** row reproduced in this pack’s worktree with `PYTHONPATH=src` and
+`build_boards` on the gzipped replay episodes.
+
+**Reading:** on the archive smoke test, **A** earns slightly more per capital-day (**+0.34 pp**
+annualised on stake-days) on the same 30 entries where the episode mean favours **A** by **+0.48 pp**
+fair-cost — consistent in sign, smaller in magnitude because longer **A** holds add stake-days.
 
 **Forward capital (primary only, immature).** CDR **−10.27%** annualised on stake-days so far;
 20-slot reference **−45.0%** annualised (27 trades taken) — dominated by open marks and short
@@ -222,8 +242,8 @@ span; not evidence for any exit choice.
 - **Time cap backstop:** 252-session cap still forces an exit; reviews and thesis breaks still apply.
   `ladder_no_deadline` adds review-path exits before that for persistent unlaunched trades.
 - **Episode vs capital trade-off:** paired tests favour **A** on mean episode return, and lab shapes
-  without the deadline also show higher CDR, but no store has the capital view for sealed **A**
-  itself (§5).
+  without the deadline also show higher CDR; committed US/UK aggregates still need a refresh for
+  sealed **A** paired capital-days (§5).
 
 **Promote lab B (`lab_laddertier_tier`) instead.**
 
@@ -306,7 +326,7 @@ the cited stores. Tick one primary-path option and sign.
 **Capital evidence:**
 
 - [ ] Accept episode paired evidence only for this decision
-- [ ] Require **`ladder_no_deadline` capital-view computation** (§5) before signing promotion
+- [ ] Require refreshed US/UK **`paired_exits.ladder_no_deadline` capital-days fields** (§5) before signing promotion
 
 **Notes:** _______________________________________________
 
@@ -361,7 +381,7 @@ Use this list when weighing promotion of **A** (`ladder_no_deadline`).
 | Figure | Primary | Candidate A | Candidate B |
 |---|---|---|---|
 | Absolute FC / ME medians (US/UK/archive forward) | Yes | **No** (paired only) | Lab dev only |
-| `capital_days_return` | Yes (not forward-mature) | **No** | Lab dev only |
+| `capital_days_return` | Yes (not forward-mature) | **Yes** in `paired_exits` (paired-set CDR; US/UK store refresh pending) | Lab dev only |
 | 20-slot book ann. / MDD / random median | Yes (not forward-mature) | **No** | Lab dev only |
 | `held_sessions` median / calendar days mean | US/UK/archive: **No**; exit-lab primary: Yes | **No** | Lab dev only |
 | `turns_per_slot_year` | **No** (except lab) | **No** | Lab dev only |
