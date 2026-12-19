@@ -1,6 +1,6 @@
 # Xylem Inc. (XYL) — Research memo
 
-_Version 1 · Updated 2026-09-23T07:35:29.969131+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-19T14:17:39.942016+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,14 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: FY2025 cash generation (Yahoo fallback; 10-K MD&A truncated) supports dividend screens, but H1 2026 filings show interim FCF near dividends plus debt-funded buybacks—partly confirming, partly tempering, the buy signal.
+Confidence: 0.68
+Call63: outperform
+Rationale: TTM FCF still underpins dividend screens, but Q3 miss, softer outlook and debt-funded buybacks mean research only partly backs the strong-buy signal.
 RiskTags: cyclical, leverage, pension, competitive, regulatory
+
+## Weekly updates
+
+### 2026-12-19T14:17:39.942016+00:00
+Q3 2026 revenue missed estimates and guidance was cut (delayed utility spend, portfolio reshaping), per news summaries since the last verdict.
+Yahoo-quartered TTM FCF is still ~$921m, but Q1–Q3 2026 buybacks (~$1.6bn) and net debt issuance left cash at ~$708m at 30 Sep 2026.
+Mid-Dec press mostly repeats ~31% YTD decline and “undervalued” angles; this batch adds no fresh company filings.

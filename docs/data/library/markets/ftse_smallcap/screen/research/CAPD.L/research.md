@@ -1,6 +1,6 @@
 # Capital Limited (CAPD.L) — Research memo
 
-_Version 6 · Updated 2026-12-09T07:05:14.780028+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T13:34:07.333087+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Thin news adds no new RNS; H1 2026 filings still back operational momentum for the strong-buy screen, but empty screen metrics and investment-book earnings quality limit full alignment.
+Confidence: 0.69
+Call63: outperform
+Rationale: H1 momentum still supports the strong-buy screen, but the 7 Dec Reko Diq security RNS adds unquantified contract risk and empty screen metrics keep conviction below full alignment.
 RiskTags: cyclical, customer_concentration, accounting, leverage, regulatory, competitive, other
 
 ## Weekly updates
@@ -38,3 +39,8 @@ Strong buy screen unchanged; model metrics remain unpopulated and investment-boo
 Indexed news since 18 November is thin: a Kalkine security-update piece and a Stockopedia market report only—no new RNS or company disclosures in the batch.  
 Filing-backed picture unchanged: H1 2026 interim body, raised FY2026 guidance and H1 covenant compliance stand.  
 Strong buy screen unchanged; quantitative model inputs remain unpopulated and investment-book earnings-quality concerns persist.
+
+### 2026-12-19T13:34:07.333087+00:00
+Indexed news since 9 December is thin: Kalkine and Traders Union items only—no new RNS in the news batch.  
+The filing pack includes a 7 December RNS on a serious security incident at Reko Diq; all Capital employees are safe and no financial impact is quantified.  
+Strong buy screen unchanged; the snapshot still shows zero populated model metrics.

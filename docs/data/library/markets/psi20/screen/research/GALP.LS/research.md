@@ -1,6 +1,6 @@
 # Galp Energia, SGPS, S.A. (GALP.LS) — Research memo
 
-_Version 5 · Updated 2026-12-11T22:55:25.664696+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T13:50:58.985512+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Cash metrics still support the buy screen; no new company filings or releases, so ended Moeve talks and Yahoo–IR FCF divergence continue to temper conviction.
+Call63: outperform
+Rationale: Screen cash metrics still support the buy; no new Galp filings or releases, so Moeve failure and Yahoo–IR FCF divergence continue to temper conviction versus PSI buy-tier peers.
 RiskTags: cyclical, accounting, governance, competitive
 
 ## Weekly updates
@@ -30,3 +31,13 @@ Most new headlines are sector peers; prior Q3 guidance, collapsed Moeve talks an
 
 ### 2026-12-11T22:55:25.664696+00:00
 No material change. The news batch since the prior refresh returned zero articles. Q3 cash guidance, collapsed Moeve talks, and Yahoo–IR FCF divergence remain the active research themes.
+
+### 2026-12-19T13:50:09.805171+00:00
+The news batch since 11 Dec has no Galp-specific headlines—only sector peer pieces (BP, Venture Global, Ecopetrol).  
+Financials were re-fetched 19 Dec; FY FCF (~€353m) versus Yahoo TTM FCF (~€1.7bn) divergence is unchanged.  
+Q3 cash guidance and collapsed Moeve talks remain the active research themes.
+
+### 2026-12-19T13:50:58.985512+00:00
+No material change.  
+The news batch since the prior refresh returned zero articles.  
+Q3 cash guidance, collapsed Moeve talks, and Yahoo–IR FCF divergence remain the active research themes.

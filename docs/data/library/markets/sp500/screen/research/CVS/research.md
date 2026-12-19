@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 54 · Updated 2026-12-18T01:35:23.215108+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-19T14:15:28.284050+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.64
-Rationale: Q3 profits and cash in filings still support accumulate; 17 Dec headlines rehash dividend, split and MA-sector risks versus undervaluation pieces—research weakens, not confirms, the strong-buy screen.
+Call63: outperform
+Rationale: Q3 filing profits and cash still underpin accumulate; 18–19 Dec split and JPM target headlines (news only) rehash upside without new SEC detail—research still weakens, not confirms, strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -268,3 +269,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–Aetna split economics rem
 Since 16 Dec, headlines add Snap-on versus CVS dividend comparisons, Simply Wall St earnings-undervaluation commentary, and CVS Health Ventures co-leading Ellipsis Health’s $70m Series B (news only, not filings).  
 UnitedHealth pharmacy-overhaul and PBM-scrutiny pieces are peer-only; a healthcare-dividend roundup cites payout uncertainty among CVS trade-offs (news only).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 16 Dec refresh.
+
+### 2026-12-19T14:15:28.284050+00:00
+Since 18 Dec, yfinance and TradingView rehash Q3 beats, raised 2026 operating-cash guidance and the planned H1 2028 retail–insurance split; a JPMorgan $118 target mention is news only, not filings.  
+19 Dec adds routine Form 4s; Ellipsis Health Series B is duplicated; LSE CVSG is the wrong issuer and UnitedHealth is peer-only.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.

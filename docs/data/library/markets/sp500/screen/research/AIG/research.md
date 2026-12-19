@@ -1,6 +1,6 @@
 # American International Group, Inc. (AIG) — Research memo
 
-_Version 4 · Updated 2026-12-11T19:09:55.410672+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-19T14:02:31.484071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: On-file P&C profitability and capital return support the strong-buy screen, but thin news, unresolved CEO succession and tax/cycle contingencies keep research at accumulate rather than full alignment.
+Call63: outperform
+Rationale: On-file P&C profitability and capital return support the strong-buy screen, but thin hard news, unresolved CEO succession and tax/cycle contingencies keep research at accumulate rather than full alignment.
 RiskTags: regulatory, cyclical, governance, key_person, accounting
 
 ## Weekly updates
@@ -28,3 +29,8 @@ Strong-buy screen unchanged.
 Afternoon news pull since 12:16 UTC returned no articles.  
 No material change to on-file filings, screen signal, or open CEO succession and tax/cycle themes.  
 Strong-buy screen unchanged.
+
+### 2026-12-19T14:02:31.484071+00:00
+Since 11 Dec, the news pull is mostly listed-option page noise; substantive items are valuation/credit-rating commentary (17 Dec) and ex-dividend/softer-growth pieces citing a withdrawn premium growth target (16 Dec).  
+No CEO succession or new SEC headlines in this batch; on-file Q3 2026 10-Q and filing themes are unchanged.  
+Strong-buy screen unchanged; open CEO transition, ~$1.4bn gross UTB and commercial pricing-cycle risks from prior filings remain.

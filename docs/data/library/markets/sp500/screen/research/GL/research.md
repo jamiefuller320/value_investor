@@ -1,6 +1,6 @@
 # Globe Life Inc. (GL) — Research memo
 
-_Version 5 · Updated 2026-12-18T02:28:06.494986+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-19T14:25:41.871686+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,6 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
+Call63: inline
 Rationale: About $1.33bn TTM free cash flow still supports the strong-buy screen, but unresolved litigation and governance overhangs keep research from fully endorsing the signal.
 RiskTags: litigation, regulatory, governance, key_person
 
@@ -33,3 +34,18 @@ Litigation and regulatory risks from prior filings look unchanged; governance no
 No new SEC filings since the 16 Dec leadership 8-K; this batch is mostly irrelevant ticker noise and third-party republication of the succession story.  
 Screen remains strong_buy on roughly $1.33bn TTM free cash flow, with no fresh earnings or analyst actions here.  
 Litigation, regulatory and governance risks from prior filings look unchanged.
+
+### 2026-12-19T14:07:51.560295+00:00
+News since 18 Dec is almost all irrelevant “GL” ticker matches; no material Globe Life-specific coverage in this batch.  
+No SEC filings after the 16 Dec leadership 8-K; the screen still shows strong_buy on about $1.33bn TTM free cash flow.  
+Litigation, regulatory, governance and key-person overhangs from prior filings look unchanged.
+
+### 2026-12-19T14:22:05.105446+00:00
+No material change: empty news batch since the prior refresh and no new SEC filings after the 16 Dec leadership 8-K.  
+Screen remains strong_buy on about $1.33bn TTM free cash flow.  
+Prior litigation, regulatory, governance and key-person overhangs are unchanged.
+
+### 2026-12-19T14:25:41.871686+00:00
+No material change.  
+Empty news batch; latest SEC filing remains the 16 Dec leadership 8-K; screen still strong_buy on about $1.33bn TTM free cash flow.  
+Litigation, regulatory, governance and key-person overhangs unchanged.

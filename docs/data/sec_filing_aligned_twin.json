@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T02:42:48.239597+00:00",
+  "generated_at": "2026-12-19T14:41:24.890579+00:00",
   "epoch_id": "sec-filing-aligned-twin-v0",
   "learning_question": "If SEC companyfacts OCF \u2212 PP&E replaced Yahoo annual cash-flow as US filing_aligned in reconcile_fcf, how often would policy FCF / basis / mismatch flags change on buy-tier memos?",
   "observe_only": true,
@@ -14,23 +14,23 @@
   },
   "summary": {
     "compared": 266,
-    "policy_changed": 89,
-    "policy_changed_buy_tier": 80,
-    "raw_diverged_buy_tier": 16,
+    "policy_changed": 88,
+    "policy_changed_buy_tier": 79,
+    "raw_diverged_buy_tier": 15,
     "gap_classes_buy_tier": {
-      "immaterial": 20,
-      "yahoo_rows_missing": 24,
+      "immaterial": 19,
+      "yahoo_rows_missing": 23,
       "currency_or_scale": 0,
-      "capex_definition": 34,
+      "capex_definition": 35,
       "ocf_definition": 2
     }
   },
   "markets": {
     "sp500": {
       "compared": 205,
-      "policy_changed": 66,
-      "policy_changed_buy_tier": 59,
-      "raw_diverged_buy_tier": 11
+      "policy_changed": 65,
+      "policy_changed_buy_tier": 58,
+      "raw_diverged_buy_tier": 10
     },
     "nasdaq100": {
       "compared": 55,
@@ -48,7 +48,7 @@
   "policy_changed": [
     {
       "ticker": "FANG",
-      "signal": "strong_buy",
+      "signal": "buy",
       "buy_tier": true,
       "fiscal_year_label": "2025",
       "currency": "USD",
@@ -603,64 +603,6 @@
         "sec_ocf": 1118211000.0,
         "yahoo_ocf": null,
         "sec_capex": 306502000.0,
-        "yahoo_capex": null,
-        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-        "sec_unit": "USD",
-        "gap_class": "yahoo_rows_missing"
-      },
-      "fill_only": {
-        "filled": true,
-        "reason": "year_absent",
-        "anchor_year": "2025",
-        "anchor_ocf_ratio": 1.0,
-        "policy_changed": true
-      },
-      "influences_live": false,
-      "market_id": "sp500"
-    },
-    {
-      "ticker": "FICO",
-      "signal": "buy",
-      "buy_tier": true,
-      "fiscal_year_label": "2026",
-      "currency": "USD",
-      "sec_fcf": 1069925000.0,
-      "yahoo_filing_aligned": 739400000.0,
-      "divergence": 0.3089,
-      "raw_diverged": true,
-      "policy_changed": true,
-      "yahoo": {
-        "filing_aligned": 739400000.0,
-        "filing_aligned_source": "yahoo_annual",
-        "canonical": 739400000.0,
-        "policy_fcf": 739400000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_fallback_filing_aligned",
-        "fiscal_year": "2025",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "sec_twin": {
-        "filing_aligned": 1069925000.0,
-        "filing_aligned_source": "sec_companyfacts",
-        "canonical": 1069925000.0,
-        "policy_fcf": 1069925000.0,
-        "policy_basis": "filing_aligned",
-        "source": "auto_fallback_filing_aligned",
-        "fiscal_year": "2026",
-        "currency": "USD",
-        "filing_screen_mismatch": false,
-        "fcf_divergence_flagged": false,
-        "divergence_flagged": false,
-        "auto_policy_resolved": true
-      },
-      "gap": {
-        "sec_ocf": 1072065000.0,
-        "yahoo_ocf": null,
-        "sec_capex": 2140000.0,
         "yahoo_capex": null,
         "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
         "sec_unit": "USD",
@@ -1362,7 +1304,7 @@
     },
     {
       "ticker": "TMUS",
-      "signal": "strong_buy",
+      "signal": "buy",
       "buy_tier": true,
       "fiscal_year_label": "2025",
       "currency": "USD",
@@ -1471,6 +1413,62 @@
       },
       "influences_live": false,
       "market_id": "sp500"
+    },
+    {
+      "ticker": "CMCSA",
+      "signal": "strong_buy",
+      "buy_tier": true,
+      "fiscal_year_label": "2025",
+      "currency": "USD",
+      "sec_fcf": 21893000000.0,
+      "yahoo_filing_aligned": 19235000000.0,
+      "divergence": 0.1214,
+      "raw_diverged": false,
+      "policy_changed": true,
+      "yahoo": {
+        "filing_aligned": 19235000000.0,
+        "filing_aligned_source": "yahoo_annual",
+        "canonical": 19235000000.0,
+        "policy_fcf": 19235000000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_majority_filing_aligned",
+        "fiscal_year": "2025",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "sec_twin": {
+        "filing_aligned": 21893000000.0,
+        "filing_aligned_source": "sec_companyfacts",
+        "canonical": 21893000000.0,
+        "policy_fcf": 21893000000.0,
+        "policy_basis": "filing_aligned",
+        "source": "auto_majority_filing_aligned",
+        "fiscal_year": "2025",
+        "currency": "USD",
+        "filing_screen_mismatch": false,
+        "fcf_divergence_flagged": false,
+        "divergence_flagged": false,
+        "auto_policy_resolved": true
+      },
+      "gap": {
+        "sec_ocf": 33643000000.0,
+        "yahoo_ocf": 33643000000.0,
+        "sec_capex": 11750000000.0,
+        "yahoo_capex": 14408000000.0,
+        "sec_capex_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "sec_unit": "USD",
+        "gap_class": "capex_definition"
+      },
+      "fill_only": {
+        "filled": false,
+        "reason": "yahoo_rows_present",
+        "policy_changed": false
+      },
+      "influences_live": false,
+      "market_id": "nasdaq100"
     }
   ],
   "fill_only": {
@@ -1498,19 +1496,19 @@
     "observe_only": true,
     "influences_live": false,
     "summary": {
-      "filled": 33,
-      "filled_buy_tier": 32,
-      "policy_changed": 28,
-      "policy_changed_buy_tier": 27,
+      "filled": 31,
+      "filled_buy_tier": 30,
+      "policy_changed": 26,
+      "policy_changed_buy_tier": 25,
       "decisions_buy_tier": {
-        "year_absent": 26,
+        "year_absent": 24,
         "rows_missing": 6,
-        "yahoo_rows_present": 215,
+        "yahoo_rows_present": 217,
         "no_unit_anchor": 0,
         "unit_anchor_mismatch": 0
       },
-      "ledger_open": 33,
-      "ledger_agreed": 0,
+      "ledger_open": 31,
+      "ledger_agreed": 2,
       "ledger_disagreed": 0,
       "agree_gap": 0.1
     },
@@ -1897,44 +1895,6 @@
       },
       {
         "market_id": "sp500",
-        "ticker": "DHI",
-        "signal": "buy",
-        "buy_tier": true,
-        "fiscal_year_label": "2026",
-        "reason": "year_absent",
-        "sec_fcf": 3346800000.0,
-        "yahoo_filing_aligned": 3283500000.0,
-        "yahoo": {
-          "filing_aligned": 3283500000.0,
-          "filing_aligned_source": "yahoo_annual",
-          "canonical": 3283500000.0,
-          "policy_fcf": 3283500000.0,
-          "policy_basis": "filing_aligned",
-          "source": "auto_fallback_filing_aligned",
-          "fiscal_year": "2025",
-          "currency": "USD",
-          "filing_screen_mismatch": false,
-          "fcf_divergence_flagged": false,
-          "divergence_flagged": false,
-          "auto_policy_resolved": true
-        },
-        "fill_twin": {
-          "filing_aligned": 3346800000.0,
-          "filing_aligned_source": "sec_companyfacts",
-          "canonical": 3346800000.0,
-          "policy_fcf": 3346800000.0,
-          "policy_basis": "filing_aligned",
-          "source": "auto_fallback_filing_aligned",
-          "fiscal_year": "2026",
-          "currency": "USD",
-          "filing_screen_mismatch": false,
-          "fcf_divergence_flagged": false,
-          "divergence_flagged": false,
-          "auto_policy_resolved": true
-        }
-      },
-      {
-        "market_id": "sp500",
         "ticker": "DOC",
         "signal": "buy",
         "buy_tier": true,
@@ -2075,44 +2035,6 @@
           "filing_aligned_source": "sec_companyfacts",
           "canonical": 868944000.0,
           "policy_fcf": 868944000.0,
-          "policy_basis": "filing_aligned",
-          "source": "auto_fallback_filing_aligned",
-          "fiscal_year": "2026",
-          "currency": "USD",
-          "filing_screen_mismatch": false,
-          "fcf_divergence_flagged": false,
-          "divergence_flagged": false,
-          "auto_policy_resolved": true
-        }
-      },
-      {
-        "market_id": "sp500",
-        "ticker": "FICO",
-        "signal": "buy",
-        "buy_tier": true,
-        "fiscal_year_label": "2026",
-        "reason": "year_absent",
-        "sec_fcf": 1069925000.0,
-        "yahoo_filing_aligned": 739400000.0,
-        "yahoo": {
-          "filing_aligned": 739400000.0,
-          "filing_aligned_source": "yahoo_annual",
-          "canonical": 739400000.0,
-          "policy_fcf": 739400000.0,
-          "policy_basis": "filing_aligned",
-          "source": "auto_fallback_filing_aligned",
-          "fiscal_year": "2025",
-          "currency": "USD",
-          "filing_screen_mismatch": false,
-          "fcf_divergence_flagged": false,
-          "divergence_flagged": false,
-          "auto_policy_resolved": true
-        },
-        "fill_twin": {
-          "filing_aligned": 1069925000.0,
-          "filing_aligned_source": "sec_companyfacts",
-          "canonical": 1069925000.0,
-          "policy_fcf": 1069925000.0,
           "policy_basis": "filing_aligned",
           "source": "auto_fallback_filing_aligned",
           "fiscal_year": "2026",
@@ -2464,6 +2386,82 @@
           "divergence_flagged": false,
           "auto_policy_resolved": true
         }
+      },
+      {
+        "market_id": "sp500",
+        "ticker": "TEL",
+        "signal": "buy",
+        "buy_tier": true,
+        "fiscal_year_label": "2026",
+        "reason": "year_absent",
+        "sec_fcf": 3403000000.0,
+        "yahoo_filing_aligned": 3203000000.0,
+        "yahoo": {
+          "filing_aligned": 3203000000.0,
+          "filing_aligned_source": "yahoo_annual",
+          "canonical": 3203000000.0,
+          "policy_fcf": 3203000000.0,
+          "policy_basis": "filing_aligned",
+          "source": "auto_fallback_filing_aligned",
+          "fiscal_year": "2025",
+          "currency": "USD",
+          "filing_screen_mismatch": false,
+          "fcf_divergence_flagged": false,
+          "divergence_flagged": false,
+          "auto_policy_resolved": true
+        },
+        "fill_twin": {
+          "filing_aligned": 3403000000.0,
+          "filing_aligned_source": "sec_companyfacts",
+          "canonical": 3403000000.0,
+          "policy_fcf": 3403000000.0,
+          "policy_basis": "filing_aligned",
+          "source": "auto_fallback_filing_aligned",
+          "fiscal_year": "2026",
+          "currency": "USD",
+          "filing_screen_mismatch": false,
+          "fcf_divergence_flagged": false,
+          "divergence_flagged": false,
+          "auto_policy_resolved": true
+        }
+      },
+      {
+        "market_id": "sp500",
+        "ticker": "TSN",
+        "signal": "buy",
+        "buy_tier": true,
+        "fiscal_year_label": "2026",
+        "reason": "year_absent",
+        "sec_fcf": 1663000000.0,
+        "yahoo_filing_aligned": 1177000000.0,
+        "yahoo": {
+          "filing_aligned": 1177000000.0,
+          "filing_aligned_source": "yahoo_annual",
+          "canonical": 1177000000.0,
+          "policy_fcf": 1177000000.0,
+          "policy_basis": "filing_aligned",
+          "source": "auto_fallback_filing_aligned",
+          "fiscal_year": "2025",
+          "currency": "USD",
+          "filing_screen_mismatch": false,
+          "fcf_divergence_flagged": false,
+          "divergence_flagged": false,
+          "auto_policy_resolved": true
+        },
+        "fill_twin": {
+          "filing_aligned": 1663000000.0,
+          "filing_aligned_source": "sec_companyfacts",
+          "canonical": 1663000000.0,
+          "policy_fcf": 1663000000.0,
+          "policy_basis": "filing_aligned",
+          "source": "auto_fallback_filing_aligned",
+          "fiscal_year": "2026",
+          "currency": "USD",
+          "filing_screen_mismatch": false,
+          "fcf_divergence_flagged": false,
+          "divergence_flagged": false,
+          "auto_policy_resolved": true
+        }
       }
     ],
     "ledger": {
@@ -2475,7 +2473,7 @@
         "sec_fcf": 136056000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "nasdaq100:ADI:2026": {
@@ -2486,7 +2484,7 @@
         "sec_fcf": 5452635000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "nasdaq100:AMAT:2026": {
@@ -2497,7 +2495,7 @@
         "sec_fcf": 6196000000.0,
         "first_filled_at": "2026-12-12T13:23:45.957121+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "nasdaq100:CPRT:2026": {
@@ -2508,7 +2506,7 @@
         "sec_fcf": 1267129000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": false
       },
       "nasdaq100:SBUX:2026": {
@@ -2519,7 +2517,7 @@
         "sec_fcf": 3724800000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:ACN:2026": {
@@ -2530,7 +2528,7 @@
         "sec_fcf": 11620598000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:BDX:2026": {
@@ -2541,7 +2539,7 @@
         "sec_fcf": 2933000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:BXP:2025": {
@@ -2552,7 +2550,7 @@
         "sec_fcf": 344720000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:COO:2026": {
@@ -2563,7 +2561,7 @@
         "sec_fcf": 443600000.0,
         "first_filled_at": "2026-12-12T13:23:45.957121+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:COR:2026": {
@@ -2574,7 +2572,7 @@
         "sec_fcf": 3880666000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:CPRT:2026": {
@@ -2585,7 +2583,7 @@
         "sec_fcf": 1267129000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:DHI:2026": {
@@ -2595,9 +2593,12 @@
         "reason": "year_absent",
         "sec_fcf": 3346800000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
-        "status": "open",
+        "status": "agreed",
         "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
-        "buy_tier": true
+        "buy_tier": true,
+        "resolved_at": "2026-12-19T14:41:24.890579+00:00",
+        "yahoo_fcf_on_resolve": 3346800000.0,
+        "resolve_gap": 0.0
       },
       "sp500:DOC:2025": {
         "market_id": "sp500",
@@ -2607,7 +2608,7 @@
         "sec_fcf": 357010000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:DRI:2026": {
@@ -2618,7 +2619,7 @@
         "sec_fcf": 1119100000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:EMR:2026": {
@@ -2629,7 +2630,7 @@
         "sec_fcf": 3535000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:FFIV:2026": {
@@ -2640,7 +2641,7 @@
         "sec_fcf": 868944000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:FICO:2026": {
@@ -2650,9 +2651,12 @@
         "reason": "year_absent",
         "sec_fcf": 1069925000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
-        "status": "open",
+        "status": "agreed",
         "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
-        "buy_tier": true
+        "buy_tier": true,
+        "resolved_at": "2026-12-19T14:41:24.890579+00:00",
+        "yahoo_fcf_on_resolve": 1034375000.0,
+        "resolve_gap": 0.0332
       },
       "sp500:FTV:2025": {
         "market_id": "sp500",
@@ -2662,7 +2666,7 @@
         "sec_fcf": 978100000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:HPQ:2026": {
@@ -2673,7 +2677,7 @@
         "sec_fcf": 3185000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:HRL:2026": {
@@ -2684,7 +2688,7 @@
         "sec_fcf": 811709000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:JBL:2026": {
@@ -2695,7 +2699,7 @@
         "sec_fcf": 1374000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:KIM:2025": {
@@ -2706,7 +2710,7 @@
         "sec_fcf": 1101615000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:LDOS:2026": {
@@ -2717,7 +2721,7 @@
         "sec_fcf": 1625000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:LHX:2026": {
@@ -2728,7 +2732,7 @@
         "sec_fcf": 2682000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:O:2025": {
@@ -2739,7 +2743,7 @@
         "sec_fcf": 3862954000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:PTC:2026": {
@@ -2750,7 +2754,7 @@
         "sec_fcf": 872661000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:REG:2025": {
@@ -2761,7 +2765,7 @@
         "sec_fcf": 392580000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:SNA:2026": {
@@ -2772,7 +2776,7 @@
         "sec_fcf": 1005700000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:SWK:2026": {
@@ -2783,7 +2787,7 @@
         "sec_fcf": 687900000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:SWKS:2026": {
@@ -2794,7 +2798,7 @@
         "sec_fcf": 229300000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:TEL:2026": {
@@ -2805,7 +2809,7 @@
         "sec_fcf": 3403000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:TSN:2026": {
@@ -2816,7 +2820,7 @@
         "sec_fcf": 1663000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       },
       "sp500:TXT:2026": {
@@ -2827,7 +2831,7 @@
         "sec_fcf": 929000000.0,
         "first_filled_at": "2026-12-12T04:26:18.870778+00:00",
         "status": "open",
-        "last_seen_at": "2026-12-19T02:42:48.239597+00:00",
+        "last_seen_at": "2026-12-19T14:41:24.890579+00:00",
         "buy_tier": true
       }
     }

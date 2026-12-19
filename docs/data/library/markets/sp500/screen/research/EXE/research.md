@@ -1,6 +1,6 @@
 # Expand Energy Corporation (EXE) — Research memo
 
-_Version 8 · Updated 2026-12-18T02:27:18.677264+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-19T14:21:43.162434+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new filings since 16 Dec director 8-K; thin 17 Dec news is options and syndicated forecasts only, so on-file Q3 margin/FCF, leverage and cyclical themes still leave research below strong buy.
+Call63: inline
+Rationale: 19 Dec syndicated bargain/LNG-board pieces add no new filings; on-file Q3 margin/FCF, interim leadership and leverage still leave research below the strong-buy screen.
 RiskTags: cyclical, governance, regulatory, leverage
 
 ## Weekly updates
@@ -47,4 +48,9 @@ On-file Q3 margin/FCF, derivatives and leverage themes are unchanged.
 ### 2026-12-18T02:27:18.677264+00:00
 No new SEC filings since the 16 Dec independent-director 8-K; the indexed set is unchanged.  
 17–18 Dec news is mostly EXE options pages, syndicated forecast pages and a sector hedge-fund list headline; no new earnings or guidance in the batch.  
+On-file Q3 margin/FCF, derivatives and leverage themes are unchanged.
+
+### 2026-12-19T14:21:43.162434+00:00
+No new SEC filings since the 16 Dec independent-director 8-K; the indexed set is unchanged.  
+19 Dec news is a syndicated bargain/LNG-board piece, thin EXE–BP analyst syndication and options pages; no new earnings or guidance.  
 On-file Q3 margin/FCF, derivatives and leverage themes are unchanged.

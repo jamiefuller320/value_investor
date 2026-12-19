@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 6 · Updated 2026-11-29T10:31:59.247659+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T13:27:03.762536+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Benelux exit advances Q3 simplification, but cyclical Merchanting weakness and the filing vs screen FCF gap are unchanged—research stays neutral on the persistent hold screen with an accumulate timing overlay.
+Confidence: 0.67
+Call63: outperform
+Rationale: The buy screen aligns with filing cheapness and cash, but no trading RNS since Q3 and cyclical Merchanting risks are unchanged—research neutrally confirms the quantitative case.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -38,3 +39,8 @@ No change to cyclical Merchanting, leverage, pension or governance risks in supp
 10 Nov 2026 RNS: agreed Toolstation Benelux divestment (€1 consideration, ~£35m final injection; discontinued ops; ~£10m FY26 loss excluded from adjusted operating profit).  
 18 Nov 2026 RNS: AGM shareholder consultation on share-capital resolutions; dissent linked to institutional voting policy, not company-specific concerns.  
 No trading RNS since 15 Oct Q3; screen still **hold** (~19 weeks, stable); filing vs TTM FCF mismatch unchanged; news batch is third-party commentary only.
+
+### 2026-12-19T13:27:03.762536+00:00
+Quantitative screen is now **buy** (~2 weeks stable, cheapness/risk); neutral timing unchanged.  
+4 Dec 2026 RNS: Helen Willis NED from Jan 2027; Jez Maiden confirmed permanent Remuneration Committee chair.  
+No trading RNS since 15 Oct Q3; news is Jupiter TR-1 cuts and third-party valuation pieces only; filing vs TTM FCF mismatch unchanged.
