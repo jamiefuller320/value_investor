@@ -488,7 +488,8 @@ def findings_from_state(
                 TITLE_CLOSES_STALE,
                 f"{row.get('market')}: {row.get('behind')} of {row.get('buy_tier')} "
                 f"buy-tier names are more than one session behind. First tickers: {names}. "
-                "No rememo or ingest.",
+                "Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
+                auto_fixable=True,
             )
         )
     for row in _short_closes(closes):
@@ -572,13 +573,19 @@ def _catalogue(library: Path, now: datetime) -> dict[str, Any]:
     )
 
 
-def _finding(severity: str, title: str, summary: str) -> dict[str, Any]:
+def _finding(
+    severity: str,
+    title: str,
+    summary: str,
+    *,
+    auto_fixable: bool = False,
+) -> dict[str, Any]:
     return {
         "severity": severity,
         "category": "research",
         "title": title,
         "summary": summary,
-        "auto_fixable": False,
+        "auto_fixable": auto_fixable,
     }
 
 

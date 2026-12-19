@@ -90,7 +90,8 @@ tier does not belong on a 7–10 minute job that then sends mail.
 15:30 UTC in summer). 21:30 UTC is after New York 16:00 in both EST (21:00 UTC)
 and EDT (20:00 UTC). Hong Kong 16:00 is 08:00 UTC, so that session is already
 closed at both slots. The per-run cap is 500 names, with a one-second pause between market
-batches. Those caps are ops limits, not registration thresholds.
+batches. Those caps are ops limits, not registration thresholds. The cap serves
+every market's buy-tier and open-episode due names before any sector-pool refill.
 
 ## Close refresh
 
@@ -422,7 +423,10 @@ write that queue or those notes, and a review never changes the book.
 
 ## Findings
 
-All `auto_fixable` false. Stable titles:
+Stable titles. **Strategy book closes stale** is `auto_fixable` true: ops-monitor
+dispatches `strategy-book-forward.yml` with `prices_only`, which refreshes charts
+and does not walk the book, rememo, or ingest. The other titles stay
+`auto_fixable` false.
 
 | Title | Severity | When |
 |---|---|---|
@@ -432,7 +436,7 @@ All `auto_fixable` false. Stable titles:
 | Strategy book thickness gate ready for review | info | Live observe store exists, the gate is ready, and no disposition is stored. |
 | Strategy book memo routine falling behind | warn | Walk share: `memo_not_ready / (filled + memo_not_ready + memo_blocked) > 0.2`. |
 | Strategy book closes short of session | info | After an applied refresh, some buy-tier charts still end before that market's `closes_through`. Names the market, count and first tickers. The next slot retries. |
-| Strategy book closes stale | warn | After the refresh, more than a tenth of a market's buy tier is more than one session behind. |
+| Strategy book closes stale | warn | After the refresh, more than a tenth of a market's buy tier is more than one session behind. Ops-monitor dispatches a prices-only close refresh. |
 | Strategy book late signals | warn | `late_signal / signals > 0.1`. No warn when there are no signals. |
 | Strategy book Trading 212 catalogue stale | warn | Catalogue missing or older than 35 days. Not the 14-day "Trading 212 catalogue stale" finding. |
 | Strategy book forward go-live pending | info | `forward_live` is false. |

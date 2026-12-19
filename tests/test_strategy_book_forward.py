@@ -574,7 +574,9 @@ def test_observe_findings_are_not_auto_fixable(tmp_path: Path) -> None:
     assert TITLE_CLOSES_STALE in titles
     assert TITLE_T212 in titles
     assert TITLE_THICKNESS not in titles
-    assert all(row.auto_fixable is False for row in findings)
+    stale = [row for row in findings if row.title == TITLE_CLOSES_STALE]
+    assert stale and all(row.auto_fixable is True for row in stale)
+    assert all(row.auto_fixable is False for row in findings if row.title != TITLE_CLOSES_STALE)
     assert all("fair_cost" not in row.summary for row in findings)
 
     _write(
@@ -591,7 +593,9 @@ def test_observe_findings_are_not_auto_fixable(tmp_path: Path) -> None:
     live_titles = {row.title for row in live}
     assert TITLE_PENDING not in live_titles
     assert TITLE_THICKNESS in live_titles
-    assert all(row.auto_fixable is False for row in live)
+    assert all(
+        row.auto_fixable is (row.title == TITLE_CLOSES_STALE) for row in live
+    )
 
     _write(
         data / "strategy_book_forward_status.json",
