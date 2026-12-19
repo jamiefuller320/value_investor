@@ -128,9 +128,15 @@ pack Python modules.
 - Per signature: 2 playbook actions a day, and a human after 2 failed fix
   attempts. Those bounds do not limit how many signatures can be opened.
 - Global daily caps in `docs/data/self_heal_config.json`: 12 dispatches and
-  6 merges, across every signature. The activity log summary records both
-  caps and today's counts (`summary.caps`). A dispatch past 12 is logged as
-  `cap_reached` and is not sent. A merge past 6 is refused by auto-merge.
+  6 merges, across every signature. Finding families may open at most 3 tasks
+  in one sweep, and at most 8 family tasks a day, so 4 of the 12 stay reserved
+  for workflow-failure signatures. The activity log summary records both
+  caps and today's counts (`summary.caps`). A dispatch past those bounds is
+  logged as `cap_reached` and is not sent. A merge past 6 is refused by
+  auto-merge.
+- A persisted family task is handed to `engineering-queue.yml`, which
+  dispatches at most 2 clash-aware agents. Self-heal does not start one
+  engineering agent per family task.
 - The loop does not dispatch a fix of itself. A failure of
   `data-self-heal.yml` escalates immediately. Its paths are outside the
   auto-merge allowlist.
@@ -151,8 +157,9 @@ The Strategy dashboard Inputs tab shows those families, not one row per market.
 
 | Class | What happens |
 |-------|----------------|
-| **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
+| **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. A P1 gate-field gap on a named ticker uses one gap-closure pin through the existing ingest batching. A P1 gap with no scheduled closer and no ticker to pin opens a root-cause task. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
 | **Strategy process improvement** | Allowlist only: a finding that proposes changing a strategy rule, threshold, exit, or book design. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
+| **Ops hub** | A non-data workflow failure, such as Email report, or a human parked-task review. Recorded on the Daily-hub bundle. Not a data task. |
 | **Info** | Listed on the Inputs tab and otherwise ignored. An unknown warn that is not a data-category defect and not on the strategy allowlist stays here, not on the owner-proposal path. |
 
 A data-category warn (`ingest`, `artifacts`, `research`, `workflows`,
@@ -161,10 +168,22 @@ runs all predate the latest fix on that area waits for fresh evidence and does
 not dispatch a code task.
 
 Serve order follows P1: strategy-book and memo-ranking families, then gate
-coverage, then the rest. One chart refill per run. Engineering dispatches in
-one sweep may continue until the global daily dispatch cap. Gap closure uses the existing
-batching. The loop does not rememo or spray ingest, and it does not edit a
-gate module.
+coverage, then the rest. One chart refill and one gap-closure pin per run. A
+sweep opens at most 3 family tasks, and family tasks stop at the daily family
+budget so workflow failures keep the reserved remainder of the 12. Gap
+closure uses the existing batching. The loop does not rememo or spray ingest,
+and it does not edit a gate module. "No rememo/ingest" on a finding means do
+not spray; it does not mean leave a P1 input gap unhealed.
+
+A family whose fix is already owned by a scheduled job is recorded as
+`scheduled_owner` with the owner job and a due-by date
+(`scheduled_owner_sessions`, default 2). Shadows and observe freshness belong
+to the weekday strategy-book forward. Annual EPS belongs to the daily XBRL
+pass. Chart highs and lows belong to the chart rebuild / close refresh. No
+code task opens while that owner still has time. If the family is still open
+after the due-by date, the loop opens a root-cause task naming the owner
+job's failure. A cancelled family stores its cancel reason and evidence; it
+is not redispatched unless that evidence changes.
 
 "Strategy book closes stale" and "Strategy book closes short of session" share
 one root cause: the close-refresh budget spent earlier markets before later

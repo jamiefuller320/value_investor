@@ -1054,10 +1054,13 @@ engineering queue and later workflow runs before it classifies a new failure.
 
 Each ops-monitor run groups findings into families and routes them
 ([finding families](data-self-heal.md#finding-families)). Data-input defects
-enter the self-heal loop. Strategy book closes stale and closes short of
-session both use the one prices-only close refresh; the family loop does not
-dispatch a second price job. Strategy process changes become Daily-hub
-proposals and are never applied by Data. The Inputs tab shows families.
+enter the self-heal loop. A scheduled owner is recorded with a due-by date
+instead of a code task. P1 input gaps on names Investment uses get a
+gap-closure pin or a root-cause task. Strategy book closes stale and closes
+short of session both use the one prices-only close refresh; the family loop
+does not dispatch a second price job. Strategy process changes become
+Daily-hub proposals and are never applied by Data. Non-data workflow
+failures stay on the ops hub. The Inputs tab shows families.
 
 The warn is the escalation the loop promised. It does not dispatch another
 fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest
