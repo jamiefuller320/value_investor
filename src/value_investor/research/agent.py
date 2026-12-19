@@ -222,6 +222,10 @@ def gap_fill_ch_refetch_discipline(*, require_margin_secured_series: bool) -> st
     return "\n".join(lines)
 
 
+_CALL63_BLOCK = """Call63: strong_outperform | outperform | inline | underperform | strong_underperform
+Your expected total return for this share over the next 63 trading sessions from today, relative to an equal-weight basket of the buy-tier names in its own market. Use inline when you have no view. Make a fresh call each time; do not copy the prior call unless your view is unchanged."""
+
+
 def _structured_verdict_block(signal_label: str) -> str:
     return f"""RESEARCH VERDICT
 Structured conviction overlay for the quantitative screen (does not replace the screen signal).
@@ -229,6 +233,7 @@ Use EXACTLY these lines:
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00 (decimal, e.g. 0.75)
+{_CALL63_BLOCK}
 Rationale: One sentence (≤{RATIONALE_MAX_CHARS} chars) on whether research confirms, is neutral on, or weakens the {signal_label} case.
 RiskTags: regulatory | cyclical | governance | pension | competitive | liquidity | leverage | customer_concentration | key_person | litigation | accounting | other
 (Pick zero or more allowed tags as a comma-separated RiskTags line.)"""
@@ -436,6 +441,7 @@ Use EXACTLY these lines:
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00 (decimal, e.g. 0.75)
+{_CALL63_BLOCK}
 Rationale: One sentence on whether deep research confirms, is neutral on, or weakens the {signal_label} case.
 
 Rules:
@@ -515,6 +521,7 @@ Use EXACTLY these lines:
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00 (decimal, e.g. 0.75)
+{_CALL63_BLOCK}
 Rationale: One sentence on whether this week's news confirms, is neutral on, or weakens the {signal_label} case.
 """
 
@@ -679,6 +686,7 @@ def run_initial_research_agent(
         research_verdict=verdict_fields["research_verdict"],  # type: ignore[arg-type]
         research_risk_level=verdict_fields["research_risk_level"],  # type: ignore[arg-type]
         research_confidence=verdict_fields["research_confidence"],  # type: ignore[arg-type]
+        research_call_63=verdict_fields.get("research_call_63"),  # type: ignore[arg-type]
         research_rationale=clip_rationale(verdict_fields.get("research_rationale")),
         risk_tags=risk_tags,
         agent_id=agent_id,
@@ -751,6 +759,7 @@ Use EXACTLY these lines:
 Verdict: accumulate | neutral | caution | pass
 Risk: low | medium | high
 Confidence: 0.00–1.00 (decimal, e.g. 0.75)
+{_CALL63_BLOCK}
 Rationale: One sentence on whether gap-fill strengthens, is neutral on, or weakens the {signal_label} case.
 
 RESEARCH MODEL SUGGESTIONS
@@ -908,6 +917,7 @@ def run_gap_fill_research_agent(
         if verdict_fields.get("research_confidence") is not None
         else existing.research_confidence
     )
+    new_call_63 = verdict_fields.get("research_call_63")
     new_rationale = verdict_fields.get("research_rationale") or existing.research_rationale
     if structured:
         financial_review = existing.financial_review
@@ -952,6 +962,7 @@ def run_gap_fill_research_agent(
         research_verdict=new_verdict,
         research_risk_level=new_risk,
         research_confidence=new_confidence,
+        research_call_63=new_call_63,  # type: ignore[arg-type]
         research_rationale=new_rationale,
         risk_tags=risk_tags,
         question_outcomes=question_outcomes,
@@ -1033,6 +1044,7 @@ def run_weekly_research_update_agent(
         if verdict_fields.get("research_confidence") is not None
         else existing.research_confidence
     )
+    new_call_63 = verdict_fields.get("research_call_63")
     new_rationale = clip_rationale(
         verdict_fields.get("research_rationale") or existing.research_rationale
     )
@@ -1064,6 +1076,7 @@ def run_weekly_research_update_agent(
         research_verdict=new_verdict,
         research_risk_level=new_risk,
         research_confidence=new_confidence,
+        research_call_63=new_call_63,  # type: ignore[arg-type]
         research_rationale=new_rationale,
         risk_tags=risk_tags,
         question_outcomes=question_outcomes,

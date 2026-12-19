@@ -56,6 +56,7 @@ class ResearchDocument:
     research_verdict: str | None = None
     research_risk_level: str | None = None
     research_confidence: float | None = None
+    research_call_63: str | None = None
     research_rationale: str | None = None
     risk_tags: list[str] = field(default_factory=list)
     question_outcomes: list[dict[str, Any]] = field(default_factory=list)
@@ -103,6 +104,7 @@ class ResearchDocument:
             "research_verdict": self.research_verdict,
             "research_risk_level": self.research_risk_level,
             "research_confidence": self.research_confidence,
+            "research_call_63": self.research_call_63,
             "research_rationale": self.research_rationale,
             "risk_tags": list(self.risk_tags),
             "question_outcomes": list(self.question_outcomes),
@@ -136,6 +138,7 @@ class ResearchDocument:
                 if data.get("research_confidence") is not None
                 else None
             ),
+            research_call_63=data.get("research_call_63"),
             research_rationale=data.get("research_rationale"),
             risk_tags=[str(tag) for tag in (data.get("risk_tags") or []) if str(tag).strip()],
             question_outcomes=[
@@ -269,6 +272,8 @@ def _render_verdict_lines(doc: ResearchDocument) -> list[str]:
     ]
     if doc.research_confidence is not None:
         lines.append(f"Confidence: {doc.research_confidence:.2f}")
+    if doc.research_call_63:
+        lines.append(f"Call63: {doc.research_call_63}")
     if doc.research_rationale:
         lines.append(f"Rationale: {doc.research_rationale}")
     return lines
