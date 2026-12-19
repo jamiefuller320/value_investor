@@ -154,6 +154,11 @@ the registered exit.
 The version review reads this file with the review queue. There is no
 separate daily human review.
 
+The post-exit counterfactual is a separate observe store
+(`docs/data/strategy_book_post_exit_counterfactual.json`). It does not
+rewrite these notes. See
+[strategy-book-post-exit-counterfactual.md](strategy-book-post-exit-counterfactual.md).
+
 ## What this is not
 
 No new model spend. No mid-run tune. No change to a knob, a fill, or the

@@ -235,7 +235,9 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_fx_rates.json" in forward
     assert "docs/data/strategy_book_proof_board.json" in forward
     assert "docs/data/strategy_book_fair_value.json" in forward
+    assert "docs/data/strategy_book_post_exit_counterfactual.json" in forward
     assert "ftse-strategy-book-fair-value" in forward
+    assert "ftse-strategy-book-post-exit-counterfactual" in forward
     assert "ftse-strategy-book-fx-rates" in forward
     assert "ftse-strategy-book-proof" in forward
     proof_at = forward.index("ftse-strategy-book-proof")
@@ -247,6 +249,7 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_fx_rates.json" in exclude
     assert "docs/data/strategy_book_proof_board.json" in exclude
     assert "docs/data/strategy_book_fair_value.json" in exclude
+    assert "docs/data/strategy_book_post_exit_counterfactual.json" in exclude
     assert "docs/data/strategy_book_us_rehearsal.json" in exclude
     assert "docs/data/strategy_book_uk_replay.json" in exclude
     assert "docs/data/strategy_book_uk_replay_share_coverage.json" in exclude

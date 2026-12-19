@@ -3597,6 +3597,50 @@ def check_strategy_book_proof(
     ]
 
 
+def check_strategy_book_post_exit_counterfactual(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Refresh the post-exit counterfactual. Does not walk or change the book.
+
+    Writes ``docs/data/strategy_book_post_exit_counterfactual.json`` from the
+    observe store and committed charts. Observe-only (``auto_fixable=False``).
+    ``influences_live`` stays false. A frozen row is not rewritten. No
+    position is reopened. See docs/ops/strategy-book-post-exit-counterfactual.md.
+    """
+    from value_investor.strategy_book_post_exit_counterfactual import (
+        TITLE_FAILED,
+        findings_for_store,
+    )
+
+    root = Path(repo_root) if repo_root is not None else Path()
+    moment = now or datetime.now(UTC)
+    try:
+        rows = findings_for_store(root, now=moment, persist=persist)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_FAILED,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_FAILED),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in rows
+    ]
+
+
 def check_strategy_book_fair_value(
     *,
     repo_root: Path | None = None,
@@ -6425,6 +6469,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_observe))
     findings.extend(_guarded_check(check_complete_names))
     findings.extend(_guarded_check(check_strategy_book_reviews))
+    findings.extend(_guarded_check(check_strategy_book_post_exit_counterfactual))
     findings.extend(_guarded_check(check_strategy_book_demo_mirror))
     findings.extend(_guarded_check(check_strategy_book_fx_rates))
     findings.extend(_guarded_check(check_strategy_book_proof))
