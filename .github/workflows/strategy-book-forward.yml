@@ -173,6 +173,21 @@ jobs:
             ftse-strategy-book-reviews --data-dir docs/data
           fi
 
+      # Observe-only post-exit path for early primary closes. Does not change
+      # the sealed exit, post-sale notes, or reopen a position.
+      # See docs/ops/strategy-book-post-exit-counterfactual.md.
+      - name: Refresh strategy book post-exit counterfactual
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-post-exit-counterfactual --repo-root . --no-write
+          else
+            ftse-strategy-book-post-exit-counterfactual --repo-root .
+          fi
+
       # Report-only. A shadow failure must not stop the forward commit.
       # See docs/ops/strategy-book-memo-free-shadow.md.
       - name: Memo-free forward shadow
@@ -348,6 +363,7 @@ jobs:
           export GHA_COMMIT_OWNED="docs/data/strategy_book_observe.json
           docs/data/strategy_book_review_queue.json
           docs/data/strategy_book_post_sale_notes.json
+          docs/data/strategy_book_post_exit_counterfactual.json
           docs/data/strategy_book_replay.json
           docs/data/strategy_book_replay_episodes.json.gz
           docs/data/strategy_book_gate_log.jsonl

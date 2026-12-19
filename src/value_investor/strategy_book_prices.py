@@ -34,7 +34,9 @@ from value_investor.sector_gate_chart_members import (
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_rules import (
     CLOSES_STATE_NAME,
+    COLUMN_PRIMARY,
     MARKET_CLOSE_LOCAL,
+    MATURITY_SESSIONS,
     STALE_CLOSE_MAX_SHARE,
     UnknownMarketClose,
     session_close,
@@ -124,7 +126,7 @@ def _buy_rows(history: Path, session: date) -> dict[str, dict[str, Any]]:
 
 
 def _extra_tickers(observe_path: Path) -> dict[str, set[str]]:
-    """Open-episode names and their basket members, by market."""
+    """Open-episode names, early-close primary names, and basket members, by market."""
     extra: dict[str, set[str]] = {}
     if not observe_path.is_file():
         return extra
@@ -143,6 +145,20 @@ def _extra_tickers(observe_path: Path) -> dict[str, set[str]]:
         bucket = extra.setdefault(market, set())
         if episode.get("status") == "open" and episode.get("ticker"):
             bucket.add(str(episode["ticker"]).upper())
+        # Closed primary names stay on the refresh list until the chart has
+        # 63 sessions after the fill, so the post-exit counterfactual can
+        # advance. This does not reopen the position.
+        if (
+            str(episode.get("column") or "") == COLUMN_PRIMARY
+            and episode.get("status") != "open"
+            and episode.get("ticker")
+        ):
+            held = episode.get("held_sessions")
+            mature_close = (
+                isinstance(held, int) and not isinstance(held, bool) and held >= MATURITY_SESSIONS
+            )
+            if not mature_close:
+                bucket.add(str(episode["ticker"]).upper())
         basket = episode.get("basket") if isinstance(episode.get("basket"), dict) else {}
         for member in basket.get("members") or []:
             if isinstance(member, dict) and member.get("ticker"):
