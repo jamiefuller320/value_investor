@@ -1,8 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T10:23:32.821440+00:00",
-  "occasion_count": 500,
+  "updated_at": "2026-12-20T10:35:04.179224+00:00",
+  "occasion_count": 497,
   "occasions": [
+    {
+      "id": "prf-20260916-001",
+      "recorded_at": "2026-09-16T12:02:32.843630+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "ruff_format",
+      "pr_number": 673,
+      "branch": "cursor/pr-fix-occasion-log-5bee",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test"
+      ],
+      "notes": "CI ruff format on changed Python",
+      "details": {}
+    },
     {
       "id": "prf-20260919-001",
       "recorded_at": "2026-09-19T13:21:43.326468+00:00",
@@ -8967,44 +8986,52 @@
     },
     {
       "id": "prf-20261220-003",
-      "recorded_at": "2026-12-20T10:00:51.264359+00:00",
+      "recorded_at": "2026-12-20T10:00:38.668109+00:00",
       "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "engineering_tasks.json conflict after main queue updates",
-      "pr_number": 1628,
+      "kind": "ci_check",
+      "failure_reason": "Base main broken by #1625 freeze lookup (fix commit missed merge); merged main and cherry-picked #1631 fix",
+      "pr_number": 1622,
       "branch": null,
       "title": null,
       "url": null,
       "task_id": null,
       "head_sha": null,
       "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "main moved past 18b945a; cancelled family tasks vs later task status",
+      "failed_check_names": [
+        "CI / test (0)",
+        "CI / test (2)",
+        "CI / test (3)"
+      ],
+      "notes": null,
       "details": {}
     },
     {
       "id": "prf-20261220-004",
-      "recorded_at": "2026-12-20T10:00:51.333969+00:00",
+      "recorded_at": "2026-12-20T10:00:38.721833+00:00",
       "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "PR mergeable=CONFLICTING against main after overnight self-heal and engineering queue updates",
-      "pr_number": 1628,
+      "kind": "ci_check",
+      "failure_reason": "Base main broken by #1625 freeze lookup (fix commit missed merge); merged main and cherry-picked #1631 fix",
+      "pr_number": 1624,
       "branch": null,
       "title": null,
       "url": null,
       "task_id": null,
       "head_sha": null,
       "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "engineering_tasks.json and self_heal_log.json changed on both sides",
+      "failed_check_names": [
+        "CI / test (0)",
+        "CI / test (2)",
+        "CI / test (3)"
+      ],
+      "notes": null,
       "details": {}
     },
     {
       "id": "prf-20261220-005",
-      "recorded_at": "2026-12-20T10:00:51.398198+00:00",
+      "recorded_at": "2026-12-20T10:35:04.179224+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
-      "failure_reason": "PR mergeable=CONFLICTING against main after #1624 and overnight queue updates",
+      "failure_reason": "pr_fix_occasions.json conflicted after #1631 merged",
       "pr_number": 1628,
       "branch": null,
       "title": null,
@@ -9013,75 +9040,7 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": "freeze-test fix later landed on main via #1622/#1624",
-      "details": {}
-    },
-    {
-      "id": "prf-20261220-006",
-      "recorded_at": "2026-12-20T10:00:51.462161+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "engineering_tasks.json conflicted after queue recovery commits on main",
-      "pr_number": 1628,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Kept cancelled family tasks; took main queue_clearing timestamp and queue_block_notify.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261220-007",
-      "recorded_at": "2026-12-20T10:00:51.527252+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "pr_fix_occasions.json conflicted after #1629 merged",
-      "pr_number": 1628,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Kept main occasion ids including prf-20261220-001 for #1629; re-recorded this branch's conflict notes.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261220-008",
-      "recorded_at": "2026-12-20T10:00:51.592057+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "pr_fix_occasions.json conflicted after #1630 merged",
-      "pr_number": 1628,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Kept main occasion ids including prf-20261220-002 for #1630; re-recorded this branch's conflict notes. Cancelled family tasks stayed cancelled. eng-20261219-07 is merged.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261220-009",
-      "recorded_at": "2026-12-20T10:23:32.821440+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "engineering_tasks.json conflicted after main redispatched the source-host family",
-      "pr_number": 1628,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Kept cancelled no-op family tasks. Took main merged status for eng-20261219-14. Left eng-20261220-04 pr_open because main opened #1634.",
+      "notes": "Kept main occasion ids including prf-20261220-003 and prf-20261220-004. Did not re-record older branch notes, because the store keeps only the latest 500 occasions.",
       "details": {}
     }
   ],
@@ -9197,6 +9156,17 @@
           1020,
           1485,
           1486
+        ]
+      },
+      {
+        "failure_reason": "ruff_format",
+        "count": 2,
+        "sources": {
+          "human_request": 2
+        },
+        "recent_prs": [
+          673,
+          1180
         ]
       },
       {
@@ -9316,26 +9286,16 @@
           1527,
           1528
         ]
-      },
-      {
-        "failure_reason": "dirty merge: deferred-ideas.json / deferred-review.md vs main after L424-L426 landings",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          725
-        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 262
+        "count": 265
       },
       {
         "kind": "merge_conflict",
-        "count": 237
+        "count": 231
       },
       {
         "kind": "ci_and_merge",
@@ -9345,7 +9305,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 494
+        "count": 491
       },
       {
         "source": "traffic_controller",
