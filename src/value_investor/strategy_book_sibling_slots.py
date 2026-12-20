@@ -62,7 +62,8 @@ def assert_slots_available(registry: dict[str, Any], *, needed: int = 2) -> None
     free = MAX_SIBLING_SLOTS - len(active)
     if free < needed:
         held = ", ".join(
-            f"slot {row.get('slot')}={row.get('registration_id')}" for row in occupied_slots(registry)
+            f"slot {row.get('slot')}={row.get('registration_id')}"
+            for row in occupied_slots(registry)
         )
         raise SiblingSlotsOccupied(
             f"Only {MAX_SIBLING_SLOTS} sibling slots exist; {len(active)} active ({held or 'none'}). "

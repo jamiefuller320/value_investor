@@ -176,9 +176,7 @@ def buy_signals(
             continue
         fill = _iso(row.get("fill_session"))
         if not fill:
-            episode = episode_map.get(
-                (str(row.get("market")), str(row.get("ticker")), session)
-            )
+            episode = episode_map.get((str(row.get("market")), str(row.get("ticker")), session))
             if episode:
                 fill = _iso(episode.get("fill_session"))
         if not fill:
@@ -236,9 +234,7 @@ def opening_rate_design(
     """Sizing-only seed from v0 forward fills before cold start (no marks / P&L)."""
     history = _weekday_sessions_between(anchor, cold_start - timedelta(days=1))
     fill_count = sum(signals_by_day.get(day.isoformat(), 0) for day in history)
-    seeded_rate = _trailing_signal_rate_at_session(
-        signals_by_day, cold_start, earliest=anchor
-    )
+    seeded_rate = _trailing_signal_rate_at_session(signals_by_day, cold_start, earliest=anchor)
     return {
         "source": "v0_forward_fill_history",
         "anchor_session": anchor.isoformat(),
@@ -329,9 +325,7 @@ def _load_forward_context(
     )
     entry_floor = max(cold_start, start)
     names, _ = _build_forward_names(loaded["specs"], options)
-    calendar = sorted(
-        {day for name in names for day in name.prices.calendar if day >= entry_floor}
-    )
+    calendar = sorted({day for name in names for day in name.prices.calendar if day >= entry_floor})
     if not calendar:
         calendar = [entry_floor]
     return {
@@ -356,9 +350,7 @@ def _mark_to_market(
             continue
         download = name.prices.download_for(session)
         if download is None:
-            nav += sum(
-                pos.stake for pos in name.open_positions if id(pos) in managed
-            )
+            nav += sum(pos.stake for pos in name.open_positions if id(pos) in managed)
             continue
         close = download.close(session)
         for position in name.open_positions:
@@ -370,9 +362,7 @@ def _mark_to_market(
             entry_px = download.close(position.fill_session)
             if entry_px is None or entry_px <= 0:
                 entry_px = position.entry_first_seen
-            nav += position.stake * (
-                1.0 + ob._fair(float(entry_px), float(close), position.market)
-            )
+            nav += position.stake * (1.0 + ob._fair(float(entry_px), float(close), position.market))
     return nav
 
 
@@ -468,9 +458,7 @@ def simulate_cash_book(
     for index, session in enumerate(calendar):
         session_text = session.isoformat()
         if session >= cold_start and not opening_applied:
-            rate = _trailing_signal_rate_at_session(
-                signals_by_day, session, earliest=rate_earliest
-            )
+            rate = _trailing_signal_rate_at_session(signals_by_day, session, earliest=rate_earliest)
             avg_stake = statistics.fmean(stake_path) if stake_path else stake_guess
             opening_cash = rate * avg_stake * SESSIONS_PER_MONTH
             cash = opening_cash
@@ -546,9 +534,7 @@ def simulate_cash_book(
         )
 
         if session >= cold_start and not blocked:
-            rate = _trailing_signal_rate_at_session(
-                signals_by_day, session, earliest=rate_earliest
-            )
+            rate = _trailing_signal_rate_at_session(signals_by_day, session, earliest=rate_earliest)
             daily_cap = DAILY_SPEND_CAP_SHARE * cash if cash > 0 else 0.0
             day_spend = 0.0
             for row in by_fill.get(session_text, []):
@@ -627,9 +613,7 @@ def simulate_cash_book(
                         memo = None
 
                 target_stake = (
-                    cash / (rate * STAKE_DIVISOR_SESSIONS)
-                    if rate > 0 and cash > 0
-                    else min_stake
+                    cash / (rate * STAKE_DIVISOR_SESSIONS) if rate > 0 and cash > 0 else min_stake
                 )
                 stake = min(float(target_stake), cash)
                 if day_spend + stake > daily_cap:
@@ -652,9 +636,7 @@ def simulate_cash_book(
                             "ticker": ticker,
                             "signal_session": signal_text,
                             "fill_session": session_text,
-                            "reason": "below_minimum_stake"
-                            if stake > 0
-                            else "insufficient_cash",
+                            "reason": "below_minimum_stake" if stake > 0 else "insufficient_cash",
                         }
                     )
                     continue
@@ -737,10 +719,7 @@ def simulate_cash_book(
         "skipped": skipped,
         "taken": taken,
         "open_managed": sum(
-            1
-            for name in names
-            for pos in name.open_positions
-            if id(pos) in managed
+            1 for name in names for pos in name.open_positions if id(pos) in managed
         ),
         "deposits": deposits,
         "deposits_stopped": deposits_stopped,
@@ -796,7 +775,8 @@ def refresh_cash_limited_ftl_siblings(
         )
         registry = load_registry(root)
     elif occupied and not all(
-        row.get("pair_id") == PAIR_ID or row.get("registration_id") in {REGISTRATION_A, REGISTRATION_B}
+        row.get("pair_id") == PAIR_ID
+        or row.get("registration_id") in {REGISTRATION_A, REGISTRATION_B}
         for row in occupied
     ):
         raise SiblingSlotsOccupied(
@@ -1057,10 +1037,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(payload, indent=2, default=str))
     else:
-        print(json.dumps({"comparison": payload.get("comparison"), "metrics": {
-            "a": payload.get("book_a", {}).get("metrics"),
-            "b": payload.get("book_b", {}).get("metrics"),
-        }}, indent=2, default=str))
+        print(
+            json.dumps(
+                {
+                    "comparison": payload.get("comparison"),
+                    "metrics": {
+                        "a": payload.get("book_a", {}).get("metrics"),
+                        "b": payload.get("book_b", {}).get("metrics"),
+                    },
+                },
+                indent=2,
+                default=str,
+            )
+        )
     return 0
 
 

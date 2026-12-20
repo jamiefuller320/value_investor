@@ -220,9 +220,7 @@ def test_cash_sizing_and_daily_cap_use_available_cash_only() -> None:
         _trailing_signal_rate_at_session,
     )
 
-    rate_at_fill = _trailing_signal_rate_at_session(
-        rate, fill, earliest=OPENING_RATE_ANCHOR
-    )
+    rate_at_fill = _trailing_signal_rate_at_session(rate, fill, earliest=OPENING_RATE_ANCHOR)
     uncapped = pre_entry_cash / (rate_at_fill * STAKE_DIVISOR_SESSIONS)
     cap = DAILY_SPEND_CAP_SHARE * pre_entry_cash
     assert uncapped > cap

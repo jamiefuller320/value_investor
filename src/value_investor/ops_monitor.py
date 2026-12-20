@@ -3611,9 +3611,9 @@ def check_strategy_book_cash_limited_ftl_siblings(
 ) -> list[OpsFinding]:
     """Refresh the cash-limited FTL sibling pair (observe-only).
 
-    Writes ``docs/data/strategy_book_cash_limited_ftl_siblings.json`` and claims
-  sibling slots on first run. ``auto_fixable=False``. See
-    docs/ops/strategy-book-cash-limited-ftl-siblings.md.
+      Writes ``docs/data/strategy_book_cash_limited_ftl_siblings.json`` and claims
+    sibling slots on first run. ``auto_fixable=False``. See
+      docs/ops/strategy-book-cash-limited-ftl-siblings.md.
     """
     from value_investor.strategy_book_cash_limited_ftl_siblings import (
         TITLE_FAILED,
