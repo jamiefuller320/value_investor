@@ -619,7 +619,7 @@ def _merge_task_rows(
             prior_status = str(prior.get("status") or "open")
             if prior_status != "open":
                 row["status"] = prior_status
-            for field in (
+            for attr in (
                 "result_path",
                 "branch_name",
                 "pr_url",
@@ -640,8 +640,8 @@ def _merge_task_rows(
                 "failure_count",
                 "last_failed_at",
             ):
-                if prior.get(field) is not None:
-                    row[field] = prior[field]
+                if prior.get(attr) is not None:
+                    row[attr] = prior[attr]
             if prior_status != "open" and prior.get("id"):
                 row["id"] = prior["id"]
         merged.append(row)

@@ -1666,9 +1666,7 @@ def record_ingest_gap_closure_merge_log(
     if source not in GAP_CLOSURE_TASK_SOURCES:
         return {"skipped": True, "reason": "not a gap-closure task"}
     evidence = dict(task_row.get("evidence") or {})
-    market = str(
-        evidence.get("market_id") or evidence.get("library_market") or ""
-    ).strip()
+    market = str(evidence.get("market_id") or evidence.get("library_market") or "").strip()
     ticker = str(evidence.get("ticker") or "").strip().upper()
     if not ticker:
         tickers = evidence.get("tickers") or []
