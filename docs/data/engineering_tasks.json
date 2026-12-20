@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-20T11:43:11.296231+00:00",
+  "compiled_at": "2026-12-20T13:37:54.516377+00:00",
   "run_at": null,
-  "task_count": 379,
+  "task_count": 380,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6957,6 +6957,42 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261220-08",
+      "area": "ingest",
+      "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
+      "summary": "data defect for Dashboard bundle is stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "815d94815b887451",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261219-14",
@@ -24593,5 +24629,6 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-20T11:43:11.296231+00:00"
+  "generated_at": "2026-12-20T13:37:54.516377+00:00",
+  "data_self_heal_compiled": true
 }
