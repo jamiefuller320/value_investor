@@ -503,6 +503,57 @@ def test_workflow_crons_reads_schedule(tmp_path: Path) -> None:
     assert cn.workflow_crons("x.yml", workflows_dir=tmp_path) == ["15 7 * * 1-6", "0 22 * * *"]
 
 
+def test_tracking_splits_fresh_and_repair_completes() -> None:
+    scope = {"ftse350:A.L", "sp500:B"}
+    day1 = date(2026, 12, 1)
+    day2 = day1 + timedelta(days=1)
+    day3 = day2 + timedelta(days=1)
+    state = cn._update_tracking({}, as_of=day1, scope_keys=scope, complete_keys=scope)
+    assert state["today_delta"]["fresh_complete"] == []
+    state = cn._update_tracking(state, as_of=day2, scope_keys=scope, complete_keys={"ftse350:A.L"})
+    assert state["today_delta"]["dropped"] == ["sp500:B"]
+    assert state["today_delta"]["fresh_complete"] == []
+    state = cn._update_tracking(state, as_of=day3, scope_keys=scope, complete_keys=scope)
+    assert state["today_delta"]["fresh_complete"] == []
+    assert state["today_delta"]["repair_complete"] == ["sp500:B"]
+    assert state["today_delta"]["newly_complete"] == ["sp500:B"]
+
+
+def test_build_runner_hours_per_complete_name_fresh_and_repair() -> None:
+    schedule = {
+        "available": True,
+        "runner_hours_7d": 100.0,
+        "by_workflow": {
+            "ingest-loop.yml": {"runner_hours": 40.0},
+            cn.ARCHIVE_INGEST_WORKFLOW: {"runner_hours": 10.0},
+        },
+    }
+    speed = {
+        "days_measured_7d": 7,
+        "fresh_complete_7d": 10,
+        "repair_complete_7d": 2,
+        "newly_complete_7d": 12,
+    }
+    out = cn.build_runner_hours_per_complete_name(
+        schedule, speed, [{"date": "2025-01-01"}], as_of=date(2026, 12, 20)
+    )
+    assert out["runner_hours_7d_in_scope_ingest"] == 90.0
+    assert out["runner_hours_per_fresh_complete_7d"] == 9.0
+    assert out["runner_hours_per_repair_complete_7d"] is None
+    assert out["by_workflow"]["ingest-loop.yml"]["runner_hours_share_7d"] == 0.4
+
+
+def test_runner_hours_finding_emitted_observe_only(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=0)
+    payload = world.run(DAY0, workflow_runs=_schedule_runs(DAY0, lost=0))
+    findings = cn.ops_findings_from_complete_names(payload)
+    titles = [f["title"] for f in findings]
+    assert cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
+    row = next(f for f in findings if f["title"] == cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE)
+    assert row["auto_fixable"] is False
+    assert payload["runner_hours_per_complete_name"]["available"] is True
+
+
 def test_ingest_schedule_stats_counts_hours_lost_and_late() -> None:
     now = datetime(2026, 12, 9, 12, tzinfo=UTC)
     runs = {
@@ -651,4 +702,27 @@ def test_check_complete_names_returns_findings(tmp_path: Path, monkeypatch) -> N
     rows = ops_monitor.check_complete_names(store_path=world.store)
     assert rows[0].title == cn.FINDING_TITLE
     assert rows[0].auto_fixable is False
+    titles = [r.title for r in rows]
+    assert cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
     assert world.store.exists()
+
+
+def test_same_day_rerun_preserves_history_speed_counts(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=0)
+    day = DAY0 + timedelta(days=1)
+    world.run(DAY0)
+    first = world.run(day)
+    hist = {row["date"]: row for row in first["history"]}
+    second = world.run(day)
+    hist2 = {row["date"]: row for row in second["history"]}
+    assert hist2[day.isoformat()]["newly_complete"] == hist[day.isoformat()]["newly_complete"]
+
+
+def test_legacy_history_counts_all_newly_as_fresh() -> None:
+    history = [
+        {"date": f"2026-12-{d:02d}", "newly_complete": 2, "dropped": 0} for d in range(14, 21)
+    ]
+    speed = cn._speed(history, [], as_of=date(2026, 12, 20))
+    assert speed["newly_complete_7d"] == 14
+    assert speed["fresh_complete_7d"] == 14
+    assert speed["repair_complete_7d"] == 0

@@ -101,6 +101,11 @@ REGRESSION_TITLE = "Data pillar complete names falling"
 ESCALATION_TITLE = "Data pillar improvement target needs owner decision"
 STORE_FAILED_TITLE = "Data pillar complete names scoreboard failed"
 COLD_STORE_TITLE = "Data pillar cold store not retaining packs"
+RUNNER_HOURS_PER_COMPLETE_NAME_TITLE = "Data pillar runner hours per complete name"
+ARCHIVE_INGEST_WORKFLOW = "universe-filing-archive-pack.yml"
+MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR = 5
+RUNNER_HOURS_PER_FRESH_WARN = 15.0
+RUNNER_HOURS_PER_FRESH_WARN_RISE = 0.25
 
 GUIDING_OBJECTIVE = (
     "Produce complete, usable names for the strategy. Supporting goals: speed "
@@ -987,6 +992,9 @@ def _update_tracking(
     else:
         newly, dropped, left_scope = [], [], []
 
+    fresh_complete = [key for key in newly if key not in first_complete]
+    repair_complete = [key for key in newly if key in first_complete]
+
     for key in newly:
         entered = _as_date(first_in_scope.get(key))
         known = entered is not None and first_in_scope.get(key) != bootstrap
@@ -1011,6 +1019,8 @@ def _update_tracking(
             "has_prior_day": bool(prior.get("date")),
             "prior_date": prior.get("date"),
             "newly_complete": newly,
+            "fresh_complete": fresh_complete,
+            "repair_complete": repair_complete,
             "dropped": dropped,
             "left_scope_while_complete": left_scope,
         },
@@ -1028,6 +1038,15 @@ def _speed(
         and entry.get("newly_complete") is not None
     ]
     newly_7d = sum(int(entry.get("newly_complete") or 0) for entry in week)
+    fresh_7d = 0
+    repair_7d = 0
+    for entry in week:
+        if entry.get("fresh_complete") is not None:
+            fresh_7d += int(entry.get("fresh_complete") or 0)
+            repair_7d += int(entry.get("repair_complete") or 0)
+        elif entry.get("newly_complete") is not None:
+            # History before fresh/repair split: treat as fresh first-time completes.
+            fresh_7d += int(entry.get("newly_complete") or 0)
     dropped_7d = sum(int(entry.get("dropped") or 0) for entry in week)
     recent_days = [
         int(row["days"])
@@ -1038,11 +1057,137 @@ def _speed(
     return {
         "days_measured_7d": len(week),
         "newly_complete_7d": newly_7d,
+        "fresh_complete_7d": fresh_7d,
+        "repair_complete_7d": repair_7d,
         "dropped_7d": dropped_7d,
         "net_7d": newly_7d - dropped_7d,
         "newly_complete_per_day_7d": round(newly_7d / len(week), 2) if week else None,
         "median_days_to_complete_28d": statistics.median(recent_days) if recent_days else None,
         "completions_with_known_entry_28d": len(recent_days),
+    }
+
+
+def _runner_hours_ratio(
+    hours: float,
+    count: int,
+    *,
+    min_denominator: int,
+    days_measured: int | None,
+) -> float | None:
+    if not days_measured or count < min_denominator:
+        return None
+    return round(hours / count, 1)
+
+
+def build_runner_hours_per_complete_name(
+    schedule: dict[str, Any],
+    speed: dict[str, Any],
+    history: list[dict[str, Any]],
+    *,
+    as_of: date,
+) -> dict[str, Any]:
+    """Runner hours per fresh first-time complete vs repair completes (7d rolling)."""
+    if not schedule.get("available"):
+        return {
+            "available": False,
+            "reason": schedule.get("reason")
+            or "GitHub Actions run history not fetched (no token, or a local run)",
+            "window_days": SCHEDULE_WINDOW_DAYS,
+        }
+    rh_total = float(schedule.get("runner_hours_7d") or 0)
+    by_wf_raw = schedule.get("by_workflow") or {}
+    rh_archive = float((by_wf_raw.get(ARCHIVE_INGEST_WORKFLOW) or {}).get("runner_hours") or 0)
+    rh_in_scope = round(rh_total - rh_archive, 1)
+    by_workflow: dict[str, Any] = {}
+    for wf, row in by_wf_raw.items():
+        hours = float(row.get("runner_hours") or 0)
+        by_workflow[wf] = {
+            **row,
+            "runner_hours_share_7d": round(hours / rh_total, 4) if rh_total else None,
+        }
+    fresh_7d = int(speed.get("fresh_complete_7d") or 0)
+    repair_7d = int(speed.get("repair_complete_7d") or 0)
+    newly_7d = int(speed.get("newly_complete_7d") or 0)
+    days_measured = speed.get("days_measured_7d")
+    min_d = MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR
+    per_fresh = _runner_hours_ratio(
+        rh_in_scope, fresh_7d, min_denominator=min_d, days_measured=days_measured
+    )
+    per_repair = _runner_hours_ratio(
+        rh_in_scope, repair_7d, min_denominator=min_d, days_measured=days_measured
+    )
+    per_all = _runner_hours_ratio(
+        rh_total, newly_7d, min_denominator=min_d, days_measured=days_measured
+    )
+    week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
+    per_fresh_7d_ago = (week_ago or {}).get("runner_hours_per_fresh_complete_7d")
+    warn_fresh_high = per_fresh is not None and per_fresh >= RUNNER_HOURS_PER_FRESH_WARN
+    warn_fresh_rise = False
+    if per_fresh is not None and per_fresh_7d_ago is not None and float(per_fresh_7d_ago) > 0:
+        warn_fresh_rise = per_fresh >= float(per_fresh_7d_ago) * (
+            1 + RUNNER_HOURS_PER_FRESH_WARN_RISE
+        )
+    return {
+        "available": True,
+        "window_days": SCHEDULE_WINDOW_DAYS,
+        "min_denominator": min_d,
+        "runner_hours_7d": rh_total,
+        "runner_hours_7d_in_scope_ingest": rh_in_scope,
+        "by_workflow": by_workflow,
+        "fresh_complete_7d": fresh_7d,
+        "repair_complete_7d": repair_7d,
+        "newly_complete_7d": newly_7d,
+        "runner_hours_per_fresh_complete_7d": per_fresh,
+        "runner_hours_per_repair_complete_7d": per_repair,
+        "runner_hours_per_newly_complete_7d": per_all,
+        "runner_hours_per_fresh_complete_7d_ago": per_fresh_7d_ago,
+        "warn": warn_fresh_high or warn_fresh_rise,
+        "warn_reasons": [
+            *(["fresh_ratio_above_threshold"] if warn_fresh_high else []),
+            *(["fresh_ratio_rise_7d"] if warn_fresh_rise else []),
+        ],
+    }
+
+
+def runner_hours_per_complete_name_finding(efficiency: dict[str, Any]) -> dict[str, Any]:
+    """Daily observe finding for runner hours per complete name (never auto-fixable)."""
+    if not efficiency.get("available"):
+        summary = (
+            "Runner hours per complete name: ingest workflow history not available "
+            f"({efficiency.get('reason')}). See docs/ops/complete-names-scoreboard.md."
+        )
+        severity = "info"
+    else:
+        wf_bits = sorted(
+            f"{wf}={row.get('runner_hours')}h"
+            for wf, row in (efficiency.get("by_workflow") or {}).items()
+        )
+        per_fresh = efficiency.get("runner_hours_per_fresh_complete_7d")
+        per_repair = efficiency.get("runner_hours_per_repair_complete_7d")
+        fresh_n = efficiency.get("fresh_complete_7d")
+        repair_n = efficiency.get("repair_complete_7d")
+        min_d = int(efficiency.get("min_denominator") or MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR)
+        fresh_ratio_text = (
+            str(per_fresh) if per_fresh is not None else f"n/a (need >={min_d} fresh in 7d)"
+        )
+        repair_ratio_text = (
+            str(per_repair) if per_repair is not None else f"n/a (need >={min_d} repairs in 7d)"
+        )
+        summary = (
+            f"7d in-scope ingest runner hours {efficiency.get('runner_hours_7d_in_scope_ingest')} "
+            f"({efficiency.get('runner_hours_7d')} total incl. archive). "
+            f"Fresh first-time completes: {fresh_n}; {fresh_ratio_text} h per fresh. "
+            f"Repairs (regressed gap closed): {repair_n}; {repair_ratio_text} h per repair. "
+            f"By workflow: {', '.join(wf_bits)}. Observe-only. "
+            "See docs/ops/complete-names-scoreboard.md#runner-hours-per-complete-name."
+        )
+        severity = "warn" if efficiency.get("warn") else "info"
+    return {
+        "severity": severity,
+        "category": "research",
+        "title": RUNNER_HOURS_PER_COMPLETE_NAME_TITLE,
+        "summary": summary,
+        "auto_fixable": False,
     }
 
 
@@ -1235,12 +1380,36 @@ def run_complete_names(
     history = [
         entry for entry in previous.get("history") or [] if entry.get("date") != day.isoformat()
     ]
+    existing_today = next(
+        (entry for entry in previous.get("history") or [] if entry.get("date") == day.isoformat()),
+        None,
+    )
+    # Same-day rerun with unchanged complete count: keep recorded speed counts (ops-monitor
+    # can run twice daily; recomparing prior_day would double-count day-over-day deltas).
+    if (
+        existing_today
+        and int(existing_today.get("complete") or 0) == len(complete_keys)
+        and existing_today.get("newly_complete") is not None
+        and has_prior
+    ):
+        newly_count = int(existing_today.get("newly_complete") or 0)
+        fresh_count = existing_today.get("fresh_complete")
+        repair_count = existing_today.get("repair_complete")
+        dropped_count = int(existing_today.get("dropped") or 0)
+    else:
+        newly_count = len(delta["newly_complete"]) if has_prior else None
+        fresh_count = len(delta["fresh_complete"]) if has_prior else None
+        repair_count = len(delta["repair_complete"]) if has_prior else None
+        dropped_count = len(delta["dropped"]) if has_prior else None
+
     snapshot = {
         "date": day.isoformat(),
         "scope": len(rows),
         "complete": len(complete_keys),
-        "newly_complete": len(delta["newly_complete"]) if has_prior else None,
-        "dropped": len(delta["dropped"]) if has_prior else None,
+        "newly_complete": newly_count,
+        "fresh_complete": fresh_count,
+        "repair_complete": repair_count,
+        "dropped": dropped_count,
         "gap_counts": gap_counts,
         "differentiation": flag_counts,
         "memo_not_ready": memo["memo_not_ready"],
@@ -1262,13 +1431,30 @@ def run_complete_names(
         target_counts(snapshot), history, as_of=day, gap_min_p1_tier=gap_min_p1_tier
     )
     speed = _speed(history, tracking["completions"], as_of=day)
+    efficiency = build_runner_hours_per_complete_name(schedule, speed, history, as_of=day)
     if schedule.get("available"):
-        newly_7d = int(speed.get("newly_complete_7d") or 0)
-        schedule["newly_complete_7d"] = newly_7d if speed.get("days_measured_7d") else None
-        schedule["runner_hours_per_newly_complete_7d"] = (
-            round(float(schedule["runner_hours_7d"]) / newly_7d, 1)
-            if newly_7d and speed.get("days_measured_7d")
-            else None
+        schedule["newly_complete_7d"] = efficiency.get("newly_complete_7d")
+        schedule["runner_hours_per_newly_complete_7d"] = efficiency.get(
+            "runner_hours_per_newly_complete_7d"
+        )
+    if history:
+        history[-1].update(
+            {
+                "ingest_runner_hours_7d_in_scope": efficiency.get(
+                    "runner_hours_7d_in_scope_ingest"
+                ),
+                "runner_hours_per_fresh_complete_7d": efficiency.get(
+                    "runner_hours_per_fresh_complete_7d"
+                ),
+                "runner_hours_per_repair_complete_7d": efficiency.get(
+                    "runner_hours_per_repair_complete_7d"
+                ),
+                "runner_hours_per_newly_complete_7d": efficiency.get(
+                    "runner_hours_per_newly_complete_7d"
+                ),
+                "fresh_complete_7d": efficiency.get("fresh_complete_7d"),
+                "repair_complete_7d": efficiency.get("repair_complete_7d"),
+            }
         )
 
     catalogue = _catalogue_block(
@@ -1306,6 +1492,7 @@ def run_complete_names(
             ),
         },
         "speed": speed,
+        "runner_hours_per_complete_name": efficiency,
         "ingest_schedule": schedule,
         "cold_store": cold_store,
         "quality": {
@@ -1537,6 +1724,9 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
                 "auto_fixable": False,
             }
         )
+    findings.append(
+        runner_hours_per_complete_name_finding(payload.get("runner_hours_per_complete_name") or {})
+    )
     return findings
 
 
@@ -1980,7 +2170,10 @@ __all__ = [
     "INGEST_WORKFLOWS",
     "FINDING_TITLE",
     "REGRESSION_TITLE",
+    "RUNNER_HOURS_PER_COMPLETE_NAME_TITLE",
     "STORE_FAILED_TITLE",
+    "build_runner_hours_per_complete_name",
+    "runner_hours_per_complete_name_finding",
     "TARGETS",
     "build_improvement_task",
     "clear_escalation",

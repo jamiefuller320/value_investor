@@ -14,10 +14,13 @@ from value_investor.models.risk import EarningsQualityModel
 from value_investor.scoring import evaluate_universe
 from value_investor.scoring.earnings_growth_overlay import build_earnings_growth_overlay
 from value_investor.scoring.fcf import (
+    HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER,
     append_fcf_divergence_to_action_note,
     build_labelled_fcf_dividend_coverage,
+    dividend_ordinary_special_components_from_ir,
     earnings_growth_signs_diverge,
     enrich_screening_snapshot_fcf_dividend_coverage,
+    enrich_screening_snapshot_headline_dividend_fcf_reconciliation,
     enrich_universe_with_filing_metrics,
     extract_company_adjusted_fcf_from_reconciliation_bridges,
     fcf_action_note_mismatch,
@@ -27,6 +30,7 @@ from value_investor.scoring.fcf import (
     fcf_three_way_mismatch_flagged,
     fcf_universe_divergence_flagged,
     fcf_values_diverge,
+    headline_dividend_yield_fcf_mismatch_flagged,
     labelled_fcf_dividend_coverage_for_snapshot,
     ocf_definition_diverges,
     overlay_free_cashflow_from_bundle,
@@ -4552,6 +4556,76 @@ def test_enrich_screening_snapshot_fcf_dividend_coverage_backfills_labelled_bloc
     assert enriched["research_prompts"]
     assert "statutory OCF−CapEx" in enriched["research_prompts"][0]
     assert "0.84×" in enriched["research_prompts"][0]
+
+
+def test_headline_dividend_yield_fcf_mismatch_flags_alfa_style_yield_gap():
+    headline = 0.91
+    filing_fcf = 31_800_000.0
+    market_cap = 476_000_000.0
+    cover = filing_fcf / 26_000_000.0
+    implied = (filing_fcf / market_cap) / cover
+    assert headline_dividend_yield_fcf_mismatch_flagged(
+        headline_yield=headline,
+        filing_implied_yield=implied,
+    )
+    enriched = enrich_screening_snapshot_headline_dividend_fcf_reconciliation(
+        {
+            "ticker": "ALFA.L",
+            "market_cap": market_cap,
+            "dividends_paid": 26_000_000.0,
+            "fcf_dividend_coverage_net": cover,
+            "free_cashflow": filing_fcf,
+            "screening_inputs": {"dividend_yield_raw": headline},
+            "fcf": {"filing_aligned": filing_fcf, "currency": "GBP"},
+        }
+    )
+    assert enriched["headline_dividend_yield_fcf_mismatch_flagged"] is True
+    assert HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER in str(enriched.get("action_note") or "")
+
+
+def test_dividend_ordinary_special_components_from_ir(tmp_path: Path):
+    ticker = "ZZORD.L"
+    sources = tmp_path / "research" / ticker / "sources"
+    sources.mkdir(parents=True)
+    (sources / "ir_presentation_metrics.json").write_text(
+        json.dumps(
+            {
+                "bridges": [{"bridge_type": "profit_to_cash_bridge", "period": "annual"}],
+                "dividend_policy": [
+                    {
+                        "period": "annual",
+                        "ordinary_dividend_pence": 1.5,
+                        "total_dividend_pence": 4.6,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    components = dividend_ordinary_special_components_from_ir(ticker, output_dir=tmp_path)
+    assert components["dividend_ordinary_special_flagged"] is True
+    assert components["dividend_ordinary_pence"] == pytest.approx(1.5)
+    assert components["dividend_special_pence"] == pytest.approx(3.1)
+
+
+def test_enrich_headline_dividend_reconciliation_recomputes_megp_net_cover():
+    snapshot = {
+        "ticker": "MEGP.L",
+        "fcf_definition_divergence": True,
+        "fcf_dividend_coverage_net": 1.68,
+        "fcf_dividend_coverage_gross": 1.68,
+        "dividends_paid": 29_769_000.0,
+        "free_cashflow": 15_565_750.0,
+        "market_cap": 360_000_000.0,
+        "screening_inputs": {"dividend_yield_raw": 0.0827},
+        "fcf": {
+            "filing_aligned": 25_153_000.0,
+            "screen_ttm": 15_565_750.0,
+            "currency": "GBP",
+        },
+    }
+    enriched = enrich_screening_snapshot_headline_dividend_fcf_reconciliation(snapshot)
+    assert enriched["fcf_dividend_coverage_net"] == pytest.approx(25_153_000.0 / 29_769_000.0)
 
 
 def test_dual_fcf_dividend_coverage_prefers_ir_management_bridge(tmp_path: Path):

@@ -209,6 +209,8 @@ DIVIDEND_FCF_BASIS_SUPPRESS_MODEL_IDS = (
 )
 FCF_YIELD_UNIT_ERROR_MAX_IMPLIED_YIELD = 0.002
 FCF_YIELD_UNIT_ERROR_MIN_CANONICAL_GBP = 100_000_000.0
+HEADLINE_DIVIDEND_YIELD_FCF_MISMATCH_MIN_PP = 0.15
+HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER = "headline dividend yield vs filing FCF cover"
 # FGP-style: statutory filing OCF−CapEx ~5× company APM FCF while yield uses company KPI.
 FCF_COMPANY_FILING_YIELD_SUPPRESS_MIN_RATIO = 4.9
 # Prefer company-adjusted, then filing-aligned, never Yahoo TTM when a non-TTM peer agrees.
@@ -663,7 +665,300 @@ def enrich_screening_snapshot_fcf_dividend_coverage(
     )
     if labelled is not None:
         updated["fcf_dividend_coverage"] = labelled
+    updated = enrich_screening_snapshot_headline_dividend_fcf_reconciliation(
+        updated,
+        output_dir=output_dir,
+    )
     return enrich_screening_snapshot_fcf_research_prompts(updated, output_dir=output_dir)
+
+
+def screening_headline_dividend_yield_fraction(snapshot: dict[str, Any]) -> float | None:
+    """Screen dividend yield as a decimal fraction from persisted snapshot inputs."""
+    inputs = snapshot.get("screening_inputs")
+    if isinstance(inputs, dict):
+        raw = _float_or_none(inputs.get("dividend_yield_raw"))
+        if raw is not None:
+            return float(raw)
+    metrics = snapshot.get("key_metrics")
+    if isinstance(metrics, dict):
+        label = metrics.get("Yield")
+        if label is not None and str(label).strip():
+            text = str(label).strip().replace("%", "")
+            try:
+                parsed = float(text)
+            except ValueError:
+                return None
+            return parsed / 100.0 if parsed > 1.0 else parsed
+    return None
+
+
+def filing_implied_dividend_yield_from_fcf_cover(
+    *,
+    filing_aligned_fcf: float | None,
+    market_cap: float | None,
+    fcf_dividend_coverage_net: float | None,
+) -> float | None:
+    """Dividend yield implied by filing FCF yield and statutory net cover (fcf_yield / cover)."""
+    if filing_aligned_fcf is None or market_cap is None or fcf_dividend_coverage_net is None:
+        return None
+    if market_cap <= 0 or fcf_dividend_coverage_net <= 0:
+        return None
+    fcf_yield = float(filing_aligned_fcf) / float(market_cap)
+    return fcf_yield / float(fcf_dividend_coverage_net)
+
+
+def filing_cash_dividend_yield(
+    dividends_paid: float | None,
+    market_cap: float | None,
+) -> float | None:
+    """Cash dividend yield from absolute dividends paid and market cap."""
+    if dividends_paid is None or market_cap is None:
+        return None
+    if market_cap <= 0:
+        return None
+    dividends = abs(float(dividends_paid))
+    if dividends <= 0:
+        return None
+    return dividends / float(market_cap)
+
+
+def headline_dividend_yield_fcf_mismatch_flagged(
+    *,
+    headline_yield: float | None,
+    filing_implied_yield: float | None,
+    min_abs_pp: float = HEADLINE_DIVIDEND_YIELD_FCF_MISMATCH_MIN_PP,
+) -> bool:
+    """True when the screen yield headline diverges from filing FCF/cover-implied yield."""
+    if headline_yield is None or filing_implied_yield is None:
+        return False
+    if headline_yield <= 0 or filing_implied_yield < 0:
+        return False
+    return abs(float(headline_yield) - float(filing_implied_yield)) >= float(min_abs_pp)
+
+
+def _latest_annual_dividend_policy_row(payload: dict[str, Any]) -> dict[str, Any] | None:
+    policies = [row for row in (payload.get("dividend_policy") or []) if isinstance(row, dict)]
+    if not policies:
+        return None
+    annual = [row for row in policies if _annual_period_label(str(row.get("period") or ""))]
+    return (annual or policies)[0]
+
+
+def _dividend_policy_from_ir_presentation(
+    ticker: str,
+    *,
+    output_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Dividend policy rows from IR metrics JSON (even when no FCF bridges are indexed)."""
+    payload = load_ir_presentation_metrics(ticker, output_dir=output_dir)
+    if payload:
+        policies = payload.get("dividend_policy") or []
+        return [row for row in policies if isinstance(row, dict)]
+    for path in _ir_presentation_metrics_candidates(ticker, output_dir=output_dir):
+        resolved = resolve_json_path(path)
+        if resolved is None:
+            continue
+        try:
+            raw = read_json(resolved)
+        except (OSError, ValueError, TypeError):
+            continue
+        if not isinstance(raw, dict):
+            continue
+        policies = raw.get("dividend_policy") or []
+        return [row for row in policies if isinstance(row, dict)]
+    return []
+
+
+def dividend_ordinary_special_components_from_ir(
+    ticker: str,
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Ordinary vs special DPS decomposition from indexed IR dividend_policy rows."""
+    policies = _dividend_policy_from_ir_presentation(ticker, output_dir=output_dir)
+    if not policies:
+        return {
+            "dividend_ordinary_special_flagged": False,
+            "dividend_ordinary_pence": None,
+            "dividend_special_pence": None,
+        }
+    policy = _latest_annual_dividend_policy_row({"dividend_policy": policies})
+    if not policy:
+        return {
+            "dividend_ordinary_special_flagged": False,
+            "dividend_ordinary_pence": None,
+            "dividend_special_pence": None,
+        }
+    ordinary = _float_or_none(policy.get("ordinary_dividend_pence"))
+    if ordinary is None:
+        ordinary = _float_or_none(policy.get("final_dividend_pence"))
+    total = _float_or_none(policy.get("total_dividend_pence"))
+    if total is None:
+        total = _float_or_none(policy.get("full_year_dividend_pence"))
+    special = _float_or_none(policy.get("special_dividend_pence"))
+    flagged = False
+    if special is not None and special > 0:
+        flagged = True
+    elif ordinary is not None and total is not None and total > ordinary + 0.001:
+        special = total - ordinary
+        flagged = True
+    return {
+        "dividend_ordinary_special_flagged": flagged,
+        "dividend_ordinary_pence": ordinary,
+        "dividend_special_pence": special,
+    }
+
+
+def format_headline_dividend_yield_fcf_reconciliation_note(
+    *,
+    headline_yield: float,
+    filing_implied_yield: float,
+    fcf_dividend_coverage_net: float | None,
+    dividend_ordinary_pence: float | None = None,
+    dividend_special_pence: float | None = None,
+) -> str:
+    """Compact export note reconciling headline yield with filing-aligned FCF cover."""
+    cover_bit = (
+        f" (statutory {fcf_dividend_coverage_net:.2f}×)"
+        if fcf_dividend_coverage_net is not None
+        else ""
+    )
+    note = (
+        f"{HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER}: screen {headline_yield:.1%} vs "
+        f"filing-implied {filing_implied_yield:.1%}{cover_bit}"
+    )
+    if dividend_ordinary_pence is not None and dividend_special_pence is not None:
+        if dividend_special_pence > 0:
+            note += (
+                f"; ordinary {dividend_ordinary_pence:.2f}p + special "
+                f"{dividend_special_pence:.2f}p DPS"
+            )
+    elif dividend_ordinary_pence is not None:
+        note += f"; ordinary DPS {dividend_ordinary_pence:.2f}p"
+    return note
+
+
+def recompute_snapshot_filing_aligned_dividend_coverage_net(
+    snapshot: dict[str, Any],
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Recompute statutory net dividend cover from filing-aligned FCF on export paths."""
+    updated = dict(snapshot)
+    ticker = str(updated.get("ticker") or "").strip().upper()
+    series = pd.Series(updated)
+    screen_ttm = screen_ttm_from_row(series)
+    fcf_bundle: dict[str, Any] = {}
+    if ticker:
+        fcf_bundle = reconcile_fcf_for_ticker(
+            ticker,
+            screen_ttm=screen_ttm,
+            output_dir=output_dir,
+        )
+    nested = updated.get("fcf")
+    if isinstance(nested, dict):
+        for key, value in nested.items():
+            if value is not None:
+                fcf_bundle[key] = value
+    definition = bool(updated.get("fcf_definition_divergence")) or bool(
+        fcf_bundle.get("fcf_definition_divergence")
+    )
+    if (
+        not fcf_filing_screen_mismatch(
+            filing_aligned=fcf_bundle.get("filing_aligned"),
+            screen_ttm=screen_ttm,
+            divergence_flagged=bool(fcf_bundle.get("divergence_flagged")),
+        )
+        and not definition
+    ):
+        return updated
+    overlay_fcf = overlay_free_cashflow_from_bundle(series, fcf_bundle)
+    dividends_paid = _float_or_none(updated.get("dividends_paid"))
+    if overlay_fcf is None or dividends_paid is None:
+        return updated
+    recomputed = fcf_dividend_coverage(overlay_fcf, dividends_paid)
+    if recomputed is None or (isinstance(recomputed, float) and pd.isna(recomputed)):
+        return updated
+    updated["fcf_dividend_coverage_net"] = float(recomputed)
+    return updated
+
+
+def enrich_screening_snapshot_headline_dividend_fcf_reconciliation(
+    snapshot: dict[str, Any],
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Flag headline yield vs filing FCF cover gaps and ordinary vs special DPS components."""
+    updated = recompute_snapshot_filing_aligned_dividend_coverage_net(
+        snapshot,
+        output_dir=output_dir,
+    )
+    ticker = str(updated.get("ticker") or "").strip().upper()
+    series = pd.Series(updated)
+    screen_ttm = screen_ttm_from_row(series)
+    fcf_bundle: dict[str, Any] = {}
+    if ticker:
+        fcf_bundle = reconcile_fcf_for_ticker(
+            ticker,
+            screen_ttm=screen_ttm,
+            output_dir=output_dir,
+        )
+    nested = updated.get("fcf")
+    if isinstance(nested, dict):
+        for key, value in nested.items():
+            if value is not None:
+                fcf_bundle[key] = value
+
+    components = (
+        dividend_ordinary_special_components_from_ir(ticker, output_dir=output_dir)
+        if ticker
+        else {
+            "dividend_ordinary_special_flagged": False,
+            "dividend_ordinary_pence": None,
+            "dividend_special_pence": None,
+        }
+    )
+    if components["dividend_ordinary_special_flagged"]:
+        updated["dividend_ordinary_special_flagged"] = True
+        if components["dividend_ordinary_pence"] is not None:
+            updated["dividend_ordinary_pence"] = components["dividend_ordinary_pence"]
+        if components["dividend_special_pence"] is not None:
+            updated["dividend_special_pence"] = components["dividend_special_pence"]
+
+    headline_yield = screening_headline_dividend_yield_fraction(updated)
+    market_cap = _float_or_none(updated.get("market_cap"))
+    cover_net = _float_or_none(updated.get("fcf_dividend_coverage_net"))
+    overlay_fcf = overlay_free_cashflow_from_bundle(series, fcf_bundle)
+    implied_yield = filing_implied_dividend_yield_from_fcf_cover(
+        filing_aligned_fcf=overlay_fcf,
+        market_cap=market_cap,
+        fcf_dividend_coverage_net=cover_net,
+    )
+    if implied_yield is None:
+        implied_yield = filing_cash_dividend_yield(
+            _float_or_none(updated.get("dividends_paid")),
+            market_cap,
+        )
+
+    mismatch = headline_dividend_yield_fcf_mismatch_flagged(
+        headline_yield=headline_yield,
+        filing_implied_yield=implied_yield,
+    )
+    updated["headline_dividend_yield_fcf_mismatch_flagged"] = mismatch
+    if not mismatch or headline_yield is None or implied_yield is None:
+        return updated
+
+    note = format_headline_dividend_yield_fcf_reconciliation_note(
+        headline_yield=headline_yield,
+        filing_implied_yield=implied_yield,
+        fcf_dividend_coverage_net=cover_net,
+        dividend_ordinary_pence=components.get("dividend_ordinary_pence"),
+        dividend_special_pence=components.get("dividend_special_pence"),
+    )
+    action_note = str(updated.get("action_note") or "")
+    if note.lower() not in action_note.lower():
+        updated["action_note"] = f"{action_note} | {note}" if action_note else note
+    return updated
 
 
 def ocf_definition_diverges(
