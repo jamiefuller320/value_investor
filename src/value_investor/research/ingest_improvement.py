@@ -42,7 +42,6 @@ from value_investor.research.gap_fill_sources import (
     suggest_alternate_sources,
 )
 from value_investor.research.ingest import ingest_research_sources
-
 from value_investor.research.ingest_bootstrap import (
     BOOTSTRAP_SEED_CAP,
     bootstrap_buy_tier_research,
