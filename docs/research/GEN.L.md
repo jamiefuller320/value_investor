@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 33 · Updated 2026-12-12T09:33:07.153204+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-18T02:07:59.311312+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Cheapness and cash still fit the strong-buy screen, but the Oct profit guide below consensus on soft Heating leaves research neutral on full signal confirmation.
+Rationale: Cheapness and cash still fit the strong-buy screen, but the Oct ~£84m profit guide on soft Heating leaves research neutral on fully confirming the signal.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -164,4 +164,19 @@ The Oct ~£84m underlying profit guide on soft Heating is unchanged.
 ### 2026-12-12T09:33:07.153204+00:00
 No trading or results RNS since the 20 Oct trading update; the 12 Dec news batch since the 11 Dec evening refresh is empty and filings add only routine items already on file.  
 Screen remains **strong buy** (10/22, ~45% conviction, 14w stable); timing neutral; price ~8% below the 200-day MA in the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-14T22:10:59.275665+00:00
+No trading or results RNS since the 20 Oct update; the 14 Dec news batch is empty and filings add only routine items already on file.  
+Screen stays **strong buy** (10/22, ~45% conviction, 15w stable); timing **accumulate** (favourable entry); price ~9% below the 200-day MA.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-16T22:47:51.660485+00:00
+No trading or results RNS since the 20 Oct update; the 16 Dec news batch is Next Gen, options-ticker and CSE-GEN noise only—filings add nothing beyond routine items on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 15w stable); timing **accumulate**; price ~9% below the 200-day MA.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-18T02:07:59.311312+00:00
+No trading or results RNS since the 20 Oct update; the 18 Dec news batch since the 16 Dec refresh is empty and filings add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 15w stable); timing **accumulate**; price ~9% below the 200-day MA per the latest snapshot.  
 The Oct ~£84m underlying profit guide on soft Heating is unchanged.

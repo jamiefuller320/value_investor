@@ -1,6 +1,6 @@
 # Playtech plc (PTEC.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T17:40:59.855294+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-20T10:08:48.843596+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: November trading update lifts FY26 adjusted EBITDA above €300m and weakens avoid on Americas momentum, but the screen still uses FY25 statutory FCF −£52.9m and flags 2027 regulatory and PMR competition risk.
+Call63: inline
+Rationale: FY26 EBITDA >€300m and regulated B2B deals partly weaken avoid, but the screen still rides FY25 statutory FCF −£52.9m (29w, 2/22); Dec broker RNS only.
 RiskTags: regulatory, litigation, governance, customer_concentration, accounting, competitive, leverage
 
 ## Weekly updates
@@ -38,3 +39,8 @@ Litigation, governance and Spectrum/Evolution overhang unchanged in supplied sou
 10 Nov RNS trading update: Jul–Oct ahead of expectations; FY26 adjusted EBITDA now expected above €300m (Americas); 2027 PMR, Brazil and UK duty risks flagged.  
 26 Nov director/PDMR only; no new Evolution or Spectrum litigation in the filings pull.  
 Screen still **avoid** (24w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; interim cash not in screen inputs.
+
+### 2026-12-20T10:08:48.843596+00:00
+7 Dec RNS: appointment of joint corporate broker; no trading update or new Evolution/Spectrum litigation since 10 Nov.  
+News batch is commentary only (regulated evoke/Sunbet deals, broker coverage, recap of FY26 EBITDA >€300m and 2027 risks).  
+Screen still **avoid** (29w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; interim cash not in screen inputs.

@@ -1,6 +1,6 @@
 # AO World plc (AO.L) — Research memo
 
-_Version 4 · Updated 2026-12-06T09:21:26.871253+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-20T10:57:37.557481+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.60
-Rationale: Research confirms hold: stronger screen composite and unchanged filing-aligned FCF, but weak liquidity, FCF basis divergence and no new disclosures since October still do not support accumulation.
-RiskTags: cyclical, competitive, liquidity, accounting
+Confidence: 0.62
+Call63: inline
+Rationale: Research neutral on hold: resolved FCF alignment and a slightly stronger screen do not offset persistent weak liquidity and absent company disclosures since October.
+RiskTags: cyclical, competitive, liquidity
 
 ## Weekly updates
 
@@ -28,3 +29,8 @@ Financial Health (weak liquidity) and earnings-yield shortfalls are unchanged; t
 Screen remains **hold** (15 weeks, composite ~57%, up from ~48%); filing-aligned ~£90m FCF is unchanged, P/E ~11.1 is lower, but FCF Yield fails on screen–filing FCF definition divergence.  
 No AO-relevant articles since 8 Nov; the filing set has no new AO World RNS beyond the 2 Oct Companies House annual already on file.  
 Weak liquidity and the Financial Health gap are unchanged; timing is neutral (RSI ~25, oversold).
+
+### 2026-12-20T10:57:37.557481+00:00
+Screen still **hold** (composite ~58%, 11/22 models, up from 10/22); filing-aligned FCF ~£90m unchanged and the screen no longer flags FCF definition divergence.  
+No new AO World RNS or Companies House filings since the 2 Oct annual; the only news since 6 Dec is third-party commentary ahead of annual results.  
+Financial Health (weak liquidity) is unchanged; timing is **accumulate** (RSI ~27, oversold).

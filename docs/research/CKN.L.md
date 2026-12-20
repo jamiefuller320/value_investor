@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 9 · Updated 2026-12-09T13:15:22.182623+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T02:22:45.937385+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: Dec trading RNS raises the FY26 underlying PBT floor to ≥£152.5m, supporting the buy screen on earnings; cyclical shipping exposure and filing–screen FCF divergence still cap conviction.
+Rationale: No new RNS since the 8 Dec FY26 underlying PBT floor (≥£152.5m); that still supports the buy screen on earnings, while cyclical shipping and filing–screen FCF divergence cap conviction.
 RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
@@ -53,3 +53,13 @@ Quantitative screen stays buy (seven models, stable four weeks, neutral timing; 
 8 Dec RNS lifts FY26 underlying PBT expectation to not less than £152.5m (from ≥£135m on 6 Oct) after very strong Oct–Nov broking and financial trading; freight rates and asset values remain very high.  
 Since 24 Nov, only routine 1 Dec total voting rights besides that trading update; the news batch is mostly secondary commentary on the profit raise.  
 Quantitative screen stays buy (persistent, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-16T23:04:13.456607+00:00
+No material change: no RNS or filings since the 9 Dec refresh; the last trading disclosure is still the 8 Dec FY26 underlying PBT floor (≥£152.5m).  
+The news batch is Kalkine commentary on the December guidance raise only—no new primary disclosures.  
+Quantitative screen remains buy (six models, stable eleven weeks, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-18T02:22:45.937385+00:00
+No material change: the 18 Dec news batch is empty and adds no RNS or filings since the 16 Dec refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m).  
+Quantitative screen stays buy (six models, stable eleven weeks, neutral timing; filing–screen FCF divergence unchanged).
