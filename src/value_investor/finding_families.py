@@ -22,6 +22,7 @@ from value_investor.data_self_heal import (
     allocate_task_id,
     dispatch_accepted_models,
     dispatches_today,
+    family_dispatches_today,
     load_config,
     load_log,
     paths_merge_class,
@@ -39,7 +40,18 @@ from value_investor.storage import write_json
 
 CONFIG_PATH = Path("docs/data/self_heal_config.json")
 OPEN_FAMILY_STATUSES = frozenset(
-    {"open", "playbook", "dispatched", "delegated", "proposal", "root_cause"}
+    {
+        "open",
+        "playbook",
+        "dispatched",
+        "delegated",
+        "proposal",
+        "root_cause",
+        "scheduled_owner",
+        "waiting",
+        "cancelled",
+        "hub",
+    }
 )
 _MARKET_RE = re.compile(r"\b([a-z][a-z0-9_]{1,24})(?::|\s+\()")
 _SHORT_MARKETS = frozenset({"aex", "aim", "atx", "dax", "smi", "sti"})
@@ -116,6 +128,27 @@ _INFO_NEEDLES = (
 # Stale closes and closes short of session share one root cause: the close
 # refresh budget. Ops-monitor dispatches one prices-only refresh for that.
 _DELEGATED_TITLES = ("closes stale", "closes short")
+# A scheduled job already owns the fix. Record the owner and a due-by date.
+# Do not open a code task while that job still has time to close the family.
+_SCHEDULED_OWNERS: tuple[tuple[str, str, str], ...] = (
+    ("shadow stale", "strategy-book-forward.yml", "weekday strategy-book forward"),
+    ("observe failed", "strategy-book-forward.yml", "weekday strategy-book forward"),
+    ("annual eps missing", "ingest-loop.yml", "daily XBRL pass"),
+    ("chart highs and lows", "strategy-book-prices", "chart rebuild / close refresh"),
+    ("source hosts blocking", "source-host-health", "daily source-host probe"),
+)
+# P1 input gaps on names Investment uses. "No rememo/ingest" means do not spray.
+_P1_PIN_TITLES = ("gate fields missing",)
+_P1_ROOT_CAUSE_TITLES = (
+    "sector headwind gate coverage gap",
+    "decision-input utilization",
+)
+_OBSERVE_HOLD_TITLES = ("sec filed fcf diverges",)
+_WORKFLOW_FAILURE_PREFIXES = (
+    "recent workflow failure:",
+    "workflow overdue:",
+    "workflow failure:",
+)
 
 
 def _utcnow() -> datetime:
@@ -214,9 +247,42 @@ def group_families(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return families
 
 
+def _workflow_failure_name(title: str) -> str:
+    lowered = str(title or "").strip().lower()
+    for prefix in _WORKFLOW_FAILURE_PREFIXES:
+        if lowered.startswith(prefix):
+            return str(title).split(":", 1)[-1].strip()
+    return ""
+
+
+def _workflow_lane_for_display(name: str) -> str:
+    from value_investor.data_self_heal import load_workflow_registry
+
+    wanted = str(name or "").strip().lower()
+    if not wanted:
+        return ""
+    for row in load_workflow_registry().values():
+        display = str(row.get("name") or "").strip().lower()
+        if not display:
+            continue
+        if wanted == display or wanted in display or display in wanted:
+            return str(row.get("lane") or "")
+    return ""
+
+
 def classify_family(family: dict[str, Any]) -> str:
-    """data_input, strategy_process, or info."""
+    """data_input, strategy_process, ops_hub, or info."""
     title = str(family.get("normalized_title") or family.get("title") or "").lower()
+    failure_name = _workflow_failure_name(str(family.get("title") or title))
+    if failure_name:
+        lane = _workflow_lane_for_display(failure_name)
+        if lane != "data":
+            return "ops_hub"
+        return "data_input"
+    if "daily-hub triage" in title or "parked engineering" in title:
+        return "ops_hub"
+    if str(family.get("severity") or "") == "info" and "twin" in title:
+        return "info"
     if any(needle in title for needle in _DATA_NEEDLES):
         return "data_input"
     # Match the title only. Summaries say "no knob edits" on observe refreshes.
@@ -317,13 +383,94 @@ def serve_rank(family: dict[str, Any]) -> int:
     return 2
 
 
+def scheduled_owner_for(family: dict[str, Any]) -> tuple[str, str] | None:
+    """Owner job and label when a scheduled job already owns the fix."""
+    title = str(family.get("normalized_title") or family.get("title") or "").lower()
+    for needle, job, label in _SCHEDULED_OWNERS:
+        if needle in title:
+            return job, label
+    return None
+
+
+def family_owned_elsewhere(family: dict[str, Any]) -> str:
+    """Why this family must not keep an open code task, or empty."""
+    title = str(family.get("normalized_title") or family.get("title") or "").lower()
+    if str(family.get("classification") or "") == "ops_hub" or "parked engineering" in title:
+        return "non-data workflow or human review belongs on the ops hub"
+    owner = scheduled_owner_for(family)
+    if owner:
+        return f"scheduled owner {owner[1]} ({owner[0]}) closes this family"
+    if any(token in title for token in _OBSERVE_HOLD_TITLES):
+        return "observe-only research finding; live scoring path is unchanged"
+    return ""
+
+
 def family_playbook(family: dict[str, Any]) -> str:
     title = str(family.get("normalized_title") or "")
     if any(token in title for token in _DELEGATED_TITLES):
         return ""
     if "price chart" in title:
         return "chart_refill"
+    if any(token in title for token in _P1_PIN_TITLES) and list(family.get("names") or []):
+        return "gap_closure_pin"
     return ""
+
+
+def _p1_needs_root_cause(family: dict[str, Any]) -> str:
+    title = str(family.get("normalized_title") or "")
+    if any(token in title for token in _P1_PIN_TITLES) and not list(family.get("names") or []):
+        return "P1 gate-field gap has no named ticker to pin"
+    if any(token in title for token in _P1_ROOT_CAUSE_TITLES):
+        if "coverage gap" in title:
+            return (
+                "P1 sector coverage gap has no scheduled closer and no named ticker "
+                "to pin through gap-closure batching"
+            )
+        return "P1 decision-input gap is refused by the scheduled memo job"
+    return ""
+
+
+def _add_sessions(now: datetime, sessions: int) -> datetime:
+    due = now
+    added = 0
+    while added < max(1, sessions):
+        due = due + timedelta(days=1)
+        if due.weekday() < 5:
+            added += 1
+    return due
+
+
+def _pin_workflow(ticker: str) -> str:
+    token = str(ticker or "").strip().upper()
+    if token.endswith(".L"):
+        return "ingest-loop.yml"
+    return "euro-ingest-loop.yml"
+
+
+def _pin_command(ticker: str) -> list[str]:
+    workflow = _pin_workflow(ticker)
+    return [
+        "gh",
+        "workflow",
+        "run",
+        workflow,
+        "-f",
+        "record_gap_closure=true",
+        "-f",
+        f"pin_ticker={ticker}",
+        "-f",
+        "gap_closure_trigger=manual",
+        "-f",
+        "max_targets=1",
+    ]
+
+
+def _evidence_changed(row: dict[str, Any], family: dict[str, Any]) -> bool:
+    return (
+        int(row.get("count") or 0) != int(family.get("count") or 0)
+        or list(row.get("markets") or []) != list(family.get("markets") or [])
+        or list(row.get("names") or []) != list(family.get("names") or [])[:12]
+    )
 
 
 def _family_rows(log: dict[str, Any], signature: str) -> list[dict[str, Any]]:
@@ -336,6 +483,11 @@ def _family_rows(log: dict[str, Any], signature: str) -> list[dict[str, Any]]:
         if str(row.get("signature") or "") == signature:
             rows.append(row)
     return rows
+
+
+def _latest_family_row(log: dict[str, Any], signature: str) -> dict[str, Any] | None:
+    rows = _family_rows(log, signature)
+    return rows[-1] if rows else None
 
 
 def _open_family_row(log: dict[str, Any], signature: str) -> dict[str, Any] | None:
@@ -395,6 +547,16 @@ def _allowed_paths(family: dict[str, Any]) -> list[str]:
             "src/value_investor/ingest_gap_closure.py",
             "tests/test_ingest_gap_closure_orchestration.py",
         ]
+    if "gate fields missing" in title or "annual eps missing" in title:
+        return [
+            "src/value_investor/ingest_gap_closure.py",
+            "tests/test_ingest_gap_closure_orchestration.py",
+        ]
+    if "utilization" in title:
+        return [
+            "src/value_investor/research/overlay_refresh.py",
+            "tests/test_overlay_refresh.py",
+        ]
     return ["src/value_investor/research/overlay_refresh.py"]
 
 
@@ -418,6 +580,7 @@ def draft_family_task(
     now: datetime,
     root_cause: bool,
     log_path: Path | None = None,
+    reason: str = "",
 ) -> str | None:
     """Queue one engineering task. Auto-merge only when every path is data-lane."""
     allowed = [path for path in _allowed_paths(family) if Path(path).exists()]
@@ -441,8 +604,9 @@ def draft_family_task(
     label = "Root cause" if root_cause else "Finding family"
     title = f"{label} {signature}: {family.get('title')}"[:160]
     names = ", ".join(str(n) for n in (family.get("names") or [])[:8])
+    extra = f" {reason}." if reason else ""
     summary = (
-        f"{kind} for {family.get('title')}. Markets: "
+        f"{kind} for {family.get('title')}.{extra} Markets: "
         f"{', '.join(family.get('markets') or []) or 'none named'}. "
         f"Names: {names or 'none named'}. Data lane only; no strategy knob. "
         "Use existing gap-closure batching. No rememo or ingest spray."
@@ -489,6 +653,21 @@ def draft_family_task(
     return task_id
 
 
+def _record_hub(family: dict[str, Any], *, data_dir: Path, now: datetime, reason: str) -> None:
+    from value_investor.gha_failure_triage import record_gha_failure_triage
+
+    evidence = str((family.get("summaries") or [""])[0])[:280]
+    record_gha_failure_triage(
+        workflow_file="ops-monitor",
+        kind=f"finding_family:{family['signature']}",
+        proposed_solution=(
+            f"Ops hub, not a data task. {reason}. {family.get('title')}. Evidence: {evidence}"
+        ),
+        data_dir=data_dir,
+        now=now,
+    )
+
+
 def _record_proposal(family: dict[str, Any], *, data_dir: Path, now: datetime, reason: str) -> None:
     from value_investor.gha_failure_triage import record_gha_failure_triage
 
@@ -513,6 +692,113 @@ def _chart_command(budget: int) -> list[str]:
     return ["ftse-strategy-book-prices", "--apply", "--budget", str(budget)]
 
 
+def _family_dispatch_blocked(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+    dispatch_cap: int,
+    family_daily_cap: int,
+    sweep_cap: int,
+    sweep_count: int,
+) -> bool:
+    if sweep_count >= sweep_cap:
+        return True
+    if family_dispatches_today(log, now=now) >= family_daily_cap:
+        return True
+    return dispatches_today(log, now=now) >= dispatch_cap
+
+
+def _family_cap_reason(
+    log: dict[str, Any],
+    *,
+    now: datetime,
+    dispatch_cap: int,
+    family_daily_cap: int,
+    sweep_cap: int,
+    sweep_count: int,
+) -> str:
+    if sweep_count >= sweep_cap:
+        return "per-sweep finding-family dispatch cap"
+    if family_dispatches_today(log, now=now) >= family_daily_cap:
+        return "finding-family daily dispatch budget; remainder reserved for workflow failures"
+    if dispatches_today(log, now=now) >= dispatch_cap:
+        return "global daily dispatch cap"
+    return "finding-family dispatch cap"
+
+
+def cancel_blocked_family_tasks(
+    *,
+    tasks_path: Path,
+    log_path: Path,
+    now: datetime,
+) -> list[dict[str, str]]:
+    """Cancel open family tasks that existing batching or a review already owns."""
+    payload = load_engineering_tasks(tasks_path)
+    rows = list(payload.get("tasks") or [])
+    cancelled: list[dict[str, str]] = []
+    changed = False
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "open") != "open":
+            continue
+        if str(row.get("source") or "") != SOURCE:
+            continue
+        evidence = row.get("evidence") if isinstance(row.get("evidence"), dict) else {}
+        if str(evidence.get("kind") or "") != "finding":
+            continue
+        if evidence.get("root_cause"):
+            continue
+        title = str(row.get("title") or "")
+        family_title = title.split(": ", 1)[-1]
+        severity = str(evidence.get("severity") or "warn")
+        if "twin" in family_title.lower() and "fill-only" in family_title.lower():
+            severity = "info"
+        family = {
+            "title": family_title,
+            "normalized_title": family_title.lower(),
+            "summaries": [],
+            "severity": severity,
+            "category": str(evidence.get("category") or "research"),
+        }
+        # Stored classification can be the old data-task default. Reclassify.
+        family["classification"] = classify_family(family)
+        if family["classification"] == "info":
+            reason = "info family; no data task"
+        else:
+            reason = family_owned_elsewhere(family)
+        if not reason:
+            continue
+        row["status"] = "cancelled"
+        row["cancelled_reason"] = reason
+        row["cancelled_at"] = now.isoformat()
+        changed = True
+        cancelled.append(
+            {"task_id": str(row.get("id") or ""), "reason": reason, "title": family_title}
+        )
+    if changed:
+        payload["tasks"] = rows
+        payload["compiled_at"] = now.isoformat()
+        payload["generated_at"] = now.isoformat()
+        payload["task_count"] = len(rows)
+        write_json(tasks_path, payload, compact=False)
+        log = load_log(log_path)
+        cancelled_ids = {item["task_id"] for item in cancelled}
+        for entry in log.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            if str(entry.get("task_id") or "") not in cancelled_ids:
+                continue
+            if str(entry.get("status") or "") not in {"dispatched", "dispatch_failed"}:
+                continue
+            entry["status"] = "cancelled"
+            entry["reason"] = next(
+                item["reason"] for item in cancelled if item["task_id"] == entry.get("task_id")
+            )
+        save_log(log, log_path, now=now)
+    return cancelled
+
+
 def handle_finding_families(
     findings: list[dict[str, Any]],
     *,
@@ -531,17 +817,24 @@ def handle_finding_families(
     data_dir = Path(data_dir or "docs/data")
     config = load_config(config_path)
     persistence = int(config.get("finding_persistence_days") or 3)
+    owner_sessions = int(config.get("scheduled_owner_sessions") or 2)
     budget = int(config.get("chart_refill_budget") or 8)
     dispatch_cap = int(config.get("max_dispatches_per_day") or 12)
+    sweep_cap = int(config.get("max_family_dispatches_per_sweep") or 3)
+    reserve = int(config.get("workflow_dispatch_reserve") or 4)
+    family_daily_cap = max(0, dispatch_cap - reserve)
     families = group_families(findings)
+    cancel_blocked_family_tasks(tasks_path=tasks_path, log_path=Path(log_path), now=now)
     log = load_log(log_path)
     results: list[dict[str, Any]] = []
     chart_used = False
+    pin_used = False
+    family_dispatched_this_sweep = 0
     if findings:
         live = {
             str(family["signature"])
             for family in families
-            if str(family.get("classification") or "") != "info"
+            if str(family.get("classification") or "") not in {"info"}
         }
         seen: set[str] = set()
         for row in list(log.get("entries") or []):
@@ -578,12 +871,46 @@ def handle_finding_families(
         signature = str(family["signature"])
         root_reason = family_needs_root_cause(log, signature, now=now, persistence_days=persistence)
         open_row = _open_family_row(log, signature)
+        latest = _latest_family_row(log, signature)
         if open_row is not None and str(open_row.get("classification") or "") != classification:
             open_row = None
+        owner = scheduled_owner_for(family)
+        owner_overdue = False
+        if open_row is not None and str(open_row.get("status") or "") == "scheduled_owner":
+            due = _parse_time(str(open_row.get("due_by") or ""))
+            if due is not None and now >= due:
+                owner_overdue = True
+                job = str(open_row.get("owner_job") or (owner[0] if owner else "scheduled owner"))
+                label = str(
+                    open_row.get("owner_label") or (owner[1] if owner else "scheduled owner")
+                )
+                root_reason = (
+                    f"scheduled owner {label} ({job}) did not close the family by "
+                    f"{open_row.get('due_by')}"
+                )
+                open_row = None
+        if (
+            latest is not None
+            and str(latest.get("status") or "") == "cancelled"
+            and not _evidence_changed(latest, family)
+            and not owner
+            and not family_playbook(family)
+            and not _p1_needs_root_cause(family)
+            and classification != "ops_hub"
+        ):
+            results.append(
+                {
+                    "action": "deduped",
+                    "signature": signature,
+                    "reason": str(latest.get("reason") or "cancelled family; evidence unchanged"),
+                    "classification": classification,
+                }
+            )
+            continue
+        if open_row is not None and str(open_row.get("status") or "") == "cancelled":
+            open_row = None
         if open_row is not None and not root_reason:
-            changed = int(open_row.get("count") or 0) != int(family.get("count") or 0) or list(
-                open_row.get("markets") or []
-            ) != list(family.get("markets") or [])
+            changed = _evidence_changed(open_row, family)
             if changed:
                 log.setdefault("entries", []).append(
                     {
@@ -632,7 +959,17 @@ def handle_finding_families(
         task_id = ""
         reason = ""
         status = "ignored"
-        if classification == "strategy_process":
+        owner_job = ""
+        owner_label = ""
+        due_by = ""
+        pin_ticker = ""
+        commands: list[list[str]] = []
+        if classification == "ops_hub":
+            action = "hub"
+            status = "hub"
+            reason = "non-data workflow failure or human review belongs on the ops hub"
+            _record_hub(family, data_dir=data_dir, now=now, reason=reason)
+        elif classification == "strategy_process":
             action = "proposal"
             status = "proposal"
             reason = root_reason or "strategy process change stays with the owner"
@@ -649,8 +986,26 @@ def handle_finding_families(
             action = "waiting"
             status = "waiting"
             reason = "evidence predates the latest fix on this area; waiting for a fresh finding"
-        elif root_reason:
-            if dispatches_today(log, now=now) >= dispatch_cap:
+        elif owner and not owner_overdue:
+            owner_job, owner_label = owner
+            due_by = _iso(_add_sessions(now, owner_sessions))
+            action = "scheduled_owner"
+            status = "scheduled_owner"
+            reason = f"scheduled owner {owner_label} ({owner_job}) owns the fix; due by {due_by}"
+        elif family_owned_elsewhere(family) and not root_reason:
+            action = "delegated"
+            status = "delegated"
+            reason = family_owned_elsewhere(family)
+        elif root_reason or _p1_needs_root_cause(family):
+            root_reason = root_reason or _p1_needs_root_cause(family)
+            if _family_dispatch_blocked(
+                log,
+                now=now,
+                dispatch_cap=dispatch_cap,
+                family_daily_cap=family_daily_cap,
+                sweep_cap=sweep_cap,
+                sweep_count=family_dispatched_this_sweep,
+            ):
                 action = "cap_reached"
                 status = "capped"
                 reason = root_reason
@@ -666,12 +1021,15 @@ def handle_finding_families(
                         now=now,
                         root_cause=True,
                         log_path=Path(log_path),
+                        reason=root_reason,
                     )
                     or ""
                 )
                 action = "dispatch" if task_id else "deduped"
                 status = "root_cause" if task_id else "deduped"
                 reason = root_reason
+                if task_id:
+                    family_dispatched_this_sweep += 1
         else:
             playbook = family_playbook(family)
             if playbook == "chart_refill" and not chart_used:
@@ -691,10 +1049,45 @@ def handle_finding_families(
                 action = "deduped"
                 status = "deduped"
                 reason = "chart refill already queued this run"
-            elif dispatches_today(log, now=now) >= dispatch_cap:
+            elif playbook == "gap_closure_pin" and not pin_used:
+                pin_ticker = str((family.get("names") or [""])[0])
+                commands = [_pin_command(pin_ticker)]
+                action = "playbook"
+                status = "playbook"
+                reason = (
+                    f"gap-closure pin {pin_ticker} through existing ingest batching; "
+                    "no rememo or ingest spray"
+                )
+                pin_used = True
+                if apply:
+                    try:
+                        completed = subprocess.run(commands[0], check=False, timeout=60)
+                        if completed.returncode != 0:
+                            reason = f"gap-closure pin {pin_ticker} exited nonzero"
+                    except (OSError, subprocess.TimeoutExpired):
+                        reason = f"gap-closure pin {pin_ticker} did not start"
+            elif playbook == "gap_closure_pin" and pin_used:
+                action = "deduped"
+                status = "deduped"
+                reason = "gap-closure pin already queued this run"
+            elif _family_dispatch_blocked(
+                log,
+                now=now,
+                dispatch_cap=dispatch_cap,
+                family_daily_cap=family_daily_cap,
+                sweep_cap=sweep_cap,
+                sweep_count=family_dispatched_this_sweep,
+            ):
                 action = "cap_reached"
                 status = "capped"
-                reason = "global daily dispatch cap"
+                reason = _family_cap_reason(
+                    log,
+                    now=now,
+                    dispatch_cap=dispatch_cap,
+                    family_daily_cap=family_daily_cap,
+                    sweep_cap=sweep_cap,
+                    sweep_count=family_dispatched_this_sweep,
+                )
             else:
                 model = COMPOSER_MODEL
                 task_id = (
@@ -711,6 +1104,8 @@ def handle_finding_families(
                 action = "dispatch" if task_id else "deduped"
                 status = "dispatched" if task_id else "deduped"
                 reason = "no safe playbook; composer-2.5 data task"
+                if task_id:
+                    family_dispatched_this_sweep += 1
         entry = {
             "id": f"ff-{signature}-{now.strftime('%H%M%S')}",
             "kind": "finding",
@@ -728,7 +1123,12 @@ def handle_finding_families(
             "reason": reason,
             "at": _iso(now),
             "family_opened_at": opened_at or _iso(now),
-            "workflow_file": "",
+            "workflow_file": owner_job,
+            "owner_job": owner_job or None,
+            "owner_label": owner_label or None,
+            "due_by": due_by or None,
+            "pin_ticker": pin_ticker or None,
+            "agent_dispatched": False if action == "dispatch" else None,
         }
         log.setdefault("entries", []).append(entry)
         results.append(
@@ -740,9 +1140,14 @@ def handle_finding_families(
                 "task_id": task_id,
                 "model": model,
                 "playbook": playbook,
-                "commands": [_chart_command(budget)]
-                if playbook == "chart_refill" and action == "playbook"
-                else [],
+                "commands": (
+                    [_chart_command(budget)]
+                    if playbook == "chart_refill" and action == "playbook"
+                    else commands
+                ),
+                "owner_job": owner_job,
+                "due_by": due_by,
+                "pin_ticker": pin_ticker,
             }
         )
     log["families"] = [
@@ -779,7 +1184,7 @@ def family_health_findings(
     for family in families:
         if not isinstance(family, dict):
             continue
-        if str(family.get("classification") or "") == "info":
+        if str(family.get("classification") or "") in {"info", "ops_hub"}:
             continue
         signature = str(family.get("signature") or "")
         reason = family_needs_root_cause(log, signature, now=now, persistence_days=persistence)
@@ -787,7 +1192,9 @@ def family_health_findings(
         rooted = any(str(row.get("status") or "") == "root_cause" for row in rows)
         proposed = any(str(row.get("status") or "") == "proposal" for row in rows)
         delegated = any(str(row.get("status") or "") == "delegated" for row in rows)
-        if reason and not rooted and not proposed and not delegated:
+        owned = any(str(row.get("status") or "") == "scheduled_owner" for row in rows)
+        held = any(str(row.get("status") or "") in {"hub", "cancelled", "waiting"} for row in rows)
+        if reason and not rooted and not proposed and not delegated and not owned and not held:
             overdue.append(str(family.get("title") or signature))
     data_n = sum(
         1 for row in families if isinstance(row, dict) and row.get("classification") == "data_input"
