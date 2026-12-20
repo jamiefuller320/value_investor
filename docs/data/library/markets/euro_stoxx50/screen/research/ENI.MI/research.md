@@ -1,6 +1,6 @@
 # Eni S.p.A. (ENI.MI) — Research memo
 
-_Version 10 · Updated 2026-12-18T02:26:50.140899+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-20T08:57:36.697991+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: New gas offtake, LNG project steps, EU CCS backing and buybacks support strong_buy; Venezuela activity and commodity or sanction risk keep the overlay at accumulate.
+Call63: outperform
+Rationale: No new news since last refresh; packaged cash flow and project headlines still align with strong_buy, while commodity cyclicality and Venezuela or sanction exposure limit the overlay.
 RiskTags: cyclical, regulatory, leverage, litigation, other
 
 ## Weekly updates
@@ -58,3 +59,23 @@ Venezuela/Argentina LNG, Indonesia Geliga, buybacks and broker themes in file ar
 Equinor ten-year France gas deal (~18TWh from 2027), Japan emergency LNG framework with JOGMEC, and McDermott early scope on Argentina LNG NGL advance gas themes.  
 ~€124m treasury buybacks (8–11 Dec), EU Innovation Fund backing for Ravenna CCS Phase 2, and Venezuela Junin-5 drilling restart feature in the batch.  
 **Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged.
+
+### 2026-12-20T08:51:22.067108+00:00
+No material change: the `news_batch_20261220_085012` pull since 18 Dec only re-indexes the Equinor ten-year France gas supply story.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged.  
+Accumulate overlay stands.
+
+### 2026-12-20T08:53:31.223507+00:00
+No material change: the `news_batch_20261220_085249` pull since the 08:51 UTC refresh is empty.  
+Equinor France gas, buybacks, LNG/CCS and Venezuela themes in file are unchanged.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged; accumulate overlay stands.
+
+### 2026-12-20T08:56:18.616048+00:00
+No material change: the `news_batch_20261220_085526` pull since the 08:53 UTC refresh is empty.  
+On-file gas offtake, buyback, LNG/CCS and Venezuela themes are unchanged.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged; accumulate overlay stands.
+
+### 2026-12-20T08:57:36.697991+00:00
+No material change: the `news_batch_20261220_085618` pull since the 08:56 UTC refresh is empty.  
+Prior gas, buyback, LNG/CCS and Venezuela themes in file are unchanged.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged; accumulate overlay stands.
