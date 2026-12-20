@@ -247,3 +247,24 @@ def board_not_written(monkeypatch):
             data_dir=data_dir, checklist_path=checklist_path
         ),
     )
+
+
+@pytest.fixture(autouse=True)
+def _guard_committed_human_tasks_board_write(monkeypatch):
+    """Only block writes under committed docs/data; tmp_path board writes still persist."""
+    from pathlib import Path
+
+    from value_investor import human_task_cards
+
+    committed = (REPO_ROOT / "docs" / "data").resolve()
+    original = human_task_cards.write_human_tasks_board
+
+    def guarded(*, data_dir=None, checklist_path=None):
+        target = Path(data_dir or human_task_cards.DEFAULT_DATA_DIR).resolve()
+        if target == committed:
+            return human_task_cards.build_human_tasks_board(
+                data_dir=data_dir, checklist_path=checklist_path
+            )
+        return original(data_dir=data_dir, checklist_path=checklist_path)
+
+    monkeypatch.setattr(human_task_cards, "write_human_tasks_board", guarded)
