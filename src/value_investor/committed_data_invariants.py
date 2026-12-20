@@ -142,7 +142,9 @@ def _check_publish_triangle(*, data_dir: Path) -> list[InvariantIssue]:
         parts.append(f"memos missing from research[] ({len(missing)}): {', '.join(missing[:8])}")
     unwired = list(overlay.get("committed_not_wired_in_universe") or [])
     if unwired:
-        parts.append(f"in-universe memos not wired on reports[] ({len(unwired)}): {', '.join(unwired[:8])}")
+        parts.append(
+            f"in-universe memos not wired on reports[] ({len(unwired)}): {', '.join(unwired[:8])}"
+        )
     if not parts:
         parts.append("research publish triangle not cohesive")
     return [InvariantIssue(check="research_publish_triangle", detail="; ".join(parts))]
