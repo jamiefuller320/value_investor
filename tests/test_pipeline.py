@@ -412,6 +412,40 @@ def test_cap_research_verdict_at_accumulate_coerces_buy_slug():
     assert cap_research_verdict_at_accumulate("caution") == "caution"
 
 
+def test_cap_research_verdict_at_accumulate_is_a_ceiling_over_full_vocabulary():
+    from value_investor.research.verdict import VERDICT_LABELS
+    from value_investor.scoring.fcf import cap_research_verdict_at_accumulate
+    from value_investor.scoring.snapshot import merge_research_verdict_into_snapshot
+
+    assert set(VERDICT_LABELS) == {"accumulate", "neutral", "caution", "pass"}
+    for verdict in VERDICT_LABELS:
+        assert cap_research_verdict_at_accumulate(verdict) == verdict
+    expected = {
+        "buy": "accumulate",
+        "confirm": "accumulate",
+        "confirmed": "accumulate",
+        "strong_buy": "accumulate",
+        "Strong Buy": "accumulate",
+        "StrongBuy": "accumulate",
+        "hold": "neutral",
+        "watch": "neutral",
+        "watchlist": "neutral",
+        "warn": "caution",
+        "avoid": "pass",
+        "reject": "pass",
+        "skip": "pass",
+        "Verdict: neutral\nRisk: medium": "neutral",
+    }
+    for raw, capped in expected.items():
+        assert cap_research_verdict_at_accumulate(raw) == capped, raw
+    assert cap_research_verdict_at_accumulate(None) is None
+    assert cap_research_verdict_at_accumulate("") is None
+    merged = merge_research_verdict_into_snapshot(
+        {"ticker": "VSVS.L", "signal": "hold"}, research_verdict="neutral"
+    )
+    assert merged["research_verdict"] == "neutral"
+
+
 def test_enforce_fcf_basis_caps_buy_research_verdict_when_moat_leverage_overlay():
     """Export re-enforcement must coerce buy-tier verdict slugs when overlay applies."""
     from value_investor.scoring.snapshot import enforce_fcf_basis_in_snapshot
