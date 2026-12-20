@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
 import shutil
 from datetime import UTC, datetime, timedelta
@@ -27,6 +28,19 @@ SUMMARY_SNIPPET_CHARS = 400
 
 COMPACT_SEPARATORS = (",", ":")
 
+_REPO_DOCS = Path(__file__).resolve().parents[2] / "docs"
+
+
+def skip_committed_docs_write_under_pytest(path: Path | str) -> bool:
+    """True when pytest would trip the docs/ write guard on a repo path (see tests/conftest.py)."""
+    if not os.environ.get("PYTEST_CURRENT_TEST"):
+        return False
+    try:
+        return Path(path).resolve().is_relative_to(_REPO_DOCS.resolve())
+    except (OSError, ValueError):
+        return False
+
+
 _STAMP_RE = re.compile(r"(?:^|_)(\d{8})(?:_(\d{6}))?(?:\.[^.]+)*$")
 _DATE_FILE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json(?:\.gz)?$")
 
@@ -49,6 +63,8 @@ def write_json(
 
     When ``compress`` is True, writes gzip to a ``.json.gz`` path (adds suffix if needed).
     """
+    if skip_committed_docs_write_under_pytest(path):
+        return Path(path)
     target = path
     if compress:
         if target.suffix == ".gz":

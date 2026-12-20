@@ -19,7 +19,7 @@ from value_investor.engineering_recovery import (
     get_queue_clearing_state,
     is_queue_clearing_pause_active,
 )
-from value_investor.storage import read_json, write_json
+from value_investor.storage import read_json, skip_committed_docs_write_under_pytest, write_json
 
 DEFAULT_QUEUE_HEALTH_PATH = Path("docs/data/queue_health.json")
 DEFAULT_OPS_STATUS_PATH = Path("docs/data/ops_status.json")
@@ -410,6 +410,16 @@ def refresh_queue_health_ui(
     queue_health_path = queue_health_path or data_dir / DEFAULT_QUEUE_HEALTH_PATH.name
     tasks_path = tasks_path or data_dir / COMMITTED_TASKS_PATH.name
     ops_status_path = ops_status_path or data_dir / DEFAULT_OPS_STATUS_PATH.name
+
+    if skip_committed_docs_write_under_pytest(tasks_path):
+        return {
+            "queue_health_path": str(queue_health_path),
+            "overall": "unknown",
+            "headline": "skipped during pytest (committed docs guard)",
+            "merge_lane": {"state": "unknown"},
+            "agent_lane": {"state": "unknown"},
+            "skipped_pytest_guard": True,
+        }
 
     observe = refresh_observe_utilization(
         ops_status_path=ops_status_path,

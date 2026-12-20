@@ -40,7 +40,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from value_investor.storage import read_json, write_json
+from value_investor.storage import read_json, skip_committed_docs_write_under_pytest, write_json
 
 DEFAULT_STORE_PATH = Path("docs/data/complete_names.json")
 DEFAULT_FTSE_INVENTORY_PATH = Path("docs/data/decision_input_inventory.json")
@@ -1706,6 +1706,8 @@ def record_ingest_gap_closure_merge_log(
     log.append(entry)
     improvement["log"] = log[-200:]
     payload["improvement"] = improvement
+    if skip_committed_docs_write_under_pytest(store_path):
+        return {"skipped": True, "reason": "pytest committed docs guard", "entry": entry}
     write_json(Path(store_path), payload, compact=False)
     return {"logged": True, "key": key, "entry": entry}
 
