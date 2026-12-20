@@ -2612,6 +2612,33 @@ def test_guard_signals_dataframe_persists_labelled_dual_fcf_dividend_coverage():
     assert prompts and "dual fcf/dividend cover" in str(prompts[0]).lower()
 
 
+def test_guard_screening_snapshot_export_flags_headline_yield_fcf_mismatch():
+    from value_investor.scoring.fcf import HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER
+    from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
+
+    filing_fcf = 31_800_000.0
+    market_cap = 476_000_000.0
+    dividends = 26_000_000.0
+    cover = filing_fcf / dividends
+    guarded = guard_screening_snapshot_export(
+        {
+            "ticker": "ALFA.L",
+            "signal": "strong_buy",
+            "adjusted_signal": "strong_buy",
+            "conviction_score": 0.9,
+            "market_cap": market_cap,
+            "dividends_paid": dividends,
+            "fcf_dividend_coverage_net": cover,
+            "free_cashflow": filing_fcf,
+            "screening_inputs": {"dividend_yield_raw": 0.91},
+            "fcf": {"filing_aligned": filing_fcf, "currency": "GBP"},
+        }
+    )
+    assert guarded.get("headline_dividend_yield_fcf_mismatch_flagged") is True
+    assert HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER in str(guarded.get("action_note") or "")
+    assert guarded["adjusted_signal"] == "strong_buy"
+
+
 def _itv_three_way_research_tree(tmp_path: Path) -> None:
     sources = tmp_path / "research" / "ITV.L" / "sources"
     filings = sources / "filings" / "bodies"
