@@ -30,9 +30,7 @@ from value_investor.strategy_book_signals import repo_paths
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN_OBSERVE_AT_PIN = (
-    Path(__file__).resolve().parent
-    / "fixtures"
-    / "strategy_book_observe_at_forward_walk_pin.py"
+    Path(__file__).resolve().parent / "fixtures" / "strategy_book_observe_at_forward_walk_pin.py"
 )
 
 # Pins episode data_commit fields; docs come from the committed tree at test time.
