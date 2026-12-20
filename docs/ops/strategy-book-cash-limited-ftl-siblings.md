@@ -53,7 +53,11 @@ back-labelling of prior marks.
 ## Pseudo-deposit ramp (both books)
 
 1. **Opening:** One month of expected spend at first cold-start session:
-   `trailing_signal_rate × average_stake × 21`.
+   `trailing_signal_rate × average_stake × 21`. Before any post–cold-start fills
+   exist, **trailing rate is seeded** from v0 forward fill history on
+   `[2026-11-10, cold_start)` (sizing only — no marks or P&L carried over).
+   **Stake guess** for the opening pot is the documented nominal **100** units when
+   no stakes have printed yet.
 2. **Monthly credit:** `trailing_signal_rate × average_stake` at each month
    boundary until self-funding.
 3. **Stop deposits** when cumulative **gross exit proceeds** (stake + fair-cost

@@ -11,18 +11,23 @@ import pytest
 from value_investor.strategy_book_cash_limited_ftl_siblings import (
     COLUMN_LADDER,
     COLUMN_PRIMARY,
+    COLD_START_DATE,
     DAILY_SPEND_CAP_SHARE,
     MIN_STAKE_UNITS,
+    OPENING_RATE_ANCHOR,
     REGISTRATION_A,
     REGISTRATION_B,
     STAKE_DIVISOR_SESSIONS,
     _build_forward_names,
     _mark_to_market,
     _settle_closes,
+    _weekday_sessions_between,
     minimum_stake_units,
+    opening_rate_design,
     refresh_cash_limited_ftl_siblings,
     simulate_cash_book,
 )
+from value_investor.strategy_book_rules import STAKE_UNITS
 from value_investor.strategy_book_observe import (
     Download,
     F9Fact,
@@ -89,6 +94,11 @@ def _spec(
     )
 
 
+def _seed_v0_rate_history(cold: date, *, fills_per_session: int = 1) -> dict[str, int]:
+    history = _weekday_sessions_between(OPENING_RATE_ANCHOR, cold - timedelta(days=1))
+    return {day.isoformat(): fills_per_session for day in history}
+
+
 def _signal_row(fill: date, *, signal: date | None = None) -> dict:
     signal = signal or fill
     return {
@@ -106,6 +116,7 @@ def _run_book(
     fill: date,
     signal_rate: dict[str, int],
     exit_column: str = COLUMN_LADDER,
+    merge_v0_seed: bool = True,
 ) -> dict:
     spec = _spec(closes, signal_index=1, start=cold_start)
     opts = options_for("forward")
@@ -116,6 +127,11 @@ def _run_book(
     names, by_key = _build_forward_names([spec], opts)
     cal = [d for d in spec.sessions or [] if d >= cold_start]
     cal_text = [d.isoformat() for d in cal]
+    merged_rate = dict(signal_rate)
+    if merge_v0_seed:
+        seeded = _seed_v0_rate_history(cold_start)
+        seeded.update(signal_rate)
+        merged_rate = seeded
     return simulate_cash_book(
         names=names,
         name_by_key=by_key,
@@ -125,10 +141,54 @@ def _run_book(
         signals=[_signal_row(fill)],
         cold_start=cold_start,
         exit_column=exit_column,
-        signal_rate_by_day=signal_rate,
+        signal_rate_by_day=merged_rate,
         scoring_date=cal[-1],
         min_stake=MIN_STAKE_UNITS,
     )
+
+
+def test_opening_rate_seed_from_pre_cold_forward_fills() -> None:
+    cold = date(2026, 12, 22)
+    history = _weekday_sessions_between(OPENING_RATE_ANCHOR, cold - timedelta(days=1))
+    signals_by_day = {day.isoformat(): 1 for day in history}
+    design = opening_rate_design(signals_by_day, anchor=OPENING_RATE_ANCHOR, cold_start=cold)
+    assert design["fill_count_since_anchor"] == len(history)
+    assert design["opening_stake_guess_units"] == STAKE_UNITS
+    assert design["seeded_rate_at_cold_start"] == pytest.approx(1.0)
+
+
+def test_first_post_cold_start_signal_stake_near_nominal_100() -> None:
+    cold = date(2026, 12, 22)
+    days = _weekdays(3, cold)
+    fill = days[0]
+    history = _weekday_sessions_between(OPENING_RATE_ANCHOR, cold - timedelta(days=1))
+    rate_hist = {day.isoformat(): 1 for day in history}
+    rate_hist[fill.isoformat()] = 1
+    spec = _spec([100.0, 100.0, 100.0], signal_index=0, start=cold)
+    opts = options_for("forward")
+    opts.apply_gates = False
+    opts.apply_memo = False
+    opts.apply_f9 = False
+    opts.entry_not_before = cold
+    names, by_key = _build_forward_names([spec], opts)
+    book = simulate_cash_book(
+        names=names,
+        name_by_key=by_key,
+        calendar=days,
+        calendar_text=[d.isoformat() for d in days],
+        options=opts,
+        signals=[_signal_row(fill)],
+        cold_start=cold,
+        exit_column=COLUMN_LADDER,
+        signal_rate_by_day=rate_hist,
+        scoring_date=days[-1],
+        min_stake=MIN_STAKE_UNITS,
+    )
+    opening = book["deposits"][0]["amount"]
+    assert opening == pytest.approx(STAKE_UNITS * STAKE_DIVISOR_SESSIONS)
+    assert book["trades_taken"] == 1
+    assert book["taken"][0]["stake"] == pytest.approx(STAKE_UNITS, rel=0.02)
+    assert not any(row.get("reason") == "insufficient_cash" for row in book["skipped"])
 
 
 def test_minimum_stake_follows_fair_cost_model() -> None:
@@ -142,20 +202,31 @@ def test_cash_sizing_and_daily_cap_use_available_cash_only() -> None:
     cold = START
     days = _weekdays(3, cold)
     fill = days[2]
-    rate = {d.isoformat(): 0 for d in days}
+    rate: dict[str, int] = {}
+    pre_cold = _weekday_sessions_between(OPENING_RATE_ANCHOR, cold - timedelta(days=1))
+    for day in pre_cold[:-3]:
+        rate[day.isoformat()] = 0
+    for day in pre_cold[-3:]:
+        rate[day.isoformat()] = 1
     rate[fill.isoformat()] = 1
     book = _run_book(
         closes=[100.0] * len(days),
         cold_start=cold,
         fill=fill,
         signal_rate=rate,
+        merge_v0_seed=False,
     )
     assert book["trades_taken"] == 1
     stake = book["taken"][0]["stake"]
     pre_entry_cash = book["metrics"]["end_cash"] + stake
-    # index+1 window includes the fill session: trailing rate 1/3.
-    trailing_rate = 1.0 / 3.0
-    uncapped = pre_entry_cash / (trailing_rate * STAKE_DIVISOR_SESSIONS)
+    from value_investor.strategy_book_cash_limited_ftl_siblings import (
+        _trailing_signal_rate_at_session,
+    )
+
+    rate_at_fill = _trailing_signal_rate_at_session(
+        rate, fill, earliest=OPENING_RATE_ANCHOR
+    )
+    uncapped = pre_entry_cash / (rate_at_fill * STAKE_DIVISOR_SESSIONS)
     cap = DAILY_SPEND_CAP_SHARE * pre_entry_cash
     assert uncapped > cap
     assert stake == pytest.approx(cap)
@@ -168,9 +239,8 @@ def test_forward_takes_still_open_episode_and_marks_daily() -> None:
     fill = days[1]
     # Rise after entry; avoid quick ladder exit.
     closes = [100.0, 100.0, 100.0, 102.0, 104.0, 106.0, 108.0, 110.0]
-    rate = {fill.isoformat(): 1}
-    for d in days:
-        rate.setdefault(d.isoformat(), 0)
+    rate = dict(_seed_v0_rate_history(cold))
+    rate[fill.isoformat()] = rate.get(fill.isoformat(), 0) + 1
     spec = _spec(closes, signal_index=1, start=cold)
     opts = options_for("forward")
     opts.apply_gates = False

@@ -51,6 +51,7 @@ from value_investor.strategy_book_sibling_slots import (
 CAPITAL_EPOCH_ID = "cash-limited-ftl-pair-v0"
 FREEZE_MARKER_ID = "cash-limited-ftl-pair-seal-2026-12-20"
 COLD_START_DATE = date(2026, 12, 20)
+OPENING_RATE_ANCHOR = date(2026, 11, 10)
 
 REGISTRATION_A = "sibling-cash-limited-ftl-primary-v0"
 REGISTRATION_B = "sibling-cash-limited-ftl-no-deadline-v0"
@@ -191,16 +192,63 @@ def buy_signals(
     return rows
 
 
-def _trailing_signal_rate(signals_by_day: dict[str, int], calendar: list[str], index: int) -> float:
-    if index < 1:
-        return 0.0
-    end = index
-    start = max(0, end - TRAILING_SIGNAL_SESSIONS)
-    window = calendar[start:end]
+def _weekday_sessions_between(start: date, end: date) -> list[date]:
+    if end < start:
+        return []
+    days: list[date] = []
+    cursor = start
+    while cursor <= end:
+        if cursor.weekday() < 5:
+            days.append(cursor)
+        cursor += timedelta(days=1)
+    return days
+
+
+def _trailing_signal_rate_at_session(
+    signals_by_day: dict[str, int],
+    session: date,
+    *,
+    earliest: date,
+) -> float:
+    """Mean fills per session over up to ``TRAILING_SIGNAL_SESSIONS`` weekdays before ``session``."""
+    window: list[date] = []
+    cursor = session
+    while len(window) < TRAILING_SIGNAL_SESSIONS:
+        cursor -= timedelta(days=1)
+        if cursor < earliest:
+            break
+        if cursor.weekday() < 5:
+            window.append(cursor)
+    window.reverse()
     if not window:
         return 0.0
-    count = sum(signals_by_day.get(day, 0) for day in window)
+    count = sum(signals_by_day.get(day.isoformat(), 0) for day in window)
     return count / len(window)
+
+
+def opening_rate_design(
+    signals_by_day: dict[str, int],
+    *,
+    anchor: date,
+    cold_start: date,
+) -> dict[str, Any]:
+    """Sizing-only seed from v0 forward fills before cold start (no marks / P&L)."""
+    history = _weekday_sessions_between(anchor, cold_start - timedelta(days=1))
+    fill_count = sum(signals_by_day.get(day.isoformat(), 0) for day in history)
+    seeded_rate = _trailing_signal_rate_at_session(
+        signals_by_day, cold_start, earliest=anchor
+    )
+    return {
+        "source": "v0_forward_fill_history",
+        "anchor_session": anchor.isoformat(),
+        "before_cold_start_only": True,
+        "purpose": "sizing_parameter_no_pnl_or_marks_carried_over",
+        "fill_count_since_anchor": fill_count,
+        "seeded_rate_at_cold_start": seeded_rate,
+        "trailing_sessions": TRAILING_SIGNAL_SESSIONS,
+        "opening_stake_guess_units": STAKE_UNITS,
+        "opening_cash_formula": "seeded_rate_at_cold_start * opening_stake_guess_units * 21",
+    }
 
 
 def _month_start_sessions(calendar: list[str]) -> list[int]:
@@ -396,15 +444,8 @@ def simulate_cash_book(
     for day, count in signal_rate_by_day.items():
         signals_by_day[day] = count
 
-    initial_rate = 0.0
-    for row in signals:
-        if _parse_day(_iso(row.get("fill_session"))) >= cold_start:
-            initial_rate = max(initial_rate, 1.0)
-            break
-    if initial_rate <= 0 and signals:
-        initial_rate = max(1.0, len(signals) / max(len(calendar), 1))
-
     stake_guess = STAKE_UNITS
+    rate_earliest = OPENING_RATE_ANCHOR
     cash = 0.0
     deposits: list[dict[str, Any]] = []
     deposit_flows: dict[str, float] = {}
@@ -426,7 +467,9 @@ def simulate_cash_book(
     for index, session in enumerate(calendar):
         session_text = session.isoformat()
         if session >= cold_start and not opening_applied:
-            rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1) or initial_rate
+            rate = _trailing_signal_rate_at_session(
+                signals_by_day, session, earliest=rate_earliest
+            )
             avg_stake = statistics.fmean(stake_path) if stake_path else stake_guess
             opening_cash = rate * avg_stake * SESSIONS_PER_MONTH
             cash = opening_cash
@@ -437,6 +480,8 @@ def simulate_cash_book(
                     "kind": "opening_one_month_expected_spend",
                     "trailing_signal_rate": rate,
                     "average_stake": avg_stake,
+                    "opening_stake_guess_units": stake_guess,
+                    "rate_anchor_session": rate_earliest.isoformat(),
                 }
             )
             deposit_flows[session_text] = opening_cash
@@ -445,7 +490,9 @@ def simulate_cash_book(
         while month_start_index < len(month_starts) and month_starts[month_start_index] == index:
             month_day = calendar_text[index]
             if _parse_day(month_day) >= cold_start and opening_applied and not deposits_stopped:
-                rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1)
+                rate = _trailing_signal_rate_at_session(
+                    signals_by_day, session, earliest=rate_earliest
+                )
                 avg_stake = statistics.fmean(stake_path) if stake_path else stake_guess
                 month_spend = rate * avg_stake * SESSIONS_PER_MONTH
                 if month_start_index > 0:
@@ -498,7 +545,9 @@ def simulate_cash_book(
         )
 
         if session >= cold_start and not blocked:
-            rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1)
+            rate = _trailing_signal_rate_at_session(
+                signals_by_day, session, earliest=rate_earliest
+            )
             daily_cap = DAILY_SPEND_CAP_SHARE * cash if cash > 0 else 0.0
             day_spend = 0.0
             for row in by_fill.get(session_text, []):
@@ -795,6 +844,11 @@ def refresh_cash_limited_ftl_siblings(
     calendar_text = [day.isoformat() for day in calendar_dates]
     options = forward_ctx["options"]
     min_stake, min_rationale = minimum_stake_units()
+    opening_design = opening_rate_design(
+        dict(signals_by_day_all),
+        anchor=OPENING_RATE_ANCHOR,
+        cold_start=COLD_START_DATE,
+    )
 
     names_a, by_key_a = _build_forward_names(forward_ctx["specs"], options)
     book_a = simulate_cash_book(
@@ -861,6 +915,9 @@ def refresh_cash_limited_ftl_siblings(
         "influences_live": False,
         "observe_only": True,
         "owner_approved_depart_fixed_stake_v0": "2026-12-20",
+        "design": {
+            "opening_rate_seed": opening_design,
+        },
         "sizing": {
             "stake_formula": "available_cash / (trailing_60_session_mean_signals * 21)",
             "daily_spend_cap_share": DAILY_SPEND_CAP_SHARE,

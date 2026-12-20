@@ -7,6 +7,19 @@
   "influences_live": false,
   "observe_only": true,
   "owner_approved_depart_fixed_stake_v0": "2026-12-20",
+  "design": {
+    "opening_rate_seed": {
+      "source": "v0_forward_fill_history",
+      "anchor_session": "2026-11-10",
+      "before_cold_start_only": true,
+      "purpose": "sizing_parameter_no_pnl_or_marks_carried_over",
+      "fill_count_since_anchor": 95,
+      "seeded_rate_at_cold_start": 3.2758620689655173,
+      "trailing_sessions": 60,
+      "opening_stake_guess_units": 100,
+      "opening_cash_formula": "seeded_rate_at_cold_start * opening_stake_guess_units * 21"
+    }
+  },
   "sizing": {
     "stake_formula": "available_cash / (trailing_60_session_mean_signals * 21)",
     "daily_spend_cap_share": 0.12,
@@ -21,7 +34,7 @@
       "self_funding": "trailing_21_session_exit_proceeds >= month_spend_target"
     }
   },
-  "generated_at": "2026-12-20T22:26:54.558009+00:00",
+  "generated_at": "2026-12-20T22:29:34.864543+00:00",
   "signal_count": 0,
   "calendar_sessions": 1,
   "forward_load_errors": [],
@@ -40,10 +53,12 @@
     "deposits": [
       {
         "session": "2026-12-20",
-        "amount": 0.0,
+        "amount": 6879.310344827587,
         "kind": "opening_one_month_expected_spend",
-        "trailing_signal_rate": 0.0,
-        "average_stake": 100
+        "trailing_signal_rate": 3.2758620689655173,
+        "average_stake": 100,
+        "opening_stake_guess_units": 100,
+        "rate_anchor_session": "2026-11-10"
       }
     ],
     "deposits_stopped": false,
@@ -53,8 +68,8 @@
       "capital_days_return": null,
       "idle_cash_share": 0.0,
       "average_stake": null,
-      "end_nav": 0.0,
-      "end_cash": 0.0,
+      "end_nav": 6879.310344827587,
+      "end_cash": 6879.310344827587,
       "min_stake_units": 1.0
     }
   },
@@ -69,10 +84,12 @@
     "deposits": [
       {
         "session": "2026-12-20",
-        "amount": 0.0,
+        "amount": 6879.310344827587,
         "kind": "opening_one_month_expected_spend",
-        "trailing_signal_rate": 0.0,
-        "average_stake": 100
+        "trailing_signal_rate": 3.2758620689655173,
+        "average_stake": 100,
+        "opening_stake_guess_units": 100,
+        "rate_anchor_session": "2026-11-10"
       }
     ],
     "deposits_stopped": false,
@@ -82,8 +99,8 @@
       "capital_days_return": null,
       "idle_cash_share": 0.0,
       "average_stake": null,
-      "end_nav": 0.0,
-      "end_cash": 0.0,
+      "end_nav": 6879.310344827587,
+      "end_cash": 6879.310344827587,
       "min_stake_units": 1.0
     }
   },
