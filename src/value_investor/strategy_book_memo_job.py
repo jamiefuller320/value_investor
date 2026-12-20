@@ -30,11 +30,11 @@ from value_investor.gate_store_history import GateHistory
 from value_investor.library_decision_input_inventory import _memo_as_of
 from value_investor.market_paper_shard import session_defaults_for_market
 from value_investor.paper_fund import BUY_SIGNALS
+from value_investor.price_charts import chart_filename
 from value_investor.research.timeline import get_research_as_of
 from value_investor.research.weekday_rememo import DEFAULT_MIN_HEADROOM_USD
 from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import write_json
-from value_investor.price_charts import chart_filename
 from value_investor.strategy_book_rules import (
     COLUMN_PRIMARY,
     UnknownMarketClose,
@@ -724,7 +724,7 @@ def memo_requests_for_pending_fills(
     if not keys:
         return []
     by_market: dict[str, set[str]] = {}
-    for market, ticker, session in keys:
+    for market, _ticker, session in keys:
         by_market.setdefault(market, set()).add(session)
     requests: list[MemoRequest] = []
     for market, sessions in sorted(by_market.items()):
