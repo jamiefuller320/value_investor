@@ -1,60 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T02:48:49.371656+00:00",
+  "generated_at": "2026-12-20T02:39:18.558827+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
-  "checklist_updated_at": "2026-12-18",
+  "checklist_updated_at": "2026-12-19",
   "counts": {
     "new_info": 8,
-    "unacked": 39,
+    "unacked": 41,
     "acked": 34,
     "automated": 22,
-    "human": 81
+    "human": 83
   },
   "tasks": [
-    {
-      "id": "weekday-engineering-parked-backlog-clear",
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
-      "automated": false,
-      "cadence": "weekday",
-      "section_id": "weekday",
-      "section_title": "Weekday (Mon–Fri)",
-      "doc_path": "docs/ops/ops-monitor.md",
-      "doc_anchor": "engineering-parked-backlog-clearing",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-19T02:44:24.147619+00:00",
-        "fingerprint": "2283b63e12ce3b32",
-        "bullets": [
-          "Parked tasks: 1 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-19T02:44:24.147619+00:00",
-          "Traffic pause active: False",
-          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
-        ],
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "ack_sufficient": false,
-        "auto_ackable": false,
-        "ack_reason": "attention_parked_remaining"
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-12-06T02:42:01.613686+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "c0c3ee56f97eb146"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
     {
       "id": "sunday-assessment-scoreboard",
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
@@ -70,7 +29,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-19T02:43:20.189484+00:00",
+        "updated_at": "2026-12-20T02:38:18.393586+00:00",
         "fingerprint": "653b9f9ca8ea3ac7",
         "bullets": [
           "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -111,7 +70,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Admitted shard epoch-0 watch · 22",
-        "updated_at": "2026-12-19T01:36:42.058377+00:00",
+        "updated_at": "2026-12-20T02:08:05.471734+00:00",
         "fingerprint": "dab51f8108b1ddf9",
         "bullets": [
           "euro_depth: phase=3 ai=False knob=False holdings=34",
@@ -139,6 +98,47 @@
       "ack_sufficient": false
     },
     {
+      "id": "weekday-engineering-parked-backlog-clear",
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "automated": false,
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/ops-monitor.md",
+      "doc_anchor": "engineering-parked-backlog-clearing",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "1 attention-parked eng tasks",
+        "updated_at": "2026-12-20T00:12:25.018143+00:00",
+        "fingerprint": "2283b63e12ce3b32",
+        "bullets": [
+          "Parked tasks: 1 (attention ~1)",
+          "Queue-clearing pause active: False — evaluated 2026-12-20T02:39:05.836460+00:00",
+          "Traffic pause active: False",
+          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
+        ],
+        "source_keys": [
+          "engineering_tasks"
+        ],
+        "ack_sufficient": false,
+        "auto_ackable": false,
+        "ack_reason": "attention_parked_remaining"
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-12-06T02:42:01.613686+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "c0c3ee56f97eb146"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "monthly-pr-fix-common-issues",
       "title": "Review common PR check / merge fix-request reasons",
       "summary": "Run `ftse-project-traffic common-issues` (or read docs/data/pr_fix_occasions.json). Identify recurring CI or merge-conflict failure reasons from human and traffic-controller fix requests, then fix root causes (flakes, path guards, sync races) rather than one-off PR patches.",
@@ -153,10 +153,10 @@
       "approval_label": null,
       "analysis": {
         "headline": "PR fix common issues",
-        "updated_at": "2026-12-18T18:52:04.545691+00:00",
-        "fingerprint": "bbef4bcec0fa52cc",
+        "updated_at": "2026-12-19T03:27:56.439206+00:00",
+        "fingerprint": "375457aee49261a7",
         "bullets": [
-          "Occasions logged: 484",
+          "Occasions logged: 490",
           "validate failed: 12",
           "PR mergeable=CONFLICTING against main: 7",
           "validate check failed: 7",
@@ -757,6 +757,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "2510f27b2d4a87c6",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-strategy-book-version-review-1-deadline",
+      "title": "Strategy book version review 1 — fail-to-launch deadline",
+      "summary": "Owner decision (2026-12-19): read docs/ops/strategy-book-version-review-1-pack.md and decide whether the primary exit keeps the 63-session fail-to-launch deadline or promotes a ladder without it (252-session time cap unchanged). May be an early review before the thickness gate if the owner records an exception to plan rule 4. Promote at most one change into a new registration_id, or keep owner-strategy-book-v0. Log the outcome in docs/data/strategy_book_version_reviews.json when the review completes. This task does not flip forward_live or open live capital.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-book-version-review-1-pack.md",
+      "doc_anchor": "owner-decision",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-version-review-1-pack.md#owner-decision",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "e1abd08201e8f9f2",
         "bullets": [],
         "source_keys": []
       },
@@ -1501,6 +1532,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "2355ae573bf63e52",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "weekday-finding-family-proposals",
+      "title": "Accept or Discuss strategy proposals from finding families",
+      "summary": "When ops-monitor groups a finding family as a strategy process change (gate threshold, rule, book design, or memo policy), the proposal lands on the Daily hub via the existing Accept/Discuss bundle. Open Automation → Daily and Accept or Discuss each finding_family proposal. Accept records the review. Discuss is the pickup. Data never applies the knob. Data-input families are healed by the automated loop and do not need this step.",
+      "automated": false,
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/data-self-heal.md",
+      "doc_anchor": "finding-families",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/data-self-heal.md#finding-families",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "8f4e1d13e15031ae",
         "bullets": [],
         "source_keys": []
       },

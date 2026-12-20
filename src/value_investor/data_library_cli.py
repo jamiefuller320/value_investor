@@ -2663,14 +2663,39 @@ def cmd_ingest_hunt_slice(args: argparse.Namespace) -> int:
 
 
 def cmd_ingest_hunt_finish(args: argparse.Namespace) -> int:
-    _path, state = _hunt_state(args)
+    path, state = _hunt_state(args)
     if args.lane == "maintenance":
         from value_investor.ingest_hunt import finish_maintenance_hunt
 
         payload = finish_maintenance_hunt(state, library_root=args.root)
     else:
-        payload = {"lane": args.lane, "finished": True, "matrix_parallel_enabled": False}
+        from value_investor.ingest_lane_early_stop import (
+            hunt_run_early_stop,
+            write_lane_run_summary,
+        )
+
+        early_stop = hunt_run_early_stop(state)
+        names_processed = int(state.get("run_names_processed") or 0)
+        lane_key = str(state.get("hunt_lane") or args.lane)
+        payload = {
+            "lane": args.lane,
+            "hunt_lane": lane_key,
+            "finished": True,
+            "matrix_parallel_enabled": False,
+            "early_stop": early_stop,
+            "names_processed": names_processed,
+        }
+        try:
+            write_lane_run_summary(
+                lane=lane_key,
+                early_stop=early_stop,
+                names_processed=names_processed,
+                path=args.root / "ingest_lane_last_run.json",
+            )
+        except OSError:
+            pass
     payload["lane"] = args.lane
+    _save_hunt_state(path, state)
     if args.json or args.json_path is not None:
         _emit_cli_json(payload, args)
     return 0

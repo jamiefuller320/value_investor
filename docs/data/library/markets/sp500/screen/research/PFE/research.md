@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 53 · Updated 2026-12-18T02:15:17.073468+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-19T14:25:05.673493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.75
-Rationale: Research weakens the buy case: the 15 Dec 8-K’s below-Street 2027 outlook and ~US$5bn patent headwinds sit with target cuts and ongoing dividend–cliff risk in press; pipeline wins remain largely press-only.
+Call63: underperform
+Rationale: Research still weakens the buy case: filed sub-Street 2027 guidance and patent-cliff headwinds dominate; post-8-K target cuts and weak price action outweigh bullish commentary and Artios IPO colour.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -261,3 +262,13 @@ EU Talzenna–Xtandi label expansion and ELREXFIO Phase III commentary are posit
 The 18 Dec batch is mostly follow-on press on the 15 Dec 8-K **2027 outlook** (patent-cliff headwinds, share reaction, dividend debate); EU **Talzenna–Xtandi** expansion and Citi **Hold** are commentary only.  
 Iambic preclinical Ibrance comparison and Lilly revenue trends are competitive or sector colour; several items are options quote pages.  
 No new SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation is unchanged in the file set.
+
+### 2026-12-19T13:59:36.344820+00:00
+The 19 Dec batch is mostly follow-on press on the **15 Dec 8-K** 2027 outlook (sub-US$61bn sales, ~US$7.5bn 2028 patent hit), dividend debate, and a technical note on shares breaking below US$26.24 support.  
+Argus kept **Buy** but cut its target to **US$34**; press reports Pfizer-backed **Artios** filed for a US IPO (registration statement, not a Pfizer filing).  
+No new Pfizer SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation is unchanged in the file set.
+
+### 2026-12-19T14:25:05.673493+00:00
+No material change since the 13:59 refresh.  
+The 14:24 news batch is empty; no Pfizer-specific fundamental news.  
+No new SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation and dividend–patent-cliff themes are unchanged in the file set.

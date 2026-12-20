@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 35 · Updated 2026-12-18T01:56:14.748589+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-19T14:11:18.957461+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.55
-Rationale: Nine-month OCF of $122.7B on the filed 10-Q supports the screen, but 17 Dec Senate testimony adds expanded export probes, penalty rhetoric and a DOJ-investigation call on Huang that weaken the strong buy case.
+Call63: underperform
+Rationale: Nine-month OCF of $122.7B on the filed 10-Q supports the screen, but entity-list press on a backed cloud firm and unresolved export, governance and control-weakness overhang weaken the buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -171,3 +172,13 @@ Governance and regulatory overhang from the 16 Dec refresh is unchanged; the 17 
 17 Dec Commerce Secretary Lutnick told the Senate Banking Committee direct Nvidia-to-China chip flows were unlikely, lifting shares sharply while bipartisan senators vowed to widen the AI chip-export probe.  
 Press cites Sen. Banks calling for a Justice Department investigation of CEO Jensen Huang and Lutnick saying chip makers must face tough smuggling penalties.  
 No new SEC filing bodies in the pack; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.
+
+### 2026-12-19T13:40:05.142021+00:00
+19 Dec press cites Commerce blacklisting a Tokyo cloud firm Nvidia once backed; shares reportedly kept climbing amid broader market strength.  
+Coverage adds a Senate letter on the timing of Huang’s reinstatement; the batch is mostly options pages and third-party valuation pieces—not new SEC disclosures.  
+No new filing bodies in the pack; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q; regulatory and governance overhang is unchanged versus the 18 Dec refresh.
+
+### 2026-12-19T14:11:18.957461+00:00
+No material change in this pull: since 13:40 the batch is unrelated Anthropic and Rivian headlines—not Nvidia company or regulatory news.  
+No new SEC filing bodies in the pack; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.  
+Regulatory and governance overhang is unchanged versus the 13:40 refresh; the quantitative screen signal is now buy.

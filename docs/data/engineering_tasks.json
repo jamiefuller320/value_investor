@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-19T13:32:59.239888+00:00",
+  "compiled_at": "2026-12-20T00:12:25.018143+00:00",
   "run_at": null,
-  "task_count": 374,
+  "task_count": 378,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6697,6 +6697,158 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261220-04",
+      "area": "ingest",
+      "title": "Finding family 6e2ae9802c9b96ff: Source hosts blocking cloud fetches",
+      "summary": "data defect for Source hosts blocking cloud fetches. Markets: none named. Names: KPN.AS, AZM.MI. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "6e2ae9802c9b96ff",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "KPN.AS",
+          "AZM.MI"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-03",
+      "area": "ingest",
+      "title": "Finding family 29f0fbc8f41c5c01: SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier",
+      "summary": "data defect for SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier. Markets: v0. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "29f0fbc8f41c5c01",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "v0"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-02",
+      "area": "ingest",
+      "title": "Finding family 270028474ac22aae: Recent workflow failure: CI main nightly",
+      "summary": "data defect for Recent workflow failure: CI main nightly. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "270028474ac22aae",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-01",
+      "area": "ingest",
+      "title": "Finding family 86d6f952f350e2c5: GHA failure needs Daily-hub triage",
+      "summary": "data defect for GHA failure needs Daily-hub triage. Markets: finding_family, a31bd84b595f52fa. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "86d6f952f350e2c5",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "finding_family",
+          "a31bd84b595f52fa"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261219-14",
       "area": "ingest",
       "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
@@ -6730,7 +6882,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261219-14.md",
+      "branch_name": "cursor/eng-20261219-14-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-19T13:53:17.844666+00:00"
     },
     {
       "id": "eng-20261219-13",
@@ -7010,7 +7166,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261219-07.md",
+      "branch_name": "cursor/eng-20261219-07-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-19T13:52:39.391583+00:00"
     },
     {
       "id": "eng-20261219-06",
@@ -24235,7 +24395,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-18T17:54:42.126651+00:00",
+    "evaluated_at": "2026-12-20T02:39:05.893360+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -24299,7 +24459,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-19T13:40:16.565827+00:00",
+    "evaluated_at": "2026-12-20T02:39:05.836460+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -24328,5 +24488,5 @@
   "reprioritized_after_task": "eng-20261214-01",
   "workflow_failure_compiled": true,
   "data_self_heal_compiled": true,
-  "generated_at": "2026-12-19T13:32:59.239888+00:00"
+  "generated_at": "2026-12-20T00:12:25.018143+00:00"
 }

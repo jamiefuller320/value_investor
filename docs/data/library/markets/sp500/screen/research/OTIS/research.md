@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 11 · Updated 2026-12-18T01:57:52.225366+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-19T14:26:20.503774+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: 18 Dec batch has no company news; filings still end at the 29 Oct Q3 10-Q. Nine-month Service strength supports the screen buy; unresolved Q4 service-margin commentary is not disproved.
+Call63: outperform
+Rationale: No material news since the morning refresh; filings still end at the 29 Oct Q3 10-Q. Nine-month Service strength supports the screen buy; Q4 margin pressure remains uncorroborated in SEC extracts.
 RiskTags: cyclical, competitive, leverage, pension, litigation, regulatory
 
 ## Weekly updates
@@ -62,4 +63,19 @@ Q3 Service strength versus early-December Q4 service-margin commentary is unchan
 ### 2026-12-18T01:57:52.225366+00:00
 18 Dec news batch: only Yahoo options quote pages; no OTIS-specific developments since the 17 Dec refresh.  
 18 Dec filing refresh unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-19T13:59:19.232225+00:00
+19 Dec batch: Yahoo headline on possible undervaluation versus Service cash flows after ~22% YTD share weakness; no new earnings or filing detail in the pack.  
+19 Dec filing refresh unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-19T14:24:56.774587+00:00
+No material change since the 13:59 refresh: the afternoon news batch is empty.  
+14:24 filing re-fetch unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-19T14:26:20.503774+00:00
+No material change. The 14:26 news batch is empty since the 14:24 refresh.  
+14:26 filing re-fetch unchanged; latest interim remains the 29 Oct Q3 10-Q.  
 Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.

@@ -1,6 +1,6 @@
 # Vistry Group PLC (VTY.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T16:46:05.438613+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T13:28:09.125298+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.64
-Rationale: 30 Nov RNS plans c.£500m Q1 2027 equity, worse FY26 losses and higher H2 debt; the quant buy on extreme P/B is weakened by dilution, liquidity and execution risk despite reset progress.
+Call63: underperform
+Rationale: Research weakens the buy case: the 30 Nov funding and loss outlook is unchanged, and commentary on leverage and dilution outweighs modestly wider screen passes on cheapness.
 RiskTags: cyclical, governance, leverage, key_person, competitive, accounting, regulatory, liquidity
 
 ## Weekly updates
@@ -38,3 +39,8 @@ Quant screen unchanged **Hold** (6/22 models, eight weeks at signal); other news
 30 Nov RNS: Board targets c.£500m equity in Q1 2027; FY26 loss before tax now expected above £345m guidance; H2 average daily net debt slightly above c.£800m.  
 12 Nov AGM remuneration faced ~37% opposition; 30 Nov NED Usman Nabi resigned; voting rights 318,405,003.  
 Quant screen now **Buy** (8/22, week 1); other headlines are syndicated commentary on the equity plan and share fall.
+
+### 2026-12-19T13:28:09.125298+00:00
+No trading or results RNS since the 30 Nov equity and loss guidance; mid‑Dec filings are routine holdings and PDMR notices only.  
+Headlines are syndicated valuation commentary and a fund’s short thesis on understated leverage—no new corporate facts.  
+Quant screen remains **Buy** (9/22, five weeks); timing overlay **accumulate**.

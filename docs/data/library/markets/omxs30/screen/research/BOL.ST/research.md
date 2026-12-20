@@ -1,6 +1,6 @@
 # Boliden AB (publ) (BOL.ST) — Research memo
 
-_Version 8 · Updated 2026-12-18T02:21:25.744835+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-19T13:46:54.339219+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Third-party 2027 volume guidance modestly supports the screen buy after recent weakness, but filings stop at Q3 and capex-heavy TTM FCF plus leverage still partly offset valuation.
+Call63: outperform
+Rationale: Filed Q3 strength and third-party 2027 volume cues mildly support the buy after weakness, but stale filings and capex-heavy TTM FCF with Nexa leverage still temper conviction.
 RiskTags: cyclical, leverage, pension, regulatory, other
 
 ## Weekly updates
@@ -47,4 +48,14 @@ No material change to filed risk picture.
 ### 2026-12-18T02:21:25.744835+00:00
 No new articles in the 18 Dec news batch since the 16 Dec refresh; filings and Yahoo financials were re-fetched without adding releases after Q3 2026 interim.  
 Q3 interim, Nexa-linked leverage and TTM FCF ~SEK 3.75bn amid heavy capex remain as before.  
+No material change.
+
+### 2026-12-19T13:44:00.010614+00:00
+One Traders Union short-term price piece (19 Dec) was added; it is not a company filing or indexed release.  
+Filings and Yahoo were re-fetched 19 Dec; the pack still ends at Q3 2026 interim with TTM FCF ~SEK 3.75bn amid heavy capex.  
+No material change.
+
+### 2026-12-19T13:46:54.339219+00:00
+No new articles in the news batch since the 13:44 UTC refresh; filing and financial sources are unchanged.  
+Q3 2026 interim, Nexa-linked leverage and capex-heavy TTM FCF ~SEK 3.75bn themes stand as before.  
 No material change.
