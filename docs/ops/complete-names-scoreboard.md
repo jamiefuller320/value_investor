@@ -89,10 +89,14 @@ All `auto_fixable=false`.
 
 ## The improvement loop
 
-1. **Pick.** With no active task, take the first target in rank order that is
-   not escalated and is stalled: its count today is no lower than 7 days ago.
-   A target that is shrinking is being handled by existing automation and is
-   left alone. Nothing is drafted until the store has 7 days of history.
+1. **Pick.** With no active task, take the first stalled target in rank order that
+   is not escalated: sort by the target's best (lowest) **P1 serve tier** across
+   its gap rows — strategy-book open holdings, then signal-day names (`signal_day`
+   events in the memo window), then feeders and the rest — then the kind order
+   (completeness → memo delivery → ingest schedule → differentiation), then
+   global gap count descending. A target whose
+   count is already below 7 days ago is left alone. Nothing is drafted until the
+   store has 7 days of history.
 2. **Draft.** Queue one task, area `coverage`, source `complete_names`,
    priority score 60, titled `Data pillar: raise complete names - <target>
    (round N)`. It carries the count, example names, a per-market breakdown,
@@ -100,16 +104,22 @@ All `auto_fixable=false`.
    Every task states that it may add or correct inputs only, with no change to
    gate thresholds, verdict rules, memo age limits or registration parameters.
 3. **Wait.** While the task is open or has a PR open, nothing else is drafted.
-4. **Measure.** Once the task is merged, cancelled, parked or failed, wait 7
-   days, then compare the target with its count at draft. A fall of at least a
-   quarter is logged `improved`, and the loop picks a new target on its next
-   run.
+4. **Measure.** Once the task is merged, cancelled, parked or failed, compare the
+   target count with its count at draft. A fall of at least a quarter logs
+   `improved` immediately (**fast path**); otherwise wait 7 days and measure again
+   (never skip the wait when the gap has not fallen enough).
 5. **Retry or escalate.** Otherwise a second round is drafted at once. After
    two rounds without effect the target is escalated and the loop moves on.
    An escalation clears by itself if the target later falls by a quarter.
 
-The `improvement.log` in the store records every draft, outcome and
-escalation.
+The `improvement.log` in the store records every draft, outcome, escalation,
+and each merged `ingest_gap_closure` / `ingest_trial` engineering task (affected
+ticker gaps before/after at merge time and 7-day net complete for that market
+slice from committed history). History snapshots include per-market complete
+counts for that slice metric.
+
+Daily `check_complete_names` rebuilds the store; `engineering_tasks.mark_task_status`
+appends gap-closure merge rows when those tasks merge.
 
 ### The ingest schedule target
 

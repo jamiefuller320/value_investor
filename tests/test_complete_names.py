@@ -240,6 +240,41 @@ def test_targets_rank_completeness_then_memo_then_differentiation(tmp_path: Path
     assert kinds == sorted(kinds, key=lambda kind: cn._KIND_ORDER[kind])
     assert payload["targets"][0]["id"] == "research_overlay"
     assert all(row["stalled"] is False for row in payload["targets"])
+    assert all("p1_tier" in row for row in payload["targets"])
+
+
+def test_p1_tier_sorts_holdings_gap_before_larger_feeder_gap() -> None:
+    day = DAY0
+    history = [
+        {
+            "date": (day - timedelta(days=7)).isoformat(),
+            "gap_counts": {"sector_verdict": 3, "price_chart": 40},
+            "differentiation": {},
+            "memo_not_ready": 0,
+            "ingest_schedule_issues": 0,
+        }
+    ]
+    today = {
+        "sector_verdict": 3,
+        "price_chart": 40,
+        **{name: 0 for name in cn.INPUTS if name not in {"sector_verdict", "price_chart"}},
+        **{name: 0 for name in cn.DIFFERENTIATION_FLAGS},
+        "memo_delivery": 0,
+        "ingest_schedule": 0,
+    }
+    tier = {
+        "sector_verdict": cn.P1_TIER_HOLDING,
+        "price_chart": cn.P1_TIER_FEEDER_REST,
+        "memo_delivery": cn.P1_TIER_SIGNAL_DAY,
+    }
+    today["memo_delivery"] = 7
+    today["memo_not_ready"] = 7
+    history[0]["memo_not_ready"] = 7
+    targets = cn._ranked_targets(today, history, as_of=day, gap_min_p1_tier=tier)
+    stalled = [row for row in targets if row["stalled"]]
+    assert stalled[0]["id"] == "sector_verdict"
+    assert stalled[1]["id"] == "memo_delivery"
+    assert stalled[2]["id"] == "price_chart"
 
 
 def test_loop_waits_for_stall_then_drafts_one_task(tmp_path: Path) -> None:
@@ -323,6 +358,46 @@ def test_loop_records_improvement(tmp_path: Path) -> None:
     log = json.loads(world.store.read_text())["improvement"]["log"]
     assert log[-1]["event"] == "improved"
     assert log[-1]["count_after"] == 0
+    assert log[-1]["fast_path"] is False
+
+
+def test_loop_fast_path_improved_before_measure_window(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=4)
+    world.run(DAY0)
+    day = DAY0 + timedelta(days=7)
+    world.run(day)
+    drafted = world.loop(day)
+    world.set_task_status(drafted["task_id"], "merged")
+    world.loop(day)
+
+    world.set_overlay_gaps(0)
+    measure = day + timedelta(days=1)
+    world.run(measure)
+    result = world.loop(measure)
+    assert result["action"] == "improved"
+    entry = json.loads(world.store.read_text())["improvement"]["log"][-1]
+    assert entry["fast_path"] is True
+
+
+def test_gap_closure_merge_appends_improvement_log(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    payload = world.run(DAY0)
+    payload["history"][-1]["by_market"] = {"sp500": {"scope": 6, "complete": 2}}
+    _write(world.store, payload)
+    logged = cn.record_ingest_gap_closure_merge_log(
+        {
+            "id": "eng-20261220-99",
+            "source": "ingest_gap_closure",
+            "evidence": {"ticker": "L0", "market_id": "sp500"},
+        },
+        store_path=world.store,
+        as_of=DAY0,
+    )
+    assert logged["logged"] is True
+    entry = json.loads(world.store.read_text())["improvement"]["log"][-1]
+    assert entry["event"] == "gap_closure_merge"
+    assert entry["key"] == "sp500:L0"
+    assert "gaps_before" in entry and "gaps_after" in entry
 
 
 def test_escalation_clears_when_target_improves_and_by_owner(tmp_path: Path) -> None:
