@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T13:17:03+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T16:49:38+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -331,6 +331,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N303 | **Let data self-heal edit contended push and archive-pack files** | Push races are rerun. The loop does not edit gha_commit_artifacts.sh, the ingest push scripts, or universe-filing-archive-pack.yml while the main-push and archive-pack workers are in flight. | The main push contention and archive-pack nightly timeout changes have merged to main. |
 | N304 | **Batch engineering-queue monitor commits** | Engineering-queue recovery and monitor commits were about 62 of the 3,557 main commits on 17 Dec 2026. They already use the fast rebase retry. Batching them was set aside because the 10x cut comes from the per-name ingest and catalogue loops. | The Scheduled run lost to push race finding is still present after the ingest batches land, and engineering-queue commits are a large share of main. |
 | N305 | **Version review 1: remove the 63-session fail-to-launch deadline** | Owner decision pack at docs/ops/strategy-book-version-review-1-pack.md: remove the primary exit's 63-session fail-to-launch sale (keep the ladder and 252-session cap), or keep it until the thickness gate. The no-deadline ladder leads on every replay; its capital view is the one figure still to compute. | Owner decision on docs/ops/strategy-book-version-review-1-pack.md before the first forward fail-to-launch sale (~mid-February 2027); flagged from 2027-02-01 _(machine-checked)_ |
+| N306 | **Strategy book stop-or-change owner read (2027-05-11)** | Regime-aware owner read 2027-05-11 (plan evaluation order): (a) overall n<12 Narrow; (b) Stop if matched-excess upper <+2% or (stressed n>=12 and fair-cost upper <=0 and market-proxy upper <=0); (c) stressed or supportive n<12 Narrow; (d) Continue if regime legs + matched excess >=+2% + memo; (e) else Narrow. Fair-cost minus gross whole-market proxy (derive). Human task adhoc-strategy-book-stop-or-change-2027-05-11. | On or after 2027-05-11 (Europe/London) once strategy_book_observe interim_read is published _(machine-checked)_ |
 
 ---
 

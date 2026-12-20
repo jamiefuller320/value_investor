@@ -724,6 +724,29 @@ def own_market_sectors_insufficient_on_price_only(
     return rows
 
 
+def market_price_chart_coverage_ranks(payload: dict[str, Any]) -> dict[str, float]:
+    """Lowest own-market sector price coverage ratio per library market id.
+
+    Uses the same price-only insufficient sectors as
+    :func:`summarize_price_chart_coverage_gaps`. Markets with no chart-gap sector
+    row rank at ``1.0`` (fully covered for this purpose).
+    """
+    sectors = payload.get("sectors") if isinstance(payload.get("sectors"), dict) else {}
+    gaps = own_market_sectors_insufficient_on_price_only(sectors)
+    by_market: dict[str, list[float]] = {}
+    for row in gaps:
+        market = str(row.get("market") or FTSE_MARKET)
+        member_count = int(row.get("member_count") or 0)
+        if member_count <= 0:
+            continue
+        price_member_count = int(row.get("price_member_count") or 0)
+        by_market.setdefault(market, []).append(price_member_count / member_count)
+    ranks: dict[str, float] = {}
+    for market, ratios in by_market.items():
+        ranks[market] = min(ratios)
+    return ranks
+
+
 def summarize_price_chart_coverage_gaps(payload: dict[str, Any]) -> dict[str, Any]:
     """Counts for ops-monitor price-coverage gaps on the gate store."""
     sectors = payload.get("sectors") if isinstance(payload.get("sectors"), dict) else {}

@@ -1,13 +1,13 @@
 {
   "registration_id": "hsr-mid-v2",
-  "registered_at": "2026-10-13T12:59:43.482443+00:00",
+  "registered_at": "2026-12-20T12:48:09.239254+00:00",
   "status": "registered_holdout_sealed",
   "learning_question": "In US mid caps (point-in-time market-cap ranks 501-1000 among domestic common stocks, the closest US analogue to the FTSE 250 that makes up two thirds of the live FTSE 350), does the frozen screen's buy tier beat a plain top-30% earnings-yield sort of the same names after costs on both? Does the answer agree with hsr-v1 on the S&P 500?",
   "closes": [],
   "supersedes": [
     "hsr-mid-v1"
   ],
-  "screen_code_fingerprint": "7a8397337b38df1f4495daad9f575606e89c00ddae07871efba03d9ed14d4ffb",
+  "screen_code_fingerprint": "a56c66ce6a65957578821ff69287f0cf459fac7d64245d9a8f1efb7622b9ea6e",
   "screen_code_paths": [
     "src/value_investor/models/",
     "src/value_investor/scoring/__init__.py",
@@ -95,6 +95,12 @@
       "before_data": false,
       "change": "Open hsr-mid-v2 after hsr-mid-v1 holdout reveal: normalise Yahoo-style dividend_yield percent\u2192fraction at fetch/library load (L571). Spent holdout evidence stays labelled under spent_epochs; do not reattribute v1 verdicts to this fingerprint.",
       "reason": "Sibling epoch to hsr-v2 for the same L571 dividend-units load fix."
+    },
+    {
+      "at": "2026-12-20",
+      "before_data": false,
+      "change": "Mirrors hsr-v2: slim library run_* snapshot beside each signals CSV (signal rows only).",
+      "reason": "Same close-refresh / history alignment as hsr-v2; scoring unchanged."
     }
   ],
   "related": [
