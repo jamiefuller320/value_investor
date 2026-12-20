@@ -191,6 +191,11 @@ def test_collect_ops_findings_survives_one_crashing_check(monkeypatch, tmp_path:
         raise AttributeError("'float' object has no attribute 'strip'")
 
     monkeypatch.setattr(om, "check_buy_tier_flip_lag", boom)
+    # Hermetic: committed observe freezes must not add findings when checks are mocked.
+    monkeypatch.setattr(
+        "value_investor.observe_freeze.instrument_frozen",
+        lambda *_a, **_k: False,
+    )
     findings, _queue, _checks = om.collect_ops_findings(
         tasks_path=tmp_path / "tasks.json",
         health_log_path=tmp_path / "health.jsonl",
