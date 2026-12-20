@@ -26,9 +26,7 @@ from value_investor.strategy_book_cash_limited_ftl_siblings import (
     refresh_cash_limited_ftl_siblings,
     simulate_cash_book,
 )
-from value_investor.strategy_book_rules import STAKE_UNITS
 from value_investor.strategy_book_observe import (
-    Download,
     F9Fact,
     GateFact,
     MemoFact,
@@ -36,7 +34,7 @@ from value_investor.strategy_book_observe import (
     ScreenFact,
     options_for,
 )
-from value_investor.strategy_book_rules import FAIL_TO_LAUNCH_INDEX
+from value_investor.strategy_book_rules import FAIL_TO_LAUNCH_INDEX, STAKE_UNITS
 
 START = date(2026, 12, 1)
 

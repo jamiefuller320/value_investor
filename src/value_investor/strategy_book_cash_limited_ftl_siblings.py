@@ -17,29 +17,29 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from value_investor.storage import read_json, write_json
-from value_investor.strategy_book_memo_ranking_shadow import collect_candidates
 from value_investor import strategy_book_observe as ob
+from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_forward import (
     _head_commit,
     _load_forward_specs,
     _read_log,
 )
+from value_investor.strategy_book_memo_ranking_shadow import collect_candidates
 from value_investor.strategy_book_observe import (
     COLUMN_LADDER,
     COLUMN_PRIMARY,
     capital_days_return,
     options_for,
 )
-from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_rules import (
     CAPITAL_YEAR_DAYS,
     FAIL_TO_LAUNCH_INDEX,
     FORWARD_STATUS_NAME,
+    GATE_LOG_NAME,
     OBSERVE_STORE_NAME,
     STAKE_UNITS,
+    forward_start_date,
 )
-from value_investor.strategy_book_signals import repo_paths
 from value_investor.strategy_book_sibling_slots import (
     SiblingSlotsOccupied,
     assert_slots_available,
@@ -47,6 +47,7 @@ from value_investor.strategy_book_sibling_slots import (
     occupied_slots,
     register_active_siblings,
 )
+from value_investor.strategy_book_signals import repo_paths
 
 CAPITAL_EPOCH_ID = "cash-limited-ftl-pair-v0"
 FREEZE_MARKER_ID = "cash-limited-ftl-pair-seal-2026-12-20"
