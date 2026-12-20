@@ -875,6 +875,14 @@
           "doc_anchor": "owner-sign-off"
         },
         {
+          "id": "adhoc-strategy-book-stop-or-change-2027-05-11",
+          "title": "Strategy book stop-or-change read (2027-05-11)",
+          "summary": "On or after 2027-05-11 (Europe/London), after the 26-week interim read is published (docs/data/strategy_book_observe.json boards.interim_read.published; finding Strategy book 26-week interim read published), apply the pre-registered owner policy in docs/ops/strategy-reorientation-plan.md (Owner stop-or-change policy): read forward boards.matched_excess and the proof-board bootstrap interval on mature primary episodes versus the same-market buy-tier basket; minimum edge +2% median matched excess. Stamp Continue (median >= +2% and memo layer discriminates per memo calls / ranking shadow), Stop overlay (interval upper < +2%), or Narrow (otherwise, including <12 mature episodes). Stop does not flip forward_live or open live capital; it freezes overlay effort and names the simple-form buy-tier basket candidate. Log the stamp in operational_switches or the next strategy version-review row. Does not replace adhoc-strategy-book-step-5-5-decision.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-reorientation-plan.md",
+          "doc_anchor": "owner-stop-or-change-policy-owner-strategy-book-v0-pre-registered-2026-12-20"
+        },
+        {
           "id": "adhoc-stale-open-pr-rebase",
           "title": "Rebase or close open PRs that conflict with main",
           "summary": "When ops-monitor raises 'Open PR conflicts with main', the named PR no longer merges cleanly into main. Engineering preflight reports it as a non-blocking stale_pr note instead of blocking every task, so the queue keeps moving, but the PR itself stays stuck until someone acts. The PR owner merges main / rebases, or closes the PR if it is superseded. For cursor/eng-* branches the project-traffic conflict-resolve agent may already be dispatched. Ops-monitor never rebases or closes PRs.",

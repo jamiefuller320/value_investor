@@ -245,6 +245,81 @@ Meeting every bar lets the owner consider step 5.5. It does not open live capita
 | 5.4 | **Binding kill switch** and position / drawdown limits on the live path | N13 | Tested by drill |
 | 5.5 | **Small live capital** under the Phase 3 proof standard | N13 | Owner decision |
 
+### Owner stop-or-change policy (`owner-strategy-book-v0`, pre-registered 2026-12-20)
+
+The thickness gate and step 3.2 proof bars say when the learning question is
+false or when live capital may be considered. They do not say what the owner
+does if the timing-and-gating overlay is probably not worth its complexity,
+turnover, and agent cost. This owner policy sits **outside the seal**. It
+scores nothing and needs no new `registration_id`. It complements — and does
+not replace — the registration's 26-week paired-exit interim read
+([registration section 8](strategy-book-registration.md#8-scoring)), which
+compares exits only.
+
+**Evidence roles.** Licensed replays (~9,000 mature episodes on the sealed
+rules, US confirmation median matched excess −0.10%, 96⅔% interval −0.55% to
++0.23%; UK/Europe holdout median +0.26%) are the main evidence on
+rules-based timing and gating. The forward book tests what replays cannot:
+memo / F9-B input-quality binds, real fills, and multi-market cadence.
+
+**Decision date (fixed).** **2027-05-11** (Europe/London calendar), aligned
+with the first **26-week** forward interim read after go-live
+(`forward_start` 2026-11-10; first primary fills from 2026-11-11). Ops-monitor
+publishes the paired-exit interim read when
+`docs/data/strategy_book_observe.json` → `boards.interim_read.published` is
+true (finding **Strategy book 26-week interim read published**). The owner
+decision is due on or after that date, not before.
+
+**Metric and match (forward book only).**
+
+| Field | Definition |
+|-------|------------|
+| **Metric** | **Median matched excess** (percent points per episode) on the primary column |
+| **Episodes** | **Mature** primary forward episodes only: fill at least 63 chart sessions before the scoring date; excludes `provenance_missing`, archive, controls, shadows, and bench columns (same pool as `boards.matched_excess` in the observe store) |
+| **Match** | For each episode, gross return from entry fill to exit fill (or floor for a mature open launched position) minus the gross return of the **benchmark basket** over the same sessions: equal-weight every charted name in that market whose raw `signal` was `buy` or `strong_buy` on the screen run for the entry session, traded name included, whole-screen fallback when fewer than five buy-tier names chart ([registration section 1](strategy-book-registration.md#1-learning-question)) |
+| **Point estimate** | `boards.matched_excess.median` in `docs/data/strategy_book_observe.json` at the decision read |
+| **Uncertainty** | 90% interval of the median from **10,000 block-bootstrap resamples of whole ISO entry weeks** (5th–95th percentile of resampled medians; same method as step 3.2 **Uncertainty** in [strategy-book-proof.md](strategy-book-proof.md)). Prefer the forward block of `docs/data/strategy_book_proof_board.json` when it is populated; otherwise read the interval from the observe boards plus the proof scorer |
+
+**Minimum worthwhile edge (fixed).** **+2%** median matched excess per episode
+(+0.02 as a fraction). Below that, the overlay's complexity is treated as not
+worth carrying; it is also roughly the smallest edge the forward book can
+confirm within a planning horizon at realistic entry rates.
+
+**Memo layer (second leg for Continue).** The replay already showed timing near
+market drift; Continue requires the memo / research layer to show **its own**
+signal, not only positive matched excess. At the decision read, use committed
+stores in order:
+
+1. `docs/data/strategy_book_memo_calls.json` — readout verdict
+   `calls_discriminate` per [strategy-book-memo-calls.md](strategy-book-memo-calls.md)
+   (200 matured 63-session calls gate).
+2. If readout is still `awaiting_data`, read `docs/data/strategy_book_memo_ranking_shadow.json`
+   (`counts_as_evidence` and the 1.5 percentage-point half hurdle).
+3. Beside those, read `docs/data/strategy_book_memo_free_shadow.json` and the
+   memo Call63 calibration board for direction only.
+
+**Outcomes on the decision date** (owner stamps; nothing auto-applies; F8):
+
+| Outcome | When it applies | What the owner does next |
+|---------|-----------------|---------------------------|
+| **Continue** | Median matched excess **≥ +2%** **and** the memo layer satisfies the second leg above | Keep `owner-strategy-book-v0` as the live-path candidate. Pursue execution steps 5.2–5.5 only when step 3.2 proof bars are met (`adhoc-strategy-book-step-5-5-decision`). No new overlay labs needed for this decision |
+| **Stop overlay** | The bootstrap **upper** bound of the 90% interval is **&lt; +2%** | Freeze `owner-strategy-book-v0` as forward archive; stop funding new overlay-only instruments and labs. Name the **simple-form** live-path candidate: hold the buy-tier basket (the matched basket definition above) with its **own** proof bar against a stated market index after costs (assessment prose only until a registration exists). Does not by itself flip `forward_live`, open live capital, or delete history |
+| **Narrow** (inconclusive) | Any other case at the decision date | Forward book keeps running untouched under v0. No new overlay instruments or overlay-only deferred ideas start until the next owner review. Agent and engineering effort shifts to testing whether buy-tier selection itself beats the market after costs |
+
+**Cannot classify (treat as Narrow).** Fewer than **12** mature primary
+episodes with a non-null matched excess at the decision read (no stable
+bootstrap; same order of magnitude as the regime-spread half minimum in step
+3.2).
+
+**Replacement rules.** A successor `registration_id` from version review shares
+this same decision date and must state its own minimum edge **before** its
+forward scores are read. Still at most one promotion per review
+([single track](#single-track-to-live-owner-2026-11-04)).
+
+**Wiring.** Human task `adhoc-strategy-book-stop-or-change-2027-05-11`
+([human-tasks-checklist.md](human-tasks-checklist.md)); deferred date trigger
+(ops-monitor **Deferred idea triggers met** on or after 2027-05-11).
+
 ### Phase 6 — Breadth
 
 | Step | Deliverable | Deferred |
