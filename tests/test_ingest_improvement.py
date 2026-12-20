@@ -33,15 +33,6 @@ from value_investor.summary import CompanyReport
 
 
 @pytest.fixture(autouse=True)
-def _no_committed_research_publish_reconcile(monkeypatch):
-    """run_ingest_improvement_pass reconciles into docs/ by default; keep tests offline."""
-    from value_investor.research import ingest
-
-    monkeypatch.setattr(ingest, "reconcile_committed_research_publish", lambda **kwargs: {})
-    monkeypatch.setattr(ingest, "research_publish_triangle_metrics", lambda **kwargs: {})
-
-
-@pytest.fixture(autouse=True)
 def _discovery_stores_in_tmp(tmp_path, monkeypatch):
     from value_investor import ingest_discovery_scan
 
