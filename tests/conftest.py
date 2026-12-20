@@ -276,14 +276,17 @@ def _guard_committed_dashboard_data_writes(monkeypatch):
     original_write_text = Path.write_text
     original_write_bytes = Path.write_bytes
 
+    def _block_committed_path_write(self: Path) -> bool:
+        return self.resolve() in _COMMITTED_WRITE_GUARD_PATHS
+
     def guarded_write_text(self, data, *args, **kwargs):
-        if self.resolve() in _COMMITTED_WRITE_GUARD_PATHS:
+        if _block_committed_path_write(self):
             return None
         return original_write_text(self, data, *args, **kwargs)
 
     def guarded_write_bytes(self, data, *args, **kwargs):
-        if self.resolve() in _COMMITTED_WRITE_GUARD_PATHS:
-            return None
+        if _block_committed_path_write(self):
+            return len(bytes(data))
         return original_write_bytes(self, data, *args, **kwargs)
 
     monkeypatch.setattr(Path, "write_text", guarded_write_text)
