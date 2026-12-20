@@ -127,9 +127,7 @@ def _minimal_repo(tmp_path: Path) -> tuple[Path, list[date]]:
 
 def test_rules_hash_pinned() -> None:
     assert EPOCH_ID == "candidate-counterfactual-v0"
-    assert rules_sha256() == (
-        "b25970e87448eadb5c285e44eeef87a09cf3e5c537b20433bdd5001c86204bf7"
-    )
+    assert rules_sha256() == ("b25970e87448eadb5c285e44eeef87a09cf3e5c537b20433bdd5001c86204bf7")
 
 
 def test_skip_reason_mapping() -> None:

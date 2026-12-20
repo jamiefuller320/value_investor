@@ -78,12 +78,8 @@ RULES: dict[str, Any] = {
             "Rollup medians on filled primary episodes only; same horizons "
             "and hold-to-horizon basis."
         ),
-        "strategy_book_memo_calls": (
-            "Call63 versus matched excess on the same candidate set."
-        ),
-        "strategy_book_regime_wait_shadow": (
-            "Macro entry-delay paired test; not duplicated here."
-        ),
+        "strategy_book_memo_calls": ("Call63 versus matched excess on the same candidate set."),
+        "strategy_book_regime_wait_shadow": ("Macro entry-delay paired test; not duplicated here."),
     },
     "spec_doc": "project-store/docs/faster-learning-options.md",
 }
@@ -196,7 +192,9 @@ def build_scored_rows(
             "entry_week": entry_week(fill),
             "disposition": ledger_row.get("disposition") or candidate.get("disposition"),
             "skip_reason": ledger_row.get("skip_reason") or skip_reason_for(candidate),
-            "gate": ledger_row.get("gate") if ledger_row.get("gate") is not None else candidate.get("gate"),
+            "gate": ledger_row.get("gate")
+            if ledger_row.get("gate") is not None
+            else candidate.get("gate"),
             "offered": ledger_row.get("offered")
             if ledger_row.get("offered") is not None
             else candidate.get("offered"),
@@ -287,9 +285,7 @@ def build_boards(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "fair_cost_median_pct": fair_block,
         }
 
-    filled_63 = _values_at_horizon(
-        [r for r in rows if r.get("disposition") == "filled"], 63
-    )
+    filled_63 = _values_at_horizon([r for r in rows if r.get("disposition") == "filled"], 63)
     skipped_63 = _values_at_horizon(
         [r for r in rows if r.get("disposition") == "skipped_no_slot"], 63
     )
@@ -305,7 +301,11 @@ def build_boards(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
     by_gate: dict[str, Any] = {}
     for gate in sorted(
-        {str(r.get("gate")) for r in rows if r.get("disposition") == "gate_rejected" and r.get("gate")}
+        {
+            str(r.get("gate"))
+            for r in rows
+            if r.get("disposition") == "gate_rejected" and r.get("gate")
+        }
     ):
         subset = [
             r
@@ -351,9 +351,7 @@ def _counts(rows: list[dict[str, Any]]) -> dict[str, Any]:
         by_disp[str(row.get("disposition") or "unknown")] += 1
     matured: dict[str, int] = {}
     for horizon in HORIZONS_SESSIONS:
-        matured[str(horizon)] = sum(
-            1 for row in rows if row.get(f"outcome_{horizon}") == "matured"
-        )
+        matured[str(horizon)] = sum(1 for row in rows if row.get(f"outcome_{horizon}") == "matured")
     return {
         "candidates": len(rows),
         "by_disposition": dict(by_disp),
