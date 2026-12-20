@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-19T11:56:46+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T10:59:17+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -86,6 +86,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261213-02 | Positive historical alpha at **u5** with negative **u2** selection suggests the ladder optimizer may be trading off pool size vs tail quality—cluster whether **u5** lift is concentrated in avoid/timing-wait names or conviction tails before any rung storytelling. | exclusion, hypothesis |
 | frag-20261214-01 | With `weeks_to_realization.median_weeks` **1.0** but 12w `prediction_hit_rate` still **47.8%**, monthly scan: treat “fast label resolution” as a separate scoring objective from multi-week hold predictions—optimizing 1w flip metrics may be the wrong loss function for a 30-position monthly rebalance book. | calibration, hypothesis |
 | frag-20261214-02 | **35** names on `trajectory_evidence.boundary_summary.by_core_tag.pre_buy` vs primary `hypothesis_integrity` showing all **9** holdings **intact** suggests the actionable pain sits in the pre-buy cloud, not funded positions—what if sleeve allocation optimized boundary clearance rate instead of in-book conviction rank? | cohort_drift, hypothesis |
+| frag-20261220-01 | What if we scored “opinion stability” (weeks at signal unchanged) as a separate latent from directional conviction—given `signal_unchanged` dominates transition volume but 1w hits stay ~38%? | hypothesis, trajectory, lag_structure |
+| frag-20261220-02 | What if promotion criteria used **positive-alpha streak windows** on u5 rather than single full-sample cumulative alpha—reconciling u2 recommendation vs u5 **+1.55%** tail without auto-applying either rung? | hypothesis, exclusion, ladder |
 
 ---
 
