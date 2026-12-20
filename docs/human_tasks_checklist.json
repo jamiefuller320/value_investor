@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -52,14 +52,6 @@
           "doc_anchor": "finding-families"
         },
         {
-          "id": "weekday-data-self-heal-activity-log",
-          "title": "Optional glance at the data self-heal activity log",
-          "summary": "Optional weekday glance, not a per-fix approval. Open Automation → Ops (#automation/ops) and read docs/data/self_heal_log.json: recent actions, open signatures, success rate, and fix latency. Act when the ops finding Data self-heal needs a human is present (a signature exhausted two automatic attempts, or a revert did not stick). Quiet logs need no ack.",
-          "automated": false,
-          "doc_path": "docs/ops/data-self-heal.md",
-          "doc_anchor": "activity-log"
-        },
-        {
           "id": "weekday-epoch0-local-open",
           "title": "Admitted epoch-0 local-open marks",
           "summary": "library-epoch0-weekday.yml marks admitted buy_tier_level books after ASX / EU / US open+settle. Session gate skips pre-settle and already-marked local days. No AI track, no knob apply, not FTSE paper-auto at 08:25 UTC. Census refresh writes equal_support_status.json.",
@@ -86,7 +78,7 @@
         {
           "id": "weekday-daily-hub-glance",
           "title": "Glance Daily hub before acting on chat todos",
-          "summary": "Before acting on chat or Project notes todos, open Automation → Daily (#automation/daily). Prefer a grounded status skim (ops warns/fails, scoreboard headline, eng queue head, defer triggers, post-run clearance) plus two labeled lanes: (1) Push — at most 1–3 execution suggestions that cite those facts and respect P1/P2 for what to do today (fail-closed empty over padding); (2) Explore — may sit outside North Star / AGENTS spend priorities (new levers, process/AI ideas, post-sell cues) but must be labeled not-today, meet a quality bar (concrete claim + why it might matter + what would falsify or promote), and route durable items to ftse-defer add/fragment — never displace Push or become unbounded brainstorm. Focus P1/P2 lines are north-star chips (relevance-gated); do not ritual-Accept them. Act on market warning triage only when deepen/dismiss/park is decision-relevant (zero_body/unmeasured not dismissable; spare stall → park; bare health=warn stays email/monitor — do not divert offline ingest / maintenance capacity). Prefer new_info / triggered human gates (saturated knobs, volume-ready, parked backlog when pause still fires) over quiet ack theater. Check History for yesterday’s Accept followed vs Discuss resolved. Hub fresh before 04:00 Europe/London (early ops-monitor ~02:30 UTC). Suite A stress green / graduated badges ≠ adoption. Accept = observe-ack only; Discuss → Project pickup for deepen / capacity. Accept-streak hints observe-only — never auto-flip automated:true. Redesign forks D1–D7: Project store docs/daily-hub-attention-redesign.md.",
+          "summary": "Before acting on chat or Project notes todos, open Automation → Daily (#automation/daily). Prefer a grounded status skim (ops warns/fails, scoreboard headline, eng queue head, defer triggers, post-run clearance) plus two labeled lanes: (1) Push — at most 1–3 execution suggestions that cite those facts and respect P1/P2 for what to do today (fail-closed empty over padding); (2) Explore — may sit outside North Star / AGENTS spend priorities (new levers, process/AI ideas, post-sell cues) but must be labeled not-today, meet a quality bar (concrete claim + why it might matter + what would falsify or promote), and route durable items to ftse-defer add/fragment — never displace Push or become unbounded brainstorm. Focus P1/P2 lines are north-star chips (relevance-gated); do not ritual-Accept them. Act on market warning triage only when deepen/dismiss/park is decision-relevant (zero_body/unmeasured not dismissable; spare stall → park; bare health=warn stays email/monitor — do not divert offline ingest / maintenance capacity). Prefer new_info / triggered human gates (saturated knobs, volume-ready, parked backlog when pause still fires) over quiet ack theater. Check History for yesterday’s Accept followed vs Discuss resolved. Hub fresh before 04:00 Europe/London (early ops-monitor ~02:30 UTC). Suite A stress green / graduated badges ≠ adoption. Accept = observe-ack only; Discuss → Project pickup for deepen / capacity. Accept-streak hints observe-only — never auto-flip automated:true. Redesign forks D1–D7: Project store docs/daily-hub-attention-redesign.md. Optional: Automation → Ops self_heal_log.json when Data self-heal needs a human fires (quiet logs need no ack). Ingest authorisation outside safe lanes is finding-triggered (weekday-ingest-post-run-authorise) — pre-authorised body-lag and overlay-stale batches in ingest_review_authorisations.json do not surface.",
           "automated": false,
           "doc_path": "docs/ops/ops-monitor.md",
           "doc_anchor": "daily-hub"
@@ -142,7 +134,7 @@
         {
           "id": "weekday-ingest-post-run-authorise",
           "title": "Authorise ingest review items outside the safe lanes",
-          "summary": "When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). A cross-market total of 3 or fewer is within the cap and is not left for authorisation; a total above 3 is still this kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review, N281). Ops-monitor does not ask again for that already-authorised batch. On 2026-12-12 James Fuller also authorised overlay-stale admitted rememos (auth-20261212-overlay-stale-rememo, scope overlay_stale_within_market_cap): the 2026-12-11 18:38 UTC batch of 20 names (reason overlay_stale_*, memo verdict behind the adjusted screen tier) plus later batches of that kind, with filing bodies and each market inside its own cap. A name whose memo landed in another research home is judged against the market that selected it. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
+          "summary": "Surfaces on the Human tasks board only when ops-monitor raises observe-only Ingest review needs authorisation (or ingest_post_run_review.json has a pending authorisation batch). When ops-monitor raises observe-only Ingest review needs authorisation, decide whether that work is wanted. The daily review already repairs a corrupt FTSE health log and queues one existing ingest micro-compile when buy-tier coverage is stalled. On 2026-11-30 James Fuller authorised further admitted body-lag rememos (docs/data/ingest_review_authorisations.json): the 01:36 UTC batch asx200/WDS.AX, tsx60/OTEX.TO, ftse_mib/TIT.MI, sti/5E2.SI and sti/A17U.SI, plus later batches of that kind (allowed body-lag reason, filing bodies, each market inside its own cap of weekday 3, catch-up at most 5). A cross-market total of 3 or fewer is within the cap and is not left for authorisation; a total above 3 is still this kind (the temporary cap of 10 was restored to 3 at the 2026-12-08 review, N281). Ops-monitor does not ask again for that already-authorised batch. On 2026-12-12 James Fuller also authorised overlay-stale admitted rememos (auth-20261212-overlay-stale-rememo, scope overlay_stale_within_market_cap): the 2026-12-11 18:38 UTC batch of 20 names (reason overlay_stale_*, memo verdict behind the adjusted screen tier) plus later batches of that kind, with filing bodies and each market inside its own cap. A name whose memo landed in another research home is judged against the market that selected it. Do not treat this as permission to widen rememo of thin memos without new filing bodies, start a new market sprint, build the generic buy-tier pipeline (N280), rememo the observe-only FTSE holdings and buy-tier memo_recent gap, or unpark N138 off-buy-tier zero-filing memos. The strategy-book signed exception is unchanged.",
           "automated": false,
           "doc_path": "docs/ops/ops-monitor.md",
           "doc_anchor": "ingest-post-run-review"
@@ -179,14 +171,6 @@
           "doc_anchor": "automated-readiness-gate"
         },
         {
-          "id": "sunday-shard-epoch0-watch",
-          "title": "Watch shard epoch-0 and near-miss before forking AI",
-          "summary": "Admitted markets (sp500, asx200) run a frozen buy-tier-level book plus equal-support. The AI-fork watch cut is buy-not-now (timing wait on buy-tier) and hold-near-buy (hold at or above 0.28). not-buy-tier and never-buy-tier are census/persistence inventories, not the sample. Do not spawn shard AI-judgment or decision-review --apply until epoch-0 and the tight groups have marks. Knob apply is the same gate as forking the AI track. FTSE remains the data lead.",
-          "automated": false,
-          "doc_path": "docs/ops/market-sharded-learning.md",
-          "doc_anchor": "what-enter-learning-means"
-        },
-        {
           "id": "sunday-ingest-capacity-watch",
           "title": "Watch ingest capacity as more markets come on stream",
           "summary": "Spare sprint auto-advance down the queue is correct. Crowded maintenance defaults to 2 markets/slot (L454); ftse-library maintenance-capacity-review steps width or proposes matrix from samples. Confirm library-ingest-maintenance still finishes inside 120 minutes; the 62-name deepen cap is usually not binding.",
@@ -213,7 +197,7 @@
         {
           "id": "sunday-assessment-scoreboard",
           "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
-          "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records, knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
+          "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
           "automated": false,
           "doc_path": "docs/ops/assessment-scoreboard.md",
           "doc_anchor": "assessment-scoreboard"
@@ -312,14 +296,6 @@
           "doc_anchor": "manual-promotion-to-engineering"
         },
         {
-          "id": "sunday-triage-plr-director-tasks",
-          "title": "Triage paper-learning and learning-director tasks",
-          "summary": "These queues have no promote CLI. Remaining: watch u4 (ldr-20260823-02) and exit-shadow (ana-20260728-04); leave L111 replay as continue. Buffered-hold and IMB.L audits are done. Do not reopen duplicate human-ack wrappers. Prefer the engineering queue for the two scoring tasks.",
-          "automated": false,
-          "doc_path": "docs/ops/paper-learning-review.md",
-          "doc_anchor": "enacting-proposed-experiments"
-        },
-        {
           "id": "sunday-knob-calibrate-runs",
           "title": "Full-period knob calibrate on the primary",
           "summary": "analysis-review.yml runs ftse-knob-calibrate with full_period_retrospective on the assessment-model primary (ai_judgment_fair; frozen books excluded), writes priors and refreshes endurance. Shadow spawn / warm-start are not scheduled while the phase-1 parent ai_judgment is frozen; frozen shadows show status frozen.",
@@ -345,7 +321,7 @@
         {
           "id": "monthly-horizon-scan",
           "title": "Horizon scan + deferred fragments",
-          "summary": "First Sunday 11:00 UTC: weeder applies deterministic near-dup / already-an-idea DROPs; read horizon scan; triage remaining open fragments and deferred ideas. apply_fragments stays off unless you reviewed the markdown.",
+          "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
           "automated": false,
           "doc_path": "docs/ops/horizon-scan.md",
           "doc_anchor": "when-it-runs"
@@ -359,14 +335,6 @@
           "doc_anchor": "depth-first-eu-pilot-aug-2026"
         },
         {
-          "id": "monthly-calibrate-token-usage",
-          "title": "Calibrate token-usage warning",
-          "summary": "After 2–3 weeks of measuring, compare week raw cost in docs/data/agent_usage_weekly.json with the Cursor usage page each plan cycle and set budget.token_usage_weekly_warning_raw_usd. Leave it null until then. The estimated-USD weekly_ops_cap_usd gate stays in force.",
-          "automated": false,
-          "doc_path": "docs/ops/agent-token-usage.md",
-          "doc_anchor": "calibration"
-        },
-        {
           "id": "monthly-cycle-budget-surplus",
           "title": "Review cycle-end Cursor surplus and provisional weekly-ops bump",
           "summary": "Near plan refresh day: ftse-library cycle-surplus assess with declared unused Ultra fraction, apply a 25% transfer into weekly_ops_cap only, then next cycle run review and --keep or --revert. 15% of listed plan credit / week is a warning on estimated weekly_ops USD, not a hard cap. Do not raise rememo daily caps, research_all_graduated, or offline memo density from leftover credit.",
@@ -375,35 +343,12 @@
           "doc_anchor": "human-gate"
         },
         {
-          "id": "monthly-pr-fix-common-issues",
-          "title": "Review common PR check / merge fix-request reasons",
-          "summary": "Run `ftse-project-traffic common-issues` (or read docs/data/pr_fix_occasions.json). Identify recurring CI or merge-conflict failure reasons from human and traffic-controller fix requests, then fix root causes (flakes, path guards, sync races) rather than one-off PR patches.",
-          "automated": false,
-          "doc_path": "docs/ops/project-traffic.md",
-          "doc_anchor": "pr-fix-occasion-log"
-        },
-        {
           "id": "monthly-strategy-book-memo-spend-review",
           "title": "Review strategy-book memo spend vs use (every 4 weeks)",
           "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). The 2026-12-08 review restored the admitted body-lag rememo cap of 3 (a cross-market total; each market stays weekday 3, catch-up at most 5); the temporary cap of 10 was used by one 8-name pass on 1 Dec and closed with N281. This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-memo-job.md",
           "doc_anchor": "spend-review"
-        }
-      ]
-    },
-    {
-      "id": "quarterly",
-      "title": "Quarterly",
-      "cadence": "quarterly",
-      "tasks": [
-        {
-          "id": "quarterly-deferred-review",
-          "title": "Deferred ideas review pass",
-          "summary": "Review deferred-review.md; move items via ftse-defer status (done / drop / promote).",
-          "automated": false,
-          "doc_path": "docs/deferred-review.md",
-          "doc_anchor": null
         }
       ]
     },
@@ -498,14 +443,6 @@
             "no-design",
             "design-open"
           ]
-        },
-        {
-          "id": "adhoc-cue-consumer-mft-start-gate",
-          "title": "Confirm freeze of cue-consumer MFT Q8B non-mechanical autopsy cohort",
-          "summary": "Q8B checkpoint open_autopsy_cohort_2026_q4 is complete (frozen/actioned/remaining cleared 2026-10-28); evolutionary_shadows_eligible=true and the lab paper episode walker runs on daily refresh when eligible. Keep this task as reference if a future named cohort is proposed/frozen. Still observe-only; no Package L; no strand-A promote; walker fills are lab paper only (no sealed spawn).",
-          "automated": false,
-          "doc_path": "docs/ops/cue-consumer-mft.md",
-          "doc_anchor": "start-gate-q8b"
         },
         {
           "id": "adhoc-live-capital-pack",
@@ -628,14 +565,6 @@
           "doc_anchor": "phase-2--licensed-data-human-gate"
         },
         {
-          "id": "adhoc-strategy-book-memo-spend",
-          "title": "Flip strategy-book forward go-live after the Phase 1 gate review",
-          "summary": "DONE 2026-11-11 (owner): forward_live true, forward_start 2026-11-10, logged in operational_switches. The Phase 1 gate review is done (accepted with one adjustment, 2026-11-10), and #1346, #1347, #1349 and #1350 have merged. On the go-live date, set forward_live true and forward_start to that date (YYYY-MM-DD) on docs/data/strategy_book_registration.json in the same commit (owner, 2026-11-10: forward_start will equal the go-live date; recorded in phase1_gate_decision.forward_start_alignment). Phase 1 governs go-live, not the signature. Until forward_live is true the forward job dry-runs and writes no scored store. Memo spend is already on: the owner set spend_enabled true on 2026-11-10 (logged in operational_switches), independent of forward_live; its review is monthly-strategy-book-memo-spend-review. Neither job flips its own flag.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-observe.md",
-          "doc_anchor": "go-live"
-        },
-        {
           "id": "adhoc-l694-observe-memo-ceiling-review",
           "title": "Review the L694 observe memo ceiling",
           "summary": "On 2026-11-30 (Europe/London), read the ops-monitor finding 'Strategy book memo-ranking cost' and the week's observe requests in docs/data/strategy_book_memo_ranking_shadow_memos.jsonl. On 2026-11-22 the practical ceiling was lifted because Composer credit is spare. The safety ceiling is $640 a week (1600 memos at $0.40), four times the previous $160 (400 memos), which was the busier of that ceiling and the $124.50 weekly ops cap. Sampling (l694-memo-sample-v1) applies only above $640. Decide whether to keep the $640 safety ceiling, lower it, or restore a tighter cap (the earlier $40 sampling cap), and log the decision. influences_live stays false. Do not set forward_live. Do not turn on live capital. This is separate from the 2026-12-08 strategy-book memo raise review.",
@@ -644,36 +573,12 @@
           "doc_anchor": "ceiling-review"
         },
         {
-          "id": "adhoc-memo-model-comparison-blind-review",
-          "title": "Rate the memo model comparison calibration sample",
-          "summary": "Rule v2 (owner, 2026-11-10): an LLM judge (gpt-5.6-luna) scores every pair blind in both orders; you rate only a calibration sample of at least 4 names, so the judge can be checked against you. When ops shows 'Memo model comparison ready for owner calibration', read docs/data/memo_model_comparison/review.md (sample only, memos labelled A/B). Copy ratings_template.json to ratings.json and rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie). Commit ratings.json to main without opening blind_key.json, results.json, judge_results.json, calibration.json, judgements/, judge_status.json or the status.json cost fields, then run gh workflow run memo-model-comparison.yml -f action=decide. Your picks decide whether the judge is trusted, and govern any pair where the two verdicts differ on blocking entry. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
-          "automated": false,
-          "doc_path": "docs/ops/memo-model-comparison.md",
-          "doc_anchor": "owner-calibration-review"
-        },
-        {
           "id": "adhoc-memo-shadow-comparison-blind-review",
           "title": "Rate the shadow-pair memo comparison calibration sample",
           "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
           "automated": false,
           "doc_path": "docs/ops/memo-model-comparison.md",
           "doc_anchor": "second-comparison-l703-shadow-pairs-owner-2026-11-29"
-        },
-        {
-          "id": "adhoc-strategy-phase-gate",
-          "title": "Sign strategy reorientation phase gates",
-          "summary": "At the end of each phase of the strategy reorientation plan, review the evidence the supervising agent presents and sign, adjust once (logged), or reject. Phase 1: DONE 2026-11-10, accepted with one adjustment (owner). Both gates kept as they are; the one adjustment, now spent, makes funds and investment trusts insufficient_data in the decline gate, logged as change marker owner-strategy-book-v0-fund-insufficient-data-v1. Record in docs/ops/phase1-gate-review-pack.md (owner decision section). It governs only forward_live, which is a separate step (adhoc-strategy-book-memo-spend). Phase 2: sign the strategy-book registration (docs/ops/strategy-book-registration.md) before scoring, confirming or adjusting once the step 3.2 live proof numbers (docs/ops/strategy-reorientation-plan.md) that the seal copies, then the sample-thickness gate before it becomes the primary learning track. Later phases: new proof standard, demo-to-live execution steps, small live capital. Gates bind books only after sign-off; nothing auto-promotes.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-reorientation-plan.md",
-          "doc_anchor": "phases"
-        },
-        {
-          "id": "adhoc-t212-catalogue-secrets",
-          "title": "Add Trading 212 API secrets for the catalogue refresh",
-          "summary": "Add TRADING212_API_KEY and TRADING212_API_SECRET (live-environment read key) as GitHub Actions repository secrets so the scheduled catalogue refresh can run. Read-only instrument endpoints only; no order permissions are needed.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-reorientation-plan.md",
-          "doc_anchor": "phase-1--filters-and-foundations-observe-only"
         },
         {
           "id": "adhoc-t212-demo-mirror-secrets",
@@ -686,7 +591,7 @@
         {
           "id": "adhoc-t212-demo-cash-top-up",
           "title": "Top up the Trading 212 practice account when the demo mirror is cash short",
-          "summary": "When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to the Trading 212 practice account the demo key belongs to. A practice account cannot take a deposit, so this is a reset that removes every position: then also do adhoc-t212-demo-new-period (record the new demo period). The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
+          "summary": "Surfaces on the Human tasks board only when the matching ops-monitor finding is open; otherwise dormant in the checklist only. When ops-monitor warns 'Strategy book demo cash short', the practice account refused orders for insufficient funds, so the demo account cannot hold what the strategy book holds. Add virtual funds to the Trading 212 practice account the demo key belongs to. A practice account cannot take a deposit, so this is a reset that removes every position: then also do adhoc-t212-demo-new-period (record the new demo period). The mirror does not resize, skip or top up on its own; refused entries are bought by the catch-up on later near-close runs (up to 5 attempts). The single 5,000 GBP deposit of 2026-11-11 was spent by 2026-11-30 with about 50 primary names held at 100 units each.",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-demo-mirror.md",
           "doc_anchor": "practice-account-cash"
@@ -694,23 +599,15 @@
         {
           "id": "adhoc-t212-demo-new-period",
           "title": "Start a new demo period after resetting the Trading 212 practice account",
-          "summary": "A practice account cannot take a deposit, so adding funds (a cash top-up) is a reset: it sets a new balance and removes every position and pending order. After each reset run `ftse-strategy-book-demo --repo-root . --start-period --reset-at <reset time, UTC> --reason account_reset --apply` and commit docs/data/strategy_book_demo_periods.json and docs/data/strategy_book_demo_periods/ to main. The next mirror run archives the old period with its own summary, mirrors only entries that fill after the reset, sends no exit for names the reset removed, and reads the opening cash from the account summary. Until then ops-monitor warns 'Strategy book demo account looks reset' and the mirror sends nothing. Done for the 2026-12-02 18:00 UTC reset (period 2).",
+          "summary": "Surfaces on the Human tasks board only when the matching ops-monitor finding is open; otherwise dormant in the checklist only. A practice account cannot take a deposit, so adding funds (a cash top-up) is a reset: it sets a new balance and removes every position and pending order. After each reset run `ftse-strategy-book-demo --repo-root . --start-period --reset-at <reset time, UTC> --reason account_reset --apply` and commit docs/data/strategy_book_demo_periods.json and docs/data/strategy_book_demo_periods/ to main. The next mirror run archives the old period with its own summary, mirrors only entries that fill after the reset, sends no exit for names the reset removed, and reads the opening cash from the account summary. Until then ops-monitor warns 'Strategy book demo account looks reset' and the mirror sends nothing. Done for the 2026-12-02 18:00 UTC reset (period 2).",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-demo-mirror.md",
           "doc_anchor": "practice-account-reset-and-new-period"
         },
         {
-          "id": "adhoc-strategy-version-review",
-          "title": "Strategy book version review",
-          "summary": "At the strategy book's thickness gate, then at most every 26 weeks, or earlier when a sibling book has reached its own thickness gate and cleared the overlap bar: read the supervising agent's evidence pack (overall and per-market boards, both controls, the challenger bench, the selection board, the gate-rejected shadows, the US rehearsal, strategy-book reviews and five-lever scores in docs/data/strategy_book_review_queue.json (docs/ops/strategy-book-reviews.md; primary closes are the attention list, other columns are queued beside them), the collated post-sale notes in docs/data/strategy_book_post_sale_notes.json (one note per closed primary episode: ticker, dates, exit reason, fair-cost percent, matched excess, sessions held, and a learning point grounded in the rule that fired; a missing input is stored with no learning point; the notes are observe-only and do not change the registered exit), deferred ideas tagged strategy-version-review, and the closed-episode results of the N201 and N206 sealed books). Promote at most one change into a new registration_id, or none. That change may be a bench challenger that has met its bar (2.5 standard errors on 48 counted mature episodes, same sign in both halves) or a sibling whose median matched excess beats the primary on the dates both were running by at least 2.5 standard errors. The sibling standard error comes from resampling whole ISO entry weeks. The sibling also needs at least 48 counted mature episodes (at most 6 per entry week) and the same sign in both halves of the overlap. Shared-name episodes are not counted twice as independent evidence. Ops-monitor raises an info finding for an early sibling review; nothing promotes itself (F8). Still at most one promotion per review, whether a bench challenger or a sibling. Retire bench challengers that failed; seal any new bench challengers (at most four at once) before their scores are read. Sibling rules: docs/ops/strategy-sibling-books.md. Log the completed review in docs/data/strategy_book_version_reviews.json (one row, and completed_count kept equal to the number of rows). Do not tune the book between reviews.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-sibling-books.md",
-          "doc_anchor": "version-review"
-        },
-        {
           "id": "adhoc-strategy-version-review-generated-pack",
           "title": "Decide a due strategy-book version review from its generated pack",
-          "summary": "When ops-monitor raises Strategy book version review due, read docs/data/strategy_book_review_pack.json and docs/ops/strategy-book-version-review-<n>-pack.generated.md (challenger-minus-primary paired figures and bench promotion_bar). Promote at most one change into a new registration_id, or none. Log the completed review in docs/data/strategy_book_version_reviews.json. Does not flip forward_live or open live capital.",
+          "summary": "Surfaces on the Human tasks board only when ops-monitor raises Strategy book version review due. Read docs/data/strategy_book_review_pack.json and docs/ops/strategy-book-version-review-<n>-pack.generated.md (challenger-minus-primary paired figures and bench promotion_bar). Promote at most one change into a new registration_id, or none. Log the completed review in docs/data/strategy_book_version_reviews.json. Does not flip forward_live or open live capital. Evidence pack includes strategy_book_review_queue.json, strategy_book_post_sale_notes.json (one learning point per closed primary episode; observe-only — do not change the registered exit), sealed-book closed episodes, bench/sibling promotion bars, and sealing a sibling book when starting one. Phase-gate sign-offs are recorded at review time, not standing cards.",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-review-pack.md",
           "doc_anchor": "decide-a-due-strategy-book-version-review-from-its-generated-pack"
@@ -731,45 +628,6 @@
           "doc_path": "docs/ops/strategy-book-bench-regime-wait-review.md"
         },
         {
-          "id": "adhoc-seal-sibling-book",
-          "title": "Seal a sibling book",
-          "summary": "Owner signs each sibling book's own registration before any score is read. At most two sibling books run at once, besides owner-strategy-book-v0 and its promoted successors and that book's bench. Each sibling has its own registration_id, is frozen before scoring, and keeps provenance hashes the way v0 does. It is never edited mid-run: a changed rule is a new sibling, and the old one is frozen with its history. It differs from the current primary in exactly one respect, the universe or one entry rule. It is forward, observe-only and paper, at a fixed stake of 100 units, and it is never mirrored to the demo account. The catalogue-universe candidate is queued as N297. Do not seal it until catalogue names have dated screen rows, decline and sector verdicts, an FCF basis, a research overlay, and a screen history from a rolling re-screen. The shared-name wiring check, the overlap-date comparison board and the early-review info finding (queued as N298) must be in place before the first sibling starts. Nothing starts or promotes itself (F8).",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-sibling-books.md",
-          "doc_anchor": "sealing-a-sibling"
-        },
-        {
-          "id": "adhoc-eodhd-coverage-trial",
-          "title": "Run the one-month EODHD coverage trial for step 3.3",
-          "summary": "Subscribe to EODHD ALL-IN-ONE for one month, add GitHub secret EODHD_API_TOKEN, dispatch eodhd-coverage-check.yml, read the verdict in docs/data/eodhd_coverage_check.json, then cancel the subscription and remove the secret if the check fails or you are not proceeding to a UK/Europe replay.",
-          "automated": false,
-          "doc_path": "docs/ops/eodhd-coverage-check.md"
-        },
-        {
-          "id": "adhoc-strategy-uk-replay-reveal",
-          "title": "Run the UK/Europe replay and stamp the reveal",
-          "summary": "DONE 2026-11-15 (owner): revealed under v1 (single holdout write; v0 is never revealed). Result: primary inconclusive, recorded in plan step 3.3. Remaining human steps: adhoc-strategy-uk-replay-delete-caches and adhoc-strategy-uk-replay-confirm-deleted. EODHD subscription cancellation is adhoc-eodhd-subscription-cancel, done 2026-11-18 (Europe/London). Plan step 3.3. The registration was sealed on 2026-11-12 (owner accepted the defaults). The fetch completed on 2026-11-13; development was committed the same day but is superseded by change marker prior-year-visible-v1: after that fix merges, dispatch the strategy-book-uk-replay workflow with phase=development-amendment, and read the amended block, not the first one. The encrypted cache is evicted after 7 days unused: if neither development nor reveal is dispatched for 6 days, re-dispatch phase=fetch (no EODHD calls once complete) to keep it. Do not give the v0 reveal stamp while the v1 draft (Companies House shares for the cap, N273) is pending: once v1 is sealed, the reveal happens under v1 and v0 is never revealed. Otherwise, after the development aggregates are committed, read them and give the second stamp (stamp-reveal) that authorises the single holdout reveal (target 2026-12-03). The stamp changes no sealed number. Last EODHD call day is 2026-12-10.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-uk-replay-registration-draft.md",
-          "doc_anchor": "owner-sign-off"
-        },
-        {
-          "id": "adhoc-strategy-uk-replay-v1-seal",
-          "title": "Seal the UK replay v1 registration (Companies House shares for the cap)",
-          "summary": "DONE 2026-11-15 (owner accepted the defaults; reveal stamp the same day). Deferred idea N273. v1 is v0 with one rule changed: a FTSE 350 leaver with no EODHD share count takes its share count from the Companies House store, so failures such as Carillion, Thomas Cook and Debenhams can be ranked (Intu is not in the store; question 5). Seal only when the share fields are merged with a hand check of at least 18 of 20 and coverage is published. Accept or change the section 6 defaults and run `ftse-strategy-book-uk-replay --registration v1 seal --owner <name>`, then dispatch the strategy-book-uk-replay workflow with registration=v1, phase=development (no new EODHD calls while the cache is alive) and the reveal (target 2026-12-03) happens under v1. Last EODHD call day is 2026-12-10.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-uk-replay-v1-registration-draft.md",
-          "doc_anchor": "2-pre-seal-conditions"
-        },
-        {
-          "id": "adhoc-eodhd-subscription-cancel",
-          "title": "Cancel the EODHD subscription",
-          "summary": "DONE 2026-11-18 (Europe/London): James Fuller cancelled the EODHD subscription. This does not delete Actions caches and does not stamp licensed_data.deleted_at. Still open, due 2026-12-10: adhoc-strategy-uk-replay-delete-caches and adhoc-strategy-uk-replay-confirm-deleted. Removing the GitHub secret EODHD_API_TOKEN was not reported with the cancellation and stays open on the cache-deletion task.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-uk-replay-runbook.md",
-          "doc_anchor": "licensed-data-deletion"
-        },
-        {
           "id": "adhoc-strategy-uk-replay-delete-caches",
           "title": "Delete the UK replay's licensed EODHD caches by 2026-12-10",
           "summary": "Plan step 3.3, still open, due 2026-12-10. The EODHD subscription was cancelled 2026-11-18 (Europe/London, James Fuller); that does not delete these caches. The reveal removed the raw prices and statements from the working cache, but older encrypted GitHub Actions caches (keys strategy-book-uk-replay-*, about 560 MB each) still hold them until evicted. Delete every strategy-book-uk-replay-* cache under Actions > Caches (or gh cache delete <key> for each). Also remove the GitHub secret EODHD_API_TOKEN if it is still set. Do not stamp deleted_at (that is adhoc-strategy-uk-replay-confirm-deleted). Do not commit licensed numbers.",
@@ -786,78 +644,6 @@
           "doc_anchor": "licensed-data-deletion"
         },
         {
-          "id": "adhoc-strategy-us-pit-rehearsal",
-          "title": "Download the Sharadar bundle before 2026-11-09, run the strategy-book US rehearsal, and confirm deletion",
-          "summary": "Plan step 2.5. Access already held ends 2026-11-09. Before that date, bulk-download every sharadar.com direct Bundle table (years=full) to ~/sharadar: fundamentals, stocks, tickers, actions, sp500, daily, metrics, events, descriptions, funds, insiders, holdings, holdings_ticker, holdings_investor. Key in a local environment variable only. Personal-use licence. After the download, and inside the 30-day deletion window if access has already ended: build both screen panels and the hsr-v2 and hsr-mid-v2 baseline signal caches without revealing those holdouts, run development, review it, reveal the rehearsal confirmation once, then the delisting sensitivity. Commit aggregate stores only. Do not reveal hsr-v2, hsr-mid-v2, hrs-v2, or hms-v2. Delete raw and derived files within 30 days of 2026-11-09 (by 2026-12-09 if that is the cancel date), then ftse-historical-replay confirm-deleted, and stamp the rehearsal store with ftse-strategy-book-rehearsal confirm-deleted. Copy-paste commands for each step (develop, review, reveal, delete, confirm) are in the runbook; the rules stay in registration section 8. Scoring waits on the strategy-book signature; the download does not.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "before-you-start"
-        },
-        {
-          "id": "adhoc-strategy-exit-lab-round-2",
-          "title": "Run exit lab round 2 on the US data before it is deleted",
-          "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal exit-lab --round 2 (runbook section 6c), then commit docs/data/strategy_book_exit_lab_round2.json on a branch and open a PR. It scores the leave-tier hold per capital-day and two recovery-leg variants on development signals only (2000-2012). Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L687, L688). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6c-exit-lab-round-2-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-exit-lab-round-3",
-          "title": "Run exit lab round 3 on the US data before it is deleted",
-          "summary": "Run before N259's design-pass deadline of 2026-12-07, and before deleting the Sharadar files. On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal exit-lab --round 3 (runbook section 6e), then commit docs/data/strategy_book_exit_lab_round3.json on a branch and open a PR. It scores the N259 shape the earlier rounds skipped: the same trend break before and after launch, with no 63-session deadline, no recovery hold, no +5% ratchet and no 252-session cap, on development signals only (2000-2012). Exploratory, not evidence. It seals nothing and does not free a bench slot. A choice-rule pick is the only rule of this shape a later version review may seal, and only after a slot is free. It refuses once deleted_at is stamped.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6e-exit-lab-round-3-n259-shape-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-slot-ranking-lab",
-          "title": "Run the slot-ranking lab on the US data before it is deleted",
-          "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal ranking-lab (runbook section 6d), then commit docs/data/strategy_book_ranking_lab.json on a branch and open a PR. It re-runs the 20-slot book on the primary's own episodes with eight ranking and skip rules fixed before the first run, on both windows (2000-2012 and 2013-2025). Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L691). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6d-slot-ranking-lab-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-slot-count-lab",
-          "title": "Run the slot-count lab on the US data before it is deleted",
-          "summary": "Run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal slot-count-lab (runbook section 6f), then commit docs/data/strategy_book_slot_count_lab.json on a branch and open a PR. It replays the slot book at 20, 40, 60, 100 and 150 slots on both windows, and reports each count's return and how much it depends on which signals happened to get a slot (spread across random orders). The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6f-slot-count-lab-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-sizing-lab",
-          "title": "Run the sizing lab on the US data before it is deleted",
-          "summary": "DONE 2026-12-01 (owner): run on both windows; choice-rule pick dyn5_25_tracker, a gain that comes from idle cash in the tracker rather than from dynamic sizing (results in runbook section 6g; L733 trigger met, the pick is queued as version-review candidate N282). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal sizing-lab (runbook section 6g), then commit docs/data/strategy_book_sizing_lab.json on a branch and open a PR. It replays the book under dynamic sizing (each trade capped as a share of the book and of free cash, with a minimum) and with idle cash in an equal-weight tracker of the walked names, against the registered 20-slot book, on both windows. It also reports the tracker held alone. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (L733). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6g-sizing-lab-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-score-lab",
-          "title": "Run the score lab on the US data before it is deleted",
-          "summary": "DONE 2026-12-01 (owner): run on both windows; no pick, because no score sorted trades out of sample and fitted_top5 failed both confirmation halves (results in runbook section 6h; L734 dropped). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal score-lab (runbook section 6h), then commit docs/data/strategy_book_score_lab.json on a branch and open a PR. Owner direction (2026-11-30): look for a screen that reliably finds trades that beat the market and turn over quickly, not the best historical trades. It scores a few signal scores (price position, two scores fitted on the development first half only, and the screen's composite as a contrast) against outperformance per capital-year, with hit rate, days held and capital-days excess per fifth and decile, and top-half and top-fifth screens against all signals, on the check window and both confirmation halves. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review. It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6h-score-lab-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-strategy-spike-lab",
-          "title": "Run the spike lab on the US data before it is deleted",
-          "summary": "DONE 2026-12-03 (owner): run on both windows; no pick, because every variant lost to holding in all four halves at both costs and fewer than half its triggers reverted (results in runbook section 6i; L736 dropped). Original step: run before deleting the Sharadar files (by 2026-12-09). On the machine that holds ~/sharadar, ~/hsr-build and ~/hsr-mid-build: ftse-strategy-book-rehearsal spike-lab (runbook section 6i), then commit docs/data/strategy_book_spike_lab.json on a branch and open a PR. Owner question (2026-12-02): can a fast rise in a held name be sold into and bought back lower, if short-term spikes tend to revert quickly to the trend? It replays the primary's closed episodes on daily closes with eight variants fixed before the first run. Each variant sells the session after a rise over 1, 3 or 5 sessions measured in the name's trailing volatility (or a plain 10% rise). It buys back after a close at or below the pre-spike reference, or after 10 sessions, and stays out if the registered exit comes first. Results are scored against the registered episode at the rehearsal's costs and at a stress cost with 0.5% stamp duty on each buy-back. The choice rule was fixed before the first run. Exploratory, not evidence; it seals nothing and is input to the strategy book version review (exit and hold rules). It refuses once deleted_at is stamped, so it must run before the deletion step of adhoc-strategy-us-pit-rehearsal.",
-          "automated": false,
-          "doc_path": "docs/ops/strategy-book-us-rehearsal-runbook.md",
-          "doc_anchor": "6i-spike-lab-exploratory-before-deletion"
-        },
-        {
-          "id": "adhoc-observe-instrument-freeze",
-          "title": "Decide which observe instruments to freeze",
-          "summary": "Decided by the owner 2026-11-29. The super book's lab book (cue_consumer_mft) and the parallel timing lenses (L652) are frozen with their history (docs/data/observe_instrument_freezes.json). N201 and N206 keep running, are left out of the post-sale review queue, and report their closed-episode results to the strategy-book version review. Spawn, novelty and cull (N223, N226, N227) stay queued until two version reviews are complete. Keep as reference; do not unfreeze.",
-          "automated": false,
-          "doc_path": "docs/ops/observe-instrument-freezes.md",
-          "doc_anchor": "decision"
-        },
-        {
           "id": "adhoc-dashboard-v2-plan",
           "title": "Approve the dashboard v2 plan",
           "summary": "Approved by the owner 2026-11-06. Read the dashboard audit and v2 plan: a new strategy-led page at docs/v2/ (Today, Candidates, Book, Proof, Reviews, Inputs) beside the old dashboard, which stays as is. Approve, change or reject the scope, tab layout and nothing-lost ledger before v2 code is written.",
@@ -866,17 +652,9 @@
           "doc_anchor": "7-owner-decisions"
         },
         {
-          "id": "adhoc-dashboard-v2-cutover",
-          "title": "Decide the dashboard v2 cutover",
-          "summary": "When v2's Today, Candidates, Book and Proof tabs have run on the forward book for four weeks and every ledger row marked for v2 is ported, decide whether v2 becomes the root page (the old page moves to docs/legacy/), and decide the Trusts tab and the browser sandbox at the same time.",
-          "automated": false,
-          "doc_path": "docs/ops/dashboard-v2-plan.md",
-          "doc_anchor": "7-owner-decisions"
-        },
-        {
           "id": "adhoc-strategy-book-step-5-5-decision",
           "title": "Decide on step 5.5 when every proof bar is met",
-          "summary": "The proof board was signed off on 2026-11-11 (step 3.2 done). When forward.all_bars_met in docs/data/strategy_book_proof_board.json turns true (N13 and N14 revisit triggers fire), read the forward block and decide whether to start plan step 5.5 (small live capital), after steps 5.2 to 5.4. The flag does not open live capital, change the book, or make the decision. The archive replay block in the same file is survivorship-biased and is not the proof.",
+          "summary": "The proof board was signed off on 2026-11-11 (step 3.2 done). Surfaces on the Human tasks board only when forward.all_bars_met is true in docs/data/strategy_book_proof_board.json (ops proof-board finding). When forward.all_bars_met in docs/data/strategy_book_proof_board.json turns true (N13 and N14 revisit triggers fire), read the forward block and decide whether to start plan step 5.5 (small live capital), after steps 5.2 to 5.4. The flag does not open live capital, change the book, or make the decision. The archive replay block in the same file is survivorship-biased and is not the proof.",
           "automated": false,
           "doc_path": "docs/ops/strategy-book-proof.md",
           "doc_anchor": "owner-sign-off"
@@ -892,7 +670,7 @@
         {
           "id": "adhoc-stale-open-pr-rebase",
           "title": "Rebase or close open PRs that conflict with main",
-          "summary": "When ops-monitor raises 'Open PR conflicts with main', the named PR no longer merges cleanly into main. Engineering preflight reports it as a non-blocking stale_pr note instead of blocking every task, so the queue keeps moving, but the PR itself stays stuck until someone acts. The PR owner merges main / rebases, or closes the PR if it is superseded. For cursor/eng-* branches the project-traffic conflict-resolve agent may already be dispatched. Ops-monitor never rebases or closes PRs.",
+          "summary": "Surfaces on the Human tasks board only when the matching ops-monitor finding is open; otherwise dormant in the checklist only. When ops-monitor raises 'Open PR conflicts with main', the named PR no longer merges cleanly into main. Engineering preflight reports it as a non-blocking stale_pr note instead of blocking every task, so the queue keeps moving, but the PR itself stays stuck until someone acts. The PR owner merges main / rebases, or closes the PR if it is superseded. For cursor/eng-* branches the project-traffic conflict-resolve agent may already be dispatched. Ops-monitor never rebases or closes PRs.",
           "automated": false,
           "doc_path": "docs/ops/ops-monitor.md",
           "doc_anchor": "stale-open-prs"
@@ -900,7 +678,7 @@
         {
           "id": "adhoc-data-pillar-escalated-target",
           "title": "Decide an escalated Data pillar improvement target",
-          "summary": "When ops-monitor raises 'Data pillar improvement target needs owner decision', two engineering rounds did not shrink that input gap and the improvement loop has moved to the next target. Decide: accept the gap, fund or approve a new input source, or ask Strategy for a rule change at the version review (the loop never changes gates). Then return the target to the loop with python -m value_investor.complete_names --clear-escalation <target>, or leave it escalated.",
+          "summary": "Surfaces on the Human tasks board only when the matching ops-monitor finding is open; otherwise dormant in the checklist only. When ops-monitor raises 'Data pillar improvement target needs owner decision', two engineering rounds did not shrink that input gap and the improvement loop has moved to the next target. Decide: accept the gap, fund or approve a new input source, or ask Strategy for a rule change at the version review (the loop never changes gates). Then return the target to the loop with python -m value_investor.complete_names --clear-escalation <target>, or leave it escalated.",
           "automated": false,
           "doc_path": "docs/ops/complete-names-scoreboard.md",
           "doc_anchor": "owner-actions"
@@ -908,7 +686,7 @@
         {
           "id": "adhoc-cold-store-retention",
           "title": "Fix cold-store persistence when it fails",
-          "summary": "Packs are kept between archive runs in S3 (owner chose S3, 2026-12-09). When ops-monitor raises 'Data pillar cold store not retaining packs', either the S3 restore/upload failed (the finding quotes the error; check BACKUP_S3_URI and the AWS_* secrets on the archive workflow) or later runs are rewriting packs an earlier run wrote (check that the restore step ran before the pack step). Hold stage-ladder widening until it clears.",
+          "summary": "Surfaces on the Human tasks board only when the matching ops-monitor finding is open; otherwise dormant in the checklist only. Packs are kept between archive runs in S3 (owner chose S3, 2026-12-09). When ops-monitor raises 'Data pillar cold store not retaining packs', either the S3 restore/upload failed (the finding quotes the error; check BACKUP_S3_URI and the AWS_* secrets on the archive workflow) or later runs are rewriting packs an earlier run wrote (check that the restore step ran before the pack step). Hold stage-ladder widening until it clears.",
           "automated": false,
           "doc_path": "docs/ops/universe-filing-archive-pack.md",
           "doc_anchor": "role-in-the-data-pillar"

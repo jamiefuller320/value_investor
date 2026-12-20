@@ -207,8 +207,8 @@ def test_timestamp_only_republish_does_not_stale_ack(tmp_path: Path):
     board = build_human_tasks_board(data_dir=data_dir)
     targets = {
         "adhoc-review-ingest-deviations",
-        "sunday-shard-epoch0-watch",
-        "monthly-pr-fix-common-issues",
+        "sunday-assessment-scoreboard",
+        "monthly-horizon-scan",
     }
     fps = {}
     for row in board["tasks"]:
@@ -428,7 +428,7 @@ def test_run_human_task_ack_batch_records_many_once(tmp_path: Path):
             },
             {
                 "command_id": "c2",
-                "task_id": "monthly-pr-fix-common-issues",
+                "task_id": "monthly-horizon-scan",
                 "decision": "ack_observe",
             },
             {"command_id": "c3", "task_id": "", "decision": "ack_observe"},
@@ -441,9 +441,9 @@ def test_run_human_task_ack_batch_records_many_once(tmp_path: Path):
     store = load_human_task_acks(data_dir)
     ids = {row["task_id"] for row in store["acks"]}
     assert "sunday-read-analysis-review" in ids
-    assert "monthly-pr-fix-common-issues" in ids
+    assert "monthly-horizon-scan" in ids
     board = build_human_tasks_board(data_dir=data_dir)
-    for tid in ("sunday-read-analysis-review", "monthly-pr-fix-common-issues"):
+    for tid in ("sunday-read-analysis-review", "monthly-horizon-scan"):
         hit = next(r for r in board["tasks"] if r["id"] == tid)
         assert hit["ack"]["acked"] is True
         assert hit["sort_bucket"] == "acked"
@@ -457,7 +457,7 @@ def test_run_human_task_ack_batch_records_many_once(tmp_path: Path):
         if isinstance(t, dict) and t.get("source") == "human_tasks" and not t.get("closed")
     }
     assert "human:sunday-read-analysis-review" not in open_human_refs
-    assert "human:monthly-pr-fix-common-issues" not in open_human_refs
+    assert "human:monthly-horizon-scan" not in open_human_refs
     assert result.get("daily_focus_open_task_count") is not None
 
 
@@ -479,7 +479,9 @@ def test_checklist_human_count_matches_board():
     }
     board = build_human_tasks_board(data_dir=Path("docs/data"))
     board_ids = {row["id"] for row in board["tasks"]}
-    assert board_ids == human_ids
+    dormant = set(board.get("dormant_task_ids") or [])
+    assert board_ids | dormant == human_ids
+    assert not (board_ids & dormant)
 
 
 def test_checklist_knob_priors_review_summary_mentions_ack_stop():
@@ -746,6 +748,35 @@ def test_assessment_scoreboard_card_reads_scoreboard(tmp_path: Path):
     assert "significance_gate_v1 (2026-10-06)" in text
 
 
+def test_finding_gated_tasks_dormant_when_quiet(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(data_dir / "ops_status.json", {"findings": [], "run_at": "2026-09-28T00:00:00Z"})
+    write_json(
+        data_dir / "strategy_book_proof_board.json",
+        {"all_bars_met": False, "forward": {"all_bars_met": False}},
+    )
+    write_json(data_dir / "ingest_post_run_review.json", {"authorisation": []})
+    board = build_human_tasks_board(data_dir=data_dir)
+    dormant = set(board.get("dormant_task_ids") or [])
+    assert "adhoc-cold-store-retention" in dormant
+    assert "weekday-ingest-post-run-authorise" in dormant
+    assert "adhoc-strategy-book-step-5-5-decision" in dormant
+
+
+def test_lifecycle_queue_auto_ack_when_empty(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(
+        data_dir / "post_sale_review_queue.json",
+        {"generated_at": "2026-09-28T08:00:00Z", "active_count": 0},
+    )
+    board = write_human_tasks_board(data_dir=data_dir)
+    card = next(row for row in board["tasks"] if row["id"] == "sunday-post-sale-reviews")
+    assert card["auto_ackable"] is True
+    assert card["sort_bucket"] == "acked"
+
+
 def test_retired_sunday_cards_are_gone():
     ids = {
         task["id"]
@@ -760,6 +791,11 @@ def test_retired_sunday_cards_are_gone():
         "sunday-suite-b-fair-lab",
         "sunday-spawn-fair-twins",
         "sunday-exclusion-shadow-spawn",
+        "sunday-shard-epoch0-watch",
+        "sunday-triage-plr-director-tasks",
+        "monthly-pr-fix-common-issues",
+        "monthly-calibrate-token-usage",
+        "quarterly-deferred-review",
     ):
         assert retired not in ids
         assert retired not in APPROVAL_GATE_IDS

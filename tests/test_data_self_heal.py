@@ -656,6 +656,7 @@ def test_config_defaults_match_the_committed_file():
 
 
 def test_dashboard_and_checklist_name_the_loop():
+    # Activity-log human row merged into weekday-daily-hub-glance (2026-12 checklist cleanup).
     app = Path("docs/app.js").read_text(encoding="utf-8")
     assert '["self_heal_log", "data/self_heal_log.json"]' in app
     assert "function renderDataSelfHealPanel(" in app
@@ -665,7 +666,9 @@ def test_dashboard_and_checklist_name_the_loop():
     tasks = [task for section in checklist["sections"] for task in section["tasks"]]
     by_id = {task["id"]: task for task in tasks}
     assert by_id["weekday-data-self-heal"]["automated"] is True
-    assert by_id["weekday-data-self-heal-activity-log"]["automated"] is False
+    glance = by_id["weekday-daily-hub-glance"]
+    assert glance["automated"] is False
+    assert "self_heal_log" in glance["summary"]
     md = Path("docs/ops/human-tasks-checklist.md").read_text(encoding="utf-8")
     assert "self-heal" in md.lower()
     assert "activity log" in md.lower()
