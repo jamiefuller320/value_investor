@@ -245,6 +245,103 @@ Meeting every bar lets the owner consider step 5.5. It does not open live capita
 | 5.4 | **Binding kill switch** and position / drawdown limits on the live path | N13 | Tested by drill |
 | 5.5 | **Small live capital** under the Phase 3 proof standard | N13 | Owner decision |
 
+### Owner stop-or-change policy (`owner-strategy-book-v0`, pre-registered 2026-12-20; regime-aware amend)
+
+The thickness gate and step 3.2 proof bars say when the learning question is
+false or when live capital may be considered. They do not say what the owner
+does if the timing-and-gating overlay is probably not worth its complexity,
+turnover, and agent cost. This owner policy sits **outside the seal**. It
+scores nothing and needs no new `registration_id`. It complements — and does
+not replace — the registration's 26-week paired-exit interim read
+([registration section 8](strategy-book-registration.md#8-scoring)), which
+compares exits only.
+
+**Evidence roles.** Licensed replays (~9,000 mature episodes on the sealed
+rules, US confirmation median matched excess −0.10%, 96⅔% interval −0.55% to
++0.23%; UK/Europe holdout median +0.26%) are the main evidence on
+rules-based timing and gating. The forward book tests what replays cannot:
+memo / F9-B input-quality binds, real fills, and multi-market cadence.
+
+**Decision date (fixed).** **2027-05-11** (Europe/London calendar), aligned
+with the first **26-week** forward interim read after go-live
+(`forward_start` 2026-11-10; first primary fills from 2026-11-11). Ops-monitor
+publishes the paired-exit interim read when
+`docs/data/strategy_book_observe.json` → `boards.interim_read.published` is
+true (finding **Strategy book 26-week interim read published**). The owner
+decision is due on or after that date, not before.
+
+**Episode pool (forward book only).** **Mature** primary forward episodes:
+fill at least 63 chart sessions before the scoring date; exclude
+`provenance_missing`, archive, controls, shadows, and bench columns (same
+pool as `boards.matched_excess` in `docs/data/strategy_book_observe.json`).
+**Uncertainty** on any median below: 90% interval from **10,000 block-bootstrap
+resamples of whole ISO entry weeks** (5th–95th percentile of resampled medians;
+same method as step 3.2 **Uncertainty** in [strategy-book-proof.md](strategy-book-proof.md)).
+Prefer the forward block of `docs/data/strategy_book_proof_board.json` when
+populated; otherwise derive from the observe episodes and the proof scorer.
+
+**Regime buckets (frozen at this policy).** Split mature episodes by the
+**signal-session** `regime` field already stored on each episode — the same
+market-regime rule as registration §8 ([registration section 8](strategy-book-registration.md#8-scoring)):
+on the signal session, count charted names in that market with at least 200
+sessions of history; if fewer than five count, `regime_unknown`; otherwise
+`above` when at least half closed above their own 200-session average, else
+`below`. **Supportive** bucket: `regime` is `above` or `sideways`. **Stressed**
+bucket: `regime` is `below`. Episodes with `regime_unknown` sit out of both
+buckets for this read (they still count toward **overall** medians below).
+
+**Note:** the forward store today emits only `above`, `below`, and
+`regime_unknown` on `regime`; `sideways` is reserved so a future label matches
+this policy without rewriting it. Until then, supportive means `above` only.
+
+**Regime-aware success metrics**
+
+| Bucket | Episodes | Per-episode figure | Pass at decision read |
+|--------|----------|-------------------|------------------------|
+| **Supportive** | Mature primary with `regime` in the supportive set | **Fair-cost episode %** — `decision_return_floor` on the mature episode (same as registration decision median / `boards.overall.median_fair_cost` split) | Median **&gt; 0** and bootstrap **lower** bound **&gt; 0** (requires supportive **n ≥ 12**) |
+| **Stressed** | Mature primary with `regime` = `below` | **Market-proxy excess** — **fair-cost** episode return from fill to exit (or floor while open), minus the **same-hold gross return** of the **whole-market proxy basket** (equal-weight every **charted** name in that market over the same sessions; registration whole-screen basket; not buy-tier only). Costs apply on the name leg only; the proxy leg is gross. **Not stored** in `strategy_book_observe.json` today — derive at the decision read from episode dates and chart closes, or add persisted `market_proxy_excess` later | Median **&gt; 0** and bootstrap **lower** bound **&gt; 0** (requires stressed **n ≥ 12**) |
+| **Overall (overlay)** | All mature primary in the pool | **Matched excess** vs the buy-tier benchmark basket ([registration section 1](strategy-book-registration.md#1-learning-question)) — `boards.matched_excess.median` | Point median **≥ +2%** (+0.02 as a fraction) for **Continue**; bootstrap **upper** bound **&lt; +2%** contributes to **Stop overlay** |
+
+**Minimum worthwhile overlay edge (fixed).** **+2%** median matched excess per
+episode on the overall pool, as in the first draft of this policy.
+
+**Memo layer (required for Continue).** Unchanged: at the decision read,
+
+1. `docs/data/strategy_book_memo_calls.json` — readout `calls_discriminate`
+   when the 200-call gate is met ([strategy-book-memo-calls.md](strategy-book-memo-calls.md)).
+2. If `awaiting_data`, `docs/data/strategy_book_memo_ranking_shadow.json`
+   (`counts_as_evidence` and the 1.5 percentage-point half hurdle).
+3. Memo-free shadow and Call63 calibration boards for direction only.
+
+**Evaluation order (first match wins).** At the decision read, count **overall**
+*n*, **supportive** *n*, and **stressed** *n* among mature primary episodes.
+Apply in order; do not skip steps.
+
+1. **(a) Overall sample.** If overall **n &lt; 12** → stamp **Narrow** (stop).
+2. **(b) Stop overlay** (overall **n ≥ 12** required; reached only if step 1 did not fire):
+   - If **matched-excess** bootstrap **upper** bound **&lt; +2%** → **Stop overlay** (stop).
+   - Else if stressed **n ≥ 12**, **overall** fair-cost bootstrap **upper** bound **≤ 0**, **and** stressed **market-proxy** bootstrap **upper** bound **≤ 0** → **Stop overlay** (stop). The fair-cost + stressed-proxy leg does not apply when stressed **n &lt; 12**.
+3. **(c) Regime bucket samples.** If stressed **n &lt; 12** or supportive **n &lt; 12** → **Narrow** (stop).
+4. **(d) Continue** — all of: supportive fair-cost median **&gt; 0** with bootstrap **lower** **&gt; 0**; stressed market-proxy median **&gt; 0** with bootstrap **lower** **&gt; 0**; overall matched-excess point median **≥ +2%**; memo layer passes (section above).
+5. **(e) Otherwise** → **Narrow**.
+
+**Outcomes (what each stamp does)** — owner only; nothing auto-applies (F8):
+
+| Outcome | What the owner does next |
+|---------|---------------------------|
+| **Narrow** (inconclusive) | Forward book keeps running untouched under v0. No new overlay instruments or overlay-only deferred ideas until the next owner review. Effort shifts to testing whether buy-tier selection beats the market after costs |
+| **Stop overlay** | Freeze `owner-strategy-book-v0` as forward archive; stop funding new overlay-only instruments and labs. Name the **simple-form** live-path candidate: hold the buy-tier basket with its **own** proof bar against a stated market index after costs (assessment prose only until a registration exists). Does not flip `forward_live`, open live capital, or delete history |
+| **Continue** | Keep `owner-strategy-book-v0` as the live-path candidate. Pursue steps 5.2–5.5 only when step 3.2 proof bars are met (`adhoc-strategy-book-step-5-5-decision`) |
+
+**Replacement rules.** A successor `registration_id` from version review shares
+this same decision date and must state its own minimum edge **before** its
+forward scores are read. Still at most one promotion per review
+([single track](#single-track-to-live-owner-2026-11-04)).
+
+**Wiring.** Human task `adhoc-strategy-book-stop-or-change-2027-05-11`
+([human-tasks-checklist.md](human-tasks-checklist.md)); deferred date trigger
+(ops-monitor **Deferred idea triggers met** on or after 2027-05-11).
+
 ### Phase 6 — Breadth
 
 | Step | Deliverable | Deferred |
